@@ -1,0 +1,408 @@
+[
+  {
+    "category": "handhelds",
+    "id": "msi-claw-8-ai-plus-nueva",
+    "links": {
+      "amazon-mx": null
+    },
+    "name": "MSI Claw 8 AI+ (nueva)",
+    "niche": "tech",
+    "price": {
+      "amount": 18904,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista no publicado; $18,904 es el mejor precio efectivo visto. Umbral de Cassiel: $18,000 MXN.",
+      "source": "Mejor precio efectivo visto (Amazon MX / tiendas mexicanas)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx"
+    ]
+  },
+  {
+    "category": "handhelds",
+    "id": "msi-claw-8-ai-plus-usada",
+    "links": {},
+    "name": "MSI Claw 8 AI+ (usada)",
+    "niche": "tech",
+    "price": {
+      "amount": 15000,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Usada, venta entre particulares en Facebook Marketplace; no hay programa de afiliados para este canal. Umbral de Cassiel: $15,000 MXN.",
+      "source": "Listado visto en Facebook Marketplace (CDMX)",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": []
+  },
+  {
+    "category": "handhelds",
+    "id": "rog-xbox-ally-x20-2026",
+    "links": {
+      "amazon-mx": null
+    },
+    "name": "ROG Xbox Ally X20 (2026)",
+    "niche": "tech",
+    "price": {
+      "amount": 26999,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Modelo 2026 (RC74XA, pantalla OLED Nebula HDR). No confundir con la ROG Xbox Ally X 2025.",
+      "source": "ASUS.com (precio de lista)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx"
+    ]
+  },
+  {
+    "category": "handhelds",
+    "id": "rog-xbox-ally-x-2025",
+    "links": {},
+    "name": "ROG Xbox Ally X (2025, usada)",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "MXN",
+      "max": 16000,
+      "min": 14500,
+      "note": "Modelo 2025, usada. Rango visto en listados de Facebook Marketplace; no hay programa de afiliados para este canal.",
+      "source": "Listados vistos en Facebook Marketplace (usada)",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": []
+  },
+  {
+    "category": "handhelds",
+    "id": "steam-deck-oled-1tb",
+    "links": {
+      "amazon-mx": null
+    },
+    "name": "Steam Deck OLED 1 TB",
+    "niche": "tech",
+    "price": {
+      "amount": 13500,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel (Marketplace)",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx"
+    ]
+  },
+  {
+    "category": "handhelds",
+    "id": "nintendo-switch-2",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Nintendo Switch 2",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API del marketplace al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "handhelds",
+    "id": "ayn-thor-max",
+    "links": {
+      "aliexpress": null
+    },
+    "name": "AYN Thor Max",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "USD",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API de AliExpress al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "handhelds",
+    "id": "miyoo-mini-plus",
+    "links": {
+      "aliexpress": null
+    },
+    "name": "Miyoo Mini Plus",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "USD",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API de AliExpress al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "juegos",
+    "id": "zelda-ocarina-of-time-switch-2",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Zelda: Ocarina of Time (Switch 2)",
+    "niche": "tech",
+    "price": {
+      "amount": 1299,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "juegos",
+    "id": "pokemon-pokopia",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Pokémon Pokopia",
+    "niche": "tech",
+    "price": {
+      "amount": 1099,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "juegos",
+    "id": "super-mario-odyssey",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Super Mario Odyssey",
+    "niche": "tech",
+    "price": {
+      "amount": 899,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "juegos",
+    "id": "mario-party-superstars",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Mario Party Superstars",
+    "niche": "tech",
+    "price": {
+      "amount": 600,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "juegos",
+    "id": "mario-kart-world-switch-2",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Mario Kart World (Switch 2)",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API del marketplace al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "id": "huawei-freebuds-pro-1",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Huawei FreeBuds Pro 1",
+    "niche": "tech",
+    "price": {
+      "amount": 399,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
+      "source": "Precio de venta de Cassiel",
+      "source_date": "2026-11-30",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "id": "huawei-freeclip",
+    "links": {
+      "aliexpress": null,
+      "amazon-mx": null
+    },
+    "name": "Huawei FreeClip (open-ear)",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API del marketplace al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "amazon-mx",
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "id": "sony-wh-1000xm5",
+    "links": {
+      "amazon-mx": null,
+      "mercadolibre-mx": null
+    },
+    "name": "Sony WH-1000XM5",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API del marketplace al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "amazon-mx",
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "id": "phase-change-thermal-pads",
+    "links": {
+      "aliexpress": null
+    },
+    "name": "Phase-change thermal pads",
+    "niche": "tech",
+    "price": {
+      "amount": null,
+      "currency": "USD",
+      "max": null,
+      "min": null,
+      "note": "Precio por verificar contra la API de AliExpress al cargar el dato.",
+      "source": null,
+      "source_date": null,
+      "status": "pending"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "id": "xreal-gafas-ar",
+    "links": {
+      "amazon-mx": null
+    },
+    "name": "XREAL (gafas AR)",
+    "niche": "tech",
+    "price": {
+      "amount": 4870.39,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio pagado por Cassiel en su compra real del 27 nov 2026 en Amazon MX.",
+      "source": "Compra de Cassiel en Amazon MX",
+      "source_date": "2026-11-27",
+      "status": "verified"
+    },
+    "stores": [
+      "amazon-mx"
+    ]
+  }
+]

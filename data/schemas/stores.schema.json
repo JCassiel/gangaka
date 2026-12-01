@@ -1,0 +1,69 @@
+{
+  "$id": "https://gangaka.com/schemas/stores.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Esquema de data/stores.json. referral_url en null = link pendiente de recoger del navegador de Cassiel. Nunca inventar un link de referido.",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "commission": {
+        "type": "string"
+      },
+      "cookie": {
+        "type": "string"
+      },
+      "countries": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "how_to_collect": {
+        "type": "string"
+      },
+      "id": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "name": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "program_url": {
+        "pattern": "^https://[^\\s]+$",
+        "type": "string"
+      },
+      "referral_url": {
+        "pattern": "^https://[^\\s]+$",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requirements": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "active",
+          "pending-link"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "commission",
+      "cookie",
+      "countries",
+      "how_to_collect",
+      "id",
+      "name",
+      "program_url",
+      "referral_url",
+      "requirements",
+      "status"
+    ],
+    "type": "object"
+  },
+  "title": "Gangaka stores",
+  "type": "array"
+}

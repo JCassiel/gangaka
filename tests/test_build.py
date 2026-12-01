@@ -1,0 +1,178 @@
+"""Tests de scripts/build.py: funciones puras, reglas de datos y build completo."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+import build as B
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+# --- Funciones puras ---
+
+
+def test_slugify():
+    assert B.slugify("MSI Claw 8 AI+") == "msi-claw-8-ai"
+    assert B.slugify("Deporte y fitness") == "deporte-y-fitness"
+    assert B.slugify("") == "otros"
+
+
+def test_is_valid_date():
+    assert B.is_valid_date("2026-12-01") is True
+    assert B.is_valid_date("2026-13-01") is False
+    assert B.is_valid_date("01/12/2026") is False
+    assert B.is_valid_date(None) is False
+
+
+def test_format_money():
+    assert B.format_money(18904, "MXN") == "$18,904 MXN"
+    assert B.format_money(4870.39, "MXN") == "$4,870.39 MXN"
+    assert B.format_money(961, "USD") == "$961 USD"
+
+
+def test_to_usd():
+    rates = load("rates.json")
+    assert B.to_usd(1966, "MXN", rates) == pytest.approx(100.0, rel=1e-3)
+    assert B.to_usd(50, "USD", rates) == 50.0
+    assert B.to_usd(10, "XXX", rates) is None
+
+
+def test_render_template_crudo_y_escape():
+    assert B.render_template("Hola {{ name }}", {"name": "<b>Gangaka</b>"}) == (
+        "Hola &lt;b&gt;Gangaka&lt;/b&gt;"
+    )
+    assert B.render_template("Hola {{{ name }}}", {"name": "<b>Gangaka</b>"}) == (
+        "Hola <b>Gangaka</b>"
+    )
+
+
+def test_render_template_token_sin_resolver_falla():
+    with pytest.raises(ValueError, match="token sin resolver"):
+        B.render_template("Hola {{ falta }}", {})
+
+
+def test_price_history_stats_minimo():
+    history = load("price_history.json")
+    stats = B.price_history_stats("rog-xbox-ally-x-2025", history, "MXN")
+    assert stats["min"] == 14500
+    assert stats["count"] == 2
+    assert stats["first_date"] == "2026-11-30"
+    assert B.price_history_stats("nintendo-switch-2", history, "MXN")["min"] is None
+
+
+# --- Reglas de datos (nunca inventar precios, links ni comisiones) ---
+
+
+def test_products_validan_esquema():
+    import jsonschema
+
+    schema = load("schemas/products.schema.json")
+    validator = jsonschema.Draft202012Validator(schema)
+    assert list(validator.iter_errors(load("products.json"))) == []
+
+
+def test_stores_validan_esquema():
+    import jsonschema
+
+    schema = load("schemas/stores.schema.json")
+    validator = jsonschema.Draft202012Validator(schema)
+    assert list(validator.iter_errors(load("stores.json"))) == []
+
+
+def test_seed_solo_precios_verificados():
+    products = load("products.json")
+    verified = [p for p in products if p["price"]["status"] == "verified"]
+    pending = [p for p in products if p["price"]["status"] == "pending"]
+    assert len(products) == 18
+    assert len(verified) == 11
+    assert len(pending) == 7
+    for p in pending:
+        assert p["price"]["amount"] is None
+        assert p["price"]["min"] is None
+        assert p["price"]["max"] is None
+    for p in verified:
+        assert p["price"]["amount"] is not None or p["price"]["min"] is not None
+
+
+def test_precios_verificados_coinciden_con_la_semilla():
+    by_id = {p["id"]: p for p in load("products.json")}
+    assert by_id["msi-claw-8-ai-plus-nueva"]["price"]["amount"] == 18904
+    assert by_id["rog-xbox-ally-x20-2026"]["price"]["amount"] == 26999
+    assert by_id["steam-deck-oled-1tb"]["price"]["amount"] == 13500
+    assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
+    assert by_id["zelda-ocarina-of-time-switch-2"]["price"]["amount"] == 1299
+    assert by_id["rog-xbox-ally-x-2025"]["price"]["min"] == 14500
+    assert by_id["rog-xbox-ally-x-2025"]["price"]["max"] == 16000
+
+
+def test_ningun_link_de_referido_inventado():
+    stores = load("stores.json")
+    assert len(stores) == 4
+    assert all(s["referral_url"] is None for s in stores)
+    assert all(s["status"] == "pending-link" for s in stores)
+    for p in load("products.json"):
+        assert all(url is None for url in p["links"].values())
+
+
+def test_slugs_unicos_y_nichos_validos():
+    products = load("products.json")
+    ids = [p["id"] for p in products]
+    assert len(ids) == len(set(ids))
+    assert {p["niche"] for p in products} == {"tech"}
+    assert all(p["category"] in B.VALID_CATEGORIES for p in products)
+
+
+def test_historial_referencia_productos_existentes():
+    ids = {p["id"] for p in load("products.json")}
+    history = load("price_history.json")
+    assert all(o["product_id"] in ids for o in history)
+    assert len(history) == 12
+
+
+# --- Build completo ---
+
+
+def test_check_no_escribe_y_pasa():
+    assert B.main(["--check"]) == 0
+
+
+def test_build_genera_21_paginas_y_sitemap(tmp_path):
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 21
+    assert summary["products"] == 18
+    assert summary["verified"] == 11
+    assert summary["pending"] == 7
+
+    for rel in ("index.html", "tech/index.html", "fitness/index.html",
+                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
+        assert (out / rel).is_file(), f"falta {rel}"
+    product_pages = list((out / "producto").glob("*/index.html"))
+    assert len(product_pages) == 18
+
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert sitemap.count("<url>") == 21
+    assert "https://gangaka.com/" in sitemap
+    assert "https://gangaka.com/fitness/" in sitemap
+
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "MSI Claw 8 AI+" in home
+    assert "11 ofertas con precio verificado" in home
+    assert "TBD" not in home
+
+    fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
+    assert "Próximamente" in fitness
+
+    product = (out / "producto" / "xreal-gafas-ar" / "index.html").read_text(encoding="utf-8")
+    assert "$4,870.39 MXN" in product
+    assert "Mínimo histórico" in product
+    assert "Enlaces de compra próximamente" in product
+    assert "application/ld+json" in product
+    assert "TBD" not in product

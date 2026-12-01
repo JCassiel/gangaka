@@ -1,0 +1,13 @@
+<!-- src/templates/niche.html — fragmento de contenido de /tech/ y /fitness/ -->
+<section class="page-head container">
+  <h1>{{ niche_title }}</h1>
+  <p class="page-subtitle">{{ niche_description }}</p>
+  <p class="section-note">{{ niche_count }} productos seguidos · precios en USD y en tu moneda local</p>
+</section>
+
+<section class="container">
+  {{{ empty_state }}}
+  <div class="product-grid">
+    {{{ product_cards }}}
+  </div>
+</section>

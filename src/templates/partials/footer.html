@@ -1,0 +1,21 @@
+<!-- src/templates/partials/footer.html -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">{{ site_name }}</p>
+        {{{ updated_note_html }}}
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces del pie">
+        <a href="/">Inicio</a>
+        <a href="/tech/">Tecnología</a>
+        <a href="/fitness/">Deporte y fitness</a>
+      </nav>
+    </div>
+    <p class="footer-monetization">{{ monetization_note }}</p>
+    <p class="footer-disclaimer">
+      Los precios se verifican contra las APIs oficiales de cada tienda. Consulta la tienda antes de comprar: el precio puede haber cambiado desde la última revisión.
+    </p>
+    {{{ contact_html }}}
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+<!-- src/templates/partials/header.html -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-name">{{ site_name }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="{{ nav_inicio_class }}"{{{ inicio_current }}} href="/">Inicio</a>
+      <a class="{{ nav_tech_class }}"{{{ tech_current }}} href="/tech/">Tecnología</a>
+      <a class="{{ nav_fitness_class }}"{{{ fitness_current }}} href="/fitness/">Deporte y fitness</a>
+    </nav>
+  </div>
+</header>

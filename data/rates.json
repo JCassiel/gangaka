@@ -1,0 +1,25 @@
+{
+  "base": "USD",
+  "date": "2026-12-01",
+  "rates": {
+    "ARS": 1012.5,
+    "BOB": 6.91,
+    "BRL": 6.02,
+    "CAD": 1.4,
+    "CLP": 977.0,
+    "COP": 4420.0,
+    "CRC": 510.0,
+    "DOP": 60.4,
+    "EUR": 0.95,
+    "GBP": 0.79,
+    "GTQ": 7.72,
+    "HNL": 25.3,
+    "INR": 84.55,
+    "MXN": 19.66,
+    "NIO": 36.8,
+    "PEN": 3.76,
+    "PYG": 7820.0,
+    "UYU": 43.1
+  },
+  "source": "ExchangeRate-API (open.er-api.com)"
+}

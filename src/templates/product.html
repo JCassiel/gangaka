@@ -1,0 +1,19 @@
+<!-- src/templates/product.html — fragmento de contenido de /producto/<slug>/ -->
+<section class="page-head container">
+  <p class="breadcrumb"><a href="/">Inicio</a> · <a href="/{{ niche }}/">{{ niche_label }}</a></p>
+  <h1>{{ name }}</h1>
+  <p class="product-category">{{ category_label }}</p>
+</section>
+
+<section class="container product-detail">
+  <div class="product-price-box">
+    {{{ price_html }}}
+    {{{ history_html }}}
+  </div>
+  {{{ buy_html }}}
+  <div class="product-notes">
+    <h2>Lo que sabemos de este producto</h2>
+    <p>{{ price_note }}</p>
+    <p class="product-source">Fuente del precio: {{ price_source }} ({{ price_source_date }}).</p>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<!-- src/templates/index.html — fragmento de contenido de la home -->
+<section class="hero">
+  <div class="container">
+    <h1>{{ h1 }}</h1>
+    <p class="hero-subtitle">{{ subtitle }}</p>
+    <p class="hero-counts">{{ products_verified }} ofertas con precio verificado · {{ products_total }} productos seguidos · {{ stores_count }} tiendas</p>
+    <div class="hero-cta">
+      <a class="button button--primary" href="/tech/">Ver ofertas de tecnología</a>
+      <a class="button" href="/fitness/">Ver deporte y fitness</a>
+    </div>
+  </div>
+</section>
+
+<section class="niches container">
+  <h2>Dos nichos, un solo sitio</h2>
+  <div class="niche-grid">
+    <article class="niche-card">
+      <h3><a href="/tech/">Tecnología</a></h3>
+      <p>Handhelds, consolas, juegos, audio y hardware para PC. El nicho piloto: lo que Cassiel caza a diario.</p>
+      <p class="niche-count">{{ tech_count }} productos seguidos</p>
+    </article>
+    <article class="niche-card">
+      <h3><a href="/fitness/">Deporte y fitness</a></h3>
+      <p>Suplementos, equipo de entrenamiento y wearables. El nicho que mejor paga en comisiones y se compra cada mes.</p>
+      <p class="niche-count">{{ fitness_count }} productos seguidos</p>
+    </article>
+  </div>
+</section>
+
+<section class="deals container">
+  <h2>Ofertas con precio verificado</h2>
+  <p class="section-note">Cada precio se verificó contra la tienda o contra una compra o venta real. Nada de precios inventados.</p>
+  <div class="product-grid">
+    {{{ verified_cards }}}
+  </div>
+</section>
+
+<section class="how container">
+  <h2>Cómo funciona Gangaka</h2>
+  <ol class="how-list">
+    <li><strong>Seguimos el precio a diario</strong> con las APIs oficiales de Amazon, Mercado Libre y AliExpress. Sin scraping.</li>
+    <li><strong>Guardamos el historial</strong> de cada producto: precio actual, mínimo histórico y precio habitual.</li>
+    <li><strong>Te mostramos dónde conviene comprar</strong> hoy, en tu moneda, con el enlace de la tienda.</li>
+  </ol>
+  <p class="section-note">Los enlaces de compra pueden ser de afiliados: si compras por ellos, Gangaka puede recibir una comisión sin costo extra para ti.</p>
+</section>

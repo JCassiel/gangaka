@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "price": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_date": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "verified"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://gangaka.com/schemas/products.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Esquema de data/products.json. Regla de oro: un precio solo existe si fue verificado; lo no verificado es null + status pending. Nunca inventar precios, links ni comisiones.",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "category": {
+        "enum": [
+          "audio",
+          "handhelds",
+          "juegos",
+          "pc-hardware"
+        ],
+        "type": "string"
+      },
+      "id": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "links": {
+        "additionalProperties": {
+          "pattern": "^https://[^\\s]+$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": "object"
+      },
+      "name": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "niche": {
+        "enum": [
+          "fitness",
+          "tech"
+        ],
+        "type": "string"
+      },
+      "price": {
+        "$ref": "#/$defs/price"
+      },
+      "stores": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "category",
+      "id",
+      "links",
+      "name",
+      "niche",
+      "price",
+      "stores"
+    ],
+    "type": "object"
+  },
+  "title": "Gangaka products",
+  "type": "array"
+}
