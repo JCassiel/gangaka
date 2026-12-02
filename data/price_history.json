@@ -622,5 +622,37 @@
     "product_id": "ugreen-uno-hub-6-en-1",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1406.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-13-en-1-hub",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 897.94,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "soundpeats-clip1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 701.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-max5c",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1245.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "realme-buds-air8",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

@@ -2125,5 +2125,117 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005006329616730"
+    },
+    "id": "ugreen-13-en-1-hub",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mL4Mbej"
+    },
+    "name": "UGREEN 13-in-1 Hub Triple Monitor",
+    "niche": "tech",
+    "price": {
+      "amount": 1406.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store. 4.8/5 (117 reseñas), 800+ vendidos. Lista MX$2,344.83. Variante verificada: 13-in-1 2HDMI 1DP (4K, 2xHDMI + 1xDP, 10Gbps, PD100W, SD/TF, RJ45). Envío gratis (18–29 dic). Checkout verificado MX$1,166.72 (descuento vendedor −MX$40.18 + cupón AliExpress −MX$200, sin Tax); el precio final varía por cuenta y cupones. OJO: la pista de ~MX$615 era de UGREEN Direct Store, NO la tienda oficial; en la oficial el total es MX$1,166.72. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1166.72,
+      "checkout_max": 1406.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005010270567752"
+    },
+    "id": "soundpeats-clip1",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mLb1u8T"
+    },
+    "name": "SoundPEATS Clip1",
+    "niche": "tech",
+    "price": {
+      "amount": 897.94,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "SoundPEATS Official Store. 4.6/5 (73 reseñas), 182 vendidos. Lista MX$2,432.68. Audífonos open-ear tipo clip, Bluetooth 5.4, Dolby Audio, LDAC, Hi-Res. Color negro. Envío gratis (13–22 dic). Checkout verificado MX$641.53 (cupón de tienda DILIMCLIP6 −MX$120.53 + Coins −MX$17.88 + cupón AliExpress −MX$118, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — SoundPEATS Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 641.53,
+      "checkout_max": 897.94
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005006960459370"
+    },
+    "id": "ugreen-max5c",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mNYWTMn"
+    },
+    "name": "UGREEN Max5c",
+    "niche": "tech",
+    "price": {
+      "amount": 701.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store. 4.9/5 (1,140 reseñas), +5,000 vendidos. Lista MX$1,210.17. Audífonos over-ear, ANC 43 dB, LDAC, Hi-Res, 75 h, audio espacial. Color azul (predeterminado). Envío gratis (18–29 dic). Checkout verificado MX$527.45 (cupón de tienda 8876CU −MX$56.45 + cupón AliExpress −MX$118, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 527.45,
+      "checkout_max": 701.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005011696119649"
+    },
+    "id": "realme-buds-air8",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mOmpsl5"
+    },
+    "name": "realme Buds Air8",
+    "niche": "tech",
+    "price": {
+      "amount": 1245.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "realme Official Store. 4.9/5 (51 reseñas), 800+ vendidos. Lista MX$2,249.13. Audífonos TWS, cancelación 55 dB, drivers duales 11+6 mm, hasta 58 h, IP55, Bluetooth 5.4. Color Master Grey (predeterminado). Envío gratis (12–21 dic). Checkout verificado MX$1,409.65 (cupón AliExpress −MX$190 + Tax MX$353.75); el Tax sube el total por encima de la ficha, el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — realme Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1245.9,
+      "checkout_max": 1409.65
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
