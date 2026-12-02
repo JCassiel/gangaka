@@ -408,16 +408,15 @@ def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
     # 18 tech publicados + 13 fitness publicados + 4 ronda 3 (Band, C200,
-    # TV Box, 8BitDo); 12 posts publicados (8 de la tanda inicial + 4 de
-    # producto: cargador, Crispi, Echo Dot, dock 6-en-1); 5 borradores
-    # (ronda 3: Band, C200, TV Box, 8BitDo + listicle fitness).
-    # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3.
-    assert summary["pages"] == 51
+    # TV Box, 8BitDo); 16 posts publicados (12 + 4 de la ronda 3); 1 borrador
+    # (listicle fitness).
+    # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts ronda 3.
+    assert summary["pages"] == 55
     assert summary["products"] == 35
     assert summary["verified"] == 35
     assert summary["pending"] == 0
-    assert summary["posts"] == 12
-    assert summary["drafts"] == 5
+    assert summary["posts"] == 16
+    assert summary["drafts"] == 1
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
@@ -428,7 +427,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert len(product_pages) == 35
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 51
+    assert sitemap.count("<url>") == 55
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap

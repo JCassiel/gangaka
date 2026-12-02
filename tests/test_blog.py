@@ -48,7 +48,7 @@ ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
               "ugreen-steam-deck-dock-6-en-1"]
 
 
-# Borradores nuevos (ronda 3): no se generan hasta quitarles draft.
+# Posts ronda 3 (publicados 1 dic 2026).
 NEW_DRAFTS = ["xiaomi-smart-band-9-active", "tapo-c200",
               "xiaomi-tv-box-s-3rd-gen", "8bitdo-ultimate-2c"]
 
@@ -80,9 +80,9 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 12
+    assert len(posts) == 16
     assert errors == []
-    assert drafts == 5  # 4 de la ronda 3 + 1 listicle fitness
+    assert drafts == 1  # solo el listicle fitness sigue en borrador
 
 
 def test_checkout_range_en_datos():
@@ -123,30 +123,29 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 51
-    assert summary["posts"] == 12
-    assert summary["drafts"] == 5
+    assert summary["pages"] == 55
+    assert summary["posts"] == 16
+    assert summary["drafts"] == 1
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
-    for slug in ALL_DRAFTS:
+    for slug in ALL_DRAFTS + NEW_DRAFTS:
         assert f"/blog/{slug}/" in blog_index
         assert (out / "blog" / slug / "index.html").is_file()
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://gangaka.com/blog/" in sitemap
-    for slug in ALL_DRAFTS:
+    for slug in ALL_DRAFTS + NEW_DRAFTS:
         assert f"/blog/{slug}/" in sitemap
     # Los borradores no se generan: ni página, ni índice, ni sitemap.
-    for slug in NEW_DRAFTS + NEW_DRAFTS_FITNESS:
+    for slug in NEW_DRAFTS_FITNESS:
         assert f"/blog/{slug}/" not in blog_index
         assert f"https://gangaka.com/blog/{slug}/" not in sitemap
         assert not (out / "blog" / slug / "index.html").is_file()
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): dock UGREEN, cargador UGREEN y caja SSD.
-    for slug in ("ugreen-steam-deck-dock-6-en-1",
-                 "ugreen-cargador-65w-gan",
-                 "ugreen-caja-ssd-m2-20gbps"):
+    # descendente): TV Box, Band y dock UGREEN.
+    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
+                 "ugreen-steam-deck-dock-6-en-1"):
         assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
 
@@ -166,11 +165,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 51  # 22 base + 12 posts + 13 fichas fitness + 4 ronda 3
-    assert summary["posts"] == 12
-    assert summary["drafts"] == 5  # 4 de la ronda 3 + 1 listicle fitness
+    assert summary["pages"] == 55  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3
+    assert summary["posts"] == 16
+    assert summary["drafts"] == 1  # solo el listicle fitness sigue en borrador
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 51
+    assert sitemap.count("<url>") == 55
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -244,11 +243,11 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "/blog/sony-wh-1000xm5/" not in ficha_sony
     home = read(out, "index.html")
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): dock UGREEN, cargador UGREEN y caja SSD. Thor Max
-    # queda fuera del top 3 pero sí está en el índice del blog.
+    # descendente): TV Box, Band y dock UGREEN. Thor Max queda fuera
+    # del top 3 pero sí está en el índice del blog.
+    assert "/blog/xiaomi-tv-box-s-3rd-gen/" in home
+    assert "/blog/xiaomi-smart-band-9-active/" in home
     assert "/blog/ugreen-steam-deck-dock-6-en-1/" in home
-    assert "/blog/ugreen-cargador-65w-gan/" in home
-    assert "/blog/ugreen-caja-ssd-m2-20gbps/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index
@@ -355,10 +354,10 @@ def test_borrador_listicle_fitness_frontmatter_y_foto():
     assert "no publican precio de lista" in body
 
 
-# --- Borradores nuevos (ronda 3) ---
+# --- Posts ronda 3 (publicados 1 dic 2026) ---
 
 
-def test_borradores_nuevos_frontmatter_foto_y_producto_con_link():
+def test_posts_ronda3_frontmatter_foto_y_producto_con_link():
     by_id = {p["id"]: p for p in load("products.json")}
     for slug in NEW_DRAFTS:
         fm, body = B.parse_post_file(DATA / "posts" / f"{slug}.md")
@@ -367,7 +366,7 @@ def test_borradores_nuevos_frontmatter_foto_y_producto_con_link():
         assert fm["updated"] == "2026-12-01"
         assert fm["type"] == "product"
         assert fm["product_id"] == slug
-        assert fm["draft"] == "true"
+        assert "draft" not in fm  # publicado: sin línea draft
         assert fm["image"] == f"{slug}.jpg"
         assert fm["image_alt"]
         assert fm["image_credit"]
