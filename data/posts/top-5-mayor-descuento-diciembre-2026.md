@@ -1,0 +1,47 @@
+---
+slug: top-5-mayor-descuento-diciembre-2026
+title: "Top 5 ofertas con mayor descuento (diciembre 2026)"
+description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados el 1 de diciembre de 2026 y link de compra activo."
+date: 2026-12-01
+updated: 2026-12-01
+type: listicle
+draft: true
+---
+
+Criterio: los 5 productos con mayor descuento sobre el precio de lista publicado en la tienda. Precios verificados en vivo el 1 de diciembre de 2026. Solo entran productos con link de compra activo: sin link, no hay puesto. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
+
+## 1. Huawei FreeClip 2 — 42% OFF
+
+$2,299 MXN (lista $3,999 MXN, color blanco; negro $2,499 MXN, azul $2,399 MXN). Precio efectivo $2,284 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Huawei, Tienda oficial, Mercado Líder Platinum, 4.9/5 (1,674 opiniones), envío gratis. Bluetooth 6, batería de 38 h.
+
+[Ficha y compra](/producto/huawei-freeclip-2/)
+
+## 2. Huawei FreeClip (1ª gen) — 35% OFF
+
+$1,925 MXN (lista $2,999 MXN). Precio efectivo $1,910 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), más de 5,000 vendidos, MÁS VENDIDO, envío gratis. Modelo T0017, Bluetooth 5.3, IP54. Ojo: no es la tienda oficial Huawei (la 1ª gen no aparece en la tienda Huawei; ahí solo están FreeClip 2 y 2S).
+
+[Ficha y compra](/producto/huawei-freeclip/)
+
+## 3. Mario Kart World (Switch 2) — 29% OFF
+
+$1,499 MXN (lista $2,120 MXN). Precio efectivo $1,484 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Slang, Tienda oficial de Mercado Libre, 4.9/5 (883 opiniones), envío gratis, más vendido. Ojo: carátula en japonés, región USA; no es la tienda oficial Nintendo.
+
+[Ficha y compra](/producto/mario-kart-world-switch-2/)
+
+## 4. Nintendo Switch 2 — 21% OFF
+
+$10,999 MXN (lista $13,999 MXN). Precio efectivo $10,984 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Tienda oficial Nintendo, Mercado Líder Platinum, 4.9/5 (3,980 opiniones), envío gratis. Ojo: la ficha indica región de comercialización japonesa.
+
+[Ficha y compra](/producto/nintendo-switch-2/)
+
+## 5. AYN Thor Max — 5% OFF en ficha
+
+MX$10,616.98 (antes MX$11,175.77). Precio final aproximado con envío: entre MX$9,156.64 y MX$10,876.64 — en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones); el mínimo del rango es el total verificado en checkout el 1 de diciembre con el código MXBF18 (−MX$1,700) + Perks (−MX$20), el máximo es sin cupón. Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), más de 10,000 vendidos. Variante Max 16+512GB negra (lista oficial $479 USD).
+
+[Ficha y compra](/producto/ayn-thor-max/)
+
+## Mención: AYN Thor Base 8+128 — 5% OFF en ficha
+
+MX$7,372.90 (antes MX$7,760.95). Precio final aproximado con envío: entre MX$6,612.56 y MX$7,632.56. Empata en descuento con el Max, pero queda fuera del top 5 porque su ahorro absoluto es menor (MX$388.05 frente a MX$558.79 del Max).
+
+[Ficha y compra](/producto/ayn-thor-base/)
