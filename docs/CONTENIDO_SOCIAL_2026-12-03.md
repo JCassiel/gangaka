@@ -1782,6 +1782,104 @@ Tax.
 
 ---
 
+### A39. HAYLOU Watch 4S GPS — vie 15 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$808.32,
+lista MX$1,546.79, 48% OFF; checkout verificado MX$629.94
+(cupón PJ1B7FVZ044J −MX$118 + Coins −MX$40.38 + Perks −MX$20,
+sin Tax). Vendedor: Haylou Official Store, 96.9% positivas.
+4.8/5 (1,557 reseñas verificadas), +5,000 vendidos. Pantalla
+AMOLED 1.43", GPS, monitor de salud. Envío gratis (12–23 dic).
+Link de referido: https://s.click.aliexpress.com/e/_mspEBXV
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón PJ1B7FVZ044J venció. Esta pieza va el
+15 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> GPS y pantalla AMOLED por menos de $650 en checkout verificado.
+>
+> El HAYLOU Watch 4S GPS está en MX$808.32 en ficha (48% OFF sobre MX$1,546.79), en la tienda oficial de HAYLOU en AliExpress. En checkout verificado queda en MX$629.94 con cupón, monedas y Perks. Pantalla AMOLED de 1.43", GPS y monitor de salud.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Smartwatch con GPS o sin GPS para salir a correr?
+
+**Hashtags IG:** #Gangaka #OfertasTech #HAYLOU #Smartwatch #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> HAYLOU Watch 4S GPS: MX$808.32 en ficha, MX$629.94 en checkout verificado (48% OFF). AMOLED 1.43" y GPS. https://s.click.aliexpress.com/e/_mspEBXV
+
+**Facebook (texto exacto propuesto):**
+
+> Un smartwatch con GPS por menos de $650 en checkout verificado: HAYLOU Watch 4S GPS en MX$808.32 (48% OFF sobre MX$1,546.79). Vendedor: Haylou Official Store, 96.9% positivas, 4.8/5 con 1,557 reseñas verificadas, +5,000 vendidos. En checkout verificado queda en MX$629.94 (cupón PJ1B7FVZ044J + Coins + Perks, sin Tax). Pantalla AMOLED de 1.43", GPS y monitor de salud. Envío gratis (12–23 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mspEBXV
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch negro con pantalla encendida en la muñeca de alguien corriendo al aire libre.
+
+---
+
+### A40. UGREEN Uno USB C Hub 6-en-1 — sáb 16 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$463.17,
+lista MX$856.76, 46% OFF; checkout verificado MX$343.08
+(descuento del vendedor −MX$20.09 + cupón MXBF15 −MX$80 +
+Perks −MX$20, sin Tax). Vendedor: Ugreen Official Store, 98.6%
+positivas. 4.9/5 (1,272 reseñas verificadas), +5,000 vendidos.
+Variante verificada: 6-en-1 10Gbps (4K60Hz, PD100W) — la variante
+por defecto del anuncio es la 5-en-1 5Gbps, más barata (MX$434.21
+en ficha); hay que elegir 6-en-1 10Gbps. Envío gratis (18–29 dic).
+Link de referido: https://s.click.aliexpress.com/e/_mOLoQF1
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón MXBF15 venció. Esta pieza va el
+16 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Un solo puerto USB-C para todo: monitor 4K, carga de 100 W y 10 Gbps.
+>
+> El UGREEN Uno USB C Hub 6-en-1 está en MX$463.17 en ficha (46% OFF sobre MX$856.76), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$343.08 con descuento del vendedor, cupón y Perks. Video 4K a 60 Hz, carga PD de 100 W y transferencias a 10 Gbps.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y elige la variante 6-en-1 10Gbps: la que el anuncio muestra por defecto es la 5-en-1 5Gbps.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Tu laptop ya se quedó sin puertos?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #USBCHub #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Uno Hub 6-en-1: MX$463.17 en ficha, MX$343.08 en checkout verificado (46% OFF). 4K60Hz, PD100W, 10Gbps. https://s.click.aliexpress.com/e/_mOLoQF1
+
+**Facebook (texto exacto propuesto):**
+
+> Un hub USB-C 6-en-1 por menos de $350 en checkout verificado: UGREEN Uno USB C Hub 6-en-1 en MX$463.17 (46% OFF sobre MX$856.76). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 con 1,272 reseñas verificadas, +5,000 vendidos. En checkout verificado queda en MX$343.08 (descuento del vendedor + MXBF15 + Perks, sin Tax). Video 4K a 60 Hz, carga PD de 100 W y transferencias a 10 Gbps. Envío gratis (18–29 dic).
+>
+> Ojo con la variante: la verificada es la 6-en-1 10Gbps; la que el anuncio muestra por defecto es la 5-en-1 5Gbps (MX$434.21 en ficha), más barata pero sin 10 Gbps.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mOLoQF1
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** hub USB-C conectado a una laptop con monitor externo en un escritorio ordenado.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1799,10 +1897,11 @@ Tax.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
       para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
       3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
-      para A34–A36, 13 ene para A37 y 14 ene para A38).
+      para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39
+      y 16 ene para A40).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A38,
+      con un máximo de una por día; si prefiere otras fechas para A9–A40,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
