@@ -1190,5 +1190,13 @@
     "product_id": "xiaomi-robot-vacuum-e5",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 279,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "skullcandy-smokin-buds-xt",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

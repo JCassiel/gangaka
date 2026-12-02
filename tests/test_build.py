@@ -192,7 +192,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     by_id = {p["id"]: p for p in load("products.json")}
     assert by_id["msi-claw-8-ai-plus-nueva"]["price"]["amount"] == 18904
     assert by_id["rog-xbox-ally-x20-2026"]["price"]["amount"] == 26999
-    assert by_id["skullcandy-smokin-buds-xt"]["price"]["amount"] == 559
+    assert by_id["skullcandy-smokin-buds-xt"]["price"]["amount"] == 279
     assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
     assert by_id["nintendo-switch-2"]["price"]["amount"] == 10999
     assert by_id["ayn-thor-base"]["price"]["amount"] == 7372.9
@@ -702,7 +702,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 149
+    assert len(history) == 150
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
