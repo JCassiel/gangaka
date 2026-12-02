@@ -1,0 +1,37 @@
+---
+slug: guia-elegir-power-bank
+date: 2026-12-02
+updated: 2026-12-02
+type: listicle
+title: "Cómo elegir un power bank: capacidad, potencia y lo que de verdad importa"
+description: "20000 mAh, 100W, 130W, 165W: qué significan esos números y cuál power bank conviene según lo que cargas, con precios reales verificados."
+draft: true
+---
+
+Un power bank se compra para un momento muy concreto: el teléfono en 8%, sin enchufe cerca, y todavía falta medio día. Pero entre 20000 mAh, 100W, 130W y pantallas TFT, las fichas parecen escritas en otro idioma. Esta guía traduce esos números con los tres power banks de 20000 mAh (o más) con precio verificado en Gangaka.
+
+## 1. La capacidad: cuántas cargas te da de verdad
+
+Los tres modelos de esta guía rondan los 20000 mAh: el [UGREEN Nexode 130W 20000mAh](/producto/ugreen-nexode-130w-20000mah/) y el [Vention Power Bank 100W 20000mAh](/producto/vention-power-bank-100w/), más el [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/) para quien quiere más reserva. Un power bank de 20000 mAh carga un teléfono típico unas 3 o 4 veces completas (nunca las 5 o 6 que sugiere la aritmética, porque parte de la energía se pierde en la conversión y el calor). Si solo necesitas sobrevivir el día, 20000 mAh sobra. Si viajas o cargas dos dispositivos, el de 25000 mAh te da ese colchón extra.
+
+## 2. La potencia: qué puedes cargar y a qué velocidad
+
+Aquí está la diferencia que más se nota en el uso diario. Un cargador de 20W carga un teléfono; uno de 100W o más carga también una laptop. El Vention de 100W está en MX$1,126.14 en ficha y MX$893.64 en checkout verificado, y ya alcanza para una laptop ligera. El Nexode de 130W está en MX$1,355.15 en ficha y MX$1,114.97 en checkout verificado: más potencia para laptops exigentes y carga más rápida. Y el Nexode de 165W está en MX$1,497.64 en ficha y MX$1,237.46 en checkout verificado, con 25000 mAh: el más capaz de los tres, para quien carga laptop y teléfono a la vez.
+
+La regla práctica: si solo cargas el teléfono, no pagues por 130W. Si cargas laptop, busca 100W como mínimo.
+
+## 3. Los detalles que se agradecen después
+
+El Vention trae cable USB-C desmontable y pantalla TFT que muestra el estado de la carga: útil cuando quieres saber cuánta batería queda sin adivinar con cuatro LEDs. Los UGREEN no presumen pantalla en la ficha verificada, pero traen la reputación de la marca: el Nexode 130W tiene 4.9/5 (266 reseñas) y más de 1,000 vendidos, y el Nexode 165W tiene 4.8/5 (687 reseñas) y más de 2,000 vendidos, ambos en la tienda oficial de UGREEN.
+
+## 4. Las reseñas: el Vention es más barato, con menos evidencia
+
+El Vention es el más barato en checkout (MX$893.64 contra MX$1,114.97 del Nexode 130W), pero tiene 4.5/5 con solo 26 reseñas y 209 vendidos: una base delgada. Puede ser una ganga o puede ser un producto que todavía no ha demostrado nada. El Nexode 130W cuesta MX$221.33 más en checkout y trae 266 reseñas con 4.9/5. Esa diferencia es, en la práctica, lo que pagas por la evidencia.
+
+## La recomendación corta
+
+Solo teléfono y presupuesto ajustado: el Vention 100W, sabiendo que sus reseñas son pocas. Laptop y teléfono: el Nexode 130W, el equilibrio de esta lista. Laptop exigente o viajes largos: el Nexode 165W de 25000 mAh. Los tres tienen envío gratis y se venden en sus tiendas oficiales. Y recuerda: en AliExpress el precio final varía por cuenta y cupones; la ficha es el techo y el checkout verificado es lo que se pagó en la verificación.
+
+Precios verificados en vivo el 2 de diciembre de 2026. Son precios de Cyber Monday, que termina el 3 de diciembre a las 19:59 CT.
+
+<!-- REVISAR: precios verificados 2 dic 2026 (Cyber Monday termina 3 dic 19:59 CT); re-verificar precios y stock antes de publicar -->
