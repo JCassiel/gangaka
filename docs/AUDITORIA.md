@@ -41,5 +41,11 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
 - 1 dic 2026 — Tag Amazon MX cambiado a gangaka-20 (creado en Associates
   y verificado con el comprobador de Amazon; gangaka.com registrado como
   sitio web en la cuenta). El tag recomendalia-20 queda sin uso.
-- Pendiente: despliegue en Cloudflare Pages + verificación de Amazon US
-  + v2 visual de Gemini Neon (tarea en curso).
+- 1 dic 2026 — V2 visual ENTREGADA por Gemini Neon (chat
+  https://gemini.google.com/app/9d256ad90a2d75ad): 4 archivos (main.css,
+  index.html, niche.html, product.html); build.py intacto, sin precios ni
+  links inventados. Las descargas NO llegaron al VM (captura fallida dos
+  veces; el PDF del chat tiene líneas cortadas y no es recuperable).
+  Pendiente: Cassiel envía los 4 archivos desde Descargas de su Mac.
+- Pendiente: verificar v2 token por token, aplicar, desplegar en
+  Cloudflare Pages + verificación de Amazon US.
