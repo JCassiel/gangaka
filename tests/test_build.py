@@ -563,7 +563,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 96
+    assert len(history) == 99  # +3 observaciones re-verificación UGREEN 2 dic
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
