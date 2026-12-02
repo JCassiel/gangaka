@@ -1,4 +1,4 @@
-# Contenido social — tanda 3 dic 2026 (Gangaka: 13 spotlights)
+# Contenido social — tanda 3 dic 2026 (Gangaka: 18 spotlights)
 
 **Borrador, 2 dic 2026. NADA de esto está publicado ni programado.**
 Todo texto aquí requiere la aprobación de Cassiel al texto exacto antes de
@@ -51,6 +51,12 @@ para los 3 productos nuevos de la ronda 4, el vie 18, sáb 19 y dom 20 dic,
 los primeros días libres después del 17 dic. No chocan con las piezas de
 Gangaka hasta el 17 dic ni con las alertas de TrabajaIA (10, 13 y 15 dic).
 
+**Añadido 2 dic (ronda 3 del turno nocturno):** 5 spotlights más (A14–A18)
+para los 5 productos nuevos de la ronda 5, el lun 21, mar 22, mié 23, jue
+24 y vie 25 dic, los primeros días libres después del 20 dic. No chocan
+con las piezas de Gangaka hasta el 20 dic ni con las alertas de TrabajaIA
+(10, 13 y 15 dic).
+
 | Día | Marca | Red | Pieza |
 |-----|-------|-----|-------|
 | Jue 3 dic | Gangaka | IG / X / FB | Spotlight 1: dock UGREEN 9-en-1 |
@@ -66,6 +72,11 @@ Gangaka hasta el 17 dic ni con las alertas de TrabajaIA (10, 13 y 15 dic).
 | Vie 18 dic | Gangaka | IG / X / FB | Spotlight 11: Baseus Bowie MH1 |
 | Sáb 19 dic | Gangaka | IG / X / FB | Spotlight 12: Ninja Pro 4 en 1 freidora 5 qt |
 | Dom 20 dic | Gangaka | IG / X / FB | Spotlight 13: Magcubic HY320PRO |
+| Lun 21 dic | Gangaka | IG / X / FB | Spotlight 14: Anker Soundcore Space One |
+| Mar 22 dic | Gangaka | IG / X / FB | Spotlight 15: Ninja Professional Plus BN701LAA |
+| Mié 23 dic | Gangaka | IG / X / FB | Spotlight 16: Baseus EP10 Pro ANC |
+| Jue 24 dic | Gangaka | IG / X / FB | Spotlight 17: HAYLOU Flowbuds N55 |
+| Vie 25 dic | Gangaka | IG / X / FB | Spotlight 18: HAYLOU S40 ANC |
 
 ---
 
@@ -584,6 +595,224 @@ https://meli.la/1s4YByF
 **Imagen sugerida (Pexels):** proyector encendido en una sala oscura,
 con la imagen proyectada en la pared.
 
+### A14. Anker Soundcore Space One — lun 21 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $969.04, lista
+$2,299, 57% OFF. Vendedor: Soundcore, Tienda oficial, Mercado Líder
+Platinum, 4.8/5 (5,888 opiniones), +10,000 vendidos. Envío gratis
+(FULL). Bluetooth 5.3, Hi-Res, 40 h con ANC, color negro. Ningún cupón
+aplicable a una sola unidad (los cupones de Ankerdirectmx exigen compra
+mínima de $1,270). Link de referido: https://meli.la/17TQHiS
+
+**Instagram — caption:**
+
+> Cancelación de ruido sin pagar precio de gama alta.
+>
+> Los audífonos Anker Soundcore Space One (Bluetooth 5.3, Hi-Res, 40 h con ANC) están en $969.04, 57% OFF sobre $2,299, en la tienda oficial de Soundcore en Mercado Libre (4.8/5, 5,888 opiniones, +10,000 vendidos). Envío gratis (FULL). Color negro.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Música, trabajo o silencio?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Soundcore #Audifonos #MercadoLibre
+
+**X (texto exacto propuesto, ~182 caracteres + enlace):**
+
+> Anker Soundcore Space One, over-ear con ANC y 40 h de batería: $969.04 (57% OFF, antes $2,299), tienda oficial Soundcore en Mercado Libre, 4.8/5, +10,000 vendidos, envío gratis FULL. https://meli.la/17TQHiS
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos con cancelación de ruido por menos de $1,000: Anker Soundcore Space One, Bluetooth 5.3, Hi-Res y 40 h con ANC, en $969.04 (57% OFF sobre $2,299). Vendedor: Soundcore, Tienda oficial en Mercado Libre, 4.8/5 con 5,888 opiniones y +10,000 vendidos. Envío gratis (FULL). Color negro.
+>
+> https://meli.la/17TQHiS
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos over-ear negros sobre un
+escritorio junto a una laptop.
+
+### A15. Ninja Professional Plus BN701LAA — mar 22 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $1,562, lista
+$2,499.99, 37% OFF. Vendedor: Ninja, Tienda oficial, Mercado Líder
+Platinum, 4.9/5 (13,583 opiniones), +50,000 vendidos, MÁS VENDIDO.
+Envío gratis (FULL). 1,400 W, jarra de 2.1 L, Auto-iQ. El $1,546.38
+que aparece en la ficha es precio mayorista por llevar 2 o más
+unidades, no un cupón. Link de referido: https://meli.la/1RhJBzY
+
+**Instagram — caption:**
+
+> Licuadora seria para smoothies de todos los días.
+>
+> La Ninja Professional Plus BN701LAA (1,400 W, jarra de 2.1 L, Auto-iQ) está en $1,562, 37% OFF sobre $2,499.99, en la tienda oficial de Ninja en Mercado Libre (4.9/5, 13,583 opiniones, +50,000 vendidos, MÁS VENDIDO). Envío gratis (FULL).
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Qué licúas primero?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Ninja #Licuadora #MercadoLibre
+
+**X (texto exacto propuesto, ~199 caracteres + enlace):**
+
+> Ninja Professional Plus BN701LAA, licuadora 1,400 W con jarra de 2.1 L y Auto-iQ: $1,562 (37% OFF, antes $2,499.99), tienda oficial Ninja en Mercado Libre, 4.9/5, +50,000 vendidos, envío gratis FULL. https://meli.la/1RhJBzY
+
+**Facebook (texto exacto propuesto):**
+
+> La licuadora más vendida de Ninja, en oferta: Ninja Professional Plus BN701LAA, 1,400 W, jarra de 2.1 L y Auto-iQ, en $1,562 (37% OFF sobre $2,499.99). Vendedor: Ninja, Tienda oficial en Mercado Libre, 4.9/5 con 13,583 opiniones y +50,000 vendidos, MÁS VENDIDO. Envío gratis (FULL).
+>
+> Ojo: el $1,546.38 que aparece en la ficha es precio mayorista por llevar 2 o más unidades, no un cupón.
+>
+> https://meli.la/1RhJBzY
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** licuadora con frutas en una cocina
+luminosa.
+
+### A16. Baseus EP10 Pro ANC — mié 23 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$455.92,
+lista MX$803.33, 43% OFF. Precio final aproximado MX$355.92–455.92:
+MX$355.92 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+, vigente
+hasta 3 dic 19:59 CT) y Perks (−MX$20), verificado en checkout.
+Vendedor: BASEUS Co.,Ltd. Store, 97.3% positivas, 4.8/5 (4,961
+reseñas), +10,000 vendidos. Envío gratis (entrega 18–29 dic). Link de
+referido: https://s.click.aliexpress.com/e/_c4o4xPxR
+
+**Aviso de fecha:** el precio es de Cyber Monday y el cupón MXBF15
+vence el **3 dic a las 19:59 CT**. Esta pieza va el 23 dic: hay que
+re-verificar el precio antes de publicar y quitar toda mención al cupón
+si ya no aplica. El precio de ficha puede haber cambiado tras Cyber
+Monday.
+
+**Instagram — caption:**
+
+> ANC y Bluetooth 6.0 por menos de lo que crees.
+>
+> Los audífonos Baseus EP10 Pro ANC están en MX$455.92, 43% OFF sobre MX$803.33, en la tienda BASEUS Co.,Ltd. Store en AliExpress (4.8/5, 4,961 reseñas, +10,000 vendidos). Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$355.92, pero ese cupón vence el 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿In-ear con ANC para el día a día?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Baseus #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~190 caracteres + enlace):**
+
+> Baseus EP10 Pro ANC, audífonos Bluetooth 6.0 con ANC: MX$455.92 (43% OFF, antes MX$803.33), tienda BASEUS en AliExpress, 4.8/5, +10,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_c4o4xPxR
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos in-ear con ANC por menos de MX$500: Baseus EP10 Pro ANC, Bluetooth 6.0, en MX$455.92 (43% OFF sobre MX$803.33). Vendedor: BASEUS Co.,Ltd. Store en AliExpress, 4.8/5 con 4,961 reseñas y +10,000 vendidos. Envío gratis.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$355.92, pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica.
+>
+> https://s.click.aliexpress.com/e/_c4o4xPxR
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos in-ear negros sobre fondo
+claro.
+
+### A17. HAYLOU Flowbuds N55 — jue 24 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$480.91,
+lista MX$1,034.54, 53% OFF. Precio final aproximado MX$380.91–480.91:
+MX$380.91 con el cupón MXBF15 (−MX$80) y Perks (−MX$20), verificado
+en checkout; con monedas de AliExpress puede bajar a MX$356.80. Los
+cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). Vendedor:
+Haylou Official Store, 96.9% positivas, 4.7/5 (1,323 reseñas), +5,000
+vendidos. ANC 54 dB, LDAC. Envío gratis (entrega 10–19 dic). Link de
+referido: https://s.click.aliexpress.com/e/_c4c1Mb25
+
+**Aviso de fecha:** el precio es de Cyber Monday y el cupón MXBF15
+vence el **3 dic a las 19:59 CT**. Esta pieza va el 24 dic: hay que
+re-verificar el precio antes de publicar y quitar toda mención al cupón
+si ya no aplica. El precio de ficha puede haber cambiado tras Cyber
+Monday.
+
+**Instagram — caption:**
+
+> ANC de 54 dB y LDAC en unos in-ear.
+>
+> Los HAYLOU Flowbuds N55 están en MX$480.91, 53% OFF sobre MX$1,034.54, en la tienda oficial de Haylou en AliExpress (4.7/5, 1,323 reseñas, +5,000 vendidos). Envío gratis. ANC de 54 dB y LDAC.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$380.91, pero ese cupón vence el 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Para entrenar o para el transporte?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Haylou #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~198 caracteres + enlace):**
+
+> HAYLOU Flowbuds N55, in-ear con ANC de 54 dB y LDAC: MX$480.91 (53% OFF, antes MX$1,034.54), tienda oficial Haylou en AliExpress, 4.7/5, +5,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_c4c1Mb25
+
+**Facebook (texto exacto propuesto):**
+
+> In-ear con ANC de 54 dB y LDAC por menos de MX$500: HAYLOU Flowbuds N55 en MX$480.91 (53% OFF sobre MX$1,034.54). Vendedor: Haylou Official Store en AliExpress, 4.7/5 con 1,323 reseñas y +5,000 vendidos. Envío gratis.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$380.91 (con monedas, MX$356.80), pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
+>
+> https://s.click.aliexpress.com/e/_c4c1Mb25
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos in-ear con estuche de carga
+sobre una mesa.
+
+### A18. HAYLOU S40 ANC — vie 25 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$782.84,
+lista MX$1,769.77, 55% OFF. Precio final aproximado MX$644.84–782.84:
+MX$644.84 con cupones (−MX$118) y Perks (−MX$20), verificado en
+checkout; con monedas de AliExpress puede bajar a MX$605.67. Los
+cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). Vendedor:
+Haylou Official Store, 96.9% positivas, 4.8/5 (233 reseñas), +1,000
+vendidos. 90 h de batería (ANC apagado), LDAC, ANC 50 dB. El micrófono
+desmontable no quedó confirmado en la ficha. Link de referido:
+https://s.click.aliexpress.com/e/_c3M9rFwl
+
+**Aviso de fecha:** el precio es de Cyber Monday y los cupones
+verificados vencen con la promo del **3 dic a las 19:59 CT**. Esta
+pieza va el 25 dic: hay que re-verificar el precio antes de publicar y
+quitar toda mención a los cupones si ya no aplican. El precio de ficha
+puede haber cambiado tras Cyber Monday.
+
+**Instagram — caption:**
+
+> 90 horas de batería y ANC por menos de MX$800.
+>
+> Los HAYLOU S40 ANC (90 h con ANC apagado, LDAC, ANC de 50 dB) están en MX$782.84, 55% OFF sobre MX$1,769.77, en la tienda oficial de Haylou en AliExpress (4.8/5, 233 reseñas, +1,000 vendidos). Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con cupones y Perks quedaba en MX$644.84, pero esos cupones vencen con la promo del 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Over-ear para trabajar o para viajar?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Haylou #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~198 caracteres + enlace):**
+
+> HAYLOU S40 ANC, over-ear con 90 h de batería y LDAC: MX$782.84 (55% OFF, antes MX$1,769.77), tienda oficial Haylou en AliExpress, 4.8/5, +1,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_c3M9rFwl
+
+**Facebook (texto exacto propuesto):**
+
+> Over-ear con 90 horas de batería por menos de MX$800: HAYLOU S40 ANC, LDAC y ANC de 50 dB, en MX$782.84 (55% OFF sobre MX$1,769.77). Vendedor: Haylou Official Store en AliExpress, 4.8/5 con 233 reseñas y +1,000 vendidos. Envío gratis.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con cupones (−MX$118) y Perks quedaba en MX$644.84 (con monedas, MX$605.67), pero esos cupones vencen con la promo del 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
+>
+> https://s.click.aliexpress.com/e/_c3M9rFwl
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos over-ear sobre un escritorio
+junto a una laptop.
+
 ---
 
 ## Checklist antes de publicar (cada pieza)
@@ -601,9 +830,9 @@ con la imagen proyectada en la pared.
 
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
-      para A11–A13). Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
+      para A11–A13 y 21–25 dic para A14–A18). Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A13,
+      con un máximo de una por día; si prefiere otras fechas para A9–A18,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
@@ -621,5 +850,6 @@ con la imagen proyectada en la pared.
   ninguno de sus 3 spotlights Gangaka: caja SSD UGREEN 2 dic, Mountup
   MC8014B 11 dic, hervidor SIGNA 14 dic).
 - `~/workspace/gangaka/data/products.json` (precios, descuentos, tiendas,
-  reseñas y enlaces de referido de los 13 productos; los 10 primeros
-  verificados en vivo 1 dic 2026 y los 3 nuevos de la ronda 4 el 2 dic 2026).
+  reseñas y enlaces de referido de los 18 productos; los 10 primeros
+  verificados en vivo 1 dic 2026 y los 3 nuevos de la ronda 4 y los 5
+  nuevos de la ronda 5 el 2 dic 2026).
