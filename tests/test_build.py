@@ -851,7 +851,8 @@ def test_pagina_404_real(tmp_path):
 
 def test_medicion_clics_salientes(tmp_path):
     """P0-3: los botones de compra llevan data-click-*; main.js envía el
-    beacon a /api/clicks; la Function se copia a la salida del build."""
+    beacon a /api/clicks; el _worker.js (Advanced Mode) va a la raíz de
+    la salida del build (functions/ NO se compila en Direct Upload)."""
     by_id = {p["id"]: p for p in load("products.json")}
     stores_by_id = {s["id"]: s for s in load("stores.json")}
     html_buy = B.buy_html(by_id["nintendo-switch-2"], stores_by_id)
@@ -860,9 +861,13 @@ def test_medicion_clics_salientes(tmp_path):
     assert 'rel="sponsored nofollow"' in html_buy
     out = tmp_path / "site"
     B.build_site(out)
-    fn = out / "functions" / "api" / "clicks.js"
-    assert fn.is_file()
-    assert "onRequestPost" in fn.read_text(encoding="utf-8")
+    worker = out / "_worker.js"
+    assert worker.is_file()
+    worker_text = worker.read_text(encoding="utf-8")
+    assert "/api/clicks" in worker_text
+    assert "env.ASSETS.fetch" in worker_text
+    assert "outgoing_click" in worker_text
+    assert not (out / "functions").exists()
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "/api/clicks" in js
     assert "sendBeacon" in js

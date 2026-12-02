@@ -49,8 +49,11 @@ PRODUCT_IMAGE_HEIGHT = 900
 # src/assets/blog/, se copian a /blog-img/. Para Google Discover la
 # imagen debe medir al menos 1200 px de ancho.
 BLOG_IMAGES_DIR = ASSETS_DIR / "blog"
-# Pages Functions (P0-3): el colector de clics salientes /api/clicks.
-FUNCTIONS_DIR = ROOT_DIR / "functions"
+# Pages Advanced Mode (P0-3): el colector de clics salientes /api/clicks.
+# Un directorio functions/ NO se compila en Direct Upload (se serviría
+# como archivo estático); en cambio, un _worker.js autocontenido en la
+# raíz de la salida sí se despliega como Worker del proyecto.
+WORKER_FILE = SRC_DIR / "worker" / "_worker.js"
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -1619,11 +1622,11 @@ def build_site(out_dir: Path) -> dict:
         # Activos estáticos
         shutil.copyfile(STYLES_FILE, tmp / "main.css")
         shutil.copyfile(JS_FILE, tmp / "main.js")
-        # Pages Functions (P0-3): el colector /api/clicks vive en
-        # functions/ y se copia tal cual a la salida del build.
-        if FUNCTIONS_DIR.is_dir():
-            shutil.copytree(FUNCTIONS_DIR, tmp / "functions",
-                            dirs_exist_ok=True)
+        # Pages Advanced Mode (P0-3): _worker.js autocontenido en la
+        # raíz de la salida; atiende POST /api/clicks y pasa el resto
+        # a los activos estáticos (env.ASSETS.fetch).
+        if WORKER_FILE.is_file():
+            shutil.copyfile(WORKER_FILE, tmp / "_worker.js")
         if FAVICON_FILE.exists():
             shutil.copyfile(FAVICON_FILE, tmp / "favicon.svg")
         if OG_IMAGE_FILE.exists():

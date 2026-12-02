@@ -16,10 +16,21 @@ Amazon") envía un beacon `POST /api/clicks` con:
   en `scripts/build.py`); `src/templates/main.js` (`initClickTracking`)
   hace el envío con `navigator.sendBeacon` (o `fetch` con `keepalive`).
 
-## Dónde se ve
+## Cómo funciona el servidor
 
-El colector es una Cloudflare Pages Function: `functions/api/clicks.js`.
-Hoy responde 204 y escribe el evento en los **logs de la Function**
+El colector es un Worker de Cloudflare Pages en modo avanzado:
+`src/worker/_worker.js` (autocontenido, sin imports), copiado por el
+build a la raíz de la salida como `_worker.js`. Atiende `POST /api/clicks`
+(responde 204) y pasa todo lo demás a los activos estáticos con
+`env.ASSETS.fetch()`.
+
+**Por qué no `functions/`:** en Direct Upload, un directorio `functions/`
+NO se compila — se sirve como archivo estático (verificado el 2 dic 2026:
+`GET /functions/api/clicks.js` devolvía el código fuente y
+`POST /api/clicks` daba 405). Solo Wrangler compila `functions/`; el
+`_worker.js` en raíz sí lo acepta la API de despliegue directo.
+
+Hoy el Worker responde 204 y escribe el evento en los **logs del Worker**
 (Cloudflare dashboard → Workers & Pages → `gangaka` → Logs), en formato
 JSON con `event: "outgoing_click"`.
 
@@ -28,7 +39,7 @@ JSON con `event: "outgoing_click"`.
 Para ver conteos por producto/tienda/día en un panel hay que agregar un
 binding **KV** al proyecto `gangaka` desde el dashboard de Cloudflare
 (Workers & Pages → Settings → Functions → KV namespace bindings) y
-hacer que la Function incremente un contador por clave
+hacer que el Worker incremente un contador por clave
 `clics:<fecha>:<product_id>:<store>`. Sin ese paso, la medición existe
 pero solo se consulta en los logs. No se inventó ningún contador: hasta
 que el KV exista, no hay cifras de clics que reportar.
