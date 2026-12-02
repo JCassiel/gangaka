@@ -530,11 +530,14 @@ ingresos por referidos > $0 y con tendencia.
    de Keepa para verificar a mano; los veredictos tardan 2–4
    semanas en tener dientes. Se reevalúa cuando haya tráfico o
    ingresos.
-2. **¿Cadencia de contenido y aprobación por lote semanal?**
-   1 post de producto/día (lun–vie) + 1–2 listados/semana,
-   con revisión en bloque los lunes (~30 min). Si prefiere
-   aprobar uno por uno, la cadencia baja a lo que él pueda
-   revisar (2–3 posts/semana).
+2. **¿Cadencia de contenido y aprobación? DECIDIDO 1 dic:
+   trabajo continuo, revisión diaria.** No hay lote semanal de
+   lunes: Manolo trabaja a diario en el sitio (entrada de
+   productos, precios, blog, difusión) usando Gemini y ChatGPT,
+   y el contenido se manda a revisión de Cassiel a diario,
+   cuando esté listo. Nada se publica sin su visto bueno al
+   texto exacto. Cadencia objetivo: 1 post de producto/día
+   (lun–vie) + 1–2 listados/semana.
 3. **¿Cuentas y canales ahora?** Crear Instagram y X de
    Gangaka (@gangaka, verificar disponibilidad), canal de
    WhatsApp + Telegram para alertas, y página de Facebook
