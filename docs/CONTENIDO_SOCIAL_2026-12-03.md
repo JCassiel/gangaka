@@ -1536,6 +1536,149 @@ el precio ANTES de publicar.
 
 ---
 
+### A34. Garmin Vivoactive 6 — dom 10 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $5,039 MXN,
+lista $6,299, 20% OFF. Vendedor: Garmin, tienda oficial,
+MercadoLíder Platinum, +1 M ventas, 4.9/5 (81 opiniones),
++100 vendidos. Envío gratis FULL (llega el viernes). $15
+cashback en Meli Dólar con tarjeta Mercado Pago. Precio
+mayorista $4,988.61 c/u llevando 2 unidades. Link de
+referido: https://meli.la/2sHE4g4
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 10 ene: hay que re-verificar
+el precio ANTES de publicar.
+
+**Instagram — caption:**
+
+> Un Garmin por poco más de $5,000.
+>
+> El Garmin Vivoactive 6 está en $5,039 (20% OFF sobre $6,299), en la tienda oficial de Garmin en Mercado Libre (4.9/5). Envío gratis FULL.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Para entrenar o para el día a día?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Garmin #Smartwatch #MercadoLibre
+
+**X (texto exacto propuesto, ~135 caracteres + enlace):**
+
+> Garmin Vivoactive 6, 20% OFF: $5,039 (antes $6,299), tienda oficial Garmin en ML, 4.9/5, envío gratis FULL. https://meli.la/2sHE4g4
+
+**Facebook (texto exacto propuesto):**
+
+> Un Garmin por poco más de $5,000: Garmin Vivoactive 6 en $5,039 (20% OFF sobre $6,299). Vendedor: Garmin, tienda oficial, MercadoLíder Platinum, +1 M ventas, 4.9/5 con 81 opiniones, +100 vendidos. Envío gratis FULL (llega el viernes). Llevando 2 unidades, $4,988.61 c/u.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT): re-verifica el precio antes de publicar.
+>
+> https://meli.la/2sHE4g4
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch deportivo negro en la muñeca de alguien corriendo.
+
+---
+
+### A35. HONOR Watch X5i — lun 11 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$795.90,
+lista MX$1,075.54, 26% OFF; checkout verificado MX$657.90
+(cupón PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax).
+Vendedor: HONOR Flagship Store, 97.2% positivas, 8,640
+seguidores, 4.6/5 (35 reseñas verificadas), 328 vendidos.
+Variante White. Envío gratis (12–21 dic). Resistencia al
+agua 1ATM (solo salpicaduras), NO IP68. Link de
+referido: https://s.click.aliexpress.com/e/_c2xWQN8Z
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; los cupones MXBF vencieron. Esta pieza va el
+11 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Un smartwatch de marca por menos de $800 en ficha.
+>
+> El HONOR Watch X5i está en MX$795.90 en ficha (26% OFF sobre MX$1,075.54), en la tienda insignia de HONOR en AliExpress. En checkout verificado baja a MX$657.90 con cupón y Perks.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y no lo metas al agua: es 1ATM (solo salpicaduras), no IP68.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Lo usas para entrenar o solo para notificaciones?
+
+**Hashtags IG:** #Gangaka #OfertasTech #HONOR #Smartwatch #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> HONOR Watch X5i: MX$795.90 en ficha, MX$657.90 en checkout verificado (26% OFF). Tienda insignia HONOR. Ojo: 1ATM, no IP68. https://s.click.aliexpress.com/e/_c2xWQN8Z
+
+**Facebook (texto exacto propuesto):**
+
+> Un smartwatch de marca por menos de $800 en ficha: HONOR Watch X5i en MX$795.90 (26% OFF sobre MX$1,075.54). Vendedor: HONOR Flagship Store, 97.2% positivas, 8,640 seguidores, 4.6/5 con 35 reseñas verificadas, 328 vendidos. En checkout verificado baja a MX$657.90 (cupón PJ1B7FVZ044J + Perks, sin Tax). Envío gratis (12–21 dic). Variante White.
+>
+> Ojo: la ficha indica resistencia al agua 1ATM (solo salpicaduras), NO es IP68: no lo sumerjas. Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y los cupones vencieron: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c2xWQN8Z
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch blanco en la muñeca, fondo claro.
+
+---
+
+### A36. Nothing Ear — mar 12 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$2,790.90,
+lista MX$3,987, 30% OFF; checkout verificado MX$1,738.25
+(descuento del vendedor −MX$602.65 + cupón MXBF17 −MX$450,
+sin Tax). Vendedor: Nothing Online Store, 98.3% positivas,
+3,778 seguidores, 4.8/5 (33 reseñas verificadas), 463 vendidos.
+Variante Global Version Black, envío desde China. ANC 45 dB,
+driver 11 mm, Hi-Res 24-bit LDAC/LHDC, hasta 40.5 h. Envío
+gratis (14–22 dic). Link de
+referido: https://s.click.aliexpress.com/e/_c4B172pB
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; los cupones MXBF vencieron. Esta pieza va el
+12 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Audífonos con ANC de verdad por menos de lo que crees.
+>
+> Los Nothing Ear están en MX$2,790.90 en ficha (30% OFF sobre MX$3,987), en la tienda oficial de Nothing en AliExpress. En checkout verificado bajan a MX$1,738.25 con descuento y cupón. ANC 45 dB, Hi-Res, hasta 40.5 h.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Música con cancelación de ruido o solo para llamadas?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Nothing #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> Nothing Ear: MX$2,790.90 en ficha, MX$1,738.25 en checkout verificado (30% OFF). ANC 45 dB, Hi-Res, 40.5 h. https://s.click.aliexpress.com/e/_c4B172pB
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos con cancelación de ruido de verdad: Nothing Ear en MX$2,790.90 en ficha (30% OFF sobre MX$3,987). Vendedor: Nothing Online Store, 98.3% positivas, 3,778 seguidores, 4.8/5 con 33 reseñas verificadas, 463 vendidos. En checkout verificado bajan a MX$1,738.25 (descuento del vendedor + cupón MXBF17, sin Tax). ANC 45 dB, driver 11 mm, Hi-Res 24-bit LDAC/LHDC, hasta 40.5 h. Envío gratis (14–22 dic). Variante Global Version Black.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y los cupones vencieron: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c4B172pB
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos inalámbricos negros sobre una mesa, con el estuche abierto.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1552,10 +1695,11 @@ el precio ANTES de publicar.
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
       para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
-      3–7 ene 2027 para A27–A31 y 8–9 ene para A32–A33).
+      3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33 y 10–12 ene
+      para A34–A36).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A33,
+      con un máximo de una por día; si prefiere otras fechas para A9–A36,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
