@@ -1086,5 +1086,13 @@
     "product_id": "skullcandy-smokin-buds-xt",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2451.34,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "huawei-freeclip-2",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
