@@ -876,6 +876,55 @@ def test_medicion_clics_salientes(tmp_path):
     assert 'data-click-product="nintendo-switch-2"' in ficha
 
 
+def test_buscar_json_indice_estatico(tmp_path):
+    """P0-7: /buscar.json con el catálogo publicable (id, nombre, nicho,
+    categoría, precio, mínimo, fecha, URL)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    index = json.loads((out / "buscar.json").read_text(encoding="utf-8"))
+    assert len(index) == 128
+    ids = {e["id"] for e in index}
+    assert "miyoo-mini-plus" not in ids  # sin link: no publicable
+    assert "nintendo-switch-2" in ids
+    switch = next(e for e in index if e["id"] == "nintendo-switch-2")
+    assert switch["name"] == "Nintendo Switch 2"
+    assert switch["niche"] == "tech"
+    assert switch["category"] == "handhelds"
+    assert switch["price"]["amount"] == 10999
+    assert switch["price"]["currency"] == "MXN"
+    assert switch["min"] == 10999
+    assert switch["source_date"] == "2026-12-01"
+    assert switch["url"] == "/producto/nintendo-switch-2/"
+    assert "Cassiel" not in (out / "buscar.json").read_text(encoding="utf-8")
+
+
+def test_catalogo_busqueda_orden_paginacion(tmp_path):
+    """P0-7: home y nichos con búsqueda, ordenación y paginación; las
+    tarjetas llevan los atributos de datos y las 128 siguen en el DOM
+    (degradado sin JS: lista completa)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    for marker in ('data-product-grid', 'data-filter-bar', 'data-search',
+                   'data-sort', 'data-pagination', 'data-no-results',
+                   'data-filter-categories'):
+        assert marker in home, f"home sin {marker}"
+    assert home.count("sparkline sparkline--card") == 128
+    assert 'data-name="nintendo switch 2"' in home
+    assert 'data-price="10999"' in home
+    assert 'data-ratio="1.0000"' in home
+    assert 'data-date="2026-12-01"' in home
+    tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
+    for marker in ('data-product-grid', 'data-filter-bar', 'data-search',
+                   'data-sort', 'data-pagination', 'data-filter-status'):
+        assert marker in tech, f"/tech/ sin {marker}"
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "PAGE_SIZE = 24" in js
+    assert "normalizeQuery" in js
+    assert "data-search" in js
+    assert "renderPagination" in js
+
+
 # --- Tema fitness (naranja) vs tech (lima) ---
 
 

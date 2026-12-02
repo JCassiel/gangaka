@@ -1,8 +1,11 @@
 // src/templates/main.js
 // 1) Equivalente en moneda local junto a cada precio (zona horaria + idioma,
 //    sin IP, sin backend, sin cookies).
-// 2) Filtros progresivos por categoría y estado de precio en páginas de nicho
-//    (los controles empiezan hidden y solo se muestran cuando hay tarjetas).
+// 2) Catálogo en home y nichos (P0-7): búsqueda por nombre, ordenación
+//    (precio, mayor caída vs. mínimo, más recientes) y paginación de 24
+//    tarjetas por página. Todas las tarjetas están en el DOM (SEO y
+//    degradado sin JS: lista completa); con JS se filtran, reordenan y
+//    paginan. La página vive en ?page=N para poder compartirla.
 // 3) Medición de clics salientes: cada clic en un botón de compra envía un
 //    beacon POST a /api/clicks (Pages Function), sin bloquear la navegación
 //    ni usar cookies.
@@ -106,63 +109,159 @@
     });
   }
 
-  function initNicheFilters() {
-    const bar = document.querySelector("[data-filter-bar]");
+  const PAGE_SIZE = 24;
+
+  function normalizeQuery(text) {
+    return (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function initCatalog() {
     const grid = document.querySelector("[data-product-grid]");
-    if (!bar || !grid) return;
+    if (!grid) return;
+    const bar = document.querySelector("[data-filter-bar]");
     const cards = Array.from(grid.querySelectorAll(".product-card"));
     if (!cards.length) return;
 
-    const catContainer = bar.querySelector("[data-filter-categories]");
-    const countEl = bar.querySelector("[data-filter-count]");
+    const countEl = bar ? bar.querySelector("[data-filter-count]") : null;
+    const noResultsEl = document.querySelector("[data-no-results]");
+    const paginationEl = document.querySelector("[data-pagination]");
+    const searchInput = bar ? bar.querySelector("[data-search]") : null;
+    const sortSelect = bar ? bar.querySelector("[data-sort]") : null;
+
+    const catContainer = bar ? bar.querySelector("[data-filter-categories]") : null;
     const seen = new Map();
     cards.forEach(card => {
       const slug = card.getAttribute("data-category");
       const label = card.getAttribute("data-category-label") || slug;
       if (slug && !seen.has(slug)) seen.set(slug, label);
     });
-
-    seen.forEach((label, slug) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-btn";
-      btn.setAttribute("data-filter-category", slug);
-      btn.textContent = label;
-      catContainer.appendChild(btn);
-    });
+    if (catContainer) {
+      seen.forEach((label, slug) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn";
+        btn.setAttribute("data-filter-category", slug);
+        btn.textContent = label;
+        catContainer.appendChild(btn);
+      });
+    }
 
     let activeStatus = "all";
     let activeCategory = "all";
+    let query = "";
+    let sort = "radar";
+    let page = 1;
+    try {
+      const p = parseInt(new URLSearchParams(location.search).get("page") || "1", 10);
+      if (p > 0) page = p;
+    } catch (e) { /* página 1 */ }
 
-    function applyFilters() {
-      let visible = 0;
-      cards.forEach(card => {
-        const matchStatus = activeStatus === "all" || card.getAttribute("data-status") === activeStatus;
-        const matchCat = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
-        const show = matchStatus && matchCat;
-        card.hidden = !show;
-        if (show) visible += 1;
+    function filteredCards() {
+      return cards.filter(card => {
+        if (activeStatus !== "all" && card.getAttribute("data-status") !== activeStatus) return false;
+        if (activeCategory !== "all" && card.getAttribute("data-category") !== activeCategory) return false;
+        if (query && !(card.getAttribute("data-name") || "").includes(query)) return false;
+        return true;
       });
-      if (countEl) {
-        countEl.textContent = visible + " de " + cards.length + " visibles";
-      }
     }
 
-    bar.addEventListener("click", event => {
-      const btn = event.target.closest(".filter-btn");
-      if (!btn) return;
-      if (btn.hasAttribute("data-filter-status")) {
-        activeStatus = btn.getAttribute("data-filter-status");
-        bar.querySelectorAll("[data-filter-status]").forEach(b => b.classList.toggle("is-active", b === btn));
-      } else if (btn.hasAttribute("data-filter-category")) {
-        activeCategory = btn.getAttribute("data-filter-category");
-        bar.querySelectorAll("[data-filter-category]").forEach(b => b.classList.toggle("is-active", b === btn));
-      }
-      applyFilters();
-    });
+    function sortCards(list) {
+      const num = card => {
+        const v = parseFloat(card.getAttribute("data-price") || "");
+        return Number.isNaN(v) ? Infinity : v;
+      };
+      const ratio = card => {
+        const v = parseFloat(card.getAttribute("data-ratio") || "");
+        return Number.isNaN(v) ? Infinity : v;
+      };
+      const dateVal = card => card.getAttribute("data-date") || "";
+      const sorted = list.slice();
+      if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
+      else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
+      else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));
+      else if (sort === "recent") sorted.sort((a, b) => dateVal(b).localeCompare(dateVal(a)));
+      // "radar": orden original del build (el array ya viene en ese orden).
+      return sorted;
+    }
 
-    bar.hidden = false;
-    applyFilters();
+    function renderPagination(totalPages) {
+      if (!paginationEl) return;
+      paginationEl.innerHTML = "";
+      if (totalPages <= 1) { paginationEl.hidden = true; return; }
+      paginationEl.hidden = false;
+      const mkBtn = (label, targetPage, opts) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "page-btn" + (opts && opts.active ? " is-active" : "");
+        btn.textContent = label;
+        btn.disabled = !!(opts && opts.disabled);
+        if (opts && opts.label) btn.setAttribute("aria-label", opts.label);
+        btn.addEventListener("click", () => { page = targetPage; apply(); });
+        return btn;
+      };
+      paginationEl.appendChild(mkBtn("← Anterior", page - 1, { disabled: page <= 1, label: "Página anterior" }));
+      for (let p = 1; p <= totalPages; p++) {
+        paginationEl.appendChild(mkBtn(String(p), p, { active: p === page, label: "Página " + p }));
+      }
+      paginationEl.appendChild(mkBtn("Siguiente →", page + 1, { disabled: page >= totalPages, label: "Página siguiente" }));
+    }
+
+    function apply() {
+      const list = sortCards(filteredCards());
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (page > totalPages) page = totalPages;
+      if (page < 1) page = 1;
+      // Reordenar el DOM según la ordenación y mostrar solo la página.
+      list.forEach(card => grid.appendChild(card));
+      const start = (page - 1) * PAGE_SIZE;
+      const visible = new Set(list.slice(start, start + PAGE_SIZE));
+      cards.forEach(card => { card.hidden = !visible.has(card); });
+      if (countEl) {
+        countEl.textContent = list.length + " de " + cards.length + " visibles"
+          + (totalPages > 1 ? " · Página " + page + " de " + totalPages : "");
+      }
+      if (noResultsEl) noResultsEl.hidden = list.length !== 0;
+      renderPagination(totalPages);
+      try {
+        const url = new URL(location.href);
+        if (page > 1) url.searchParams.set("page", String(page));
+        else url.searchParams.delete("page");
+        history.replaceState(null, "", url);
+      } catch (e) { /* sin History API: la paginación sigue funcionando */ }
+    }
+
+    if (bar) {
+      bar.addEventListener("click", event => {
+        const btn = event.target.closest(".filter-btn");
+        if (!btn) return;
+        if (btn.hasAttribute("data-filter-status")) {
+          activeStatus = btn.getAttribute("data-filter-status");
+          bar.querySelectorAll("[data-filter-status]").forEach(b => b.classList.toggle("is-active", b === btn));
+        } else if (btn.hasAttribute("data-filter-category")) {
+          activeCategory = btn.getAttribute("data-filter-category");
+          bar.querySelectorAll("[data-filter-category]").forEach(b => b.classList.toggle("is-active", b === btn));
+        }
+        page = 1;
+        apply();
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        query = normalizeQuery(searchInput.value);
+        page = 1;
+        apply();
+      });
+    }
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        sort = sortSelect.value;
+        page = 1;
+        apply();
+      });
+    }
+
+    if (bar) bar.hidden = false;
+    apply();
   }
 
   function initClickTracking() {
@@ -190,7 +289,7 @@
 
   function main() {
     initLocalPrices();
-    initNicheFilters();
+    initCatalog();
     initClickTracking();
   }
 

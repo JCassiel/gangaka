@@ -15,6 +15,20 @@
 
 <section class="container niche-catalog" aria-label="Catálogo de {{ niche_title }}">
   <div class="filter-bar" data-filter-bar hidden>
+    <div class="filter-group" role="search">
+      <label class="eyebrow" for="buscar-nicho">BUSCAR</label>
+      <input type="search" id="buscar-nicho" class="filter-search" data-search placeholder="Buscar producto…" autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="orden-nicho">ORDENAR</label>
+      <select id="orden-nicho" class="filter-sort" data-sort>
+        <option value="radar">Radar (relevancia)</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="drop">Mayor caída vs. mínimo</option>
+        <option value="recent">Más recientes</option>
+      </select>
+    </div>
     <div class="filter-group" role="group" aria-label="Filtrar por estado de precio">
       <span class="eyebrow">ESTADO</span>
       <button type="button" class="filter-btn is-active" data-filter-status="all">Todos</button>
@@ -32,4 +46,6 @@
   <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>
+  <p class="empty-state" data-no-results hidden><strong>Sin resultados</strong>Ningún producto coincide con la búsqueda o los filtros. Prueba con otro término o quita los filtros.</p>
+  <nav class="pagination" data-pagination aria-label="Paginación" hidden></nav>
 </section>

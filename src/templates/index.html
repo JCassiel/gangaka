@@ -68,9 +68,32 @@
     </div>
     <span class="section-counter">{{ products_verified }} con precio verificado</span>
   </div>
-  <div class="product-grid">
+  <div class="filter-bar" data-filter-bar hidden>
+    <div class="filter-group" role="search">
+      <label class="eyebrow" for="buscar-home">BUSCAR</label>
+      <input type="search" id="buscar-home" class="filter-search" data-search placeholder="Buscar producto…" autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="orden-home">ORDENAR</label>
+      <select id="orden-home" class="filter-sort" data-sort>
+        <option value="radar">Radar (relevancia)</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="drop">Mayor caída vs. mínimo</option>
+        <option value="recent">Más recientes</option>
+      </select>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
+      <span class="eyebrow">CATEGORÍA</span>
+      <button type="button" class="filter-btn is-active" data-filter-category="all">Todas</button>
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite"></p>
+  </div>
+  <div class="product-grid" data-product-grid>
     {{{ verified_cards }}}
   </div>
+  <p class="empty-state" data-no-results hidden><strong>Sin resultados</strong>Ningún producto coincide con la búsqueda o los filtros. Prueba con otro término o quita los filtros.</p>
+  <nav class="pagination" data-pagination aria-label="Paginación" hidden></nav>
 </section>
 
 <section class="section-block container" aria-labelledby="titulo-blog">

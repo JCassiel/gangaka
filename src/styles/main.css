@@ -927,11 +927,86 @@ h3 {
   color: var(--acento-tinta);
 }
 
+.filter-search,
+.filter-sort {
+  appearance: none;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea);
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.filter-search {
+  min-width: 12rem;
+}
+
+.filter-search::placeholder {
+  color: var(--tinta-2);
+}
+
+.filter-sort {
+  cursor: pointer;
+}
+
+.filter-search:focus,
+.filter-sort:focus {
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+
 .filter-count {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--tinta-2);
+}
+
+/* --- Paginación del catálogo (P0-7) --- */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.pagination[hidden] {
+  display: none;
+}
+
+.page-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea);
+  background: var(--fondo);
+  color: var(--tinta-2);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--linea-fuerte);
+  color: var(--tinta);
+}
+
+.page-btn.is-active {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-tinta);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .empty-state {

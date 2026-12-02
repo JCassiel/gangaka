@@ -26,6 +26,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -348,6 +349,14 @@ def _dia_word(n: int) -> str:
 
 def _observacion_word(n: int) -> str:
     return "observación" if n == 1 else "observaciones"
+
+
+def normalize_search_text(text: str) -> str:
+    """Nombre normalizado para la búsqueda (P0-7): minúsculas y sin
+    acentos, igual que la normalización del JS del cliente."""
+    decomposed = unicodedata.normalize("NFD", text or "")
+    return "".join(c for c in decomposed
+                   if unicodedata.category(c) != "Mn").lower()
 
 
 def price_html(product: dict, rates: dict) -> str:
@@ -1216,6 +1225,13 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
 
 def product_card(product: dict, rates: dict, history: list) -> str:
     tpl = (PARTIALS_DIR / "product_card.html").read_text(encoding="utf-8")
+    # Atributos de datos para búsqueda / ordenación / paginación (P0-7).
+    cur = current_amount(product)
+    stats = price_history_stats(product["id"], history,
+                                product["price"]["currency"])
+    ratio = ""
+    if cur is not None and stats["min"]:
+        ratio = f"{cur / stats['min']:.4f}"
     ctx = {
         "slug": product["id"],
         "name": product["name"],
@@ -1223,6 +1239,10 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         "category": product["category"],
         "category_label": CATEGORY_LABELS[product["category"]],
         "price_status": product["price"]["status"],
+        "data_name": normalize_search_text(product["name"]),
+        "data_price": "" if cur is None else str(cur),
+        "data_ratio": ratio,
+        "data_date": product["price"].get("source_date") or "",
         "card_badge": price_badge(product, history),
         "card_sparkline": sparkline_svg(
             price_observations(product["id"], history, product["price"]["currency"]),
@@ -1604,6 +1624,33 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+
+        # Índice de búsqueda estático (P0-7): catálogo publicable en JSON
+        # (id, nombre, nicho, categoría, precio, mínimo, fecha, URL) para
+        # la búsqueda del cliente y herramientas externas. Sin backend.
+        search_index = []
+        for p in publishable:
+            stats = price_history_stats(p["id"], history,
+                                        p["price"]["currency"])
+            search_index.append({
+                "id": p["id"],
+                "name": p["name"],
+                "niche": p["niche"],
+                "category": p["category"],
+                "category_label": CATEGORY_LABELS[p["category"]],
+                "price": {
+                    "amount": p["price"].get("amount"),
+                    "min": p["price"].get("min"),
+                    "max": p["price"].get("max"),
+                    "currency": p["price"]["currency"],
+                },
+                "min": stats["min"],
+                "source_date": p["price"].get("source_date"),
+                "url": f"/producto/{p['id']}/",
+            })
+        (tmp / "buscar.json").write_text(
+            json.dumps(search_index, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8")
 
         # 404.html real (P0-4): Cloudflare Pages la sirve para cualquier
         # URL inexistente. No va a `pages` (ni sitemap, ni conteo de
