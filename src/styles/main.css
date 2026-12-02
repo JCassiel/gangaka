@@ -954,18 +954,6 @@ h3 {
   color: var(--tinta);
 }
 
-.niche-hero-figure {
-  margin: var(--sp-4) 0 0;
-}
-
-.niche-hero-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--linea);
-}
-
 /* --- Ficha de producto --- */
 
 .product-badges-row {

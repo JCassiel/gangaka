@@ -420,8 +420,7 @@ def test_build_solo_publica_con_link(tmp_path):
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
-                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg",
-                "fitness-hero.webp"):
+                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
     assert len(product_pages) == 35
@@ -439,7 +438,7 @@ def test_build_solo_publica_con_link(tmp_path):
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
     assert "Birdman Falcon Performance" in fitness
-    assert "fitness-hero.webp" in fitness
+    assert "fitness-hero.webp" not in fitness
 
     product = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(encoding="utf-8")
     assert "https://meli.la/2XVAr65" in product
@@ -468,7 +467,6 @@ def test_tema_fitness_solo_en_paginas_fitness(tmp_path):
     assert 'html[data-theme="fitness"]' in css
     assert "#FF6B1A" in css
     assert "#14100B" in css
-    assert (out / "fitness-hero.webp").is_file()
     fitness = (out / "fitness" / "index.html").read_text(encoding="utf-8")
     assert 'data-theme="fitness"' in fitness
     assert '<meta name="theme-color" content="#14100B">' in fitness

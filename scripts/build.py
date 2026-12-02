@@ -41,7 +41,6 @@ STYLES_FILE = SRC_DIR / "styles" / "main.css"
 JS_FILE = TEMPLATES_DIR / "main.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
-FITNESS_HERO_FILE = ASSETS_DIR / "fitness-hero.webp"
 # Fotos de producto: JPEG 1200x900 (4:3), calidad 85, sin EXIF.
 PRODUCT_IMAGES_DIR = ASSETS_DIR / "productos"
 PRODUCT_IMAGE_WIDTH = 1200
@@ -1155,21 +1154,11 @@ def build_site(out_dir: Path) -> dict:
                 "precio verificado. Nada se publica sin link de compra."
                 "</p></div>"
             )
-        hero_html = ""
-        if niche_id == "fitness" and FITNESS_HERO_FILE.exists():
-            hero_html = (
-                '<figure class="niche-hero-figure">'
-                '<img src="/fitness-hero.webp" width="2352" height="1008" '
-                'alt="Kettlebell y mancuernas negras sobre piso de gimnasio '
-                'oscuro, iluminadas con luz naranja cálida" loading="lazy">'
-                "</figure>"
-            )
         niche_ctx = {
             "niche_title": meta["title"],
             "niche_description": meta["description"],
             "niche_count": len(niche_products),
             "empty_state": empty_state,
-            "niche_hero_html": hero_html,
             "product_cards": "".join(
                 product_card(p, rates, history) for p in niche_products
             ),
@@ -1333,8 +1322,6 @@ def build_site(out_dir: Path) -> dict:
             shutil.copyfile(FAVICON_FILE, tmp / "favicon.svg")
         if OG_IMAGE_FILE.exists():
             shutil.copyfile(OG_IMAGE_FILE, tmp / "og-image.jpg")
-        if FITNESS_HERO_FILE.exists():
-            shutil.copyfile(FITNESS_HERO_FILE, tmp / "fitness-hero.webp")
         if PRODUCT_IMAGES_DIR.is_dir():
             dest_dir = tmp / "productos"
             dest_dir.mkdir(exist_ok=True)
