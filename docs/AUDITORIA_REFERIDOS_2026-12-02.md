@@ -7,9 +7,9 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 - Productos en products.json: 133
 - Publicables (con link no nulo): 129
 - No publicables (sin link): 4
-- OK: 73
+- OK: 75
 - Necesita navegador: 52
-- REVISAR (producto correcto, publicación distinta a la registrada): 2
+- REVISAR (producto correcto, publicación distinta a la registrada): 0
 - Roto: 2
 - Falta: 0
 
@@ -85,8 +85,8 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 | aiwa-aws10bt | mercadolibre-mx | https://meli.la/1xSUWwx | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Bocina Aiwa Boombox AWS10BTU, negro, $856.35 MXN, antes $1,190; $813.53 con cupón), publicación visible 6031590688. CORRECCIÓN 2 dic ~15:30: el MLM28251698 esperado es el ID de catálogo /p/, no el número de publicación — el lote 2 confirmó que esa diferencia es normal (el catálogo muestra su publicación por defecto). No era un error. Acción: — |
 | aiwa-awtwsgprob | mercadolibre-mx | https://meli.la/1Uy8tdF | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Auriculares Aiwa AWTWSGPROB, negro, $418 MXN, antes $999), publicación MLM3564186434 (coincide con la registrada). Acción: — |
 | amazfit-bip-6 | mercadolibre-mx | https://meli.la/1xJeuLw | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Smartwatch Amazfit Bip 6, 46 mm, negro mesh, $1,619 MXN, antes $1,799), publicación MLM5523558710 (coincide con la registrada). Acción: — |
-| amazon-echo-dot-5 | mercadolibre-mx | https://meli.la/1y4cwLp | REVISAR | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Echo Dot 5ª gen con Alexa, Charcoal, $949 MXN, antes $1,699; $901.55 con cupón), PERO la publicación visible es 2176286601, distinta de la registrada MLM1649534433 (Nuvitu Electronics). Acción: revisar si Gangaka debe apuntar a la publicación específica o el link genérico basta. |
-| amazon-echo-pop | mercadolibre-mx | https://meli.la/2BKupQy | REVISAR | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Echo Pop con Alexa, Charcoal, $899 MXN, antes $1,094), PERO la publicación visible es 2070090265, distinta de la registrada MLM3130495418 (Platinum CDMX). Acción: revisar si Gangaka debe apuntar a la publicación específica o el link genérico basta. |
+| amazon-echo-dot-5 | mercadolibre-mx | https://meli.la/1y4cwLp | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Echo Dot 5ª gen con Alexa, Charcoal, $949 MXN, antes $1,699; $901.55 con cupón); la publicación visible es 2176286601, distinta de la registrada MLM1649534433 (Nuvitu Electronics). Decisión de Cassiel 2 dic 15:30: se deja el link genérico, basta. Acción: — |
+| amazon-echo-pop | mercadolibre-mx | https://meli.la/2BKupQy | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Echo Pop con Alexa, Charcoal, $899 MXN, antes $1,094); la publicación visible es 2070090265, distinta de la registrada MLM3130495418 (Platinum CDMX). Decisión de Cassiel 2 dic 15:30: se deja el link genérico, basta. Acción: — |
 | amazon-fire-tv-stick-4k-select | mercadolibre-mx | https://meli.la/1Hf89Cg | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Fire TV Stick 4K Select, negro, VEGA OS, $517 MXN), publicación MLM4686055490 (coincide con la registrada). Acción: — |
 | anker-soundcore-boom-go-3i | mercadolibre-mx | https://www.mercadolibre.com.mx/p/MLM73067939?matt_tool=20380413&matt_word=cassielrom | OK | Verificado en navegador (Mac C) 2 dic 2026: la /p/ muestra el producto esperado (Bocina Anker Soundcore Boom Go 3i, 15W, IP68, negro, $949 MXN) y la publicación visible es MLM5506481186 (coincide con la registrada). El MLM73067939 de la URL es el ID de catálogo, distinto del número de publicación — no era un error. Acción: — |
 | anker-soundcore-life-q30 | mercadolibre-mx | https://meli.la/1Fw4RkT | OK | Verificado en navegador (Mac C) 2 dic 2026: abre la ficha correcta (Audífonos Soundcore Life Q30, ANC, $899.01 MXN, antes $1,599; $854.06 con cupón), publicación MLM4296024036 (coincide con la registrada). Acción: — |
