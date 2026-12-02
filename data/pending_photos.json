@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (36 de 45 fotos cargadas; quedan 9: 4 de ML + Anker Soundcore Space One + Ninja Professional Plus BN701LAA + Baseus EP10 Pro ANC + HAYLOU Flowbuds N55 + HAYLOU S40 ANC.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (42 de 53 fotos cargadas; quedan 11: 4 de ML + Xiaomi Smart Band 10 Pro + Xiaomi Robot Vacuum E5 + MOONDROP Space Travel 2 + 8BitDo Ultimate 2C Bluetooth + QCY MeloBuds Pro + UGREEN Cargador 30W GaN + Magcubic HY300 Pro.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -35,41 +35,57 @@
     },
     {
       "como_conseguirla": "Tomar la foto principal de la ficha (catálogo) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "anker-soundcore-space-one",
-      "item_id": "MLM29041007",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM29041007",
+      "id": "xiaomi-smart-band-10-pro",
+      "item_id": "MLM72155320",
+      "listing_url": "https://www.mercadolibre.com.mx/p/MLM72155320",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "mercadolibre-mx"
     },
     {
       "como_conseguirla": "Tomar la foto principal de la ficha (catálogo) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "ninja-professional-plus-bn701laa",
-      "item_id": "MLM52768030",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM52768030",
+      "id": "xiaomi-robot-vacuum-e5",
+      "item_id": "MLM44713410",
+      "listing_url": "https://www.mercadolibre.com.mx/p/MLM44713410",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "mercadolibre-mx"
     },
     {
       "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "baseus-ep10-pro-anc",
-      "item_id": "1005008870372901",
-      "listing_url": "https://es.aliexpress.com/item/1005008870372901.html",
+      "id": "moondrop-space-travel-2",
+      "item_id": "1005009402878815",
+      "listing_url": "https://es.aliexpress.com/item/1005009402878815.html",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "aliexpress"
     },
     {
       "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "haylou-flowbuds-n55",
-      "item_id": "1005011755232439",
-      "listing_url": "https://es.aliexpress.com/item/1005011755232439.html",
+      "id": "8bitdo-ultimate-2c-bluetooth",
+      "item_id": "1005006593373628",
+      "listing_url": "https://es.aliexpress.com/item/1005006593373628.html",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "aliexpress"
     },
     {
       "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "haylou-s40-anc",
-      "item_id": "1005010305059795",
-      "listing_url": "https://es.aliexpress.com/item/1005010305059795.html",
+      "id": "qcy-melobuds-pro",
+      "item_id": "1005006959700436",
+      "listing_url": "https://es.aliexpress.com/item/1005006959700436.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "ugreen-cargador-30w-gan",
+      "item_id": "1005007548262802",
+      "listing_url": "https://es.aliexpress.com/item/1005007548262802.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "magcubic-hy300-pro",
+      "item_id": "1005012326042028",
+      "listing_url": "https://es.aliexpress.com/item/1005012326042028.html",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "aliexpress"
     }

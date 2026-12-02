@@ -1182,7 +1182,7 @@
       "mercadolibre-mx": "MLM29041007"
     },
     "id": "anker-soundcore-space-one",
-    "image": null,
+    "image": "anker-soundcore-space-one.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/17TQHiS"
     },
@@ -1208,7 +1208,7 @@
       "mercadolibre-mx": "MLM52768030"
     },
     "id": "ninja-professional-plus-bn701laa",
-    "image": null,
+    "image": "ninja-professional-plus-bn701laa.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/1RhJBzY"
     },
@@ -1234,7 +1234,7 @@
       "aliexpress": "1005008870372901"
     },
     "id": "baseus-ep10-pro-anc",
-    "image": null,
+    "image": "baseus-ep10-pro-anc.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c4o4xPxR"
     },
@@ -1262,7 +1262,7 @@
       "aliexpress": "1005011755232439"
     },
     "id": "haylou-flowbuds-n55",
-    "image": null,
+    "image": "haylou-flowbuds-n55.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c4c1Mb25"
     },
@@ -1290,7 +1290,7 @@
       "aliexpress": "1005010305059795"
     },
     "id": "haylou-s40-anc",
-    "image": null,
+    "image": "haylou-s40-anc.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c3M9rFwl"
     },
@@ -1305,6 +1305,224 @@
       "min": null,
       "note": "Cyber Monday: ficha MX$782.84 (lista MX$1,769.77, 55% OFF). Precio final aproximado MX$644.84–782.84: MX$644.84 con cupones (−MX$118) y Perks (−MX$20), verificado en checkout; con monedas de AliExpress puede bajar a MX$605.67. Los cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: Haylou Official Store, 96.9% positivas, 410.6K seguidores, 4.8/5 (233 reseñas), 1,000+ vendidos. 90 h de batería (ANC apagado), LDAC, ANC 50 dB. El micrófono desmontable no quedó confirmado en la ficha. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM68267062"
+    },
+    "id": "xiaomi-redmi-watch-6",
+    "image": "xiaomi-redmi-watch-6.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2Abbjps"
+    },
+    "name": "Xiaomi Redmi Watch 6",
+    "niche": "fitness",
+    "price": {
+      "amount": 1512,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Xiaomi, 4.9/5 (1,471 opiniones), +1,000 vendidos, MÁS VENDIDO. Lista $1,999 (24% OFF). Envío gratis FULL (llega mañana). Precio efectivo $1,497 con $15 de cashback en Meli Dólar con tarjeta de crédito Mercado Pago. Variante Negro; también hay Glacier Blue $1,699 y Obsidian Black $1,689 en la tienda oficial. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Xiaomi",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM72155320"
+    },
+    "id": "xiaomi-smart-band-10-pro",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1LMVwZH"
+    },
+    "name": "Xiaomi Smart Band 10 Pro",
+    "niche": "fitness",
+    "price": {
+      "amount": 1260.03,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Xiaomi, 4.9/5 (1,506 opiniones), +500 vendidos, MÁS VENDIDO. Lista $1,999 (36% OFF). Envío gratis FULL (llega mañana). Variante Glacier Silver, con GPS. El cupón de $150 sugerido no existe en vivo. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Xiaomi",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "hogar-inteligente",
+    "external_ids": {
+      "mercadolibre-mx": "MLM44713410"
+    },
+    "id": "xiaomi-robot-vacuum-e5",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2BRECJR"
+    },
+    "name": "Xiaomi Robot Vacuum E5",
+    "niche": "tech",
+    "price": {
+      "amount": 1999,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Xiaomi, 4.6/5 (4,496 opiniones), +1,000 vendidos. Lista $2,299 (13% OFF). Envío gratis FULL (llega mañana). Aspiradora y trapeador 2 en 1, succión de 2,000 Pa, color blanco. El precio sugerido de $1,899 y el cupón de $150 no existen en vivo. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Xiaomi",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005009402878815"
+    },
+    "id": "moondrop-space-travel-2",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mMLfO3Z"
+    },
+    "name": "MOONDROP Space Travel 2",
+    "niche": "tech",
+    "price": {
+      "amount": 526.9,
+      "checkout_max": 669.93,
+      "checkout_min": 569.93,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$526.90 (lista MX$619.88, 15% OFF; precio sin impuestos). Precio final aproximado MX$569.93–669.93: MX$569.93 con el cupón automático (−MX$80 en pedidos de MX$400+) y Perks (−MX$20), verificado en checkout e incluyendo impuestos (MX$143.03). El código OTD1103 NO aplica (probado en checkout). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 9–16 dic). Vendedor: MOONDROP Official Store, 98.4% positivas, 69.5K seguidores, 4.9/5 (1,812 reseñas), 10,000+ vendidos. Variante blanca/negra al mismo precio. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — MOONDROP Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005006593373628"
+    },
+    "id": "8bitdo-ultimate-2c-bluetooth",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mtj1vB5"
+    },
+    "name": "8BitDo Ultimate 2C Bluetooth",
+    "niche": "tech",
+    "price": {
+      "amount": 412.49,
+      "checkout_max": 412.49,
+      "checkout_min": 300.04,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$412.49 (lista MX$602.45, 31% OFF). Precio final aproximado MX$300.04–412.49: MX$300.04 con el cupón automático (−MX$80), Perks (−MX$20) y monedas (−MX$12.45), verificado en checkout. El precio sugerido de $177 con monedas es falso. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: 8Bitdo Official Store, 99.2% positivas, 151.8K seguidores, 4.9/5 (2,549 reseñas), 10,000+ vendidos. Variante Bluetooth 5.0 para Switch/Switch 2/Lite/OLED, joysticks Hall Effect, sin dongle 2.4G — es distinta del Ultimate 2C 2.4G para PC. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 8Bitdo Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005006959700436"
+    },
+    "id": "qcy-melobuds-pro",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mMymokL"
+    },
+    "name": "QCY MeloBuds Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 559.1,
+      "checkout_max": 559.1,
+      "checkout_min": 459.1,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$559.10 (lista MX$1,590.99, 65% OFF). Precio final aproximado MX$459.10–559.10: MX$459.10 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+, vigente hasta 3 dic 19:59 CT) y Perks (−MX$20), verificado en checkout (sin impuesto en este pedido). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: QCY Official Store, 97.5% positivas, 2.1M seguidores, 4.8/5 (4,280 reseñas), 10,000+ vendidos. Variante Black. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — QCY Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007548262802"
+    },
+    "id": "ugreen-cargador-30w-gan",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mOsioIf"
+    },
+    "name": "UGREEN Cargador 30W GaN",
+    "niche": "tech",
+    "price": {
+      "amount": 281.04,
+      "checkout_max": 350.95,
+      "checkout_min": 278.14,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$281.04 (lista MX$577.54, 51% OFF; precio sin impuestos). Precio final aproximado MX$278.14–350.95: MX$278.14 con el cupón MXBF1 (−MX$50), Perks (−MX$20) y monedas (−MX$2.81), verificado en checkout e incluyendo impuestos (MX$69.91). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 9–14 dic). Vendedor: Ugreen Official Store, 98.4% positivas, 39.9K seguidores, 4.9/5 (97 reseñas), 600+ vendidos. Variante US GaN 30W Cable Set, con cable de 1 m 100W incluido. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "hogar-inteligente",
+    "external_ids": {
+      "aliexpress": "1005012326042028"
+    },
+    "id": "magcubic-hy300-pro",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mPXXIpd"
+    },
+    "name": "Magcubic HY300 Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 669.9,
+      "checkout_max": 850.09,
+      "checkout_min": 712.09,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$669.90 (lista MX$2,252.80, 70% OFF; precio sin impuestos). Precio final aproximado MX$712.09–850.09: MX$712.09 con un cupón de un solo uso de la cuenta (−MX$118) y Perks (−MX$20), verificado en checkout e incluyendo impuestos (MX$180.19); con el cupón de la ficha (MX$113 en MX$640) el total sería ~MX$737.09, no verificado en checkout. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis desde México (entrega 3–9 dic). Vendedor: Magcubic Projectors Store (Brand+), 4.9/5 (1,727 reseñas) — la ficha aclara que las reseñas y ventas son agregadas de artículos similares de varios vendedores; este vendedor registra 71 ventas. Solo quedan 3 unidades. Variante HY300Pro-White, US Plug. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Magcubic Projectors Store",
       "source_date": "2026-12-02",
       "status": "verified"
     },

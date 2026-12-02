@@ -382,5 +382,69 @@
     "product_id": "haylou-s40-anc",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1512,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-redmi-watch-6",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1260.03,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-smart-band-10-pro",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1999,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-robot-vacuum-e5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 526.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "moondrop-space-travel-2",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 412.49,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "8bitdo-ultimate-2c-bluetooth",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 559.1,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "qcy-melobuds-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 281.04,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-cargador-30w-gan",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 669.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "magcubic-hy300-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
