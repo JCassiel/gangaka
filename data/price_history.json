@@ -750,5 +750,21 @@
     "product_id": "8bitdo-ultimate-2",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 452.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "tangzu-waner-sg-ii",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 983.72,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "gamesir-g8-plus",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

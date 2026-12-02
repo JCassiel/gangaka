@@ -2573,5 +2573,61 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005008657385412"
+    },
+    "id": "tangzu-waner-sg-ii",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4LDPFH7"
+    },
+    "name": "TANGZU Wan’er SG II",
+    "niche": "tech",
+    "price": {
+      "amount": 452.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "TANGZU Official Store. 4.8/5 (219 reseñas), +1,000 vendidos. Lista MX$536.02. Audífonos intraurales de un solo driver dinámico de 10 mm PET. Variante verificada: SG II base BLACK NO MIC-3.5MM (NO las ediciones Red Lion, Jade Dragon ni India). Envío gratis (11–18 dic). Checkout verificado MX$485.79 (Monedas −MX$9.07 + MXBF15 −MX$80 + Tax MX$121.96 — el Tax empuja el total por encima de la ficha); el precio final varía por cuenta y cupones. OJO: el precio vivo (MX$452.90) está muy por encima de la pista de ~MX$240–277 — la pista no correspondía a esta ficha oficial. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — TANGZU Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 452.9,
+      "checkout_max": 485.79
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005007425908776"
+    },
+    "id": "gamesir-g8-plus",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3scRDc1"
+    },
+    "name": "GameSir G8+",
+    "niche": "tech",
+    "price": {
+      "amount": 983.72,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "GameSir Official Store. 4.9/5 (677 reseñas), +3,000 vendidos. Lista MX$1,303.32. Control Bluetooth con efecto Hall para Nintendo Switch 2, Android, iOS, tablets y PC. Variante verificada: G8 Plus and bag (NO el G8 Galileo USB-C). OJO: solo la variante con bolsa se puede enviar a México — la variante G8 Plus sola no envía a Cuernavaca y la variante con estuche está agotada. Envío gratis (14–22 dic). Checkout verificado MX$794.03 (Monedas −MX$19.69 + MXBF3 −MX$150 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$872 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — GameSir Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 794.03,
+      "checkout_max": 983.72
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
