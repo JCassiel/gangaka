@@ -5,7 +5,6 @@ description: "Las 5 ofertas fitness con mayor descuento sobre precio de lista en
 date: 2026-12-01
 updated: 2026-12-01
 type: listicle
-draft: true
 image: "top-5-fitness-diciembre-2026.jpg"
 image_alt: "Kettlebell violeta sobre fondo negro en el gimnasio"
 image_credit: "Julia Larson / Pexels"

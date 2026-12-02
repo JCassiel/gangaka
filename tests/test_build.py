@@ -760,18 +760,19 @@ def test_build_solo_publica_con_link(tmp_path):
     # Vacuum E5, MOONDROP, 8BitDo BT, QCY, UGREEN 30W, HY300 Pro) + 3
     # fichas ronda 7 ML (Watch Fit 4, Buds FE, Boom Go 3i) + 2 fichas
     # ronda 7 AE (Cyclone 2, CHU II);
-    # 123 posts publicados (16 + 95 aprobados por Cassiel + 9 publicados
-    # por la regla de auto-publicación + 3 ronda 25 lote AE 3, 2 dic 2026);
-    # 2 borradores (listicle fitness + Skullcandy).
+    # 124 posts publicados (16 + 95 aprobados por Cassiel + 9 publicados
+    # por la regla de auto-publicación + 3 ronda 25 lote AE 3 + 1 listicle
+    # fitness, 2 dic 2026);
+    # 1 borrador (Skullcandy).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 255
+    assert summary["pages"] == 256
     assert summary["products"] == 128
     assert summary["verified"] == 128
     assert summary["pending"] == 0
-    assert summary["posts"] == 123
-    assert summary["drafts"] == 2
+    assert summary["posts"] == 124
+    assert summary["drafts"] == 1
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
@@ -782,7 +783,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert len(product_pages) == 128
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 255
+    assert sitemap.count("<url>") == 256
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
