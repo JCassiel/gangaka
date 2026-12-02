@@ -1536,7 +1536,7 @@
       "mercadolibre-mx": "MLM28251698"
     },
     "id": "aiwa-aws10bt",
-    "image": null,
+    "image": "aiwa-aws10bt.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/1xSUWwx"
     },
@@ -1610,6 +1610,84 @@
     },
     "stores": [
       "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM2336547359"
+    },
+    "id": "huawei-watch-fit-4",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM50749204?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Huawei Watch Fit 4",
+    "niche": "fitness",
+    "price": {
+      "amount": 1997.95,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Huawei, MercadoLíder Platinum, +1M ventas, 4.9/5 (23,562 opiniones), +10,000 vendidos. Lista $3,499 (42% OFF). Envío gratis FULL (llega hoy). GPS + AMOLED 1.82\". El cupón de $150 no apareció en la ficha. Precio Cyber Monday, sello OFERTA IMPERDIBLE (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Huawei",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM6444124256"
+    },
+    "id": "samsung-galaxy-buds-fe",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM29107883?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Samsung Galaxy Buds FE",
+    "niche": "tech",
+    "price": {
+      "amount": 1879,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Vendedor COMPUFAX, tienda oficial, vendido por Mercado Libre, MercadoLíder Platinum, 4.9/5 (18,233 opiniones), +10,000 vendidos. Lista $2,499 (24% OFF). Envío gratis (llega dom–lun). El cupón de $150 no apareció en la ficha. Color blanco. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Samsung (COMPUFAX)",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM5506481186"
+    },
+    "id": "anker-soundcore-boom-go-3i",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM73067939?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Anker Soundcore Boom Go 3i",
+    "niche": "tech",
+    "price": {
+      "amount": 949,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Soundcore, MercadoLíder Platinum, +250,000 ventas, 4.9/5 (205 opiniones), +500 vendidos. Lista $1,699 (44% OFF). Envío gratis FULL (llega mañana). Bocina IP68, 15 W. El cupón de $63 no apareció en la ficha; descuento por volumen (2 u. $917.87 c/u). Precio Cyber Monday, sello OFERTA IMPERDIBLE (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
     ]
   }
 ]

@@ -470,5 +470,29 @@
     "product_id": "kz-zsn-pro-x",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1997.95,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "huawei-watch-fit-4",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1879,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "samsung-galaxy-buds-fe",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 949,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "anker-soundcore-boom-go-3i",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
