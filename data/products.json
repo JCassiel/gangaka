@@ -48,7 +48,7 @@
     "id": "nintendo-switch-2",
     "links": {
       "amazon-mx": null,
-      "mercadolibre-mx": null
+      "mercadolibre-mx": "https://meli.la/2XVAr65"
     },
     "name": "Nintendo Switch 2",
     "niche": "tech",
@@ -116,7 +116,7 @@
     "id": "mario-kart-world-switch-2",
     "links": {
       "amazon-mx": null,
-      "mercadolibre-mx": null
+      "mercadolibre-mx": "https://meli.la/1YZGKcT"
     },
     "name": "Mario Kart World (Switch 2)",
     "niche": "tech",
@@ -140,7 +140,8 @@
     "id": "huawei-freeclip",
     "links": {
       "aliexpress": null,
-      "amazon-mx": null
+      "amazon-mx": null,
+      "mercadolibre-mx": "https://meli.la/1zPmnL7"
     },
     "name": "Huawei FreeClip (open-ear)",
     "niche": "tech",
@@ -155,8 +156,9 @@
       "status": "verified"
     },
     "stores": [
+      "aliexpress",
       "amazon-mx",
-      "aliexpress"
+      "mercadolibre-mx"
     ]
   },
   {
@@ -164,7 +166,7 @@
     "id": "sony-wh-1000xm5",
     "links": {
       "amazon-mx": null,
-      "mercadolibre-mx": null
+      "mercadolibre-mx": "https://meli.la/2wqgiDn"
     },
     "name": "Sony WH-1000XM5",
     "niche": "tech",
@@ -209,7 +211,7 @@
     "category": "audio",
     "id": "huawei-freeclip-2",
     "links": {
-      "mercadolibre-mx": null
+      "mercadolibre-mx": "https://meli.la/2nmik8A"
     },
     "name": "Huawei FreeClip 2 (open-ear)",
     "niche": "tech",
