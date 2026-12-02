@@ -85,10 +85,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 60
+    assert summary["pages"] == 65
     assert summary["posts"] == 16
-    assert summary["drafts"] == 20  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 (2 dic)
-    assert summary["products"] == 40
+    assert summary["drafts"] == 25  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 (2 dic)
+    assert summary["products"] == 45
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     assert (
