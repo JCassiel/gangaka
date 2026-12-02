@@ -199,13 +199,13 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-steam-deck-dock-6-en-1"]["price"]["amount"] == 905.91
     assert by_id["ugreen-steam-deck-dock-9-en-1"]["price"]["amount"] == 1134.38
     assert by_id["ugreen-cargador-65w-gan"]["price"]["amount"] == 567.89
-    assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3125
+    assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3146
     assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 1079
     assert by_id["amazon-echo-pop"]["price"]["amount"] == 949
     assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
     assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 623.9
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
-    assert by_id["logitech-combo-mk250"]["price"]["amount"] == 459
+    assert by_id["logitech-combo-mk250"]["price"]["amount"] == 462.44
     assert by_id["signa-hervidor-electrico-18l"]["price"]["amount"] == 169
     # Fitness (13 productos, verificación en vivo 1 dic 2026, ML).
     assert by_id["birdman-falcon-performance"]["price"]["amount"] == 969
@@ -217,7 +217,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["huawei-watch-fit-5"]["price"]["amount"] == 2271.29
     assert by_id["on-whey-gold-standard-5lb"]["price"]["amount"] == 1842.99
     assert by_id["cellucor-c4-original"]["price"]["amount"] == 799
-    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2271.15
+    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2140.38
     assert by_id["banco-ejercicio-bywell"]["price"]["amount"] == 987
     assert by_id["shaker-joyee-acero-720ml"]["price"]["amount"] == 334.95
     assert by_id["huawei-band-10"]["price"]["amount"] == 641
@@ -230,7 +230,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2011.3
     assert by_id["magcubic-hy320pro"]["price"]["amount"] == 1390.96
     # Reservas ronda 4 (2 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["ninja-nutri-blender-bn300"]["price"]["amount"] == 1170
+    assert by_id["ninja-nutri-blender-bn300"]["price"]["amount"] == 1178.78
     assert by_id["baseus-cargador-coche-160w"]["price"]["amount"] == 362.17
     # Ronda 5 (5 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-space-one"]["price"]["amount"] == 969.04
@@ -333,7 +333,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["soundcore-c50i"]["price"]["amount"] == 649.01
     assert by_id["birdman-creatine-for-women"]["price"]["amount"] == 479
     assert by_id["redmi-buds-6-play"]["price"]["amount"] == 279
-    assert by_id["ninja-creami-nc301laa"]["price"]["amount"] == 3829
+    assert by_id["ninja-creami-nc301laa"]["price"]["amount"] == 3857.72
     assert by_id["tp-link-tapo-c210"]["price"]["amount"] == 549
     assert by_id["soundcore-space-2"]["price"]["amount"] == 1999
     # Ronda 25 (7 productos, verificación en vivo 2 dic 2026).
@@ -702,7 +702,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 137
+    assert len(history) == 142
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

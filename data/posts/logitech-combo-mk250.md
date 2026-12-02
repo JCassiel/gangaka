@@ -13,11 +13,11 @@ product_id: logitech-combo-mk250
 - **Adiós a los cables.** Teclado y mouse por Bluetooth: nada de cables cruzando el escritorio. El puesto se ve ordenado y se siente ordenado.
 - **Trabaja donde quieras.** Sin cable, el teclado va contigo: del escritorio a la mesa, a la sala, a donde estés trabajando hoy. Tu computadora se queda donde está; tú te mueves.
 - **Logitech, no una marca que no conoces.** Es el combo de una marca que lleva años haciendo teclados y mouse: 4.8/5 con 6,078 opiniones y más de un millón de ventas no se consiguen por accidente.
-- **Un combo, un solo gasto.** Teclado y mouse juntos por $459 MXN: no compras dos cosas por separado ni pagas dos envíos.
+- **Un combo, un solo gasto.** Teclado y mouse juntos por $462.44 MXN: no compras dos cosas por separado ni pagas dos envíos.
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial Logitech, la ficha marca $459 MXN (antes $559, 17% OFF), con envío gratis (FULL, llega el 2 de diciembre). Vendedor: Logitech, Tienda oficial, Mercado Líder Platinum, 4.8/5 con 6,078 opiniones y más de 1M de ventas. Precio verificado en vivo el 1 de diciembre de 2026.
+En Mercado Libre, en la tienda oficial Logitech, la ficha marca $462.44 MXN (antes $559, 17% OFF), con envío gratis (FULL, llega el 2 de diciembre). Vendedor: Logitech, Tienda oficial, Mercado Líder Platinum, 4.8/5 con 6,078 opiniones y más de 1M de ventas. Precio verificado en vivo el 2 de diciembre de 2026.
 
 ## Para quién sí
 

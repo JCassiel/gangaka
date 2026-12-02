@@ -20,7 +20,7 @@ Cocinar en casa todos los días cansa: prender el horno tarda, calienta toda la 
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $3,125 MXN (precio de lista $4,499 MXN, 30% OFF), con envío gratis por FULL y llegada el 3 de diciembre. La tienda es Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 794 opiniones, más de 1,000 vendidos.
+En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $3,146 MXN (precio de lista $4,499 MXN, 30% OFF), con envío gratis por FULL y llegada el 3 de diciembre. La tienda es Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 794 opiniones, más de 1,000 vendidos.
 
 ## Para quién sí
 
@@ -40,7 +40,7 @@ En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $3,125 MXN (prec
 - Vendedor: Ninja, Tienda oficial, Mercado Líder Platinum, 4.9/5 con 794 opiniones, más de 1,000 vendidos. Compra solo en la tienda oficial.
 - Tamaño: freidora de vidrio 4-en-1, con recipientes de 3.8 L y 1.4 L, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, llega el 3 de diciembre, según la ficha.
-- Precio: $3,125 MXN frente a un precio de lista de $4,499 MXN (30% OFF), verificado en vivo el 1 de diciembre.
+- Precio: $3,146 MXN frente a un precio de lista de $4,499 MXN (30% OFF), verificado en vivo el 2 de diciembre.
 
 ## Preguntas frecuentes
 
@@ -50,7 +50,7 @@ Sí: la ficha es de Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-$3,125 MXN, con precio de lista de $4,499 MXN: 30% OFF, verificado en vivo el 1 de diciembre.
+$3,146 MXN, con precio de lista de $4,499 MXN: 30% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿Cuándo llega?
 

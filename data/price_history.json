@@ -1094,5 +1094,45 @@
     "product_id": "huawei-freeclip-2",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 462.44,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "logitech-combo-mk250",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2140.38,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "mancuerna-ajustable-lincky-24kg",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 3857.72,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-creami-nc301laa",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 3146,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-crispi-freidora-aire",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1178.78,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-nutri-blender-bn300",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

@@ -17,9 +17,9 @@ Hacer un smoothie en casa no debería ser un proyecto: sacar la licuadora grande
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $1,170 MXN (precio de lista $2,199.99, 46% OFF), con envío gratis por FULL y llegada mañana. La tienda es Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 591 opiniones, más de 1,000 vendidos, MÁS VENDIDO y 2º en Licuadoras de Mano.
+En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $1,178.78 MXN (precio de lista $2,199.99, 46% OFF), con envío gratis por FULL y llegada mañana. La tienda es Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 591 opiniones, más de 1,000 vendidos, MÁS VENDIDO y 2º en Licuadoras de Mano.
 
-El precio efectivo es $1,155 con $15 de cashback en Meli Dólar con tarjeta de crédito Mercado Pago. También se puede pagar en 8 meses sin intereses de $146.25.
+El precio efectivo es $1,163.78 con $15 de cashback en Meli Dólar con tarjeta de crédito Mercado Pago. También se puede pagar en 8 meses sin intereses de $147.35.
 
 ## Para quién sí
 
@@ -39,7 +39,7 @@ El precio efectivo es $1,155 con $15 de cashback en Meli Dólar con tarjeta de c
 - Vendedor: Ninja, Tienda oficial, Mercado Líder Platinum, 4.9/5 con 591 opiniones, más de 1,000 vendidos. Compra solo en la tienda oficial.
 - Tamaño: licuadora personal de 700 W, modelo BN300, con 2 vasos de 20 oz, color gris oscuro, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, llega mañana, según la ficha.
-- Precio: $1,170 MXN frente a un precio de lista de $2,199.99 (46% OFF), verificado en vivo el 2 de diciembre; efectivo $1,155 con el cashback en Meli Dólar.
+- Precio: $1,178.78 MXN frente a un precio de lista de $2,199.99 (46% OFF), verificado en vivo el 2 de diciembre; efectivo $1,163.78 con el cashback en Meli Dólar.
 
 ## Preguntas frecuentes
 
@@ -49,7 +49,7 @@ Sí: la ficha es de Ninja, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-$1,170 MXN, con precio de lista de $2,199.99: 46% OFF, verificado en vivo el 2 de diciembre. Con el cashback en Meli Dólar, el efectivo es $1,155.
+$1,178.78 MXN, con precio de lista de $2,199.99: 46% OFF, verificado en vivo el 2 de diciembre. Con el cashback en Meli Dólar, el efectivo es $1,163.78.
 
 ### ¿Cuándo llega?
 
@@ -57,4 +57,4 @@ El envío es gratis por FULL y la ficha marca llegada mañana.
 
 ### ¿Se puede pagar a meses?
 
-Sí: 8 meses sin intereses de $146.25, según la ficha.
+Sí: 8 meses sin intereses de $147.35, según la ficha.
