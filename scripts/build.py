@@ -312,6 +312,134 @@ def history_html(product: dict, history: list) -> str:
     )
 
 
+def price_observations(product_id: str, history: list, currency: str) -> list:
+    """Observaciones de un producto en su moneda, ordenadas por fecha."""
+    obs = [o for o in history
+           if o["product_id"] == product_id and o["currency"] == currency]
+    return sorted(obs, key=lambda o: o["date"])
+
+
+def current_amount(product: dict) -> float | None:
+    """Precio actual para comparar con el mínimo: monto único o min del rango."""
+    price = product["price"]
+    if price["status"] != "verified":
+        return None
+    amount = price.get("amount")
+    return amount if amount is not None else price.get("min")
+
+
+def sparkline_svg(observations: list, width: int, height: int, variant: str) -> str:
+    """Sparkline SVG del historial: línea + punto del mínimo + punto actual.
+
+    variant: card | hero | detail (clase .sparkline--*).
+    Sin observaciones devuelve "" (el contenedor se oculta con :empty).
+    Con 1 observación dibuja solo el punto (sin línea).
+    """
+    if not observations:
+        return ""
+    amounts = [float(o["amount"]) for o in observations]
+    lo, hi = min(amounts), max(amounts)
+    pad = 6
+    x0, x1 = pad, width - pad
+    y0, y1 = pad, height - pad
+    n = len(amounts)
+
+    def x(i):
+        return x0 if n == 1 else x0 + (x1 - x0) * i / (n - 1)
+
+    def y(v):
+        if hi == lo:
+            return (y0 + y1) / 2
+        return y1 - (y1 - y0) * (v - lo) / (hi - lo)
+
+    pts = [(x(i), y(v)) for i, v in enumerate(amounts)]
+    min_i = amounts.index(lo)
+    last_cls = "sparkline-last"
+    cur = amounts[-1]
+    if cur <= lo:
+        last_cls += " sparkline-last--min"
+    elif cur > lo * 1.05:
+        last_cls += " sparkline-last--wait"
+    parts = [
+        f'<svg class="sparkline sparkline--{variant}" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="Historial de precio">'
+    ]
+    if n > 1:
+        d = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in pts)
+        parts.append(f'<path class="sparkline-line" pathLength="100" d="{d}"/>')
+    mx, my = pts[min_i]
+    parts.append(f'<circle class="sparkline-min" cx="{mx:.1f}" cy="{my:.1f}" r="3.5"/>')
+    lx, ly = pts[-1]
+    parts.append(f'<circle class="{last_cls}" cx="{lx:.1f}" cy="{ly:.1f}" r="3.5"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def price_badge(product: dict, history: list) -> str:
+    """Badge de radar: Mínimo histórico | Buen precio | '' (sin historial)."""
+    cur = current_amount(product)
+    if cur is None:
+        return ""
+    stats = price_history_stats(product["id"], history, product["price"]["currency"])
+    if not stats["min"]:
+        return ""
+    lo = stats["min"]
+    if cur <= lo:
+        return '<span class="radar-badge radar-badge--min">Mínimo histórico</span>'
+    if cur <= lo * 1.05:
+        return '<span class="radar-badge radar-badge--good">Buen precio</span>'
+    return ""
+
+
+def _date_num(value: str | None) -> int:
+    try:
+        return int((value or "0000-00-00").replace("-", ""))
+    except ValueError:
+        return 0
+
+
+def featured_order(verified: list, history: list) -> list:
+    """Verificados ordenados por mejor oferta: ratio precio/mínimo ascendente.
+
+    Sin historial van al final. Desempate: fecha de verificación más
+    reciente, luego nombre.
+    """
+    def key(p):
+        cur = current_amount(p)
+        stats = price_history_stats(p["id"], history, p["price"]["currency"])
+        if stats["min"] and cur is not None:
+            return (0, cur / stats["min"],
+                    -_date_num(p["price"].get("source_date")), p["name"])
+        return (1, 0.0, -_date_num(p["price"].get("source_date")), p["name"])
+
+    return sorted(verified, key=key)
+
+
+def featured_verdict(product: dict, history: list) -> tuple[str, str]:
+    """(veredicto, tono) para el producto del día. Tono: min | good | wait."""
+    cur = current_amount(product)
+    stats = price_history_stats(product["id"], history, product["price"]["currency"])
+    if cur is None or not stats["min"]:
+        source_date = product["price"].get("source_date") or "—"
+        return f"Precio verificado el {source_date}", "good"
+    lo = stats["min"]
+    cur_money = product["price"]["currency"]
+    if cur <= lo:
+        if cur < lo:
+            diff = format_money(lo - cur, cur_money)
+            days = (date.today() - date.fromisoformat(stats["first_date"])).days
+            if days <= 0:
+                return f"Hoy está {diff} bajo su mínimo histórico", "min"
+            if days == 1:
+                return f"Hoy está {diff} bajo su mínimo de 1 día", "min"
+            return f"Hoy está {diff} bajo su mínimo de {days} días", "min"
+        return "Está en su mínimo histórico", "min"
+    diff = format_money(cur - lo, cur_money)
+    if cur <= lo * 1.05:
+        return f"Está {diff} sobre su mínimo: buen precio", "good"
+    return f"Está {diff} sobre su mínimo: espera", "wait"
+
+
 def buy_html(product: dict, stores_by_id: dict) -> str:
     """Botones de compra solo con links reales; si no hay ninguno, aviso honesto."""
     buttons = []
@@ -440,7 +568,15 @@ def product_card(product: dict, rates: dict, history: list) -> str:
     ctx = {
         "slug": product["id"],
         "name": product["name"],
+        "niche_code": "TECH" if product["niche"] == "tech" else "FITNESS",
+        "category": product["category"],
         "category_label": CATEGORY_LABELS[product["category"]],
+        "price_status": product["price"]["status"],
+        "card_badge": price_badge(product, history),
+        "card_sparkline": sparkline_svg(
+            price_observations(product["id"], history, product["price"]["currency"]),
+            220, 48, "card",
+        ),
         "price_html": price_html(product, rates),
         "history_html": history_html(product, history),
         "cta_html": cta,
@@ -460,7 +596,11 @@ def build_site(out_dir: Path) -> dict:
     # Home
     index_tpl = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8")
     verified = [p for p in products if p["price"]["status"] == "verified"]
-    verified_sorted = sorted(verified, key=lambda p: (p["niche"], p["name"]))
+    verified_sorted = featured_order(verified, history)
+    featured = verified_sorted[0] if verified_sorted else None
+    featured_verdict_text, featured_verdict_tone = (
+        featured_verdict(featured, history) if featured else ("", "good")
+    )
     index_ctx = {
         "h1": site["h1"],
         "subtitle": site["subtitle"],
@@ -469,6 +609,23 @@ def build_site(out_dir: Path) -> dict:
         "stores_count": len(stores),
         "tech_count": sum(1 for p in products if p["niche"] == "tech"),
         "fitness_count": sum(1 for p in products if p["niche"] == "fitness"),
+        "featured_slug": featured["id"] if featured else "",
+        "featured_name": featured["name"] if featured else "",
+        "featured_meta": (
+            f"{'TECH' if featured['niche'] == 'tech' else 'FITNESS'} · "
+            f"{featured['category'].upper()}"
+            if featured else ""
+        ),
+        "featured_price_html": price_html(featured, rates) if featured else "",
+        "featured_sparkline": (
+            sparkline_svg(
+                price_observations(
+                    featured["id"], history, featured["price"]["currency"]),
+                320, 96, "hero",
+            ) if featured else ""
+        ),
+        "featured_verdict": featured_verdict_text,
+        "featured_verdict_tone": featured_verdict_tone,
         "verified_cards": "".join(
             product_card(p, rates, history) for p in verified_sorted
         ),
@@ -529,6 +686,11 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": price_html(p, rates),
             "history_html": history_html(p, history),
+            "product_badge": price_badge(p, history),
+            "product_sparkline": sparkline_svg(
+                price_observations(p["id"], history, p["price"]["currency"]),
+                360, 110, "detail",
+            ),
             "buy_html": buy_html(p, stores_by_id),
             "price_note": note,
             "price_source": source,

@@ -2,19 +2,34 @@
 <section class="niche-hero">
   <div class="container">
     <p class="breadcrumb"><a href="/">Inicio</a> / {{ niche_title }}</p>
+    <p class="eyebrow">RADAR DE NICHO</p>
     <h1>{{ niche_title }}</h1>
     <p class="page-subtitle">{{ niche_description }}</p>
     <div class="niche-meta-bar">
-      <span class="meta-chip meta-chip--strong">{{ niche_count }} productos seguidos</span>
-      <span class="meta-chip">Moneda original · USD · Moneda local</span>
-      <span class="meta-chip">Sin precios inventados</span>
+      <span class="meta-chip meta-chip--accent">{{ niche_count }} productos seguidos</span>
+      <span class="meta-chip">MONEDA ORIGINAL · USD · MONEDA LOCAL</span>
+      <span class="meta-chip">SIN PRECIOS INVENTADOS</span>
     </div>
   </div>
 </section>
 
 <section class="container niche-catalog" aria-label="Catálogo de {{ niche_title }}">
+  <div class="filter-bar" data-filter-bar hidden>
+    <div class="filter-group" role="group" aria-label="Filtrar por estado de precio">
+      <span class="eyebrow">ESTADO</span>
+      <button type="button" class="filter-btn is-active" data-filter-status="all">Todos</button>
+      <button type="button" class="filter-btn" data-filter-status="verified">Verificados</button>
+      <button type="button" class="filter-btn" data-filter-status="pending">Por verificar</button>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
+      <span class="eyebrow">CATEGORÍA</span>
+      <button type="button" class="filter-btn is-active" data-filter-category="all">Todas</button>
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite"></p>
+  </div>
+
   {{{ empty_state }}}
-  <div class="product-grid">
+  <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>
 </section>

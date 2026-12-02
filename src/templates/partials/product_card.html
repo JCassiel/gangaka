@@ -1,8 +1,17 @@
 <!-- src/templates/partials/product_card.html -->
-<article class="product-card">
+<article class="product-card" data-category="{{ category }}" data-category-label="{{ category_label }}" data-status="{{ price_status }}">
+  <div class="product-card-top">
+    <p class="product-card-category">{{ niche_code }} · {{ category_label }}</p>
+    {{{ card_badge }}}
+  </div>
   <h3 class="product-card-name"><a href="/producto/{{ slug }}/">{{ name }}</a></h3>
-  <p class="product-card-category">{{ category_label }}</p>
   {{{ price_html }}}
+  <div class="product-card-sparkline">
+    {{{ card_sparkline }}}
+  </div>
   {{{ history_html }}}
-  {{{ cta_html }}}
+  <div class="product-card-foot">
+    {{{ cta_html }}}
+    <span class="product-card-action" aria-hidden="true">Ver oferta →</span>
+  </div>
 </article>

@@ -1,14 +1,12 @@
 // src/templates/main.js
-// Muestra el equivalente en moneda local junto a cada precio.
-// Detección por zona horaria + idioma del navegador (misma técnica que
-// TrabajaIA). Sin IP, sin backend, sin cookies: solo USD de base y las
-// tasas de #rates-data. Sin JS, solo se ve el precio en su moneda original.
+// 1) Equivalente en moneda local junto a cada precio (zona horaria + idioma,
+//    sin IP, sin backend, sin cookies).
+// 2) Filtros progresivos por categoría y estado de precio en páginas de nicho
+//    (los controles empiezan hidden y solo se muestran cuando hay tarjetas).
 (() => {
   "use strict";
 
-  // Zonas horarias IANA -> moneda local (Latinoamérica + principales).
   const TIMEZONE_TO_CURRENCY = {
-    // México
     "America/Mexico_City": "MXN", "America/Cancun": "MXN",
     "America/Merida": "MXN", "America/Monterrey": "MXN",
     "America/Matamoros": "MXN", "America/Mazatlan": "MXN",
@@ -16,7 +14,6 @@
     "America/Hermosillo": "MXN", "America/Tijuana": "MXN",
     "America/Bahia_Banderas": "MXN", "America/Ciudad_Juarez": "MXN",
     "Mexico/General": "MXN",
-    // Brasil
     "America/Sao_Paulo": "BRL", "America/Fortaleza": "BRL",
     "America/Recife": "BRL", "America/Bahia": "BRL",
     "America/Belem": "BRL", "America/Manaus": "BRL",
@@ -25,7 +22,6 @@
     "America/Maceio": "BRL", "America/Araguaina": "BRL",
     "America/Santarem": "BRL", "America/Boa_Vista": "BRL",
     "America/Noronha": "BRL", "Brazil/East": "BRL",
-    // Colombia, Argentina, Chile, Perú, Uruguay, Paraguay, Bolivia, Ecuador
     "America/Bogota": "COP",
     "America/Argentina/Buenos_Aires": "ARS", "America/Argentina/Cordoba": "ARS",
     "America/Argentina/Salta": "ARS", "America/Argentina/Mendoza": "ARS",
@@ -36,13 +32,11 @@
     "America/La_Paz": "BOB",
     "America/Guayaquil": "USD", "America/Quito": "USD",
     "America/Caracas": "USD",
-    // Centroamérica y Caribe
     "America/Guatemala": "GTQ", "America/Tegucigalpa": "HNL",
     "America/El_Salvador": "USD", "America/Managua": "NIO",
     "America/Costa_Rica": "CRC", "America/Panama": "USD",
     "America/Santo_Domingo": "DOP", "America/Havana": "USD",
     "America/Puerto_Rico": "USD",
-    // Estados Unidos y resto
     "America/New_York": "USD", "America/Chicago": "USD",
     "America/Denver": "USD", "America/Los_Angeles": "USD",
     "Europe/Madrid": "EUR", "Europe/London": "GBP"
@@ -70,15 +64,18 @@
 
   function formatMoney(amount, currency) {
     try {
-      return new Intl.NumberFormat("es-MX", {
-        style: "currency", currency, maximumFractionDigits: 2
+      const formatted = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency,
+        maximumFractionDigits: amount >= 100 ? 0 : 2
       }).format(amount);
+      return formatted.includes(currency) ? formatted : formatted + " " + currency;
     } catch (e) {
-      return currency + " " + amount.toFixed(2);
+      return "$" + amount.toFixed(2) + " " + currency;
     }
   }
 
-  function main() {
+  function initLocalPrices() {
     const ratesEl = document.getElementById("rates-data");
     if (!ratesEl) return;
     let rates;
@@ -89,20 +86,85 @@
     }
     if (!rates || !rates.rates) return;
     const target = detectCurrency();
-    const targetRate = rates.rates[target];
+    const targetRate = target === "USD" ? 1 : rates.rates[target];
     if (!targetRate) return;
 
     document.querySelectorAll("[data-price-amount][data-price-currency]").forEach(el => {
       const amount = parseFloat(el.getAttribute("data-price-amount"));
       const source = el.getAttribute("data-price-currency");
-      if (!amount || !rates.rates[source] || source === target) return;
-      const usd = amount / rates.rates[source];
+      const sourceRate = source === "USD" ? 1 : rates.rates[source];
+      if (!amount || !sourceRate || source === target || target === "USD") return;
+      const usd = amount / sourceRate;
       const local = usd * targetRate;
       const span = document.createElement("span");
       span.className = "local-price";
       span.textContent = "≈ " + formatMoney(local, target);
       el.appendChild(span);
     });
+  }
+
+  function initNicheFilters() {
+    const bar = document.querySelector("[data-filter-bar]");
+    const grid = document.querySelector("[data-product-grid]");
+    if (!bar || !grid) return;
+    const cards = Array.from(grid.querySelectorAll(".product-card"));
+    if (!cards.length) return;
+
+    const catContainer = bar.querySelector("[data-filter-categories]");
+    const countEl = bar.querySelector("[data-filter-count]");
+    const seen = new Map();
+    cards.forEach(card => {
+      const slug = card.getAttribute("data-category");
+      const label = card.getAttribute("data-category-label") || slug;
+      if (slug && !seen.has(slug)) seen.set(slug, label);
+    });
+
+    seen.forEach((label, slug) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-btn";
+      btn.setAttribute("data-filter-category", slug);
+      btn.textContent = label;
+      catContainer.appendChild(btn);
+    });
+
+    let activeStatus = "all";
+    let activeCategory = "all";
+
+    function applyFilters() {
+      let visible = 0;
+      cards.forEach(card => {
+        const matchStatus = activeStatus === "all" || card.getAttribute("data-status") === activeStatus;
+        const matchCat = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
+        const show = matchStatus && matchCat;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) {
+        countEl.textContent = visible + " de " + cards.length + " visibles";
+      }
+    }
+
+    bar.addEventListener("click", event => {
+      const btn = event.target.closest(".filter-btn");
+      if (!btn) return;
+      if (btn.hasAttribute("data-filter-status")) {
+        activeStatus = btn.getAttribute("data-filter-status");
+        bar.querySelectorAll("[data-filter-status]").forEach(b => b.classList.toggle("is-active", b === btn));
+      } else if (btn.hasAttribute("data-filter-category")) {
+        activeCategory = btn.getAttribute("data-filter-category");
+        bar.querySelectorAll("[data-filter-category]").forEach(b => b.classList.toggle("is-active", b === btn));
+      }
+      applyFilters();
+    });
+
+    bar.hidden = false;
+    applyFilters();
+  }
+
+  function main() {
+    initLocalPrices();
+    initNicheFilters();
   }
 
   if (document.readyState === "loading") {

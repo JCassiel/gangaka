@@ -3,8 +3,8 @@
   <div class="container">
     <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/{{ niche }}/">{{ niche_label }}</a></p>
     <div class="product-badges-row">
-      <span class="product-niche-pill product-niche-pill--{{ niche }}">{{ niche_label }}</span>
-      <span class="product-category-pill">{{ category_label }}</span>
+      <span class="eyebrow">{{ niche_label }} · {{ category_label }}</span>
+      {{{ product_badge }}}
     </div>
     <h1>{{ name }}</h1>
   </div>
@@ -14,12 +14,16 @@
   <div class="product-layout">
     <div class="product-decision">
       <div class="product-price-box">
-        <p class="price-box-label">Precio actual</p>
+        <p class="eyebrow">PRECIO VERIFICADO</p>
         {{{ price_html }}}
+        <div class="product-detail-sparkline">
+          {{{ product_sparkline }}}
+        </div>
         {{{ history_html }}}
       </div>
 
       <div class="product-buy-section">
+        <p class="eyebrow">COMPRA</p>
         <h2 class="product-buy-title">Dónde comprar</h2>
         {{{ buy_html }}}
       </div>
@@ -28,26 +32,27 @@
     <aside class="product-sidebar">
       <div class="product-media-slot" aria-label="Espacio reservado para imagen oficial del producto">
         <div>
-          <p class="product-media-kicker">{{ niche_label }} · {{ category_label }}</p>
+          <p class="eyebrow">{{ niche_label }} · {{ category_label }}</p>
           <p class="product-media-title">{{ name }}</p>
         </div>
         <p class="product-media-caption">Imagen oficial pendiente del pipeline de APIs de tiendas.</p>
       </div>
 
       <div class="product-notes">
+        <p class="eyebrow">DATOS VERIFICADOS</p>
         <h2>Lo que sabemos de este producto</h2>
         <p class="product-note-text">{{ price_note }}</p>
         <dl class="verification-meta">
           <div class="verification-row">
-            <dt>Fuente del precio</dt>
+            <dt>FUENTE DEL PRECIO</dt>
             <dd>{{ price_source }}</dd>
           </div>
           <div class="verification-row">
-            <dt>Fecha de verificación</dt>
+            <dt>FECHA DE VERIFICACIÓN</dt>
             <dd>{{ price_source_date }}</dd>
           </div>
           <div class="verification-row">
-            <dt>Categoría</dt>
+            <dt>CATEGORÍA</dt>
             <dd>{{ category_label }}</dd>
           </div>
         </dl>

@@ -2,19 +2,15 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">Seguimiento de precios · Latinoamérica</p>
+      <p class="eyebrow">RADAR DE PRECIOS · LATINOAMÉRICA</p>
       <h1>{{ h1 }}</h1>
       <p class="hero-subtitle">{{ subtitle }}</p>
       <div class="hero-cta">
         <a class="button button--primary" href="/tech/">Explorar tecnología</a>
         <a class="button" href="/fitness/">Ver deporte y fitness</a>
       </div>
-    </div>
-
-    <aside class="hero-panel" aria-label="Resumen del catálogo">
-      <p class="hero-panel-title">Estado del catálogo hoy</p>
-      <dl class="hero-stats">
-        <div class="hero-stat hero-stat--highlight">
+      <dl class="hero-stats" aria-label="Resumen del catálogo">
+        <div class="hero-stat hero-stat--accent">
           <dd>{{ products_verified }}</dd>
           <dt>Ofertas con precio verificado</dt>
         </div>
@@ -27,7 +23,22 @@
           <dt>Tiendas monitoreadas</dt>
         </div>
       </dl>
-      <p class="hero-panel-note">Cada precio muestra su moneda original, su equivalente en USD y la referencia en tu moneda local.</p>
+    </div>
+
+    <aside class="radar-panel" aria-label="Radar del producto del día">
+      <div class="radar-panel-head">
+        <span class="eyebrow">RADAR DEL DÍA</span>
+        <span class="radar-meta">{{ featured_meta }}</span>
+      </div>
+      <h2 class="radar-title">
+        <a href="/producto/{{ featured_slug }}/">{{ featured_name }}</a>
+      </h2>
+      {{{ featured_price_html }}}
+      <div class="radar-chart">
+        {{{ featured_sparkline }}}
+      </div>
+      <p class="radar-verdict radar-verdict--{{ featured_verdict_tone }}">{{ featured_verdict }}</p>
+      <a class="radar-link" href="/producto/{{ featured_slug }}/">Ver historial y ficha completa →</a>
     </aside>
   </div>
 </section>
@@ -35,35 +46,29 @@
 <section class="section-block container" aria-labelledby="titulo-nichos">
   <div class="section-head">
     <div>
-      <p class="section-kicker">Secciones</p>
-      <h2 id="titulo-nichos">Dos nichos, un solo criterio de precio</h2>
+      <p class="eyebrow">NICHOS</p>
+      <h2 id="titulo-nichos">Dos nichos, un solo criterio</h2>
     </div>
   </div>
   <div class="niche-grid">
     <article class="niche-card niche-card--tech">
       <div class="niche-card-top">
-        <span class="niche-tag niche-tag--tech">Tecnología</span>
-        <span class="niche-status niche-status--active">Activo · Piloto</span>
+        <span class="eyebrow">TECH · ACTIVO</span>
+        <span class="niche-count">{{ tech_count }} productos seguidos</span>
       </div>
       <h3><a href="/tech/">Tecnología</a></h3>
       <p class="niche-card-desc">Handhelds, consolas, juegos, audio y hardware para PC, con seguimiento real de precios e historial verificado.</p>
-      <div class="niche-card-foot">
-        <p class="niche-count">{{ tech_count }} productos seguidos</p>
-        <span class="niche-enter" aria-hidden="true">Ir a Tecnología →</span>
-      </div>
+      <span class="niche-enter" aria-hidden="true">Abrir radar de tecnología →</span>
     </article>
 
     <article class="niche-card niche-card--fitness">
       <div class="niche-card-top">
-        <span class="niche-tag niche-tag--fitness">Deporte y fitness</span>
-        <span class="niche-status">En armado</span>
+        <span class="eyebrow">FITNESS · EN ARMADO</span>
+        <span class="niche-count">{{ fitness_count }} productos seguidos</span>
       </div>
       <h3><a href="/fitness/">Deporte y fitness</a></h3>
-      <p class="niche-card-desc">Suplementos, equipo de entrenamiento y wearables. Este nicho se está armando: los primeros productos con precio verificado llegan pronto.</p>
-      <div class="niche-card-foot">
-        <p class="niche-count">{{ fitness_count }} productos seguidos</p>
-        <span class="niche-enter" aria-hidden="true">Ver sección →</span>
-      </div>
+      <p class="niche-card-desc">Este nicho se está armando: los primeros productos con precio verificado llegan pronto.</p>
+      <span class="niche-enter" aria-hidden="true">Ver sección →</span>
     </article>
   </div>
 </section>
@@ -71,41 +76,26 @@
 <section class="section-block container" aria-labelledby="titulo-ofertas">
   <div class="section-head">
     <div>
-      <p class="section-kicker">Precios verificados</p>
+      <p class="eyebrow">OFERTAS DESTACADAS</p>
       <h2 id="titulo-ofertas">Ofertas con precio verificado</h2>
-      <p class="section-note">Cada precio se verificó contra la tienda o contra una compra o venta real, con fuente y fecha visibles en su ficha.</p>
+      <p class="section-note">Ordenadas por caída frente a su mínimo histórico y, sin historial suficiente, por fecha de verificación más reciente.</p>
     </div>
-    <span class="section-pill">{{ products_verified }} con precio verificado</span>
+    <span class="section-counter">{{ products_verified }} con precio verificado</span>
   </div>
   <div class="product-grid">
     {{{ verified_cards }}}
   </div>
 </section>
 
-<section class="section-block container" aria-labelledby="titulo-como">
-  <div class="section-head">
+<section class="section-block container" aria-label="Frescura de datos y monetización">
+  <div class="trust-banner" role="note">
     <div>
-      <p class="section-kicker">Metodología</p>
-      <h2 id="titulo-como">Cómo verifica Gangaka cada precio</h2>
+      <p class="eyebrow">VERIFICACIÓN</p>
+      <p>Precios verificados contra la tienda o contra una compra o venta real, con fuente y fecha visibles en cada ficha.</p>
     </div>
-  </div>
-  <ol class="how-steps">
-    <li>
-      <strong>Seguimiento por APIs oficiales</strong>
-      <p>Consultamos los precios contra las APIs oficiales de Amazon, Mercado Libre y AliExpress, o mediante verificación documentada. Sin scraping.</p>
-    </li>
-    <li>
-      <strong>Historial y mínimo histórico</strong>
-      <p>Registramos cada observación por fecha y moneda para que sepas si el precio de hoy está en su mínimo histórico o conviene esperar.</p>
-    </li>
-    <li>
-      <strong>Moneda clara para toda Latinoamérica</strong>
-      <p>Nunca mostramos un signo de pesos ambiguo: cada cifra incluye su moneda original, el equivalente en USD y la conversión local en tu navegador.</p>
-    </li>
-  </ol>
-
-  <div class="trust-banner" role="note" aria-label="Frescura de datos y monetización">
-    <p><strong>Actualización de precios:</strong> Precios verificados contra la tienda o contra una compra o venta real, con fuente y fecha visibles en cada ficha. Los enlaces pueden ser de afiliados.</p>
-    <p><strong>Transparencia:</strong> Enlaces de afiliados: si compras por un enlace de Gangaka, el sitio puede recibir una comisión sin costo extra para ti.</p>
+    <div>
+      <p class="eyebrow">MONETIZACIÓN</p>
+      <p>Enlaces de afiliados: si compras por un enlace de Gangaka, el sitio puede recibir una comisión sin costo extra para ti.</p>
+    </div>
   </div>
 </section>

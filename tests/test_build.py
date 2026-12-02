@@ -67,6 +67,59 @@ def test_price_history_stats_minimo():
     assert B.price_history_stats("nintendo-switch-2", history, "MXN")["min"] is None
 
 
+def test_sparkline_sin_observaciones_vacio():
+    assert B.sparkline_svg([], 220, 48, "card") == ""
+
+
+def test_sparkline_una_observacion_solo_punto():
+    obs = [{"date": "2026-12-01", "amount": 100}]
+    svg = B.sparkline_svg(obs, 220, 48, "card")
+    assert "sparkline sparkline--card" in svg
+    assert "<path" not in svg
+    assert "sparkline-min" in svg
+    assert "sparkline-last--min" in svg
+
+
+def test_sparkline_dos_observaciones_linea_y_minimo():
+    obs = [
+        {"date": "2026-11-30", "amount": 200},
+        {"date": "2026-12-01", "amount": 150},
+    ]
+    svg = B.sparkline_svg(obs, 220, 48, "card")
+    assert '<path class="sparkline-line" pathLength="100"' in svg
+    assert svg.count("<circle") == 2
+
+
+def test_price_badge_minimo_y_buen_precio():
+    history = load("price_history.json")
+    by_id = {p["id"]: p for p in load("products.json")}
+    assert "Mínimo histórico" in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
+    prod = {"id": "x", "price": {"status": "verified", "currency": "MXN", "amount": 1030}}
+    hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
+    assert "Buen precio" in B.price_badge(prod, hist)
+    prod["price"]["amount"] = 1100
+    assert B.price_badge(prod, hist) == ""
+    pending = {"id": "x", "price": {"status": "pending", "currency": "MXN"}}
+    assert B.price_badge(pending, hist) == ""
+
+
+def test_featured_order_y_veredicto():
+    history = load("price_history.json")
+    products = load("products.json")
+    verified = [p for p in products if p["price"]["status"] == "verified"]
+    ordered = B.featured_order(verified, history)
+    assert ordered[0]["id"] == "msi-claw-8-ai-plus-nueva"
+    verdict, tone = B.featured_verdict(ordered[0], history)
+    assert verdict == "Está en su mínimo histórico"
+    assert tone == "min"
+    prod = {"id": "x", "price": {"status": "verified", "currency": "MXN",
+                                 "amount": 1100, "source_date": "2026-12-01"}}
+    hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
+    verdict, tone = B.featured_verdict(prod, hist)
+    assert tone == "wait"
+    assert "$100 MXN" in verdict
+
+
 # --- Reglas de datos (nunca inventar precios, links ni comisiones) ---
 
 
@@ -184,3 +237,15 @@ def test_build_genera_21_paginas_y_sitemap(tmp_path):
     assert "Enlaces de compra próximamente" in product
     assert "application/ld+json" in product
     assert "TBD" not in product
+
+
+def test_build_home_radar_del_dia(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "RADAR DEL DÍA" in home
+    assert "TECH · HANDHELDS" in home
+    assert "Está en su mínimo histórico" in home
+    assert "/producto/msi-claw-8-ai-plus-nueva/" in home
+    assert home.count("sparkline sparkline--card") == 11
+    assert "radar-badge--min" in home
