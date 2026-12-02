@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: bose-soundlink-flex-ii
-draft: true
+draft: false
 ---
 
 La música suena distinto cuando no está atrapada en el celular. Una bocina portátil de marca cambia cómo se escucha todo: la cocina, el patio, el viaje. La Bose SoundLink Flex II de 2ª generación, en color Negro, está en Mercado Libre a MX$2,762 en la tienda oficial de Bose, con 29% OFF sobre su lista de MX$3,899. Ojo: solo quedan 4 unidades.

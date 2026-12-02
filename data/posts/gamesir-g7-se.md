@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: gamesir-g7-se
-draft: true
+draft: false
 ---
 
 ¿Cuánto hace que tu control ya no apunta donde debe? El drift es el enemigo silencioso de todo jugador: el personaje se mueve solo, la mira se va de lado y terminas culpando al juego cuando el problema es el stick. El GameSir G7 SE ataca justo eso con joysticks Hall Effect, y lo hace a precio de control de gama media: MX$858.56 en la ficha, o MX$703.49 con cupones, monedas y Perks en checkout.

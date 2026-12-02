@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: playstation-5-slim-digital-825gb
-draft: true
+draft: false
 ---
 
 Quieres entrarle a la nueva generación, pero una consola nueva con juegos se va arriba de MX$15,000 fácil, y encima hay que cazarla entre revendedores. La PlayStation 5 Slim Digital de 825 GB ya trae dos juegos digitales incluidos — Gran Turismo 7 y ASTRO BOT — y está en Mercado Libre a MX$12,499.55, en la tienda oficial de PlayStation.

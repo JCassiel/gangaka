@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: xiaomi-robot-vacuum-s40
-draft: true
+draft: false
 ---
 
 El piso se ensucia todos los días y barrer y trapear a mano se vuelve una tarea que siempre queda pendiente. Un robot aspirador lo hace por ti en automático. El Xiaomi Robot Vacuum S40 está en Mercado Libre a MX$3,899, en la tienda oficial de Xiaomi, con 22% OFF.

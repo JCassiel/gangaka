@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: samsung-galaxy-s26-ultra
-draft: true
+draft: false
 ---
 
 Quieres el mejor Galaxy que hay, con la mejor cámara y el máximo rendimiento, pero el precio de lista se va arriba de MX$37,000. El Samsung Galaxy S26 Ultra de 512 GB está en Mercado Libre a MX$25,499, en la tienda oficial de Samsung, con 32% OFF.

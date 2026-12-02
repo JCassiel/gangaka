@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: gamesir-tarantula-pro
-draft: true
+draft: false
 ---
 
 ¿Juegas en Switch 2 y el control que trae la consola se te queda corto? El GameSir Tarantula Pro es un control inalámbrico pensado para quien quiere más botones, más precisión y menos sustos de drift: 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC, a MX$1,075.32 en la ficha, o MX$883.83 con cupones, monedas y Perks en checkout.

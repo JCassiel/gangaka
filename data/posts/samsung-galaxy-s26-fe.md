@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: samsung-galaxy-s26-fe
-draft: true
+draft: false
 ---
 
 Tu celular ya va lento, la batería no aguanta el día y cambiarlo por el tope de gama se va arriba de MX$25,000. La versión FE es el punto medio de Samsung: lo esencial de la gama alta sin el precio del Ultra. El Samsung Galaxy S26 FE 5G de 256 GB está en Mercado Libre a MX$14,159.18, en la tienda oficial de Samsung, con 26% OFF.

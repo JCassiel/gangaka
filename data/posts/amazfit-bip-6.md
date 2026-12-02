@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: amazfit-bip-6
-draft: true
+draft: false
 ---
 
 ¿Cuántas veces al día sacas el celular solo para ver la hora o una notificación? El reloj que llevas en la muñeca puede hacer ese trabajo por ti, y no tiene que costar lo de un flagship. El Amazfit Bip 6 de 46 mm, en color Negro Mesh, está en Mercado Libre a MX$1,619 en la tienda oficial de Amazfit, con 10% OFF sobre su lista de MX$1,799.

@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: marshall-emberton-iii
-draft: true
+draft: false
 ---
 
 Las bocinas portátiles baratas suenan planas y se ven genéricas, y si te gusta el diseño clásico, ninguna te convence. La Marshall Emberton III tiene ese look inconfundible de Marshall en una bocina que cabe en la mano. Está en Mercado Libre a MX$3,749, en la tienda oficial de Marshall Headphones, y quedan las últimas 4 unidades.
