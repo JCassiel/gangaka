@@ -90,3 +90,11 @@ Ya estaban anotadas en el doc de scouting (ronda 26): Baseus 10000mAh Magnetic P
 
 ### Segunda línea ML — verificación lanzada 2 dic ~17:07 (Mac C)
 LG Nano 65" 65NU855BPSA, QCY H3 Pro, Infinix Xwatch H4 — resultado pendiente.
+
+### Segunda línea ML — verificación (Mac C, 17:08–17:09): 2 PASAN, 1 DESCARTADO
+
+- **QCY H3 Pro — PASA (precio al alza vs la pista):** $864.34 MXN (50% OFF de $1,731.06), negro; blanco $918.12, violeta $916.26. Tienda oficial QCY (verificada), MercadoLíder Platinum, +50 mil ventas. 4.8★, 15,465 opiniones (7,437 comentarios), +10 mil vendidos. FULL, +50 en stock. La pista vieja era $732–$811 (dic 2025–abr 2026): el precio subió, pero sigue siendo 50% OFF de lista con base de reseñas enorme. Link: https://www.mercadolibre.com.mx/qcy-h3-pro-anc-auriculares-bt-54-conexion-dual-50db-hi-res-color-negro/p/MLM42620829 — se carga a $864.34.
+- **Infinix Xwatch H4 — PASA:** $370.89 MXN (56% OFF de $856.63), negro (también azul y gris), más barato que la pista $392.02. SÍ existe tienda oficial Infinix en ML. MercadoLíder Platinum, +5 mil ventas, +10 mil seguidores. 4.8★, 227 opiniones, +1,000 vendidos. FULL, +50 en stock. Otras publicaciones oficiales del mismo modelo a $385.32 y $394.02. Link: https://www.mercadolibre.com.mx/smartwatch-infinix-xwatch-h4-con-llamadas-bluetooth-y-pantalla-hd-de-204/p/MLM69727717 — se carga a $370.89.
+- LG Nano 65" 65NU855BPSA — DESCARTADO: el precio $7,989 no existe como nuevo en tienda oficial. Solo hay una usada a $8,000 (vendedor VAJE8760444, entrega a acordar en Atizapán, sin envío gratis) y nuevas desde $18,000 (LA CANCHA, no oficial). No hay publicación oficial LG para este modelo.
+
+**Ronda 27 — balance final de verificación: 9 PASAN de 15 verificados** (ML 7: Crispi Pro, Boom 2, Redmi Buds 8 Pro, S25 Ultra, Liberty 4 NC, QCY H3 Pro, Infinix Xwatch H4; AE 2: 1MORE SE, MINI). Carga ML de 7 lanzada tras el lote AE.
