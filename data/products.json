@@ -2237,5 +2237,61 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005009684386541"
+    },
+    "id": "soundpeats-h3",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mM8CJTN"
+    },
+    "name": "SoundPEATS H3",
+    "niche": "tech",
+    "price": {
+      "amount": 1924.44,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "SoundPEATS Official Store. 4.7/5 (538 reseñas), +2,000 vendidos. Lista MX$5,007.18. Audífonos híbridos 1DD+2BA, HiFi, ANC adaptativa 55 dB, LDAC. Color negro. Envío gratis (13–22 dic). Checkout verificado MX$1,421.40 (cupón de tienda DILIMH3 −MX$244.47 + MXBF4 −MX$200 + Coins −MX$38.57 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. OJO: la pista de ~MX$1,368 no correspondía a este listado oficial (el precio vivo es MX$1,924.44). Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — SoundPEATS Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1421.4,
+      "checkout_max": 1924.44
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005008774483451"
+    },
+    "id": "haylou-solar-ultra-gps",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mLR39rH"
+    },
+    "name": "HAYLOU Solar Ultra GPS",
+    "niche": "fitness",
+    "price": {
+      "amount": 1266.97,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Haylou Official Store. 4.8/5 (1,279 reseñas), +3,000 vendidos. Lista MX$2,533.93. Smartwatch AMOLED 1.6\", GPS de 5 satélites, 5ATM, llamadas Bluetooth. Variante Black-22MM Purple. Envío gratis (12–23 dic). Checkout verificado MX$1,000.32 (MXBF16 −MX$190 + Coins −MX$56.65 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Otro listado oficial (HF009) tiene checkout MX$938.72. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1000.32,
+      "checkout_max": 1266.97
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

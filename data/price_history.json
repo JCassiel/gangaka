@@ -654,5 +654,21 @@
     "product_id": "realme-buds-air8",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1924.44,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "soundpeats-h3",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1266.97,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-solar-ultra-gps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
