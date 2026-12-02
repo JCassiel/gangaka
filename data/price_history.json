@@ -1038,5 +1038,13 @@
     "product_id": "bose-soundlink-flex-ii",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1075.32,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "gamesir-tarantula-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

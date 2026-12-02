@@ -165,8 +165,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 128
-    assert len(verified) == 127
+    assert len(products) == 129
+    assert len(verified) == 128
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -323,10 +323,11 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ninja-creami-nc301laa"]["price"]["amount"] == 3829
     assert by_id["tp-link-tapo-c210"]["price"]["amount"] == 549
     assert by_id["soundcore-space-2"]["price"]["amount"] == 1999
-    # Ronda 25 (3 productos, verificación en vivo 2 dic 2026).
+    # Ronda 25 (4 productos, verificación en vivo 2 dic 2026).
     assert by_id["gamesir-g7-se"]["price"]["amount"] == 858.56
     assert by_id["amazfit-bip-6"]["price"]["amount"] == 1619
     assert by_id["bose-soundlink-flex-ii"]["price"]["amount"] == 2762
+    assert by_id["gamesir-tarantula-pro"]["price"]["amount"] == 1075.32
 
 
 def test_links_de_referido_verificados():
@@ -515,10 +516,12 @@ def test_links_de_referido_verificados():
     assert by_id["tp-link-tapo-c210"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM19663400?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["soundcore-space-2"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM5241333914?matt_tool=20380413&matt_word=cassielrom"
     # Ronda 25, verificación en vivo 2 dic 2026 (G7 SE del banner SiteStripe,
-    # comisión 7%; Bip 6 y Flex II del linkbuilder ML).
+    # comisión 7%; Bip 6 y Flex II del linkbuilder ML; Tarantula Pro
+    # del banner SiteStripe, comisión 7%).
     assert by_id["gamesir-g7-se"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mMnKWqr"
     assert by_id["amazfit-bip-6"]["links"]["mercadolibre-mx"] == "https://meli.la/1xJeuLw"
     assert by_id["bose-soundlink-flex-ii"]["links"]["mercadolibre-mx"] == "https://meli.la/2wyn6J7"
+    assert by_id["gamesir-tarantula-pro"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mtVmc2B"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -647,6 +650,7 @@ def test_links_de_referido_verificados():
                 ("gamesir-g7-se", "aliexpress"),
                 ("amazfit-bip-6", "mercadolibre-mx"),
                 ("bose-soundlink-flex-ii", "mercadolibre-mx"),
+                ("gamesir-tarantula-pro", "aliexpress"),
             }:
                 assert url is None
 
@@ -665,7 +669,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 130
+    assert len(history) == 131
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -746,33 +750,33 @@ def test_build_solo_publica_con_link(tmp_path):
     # fichas ronda 7 ML (Watch Fit 4, Buds FE, Boom Go 3i) + 2 fichas
     # ronda 7 AE (Cyclone 2, CHU II);
     # 111 posts publicados (16 + 95 aprobados por Cassiel, 2 dic 2026);
-    # 10 borradores (5 ML en revisión + listicle fitness + Skullcandy
-    # + 3 ronda 25).
+    # 11 borradores (5 ML en revisión + listicle fitness + Skullcandy
+    # + 4 ronda 25).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 239
-    assert summary["products"] == 124
-    assert summary["verified"] == 124
+    assert summary["pages"] == 240
+    assert summary["products"] == 125
+    assert summary["verified"] == 125
     assert summary["pending"] == 0
     assert summary["posts"] == 111
-    assert summary["drafts"] == 10
+    assert summary["drafts"] == 11
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 124
+    assert len(product_pages) == 125
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 239
+    assert sitemap.count("<url>") == 240
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "124 con precio verificado" in home
+    assert "125 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -796,7 +800,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 124
+    assert home.count("sparkline sparkline--card") == 125
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---

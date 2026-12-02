@@ -3451,5 +3451,33 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005007805977883"
+    },
+    "id": "gamesir-tarantula-pro",
+    "image": "gamesir-tarantula-pro.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mtVmc2B"
+    },
+    "name": "GameSir Tarantula Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 1075.32,
+      "checkout_max": 1075.32,
+      "checkout_min": 883.83,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.9/5 (162 reseñas), 800+ vendidos, 38 disponibles. Lista MX$1,448.16 (26% OFF). Variante verificada: Tarantula Pro only, Black. Control inalámbrico para Switch 2 con 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC. Envío gratis (llega 13–23 dic). Checkout verificado MX$883.83 (cupones −MX$150, Coins −MX$21.49, Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — GameSir Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
