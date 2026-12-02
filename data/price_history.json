@@ -1046,5 +1046,29 @@
     "product_id": "gamesir-tarantula-pro",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1355.15,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1126.14,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "vention-power-bank-100w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 619.32,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "gamesir-x5-lite",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

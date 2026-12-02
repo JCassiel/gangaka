@@ -80,7 +80,7 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 120
+    assert len(posts) == 123
     assert errors == []
     assert drafts == 2  # listicle fitness + Skullcandy
 
@@ -123,8 +123,8 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 249
-    assert summary["posts"] == 120
+    assert summary["pages"] == 255
+    assert summary["posts"] == 123
     assert summary["drafts"] == 2
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
@@ -165,11 +165,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 249  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic)
-    assert summary["posts"] == 120
+    assert summary["pages"] == 255  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic)
+    assert summary["posts"] == 123
     assert summary["drafts"] == 2  # listicle fitness + Skullcandy
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 249
+    assert sitemap.count("<url>") == 255
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -382,11 +382,11 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 249  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic)
-    assert summary["posts"] == 120
+    assert summary["pages"] == 255  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic)
+    assert summary["posts"] == 123
     assert summary["drafts"] == 2  # listicle fitness + Skullcandy
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 249
+    assert sitemap.count("<url>") == 255
     esperados = {
         "xiaomi-smart-band-9-active": (
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (mínimo histórico)",
@@ -421,11 +421,11 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 250  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic)
-    assert summary["posts"] == 121
+    assert summary["pages"] == 256  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic)
+    assert summary["posts"] == 124
     assert summary["drafts"] == 1  # queda 1 borrador (Skullcandy)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 250
+    assert sitemap.count("<url>") == 256
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
@@ -503,7 +503,7 @@ def test_ficha_jsonld_con_imagen(published_site):
 def test_sitemap_lastmod_real_e_imagenes(published_site):
     out, _ = published_site
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 249
+    assert sitemap.count("<url>") == 255
     assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
     # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
     assert "<lastmod>2026-12-01</lastmod>" in sitemap
@@ -523,7 +523,7 @@ def test_feed_rss_con_imagenes(published_site):
     assert "<title>Gangaka — Blog</title>" in feed
     assert "<link>https://gangaka.com/blog/</link>" in feed
     assert "<language>es-MX</language>" in feed
-    assert feed.count("<item>") == 120
+    assert feed.count("<item>") == 123
     assert "https://gangaka.com/blog/ayn-thor-base/" in feed
     assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
             'type="image/jpeg" width="1200" height="900" />' in feed)
