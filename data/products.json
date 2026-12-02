@@ -1823,5 +1823,61 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005010470633671"
+    },
+    "id": "haylou-solar-lite-2",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3NDymb3"
+    },
+    "name": "HAYLOU Solar Lite 2",
+    "niche": "fitness",
+    "price": {
+      "amount": 484.31,
+      "checkout_max": 611.45,
+      "checkout_min": 506.6,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$484.31 (lista MX$1,282.13, 62% OFF). Precio final aproximado MX$506.60–611.45: MX$506.60 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+) y Perks (−MX$20) y monedas, verificado en checkout; el checkout suma impuesto MX$127.14, así que aun con cupones el total queda por encima del precio de ficha. Sin descuentos el total sería MX$611.45. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Variante Silver; pantalla AMOLED 1.43\". Envío gratis (entrega 10–16 dic). Vendedor: Haylou Flagship Store, Brand+, 98.3% positivas, 4.9/5 (876 reseñas), 4,000+ vendidos. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005011749216563"
+    },
+    "id": "haylou-watch-3",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c44oZIb7"
+    },
+    "name": "HAYLOU Watch 3",
+    "niche": "fitness",
+    "price": {
+      "amount": 560.83,
+      "checkout_max": 713.35,
+      "checkout_min": 607.74,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$560.83 (lista MX$1,404.15, 60% OFF). Precio final aproximado MX$607.74–713.35: MX$607.74 con el cupón MXBF15 (−MX$80) y Perks (−MX$20) y monedas, verificado en checkout; el checkout suma impuesto MX$152.52, así que aun con cupones el total queda por encima del precio de ficha. Sin descuentos el total sería MX$713.35. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Variante Black (quedan solo 3); pantalla AMOLED 1.85\", llamadas por Bluetooth. Envío gratis (entrega 10–18 dic). Vendedor: Haylou Flagship Store, Brand+, 98.3% positivas, 4.7/5 (185 reseñas), 700+ vendidos. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
