@@ -17,16 +17,19 @@ Documentos base: `docs/PLAN_PROYECCION.md` (fases y metas),
 
 ## 0. Estado de partida (1 dic 2026, verificado en los datos)
 
-- **22 productos**, todos tech: 21 con precio verificado, 1 pendiente.
+- **35 productos** (22 tech + 13 fitness): 34 con precio verificado, 1 pendiente.
 - **0 productos con link por producto cargado** (los 25 links están
   pendientes de recoger; los 3 links generales de tienda sí están).
-- **21 observaciones de precio** en `data/price_history.json`,
+- **34 observaciones de precio** en `data/price_history.json`,
   todas `verificacion-manual`, fechas 27 nov–1 dic 2026:
-  12 de Mercado Libre, 6 de AliExpress, 3 de Amazon MX.
-  21 productos tienen historial; **los 21 tienen exactamente 1
+  25 de Mercado Libre, 6 de AliExpress, 3 de Amazon MX.
+  34 productos tienen historial; **los 34 tienen exactamente 1
   observación**. No hay historial real todavía.
-- **Fitness:** 16 productos semilla (9 verificados, 7 por verificar),
-  aún fuera de `data/products.json`.
+- **Fitness:** 13 productos cargados 1 dic 2026, verificados en vivo
+  en Mercado Libre (suplementos, equipo, wearables); el nicho tiene
+  tema naranja propio (#FF6B1A sobre #14100B) en su página y fichas.
+  Excluidos: Birdman orgánica 1.17 kg (sin link válido) y bandas de
+  resistencia AliExpress (material no confirmado).
 - **Blog: andamiaje construido 1 dic 2026 (noche)** — sección /blog/
   con índice, posts de producto y listicles, JSON-LD Article, sitemap
   con posts, test de enlaces internos y soporte `draft: true`
