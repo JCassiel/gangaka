@@ -1957,5 +1957,61 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012959586392"
+    },
+    "id": "honor-watch-x5i",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c2xWQN8Z"
+    },
+    "name": "HONOR Watch X5i",
+    "niche": "fitness",
+    "price": {
+      "amount": 795.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "HONOR Flagship Store, 97.2% positivas, 8,640 seguidores, 4.6/5 (35 reseñas, todas verificadas), 328 vendidos. Lista MX$1,075.54 (26% OFF, Cyber Monday). Variante White, Official Standard. Envío gratis (12–21 dic). Checkout verificado MX$657.90 (cupón PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. OJO: la ficha indica resistencia al agua 1ATM (solo salpicaduras), NO IP68 como decía la pista. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — HONOR Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 657.9,
+      "checkout_max": 795.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005009624725509"
+    },
+    "id": "nothing-ear",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4B172pB"
+    },
+    "name": "Nothing Ear",
+    "niche": "tech",
+    "price": {
+      "amount": 2790.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Nothing Online Store, 98.3% positivas, 3,778 seguidores, 4.8/5 (33 reseñas, todas verificadas), 463 vendidos. Lista MX$3,987 (30% OFF, Cyber Monday). Variante Global Version Black, envío desde China. Envío gratis (14–22 dic). Checkout verificado MX$1,738.25 (descuento del vendedor −MX$602.65 + cupón MXBF17 −MX$450, sin Tax); el precio final varía por cuenta y cupones. ANC 45 dB, driver 11 mm, Hi-Res 24-bit LDAC/LHDC, hasta 40.5 h. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Nothing Online Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1738.25,
+      "checkout_max": 2790.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

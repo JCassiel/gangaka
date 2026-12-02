@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (64 de 69 fotos cargadas; quedan 5: 4 de ML viejas + Vivoactive 6.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (64 de 71 fotos cargadas; quedan 7: 4 de ML viejas + Vivoactive 6 + HONOR X5i + Nothing Ear.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -40,6 +40,22 @@
       "listing_url": "https://www.mercadolibre.com.mx/p/MLM48602676",
       "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
       "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto (no el gráfico promocional) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "honor-watch-x5i",
+      "item_id": "1005012959586392",
+      "listing_url": "https://es.aliexpress.com/item/1005012959586392.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto (no el gráfico promocional) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "nothing-ear",
+      "item_id": "1005009624725509",
+      "listing_url": "https://es.aliexpress.com/item/1005009624725509.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
     }
   ]
 }
