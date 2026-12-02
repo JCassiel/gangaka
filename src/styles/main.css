@@ -880,6 +880,25 @@ h3 {
   color: var(--acento);
 }
 
+/* --- Chips de categorías en páginas de nicho (P1-15) --- */
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.category-chips a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.category-chips a:hover {
+  border-color: var(--acento-borde);
+  color: var(--acento);
+}
+
 .niche-catalog {
   padding-top: var(--sp-4);
 }

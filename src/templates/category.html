@@ -1,0 +1,47 @@
+<!-- src/templates/category.html -->
+<section class="niche-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/{{ niche }}/">{{ niche_label }}</a> / {{ category_label }}</p>
+    <p class="eyebrow">CATEGORÍA</p>
+    <h1>{{ category_label }}</h1>
+    <p class="page-subtitle">{{ category_description }}</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ category_count }} productos seguidos</span>
+      <span class="meta-chip">MONEDA ORIGINAL · USD · MONEDA LOCAL</span>
+      <span class="meta-chip">SIN PRECIOS INVENTADOS</span>
+    </div>
+  </div>
+</section>
+
+<section class="container niche-catalog" aria-label="Catálogo de {{ category_label }}">
+  <div class="filter-bar" data-filter-bar hidden>
+    <div class="filter-group" role="search">
+      <label class="eyebrow" for="buscar-categoria">BUSCAR</label>
+      <input type="search" id="buscar-categoria" class="filter-search" data-search placeholder="Buscar producto…" autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="orden-categoria">ORDENAR</label>
+      <select id="orden-categoria" class="filter-sort" data-sort>
+        <option value="radar">Radar (relevancia)</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="drop">Mayor caída vs. mínimo</option>
+        <option value="recent">Más recientes</option>
+      </select>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filtrar por estado de precio">
+      <span class="eyebrow">ESTADO</span>
+      <button type="button" class="filter-btn is-active" data-filter-status="all">Todos</button>
+      <button type="button" class="filter-btn" data-filter-status="verified">Verificados</button>
+      <button type="button" class="filter-btn" data-filter-status="pending">Por verificar</button>
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite"></p>
+  </div>
+
+  {{{ empty_state }}}
+  <div class="product-grid" data-product-grid>
+    {{{ product_cards }}}
+  </div>
+  <p class="empty-state" data-no-results hidden><strong>Sin resultados</strong>Ningún producto coincide con la búsqueda o los filtros. Prueba con otro término o quita los filtros.</p>
+  <nav class="pagination" data-pagination aria-label="Paginación" hidden></nav>
+</section>

@@ -27,6 +27,7 @@ import shutil
 import sys
 import tempfile
 import unicodedata
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -93,6 +94,29 @@ CATEGORY_LABELS = {
     "consolas": "Consolas",
 }
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
+# Descripción corta por categoría (P1-15): subtítulo y meta description de
+# la página /categoria/<slug>/. Sin cifras inventadas: solo la promesa
+# del sitio (precio verificado + seguimiento).
+CATEGORY_DESCRIPTIONS = {
+    "handhelds": "Consolas portátiles y handhelds para jugar en cualquier lugar, con precio verificado y seguimiento diario.",
+    "juegos": "Juegos físicos y accesorios para consolas, con precio verificado y seguimiento diario.",
+    "audio": "Audífonos, bocinas y audio portátil con precio verificado y seguimiento diario.",
+    "pc-hardware": "Componentes y hardware para PC con precio verificado y seguimiento diario.",
+    "cocina": "Electrodomésticos y utensilios de cocina con precio verificado y seguimiento diario.",
+    "hogar-inteligente": "Dispositivos de hogar inteligente con precio verificado y seguimiento diario.",
+    "suplementos": "Suplementos y nutrición deportiva con precio verificado y seguimiento diario.",
+    "equipo": "Equipo de entrenamiento y fitness con precio verificado y seguimiento diario.",
+    "wearables": "Relojes inteligentes y wearables con precio verificado y seguimiento diario.",
+    "celulares": "Celulares y accesorios con precio verificado y seguimiento diario.",
+    "laptops": "Laptops con precio verificado y seguimiento diario.",
+    "tv": "Televisores con precio verificado y seguimiento diario.",
+    "conectividad": "Routers, cables y accesorios de conectividad con precio verificado y seguimiento diario.",
+    "hogar": "Productos para el hogar con precio verificado y seguimiento diario.",
+    "robot-aspirador": "Robots aspiradores con precio verificado y seguimiento diario.",
+    "localizadores": "Localizadores y rastreadores con precio verificado y seguimiento diario.",
+    "tablets": "Tablets con precio verificado y seguimiento diario.",
+    "consolas": "Consolas de videojuegos con precio verificado y seguimiento diario.",
+}
 # Monedas que rates.json debe traer siempre (además de la base USD).
 REQUIRED_CURRENCIES = ("MXN", "BRL", "COP", "ARS", "CLP", "PEN", "EUR")
 # Etiquetas legibles de las fuentes de price_history.json.
@@ -1552,6 +1576,20 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
     )
 
 
+def category_links_html(niche_id: str, publishable: list) -> str:
+    """Chips de categorías del nicho (P1-15): enlazan a /categoria/<slug>/.
+    Solo categorías con productos publicables en ese nicho."""
+    cats = sorted({p["category"] for p in publishable if p["niche"] == niche_id})
+    if not cats:
+        return ""
+    links = "".join(
+        f'<a class="meta-chip" href="/categoria/{c}/">'
+        f"{html.escape(CATEGORY_LABELS[c])}</a>"
+        for c in cats
+    )
+    return f'<nav class="category-chips" aria-label="Categorías">{links}</nav>'
+
+
 def build_site(out_dir: Path) -> dict:
     """Genera el sitio completo en out_dir. Devuelve el resumen del build."""
     data = load_data()
@@ -1644,6 +1682,7 @@ def build_site(out_dir: Path) -> dict:
             "niche_description": meta["description"],
             "niche_count": len(niche_products),
             "empty_state": empty_state,
+            "category_links_html": category_links_html(niche_id, publishable),
             "product_cards": "".join(
                 product_card(p, rates, history) for p in niche_products
             ),
@@ -1654,6 +1693,40 @@ def build_site(out_dir: Path) -> dict:
             f"/{niche_id}/", niche_id, theme=niche_id,
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(niche_products, site)),
+        )
+
+    # Páginas por categoría (P1-15): solo categorías con productos
+    # publicables. URL propia /categoria/<slug>/; el nicho del
+    # breadcrumb es el mayoritario de la categoría (wearables cruza
+    # nichos: 16 fitness, 1 tech).
+    category_tpl = (TEMPLATES_DIR / "category.html").read_text(encoding="utf-8")
+    for cat_id in sorted({p["category"] for p in publishable}):
+        cat_products = sorted(
+            (p for p in publishable if p["category"] == cat_id),
+            key=lambda p: p["name"],
+        )
+        niche_counts = Counter(p["niche"] for p in cat_products)
+        cat_niche = sorted(
+            niche_counts, key=lambda n: (-niche_counts[n], n)
+        )[0]
+        category_ctx = {
+            "niche": cat_niche,
+            "niche_label": NICHES[cat_niche]["title"],
+            "category_label": CATEGORY_LABELS[cat_id],
+            "category_description": CATEGORY_DESCRIPTIONS[cat_id],
+            "category_count": len(cat_products),
+            "empty_state": "",
+            "product_cards": "".join(
+                product_card(p, rates, history) for p in cat_products
+            ),
+        }
+        pages[f"/categoria/{cat_id}/"] = render_page(
+            site, rates, render_template(category_tpl, category_ctx),
+            f"{CATEGORY_LABELS[cat_id]} — {site['site_name']}",
+            CATEGORY_DESCRIPTIONS[cat_id],
+            f"/categoria/{cat_id}/", cat_niche, theme=cat_niche,
+            og_image=(None if OG_IMAGE_FILE.exists()
+                      else first_product_og_image(cat_products, site)),
         )
 
     # Fichas de producto (solo publicables: con link de referido)
@@ -1673,6 +1746,7 @@ def build_site(out_dir: Path) -> dict:
             "niche": p["niche"],
             "niche_label": NICHES[p["niche"]]["title"],
             "name": p["name"],
+            "category": p["category"],
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": price_html(p, rates),
             "history_html": history_html(p, history),
@@ -1858,6 +1932,11 @@ def build_site(out_dir: Path) -> dict:
                      if p["niche"] == niche_id
                      and is_valid_date(p["price"].get("source_date"))]
             lastmod[f"/{niche_id}/"] = max(dates) if dates else today
+        for cat_id in {p["category"] for p in publishable}:
+            dates = [p["price"].get("source_date") for p in publishable
+                     if p["category"] == cat_id
+                     and is_valid_date(p["price"].get("source_date"))]
+            lastmod[f"/categoria/{cat_id}/"] = max(dates) if dates else today
         for p in publishable:
             source_date = p["price"].get("source_date")
             lastmod[f"/producto/{p['id']}/"] = (

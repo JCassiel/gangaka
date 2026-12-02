@@ -89,7 +89,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 257
+    assert summary["pages"] == 269
     assert summary["posts"] == 124
     assert summary["drafts"] == 1  # Skullcandy
     assert summary["products"] == 128
