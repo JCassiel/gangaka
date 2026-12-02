@@ -82,7 +82,7 @@ def test_load_posts_publicados_y_borradores():
         DATA / "posts", {p["id"]: p for p in load("products.json")})
     assert len(posts) == 16
     assert errors == []
-    assert drafts == 8  # listicle fitness + 7 borradores fitness (2 dic)
+    assert drafts == 15  # listicle fitness + 7 fitness + 7 tech (2 dic)
 
 
 def test_checkout_range_en_datos():
@@ -125,7 +125,7 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     summary = B.build_site(out)
     assert summary["pages"] == 55
     assert summary["posts"] == 16
-    assert summary["drafts"] == 8
+    assert summary["drafts"] == 15
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS + NEW_DRAFTS:
@@ -167,7 +167,7 @@ def test_posts_publicados_resumen(published_site):
     out, summary = published_site
     assert summary["pages"] == 55  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3
     assert summary["posts"] == 16
-    assert summary["drafts"] == 8  # listicle fitness + 7 borradores fitness (2 dic)
+    assert summary["drafts"] == 15  # listicle fitness + 7 fitness + 7 tech (2 dic)
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 55
     for slug in ALL_DRAFTS:
@@ -382,7 +382,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 55  # 51 + 4 posts nuevos
     assert summary["posts"] == 16
-    assert summary["drafts"] == 8  # listicle fitness + 7 borradores fitness (2 dic)
+    assert summary["drafts"] == 15  # listicle fitness + 7 fitness + 7 tech (2 dic)
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 55
     esperados = {
@@ -421,7 +421,7 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 56  # 51 + 4 ronda 3 + 1 listicle fitness
     assert summary["posts"] == 17
-    assert summary["drafts"] == 7  # quedan los 7 borradores fitness (2 dic)
+    assert summary["drafts"] == 14  # quedan los 14 borradores (7 fitness + 7 tech, 2 dic)
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 56
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap

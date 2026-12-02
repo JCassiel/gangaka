@@ -87,7 +87,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 55
     assert summary["posts"] == 16
-    assert summary["drafts"] == 8  # listicle fitness + 7 borradores fitness (2 dic)
+    assert summary["drafts"] == 15  # listicle fitness + 7 fitness + 7 tech (2 dic)
     assert summary["products"] == 35
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
