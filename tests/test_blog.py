@@ -115,7 +115,7 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 47
+    assert summary["pages"] == 51
     assert summary["posts"] == 12
     assert summary["drafts"] == 0
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
@@ -153,11 +153,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 47  # 22 base + 12 posts + 13 fichas fitness
+    assert summary["pages"] == 51  # 22 base + 12 posts + 13 fichas fitness + 4 ronda 3
     assert summary["posts"] == 12
     assert summary["drafts"] == 0
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 47
+    assert sitemap.count("<url>") == 51
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 

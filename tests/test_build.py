@@ -124,8 +124,9 @@ def test_featured_order_y_veredicto():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
-    # Todos en ratio 1.0 con la misma fecha de verificación: desempata el nombre.
-    assert ordered[0]["id"] == "ayn-thor-base"
+    # Todos en ratio 1.0 con la misma fecha de verificación: desempata el
+    # nombre. Desde la ronda 3 el primero es el 8BitDo ("8" < "a").
+    assert ordered[0]["id"] == "8bitdo-ultimate-2c"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
     assert tone == "min"
@@ -160,8 +161,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 35
-    assert len(verified) == 34
+    assert len(products) == 39
+    assert len(verified) == 38
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -203,6 +204,11 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["banco-ejercicio-bywell"]["price"]["amount"] == 987
     assert by_id["shaker-joyee-acero-720ml"]["price"]["amount"] == 334.95
     assert by_id["huawei-band-10"]["price"]["amount"] == 641
+    # Ronda 3 (4 productos, verificación en vivo 1 dic 2026, noche).
+    assert by_id["xiaomi-smart-band-9-active"]["price"]["amount"] == 599
+    assert by_id["tapo-c200"]["price"]["amount"] == 499
+    assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1689
+    assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 418.09
 
 
 def test_links_de_referido_verificados():
@@ -264,6 +270,13 @@ def test_links_de_referido_verificados():
     assert by_id["banco-ejercicio-bywell"]["links"]["mercadolibre-mx"] == "https://meli.la/2ZZoEdh"
     assert by_id["shaker-joyee-acero-720ml"]["links"]["mercadolibre-mx"] == "https://meli.la/34aEGxq"
     assert by_id["huawei-band-10"]["links"]["mercadolibre-mx"] == "https://meli.la/1UojkzU"
+    # Links ronda 3, verificación en vivo 1 dic 2026, noche (Band oficial
+    # $599, no la de LANDEVIA a $590; C200 $499; TV Box $1,689; 8BitDo del
+    # banner SiteStripe, comisión estimada 7%).
+    assert by_id["xiaomi-smart-band-9-active"]["links"]["mercadolibre-mx"] == "https://meli.la/2ZoS8u7"
+    assert by_id["tapo-c200"]["links"]["mercadolibre-mx"] == "https://meli.la/27vEFE8"
+    assert by_id["xiaomi-tv-box-s-3rd-gen"]["links"]["mercadolibre-mx"] == "https://meli.la/1yzhnQQ"
+    assert by_id["8bitdo-ultimate-2c"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3HzVBbP"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -299,6 +312,10 @@ def test_links_de_referido_verificados():
                 ("banco-ejercicio-bywell", "mercadolibre-mx"),
                 ("shaker-joyee-acero-720ml", "mercadolibre-mx"),
                 ("huawei-band-10", "mercadolibre-mx"),
+                ("xiaomi-smart-band-9-active", "mercadolibre-mx"),
+                ("tapo-c200", "mercadolibre-mx"),
+                ("xiaomi-tv-box-s-3rd-gen", "mercadolibre-mx"),
+                ("8bitdo-ultimate-2c", "aliexpress"),
             }:
                 assert url is None
 
@@ -317,7 +334,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 34
+    assert len(history) == 38
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -390,13 +407,13 @@ def test_check_no_escribe_y_pasa():
 def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    # 18 tech publicados + 13 fitness publicados; 12 posts publicados
-    # (8 de la tanda inicial + 4 de producto: cargador, Crispi, Echo
-    # Dot, dock 6-en-1); 0 borradores. 34 páginas base + 13 fichas
-    # fitness.
-    assert summary["pages"] == 47
-    assert summary["products"] == 31
-    assert summary["verified"] == 31
+    # 18 tech publicados + 13 fitness publicados + 4 ronda 3 (Band, C200,
+    # TV Box, 8BitDo); 12 posts publicados (8 de la tanda inicial + 4 de
+    # producto: cargador, Crispi, Echo Dot, dock 6-en-1); 0 borradores.
+    # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3.
+    assert summary["pages"] == 51
+    assert summary["products"] == 35
+    assert summary["verified"] == 35
     assert summary["pending"] == 0
     assert summary["posts"] == 12
     assert summary["drafts"] == 0
@@ -407,16 +424,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "fitness-hero.webp"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 31
+    assert len(product_pages) == 35
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 47
+    assert sitemap.count("<url>") == 51
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "31 con precio verificado" in home
+    assert "35 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -438,7 +455,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/ayn-thor-base/" in home
     assert "AYN Thor Base" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 31
+    assert home.count("sparkline sparkline--card") == 35
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
