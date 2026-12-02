@@ -18,7 +18,7 @@ Te gustan los audífonos inalámbricos con buen bajo y que no cuesten una fortun
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Skullcandy, la ficha marca MX$559 (precio de lista MX$699, 20% OFF), con envío gratis por FULL. El modelo es el Smokin' Buds XT, color Negro, SKU S2TAW-R740, publicación MLM5152236530, y hay stock.
+En Mercado Libre, en la tienda oficial de Skullcandy, la ficha marca MX$559 (precio de lista MX$699, 20% OFF), con envío gratis por FULL. Ojo: la oferta destacada que muestra la ficha hoy es de MX$279 con el vendedor E VIP ELECTRONICS; la de Skullcandy Tienda oficial a MX$559 sigue en «Otras opciones de compra». El modelo es el Smokin' Buds XT, color Negro, SKU S2TAW-R740, publicación MLM5152236530, y hay stock.
 
 ## Para quién sí
 
