@@ -370,12 +370,105 @@
     window.addEventListener("pagehide", send);
   }
 
+  // 5) Recomendador (P1-23): quiz estático. Los datos vienen del build
+  //    (#recommender-data): candidatos con precio, precio por 100 g,
+  //    rating/reseñas y ratio vs. mínimo. Todo se filtra y ordena en el
+  //    navegador; si ningún producto cae en el presupuesto elegido, se
+  //    muestra el más cercano y se dice explícitamente.
+  function initRecommender() {
+    const dataEl = document.getElementById("recommender-data");
+    if (!dataEl) return;
+    let data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+
+    const BANDS = {
+      handhelds: { "1500": [0, 1500], "8000": [1500, 8000], "top": [8000, Infinity], "any": [0, Infinity] },
+      suplementos: { "500": [0, 500], "1000": [500, 1000], "top": [1000, Infinity], "any": [0, Infinity] },
+    };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+    }
+
+    function reason(item, priority) {
+      if (priority === "per100g" && item.per100g != null) {
+        return formatMoney(item.per100g, item.currency) + " por cada 100 g";
+      }
+      if (priority === "discount" && item.ratio != null) {
+        if (item.ratio <= 1) return "En su mínimo observado";
+        return Math.round((item.ratio - 1) * 100) + "% sobre su mínimo observado";
+      }
+      if (priority === "reviews" && item.reviews != null) {
+        return (item.rating != null ? item.rating + "/5" : "") + " con "
+          + item.reviews.toLocaleString("es-MX") + " opiniones";
+      }
+      return "";
+    }
+
+    function recommend(quiz, form) {
+      const candidates = (data[quiz] || []).filter(c => c.price != null);
+      let pool = candidates;
+      if (quiz === "suplementos") {
+        const type = (form.querySelector('input[name="s-type"]:checked') || {}).value;
+        pool = pool.filter(c => c.type === type);
+      }
+      const budgetValue = (form.querySelector('input[name$="-budget"]:checked') || {}).value || "any";
+      const band = (BANDS[quiz] || {})[budgetValue] || [0, Infinity];
+      let inBand = pool.filter(c => c.price >= band[0] && c.price < band[1]);
+      let fallback = false;
+      if (!inBand.length) {
+        fallback = true;
+        const above = pool.filter(c => c.price >= band[1]).sort((a, b) => a.price - b.price);
+        inBand = above.length
+          ? [above[0]]
+          : pool.slice().sort((a, b) => a.price - b.price).slice(0, 1);
+      }
+      const priority = (form.querySelector('input[name$="-priority"]:checked') || {}).value || "price";
+      const sorted = inBand.slice().sort((a, b) => {
+        if (priority === "per100g") return (a.per100g ?? Infinity) - (b.per100g ?? Infinity);
+        if (priority === "discount") return (a.ratio ?? Infinity) - (b.ratio ?? Infinity);
+        if (priority === "reviews") return (b.reviews ?? -1) - (a.reviews ?? -1);
+        return a.price - b.price;
+      });
+      return { top: sorted.slice(0, 3), priority, fallback };
+    }
+
+    document.querySelectorAll("form[data-quiz]").forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const quiz = form.getAttribute("data-quiz");
+        const out = form.querySelector("[data-results]");
+        if (!out) return;
+        const { top, priority, fallback } = recommend(quiz, form);
+        if (!top.length) {
+          out.innerHTML = "<p><strong>Sin resultados.</strong> No hay productos de este tipo en el catálogo por ahora.</p>";
+        } else {
+          const items = top.map(item => {
+            const r = reason(item, priority);
+            return "<li><a href=\"" + item.url + "\">" + esc(item.name) + "</a> — "
+              + "<strong>" + formatMoney(item.price, item.currency) + "</strong>"
+              + (r ? " <span class=\"quiz-reason\">(" + esc(r) + ")</span>" : "") + "</li>";
+          }).join("");
+          out.innerHTML = (fallback
+            ? "<p><strong>Ninguno en ese presupuesto:</strong> el más cercano es este.</p>"
+            : "")
+            + "<ol class=\"quiz-result-list\">" + items + "</ol>"
+            + "<p>Precios verificados; revisa la ficha para el historial completo.</p>";
+        }
+        out.hidden = false;
+      });
+    });
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
     initClickTracking();
     initCalculator();
     initWebVitals();
+    initRecommender();
   }
 
   if (document.readyState === "loading") {

@@ -780,7 +780,7 @@ def test_build_solo_publica_con_link(tmp_path):
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 12 páginas por categoría
     # (2 dic).
-    assert summary["pages"] == 269
+    assert summary["pages"] == 270
     assert summary["products"] == 128
     assert summary["verified"] == 128
     assert summary["pending"] == 0
@@ -796,7 +796,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert len(product_pages) == 128
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 269
+    assert sitemap.count("<url>") == 270
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
@@ -837,7 +837,7 @@ def test_pagina_404_real(tmp_path):
     sitemap (fin del soft-404: la URL inexistente ya no devuelve la home)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 269
+    assert summary["pages"] == 270
     page = (out / "404.html").read_text(encoding="utf-8")
     assert "Esta página no existe" in page
     assert "Página no encontrada" in page
@@ -848,7 +848,7 @@ def test_pagina_404_real(tmp_path):
     assert "contacto@gangaka.com" in page
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 269
+    assert sitemap.count("<url>") == 270
 
 
 def test_medicion_clics_salientes(tmp_path):
@@ -1022,12 +1022,12 @@ def test_paginas_por_categoria(tmp_path):
     tarjetas; total de páginas 269."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 269
+    assert summary["pages"] == 270
     publishable = [p for p in load("products.json") if B.is_publishable(p)]
     cats = sorted({p["category"] for p in publishable})
     assert len(cats) == 12
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 269
+    assert sitemap.count("<url>") == 270
     for cat in cats:
         page = (out / "categoria" / cat / "index.html").read_text(encoding="utf-8")
         assert f"https://gangaka.com/categoria/{cat}/" in sitemap
@@ -1099,6 +1099,60 @@ def test_precio_por_gramo_suplementos(tmp_path):
     sups = (out / "categoria" / "suplementos" / "index.html").read_text(
         encoding="utf-8")
     assert sups.count("por cada 100 g") == 6
+
+
+def test_recomendador_datos():
+    """P1-23: los datos del recomendador salen del catálogo verificado:
+    4 handhelds y 6 suplementos clasificados por tipo, con precio por
+    100 g, rating y ratio vs. mínimo."""
+    publishable = [p for p in load("products.json") if B.is_publishable(p)]
+    history = load("price_history.json")
+    data = B.recommender_data(publishable, history)
+    assert len(data["handhelds"]) == 4
+    assert {c["id"] for c in data["handhelds"]} == {
+        "nintendo-switch-2", "ayn-thor-max", "ayn-thor-base", "anbernic-rg35xx-pro",
+    }
+    assert len(data["suplementos"]) == 6
+    types = {c["id"]: c["type"] for c in data["suplementos"]}
+    assert types == {
+        "birdman-falcon-performance": "proteína",
+        "on-whey-gold-standard-5lb": "proteína",
+        "creatina-hs-hero-sport-creapure": "creatina",
+        "birdman-creatina-450g": "creatina",
+        "birdman-creatine-for-women": "creatina",
+        "cellucor-c4-original": "pre-entreno",
+    }
+    for c in data["suplementos"]:
+        assert c["per100g"] is not None
+        assert c["price"] is not None
+    whey = next(c for c in data["suplementos"]
+                if c["id"] == "on-whey-gold-standard-5lb")
+    assert whey["per100g"] == 81.26
+    assert whey["rating"] == 4.8
+    assert whey["reviews"] == 121
+    for c in data["handhelds"] + data["suplementos"]:
+        assert c["url"] == f"/producto/{c['id']}/"
+        assert c["ratio"] is not None and c["ratio"] >= 1
+
+
+def test_pagina_recomendador(tmp_path):
+    """P1-23: /recomendador/ con los dos quizzes y los datos embebidos;
+    en el sitemap y en el menú; total de páginas 270."""
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 270
+    page = (out / "recomendador" / "index.html").read_text(encoding="utf-8")
+    assert "¿Qué handheld te conviene?" in page
+    assert "¿Qué suplemento te conviene?" in page
+    assert 'id="recommender-data"' in page
+    assert '"handhelds"' in page
+    assert '"suplementos"' in page
+    assert "anbernic-rg35xx-pro" in page
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert sitemap.count("<url>") == 270
+    assert "https://gangaka.com/recomendador/" in sitemap
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/recomendador/"' in home
 
 
 def test_buscar_json_indice_estatico(tmp_path):
@@ -1174,7 +1228,7 @@ def test_pagina_cupones(tmp_path):
     promos bancarias; en el sitemap y en el menú."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 269
+    assert summary["pages"] == 270
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
     assert "Cupones y promos bancarias" in page
     assert "MXBF18" in page
@@ -1189,7 +1243,7 @@ def test_pagina_cupones(tmp_path):
     assert 'href="/cupones/"' in (out / "index.html").read_text(encoding="utf-8")
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://gangaka.com/cupones/" in sitemap
-    assert sitemap.count("<url>") == 269
+    assert sitemap.count("<url>") == 270
 
 
 def test_comparador_multi_tienda(tmp_path):

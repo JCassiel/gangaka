@@ -501,6 +501,58 @@ def price_per_unit_html(product: dict) -> str:
     )
 
 
+def supplement_type(product: dict) -> str | None:
+    """Tipo de suplemento por nombre+nota: proteína, creatina o
+    pre-entreno. Solo clasifica lo que el nombre o la nota verificada
+    dicen; si no es claro, None."""
+    text = (product["name"] + " " + (product["price"].get("note") or "")).lower()
+    if "creatina" in text or "creatine" in text:
+        return "creatina"
+    if "pre-entreno" in text or "preentreno" in text:
+        return "pre-entreno"
+    if "whey" in text or "proteína" in text or "protein" in text:
+        return "proteína"
+    return None
+
+
+def recommender_data(publishable: list, history: list) -> dict:
+    """Datos del recomendador (P1-23): candidatos con precio, precio por
+    100 g (suplementos), rating/reseñas y ratio vs. mínimo — todo desde
+    datos verificados, sin inventar atributos."""
+    def item(p, extra=None):
+        stats = price_history_stats(p["id"], history, p["price"]["currency"])
+        rating, reviews = parse_rating(p["price"].get("note") or "")
+        cur = current_amount(p)
+        ratio = None
+        if cur is not None and stats["min"]:
+            ratio = round(cur / stats["min"], 4)
+        data = {
+            "id": p["id"],
+            "name": p["name"],
+            "url": f"/producto/{p['id']}/",
+            "price": cur,
+            "currency": p["price"]["currency"],
+            "rating": rating,
+            "reviews": reviews,
+            "ratio": ratio,
+        }
+        if extra:
+            data.update(extra)
+        return data
+
+    handhelds = [item(p) for p in publishable if p["category"] == "handhelds"]
+    sups = []
+    for p in publishable:
+        if p["category"] != "suplementos":
+            continue
+        grams = parse_weight_grams(p["name"], p["price"].get("note"))
+        per100 = None
+        if grams and p["price"]["amount"] is not None:
+            per100 = round(float(p["price"]["amount"]) / grams * 100, 2)
+        sups.append(item(p, {"type": supplement_type(p), "per100g": per100}))
+    return {"handhelds": handhelds, "suplementos": sups}
+
+
 def history_html(product: dict, history: list) -> str:
     """Línea de mínimo: "Mínimo histórico" solo con ≥7 observaciones;
     con menos, "Mínimo de N días" (nunca "histórico" con 1 dato)."""
@@ -1438,7 +1490,7 @@ def file_hash(path: Path) -> str:
 def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     header_tpl = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     ctx = {"site_name": site["site_name"]}
-    for key in ("inicio", "tech", "fitness", "blog", "cupones"):
+    for key in ("inicio", "tech", "fitness", "blog", "cupones", "recomendador"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == active else ""
     header_html = render_template(header_tpl, ctx)
@@ -1882,6 +1934,18 @@ def build_site(out_dir: Path) -> dict:
         "Cupones verificados en vivo de AliExpress y Mercado Libre, con "
         "calculadora de precio efectivo. Nada inventado.",
         "/cupones/", "cupones",
+    )
+    # Recomendador (P1-23): quiz estático con datos reales del catálogo.
+    recommender_tpl = (TEMPLATES_DIR / "recommender.html").read_text(encoding="utf-8")
+    pages["/recomendador/"] = render_page(
+        site, rates, render_template(recommender_tpl, {
+            "recommender_json": json.dumps(
+                recommender_data(publishable, history), ensure_ascii=False),
+        }),
+        f"Recomendador — {site['site_name']}",
+        "¿Qué handheld o qué suplemento te conviene? Responde 3 preguntas "
+        "y te recomendamos desde el catálogo verificado de Gangaka.",
+        "/recomendador/", "recomendador",
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:

@@ -630,6 +630,54 @@ h3 {
   margin-bottom: var(--sp-3);
 }
 
+/* --- Recomendador (P1-23) --- */
+
+.quiz-section {
+  padding-bottom: var(--sp-5);
+}
+
+.quiz {
+  margin-bottom: var(--sp-5);
+}
+
+.quiz fieldset {
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  margin: 0 0 var(--sp-3);
+}
+
+.quiz legend {
+  font-weight: 700;
+  padding: 0 var(--sp-1);
+}
+
+.quiz label {
+  display: block;
+  padding: var(--sp-1) 0;
+  cursor: pointer;
+}
+
+.quiz-results {
+  margin-top: var(--sp-3);
+}
+
+.quiz-result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--sp-2);
+}
+
+.quiz-result-list li {
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--linea);
+}
+
+.quiz-reason {
+  color: var(--tinta-2);
+  font-size: 0.9rem;
+}
+
 .product-card {
   position: relative;
   display: flex;
