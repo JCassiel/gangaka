@@ -18,6 +18,7 @@
 | `niche` | string | `tech` o `fitness`. |
 | `category` | string | Tech: `handhelds`, `juegos`, `audio`, `pc-hardware`. Las categorías de fitness se agregan cuando arranque el nicho. |
 | `price.amount` | number \| null | Precio único verificado. `null` si es rango o pendiente. |
+| `price.checkout_min` / `price.checkout_max` | number \| null | Rango del precio final verificado en checkout (con envío, tras cupones): solo AliExpress, donde el total varía por cuenta. `null` en el resto. Si uno existe, el otro también; `checkout_min` ≤ `checkout_max`. Valores verificados 1 dic 2026: Thor Base MX$6,612.56–7,632.56, Thor Max MX$9,156.64–10,876.64. |
 | `price.min` / `price.max` | number \| null | Rango verificado (p. ej. usadas con precios distintos). |
 | `price.currency` | string | Moneda del precio (`MXN`, `USD`…). |
 | `price.status` | string | `verified` (con fuente y fecha) o `pending` (sin precio). |

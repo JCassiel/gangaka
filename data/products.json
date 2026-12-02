@@ -83,6 +83,8 @@
     "niche": "tech",
     "price": {
       "amount": 10616.98,
+      "checkout_max": 10876.64,
+      "checkout_min": 9156.64,
       "currency": "MXN",
       "max": null,
       "min": null,
@@ -263,6 +265,8 @@
     "niche": "tech",
     "price": {
       "amount": 7372.9,
+      "checkout_max": 7632.56,
+      "checkout_min": 6612.56,
       "currency": "MXN",
       "max": null,
       "min": null,

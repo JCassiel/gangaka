@@ -9,6 +9,18 @@
             "null"
           ]
         },
+        "checkout_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "checkout_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
         "currency": {
           "pattern": "^[A-Z]{3}$",
           "type": "string"
