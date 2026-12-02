@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (54 de 61 fotos cargadas; quedan 7: 4 de ML + Huawei Watch Fit 4 + Samsung Galaxy Buds FE + Anker Soundcore Boom Go 3i.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (57 de 61 fotos cargadas; quedan 4: creatina, kettlebell, Watch GT 5 y mancuerna Lincky — publicaciones terminadas, sin página de catálogo.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -31,30 +31,6 @@
       "item_id": "MLMU716057383",
       "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
       "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo /p/MLM...) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "huawei-watch-fit-4",
-      "item_id": "MLM2336547359",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM50749204",
-      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo /p/MLM...) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "samsung-galaxy-buds-fe",
-      "item_id": "MLM6444124256",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM29107883",
-      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo /p/MLM...) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "anker-soundcore-boom-go-3i",
-      "item_id": "MLM5506481186",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM73067939",
-      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "mercadolibre-mx"
     }
   ]
