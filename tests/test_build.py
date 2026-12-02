@@ -60,12 +60,12 @@ def test_render_template_token_sin_resolver_falla():
 
 def test_price_history_stats_minimo():
     history = load("price_history.json")
-    stats = B.price_history_stats("rog-xbox-ally-x-2025", history, "MXN")
-    assert stats["min"] == 14500
-    assert stats["count"] == 2
-    assert stats["first_date"] == "2026-11-30"
     stats = B.price_history_stats("nintendo-switch-2", history, "MXN")
     assert stats["min"] == 10999
+    assert stats["count"] == 1
+    assert stats["first_date"] == "2026-12-01"
+    stats = B.price_history_stats("ayn-thor-max", history, "MXN")
+    assert stats["min"] == 10616.98
     assert stats["count"] == 1
 
 
@@ -146,8 +146,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 19
-    assert len(verified) == 18
+    assert len(products) == 11
+    assert len(verified) == 10
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -161,17 +161,15 @@ def test_precios_verificados_coinciden_con_la_semilla():
     by_id = {p["id"]: p for p in load("products.json")}
     assert by_id["msi-claw-8-ai-plus-nueva"]["price"]["amount"] == 18904
     assert by_id["rog-xbox-ally-x20-2026"]["price"]["amount"] == 26999
-    assert by_id["steam-deck-oled-1tb"]["price"]["amount"] == 13500
     assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
-    assert by_id["zelda-ocarina-of-time-switch-2"]["price"]["amount"] == 1299
-    assert by_id["rog-xbox-ally-x-2025"]["price"]["min"] == 14500
-    assert by_id["rog-xbox-ally-x-2025"]["price"]["max"] == 16000
+    assert by_id["nintendo-switch-2"]["price"]["amount"] == 10999
+    assert by_id["ayn-thor-base"]["price"]["amount"] == 7372.9
 
 
 def test_links_de_referido_verificados():
     stores = {s["id"]: s for s in load("stores.json")}
     assert len(stores) == 4
-    # Links copiados del navegador de Cassiel el 1 dic 2026 y verificados en vivo.
+    # Links de tienda copiados y verificados en vivo el 1 dic 2026.
     assert stores["amazon-mx"]["referral_url"] == "https://www.amazon.com.mx/?tag=gangaka-20"
     assert stores["amazon-mx"]["status"] == "active"
     assert stores["aliexpress"]["referral_url"] == "https://s.click.aliexpress.com/e/_c3Z6j9mH"
@@ -197,7 +195,67 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 19
+    assert len(history) == 10
+
+
+# --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
+# solo productos con link de referido efectivo ---
+
+
+def test_is_publishable_solo_con_link():
+    assert B.is_publishable({"links": {"amazon-mx": "https://www.amazon.com.mx/?tag=x"}}) is True
+    assert B.is_publishable({"links": {"amazon-mx": None}}) is False
+    assert B.is_publishable({"links": {}}) is False
+    assert B.is_publishable({}) is False
+
+
+def test_sin_productos_marketplace_en_datos():
+    products = load("products.json")
+    removed = {"msi-claw-8-ai-plus-usada", "rog-xbox-ally-x-2025",
+               "steam-deck-oled-1tb", "zelda-ocarina-of-time-switch-2",
+               "pokemon-pokopia", "super-mario-odyssey",
+               "mario-party-superstars", "huawei-freebuds-pro-1"}
+    ids = {p["id"] for p in products}
+    assert not (ids & removed)
+    blob = json.dumps(products, ensure_ascii=False)
+    assert "Marketplace" not in blob
+    assert "facebook" not in blob.lower()
+    history = load("price_history.json")
+    assert all(o.get("store") != "facebook-marketplace" for o in history)
+
+
+def test_sin_nombre_personal_en_datos_visibles():
+    blob = json.dumps(load("products.json"), ensure_ascii=False)
+    blob += json.dumps(load("site.json"), ensure_ascii=False)
+    assert "Cassiel" not in blob
+    assert load("site.json")["contact_email"] == "contacto@gangaka.com"
+
+
+def test_publicados_siempre_con_boton_de_compra(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    pages = list(out.rglob("*.html"))
+    assert pages
+    for page in pages:
+        html_text = page.read_text(encoding="utf-8")
+        assert "Enlaces de compra próximamente" not in html_text
+        assert "Enlace de compra próximamente" not in html_text
+    product_pages = list((out / "producto").glob("*/index.html"))
+    for page in product_pages:
+        html_text = page.read_text(encoding="utf-8")
+        assert 'class="buy-list"' in html_text
+        assert 'rel="sponsored nofollow"' in html_text
+
+
+def test_sin_nombre_personal_en_html(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    for page in out.rglob("*.html"):
+        html_text = page.read_text(encoding="utf-8")
+        assert "Cassiel" not in html_text
+        assert "cassiel.rom@gmail.com" not in html_text
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "contacto@gangaka.com" in home
 
 
 # --- Build completo ---
@@ -207,39 +265,32 @@ def test_check_no_escribe_y_pasa():
     assert B.main(["--check"]) == 0
 
 
-def test_build_genera_22_paginas_y_sitemap(tmp_path):
+def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 22
-    assert summary["products"] == 19
-    assert summary["verified"] == 18
-    assert summary["pending"] == 1
+    # Hoy todos los links son null: 0 productos publicados.
+    assert summary["pages"] == 3
+    assert summary["products"] == 0
+    assert summary["verified"] == 0
+    assert summary["pending"] == 0
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 19
+    assert len(product_pages) == 0
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 22
+    assert sitemap.count("<url>") == 3
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "MSI Claw 8 AI+" in home
-    assert "18 con precio verificado" in home
+    assert "0 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
-    assert "Próximamente" in fitness
-
-    product = (out / "producto" / "xreal-gafas-ar" / "index.html").read_text(encoding="utf-8")
-    assert "$4,870.39 MXN" in product
-    assert "Mínimo histórico" in product
-    assert "Enlaces de compra próximamente" in product
-    assert "application/ld+json" in product
-    assert "TBD" not in product
+    assert "link de referido" in fitness
 
 
 def test_build_home_radar_del_dia(tmp_path):
@@ -247,8 +298,7 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    assert "TECH · HANDHELDS" in home
-    assert "Está en su mínimo histórico" in home
-    assert "/producto/msi-claw-8-ai-plus-nueva/" in home
-    assert home.count("sparkline sparkline--card") == 18
-    assert "radar-badge--min" in home
+    assert "Próximamente" in home
+    assert "Aún no hay ofertas publicadas" in home
+    assert "/producto/" not in home
+    assert home.count("sparkline sparkline--card") == 0
