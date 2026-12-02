@@ -172,7 +172,7 @@ def test_build_genera_21_paginas_y_sitemap(tmp_path):
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "MSI Claw 8 AI+" in home
-    assert "11 ofertas con precio verificado" in home
+    assert "11 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")

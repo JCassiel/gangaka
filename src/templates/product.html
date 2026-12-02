@@ -1,19 +1,61 @@
-<!-- src/templates/product.html — fragmento de contenido de /producto/<slug>/ -->
-<section class="page-head container">
-  <p class="breadcrumb"><a href="/">Inicio</a> · <a href="/{{ niche }}/">{{ niche_label }}</a></p>
-  <h1>{{ name }}</h1>
-  <p class="product-category">{{ category_label }}</p>
+<!-- src/templates/product.html -->
+<section class="product-head">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/{{ niche }}/">{{ niche_label }}</a></p>
+    <div class="product-badges-row">
+      <span class="product-niche-pill product-niche-pill--{{ niche }}">{{ niche_label }}</span>
+      <span class="product-category-pill">{{ category_label }}</span>
+    </div>
+    <h1>{{ name }}</h1>
+  </div>
 </section>
 
 <section class="container product-detail">
-  <div class="product-price-box">
-    {{{ price_html }}}
-    {{{ history_html }}}
+  <div class="product-layout">
+    <div class="product-decision">
+      <div class="product-price-box">
+        <p class="price-box-label">Precio actual</p>
+        {{{ price_html }}}
+        {{{ history_html }}}
+      </div>
+
+      <div class="product-buy-section">
+        <h2 class="product-buy-title">Dónde comprar</h2>
+        {{{ buy_html }}}
+      </div>
+    </div>
+
+    <aside class="product-sidebar">
+      <div class="product-media-slot" aria-label="Espacio reservado para imagen oficial del producto">
+        <div>
+          <p class="product-media-kicker">{{ niche_label }} · {{ category_label }}</p>
+          <p class="product-media-title">{{ name }}</p>
+        </div>
+        <p class="product-media-caption">Imagen oficial pendiente del pipeline de APIs de tiendas.</p>
+      </div>
+
+      <div class="product-notes">
+        <h2>Lo que sabemos de este producto</h2>
+        <p class="product-note-text">{{ price_note }}</p>
+        <dl class="verification-meta">
+          <div class="verification-row">
+            <dt>Fuente del precio</dt>
+            <dd>{{ price_source }}</dd>
+          </div>
+          <div class="verification-row">
+            <dt>Fecha de verificación</dt>
+            <dd>{{ price_source_date }}</dd>
+          </div>
+          <div class="verification-row">
+            <dt>Categoría</dt>
+            <dd>{{ category_label }}</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
   </div>
-  {{{ buy_html }}}
-  <div class="product-notes">
-    <h2>Lo que sabemos de este producto</h2>
-    <p>{{ price_note }}</p>
-    <p class="product-source">Fuente del precio: {{ price_source }} ({{ price_source_date }}).</p>
-  </div>
+
+  <p class="product-back">
+    <a class="back-link" href="/{{ niche }}/">← Volver a {{ niche_label }}</a>
+  </p>
 </section>

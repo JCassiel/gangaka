@@ -1,11 +1,18 @@
-<!-- src/templates/niche.html — fragmento de contenido de /tech/ y /fitness/ -->
-<section class="page-head container">
-  <h1>{{ niche_title }}</h1>
-  <p class="page-subtitle">{{ niche_description }}</p>
-  <p class="section-note">{{ niche_count }} productos seguidos · precios en USD y en tu moneda local</p>
+<!-- src/templates/niche.html -->
+<section class="niche-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / {{ niche_title }}</p>
+    <h1>{{ niche_title }}</h1>
+    <p class="page-subtitle">{{ niche_description }}</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--strong">{{ niche_count }} productos seguidos</span>
+      <span class="meta-chip">Moneda original · USD · Moneda local</span>
+      <span class="meta-chip">Sin precios inventados</span>
+    </div>
+  </div>
 </section>
 
-<section class="container">
+<section class="container niche-catalog" aria-label="Catálogo de {{ niche_title }}">
   {{{ empty_state }}}
   <div class="product-grid">
     {{{ product_cards }}}
