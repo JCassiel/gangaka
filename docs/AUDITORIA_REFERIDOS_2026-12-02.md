@@ -7,8 +7,8 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 - Productos en products.json: 133
 - Publicables (con link no nulo): 129
 - No publicables (sin link): 4
-- OK: 75
-- Necesita navegador: 52
+- OK: 117
+- Necesita navegador: 12
 - REVISAR (producto correcto, publicación distinta a la registrada): 0
 - Roto: 0
 - Falta: 0
