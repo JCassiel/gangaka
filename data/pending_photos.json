@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (50 de 59 fotos cargadas; quedan 9: 4 de ML + UGREEN MagFlow Qi2.2 25W + KZ ZSN Pro X + Huawei Watch Fit 4 + Samsung Galaxy Buds FE + Anker Soundcore Boom Go 3i.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (50 de 61 fotos cargadas; quedan 11: 4 de ML + UGREEN MagFlow Qi2.2 25W + KZ ZSN Pro X + Huawei Watch Fit 4 + Samsung Galaxy Buds FE + Anker Soundcore Boom Go 3i + GameSir Cyclone 2 + MOONDROP CHU II.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -72,6 +72,22 @@
       "listing_url": "https://www.mercadolibre.com.mx/p/MLM73067939",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "gamesir-cyclone-2",
+      "item_id": "1005008114401620",
+      "listing_url": "https://es.aliexpress.com/item/1005008114401620.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "moondrop-chu-ii",
+      "item_id": "1005005801911172",
+      "listing_url": "https://es.aliexpress.com/item/1005005801911172.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
     }
   ]
 }
