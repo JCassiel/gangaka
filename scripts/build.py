@@ -99,6 +99,11 @@ HISTORY_SOURCE_LABELS = {
 # Texto del veredicto para el título SEO del post (plan §3.2).
 VERDICT_LABELS = {"min": "mínimo histórico", "good": "buen precio", "wait": "espera"}
 
+# "Mínimo histórico" solo con historial suficiente (P0-2): con menos
+# observaciones el mínimo es solo "de N días (M observaciones)". El mismo
+# umbral que la confianza "alta" del veredicto del post.
+MIN_OBSERVATIONS_HISTORICO = 7
+
 
 # --- Utilidades puras ---
 
@@ -320,14 +325,24 @@ def load_data() -> dict:
 
 
 def price_history_stats(product_id: str, history: list, currency: str) -> dict:
-    """Mínimo histórico y conteo de observaciones en la moneda del producto."""
+    """Mínimo observado, conteo de observaciones, días distintos con
+    observación y primera fecha, en la moneda del producto."""
     obs = [o for o in history
            if o["product_id"] == product_id and o["currency"] == currency]
     if not obs:
-        return {"min": None, "count": 0, "first_date": None}
+        return {"min": None, "count": 0, "days": 0, "first_date": None}
     return {"min": min(o["amount"] for o in obs),
             "count": len(obs),
+            "days": len({o["date"] for o in obs}),
             "first_date": min(o["date"] for o in obs)}
+
+
+def _dia_word(n: int) -> str:
+    return "día" if n == 1 else "días"
+
+
+def _observacion_word(n: int) -> str:
+    return "observación" if n == 1 else "observaciones"
 
 
 def price_html(product: dict, rates: dict) -> str:
@@ -352,14 +367,19 @@ def price_html(product: dict, rates: dict) -> str:
 
 
 def history_html(product: dict, history: list) -> str:
+    """Línea de mínimo: "Mínimo histórico" solo con ≥7 observaciones;
+    con menos, "Mínimo de N días" (nunca "histórico" con 1 dato)."""
     stats = price_history_stats(product["id"], history, product["price"]["currency"])
     if not stats["min"]:
         return ""
     cur = product["price"]["currency"]
+    n = stats["count"]
+    label = ("Mínimo histórico" if n >= MIN_OBSERVATIONS_HISTORICO
+             else f"Mínimo de {stats['days']} {_dia_word(stats['days'])}")
     return (
-        f'<p class="product-history">Mínimo histórico: '
+        f'<p class="product-history">{label}: '
         f'<span class="badge-min">{format_money(stats["min"], cur)}</span> · '
-        f'{stats["count"]} observación(es) desde {stats["first_date"]}</p>'
+        f'{n} {_observacion_word(n)} desde {stats["first_date"]}</p>'
     )
 
 
@@ -427,7 +447,8 @@ def sparkline_svg(observations: list, width: int, height: int, variant: str) -> 
 
 
 def price_badge(product: dict, history: list) -> str:
-    """Badge de radar: Mínimo histórico | Buen precio | '' (sin historial)."""
+    """Badge de radar: Mínimo histórico (≥7 obs) | Mínimo de N días |
+    Buen precio | '' (sin historial)."""
     cur = current_amount(product)
     if cur is None:
         return ""
@@ -436,7 +457,11 @@ def price_badge(product: dict, history: list) -> str:
         return ""
     lo = stats["min"]
     if cur <= lo:
-        return '<span class="radar-badge radar-badge--min">Mínimo histórico</span>'
+        if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
+            return '<span class="radar-badge radar-badge--min">Mínimo histórico</span>'
+        days = stats["days"]
+        return (f'<span class="radar-badge radar-badge--good">'
+                f"Mínimo de {days} {_dia_word(days)}</span>")
     if cur <= lo * 1.05:
         return '<span class="radar-badge radar-badge--good">Buen precio</span>'
     return ""
@@ -475,16 +500,18 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
         return f"Precio verificado el {source_date}", "good"
     lo = stats["min"]
     cur_money = product["price"]["currency"]
+    days = stats["days"]
     if cur <= lo:
         if cur < lo:
             diff = format_money(lo - cur, cur_money)
-            days = (date.today() - date.fromisoformat(stats["first_date"])).days
-            if days <= 0:
+            if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
                 return f"Hoy está {diff} bajo su mínimo histórico", "min"
-            if days == 1:
-                return f"Hoy está {diff} bajo su mínimo de 1 día", "min"
-            return f"Hoy está {diff} bajo su mínimo de {days} días", "min"
-        return "Está en su mínimo histórico", "min"
+            return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "good"
+        if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
+            return "Está en su mínimo histórico", "min"
+        n = stats["count"]
+        return (f"Está en su mínimo de {days} {_dia_word(days)} "
+                f"({n} {_observacion_word(n)})", "good")
     diff = format_money(cur - lo, cur_money)
     if cur <= lo * 1.05:
         return f"Está {diff} sobre su mínimo: buen precio", "good"
@@ -855,7 +882,7 @@ def verdict_box_html(product: dict, history: list) -> str:
     cur = product["price"]["currency"]
     n = stats["count"]
     obs_word = "observación" if n == 1 else "observaciones"
-    if n >= 7:
+    if n >= MIN_OBSERVATIONS_HISTORICO:
         confidence = (f"Confianza del mínimo: alta — {n} {obs_word} "
                       f"desde {stats['first_date']}.")
     else:
@@ -1408,14 +1435,14 @@ def build_site(out_dir: Path) -> dict:
         site, rates, render_template(blog_index_tpl, {
             "blog_description": (
                 "Análisis de ofertas con precio y veredicto verificados: "
-                "cuánto cuesta hoy, cuál es su mínimo histórico y si "
+                "cuánto cuesta hoy, cuál es su mínimo observado y si "
                 "conviene comprar."
             ),
             "blog_list_html": blog_index_html(posts),
         }),
         f"Blog — {site['site_name']}",
         "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
-        "mínimo histórico y veredicto.",
+        "mínimo observado y veredicto.",
         "/blog/", "blog",
         og_image=blog_og,
     )

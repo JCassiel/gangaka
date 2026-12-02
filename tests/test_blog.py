@@ -177,9 +177,10 @@ def test_posts_publicados_resumen(published_site):
 def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-base", "index.html")
-    assert "AYN Thor Base 8+128 hoy: MX$6,612.56–7,632.56 (mínimo histórico)" in html_text
+    assert "AYN Thor Base 8+128 hoy: MX$6,612.56–7,632.56 (buen precio)" in html_text
     assert "VEREDICTO" in html_text
-    assert "Mínimo histórico" in html_text
+    assert "Mínimo de 1 día" in html_text
+    assert "Mínimo histórico" not in html_text
     assert "Confianza del mínimo: baja" in html_text
     assert "1 observación" in html_text
     # Sparkline + tabla de observaciones generadas desde price_history.json.
@@ -201,7 +202,7 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
 def test_post_thor_max_rango(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-max", "index.html")
-    assert "AYN Thor Max hoy: MX$9,156.64–10,876.64 (mínimo histórico)" in html_text
+    assert "AYN Thor Max hoy: MX$9,156.64–10,876.64 (buen precio)" in html_text
     assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
     assert '"@type": "Article"' in html_text
 
@@ -209,7 +210,7 @@ def test_post_thor_max_rango(published_site):
 def test_post_switch2_precio_y_link_ml(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "nintendo-switch-2", "index.html")
-    assert "Nintendo Switch 2 hoy: $10,999 MXN (mínimo histórico)" in html_text
+    assert "Nintendo Switch 2 hoy: $10,999 MXN (buen precio)" in html_text
     assert "https://meli.la/2XVAr65" in html_text
     assert "Mercado Libre" in html_text
     assert "$10,999 MXN" in html_text
@@ -389,16 +390,16 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     assert sitemap.count("<url>") == 256
     esperados = {
         "xiaomi-smart-band-9-active": (
-            "Xiaomi Smart Band 9 Active hoy: $599 MXN (mínimo histórico)",
+            "Xiaomi Smart Band 9 Active hoy: $599 MXN (buen precio)",
             "https://meli.la/2ZoS8u7"),
         "tapo-c200": (
-            "TP-Link Tapo C200 hoy: $499 MXN (mínimo histórico)",
+            "TP-Link Tapo C200 hoy: $499 MXN (buen precio)",
             "https://meli.la/27vEFE8"),
         "xiaomi-tv-box-s-3rd-gen": (
-            "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (mínimo histórico)",
+            "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (buen precio)",
             "https://meli.la/1yzhnQQ"),
         "8bitdo-ultimate-2c": (
-            "8BitDo Ultimate 2C hoy: $418.09 MXN (mínimo histórico)",
+            "8BitDo Ultimate 2C hoy: $418.09 MXN (buen precio)",
             "https://s.click.aliexpress.com/e/_c3HzVBbP"),
     }
     for slug, (titulo, link) in esperados.items():

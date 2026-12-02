@@ -109,7 +109,10 @@ def test_sparkline_dos_observaciones_linea_y_minimo():
 def test_price_badge_minimo_y_buen_precio():
     history = load("price_history.json")
     by_id = {p["id"]: p for p in load("products.json")}
-    assert "Mínimo histórico" in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
+    # La Claw nueva tiene 1 sola observación: nunca "Mínimo histórico",
+    # solo "Mínimo de 1 día" (P0-2).
+    assert "Mínimo de 1 día" in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
+    assert "Mínimo histórico" not in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
     prod = {"id": "x", "price": {"status": "verified", "currency": "MXN", "amount": 1030}}
     hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
     assert "Buen precio" in B.price_badge(prod, hist)
@@ -117,6 +120,13 @@ def test_price_badge_minimo_y_buen_precio():
     assert B.price_badge(prod, hist) == ""
     pending = {"id": "x", "price": {"status": "pending", "currency": "MXN"}}
     assert B.price_badge(pending, hist) == ""
+    # Con 7 observaciones en 7 días sí es "Mínimo histórico"; con 6, no.
+    prod7 = {"id": "y", "price": {"status": "verified", "currency": "MXN", "amount": 1000}}
+    hist7 = [{"product_id": "y", "date": f"2026-11-{24 + i:02d}",
+              "amount": 1000, "currency": "MXN"} for i in range(7)]
+    assert "Mínimo histórico" in B.price_badge(prod7, hist7)
+    assert "Mínimo histórico" not in B.price_badge(prod7, hist7[:6])
+    assert "Mínimo de 6 días" in B.price_badge(prod7, hist7[:6])
 
 
 def test_featured_order_y_veredicto():
@@ -132,8 +142,9 @@ def test_featured_order_y_veredicto():
     # "Q" < "U" < "X" entre los 89 de esa fecha).
     assert ordered[0]["id"] == "8bitdo-ultimate-2"
     verdict, tone = B.featured_verdict(ordered[0], history)
-    assert verdict == "Está en su mínimo histórico"
-    assert tone == "min"
+    # 1 sola observación: "mínimo de 1 día", nunca "mínimo histórico" (P0-2).
+    assert verdict == "Está en su mínimo de 1 día (1 observación)"
+    assert tone == "good"
     prod = {"id": "x", "price": {"status": "verified", "currency": "MXN",
                                  "amount": 1100, "source_date": "2026-12-01"}}
     hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
@@ -812,7 +823,10 @@ def test_build_home_radar_del_dia(tmp_path):
     # de esa fecha.
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
-    assert "radar-badge--min" in home
+    # Ningún producto tiene ≥7 observaciones: no hay badge de
+    # "Mínimo histórico" en la home; los badges dicen "Mínimo de 1 día".
+    assert "radar-badge--min" not in home
+    assert "Mínimo de 1 día" in home
     assert home.count("sparkline sparkline--card") == 128
 
 
