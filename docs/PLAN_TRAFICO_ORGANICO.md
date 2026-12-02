@@ -97,7 +97,11 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
 - **Vendedor oficial, no revendedor:** la tienda es la oficial de
   la marca o el vendedor oficial en ML/AliExpress; se descartan
   anuncios de revendedores.
-- **Envío gratis:** el anuncio ofrece envío gratis.
+- **Envío gratis:** el anuncio ofrece envío gratis. **Excepción
+  (1 dic 2026, Cassiel):** el envío pagado se acepta si la oferta
+  es realmente buena y el envío no es excesivo — nada de precios
+  de envío que parezcan estafa. El precio efectivo total
+  (producto + envío) debe seguir siendo bueno.
 
 Principio general: si una persona ve la página, el producto le
 tiene que interesar de verdad. Un producto que falle cualquiera
