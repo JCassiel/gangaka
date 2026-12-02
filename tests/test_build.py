@@ -764,7 +764,8 @@ def test_build_solo_publica_con_link(tmp_path):
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
-                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
+                "sitemap.xml", "robots.txt", "feed.xml",
+                "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
     assert len(product_pages) == 125

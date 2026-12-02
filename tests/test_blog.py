@@ -443,3 +443,88 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40",
                  "xiaomi-robot-vacuum-e5"):
         assert f"/blog/{slug}/" in home
+
+
+# --- SEO Discover: imagen grande, Article completo, sitemap y feed ---
+
+
+def test_blog_seo_discover_og_image_y_jsonld(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "ayn-thor-base", "index.html")
+    # Google Discover exige imagen grande: la foto del producto 1200x900
+    # debe estar en og:image, twitter:image y en el JSON-LD Article.
+    assert '<meta property="og:type" content="article">' in html_text
+    assert ('<meta property="article:published_time" content="2026-12-01">'
+            in html_text)
+    assert ('<meta property="article:modified_time" content="2026-12-01">'
+            in html_text)
+    assert '<meta name="robots" content="max-image-preview:large">' in html_text
+    assert ('<meta property="og:image" content="https://gangaka.com/productos/ayn-thor-base.jpg">'
+            in html_text)
+    assert '<meta property="og:image:width" content="1200">' in html_text
+    assert '<meta property="og:image:height" content="900">' in html_text
+    assert ('<meta name="twitter:image" content="https://gangaka.com/productos/ayn-thor-base.jpg">'
+            in html_text)
+    assert ('"image": "https://gangaka.com/productos/ayn-thor-base.jpg"'
+            in html_text)
+    assert ('"publisher": {"@type": "Organization", "name": "Gangaka", '
+            '"url": "https://gangaka.com/"}' in html_text)
+    assert '"inLanguage": "es-MX"' in html_text
+    # La foto también es visible en el post, no solo en los metadatos.
+    assert '<figure class="product-media">' in html_text
+    assert 'src="/productos/ayn-thor-base.jpg"' in html_text
+    # Enlace interno post -> ficha y posts relacionados.
+    assert 'href="/producto/ayn-thor-base/"' in html_text
+    assert "También te puede interesar" in html_text
+    # Descubrimiento del feed RSS.
+    assert ('<link rel="alternate" type="application/rss+xml" '
+            'title="Gangaka — Blog" href="/feed.xml">' in html_text)
+
+
+def test_blog_seo_post_sin_foto_no_inventa_og_image(published_site):
+    out, _ = published_site
+    # Los 3 posts de productos sin foto (creatina, kettlebell, mancuerna)
+    # no declaran og:image: mejor ausente que una imagen que no existe.
+    html_text = read(out, "blog", "creatina-hs-hero-sport-creapure",
+                     "index.html")
+    assert '<meta property="og:image"' not in html_text
+    assert '"image":' not in html_text
+
+
+def test_ficha_jsonld_con_imagen(published_site):
+    out, _ = published_site
+    ficha = read(out, "producto", "nintendo-switch-2", "index.html")
+    assert '"@type": "Product"' in ficha
+    assert ('"image": "https://gangaka.com/productos/nintendo-switch-2.jpg"'
+            in ficha)
+    assert '<meta property="og:type" content="product">' in ficha
+
+
+def test_sitemap_lastmod_real_e_imagenes(published_site):
+    out, _ = published_site
+    sitemap = read(out, "sitemap.xml")
+    assert sitemap.count("<url>") == 249
+    assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
+    # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
+    assert "<lastmod>2026-12-01</lastmod>" in sitemap
+    assert sitemap.count("<lastmod>2026-12-02</lastmod>") < sitemap.count("<url>")
+    # Entradas de imagen para posts y fichas con foto.
+    assert ("<image:loc>https://gangaka.com/productos/ayn-thor-base.jpg</image:loc>"
+            in sitemap)
+    assert ("<image:loc>https://gangaka.com/productos/nintendo-switch-2.jpg</image:loc>"
+            in sitemap)
+
+
+def test_feed_rss_con_imagenes(published_site):
+    out, _ = published_site
+    assert (out / "feed.xml").is_file()
+    feed = read(out, "feed.xml")
+    assert '<rss version="2.0"' in feed
+    assert "<title>Gangaka — Blog</title>" in feed
+    assert "<link>https://gangaka.com/blog/</link>" in feed
+    assert "<language>es-MX</language>" in feed
+    assert feed.count("<item>") == 120
+    assert "https://gangaka.com/blog/ayn-thor-base/" in feed
+    assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
+            'type="image/jpeg" width="1200" height="900" />' in feed)
+    assert "<pubDate>" in feed

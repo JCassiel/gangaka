@@ -45,6 +45,10 @@ OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
 PRODUCT_IMAGES_DIR = ASSETS_DIR / "productos"
 PRODUCT_IMAGE_WIDTH = 1200
 PRODUCT_IMAGE_HEIGHT = 900
+# Imágenes de listicles (frontmatter `image:` opcional): JPEG en
+# src/assets/blog/, se copian a /blog-img/. Para Google Discover la
+# imagen debe medir al menos 1200 px de ancho.
+BLOG_IMAGES_DIR = ASSETS_DIR / "blog"
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -614,6 +618,13 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
         "url": f"https://{site['domain']}/producto/{product['id']}/",
         "offers": offer,
     }
+    if product.get("image"):
+        # Foto real del producto (1200x900): la imagen grande es la que
+        # usan Google Discover y las tarjetas sociales.
+        data["image"] = f"https://{site['domain']}/productos/{product['image']}"
+    note = (price.get("note") or "").strip()
+    if note:
+        data["description"] = note[:300]
     if usd:
         data["offers"]["priceCurrency"] = price["currency"]
     return (
@@ -739,6 +750,18 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
             if (isinstance(frontmatter.get("description"), str)
                     and len(frontmatter["description"]) > 160):
                 file_errors.append("description mayor de 160 caracteres")
+            # Imagen opcional del listicle (og:image + schema): el archivo
+            # debe existir en src/assets/blog/; para Google Discover debe
+            # medir al menos 1200 px de ancho.
+            image = frontmatter.get("image")
+            if image is not None:
+                if not isinstance(image, str) or not image.strip():
+                    file_errors.append("campo 'image' vacío")
+                elif not (BLOG_IMAGES_DIR / image).is_file():
+                    file_errors.append(f"image no existe en src/assets/blog/: {image!r}")
+                elif (jpeg_dimensions(BLOG_IMAGES_DIR / image) or (0, 0))[0] < 1200:
+                    file_errors.append(
+                        f"image menor de 1200 px de ancho (Discover): {image!r}")
         if not body.strip():
             file_errors.append("cuerpo vacío")
         if "<!-- REVISAR:" in body:
@@ -858,8 +881,14 @@ def verdict_box_html(product: dict, history: list) -> str:
     )
 
 
-def blog_post_jsonld(post: dict, site: dict, title: str, description: str) -> str:
-    """JSON-LD Article en el post (plan §3.2)."""
+def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
+                     image_url: str | None = None) -> str:
+    """JSON-LD Article en el post (plan §3.2).
+
+    La imagen grande (1200 px de ancho) es obligatoria para Google
+    Discover: sin `image` el post no es elegible. El autor y el editor
+    son la organización Gangaka, nunca un nombre personal.
+    """
     data = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -867,14 +896,131 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str) -> st
         "description": description,
         "datePublished": post["date"],
         "dateModified": post["updated"],
+        "inLanguage": site.get("language", "es-MX"),
         "author": {"@type": "Organization", "name": site["site_name"],
                    "url": f"https://{site['domain']}/"},
+        "publisher": {"@type": "Organization", "name": site["site_name"],
+                      "url": f"https://{site['domain']}/"},
         "mainEntityOfPage": f"https://{site['domain']}/blog/{post['slug']}/",
     }
+    if image_url:
+        data["image"] = image_url
     return (
         '<script type="application/ld+json">'
         + json.dumps(data, ensure_ascii=False)
         + "</script>"
+    )
+
+
+def post_image(post: dict, site: dict) -> tuple[str, int, int] | None:
+    """Imagen grande del post para og:image y el schema Article.
+
+    Posts de producto: la foto del producto (1200x900, verificada por
+    validate_product_images). Listicles: `image` opcional del frontmatter
+    (archivo en src/assets/blog/). Sin foto no hay imagen: mejor no
+    declarar og:image que declarar una que no existe.
+    """
+    if post["type"] == "product":
+        image = post["product"].get("image")
+        if image:
+            return (f"https://{site['domain']}/productos/{image}",
+                    PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT)
+        return None
+    image = post.get("image")
+    if not isinstance(image, str) or not image:
+        return None
+    dims = jpeg_dimensions(BLOG_IMAGES_DIR / image)
+    if dims is None:
+        return None
+    return (f"https://{site['domain']}/blog-img/{image}", dims[0], dims[1])
+
+
+def first_product_og_image(products: list, site: dict) -> tuple[str, int, int] | None:
+    """og:image de reserva para home e índices: la foto del primer
+    producto con foto. La global /og-image.jpg, cuando exista, tiene
+    prioridad en render_page."""
+    for p in products:
+        if p.get("image"):
+            return (f"https://{site['domain']}/productos/{p['image']}",
+                    PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT)
+    return None
+
+
+def related_posts_html(post: dict, posts: list, limit: int = 3) -> str:
+    """Enlaces internos entre posts: misma categoría, luego mismo nicho,
+    luego los más recientes. Reutiliza la lista .recent-posts de la home."""
+    out: list[dict] = []
+    seen = {post["slug"]}
+
+    def add(pool: list) -> None:
+        for p in pool:
+            if len(out) >= limit:
+                return
+            if p["slug"] not in seen:
+                seen.add(p["slug"])
+                out.append(p)
+
+    if post["type"] == "product":
+        product = post["product"]
+        add([p for p in posts if p["type"] == "product"
+             and p["product"]["category"] == product["category"]])
+        add([p for p in posts if p["type"] == "product"
+             and p["product"]["niche"] == product["niche"]])
+    add(posts)
+    if not out:
+        return ""
+    items = "".join(
+        f'<li><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a> '
+        f'<span class="recent-post-date">{html.escape(p["date"])}</span></li>'
+        for p in out
+    )
+    return ('<h2>También te puede interesar</h2>'
+            f'<ul class="recent-posts">{items}</ul>')
+
+
+def rss_feed_xml(posts: list, site: dict) -> str:
+    """Feed RSS 2.0 del blog (/feed.xml): todos los posts publicados,
+    los más recientes primero, con la imagen grande en media:content
+    cuando el post tiene foto (lectores y agregadores)."""
+    from datetime import datetime, timedelta, timezone
+    from email.utils import format_datetime
+    cst = timezone(timedelta(hours=-6))  # America/Mexico_City en diciembre
+
+    def pubdate(value: str) -> str:
+        dt = datetime.strptime(value, "%Y-%m-%d").replace(hour=12, tzinfo=cst)
+        return format_datetime(dt)
+
+    items = []
+    for post in posts:
+        image = post_image(post, site)
+        media = ""
+        if image:
+            url, width, height = image
+            media = (f'<media:content url="{url}" type="image/jpeg" '
+                     f'width="{width}" height="{height}" />')
+        items.append(
+            "<item>"
+            f"<title>{html.escape(post['display_title'])}</title>"
+            f"<link>https://{site['domain']}/blog/{post['slug']}/</link>"
+            f"<guid isPermaLink=\"true\">https://{site['domain']}/blog/{post['slug']}/</guid>"
+            f"<pubDate>{pubdate(post['date'])}</pubDate>"
+            f"<description><![CDATA[{post['description']}]]></description>"
+            + media +
+            "</item>"
+        )
+    last_build = (pubdate(max(p["date"] for p in posts)) if posts
+                  else pubdate(date.today().isoformat()))
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
+        "<channel>\n"
+        f"<title>{html.escape(site['site_name'])} — Blog</title>"
+        f"<link>https://{site['domain']}/blog/</link>"
+        f"<description>{html.escape(site['subtitle'])}</description>"
+        "<language>es-MX</language>"
+        f"<lastBuildDate>{last_build}</lastBuildDate>"
+        + "".join(items) +
+        "\n</channel>\n</rss>\n"
     )
 
 
@@ -928,7 +1074,7 @@ def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
         target = m.group(1).split("?")[0]
         if target in pages or target in ("/main.css", "/main.js",
                                          "/favicon.svg", "/sitemap.xml",
-                                         "/robots.txt"):
+                                         "/robots.txt", "/feed.xml"):
             continue
         raise ValueError(f"{label}: enlace interno roto: {target}")
 
@@ -968,7 +1114,9 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
 def render_page(site: dict, rates: dict, content_html: str, title: str,
                 description: str, path: str, active: str,
                 theme: str = "tech",
-                og_image: tuple[str, int, int] | None = None) -> str:
+                og_image: tuple[str, int, int] | None = None,
+                og_type: str = "website",
+                og_extra: str = "") -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
@@ -976,6 +1124,9 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
 
     og_image: (url absoluta, ancho, alto) para el og:image de la página;
     si no se pasa, se usa la imagen global /og-image.jpg cuando existe.
+
+    og_type: "website" por defecto; los posts del blog usan "article"
+    con og_extra (article:published_time / article:modified_time).
     """
     base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
     header_html, footer_html = render_header_footer(site, active)
@@ -1008,6 +1159,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "meta_description": description,
         "canonical_url": f"https://{site['domain']}{path}",
         "favicon_html": favicon_html,
+        "og_type": og_type,
+        "og_extra": og_extra,
         "og_tags": og_tags,
         "site_name": site["site_name"],
         "css_version": file_hash(STYLES_FILE),
@@ -1145,6 +1298,10 @@ def build_site(out_dir: Path) -> dict:
         site, rates, render_template(index_tpl, index_ctx),
         f"{site['tagline']} — {site['site_name']}", site["subtitle"], "/",
         "inicio",
+        # Sin /og-image.jpg global, la home usa la foto del destacado:
+        # una home sin og:image no se comparte ni aparece en Discover.
+        og_image=(None if OG_IMAGE_FILE.exists()
+                  else first_product_og_image(verified_sorted, site)),
     )
 
     # Páginas por nicho
@@ -1176,6 +1333,8 @@ def build_site(out_dir: Path) -> dict:
             site, rates, render_template(niche_tpl, niche_ctx),
             f"{meta['title']} — {site['site_name']}", meta["description"],
             f"/{niche_id}/", niche_id, theme=niche_id,
+            og_image=(None if OG_IMAGE_FILE.exists()
+                      else first_product_og_image(niche_products, site)),
         )
 
     # Fichas de producto (solo publicables: con link de referido)
@@ -1220,6 +1379,12 @@ def build_site(out_dir: Path) -> dict:
                 f"https://{site['domain']}/productos/{p['image']}",
                 PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT,
             )
+        product_extra = ""
+        if price["status"] == "verified" and price["amount"] is not None:
+            product_extra = (
+                f'<meta property="product:price:amount" content="{price["amount"]}">\n  '
+                f'<meta property="product:price:currency" content="{price["currency"]}">'
+            )
         pages[f"/producto/{p['id']}/"] = render_page(
             site, rates, content,
             f"{p['name']} — precio y ofertas — {site['site_name']}",
@@ -1227,10 +1392,18 @@ def build_site(out_dir: Path) -> dict:
             f"{note}"[:160],
             f"/producto/{p['id']}/", p["niche"], theme=p["niche"],
             og_image=product_og,
+            og_type="product",
+            og_extra=product_extra,
         )
 
     # Blog: índice + un post por publicación (los borradores no se generan).
     blog_index_tpl = (TEMPLATES_DIR / "blog_index.html").read_text(encoding="utf-8")
+    blog_og = None
+    if not OG_IMAGE_FILE.exists():
+        for post in posts:
+            blog_og = post_image(post, site)
+            if blog_og:
+                break
     pages["/blog/"] = render_page(
         site, rates, render_template(blog_index_tpl, {
             "blog_description": (
@@ -1244,6 +1417,7 @@ def build_site(out_dir: Path) -> dict:
         "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
         "mínimo histórico y veredicto.",
         "/blog/", "blog",
+        og_image=blog_og,
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
@@ -1268,28 +1442,58 @@ def build_site(out_dir: Path) -> dict:
                 + buy_html(product, stores_by_id)
                 + "</div>"
                 + observations_table_html(product, history, stores_by_id)
+                # Enlace interno post -> ficha del producto (la ficha ya
+                # enlaza al post; el enlace inverso faltaba).
+                + f'<p class="product-blog-link"><a href="/producto/{product["id"]}/">'
+                "Ver la ficha del producto con historial de precios →</a></p>"
             )
             updated_line = (
                 f"Precios verificados el {product['price']['source_date']} · "
                 f"Post actualizado el {post['updated']}"
             )
+            # La foto del producto, visible en el post: Discover prefiere
+            # la imagen grande dentro de la página, no solo en los metadatos.
+            image_html = (product_image_html(product)
+                          if product.get("image") else "")
         else:
             display_title = post["display_title"]
             description = post["description"]
             intro = ""
             updated_line = f"Post actualizado el {post['updated']}"
+            image_html = ""
+        image_url = post_image(post, site)
+        if image_url and post["type"] == "listicle":
+            rel = image_url[0].replace(f"https://{site['domain']}", "")
+            image_html = (
+                '<figure class="product-media">'
+                f'<img class="product-image" src="{html.escape(rel, quote=True)}" '
+                f'alt="{html.escape(display_title, quote=True)}" '
+                f'width="{image_url[1]}" height="{image_url[2]}" loading="lazy">'
+                "</figure>"
+            )
         content = render_template(blog_post_tpl, {
             "post_date": post["date"],
             "display_title": display_title,
+            "image_html": image_html,
             "intro_html": intro,
             "body_html": post["body_html"],
             "updated_line": updated_line,
-        }) + blog_post_jsonld(post, site, display_title, description)
+            "related_html": related_posts_html(post, posts),
+        }) + blog_post_jsonld(
+            post, site, display_title, description,
+            image_url[0] if image_url else None,
+        )
         pages[f"/blog/{post['slug']}/"] = render_page(
             site, rates, content,
             f"{display_title} | {site['site_name']}",
             description,
             f"/blog/{post['slug']}/", "blog",
+            og_image=image_url,
+            og_type="article",
+            og_extra=(
+                f'<meta property="article:published_time" content="{post["date"]}">\n  '
+                f'<meta property="article:modified_time" content="{post["updated"]}">'
+            ),
         )
 
     # Enlaces internos: el build falla si alguno apunta a una página
@@ -1305,16 +1509,50 @@ def build_site(out_dir: Path) -> dict:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(html_text, encoding="utf-8")
 
-        # sitemap.xml + robots.txt
+        # sitemap.xml + robots.txt + feed.xml
+        # lastmod REAL por URL (no "hoy" para todo: Google ignora un
+        # sitemap donde todo cambia a diario). Home: hoy (los precios
+        # cambian a diario); fichas: fecha de verificación del precio;
+        # posts: fecha de actualización del post; índices: lo más
+        # reciente que listan.
         today = date.today().isoformat()
-        urls = "".join(
-            f"  <url><loc>https://{site['domain']}{path}</loc>"
-            f"<lastmod>{today}</lastmod></url>\n"
-            for path in sorted(pages)
-        )
+        lastmod: dict[str, str] = {"/": today}
+        lastmod["/blog/"] = max((p["updated"] for p in posts),
+                                default=today)
+        for niche_id in NICHES:
+            dates = [p["price"].get("source_date") for p in publishable
+                     if p["niche"] == niche_id
+                     and is_valid_date(p["price"].get("source_date"))]
+            lastmod[f"/{niche_id}/"] = max(dates) if dates else today
+        for p in publishable:
+            source_date = p["price"].get("source_date")
+            lastmod[f"/producto/{p['id']}/"] = (
+                source_date if is_valid_date(source_date) else today)
+        for post in posts:
+            lastmod[f"/blog/{post['slug']}/"] = post["updated"]
+        image_loc: dict[str, str] = {}
+        for p in publishable:
+            if p.get("image"):
+                image_loc[f"/producto/{p['id']}/"] = (
+                    f"https://{site['domain']}/productos/{p['image']}")
+        for post in posts:
+            image = post_image(post, site)
+            if image:
+                image_loc[f"/blog/{post['slug']}/"] = image[0]
+        urls = ""
+        for path in sorted(pages):
+            entry = (
+                f"  <url><loc>https://{site['domain']}{path}</loc>"
+                f"<lastmod>{lastmod.get(path, today)}</lastmod>"
+            )
+            if path in image_loc:
+                entry += ("<image:image><image:loc>"
+                          f"{image_loc[path]}</image:loc></image:image>")
+            urls += entry + "</url>\n"
         (tmp / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
             + urls + "</urlset>\n",
             encoding="utf-8",
         )
@@ -1323,6 +1561,8 @@ def build_site(out_dir: Path) -> dict:
             f"Sitemap: https://{site['domain']}/sitemap.xml\n",
             encoding="utf-8",
         )
+        (tmp / "feed.xml").write_text(
+            rss_feed_xml(posts, site), encoding="utf-8")
 
         # Activos estáticos
         shutil.copyfile(STYLES_FILE, tmp / "main.css")
@@ -1336,6 +1576,13 @@ def build_site(out_dir: Path) -> dict:
             dest_dir.mkdir(exist_ok=True)
             for img in sorted(PRODUCT_IMAGES_DIR.glob("*.jpg")):
                 shutil.copyfile(img, dest_dir / img.name)
+        blog_images = {p["image"] for p in posts
+                       if p["type"] == "listicle" and p.get("image")}
+        if blog_images:
+            dest_dir = tmp / "blog-img"
+            dest_dir.mkdir(exist_ok=True)
+            for name in sorted(blog_images):
+                shutil.copyfile(BLOG_IMAGES_DIR / name, dest_dir / name)
 
         if out_dir.exists():
             shutil.rmtree(out_dir)
