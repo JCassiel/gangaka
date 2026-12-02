@@ -1189,6 +1189,259 @@ oscura, con la imagen proyectada en la pared.
 
 ---
 
+### A27. Anker Soundcore Life Q30 — dom 3 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $899.01 MXN,
+lista $1,599, 43% OFF. Efectivo $854.06 con el cupón ML 5% OFF Tech
+(mín $600, tope $300, vence 31/12/2026). Vendedor: Soundcore, tienda
+oficial, MercadoLíder Platinum, +250 mil ventas, 4.9/5 (82 opiniones),
++10,000 vendidos. ANC híbrida, Hi-Res, 80 h de batería según la ficha
+(el título dice 70 h). Envío gratis FULL (llega hoy). $15 cashback en
+Meli Dólar con tarjeta Mercado Pago. Link de referido:
+https://meli.la/1Fw4RkT
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 3 ene: hay que re-verificar
+el precio ANTES de publicar y quitar toda mención a los cupones si ya
+no aplican. El cupón 5% OFF Tech vence el 31/12/2026.
+
+**Instagram — caption:**
+
+> Silencio por menos de $900.
+>
+> Los Anker Soundcore Life Q30 están a $899.01 en Mercado Libre (43% OFF sobre $1,599), en la tienda oficial de Soundcore (4.9/5). Cancelación de ruido híbrida, audio Hi-Res y 80 h de batería según la ficha. Envío gratis FULL.
+>
+> Con el cupón ML 5% OFF Tech el efectivo queda en $854.06. Ojo: es precio de Cyber Monday — re-verifica el precio antes de publicar, que la promo terminó el 3 dic y el cupón vence el 31/12/2026.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Trabajas mejor con ruido o en silencio?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Audifonos #Soundcore #MercadoLibre
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> Anker Soundcore Life Q30, 43% OFF: $899.01 (antes $1,599), tienda oficial Soundcore en Mercado Libre, ANC híbrida, Hi-Res, 80 h de batería. Efectivo $854.06 con cupón. Precio de Cyber Monday. https://meli.la/1Fw4RkT
+
+**Facebook (texto exacto propuesto):**
+
+> Silencio por menos de $900: Anker Soundcore Life Q30 a $899.01 (43% OFF sobre $1,599). Vendedor: Soundcore, tienda oficial, MercadoLíder Platinum, 4.9/5, +10,000 vendidos. Cancelación de ruido híbrida, audio Hi-Res, 80 h de batería según la ficha (el título dice 70 h). Envío gratis FULL (llega hoy).
+>
+> Con el cupón ML 5% OFF Tech (mín $600, tope $300, vence 31/12/2026) el efectivo queda en $854.06. Además $15 de cashback en Meli Dólar con tarjeta Mercado Pago.
+>
+> Es precio de Cyber Monday: re-verifica el precio antes de publicar, que la promo terminó el 3 dic 19:59 CT.
+>
+> https://meli.la/1Fw4RkT
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos de diadema negros sobre un escritorio de trabajo.
+
+---
+
+### A28. AIWA AWTWSGPROB — lun 4 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $418 MXN,
+lista $999, 58% OFF. Vendedor: AIWA, tienda oficial, MercadoLíder
+Platinum, +328.4 mil seguidores, 4.8/5 (6,786 opiniones), +10,000
+vendidos. TWS con estuche de pantalla táctil, BT 5.4, ANC, batería
+4.5 h por carga. El cupón ML 5% OFF Tech (mín $600, tope $300) no
+aplica a 1 unidad; llevando 2 o más, $399.65 c/u. Envío gratis FULL
+(llega hoy). $15 cashback en Meli Dólar con tarjeta Mercado Pago.
+Link de referido: https://meli.la/1Uy8tdF
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 4 ene: hay que re-verificar
+el precio ANTES de publicar y quitar toda mención a los cupones si ya
+no aplican. El cupón 5% OFF Tech vence el 31/12/2026.
+
+**Instagram — caption:**
+
+> Audífonos con pantalla en el estuche por $418.
+>
+> Los AIWA AWTWSGPROB están a $418 en Mercado Libre (58% OFF sobre $999), en la tienda oficial de AIWA (4.8/5). Estuche con pantalla táctil, Bluetooth 5.4 y cancelación de ruido. Envío gratis FULL.
+>
+> Ojo con el cupón: el 5% OFF Tech exige mínimo de $600, así que a una sola unidad no le aplica; llevando 2 o más, cada uno sale en $399.65. Es precio de Cyber Monday — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Team audífonos con cable o inalámbricos?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Audifonos #AIWA #MercadoLibre
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> AIWA AWTWSGPROB, 58% OFF: $418 (antes $999), tienda oficial AIWA en Mercado Libre, estuche con pantalla táctil, BT 5.4, ANC. Llevando 2+, $399.65 c/u. Precio de Cyber Monday. https://meli.la/1Uy8tdF
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos con pantalla en el estuche por $418: AIWA AWTWSGPROB a $418 (58% OFF sobre $999). Vendedor: AIWA, tienda oficial, MercadoLíder Platinum, 4.8/5, +10,000 vendidos. Estuche con pantalla táctil, Bluetooth 5.4, cancelación de ruido, batería 4.5 h por carga. Envío gratis FULL (llega hoy).
+>
+> Matiz del cupón: el ML 5% OFF Tech (mín $600, tope $300, vence 31/12/2026) no aplica a 1 unidad; llevando 2 o más unidades, cada una sale en $399.65. Además $15 de cashback en Meli Dólar con tarjeta Mercado Pago.
+>
+> Es precio de Cyber Monday: re-verifica el precio antes de publicar, que la promo terminó el 3 dic 19:59 CT.
+>
+> https://meli.la/1Uy8tdF
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos inalámbricos blancos en su estuche de carga.
+
+---
+
+### A29. Anker Soundcore Space Q45 — mar 5 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $1,557.69 MXN,
+lista $3,199, 51% OFF. Vendedor: Soundcore, tienda oficial,
+MercadoLíder Platinum, +250 mil ventas, 4.8/5 (4,076 opiniones),
++1,000 vendidos. ANC adaptativa hasta 98%, 50 h con ANC / 65 h
+estándar, LDAC, Hi-Res, BT 5.3. Variante Azul. Sin cupón visible en
+la ficha. Envío gratis FULL (llega mañana). $15 cashback en Meli
+Dólar con tarjeta Mercado Pago. Link de referido:
+https://meli.la/31kAXf5
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 5 ene: hay que re-verificar
+el precio ANTES de publicar.
+
+**Instagram — caption:**
+
+> Cancelación de ruido seria por $1,557.69.
+>
+> Los Anker Soundcore Space Q45 están a $1,557.69 en Mercado Libre (51% OFF sobre $3,199), en la tienda oficial de Soundcore (4.8/5). Cancelación adaptativa de hasta 98%, 50 h con ANC / 65 h estándar, LDAC y Hi-Res. Variante Azul. Envío gratis FULL.
+>
+> Ojo: es precio de Cyber Monday — re-verifica el precio antes de publicar, que la promo terminó el 3 dic.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Cuánto aguantas sin cargar tus audífonos?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Audifonos #Soundcore #MercadoLibre
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> Anker Soundcore Space Q45, 51% OFF: $1,557.69 (antes $3,199), tienda oficial Soundcore en Mercado Libre, ANC adaptativa 98%, 50 h con ANC, LDAC, Hi-Res. Precio de Cyber Monday. https://meli.la/31kAXf5
+
+**Facebook (texto exacto propuesto):**
+
+> Cancelación de ruido seria por $1,557.69: Anker Soundcore Space Q45 a $1,557.69 (51% OFF sobre $3,199). Vendedor: Soundcore, tienda oficial, MercadoLíder Platinum, 4.8/5, +1,000 vendidos. ANC adaptativa de hasta 98%, 50 h con ANC / 65 h estándar, LDAC, Hi-Res, Bluetooth 5.3. Variante Azul. Envío gratis FULL (llega mañana).
+>
+> Sin cupón visible en la ficha; además $15 de cashback en Meli Dólar con tarjeta Mercado Pago.
+>
+> Es precio de Cyber Monday: re-verifica el precio antes de publicar, que la promo terminó el 3 dic 19:59 CT.
+>
+> https://meli.la/31kAXf5
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos de diadema azules sobre un escritorio con laptop.
+
+---
+
+### A30. HAYLOU Solar Lite 2 — mié 6 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$484.31,
+lista MX$1,282.13, 62% OFF (precio sin impuestos). Precio final
+aproximado MX$506.60–611.45: MX$506.60 con el cupón MXBF15 (−MX$80)
+y Perks (−MX$20) y monedas, verificado en checkout e incluyendo
+impuestos (MX$127.14); sin descuentos el total sería MX$611.45.
+Vendedor: Haylou Flagship Store (Brand+), 98.3% positivas, 4.9/5
+(876 reseñas), 4,000+ vendidos. Pantalla AMOLED 1.43", llamadas por
+Bluetooth, variante Silver. Envío gratis (entrega 10–16 dic). Link de
+referido: https://s.click.aliexpress.com/e/_c3NDymb3
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 6 ene: hay que re-verificar
+el precio ANTES de publicar y quitar toda mención a los cupones si ya
+no aplican. El precio de ficha puede haber cambiado tras Cyber Monday,
+y el total en checkout incluye impuestos (MX$127.14 en la verificación
+del 2 dic).
+
+**Instagram — caption:**
+
+> Smartwatch AMOLED por menos de MX$500 en ficha.
+>
+> El HAYLOU Solar Lite 2 está en ficha MX$484.31, 62% OFF sobre MX$1,282.13, en la tienda Haylou Flagship Store (Brand+) en AliExpress (4.9/5). Pantalla AMOLED de 1.43" y llamadas por Bluetooth. Variante Silver. Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen, y el checkout suma impuestos (MX$127.14 en la verificación del 2 dic). Con cupón, Perks y monedas quedó en MX$506.60. No es el Solar Neo 2: ese modelo no existe en AliExpress México.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Reloj clásico o smartwatch?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Smartwatch #HAYLOU #AliExpress
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> HAYLOU Solar Lite 2, 62% OFF: ficha MX$484.31 (antes MX$1,282.13), tienda Haylou Brand+ en AliExpress, AMOLED 1.43", llamadas BT, 4.9/5. Total con cupones MX$506.60. Precio aprox. https://s.click.aliexpress.com/e/_c3NDymb3
+
+**Facebook (texto exacto propuesto):**
+
+> Smartwatch AMOLED por menos de MX$500 en ficha: HAYLOU Solar Lite 2 en MX$484.31 (62% OFF sobre MX$1,282.13). Vendedor: Haylou Flagship Store (Brand+) en AliExpress, 98.3% positivas, 4.9/5, 4,000+ vendidos. Pantalla AMOLED de 1.43", llamadas por Bluetooth, variante Silver. Envío gratis (entrega 10–16 dic).
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen, y el checkout suma impuestos (MX$127.14 en la verificación del 2 dic). Con el cupón MXBF15 (−MX$80), Perks (−MX$20) y monedas quedó en MX$506.60; sin descuentos el total sería MX$611.45. No es el Solar Neo 2: ese modelo no existe en AliExpress México.
+>
+> https://s.click.aliexpress.com/e/_c3NDymb3
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch plateado en la muñeca de una persona caminando.
+
+---
+
+### A31. HAYLOU Watch 3 — jue 7 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$560.83,
+lista MX$1,404.15, 60% OFF (precio sin impuestos). Precio final
+aproximado MX$607.74–713.35: MX$607.74 con el cupón MXBF15 (−MX$80)
+y Perks (−MX$20) y monedas, verificado en checkout e incluyendo
+impuestos (MX$152.52); sin descuentos el total sería MX$713.35.
+Vendedor: Haylou Flagship Store (Brand+), 98.3% positivas, 4.7/5
+(185 reseñas), 700+ vendidos. Pantalla AMOLED 1.85", llamadas por
+Bluetooth, variante Black (quedan solo 3). Envío gratis (entrega
+10–18 dic). Link de referido:
+https://s.click.aliexpress.com/e/_c44oZIb7
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 7 ene: hay que re-verificar
+el precio ANTES de publicar y quitar toda mención a los cupones si ya
+no aplican. El precio de ficha puede haber cambiado tras Cyber Monday,
+y el total en checkout incluye impuestos (MX$152.52 en la verificación
+del 2 dic). Además, en la verificación del 2 dic solo quedaban 3
+unidades de la variante Black: re-verifica el stock.
+
+**Instagram — caption:**
+
+> Pantalla AMOLED de 1.85" por menos de MX$600 en ficha.
+>
+> El HAYLOU Watch 3 está en ficha MX$560.83, 60% OFF sobre MX$1,404.15, en la tienda Haylou Flagship Store (Brand+) en AliExpress (4.7/5). Pantalla AMOLED de 1.85" y llamadas por Bluetooth. Variante Black. Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen, y el checkout suma impuestos (MX$152.52 en la verificación del 2 dic). Con cupón, Perks y monedas quedó en MX$607.74. Solo quedaban 3 unidades el 2 dic: re-verifica stock y precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Qué miras más en tu reloj: la hora o las notificaciones?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Smartwatch #HAYLOU #AliExpress
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> HAYLOU Watch 3, 60% OFF: ficha MX$560.83 (antes MX$1,404.15), tienda Haylou Brand+ en AliExpress, AMOLED 1.85", llamadas BT, 4.7/5. Total con cupones MX$607.74. Precio aprox. https://s.click.aliexpress.com/e/_c44oZIb7
+
+**Facebook (texto exacto propuesto):**
+
+> Pantalla AMOLED de 1.85" por menos de MX$600 en ficha: HAYLOU Watch 3 en MX$560.83 (60% OFF sobre MX$1,404.15). Vendedor: Haylou Flagship Store (Brand+) en AliExpress, 98.3% positivas, 4.7/5, 700+ vendidos. Pantalla AMOLED de 1.85", llamadas por Bluetooth, variante Black. Envío gratis (entrega 10–18 dic).
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen, y el checkout suma impuestos (MX$152.52 en la verificación del 2 dic). Con el cupón MXBF15 (−MX$80), Perks (−MX$20) y monedas quedó en MX$607.74; sin descuentos el total sería MX$713.35. Solo quedaban 3 unidades el 2 dic: re-verifica stock y precio antes de publicar.
+>
+> https://s.click.aliexpress.com/e/_c44oZIb7
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch negro con pantalla encendida en la muñeca.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1204,10 +1457,11 @@ oscura, con la imagen proyectada en la pared.
 
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
-      para A11–A13, 21–25 dic para A14–A18 y 26 dic–2 ene para A19–A26).
+      para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26
+      y 3–7 ene 2027 para A27–A31).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A26,
+      con un máximo de una por día; si prefiere otras fechas para A9–A31,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
