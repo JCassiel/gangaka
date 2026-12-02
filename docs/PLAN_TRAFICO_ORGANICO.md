@@ -95,10 +95,15 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
 - **AliExpress (1 dic 2026, Cassiel):** los cupones muchas veces
   hay que canjearlos primero al inicio de la página y después se
   aplican solos al producto. La leyenda del propio producto que
-  dice a cuánto bajaría (p. ej. $6,222) es verídica. Ojo: en
-  algunas publicaciones los impuestos se calculan hasta el final,
-  en el carrito al momento de pagar — el total final se revisa
-  en el checkout (sin comprar).
+  dice a cuánto bajaría es una pista, pero el total final se
+  confirma en el checkout (sin comprar): en la Thor Base 1 dic
+  la leyenda decía MX$6,222 y el checkout dio MX$6,612.56
+  (la promo de MX$1,410 no apareció como código canjeable).
+  Solo se aplica el mejor código AliExpress por pedido; los
+  Perks (−MX$20) sí se acumulan. Ojo: en algunas publicaciones
+  los impuestos se calculan hasta el final, en el carrito al
+  momento de pagar — el total final se revisa en el checkout
+  (sin comprar).
 - **Precio final manda (1 dic 2026, Cassiel):** se compara el
   precio TOTAL (producto + envío); si el final sigue siendo el
   más bajo, se recomienda el producto, aunque el envío se pague.
