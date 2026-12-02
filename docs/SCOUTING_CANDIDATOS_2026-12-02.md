@@ -3591,3 +3591,132 @@ JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8
 8. **Ojo con los precios viejos:** Air5 Pro+ (19 mar 2026 — el más viejo de la ronda, sin pista de dic); Buds 6 ($311 de oct 2025, con respaldo de nov 2026); Air7 ($37 de ~sep 2026); Castor Pro (fresquísimo: hoy / 13 nov); Revodok (25 nov); Watch 3 Pro (1 dic, fresquísimo); Air6 (~nov 2026); Active 2 (18 nov, precio de lista). Y ojo con las discrepancias: Castor Pro $10.99 vs $14.64 USD (dos fuentes, dos fichas posibles); Watch 3 Pro $60.70 vs $76.95 USD (dos tiendas Nothing); Air7 $37 retail vs $28–35 B2B; Buds 6 $311 vs desde $228 MXN (dos fuentes, varias fichas).
 9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8 ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15 (ML bloqueado); realme 15 y Reno16 F en TOP 8 ronda 16; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel; (j) **el pool sigue vivo pero delgado** — quedan 12 líneas en reservas ronda 22 (8 viejas bloqueadas + 4 utilizables con pistas viejas), así que la ronda 22 probablemente necesitará scouting nuevo otra vez.
 10. **Total acumulado:** 401 (rondas 1–20) + 4 nuevos (ronda 21: 3 en TOP 8 + 1 en reservas) = **405 candidatos scoutados**; descartados acumulados: **245** (sin cambios en esta ronda).
+
+## Ronda 22 — TOP 8 para verificación en vivo (2 dic 2026, madrugada)
+
+**Ronda de reservas + promociones + 2 nuevos:** las 4 utilizables de reservas ronda 22 entran todas (sus bloqueos se resolvieron con búsqueda web — ver abajo) + **2 promociones de ronda 9** (Ninja Creami D16 y Tapo C210 H12, nunca seleccionadas para verificación; sus pistas se confirmaron vivas con búsqueda web hoy) + **2 candidatos NUEVOS en el TOP 8** (UGREEN Revodok Pro 109 y Amazfit Bip 5). Además 2 líneas nuevas van a reservas ronda 23 (QCY T13 ANC 2, nuevo; Redmi Watch 5 Active, ya scoutado en ronda 8). El total acumulado pasa a **408** y los descartados suben a **246** (Cosori, nuevo descarte). Composición: **5 AE (verificables ahora) + 3 ML (pendientes de sesión)**. Categorías: **audio 2, wearables 2, juegos 1, pc-hardware 1, cocina 1, hogar-inteligente 1** — variedad deliberada: la ronda 21 llevaba 5 de audio y cayó entera (0 de 7).
+
+### Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), búsquedas web 2 dic ~07:25–07:45 CST. Cruce anti-duplicados contra rondas 1–21, `data/products.json` (95 productos, 94 verificados) y las reservas de las rondas 6–21. Ninguno de los 8 está cargado; ninguno es un rechazado de rondas 1–21 (incluidos los 7 de ronda 21: KZ Castor Pro, realme Buds Air7, UGREEN Revodok 9-in-1 base, SoundPEATS Air5 Pro+ XMEMS, CMF Watch 3 Pro, realme Buds Air6, Amazfit Active 2 — y tampoco el Air5 Pro base, no elegible en SiteStripe). Los EN HOLD (Skullcandy Smokin' Buds 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan decisión de Cassiel. Sin Amazon (aparcado).
+- **⚠️ Cómo se resolvió cada bloqueo de las 4 reservas:**
+  - **Galaxy Buds Core** — bloqueo "pista de oct 2025" **RESUELTO (parcial)**: Debate **17 jun 2026** trae **$649 MXN** (−35% de $999, **envío Full**) en ML; quehayenlacaja (Buen Fin, precios revisados **10 nov 2026**) lo ubica en **$600–840 MXN** en ML. Hay oferta viva en ML. Entra como ML (pendiente de sesión).
+  - **HAYLOU Solar 5** — bloqueo "pista de abr 2026 (7.5 meses), sin observación reciente" **NO resuelto del todo**: no apareció pista retail fresca; Accio (dic 2026, B2B, MOQ 50) lista el Solar 5 LS20 a **$29–30 USD**, que confirma el rango de la pista original (**$29.99–31.39 USD ≈ $590–617 MXN**, ChapatuPromo mar–abr 2026). Entra como el wearable barato de la ronda, con la pista vieja marcada — la verificación decide si la ficha sigue viva en Haylou Official Store.
+  - **TANGZU Wan'er SG II** — bloqueo "verificar tienda oficial TANGZU" **RESUELTO (parcial)**: hay ficha retail en AE a **$12.20–14.08 USD ≈ $240–277 MXN** *convertido* (aliexpress.com, crawled hace 4–6 días, 4.7–4.8★, 2,000–3,000+ vendidos) y AliDealsGo (**22 nov 2026**) confirma que existe **TANGZU Official Store** en AE (para el Wan'er de primera generación). **Pista actualizada a la baja: $359 → ~$240–277 MXN.** OJO: las ediciones Red Lion / Jade Dragon rondan $20–25 USD — verificar que la ficha sea el SG II base.
+  - **GameSir G8+** — bloqueo "vigencia por confirmar" **RESUELTO**: Slickdeals **26 nov 2026** trae **$44.36 USD** (GameSir Direct Store, cupón $8 + código, envío gratis) y la ficha AE marca **$48.35–55.22 USD, 4.9★, 3K+ vendidos**. **Pista actualizada: $751 → ~$44–48 USD ≈ $865–950 MXN** *convertido*. Verificar que sea el G8+ Bluetooth y no el G8 Galileo USB-C.
+- **⚠️ Promociones de ronda 9 (no son nuevas, ya contaban en el acumulado):** el **Ninja Creami NC301LAA** (D16 ronda 9, ML) y el **TP-Link Tapo C210** (H12 ronda 9, ML) nunca entraron en un TOP 8 — quedaron como candidatos principales/segunda línea de esa ronda. Sus pistas se confirmaron vivas hoy: Creami **$3,398 MXN** (Debate **26 nov 2026**, −43% de $5,999, 12 MSI, envío Full; Debate 7 nov: $3,472) y C210 **$599 MXN** (lista Cyber Monday ML, **2 dic 2026**, −40% de $999). Entran como ML (pendientes de sesión).
+- **⚠️ Lección ronda 21: los modelos desaparecen de las tiendas oficiales** (Air7 y Air6 ya no existen en realme Official Store; el Castor Pro nunca estuvo en KZ Flagship Store). Por eso esta ronda prioriza modelos con ficha VIVA observada recientemente: el Revodok Pro 109 se vio en Ugreen Official Store durante la verificación de la ronda 21 (2 dic), el Bip 5 tiene pista del 11.11 (nov 2026) y el G8+ del 26 nov. El candidato más débil es el Solar 5 (pista de abril, sin observación reciente) y el C210 (Cyber Monday ML fue el 30 nov — la pista puede estar muerta).
+- **⚠️ Lección rondas 12–21 AE: las pistas en EUR de España NO corresponden a disponibilidad en México.** Los 5 AE traen pista en USD (convertida a MXN, sin verificar en ficha) o precio observado en ficha viva (Revodok Pro 109). El C210 y el Creami traen pista ML en MXN.
+- **⚠️ ML SIGUE BLOQUEADO (sin cambios desde 2 dic ~03:55):** Mercado Libre exige sesión para buscar y no hay login guardado; la sesión del Mac C también está cerrada; Gmail conectado no tiene correos de ML; la ruta de texto (meli.la) da 403. Los 44 de ML (rondas 11–21) quedan pendientes a que Cassiel inicie sesión al despertar. **Los 3 ML de esta ronda (Buds Core, Creami, C210) se verifican en esa misma sesión.** Con esta ronda, los ML pendientes suben a **47**.
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren entonces. Los 5 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov: las pistas ML (C210, Creami, Buds Core) pueden estar ya muertas; la verificación en vivo decide.
+- Conversión de referencia: 19.66 MXN/USD (repo, 1 dic 2026). Los precios AE en USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.** Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un porcentaje. OJO ronda 13: en el Faro el Tax (MX$100.95) subió el total de checkout (MX$401.88) POR ENCIMA de la ficha (MX$374.67) — el rango se publica ficha → checkout aunque el checkout sea mayor.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ El Revodok Pro 109 es OTRO producto que el Revodok 9-en-1 base (CM498, rechazado ronda 21):** el base es 5Gbps y no existe en Ugreen Official Store; el Pro 109 es 10Gbps y SÍ estaba listado ahí durante la verificación de la ronda 21. No mezclar fichas.
+
+## Revisados y se mantienen fuera (sin cambio de conteo, salvo Cosori)
+
+| Producto | Pista | Razón (se mantiene) |
+|----------|-------|---------------------|
+| Cosori freidoras de aire (Turbo Blaze 6L, Dual Blaze 6.4L/10L) | €99.99–196.36 (España, dic 2026) / Amazon MX $3,649 | **NUEVO DESCARTE (+1):** solo precios EUR de España y Amazon MX (aparcado) — sin pista en ML México ni en AE. No se re-lista. Descartados 245 → **246** |
+| Amazfit Bip 6 | $1,619 MXN (JoDi Promos, verificado 1 dic) | Ya descartado en ronda 21: sin pista de AliExpress (JoDi compara ML/Amazon). El Bip 5 (TOP 8 #6 esta ronda) es OTRO modelo, con pista AE del 11.11 — no confundir |
+| Baseus Bowie MA10 | $15–20 USD (11.11, astools.app) | Ya descartado en ronda 6: solo precios de Guatemala/Costa Rica/Europa, sin pista AE en MXN. La mención del 11.11 no trae ficha ni tienda — no se re-lista |
+| SoundPEATS Air4 Pro | $42.87 USD ≈ $843 MXN (ChapatuPromo, 18 mar 2026) | Segunda línea T7 ronda 6: precio de marzo 2026 (8.5 meses), sin pista nueva |
+| QCY T13 ANC | €22.40 ≈ $463 MXN | Segunda línea G10 ronda 7: pista solo-EUR. El T13 ANC **2** (reserva ronda 23) es OTRO modelo, con pista del 11.11 |
+| TP-Link Tapo P110 | $399 MXN (ML, lista Cyber Monday 2 dic 2026) | Segunda línea S16 ronda 9: ticket muy bajo para post propio; solo como complemento de la C210 (TOP 8 #8 esta ronda) |
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+### Audio — ML
+
+#### 1. Samsung Galaxy Buds Core (TWS, ANC, 35 h) — $649 MXN (Mercado Libre)
+- **Precio pista:** **$649 MXN** (antes $999, −35%, envío Full; Debate, **17 jun 2026**) · **$600–840 MXN** (quehayenlacaja, Buen Fin, precios revisados **10 nov 2026**).
+- **Fuente:** reserva ronda 21 — bloqueo resuelto (ver arriba). Pista actualizada de $849 (oct 2025) a $649.
+- ANC, 35 h con estuche, micrófono, IPX7: el TWS barato de Samsung — el escalón de entrada por debajo del Galaxy Buds FE cargado (ronda 7). Distinto del Buds FE y del Buds 2/2 Pro (otros modelos).
+- **Verificación pendiente (sesión ML de Cassiel):** Samsung Official Store + MLA exacto + envío Full + confirmar que es el Buds Core (SM-R410, no FE ni Buds 2).
+
+### Wearables — AE
+
+#### 2. HAYLOU Solar 5 (AMOLED 1.58" 60Hz, llamadas BT, 15 días) — $29.99–31.39 USD ≈ $590–617 MXN *convertido* (AliExpress)
+- **Precio pista:** **$29.99–31.39 USD ≈ $590–617 MXN** *convertido* (ChapatuPromo, **mar–abr 2026**) · B2B **$29–30 USD** (Accio, dic 2026, MOQ 50 — confirma el rango, no es retail).
+- **Fuente:** reserva ronda 21 — bloqueo NO resuelto del todo (ver arriba). Pista de 7.5 meses, sin observación reciente.
+- AMOLED 1.58" 60Hz, llamadas BT, IP68, 15 días de batería, 100+ deportes: el reloj barato de Haylou — por debajo del Solar Lite 2 cargado ($484.31) en precio y por encima en pantalla (1.58" vs 1.43"). Distinto del Solar Lite 2, Solar Ultra GPS y Watch 3 (todos cargados).
+- **Verificación pendiente:** **Haylou Official Store** (el Solar Lite 2 se cargó desde Haylou Flagship Store; el Solar 5 es LS20) + que la ficha siga viva + reseñas/volumen + envío + Tax en checkout.
+
+### Audio — AE
+
+#### 3. TANGZU Wan'er SG II (IEM 10 mm PET, cable desmontable) — $12.20–14.08 USD ≈ $240–277 MXN *convertido* (AliExpress)
+- **Precio pista:** **$12.20–14.08 USD ≈ $240–277 MXN** *convertido* (aliexpress.com, crawled hace 4–6 días, 4.7–4.8★, 2,000–3,000+ vendidos) · ediciones Red Lion / Jade Dragon ~$20–25 USD (Accio, nov 2026).
+- **Fuente:** reserva ronda 21 — bloqueo resuelto (ver arriba). Pista actualizada a la baja: $359 MXN (Promodescuentos 19 nov 2026) → ~$240–277 MXN.
+- IEM de un driver dinámico 10 mm con diafragma PET, cable desmontable 2-pin, opciones 3.5 mm / 4.4 mm / Type-C: el IEM barato con mejor relación calidad-precio para voces — el escalón audiófilo por debajo del MOONDROP CHU II cargado ($386) y del KZ ZSN Pro X cargado. Distinto del Wan'er de primera generación (otro modelo, ~$16.49) — verificar que sea el **SG II**.
+- **Verificación pendiente:** **TANGZU Official Store** (AliDealsGo, 22 nov 2026, confirma que existe en AE) + variante exacta (SG II base, no Red Lion ni Jade Dragon salvo que el precio lo justifique) + reseñas/volumen + envío + Tax en checkout.
+
+### Juegos — AE
+
+#### 4. GameSir G8+ (mando móvil Bluetooth, sticks Hall) — $44.36–48.35 USD ≈ $872–950 MXN *convertido* (AliExpress)
+- **Precio pista:** **$44.36 USD ≈ $872 MXN** *convertido* (Slickdeals, **26 nov 2026**, GameSir Direct Store, cupón $8 + código, envío gratis) · **$48.35–55.22 USD ≈ $950–1,086 MXN** *convertido* (ficha AE, 4.9★, 3K+ vendidos).
+- **Fuente:** reserva ronda 21 — bloqueo resuelto (ver arriba). Pista actualizada: $751 MXN (med-nov 2026) → ~$872–950 MXN.
+- Sticks y gatillos Hall effect (anti-drift), Bluetooth, compatible con Switch 2 / iPhone / Android / tablet / PC: el mando móvil para jugar en el teléfono sin drift — el par Bluetooth del GameSir Cyclone 2 cargado (ronda 7, mando de consola). Distinto del **G8 Galileo** (USB-C, otro modelo, ~$39.29–41.97) — verificar que sea el **G8+ Bluetooth**.
+- **Verificación pendiente:** **GameSir Direct Store** + variante exacta (G8+ Bluetooth, no Galileo USB-C ni ediciones Marvel Hulk/Thanos ~$53.49) + reseñas/volumen + envío + Tax en checkout.
+
+### PC / hardware — AE
+
+#### 5. UGREEN Revodok Pro 109 hub USB-C 9-en-1 (10Gbps, HDMI 4K60, PD100W) — ~MX$469.90 (AliExpress)
+- **Precio pista:** **~MX$469.90** (ficha viva observada en **Ugreen Official Store** durante la verificación de la ronda 21, **2 dic 2026**; otras fichas Pro 109 en la misma tienda: MX$536.76 y MX$682.90) · B2B $26.40–26.70 USD ≈ $519–525 MXN *convertido* (Accio, nov 2026, MOQ 10 — referencia, no retail).
+- **Fuente:** **NUEVO ronda 22** — observado en vivo en la tienda oficial (no es pista de agregador: el verificador de la ronda 21 lo vio listado en la categoría USB Hub & Docking Station de Ugreen Official Store).
+- Hub 9-en-1 10Gbps con HDMI 4K60, RJ45 1000Mbps, USB-C 3.2 + USB-A 3.2, PD100W, SD/TF: el escalón Pro de los hubs UGREEN del sitio (Uno 6-en-1 cargado $343.08; 13-en-1 cargado $1,166.72) — 10Gbps por ~$470. Distinto del Revodok 9-en-1 base CM498 (rechazado ronda 21: no existe en la tienda oficial) y del dock DisplayLink (~$101).
+- **Verificación pendiente:** Ugreen Official Store + variante exacta (Revodok **Pro 109** 9-en-1 10Gbps — NO el base CM498 ni el Pro 6-en-1) + reseñas/volumen + envío + Tax en checkout.
+
+### Wearables — AE
+
+#### 6. Amazfit Bip 5 (AMOLED 1.91", GPS, Alexa, 10 días) — $35–45 USD ≈ $688–885 MXN *convertido* (AliExpress)
+- **Precio pista:** **$35–45 USD ≈ $688–885 MXN** *convertido* (astools.app, **11.11 nov 2026**; rango $45–65 en su guía de relojes AE 2026) · lista del fabricante $89.99 USD.
+- **Fuente:** **NUEVO ronda 22** — astools.app nov 2026. Precedente de tienda: Amazfit tiene tienda oficial en AE (el Active 2 se verificó ahí en ronda 21, aunque no tenía ficha).
+- AMOLED 1.91", GPS, Alexa integrada, 120+ deportes, 10 días de batería, llamadas BT: el smartwatch grande y barato de Amazfit — la pantalla más grande del grupo por menos de $900. Distinto del **Bip 6** (descartado: sin pista AE) y del Amazfit Active 2 (rechazado ronda 21: sin ficha en la tienda oficial) — verificar que el Bip 5 SÍ tenga ficha.
+- **Verificación pendiente:** Amazfit Official Store + que exista ficha AE con envío a México (si no hay ficha, falla directo, como el Active 2) + variante (estándar, no Unity) + reseñas/volumen + envío + Tax en checkout.
+
+### Cocina — ML
+
+#### 7. Ninja Creami NC301LAA (máquina de helados 7 en 1) — $3,398 MXN (Mercado Libre)
+- **Precio pista:** **$3,398 MXN** (de $5,999, −43%, 12 MSI, envío Full; Debate, **26 nov 2026**) · **$3,472 MXN** (Debate, **7 nov 2026**, −42%) · Promodescuentos jun 2026: $3,369 (con cupón, $2,762).
+- **Fuente:** promoción de D16 ronda 9 — pista confirmada viva con búsqueda web hoy (dos notas Debate de nov 2026 coinciden en ~$3,400–3,472).
+- 7 programas (helado, gelato, sorbete, malteada, smoothie bowl), 2 recipientes, opciones veganas/sin azúcar: la máquina de postres helados en casa — abre la categoría de postres helados y conecta con el público fitness/vegetariano del sitio. Ticket alto pero descuento real (−43%). Distinto de las licuadoras y freidoras Ninja ya cargadas (Crispi, Pro 4-en-1, BN300, BN701LAA).
+- **Verificación pendiente (sesión ML de Cassiel):** Ninja Official Store + MLA exacto + envío Full + confirmar que es la NC301LAA (7 en 1, 2 recipientes).
+
+### Hogar inteligente — ML
+
+#### 8. TP-Link Tapo C210 (cámara Wi-Fi 360°, 3MP 2K, visión nocturna) — $599 MXN (Mercado Libre)
+- **Precio pista:** **$599 MXN** (de $999, −40%; lista de ofertas Cyber Monday ML, **2 dic 2026**, ronda 9 H12).
+- **Fuente:** promoción de H12 ronda 9 — **REVIVE de descartado:** la C210 se descartó en la ronda 7 por falta de pista en ML México (solo EUR de España y Sears/Digitalife); la lista Cyber Monday ML del 2 dic le dio pista ML con −40%.
+- Cámara 360° horizontal / 114° vertical, 3MP 2K, visión nocturna, detección de movimiento/personas/llanto de bebé, audio bidireccional, microSD hasta 512 GB, RTSP/ONVIF (XDA, oct 2026): la cámara que gira y ve toda la habitación — par de la Tapo C200 ya cargada (fija, 1080p, $499). Distinto de la C200 (fija) y de la C201 (TOP 8 ronda 17, ML bloqueado, $399).
+- **Verificación pendiente (sesión ML de Cassiel):** TP-Link Official Store + MLA exacto + envío Full + vigencia (Cyber Monday ML fue el 30 nov — la pista puede estar muerta).
+
+## Reservas ronda 23 (sin verificar — se mantienen para la ronda 23)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| OPPO Watch X3 | €160 ≈ $3,310 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+| JBL Live Beam 4 | $2,229 MXN | Duda rondas 4/8 (ML) — Expansión 27 nov 2026; tienda sin especificar |
+| Sony WH-CH730N | $1,799 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| JBL Endurance Race 2 | $1,399 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| Huawei FreeBuds Neo | $1,499 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| SoundPEATS PearlClip Pro (open-ear clip, BT 5.4) | $43.89 USD ≈ $863 MXN | S2 ronda 7 (AE) — solo si el Clip1 se agota; el Clip1 PASÓ en ronda 15 |
+| UGREEN Smart Tag Bluetooth Tracker | $8.16 USD ≈ $160 MXN (cupón → ~$82) | G14 ronda 7 (AE) — categoría localizadores pendiente de decisión |
+| Sony DualSense blanco (control PS5) | €48.95 ≈ $1,013 MXN | G4 ronda 9 (AE) — ⚠️ riesgo de falsificación en AE; solo si la tienda es oficial Sony |
+| Xiaomi Redmi Watch 5 Active (LCD 2", llamadas BT, 18 días) | $619 MXN (Debate, 11 feb 2026) / $23–30 USD B2B (Accio, nov 2026) | **NUEVO en reservas** — ya scoutado en ronda 8 (pista feb 2026, 10 meses); B2B nov 2026 $23–30 USD ≈ $452–590 MXN. Línea débil: el reloj cuadrado barato de Xiaomi por debajo del Redmi Watch 6 cargado; verificar tienda oficial Xiaomi en AE |
+| QCY T13 ANC 2 (TWS ANC, 30 h, BT 5.3) | $8–12 USD ≈ $157–236 MXN *convertido* | **NUEVO ronda 22** (AE) — astools.app, 11.11 nov 2026. Distinto del T13 ANC base (G10 ronda 7, pista solo-EUR): el ANC 2 es el sucesor. Verificar QCY Official Store + que sea el ANC 2 |
+
+**El pool sigue vivo pero delgado:** tras la ronda 22 quedan 10 líneas de reserva para la ronda 23 (8 viejas bloqueadas + 2 nuevas débiles: Watch 5 Active y T13 ANC 2) — la ronda 23 probablemente necesitará scouting nuevo otra vez.
+
+## Qué falta verificar en vivo — Ronda 22 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 5 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y las pistas ML (C210, Creami, Buds Core) pueden estar ya muertas. **Los 3 ML esperan la sesión de Cassiel en ML** (bloqueo rondas 11–21, sin cambios) — con esta ronda los ML pendientes suben a **47**.
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (AE: Haylou Official/Flagship Store; TANGZU Official Store; GameSir Direct Store; Ugreen Official Store; Amazfit Official Store. ML: Samsung, Ninja y TP-Link Official Store). **Los puntos decisivos de esta ronda son el Solar 5** (¿la ficha sigue viva tras 7.5 meses sin observación?) **y el Bip 5** (¿existe ficha en la tienda oficial de Amazfit, o corre la suerte del Active 2?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen — verificar el total de checkout de cada AE y publicar el rango ficha → checkout verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13) el Tax subió el total POR ENCIMA de la ficha — el rango se publica ficha → checkout aunque el checkout sea mayor.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** Buds Core vs Buds FE cargado (ronda 7) vs Buds 2/2 Pro; Solar 5 LS20 vs Solar Lite 2 / Solar Ultra GPS / Watch 3 cargados; Wan'er SG II vs Wan'er 1ª gen (~$16.49) vs CHU II / ZSN Pro X cargados; G8+ Bluetooth vs G8 Galileo USB-C (~$39–42) vs Cyclone 2 cargado (ronda 7) vs ediciones Marvel Hulk/Thanos (~$53.49); Revodok Pro 109 10Gbps vs base CM498 (rechazado ronda 21) vs Uno 6-en-1 cargado ($343.08) vs 13-en-1 cargado ($1,166.72); Bip 5 vs Bip 6 (descartado) vs Active 2 (rechazado ronda 21) vs Redmi Watch 6 cargado; Creami NC301LAA vs licuadoras/freidoras Ninja cargadas (Crispi, Pro 4-en-1, BN300, BN701LAA); C210 360° 3MP vs C200 cargada (fija 1080p) vs C201 (TOP 8 ronda 17, ML bloqueado).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo AE: envío desde China, confirmar que envía a México; ojo ML: confirmar envío Full en los 3).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta. **OJO: si SiteStripe dice no elegible, NO se carga aunque la ficha pase (patrón Air5 Pro, ronda 20).**
+8. **Ojo con los precios viejos:** Solar 5 (abr 2026 — el más viejo de la ronda, 7.5 meses); Buds Core ($649 de jun 2026, con respaldo de nov 2026); Wan'er SG II (pista actualizada a la baja: $359 → ~$240–277); G8+ (26 nov, fresquísimo); Revodok Pro 109 (ficha viva vista 2 dic); Bip 5 (11.11, nov 2026); Creami ($3,398 de 26 nov, fresco); C210 ($599 de 2 dic, lista Cyber Monday). Y ojo con las discrepancias: G8+ $44.36 vs $48.35–55.22 USD (dos fuentes, cupón mediante); Wan'er SG II $12.20–14.08 vs ediciones $20–25 USD; Bip 5 $35–45 vs $45–65 USD (dos rangos astools); Creami $3,398 vs $3,472 MXN (dos notas Debate); Buds Core $649 vs $600–840 MXN (dos fuentes).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8 ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15 (ML bloqueado); realme 15 y Reno16 F en TOP 8 ronda 16; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel; (j) **el pool sigue vivo pero delgado** — quedan 10 líneas en reservas ronda 23 (8 viejas bloqueadas + 2 nuevas débiles), así que la ronda 23 probablemente necesitará scouting nuevo otra vez.
+10. **Total acumulado:** 405 (rondas 1–21) + 3 nuevos (ronda 22: Revodok Pro 109 y Bip 5 en TOP 8 + QCY T13 ANC 2 en reservas) = **408 candidatos scoutados**; descartados acumulados: 245 + 1 (Cosori) = **246**.
