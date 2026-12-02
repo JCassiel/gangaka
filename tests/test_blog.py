@@ -394,7 +394,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (buen precio)",
             "https://meli.la/2ZoS8u7"),
         "tapo-c200": (
-            "TP-Link Tapo C200 hoy: $499 MXN (buen precio)",
+            "TP-Link Tapo C200 hoy: $558.16 MXN (espera)",
             "https://meli.la/27vEFE8"),
         "xiaomi-tv-box-s-3rd-gen": (
             "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (buen precio)",
