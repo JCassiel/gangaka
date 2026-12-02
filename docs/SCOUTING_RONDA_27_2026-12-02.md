@@ -63,3 +63,30 @@ Ya estaban anotadas en el doc de scouting (ronda 26): Baseus 10000mAh Magnetic P
 1. **ML (Mac C):** candidatos 1–9 y 13–15 — confirmar que la tienda es la oficial de la marca, precio actual (los Super Ofertazo del 1–2 dic pueden haber terminado), stock y envío gratis.
 2. **AE (Env 1, sesión firmada):** candidatos 10–12 — **checkout total manda** (no la leyenda del cupón); confirmar tienda oficial 1MORE/UGREEN, elegibilidad SiteStripe y rango ficha → checkout.
 3. **Prioridad por urgencia:** los AE (10–12) antes del 3 dic 19:59 CT; los ML Super Ofertazo (2, 3, 4) cuanto antes por si la promo ya terminó.
+
+## H. Resultados de verificación en vivo (2 dic 2026)
+
+### ML — lote sólido (Mac C, 17:02–17:07): 5 PASAN, 4 DESCARTADOS
+
+**PASAN** (carga en curso tras el lote AE; el cargador AE estaba en curso y se espera para no chocar en el repo):
+- **Ninja Crispi Pro 6-en-1 — $4,403.56** (lista $6,999, 37% OFF; mejor que la pista $4,461). Tienda oficial Ninja, MercadoLíder Platinum, +1M ventas. 4.8/5 (45 opiniones), +100 vendidos. Rosa, modelo AS101LAAPK2, 1800W, CleanCrisp 5.7L. FULL. /p/MLM75225281 (pub #5730587204). Otra variante del mismo modelo a $5,288.
+- **Soundcore Boom 2 — $1,719** (lista $2,599, 33% OFF), cupón → $1,633.05, exactamente la pista. Tienda oficial Soundcore, Platinum, +250 mil ventas. 4.9/5 (2,642 opiniones), +1,000 vendidos, MÁS VENDIDO. Verde (también Azul y Negro), modelo A3138. FULL. /p/MLM38559217 (pub #2451380053).
+- **Redmi Buds 8 Pro — $1,269** (lista $1,699, 25% OFF), cupón $1,205.55; la misma tienda oficial ofrece otra variante a $1,259 (lista $1,946, 35% OFF). Dentro del rango de la pista ($1,118–$1,269; el extremo bajo $1,118 no se vio en vivo). Tienda oficial Xiaomi, Platinum. 4.7/5 (3,426 opiniones), +1,000 vendidos. Negro, modelo M2535E1. FULL. /p/MLM65728036 (pub #5173644820).
+- **Samsung Galaxy S25 Ultra 256 GB — $15,499** (lista $22,999, 32% OFF; mejor que la pista $16,069). Tienda oficial Samsung, Platinum, +1M ventas. 4.9/5 (25,309 opiniones), +10,000 vendidos, MÁS VENDIDO. Titanium Whitesilver, 12 GB RAM. FULL, 12 meses de garantía. /p/MLM45524778 (pub #3537746938).
+- **Soundcore Liberty 4 NC — $1,099** (lista $1,899, 42% OFF), cupón $1,044.05. Tienda oficial Soundcore, Platinum. 4.8/5 (6,738 opiniones), +1,000 vendidos. Blanco, modelo A3947. FULL. /p/MLM27803953 (pub #3868168164).
+
+**DESCARTADOS:**
+- Huawei FreeBuds 6i — la tienda oficial Huawei no vende el 6i (solo 6, 5i, SE y Pro 5); lo más barato en vivo es $1,599 "Caja abierta" (no nuevo, no oficial), luego $2,672+ internacionales.
+- Honor X7d 8/256 GB — el precio sí existe ($3,968, mejor que la pista) pero el vendedor es Telmov, revendedor multimarca; NO existe tienda oficial HONOR en ML (tienda.mercadolibre.com.mx/honor no existe).
+- LG 43" 43LB6500PSB — promo terminada: ahora $5,739 (8% OFF) en la tienda oficial LG, no $4,540.
+- Logitech G502 HERO (cable) — la pista $635.39 ya no existe; lo más barato es $770 de DIGITAL DREAMS CO (no oficial); la tienda oficial Logitech vende G502 X/X Plus/Lightspeed, pero NO el HERO con cable (revisadas las 34 opciones del catálogo).
+
+**Roborock Q7 L5 — SIN CAMBIO:** el $3,419 del Super Ofertazo ya no existe; volvió a $4,499 en la tienda oficial Roborock. Se mantiene el precio cargado.
+
+### AE (Env 1, 17:02–17:06): 2 PASAN, 1 DESCARTADO
+- **1MORE SonoFlow SE HQ31 — PASA:** ficha MX$781.03 → checkout MX$647.36 (cupones −MX$118, Coins −MX$15.67; sin monedas MX$663.03). 5.0/5, 27 reseñas, 213 vendidos. 1MORE Flagship Store oficial. Solo 1 unidad por color (Oat-white, azul, rosa); negro agotado. SiteStripe elegible 7.0%: https://s.click.aliexpress.com/e/_c4XNn1VF — item 1005008379012998. Carga lanzada 2 dic ~17:06.
+- **1MORE SonoFlow MINI HQ20 — PASA (solo Oat-white):** ficha MX$373.64 → checkout MX$316.21 (cupones −MX$50, Coins −MX$7.43; sin monedas MX$323.64). 4.7/5, 33 reseñas, 201 vendidos. Misma tienda oficial. SiteStripe elegible 7.0%: https://s.click.aliexpress.com/e/_c4Ui4CTT — item 1005008358599837. Carga lanzada 2 dic ~17:06.
+- UGREEN HiTune T3 Pro — DESCARTADO: MX$588.95 en ficha, checkout MX$650.79 con impuestos (~31% sobre la pista); vendedor "Ugreen Mx Store" NO oficial; sin reviews propias ("New on AliExpress").
+
+### Segunda línea ML — verificación lanzada 2 dic ~17:07 (Mac C)
+LG Nano 65" 65NU855BPSA, QCY H3 Pro, Infinix Xwatch H4 — resultado pendiente.
