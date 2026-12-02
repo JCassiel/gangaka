@@ -2013,5 +2013,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005008160128812"
+    },
+    "id": "colmi-r09",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c2wdEpQN"
+    },
+    "name": "COLMI R09 Smart Ring",
+    "niche": "fitness",
+    "price": {
+      "amount": 505.69,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "ColMi official store, 96.6% positivas, 7,385 seguidores, 4.7/5 (197 reseñas), +1,000 vendidos. Lista MX$1,399.90. Variante negra, talla 8 (por defecto). Monitor de salud y sueño, temperatura de piel, hasta 60 días de batería. Envío gratis (10–16 dic, iMile/J&T). Checkout verificado MX$420.63 (cupón MXBF15 −MX$80 + Coins −MX$5.06, sin Tax); el precio final varía por cuenta y cupones. Otras variantes oficiales: MX$453.28 y MX$539.90. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — ColMi official store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 420.63,
+      "checkout_max": 505.69
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
