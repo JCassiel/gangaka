@@ -270,5 +270,37 @@
     "product_id": "huawei-band-10",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 599,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "xiaomi-smart-band-9-active",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 499,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "tapo-c200",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1689,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "xiaomi-tv-box-s-3rd-gen",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 418.09,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "8bitdo-ultimate-2c",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

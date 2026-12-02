@@ -904,5 +904,105 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM5626610134"
+    },
+    "id": "xiaomi-smart-band-9-active",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2ZoS8u7"
+    },
+    "name": "Xiaomi Smart Band 9 Active",
+    "niche": "fitness",
+    "price": {
+      "amount": 599,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial de Xiaomi, Mercado Líder Platinum, 4.9/5 (162 opiniones), +1,000 vendidos, envío gratis (llega 3–4 dic). Variante verificada: correa blanca; negra y rosa también a $599. La opción más barata ($590) es de LANDEVIA, no tienda oficial, por eso se publica la oficial. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Xiaomi, Tienda oficial (MLM5626610134)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "hogar-inteligente",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3837938444"
+    },
+    "id": "tapo-c200",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/27vEFE8"
+    },
+    "name": "TP-Link Tapo C200",
+    "niche": "tech",
+    "price": {
+      "amount": 499,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Sin precio de lista visible en la ficha (la pista de $399 no se confirmó: el precio real es $499). Vendedor: TP-Link, Tienda oficial, Mercado Líder Platinum, 4.9/5 (49,876 opiniones), +100,000 vendidos, MÁS VENDIDO, envío gratis (FULL, llega 2 dic). Cámara WiFi interior FHD 360°, visión nocturna, detección de movimiento y audio bidireccional. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — TP-Link, Tienda oficial (MLM3837938444)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "hogar-inteligente",
+    "external_ids": {
+      "mercadolibre-mx": "MLM2528241851"
+    },
+    "id": "xiaomi-tv-box-s-3rd-gen",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1yzhnQQ"
+    },
+    "name": "Xiaomi TV Box S (3rd Gen)",
+    "niche": "tech",
+    "price": {
+      "amount": 1689,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $1,999 MXN, 15% OFF. Vendedor: Xiaomi, Tienda oficial, Mercado Líder Platinum, 4.9/5 (11,741 opiniones), +10,000 vendidos, MÁS VENDIDO, envío gratis (FULL, llega 3 dic). Google TV 4K, Dolby Audio, Google Cast, 32 GB, 2 GB RAM, modelo MDZ-32-AA. La ficha muestra Dolby Audio; no se observó mención explícita a Dolby Vision. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Xiaomi, Tienda oficial (MLM2528241851)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005005470604431"
+    },
+    "id": "8bitdo-ultimate-2c",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3HzVBbP"
+    },
+    "name": "8BitDo Ultimate 2C",
+    "niche": "tech",
+    "price": {
+      "amount": 418.09,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: MX$418.09 (antes MX$1,405.97, 70% OFF). Envío gratis, entrega estimada 10–19 dic. Cupón opcional en la ficha: MX$80 off en pedidos de MX$400+ (código MXBF15, vigente hasta 3 dic 19:59 CT) — quedaría en MX$338.09 si aplica (no verificado en checkout). Precio aproximado: en AliExpress el total varía por cuenta (cupones, Perks, bonificaciones). Vendedor: 8Bitdo Official Store, 99.2% positivas, 4.9/5 (3,534 reseñas), +10,000 vendidos. Versión inalámbrica 2.4G para PC con Hall Effect (existe variante Bluetooth para Switch en otra ficha). Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — 8Bitdo Official Store (1005005470604431)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
