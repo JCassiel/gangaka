@@ -1745,5 +1745,83 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM4296024036"
+    },
+    "id": "anker-soundcore-life-q30",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1Fw4RkT"
+    },
+    "name": "Anker Soundcore Life Q30",
+    "niche": "tech",
+    "price": {
+      "amount": 899.01,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Soundcore tienda oficial, MercadoLíder Platinum, +250 mil ventas, 4.9/5 (82 opiniones), +10,000 vendidos. Lista $1,599 (43% OFF). Envío gratis FULL (llega hoy). ANC híbrida, Hi-Res, 80 h de batería según la ficha (el título dice 70 h). Efectivo $854.06 con el cupón ML 5% OFF Tech (mín $600, tope $300, vence 31/12/2026). $15 cashback en Meli Dólar con tarjeta Mercado Pago. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3564186434"
+    },
+    "id": "aiwa-awtwsgprob",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1Uy8tdF"
+    },
+    "name": "AIWA AWTWSGPROB",
+    "niche": "tech",
+    "price": {
+      "amount": 418,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "AIWA tienda oficial, MercadoLíder Platinum, +328.4 mil seguidores, 4.8/5 (6,786 opiniones), +10,000 vendidos. Lista $999 (58% OFF). Envío gratis FULL (llega hoy). TWS con estuche de pantalla táctil, BT 5.4, ANC, batería 4.5 h por carga. El cupón ML 5% OFF Tech (mín $600, tope $300) no aplica a 1 unidad; llevando 2 o más, $399.65 c/u. $15 cashback en Meli Dólar con tarjeta Mercado Pago. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial AIWA",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3732637030"
+    },
+    "id": "anker-soundcore-space-q45",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/31kAXf5"
+    },
+    "name": "Anker Soundcore Space Q45",
+    "niche": "tech",
+    "price": {
+      "amount": 1557.69,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Soundcore tienda oficial, MercadoLíder Platinum, +250 mil ventas, 4.8/5 (4,076 opiniones), +1,000 vendidos. Lista $3,199 (51% OFF). Envío gratis FULL (llega mañana). ANC adaptativa hasta 98%, 50 h con ANC / 65 h estándar, LDAC, Hi-Res, BT 5.3. Variante Azul. Sin cupón visible en la ficha. $15 cashback en Meli Dólar con tarjeta Mercado Pago. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]

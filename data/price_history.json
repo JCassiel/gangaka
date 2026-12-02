@@ -510,5 +510,29 @@
     "product_id": "moondrop-chu-ii",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 899.01,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "anker-soundcore-life-q30",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 418,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "aiwa-awtwsgprob",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1557.69,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "anker-soundcore-space-q45",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
