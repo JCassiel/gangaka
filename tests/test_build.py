@@ -69,6 +69,20 @@ def test_price_history_stats_minimo():
     assert stats["count"] == 1
 
 
+def test_validate_price_history_source_conocido_y_desconocido():
+    ok = [{"product_id": "nintendo-switch-2", "date": "2026-12-02",
+           "amount": 10999, "currency": "MXN", "source": "polling-ml-api",
+           "store": "mercadolibre-mx"}]
+    B.validate_price_history(ok, {"nintendo-switch-2"})  # no lanza
+    for source in ("verificacion-manual", "polling-aliexpress-api",
+                   "polling-amazon-paapi"):
+        B.validate_price_history([dict(ok[0], source=source)],
+                                 {"nintendo-switch-2"})
+    with pytest.raises(ValueError, match="source desconocido"):
+        B.validate_price_history([dict(ok[0], source="scraping")],
+                                 {"nintendo-switch-2"})
+
+
 def test_sparkline_sin_observaciones_vacio():
     assert B.sparkline_svg([], 220, 48, "card") == ""
 

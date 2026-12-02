@@ -224,6 +224,14 @@ def validate_stores(stores: list) -> None:
             raise ValueError(f"{sid}: status active sin referral_url")
 
 
+KNOWN_HISTORY_SOURCES = (
+    "verificacion-manual",
+    "polling-ml-api",
+    "polling-aliexpress-api",
+    "polling-amazon-paapi",
+)
+
+
 def validate_price_history(history: list, product_ids: set) -> None:
     if not isinstance(history, list):
         raise ValueError("price_history.json debe ser una lista")
@@ -237,6 +245,8 @@ def validate_price_history(history: list, product_ids: set) -> None:
             raise ValueError(f"historial con monto inválido: {obs}")
         if not CURRENCY_RE.match(obs.get("currency") or ""):
             raise ValueError(f"historial con moneda inválida: {obs}")
+        if obs.get("source") not in KNOWN_HISTORY_SOURCES:
+            raise ValueError(f"historial con source desconocido: {obs.get('source')!r}")
 
 
 def validate_rates(rates: dict) -> None:
