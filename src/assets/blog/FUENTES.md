@@ -17,6 +17,7 @@ cada post aunque la licencia no lo exija.
 | TP-Link Tapo C200 | `tapo-c200.jpg` | [Cámara de seguridad interior instalada en casa](https://www.pexels.com/photo/home-monitoring-security-camera-24783389/) (foto 24783389) | Jakub Zerdzicki |
 | Xiaomi TV Box S (3rd Gen) | `xiaomi-tv-box-s-3rd-gen.jpg` | [Sala con TV encendida mostrando streaming](https://www.pexels.com/photo/turned-on-flat-screen-smart-television-ahead-1444416/) (foto 1444416) | Lisa Fotios |
 | 8BitDo Ultimate 2C | `8bitdo-ultimate-2c.jpg` | [Manos sosteniendo un control moderno](https://www.pexels.com/photo/faceless-gamer-with-modern-gamepad-at-home-7241436/) (foto 7241436) | Eren Li |
+| Top 5 fitness diciembre 2026 | `top-5-fitness-diciembre-2026.jpg` | [Kettlebell violeta sobre fondo negro](https://www.pexels.com/photo/6455928/) (foto 6455928) | Julia Larson |
 
 ## Procesado
 
@@ -28,3 +29,6 @@ cada post aunque la licencia no lo exija.
 - Las cuatro fotos de la ronda 3 (Band 9 Active, Tapo C200, TV Box S,
   8BitDo 2C) ya venían en horizontal 3:2 (1125x750) y se guardaron
   como JPEG calidad 85 sin EXIF, sin recortar.
+- La foto del top 5 fitness era vertical (4000x6000) y se recortó a
+  3:2 (1125x750) centrada para conservar la kettlebell sobre el fondo
+  negro.
