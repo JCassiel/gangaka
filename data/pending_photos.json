@@ -32,14 +32,6 @@
       "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
       "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
       "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Extraer la foto principal real del listing oficial en el navegador (ae-pic-a1.aliexpress-media.com, tamaño completo) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "soundpeats-cove-pro",
-      "item_id": "1005010747991019",
-      "listing_url": "https://es.aliexpress.com/item/1005010747991019.html",
-      "motivo": "Foto pendiente de extraer del listing oficial (color Black).",
-      "tienda": "aliexpress"
     }
   ]
 }
