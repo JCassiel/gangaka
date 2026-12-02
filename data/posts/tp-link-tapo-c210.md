@@ -6,7 +6,7 @@ type: product
 product_id: tp-link-tapo-c210
 ---
 
-Sales de casa y te queda la duda: ¿quedó todo bien, llegó el paquete, está bien la mascota? Una cámara en casa te deja verlo desde el celular. La TP-Link Tapo C210 está en Mercado Libre a MX$549, en la tienda oficial de TP-Link, con envío gratis por FULL.
+Sales de casa y te queda la duda: ¿quedó todo bien, llegó el paquete, está bien la mascota? Una cámara en casa te deja verlo desde el celular. La TP-Link Tapo C210 está en Mercado Libre a MX$593.42, en la tienda oficial de TP-Link, con envío gratis por FULL.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,7 +17,7 @@ Sales de casa y te queda la duda: ¿quedó todo bien, llegó el paquete, está b
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca MX$549, con envío gratis por FULL. La tienda es TP-Link, Tienda oficial, con 4.9/5 y 8,186 opiniones, más de 10,000 vendidos. El precio quedó MX$50 debajo de la pista de MX$599.
+En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca MX$593.42 (precio de lista MX$649, 8% OFF), con envío gratis por FULL. La tienda es TP-Link, Tienda oficial, con 4.9/5 y 8,186 opiniones, más de 10,000 vendidos. Ojo: la oferta destacada en vivo es $589 con vendedor TIENDA PCEL; la de TP-Link Tienda oficial a $593.42 es la registrada.
 
 ## Para quién sí
 
@@ -36,7 +36,7 @@ En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca MX$549, con en
 - Vendedor: TP-Link, Tienda oficial, 4.9/5 con 8,186 opiniones, más de 10,000 vendidos. Compra solo en la tienda oficial.
 - Modelo: TP-Link Tapo C210, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, según la ficha.
-- Precio: MX$549, verificado en vivo el 2 de diciembre y MX$50 debajo de la pista de MX$599.
+- Precio: MX$593.42 (lista MX$649, 8% OFF), verificado en vivo el 2 de diciembre.
 
 ## Preguntas frecuentes
 
@@ -46,4 +46,4 @@ Sí: la ficha es de TP-Link, Tienda oficial, con 4.9/5 y 8,186 opiniones.
 
 ### ¿Cuánto cuesta?
 
-MX$549, con envío gratis por FULL, verificado en vivo el 2 de diciembre.
+MX$593.42, con envío gratis por FULL, verificado en vivo el 2 de diciembre.

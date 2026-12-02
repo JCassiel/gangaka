@@ -212,7 +212,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["creatina-hs-hero-sport-creapure"]["price"]["amount"] == 349
     assert by_id["walking-pad-bluelander"]["price"]["amount"] == 2599
     assert by_id["kettlebell-12kg-hierro"]["price"]["amount"] == 839
-    assert by_id["tapete-monzo-pvc"]["price"]["amount"] == 239
+    assert by_id["tapete-monzo-pvc"]["price"]["amount"] == 249
     assert by_id["huawei-watch-gt-5"]["price"]["amount"] == 3699
     assert by_id["huawei-watch-fit-5"]["price"]["amount"] == 2271.29
     assert by_id["on-whey-gold-standard-5lb"]["price"]["amount"] == 1842.99
@@ -223,7 +223,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["huawei-band-10"]["price"]["amount"] == 641
     # Ronda 3 (4 productos, verificación en vivo 1 dic 2026, noche).
     assert by_id["xiaomi-smart-band-9-active"]["price"]["amount"] == 599
-    assert by_id["tapo-c200"]["price"]["amount"] == 499
+    assert by_id["tapo-c200"]["price"]["amount"] == 558.16
     assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1689
     # Ronda 4 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
@@ -241,7 +241,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 6 + reservas ronda 5 (8 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["xiaomi-redmi-watch-6"]["price"]["amount"] == 1512
     assert by_id["xiaomi-smart-band-10-pro"]["price"]["amount"] == 1260.03
-    assert by_id["xiaomi-robot-vacuum-e5"]["price"]["amount"] == 1999
+    assert by_id["xiaomi-robot-vacuum-e5"]["price"]["amount"] == 1899
     assert by_id["moondrop-space-travel-2"]["price"]["amount"] == 526.9
     assert by_id["8bitdo-ultimate-2c-bluetooth"]["price"]["amount"] == 412.49
     assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 559.1
@@ -334,7 +334,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["birdman-creatine-for-women"]["price"]["amount"] == 479
     assert by_id["redmi-buds-6-play"]["price"]["amount"] == 279
     assert by_id["ninja-creami-nc301laa"]["price"]["amount"] == 3857.72
-    assert by_id["tp-link-tapo-c210"]["price"]["amount"] == 549
+    assert by_id["tp-link-tapo-c210"]["price"]["amount"] == 593.42
     assert by_id["soundcore-space-2"]["price"]["amount"] == 1999
     # Ronda 25 (7 productos, verificación en vivo 2 dic 2026).
     assert by_id["gamesir-g7-se"]["price"]["amount"] == 858.56
@@ -702,7 +702,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 145
+    assert len(history) == 149
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

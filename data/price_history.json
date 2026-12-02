@@ -1158,5 +1158,37 @@
     "product_id": "samsung-galaxy-s26-ultra",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 249,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "tapete-monzo-pvc",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 558.16,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "tapo-c200",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 593.42,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "tp-link-tapo-c210",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1899,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-robot-vacuum-e5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

@@ -6,7 +6,7 @@ type: product
 product_id: xiaomi-robot-vacuum-e5
 ---
 
-El piso se ensucia todos los días y barrer o trapear se come el tiempo libre de la semana. Un robot aspirador lo hace por ti: aspira y trapea mientras tú haces otra cosa. El problema es el precio: los robots aspiradores buenos suelen costar más de $3,000 MXN. El Xiaomi Robot Vacuum E5 está en Mercado Libre a $1,999 MXN, en la tienda oficial de Xiaomi, con 13% OFF sobre su precio de lista.
+El piso se ensucia todos los días y barrer o trapear se come el tiempo libre de la semana. Un robot aspirador lo hace por ti: aspira y trapea mientras tú haces otra cosa. El problema es el precio: los robots aspiradores buenos suelen costar más de $3,000 MXN. El Xiaomi Robot Vacuum E5 está en Mercado Libre a $1,899 MXN, en la tienda oficial de Xiaomi, con 17% OFF sobre su precio de lista.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,9 +17,9 @@ El piso se ensucia todos los días y barrer o trapear se come el tiempo libre de
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Xiaomi, la ficha marca $1,999 MXN (precio de lista $2,299, 13% OFF), con envío gratis por FULL y llegada mañana. La tienda es Xiaomi, Tienda oficial, Mercado Líder Platinum, con 4.6/5 y 4,496 opiniones, más de 1,000 vendidos. El modelo verificado es el E5 blanco, aspiradora y trapeador 2 en 1 con succión de 2,000 Pa.
+En Mercado Libre, en la tienda oficial de Xiaomi, la ficha marca $1,899 MXN (precio de lista $2,299, 17% OFF), con envío gratis por FULL y llegada mañana. La tienda es Xiaomi, Tienda oficial, Mercado Líder Platinum, con 4.6/5 y 4,496 opiniones, más de 1,000 vendidos. El modelo verificado es el E5 blanco, aspiradora y trapeador 2 en 1 con succión de 2,000 Pa.
 
-Ojo con el precio sugerido: los $1,899 y el cupón de $150 que se sugerían no existen en vivo; no hay cupón de $150 en la ficha. El precio de la ficha, $1,999, es el precio efectivo.
+El precio bajó: la ficha marca $1,899 MXN (antes $1,999), 17% OFF sobre el precio de lista de $2,299. El cupón de $150 que se sugería no existe en la ficha.
 
 ## Para quién sí
 
@@ -39,7 +39,7 @@ Ojo con el precio sugerido: los $1,899 y el cupón de $150 que se sugerían no e
 - Vendedor: Xiaomi, Tienda oficial, Mercado Líder Platinum, 4.6/5 con 4,496 opiniones, más de 1,000 vendidos. Compra solo en la tienda oficial.
 - Modelo: Robot Vacuum E5, color blanco, aspiradora y trapeador 2 en 1, succión de 2,000 Pa, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, llega mañana, según la ficha.
-- Precio: $1,999 MXN frente a un precio de lista de $2,299 (13% OFF), verificado en vivo el 2 de diciembre; el precio de $1,899 y el cupón de $150 sugeridos no existen.
+- Precio: $1,899 MXN frente a un precio de lista de $2,299 (17% OFF), verificado en vivo el 2 de diciembre; el cupón de $150 sugerido no existe.
 
 ## Preguntas frecuentes
 
@@ -49,11 +49,11 @@ Sí: la ficha es de Xiaomi, Tienda oficial, Mercado Líder Platinum, con 4.6/5 y
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-$1,999 MXN, con precio de lista de $2,299: 13% OFF, verificado en vivo el 2 de diciembre.
+$1,899 MXN, con precio de lista de $2,299: 17% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿Hay algún cupón que lo baje más?
 
-No: el precio de $1,899 y el cupón de $150 que se sugerían no existen en vivo.
+El precio bajó a $1,899 MXN en vivo (antes $1,999); el cupón de $150 sigue sin aparecer en la ficha.
 
 ### ¿Aspira y trapea?
 

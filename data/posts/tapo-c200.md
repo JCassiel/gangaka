@@ -20,7 +20,7 @@ Te vas de casa y te quedas pensando qué pasa adentro: el perro, la puerta, el p
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca $499 MXN, con envío gratis (FULL, llega el 2 de diciembre). Vendedor: TP-Link, Tienda oficial, Mercado Líder Platinum, 4.9/5 con 49,876 opiniones y más de 100,000 vendidos; es MÁS VENDIDO. La ficha no muestra precio de lista: la pista de $399 no se confirmó, el precio real verificado es $499. Precio verificado en vivo el 1 de diciembre de 2026.
+En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca $558.16 MXN (precio de lista $599, 6% OFF), con envío gratis (FULL). Vendedor: TP-Link, Tienda oficial, Mercado Líder Platinum, 4.9/5 con 49,876 opiniones y más de 100,000 vendidos; es MÁS VENDIDO. Ojo: la oferta destacada en vivo es $536 con vendedor PCDIGITALCOMMX; la de TP-Link Tienda oficial a $558.16 es la registrada. Precio verificado en vivo el 2 de diciembre de 2026.
 
 ## Para quién sí
 
@@ -44,7 +44,7 @@ En Mercado Libre, en la tienda oficial de TP-Link, la ficha marca $499 MXN, con 
 
 ### ¿El precio es $399?
 
-No: la pista de $399 no se confirmó. El precio real verificado en la ficha de la tienda oficial es $499.
+No: la pista de $399 no se confirmó. El precio real verificado en la ficha de la tienda oficial es $558.16 (lista $599, 6% OFF).
 
 ### ¿Sirve para exterior?
 
