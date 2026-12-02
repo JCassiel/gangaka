@@ -323,14 +323,14 @@
     "name": "Huawei FreeClip (open-ear)",
     "niche": "tech",
     "price": {
-      "amount": null,
+      "amount": 1925,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Verificado 1 dic 2026: sin ficha completa en AliExpress (solo refacciones y otras marcas); Amazon MX no cargó (página de error). Pendiente: verificar en Mercado Libre y reintentar Amazon. Regla de Cassiel: vale 1ª gen y/o FreeClip 2, con que tenga un muy buen descuento histórico.",
-      "source": null,
-      "source_date": null,
-      "status": "pending"
+      "note": "Precio de lista $2,999 MXN, 35% OFF. Precio efectivo $1,910 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), +5,000 vendidos, MÁS VENDIDO, envío gratis. Caveat: no es la tienda oficial Huawei (la 1ª gen no aparece en la tienda Huawei; ahí solo está FreeClip 2/2S). Modelo T0017, Bluetooth 5.3, IP54. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — CompuDeal, Tienda oficial (MLM29351013)",
+      "source_date": "2026-12-01",
+      "status": "verified"
     },
     "stores": [
       "amazon-mx",
@@ -381,6 +381,28 @@
     },
     "stores": [
       "amazon-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "id": "huawei-freeclip-2",
+    "links": {
+      "mercadolibre-mx": null
+    },
+    "name": "Huawei FreeClip 2 (open-ear)",
+    "niche": "tech",
+    "price": {
+      "amount": 2299,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "source": "Mercado Libre MX — Huawei, Tienda oficial (MLM64237212)",
+      "source_date": "2026-12-01",
+      "status": "verified",
+      "note": "Precio de lista $3,999 MXN, 42% OFF (color blanco; negro $2,499, azul $2,399). Precio efectivo $2,284 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Huawei, Tienda oficial, Mercado Líder Platinum, 4.9/5 (1,674 opiniones), envío gratis. Bluetooth 6, batería 38 h. Verificado en vivo 1 dic 2026."
+    },
+    "stores": [
+      "mercadolibre-mx"
     ]
   }
 ]

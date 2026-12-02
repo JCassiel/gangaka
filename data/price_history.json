@@ -126,5 +126,21 @@
     "product_id": "ayn-thor-max",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1925,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "huawei-freeclip",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2299,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "huawei-freeclip-2",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
