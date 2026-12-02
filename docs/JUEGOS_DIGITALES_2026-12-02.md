@@ -206,3 +206,35 @@ Gangaka ya tiene `data/products.json` (132 productos) con campos `id, name, cate
 - Kinguin: kinguin.net (Kinguin UP / Mafia), wecantrack.com, whichprogram.com, uppromote.com, flexe.io.
 - Reputación: techsngames.com, gameboost.com, gamingnation.in, Trustpilot (Eneba 4,3–4,4/5 ~300k reseñas; Instant Gaming 4,7/5 800k+; G2A 4,0/5 338k; Kinguin 4,6/5 113k).
 - Datos de precios: GG.deals API (gg.deals/api, gg.deals/api/prices), ITAD API (docs.isthereanydeal.com; github.com/IsThereAnyDeal/API), Steam API (appdetails/appreviews), futuretweets.com (comparativa SteamDB/ITAD/GG.deals).
+
+---
+
+## 11. Actualización — clave ITAD y Eneba (2 dic 2026)
+
+- **Clave ITAD guardada:** App "Gangaka" en ITAD, clave creada 2 dic
+  2026 13:33, límite 100 requests / 5 min. Vive en `.env`
+  (`ITAD_API_KEY`), ignorado por git — nunca se commitea, nunca se
+  escribe en docs ni en el plan. Cliente en `scripts/itad.py`
+  (search + overview + prices, country MX, clave por encabezado
+  `ITAD-API-Key`, limitador deslizante 100/5 min, 429 respetado).
+- **BLOQUEO DESDE LA VM:** `api.isthereanydeal.com` y
+  `docs.isthereanydeal.com` devuelven 403 "Your request was blocked"
+  (Cloudflare) desde esta VM, con y sin clave — es un bloqueo de red,
+  no de autenticación. **La validez de la clave NO se pudo comprobar
+  desde la VM**: hay que verificarla desde una red no bloqueada (la
+  página de la app en ITAD muestra la clave y su uso) o con una
+  llamada desde la Mac. Consecuencia para el build: el build (que corre
+  en la VM) NO puede consultar ITAD en vivo; lee el mínimo histórico
+  de la caché `data/games/itad_cache.json` cuando existe (solo datos
+  públicos de precios, sin clave), que se refresca ejecutando
+  `scripts/itad.py` desde una red no bloqueada.
+- **Steam API SÍ funciona desde la VM** (gratis, sin clave):
+  `appdetails` con `cc=MX` devuelve precio base en MXN + metadatos
+  (verificado con Stardew Valley, appid 413150, 2 dic 2026). Los
+  pilotos se construyen con Steam + ITAD (caché) + verificación de
+  checkout en Eneba.
+- **Eneba: solicitud de afiliado NO enviada** (decisión de Cassiel
+  2 dic: esperar a tener tráfico). La sección sigue como BORRADORES:
+  ningún juego se publica sin un link de referido de Eneba verificado
+  y funcionando. Atribución ITAD obligatoria en las fichas de juego
+  (los términos piden enlazar o mencionar IsThereAnyDeal).

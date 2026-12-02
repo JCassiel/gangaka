@@ -1,3 +1,7 @@
+# Local secrets — never commit (API keys, tokens)
+.env
+.env.local
+
 # Generated site output — never edit by hand, rebuilt by scripts/build.py
 site/
 
