@@ -17,6 +17,10 @@
   --acento-suave: rgba(200, 245, 66, 0.12);
   --alerta: #FF5C38;
   --alerta-suave: rgba(255, 92, 56, 0.14);
+  --acento-borde: rgba(200, 245, 66, 0.35);
+  --acento-hover: #d4f865;
+  --alerta-borde: rgba(255, 92, 56, 0.4);
+  --header-bg: rgba(14, 21, 19, 0.94);
 
   --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -30,6 +34,30 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --container-max: 1120px;
+}
+
+/* Tema fitness: naranja sobre marrón-negro cálido (valores verificados
+ * en la vista previa gangaka-fitness-tema-naranja). Solo se aplica en
+ * páginas con data-theme="fitness" en <html> (nicho fitness y sus
+ * fichas). Las páginas tech no llevan el atributo y quedan con El
+ * Radar lima. Mismas fuentes y mismo layout en ambos temas. */
+html[data-theme="fitness"] {
+  --fondo: #14100B;
+  --superficie: #1D1712;
+  --superficie-2: #271E15;
+  --tinta: #F5F0E6;
+  --tinta-2: #BBA996;
+  --linea: rgba(245, 240, 230, 0.14);
+  --linea-fuerte: rgba(245, 240, 230, 0.28);
+  --acento: #FF6B1A;
+  --acento-tinta: #241100;
+  --acento-suave: rgba(255, 107, 26, 0.13);
+  --acento-borde: rgba(255, 107, 26, 0.4);
+  --acento-hover: #FF7A33;
+  --alerta: #FF4D5E;
+  --alerta-suave: rgba(255, 77, 94, 0.13);
+  --alerta-borde: rgba(255, 77, 94, 0.4);
+  --header-bg: rgba(20, 16, 11, 0.94);
 }
 
 *,
@@ -121,7 +149,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(14, 21, 19, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--linea);
 }
@@ -317,8 +345,8 @@ h3 {
 }
 
 .button--primary:hover {
-  background: #d4f865;
-  border-color: #d4f865;
+  background: var(--acento-hover);
+  border-color: var(--acento-hover);
   color: var(--acento-tinta);
 }
 
@@ -427,13 +455,13 @@ h3 {
 
 .radar-verdict--min,
 .radar-verdict--good {
-  border-color: rgba(200, 245, 66, 0.35);
+  border-color: var(--acento-borde);
   background: var(--acento-suave);
   color: var(--acento);
 }
 
 .radar-verdict--wait {
-  border-color: rgba(255, 92, 56, 0.4);
+  border-color: var(--alerta-borde);
   background: var(--alerta-suave);
   color: var(--alerta);
 }
@@ -668,7 +696,7 @@ h3 {
 .radar-badge--good {
   background: var(--acento-suave);
   color: var(--acento);
-  border: 1px solid rgba(200, 245, 66, 0.35);
+  border: 1px solid var(--acento-borde);
 }
 
 .product-card-name {
@@ -838,7 +866,7 @@ h3 {
 }
 
 .meta-chip--accent {
-  border-color: rgba(200, 245, 66, 0.35);
+  border-color: var(--acento-borde);
   color: var(--acento);
 }
 
@@ -924,6 +952,18 @@ h3 {
   display: block;
   margin-bottom: var(--sp-1);
   color: var(--tinta);
+}
+
+.niche-hero-figure {
+  margin: var(--sp-4) 0 0;
+}
+
+.niche-hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--linea);
 }
 
 /* --- Ficha de producto --- */
@@ -1013,7 +1053,7 @@ h3 {
 }
 
 .buy-list a:hover {
-  background: #d4f865;
+  background: var(--acento-hover);
 }
 
 .buy-pending {

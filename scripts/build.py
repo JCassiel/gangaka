@@ -41,6 +41,7 @@ STYLES_FILE = SRC_DIR / "styles" / "main.css"
 JS_FILE = TEMPLATES_DIR / "main.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
+FITNESS_HERO_FILE = ASSETS_DIR / "fitness-hero.webp"
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -64,6 +65,9 @@ CATEGORY_LABELS = {
     "audio": "Audio",
     "pc-hardware": "PC y hardware",
     "cocina": "Cocina",
+    "suplementos": "Suplementos",
+    "equipo": "Equipo de entrenamiento",
+    "wearables": "Wearables",
 }
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
 # Monedas que rates.json debe traer siempre (además de la base USD).
@@ -872,7 +876,13 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
 
 
 def render_page(site: dict, rates: dict, content_html: str, title: str,
-                description: str, path: str, active: str) -> str:
+                description: str, path: str, active: str,
+                theme: str = "tech") -> str:
+    """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
+
+    El tema se aplica con data-theme="fitness" en <html>; las páginas
+    tech no llevan el atributo.
+    """
     base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
     header_html, footer_html = render_header_footer(site, active)
     favicon_html = (
@@ -889,6 +899,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
             f'<meta name="twitter:image" content="{og_url}">'
         )
     ctx = {
+        "theme_attr": ' data-theme="fitness"' if theme == "fitness" else "",
+        "theme_color": "#14100B" if theme == "fitness" else "#0E1513",
         "language": site.get("language", "es-MX"),
         "page_title": title,
         "meta_description": description,
@@ -1049,11 +1061,21 @@ def build_site(out_dir: Path) -> dict:
                 "precio verificado. Nada se publica sin link de compra."
                 "</p></div>"
             )
+        hero_html = ""
+        if niche_id == "fitness" and FITNESS_HERO_FILE.exists():
+            hero_html = (
+                '<figure class="niche-hero-figure">'
+                '<img src="/fitness-hero.webp" width="2352" height="1008" '
+                'alt="Kettlebell y mancuernas negras sobre piso de gimnasio '
+                'oscuro, iluminadas con luz naranja cálida" loading="lazy">'
+                "</figure>"
+            )
         niche_ctx = {
             "niche_title": meta["title"],
             "niche_description": meta["description"],
             "niche_count": len(niche_products),
             "empty_state": empty_state,
+            "niche_hero_html": hero_html,
             "product_cards": "".join(
                 product_card(p, rates, history) for p in niche_products
             ),
@@ -1061,7 +1083,7 @@ def build_site(out_dir: Path) -> dict:
         pages[f"/{niche_id}/"] = render_page(
             site, rates, render_template(niche_tpl, niche_ctx),
             f"{meta['title']} — {site['site_name']}", meta["description"],
-            f"/{niche_id}/", niche_id,
+            f"/{niche_id}/", niche_id, theme=niche_id,
         )
 
     # Fichas de producto (solo publicables: con link de referido)
@@ -1104,7 +1126,7 @@ def build_site(out_dir: Path) -> dict:
             f"{p['name']} — precio y ofertas — {site['site_name']}",
             f"Precio de {p['name']} verificado y seguido a diario. "
             f"{note}"[:160],
-            f"/producto/{p['id']}/", p["niche"],
+            f"/producto/{p['id']}/", p["niche"], theme=p["niche"],
         )
 
     # Blog: índice + un post por publicación (los borradores no se generan).
@@ -1209,6 +1231,8 @@ def build_site(out_dir: Path) -> dict:
             shutil.copyfile(FAVICON_FILE, tmp / "favicon.svg")
         if OG_IMAGE_FILE.exists():
             shutil.copyfile(OG_IMAGE_FILE, tmp / "og-image.jpg")
+        if FITNESS_HERO_FILE.exists():
+            shutil.copyfile(FITNESS_HERO_FILE, tmp / "fitness-hero.webp")
 
         if out_dir.exists():
             shutil.rmtree(out_dir)
