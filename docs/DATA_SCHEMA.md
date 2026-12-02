@@ -26,6 +26,7 @@
 | `price.note` | string | Contexto honesto (umbral de Cassiel, "precio de su propia venta", "mejor efectivo visto"…). |
 | `stores` | string[] | Ids de `stores.json` donde se consigue. Cada uno debe tener entrada en `links` (aunque sea `null`). |
 | `links` | objeto | `{store_id: url \| null}`. `null` = link pendiente de recoger del navegador de Cassiel. Nunca inventar una URL. |
+| `external_ids` | objeto | Opcional. `{store_id: id}`. Id del anuncio/producto en la tienda para el sondeo diario por API (`mercadolibre-mx`: `MLM...`, `aliexpress`: id numérico del producto). Sin él, esa tienda no se sondea aunque tenga link. Ver `docs/PLAN_POLLING_PRECIOS.md`. |
 
 **Reglas de calidad (las hace cumplir `build.py`, el build falla si se
 rompen):**
@@ -61,7 +62,13 @@ Append-only. Una fila por observación:
 | `store` | string | Id de tienda, o `facebook-marketplace` para referencias manuales de usados. |
 | `amount` | number | Precio observado, mayor que 0. |
 | `currency` | string | Moneda de la observación. |
-| `source` | string | `verificacion-manual` o el nombre del sondeo/API que la generó. |
+| `source` | string | `verificacion-manual`, `polling-ml-api` (sondeo diario ML), `polling-aliexpress-api` (sondeo diario AliExpress) o `polling-amazon-paapi` (futuro; hoy bloqueada). |
+
+**Moneda de las filas de sondeo:** la fila se guarda en la moneda del
+producto, para que el mínimo histórico y el sparkline la cuenten (el build
+solo cuenta observaciones en la moneda del producto). Mercado Libre ya
+cotiza en MXN; AliExpress cotiza en USD y el script convierte con
+`data/rates.json` antes de guardar. Ver `scripts/poll_prices.py`.
 
 El build calcula el mínimo histórico por producto desde estas filas (misma
 moneda que el precio del producto).
