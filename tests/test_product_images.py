@@ -87,7 +87,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 111
     assert summary["posts"] == 16
-    assert summary["drafts"] == 68  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 (2 dic)
+    assert summary["drafts"] == 71  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 + 3 ronda 20 (2 dic)
     assert summary["products"] == 91
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
