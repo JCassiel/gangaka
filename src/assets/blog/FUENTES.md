@@ -13,6 +13,10 @@ cada post aunque la licencia no lo exija.
 | Freidora Ninja Crispi | `ninja-crispi-freidora-aire.jpg` | [Freidora de aire y tostadora en cocina moderna](https://www.pexels.com/photo/modern-kitchen-with-air-fryer-and-toaster-29461935/) (foto 29461935) | Lisa Fotios |
 | Amazon Echo Dot 5ª gen | `amazon-echo-dot-5.jpg` | [Amazon Echo negro sobre mesa](https://www.pexels.com/photo/black-amazon-echo-on-table-977296/) (foto 977296) | Fabian Hurnaus |
 | Dock UGREEN Steam Deck 6-en-1 | `ugreen-steam-deck-dock-6-en-1.jpg` | [Primer plano de una Steam Deck](https://www.pexels.com/photo/a-close-up-shot-of-a-steam-deck-12670693/) (foto 12670693) | Edgar Almeida |
+| Xiaomi Smart Band 9 Active | `xiaomi-smart-band-9-active.jpg` | [Smartwatch en la muñeca con app de entrenamiento](https://www.pexels.com/photo/person-wearing-black-smartwatch-5081922/) (foto 5081922) | cottonbro studio |
+| TP-Link Tapo C200 | `tapo-c200.jpg` | [Cámara de seguridad interior instalada en casa](https://www.pexels.com/photo/home-monitoring-security-camera-24783389/) (foto 24783389) | Jakub Zerdzicki |
+| Xiaomi TV Box S (3rd Gen) | `xiaomi-tv-box-s-3rd-gen.jpg` | [Sala con TV encendida mostrando streaming](https://www.pexels.com/photo/turned-on-flat-screen-smart-television-ahead-1444416/) (foto 1444416) | Lisa Fotios |
+| 8BitDo Ultimate 2C | `8bitdo-ultimate-2c.jpg` | [Manos sosteniendo un control moderno](https://www.pexels.com/photo/faceless-gamer-with-modern-gamepad-at-home-7241436/) (foto 7241436) | Eren Li |
 
 ## Procesado
 
@@ -21,3 +25,6 @@ cada post aunque la licencia no lo exija.
   (1260x708) centrada para conservar la freidora y la tostadora.
 - Las otras tres ya venían en horizontal 3:2 (1125x750) y se
   convirtieron de WebP a JPEG sin recortar.
+- Las cuatro fotos de la ronda 3 (Band 9 Active, Tapo C200, TV Box S,
+  8BitDo 2C) ya venían en horizontal 3:2 (1125x750) y se guardaron
+  como JPEG calidad 85 sin EXIF, sin recortar.
