@@ -179,8 +179,25 @@ def test_links_de_referido_verificados():
     # Amazon US sigue sin verificar: sin link y sin inventar.
     assert stores["amazon-us"]["referral_url"] is None
     assert stores["amazon-us"]["status"] == "pending-link"
+    # Links de producto copiados del generador de Afiliados ML y verificados
+    # en vivo el 1 dic 2026 (cada meli.la abre el perfil y luego la publicación).
+    by_id = {p["id"]: p for p in load("products.json")}
+    assert by_id["nintendo-switch-2"]["links"]["mercadolibre-mx"] == "https://meli.la/2XVAr65"
+    assert by_id["mario-kart-world-switch-2"]["links"]["mercadolibre-mx"] == "https://meli.la/1YZGKcT"
+    assert by_id["sony-wh-1000xm5"]["links"]["mercadolibre-mx"] == "https://meli.la/2wqgiDn"
+    assert by_id["huawei-freeclip"]["links"]["mercadolibre-mx"] == "https://meli.la/1zPmnL7"
+    assert by_id["huawei-freeclip-2"]["links"]["mercadolibre-mx"] == "https://meli.la/2nmik8A"
+    # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
-        assert all(url is None for url in p["links"].values())
+        for store_id, url in p["links"].items():
+            if (p["id"], store_id) not in {
+                ("nintendo-switch-2", "mercadolibre-mx"),
+                ("mario-kart-world-switch-2", "mercadolibre-mx"),
+                ("sony-wh-1000xm5", "mercadolibre-mx"),
+                ("huawei-freeclip", "mercadolibre-mx"),
+                ("huawei-freeclip-2", "mercadolibre-mx"),
+            }:
+                assert url is None
 
 
 def test_slugs_unicos_y_nichos_validos():
@@ -268,29 +285,33 @@ def test_check_no_escribe_y_pasa():
 def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    # Hoy todos los links son null: 0 productos publicados.
-    assert summary["pages"] == 3
-    assert summary["products"] == 0
-    assert summary["verified"] == 0
+    # 5 productos con link de ML verificado; el resto sigue sin link.
+    assert summary["pages"] == 8
+    assert summary["products"] == 5
+    assert summary["verified"] == 5
     assert summary["pending"] == 0
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 0
+    assert len(product_pages) == 5
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 3
+    assert sitemap.count("<url>") == 8
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "0 con precio verificado" in home
+    assert "5 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
     assert "link de referido" in fitness
+
+    product = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(encoding="utf-8")
+    assert "https://meli.la/2XVAr65" in product
+    assert "Comprar en Mercado Libre" in product
 
 
 def test_build_home_radar_del_dia(tmp_path):
@@ -298,7 +319,8 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    assert "Próximamente" in home
-    assert "Aún no hay ofertas publicadas" in home
-    assert "/producto/" not in home
-    assert home.count("sparkline sparkline--card") == 0
+    # Destacado: FreeClip, primero por nombre entre los 5 en su mínimo (ratio 1.0).
+    assert "/producto/huawei-freeclip/" in home
+    assert "Huawei FreeClip" in home
+    assert "radar-badge--min" in home
+    assert home.count("sparkline sparkline--card") == 5
