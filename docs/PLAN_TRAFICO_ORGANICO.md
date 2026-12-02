@@ -107,14 +107,18 @@ un mes antes que la meta de `PLAN_PROYECCION.md`. La meta de
 
 ### 1.4 Keepa: evaluación (cobertura verificada, precio por reconfirmar)
 
-- **Cobertura: verificada.** Keepa cubre 11 marketplaces de
-  Amazon, incluido **amazon.com.mx (domainId 11)**, con historial
-  de precios desde 2011 y estadísticas (mínimo, media) listas.
-- **Precios (según comparativas de nov 2026 que citan keepa.com;
-  la página oficial de planes es una app interactiva sin cifras
-  en texto, reconfirmar antes de contratar):** API Starter
-  ~€49/mes (20 tokens/minuto); Pro (solo datos de vendedor, no
-  API) €29/mes; extensión, gráficas y alertas gratis.
+- **Cobertura: verificada 1 dic 2026 en la documentación oficial
+  de Keepa.** Keepa cubre 11 marketplaces de Amazon, incluido
+  **amazon.com.mx (domainId 11)**; la API `/product` devuelve
+  historial por ASIN (1 token por ASIN) y estadísticas (mínimo,
+  media). El historial de MX cubre desde que Keepa rastrea ese
+  marketplace (amazon.com.mx existe desde 2015), no desde 2011
+  (esa fecha es de Keepa en general).
+- **Precios (verificado 1 dic 2026 en keepa.com/api/pricing):**
+  API Starter **€49/mes** (20 tokens/minuto, 892.800 tokens/mes);
+  Pro (solo datos de vendedor, no API) €29/mes; extensión,
+  gráficas y alertas gratis. Keepa cobra solo en euros y sin
+  prueba gratis.
 - **Coste de uso:** una petición de producto cuesta 1 token por
   ASIN (hasta 100 por petición); historial y stats no cuestan
   extra. Con 28 productos Amazon MX (13 tech + 15 fitness),
@@ -517,10 +521,10 @@ ingresos por referidos > $0 y con tendencia.
 
 ## 9. Decisiones que necesita Cassiel
 
-1. **¿Keepa API (~€49/mes)?** Cobertura de Amazon MX
-   verificada (domainId 11, historial desde 2011); el precio
-   es según comparativas de nov 2026 y hay que reconfirmarlo
-   en keepa.com antes de contratar. Con Keepa, el mínimo
+1. **¿Keepa API (€49/mes)?** Cobertura de Amazon MX
+   verificada (domainId 11); el precio (Starter €49/mes,
+   20 tokens/min) verificado 1 dic 2026 en
+   keepa.com/api/pricing. Con Keepa, el mínimo
    histórico es real desde el día 1; sin ella, se construye
    con sondeo diario gratis y los veredictos tardan 2–4
    semanas en tener dientes. Alternativa gratis: usar solo la
