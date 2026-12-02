@@ -453,5 +453,105 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005008487639799"
+    },
+    "id": "ugreen-caja-ssd-m2-20gbps",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3NR7Nnf"
+    },
+    "name": "UGREEN Caja SSD M.2 20Gbps",
+    "niche": "tech",
+    "price": {
+      "amount": 623.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: MX$623.90 (antes MX$1,075.68, 42% OFF). Envío gratis, entrega estimada 18–29 dic. Cupón opcional en la ficha: MX$100 off en MX$600+ (código MXBF2, vigente hasta 3 dic 19:59 CT) — si el artículo es elegible, quedaría en MX$523.90 (no verificado en checkout; la ficha lo marca 'select items only'). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (151 reseñas), +900 vendidos, 647 disponibles. Caja M.2 NVMe/SATA 20Gbps con RGB: convierte un SSD M.2 suelto en disco portátil. Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store (1005008487639799)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "mercadolibre-mx": "MLM2249088813"
+    },
+    "id": "mountup-soporte-doble-brazo-mc8014b",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2nej4dT"
+    },
+    "name": "Mountup Soporte Doble Brazo MC8014B",
+    "niche": "tech",
+    "price": {
+      "amount": 782.29,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $1,115.14 MXN, 29% OFF. Vendedor: MOUNTUP, Tienda oficial, Mercado Líder Platinum, 4.9/5 (371 opiniones), +50,000 ventas, envío gratis (FULL, llega 2 dic). Soporte doble brazo para monitores de 13–32\". Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — MOUNTUP, Tienda oficial (MLM2249088813)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "mercadolibre-mx": "MLM2556719893"
+    },
+    "id": "logitech-combo-mk250",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1LLyvn1"
+    },
+    "name": "Logitech Combo MK250 Teclado + Mouse",
+    "niche": "tech",
+    "price": {
+      "amount": 459,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $559 MXN, 17% OFF. Vendedor: Logitech, Tienda oficial, Mercado Líder Platinum, 4.8/5 (6,078 opiniones), +1M ventas, envío gratis (FULL, llega 2 dic). Combo teclado + mouse Bluetooth. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Logitech, Tienda oficial (MLM2556719893)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM4459250252"
+    },
+    "id": "signa-hervidor-electrico-18l",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1ScLZEo"
+    },
+    "name": "SIGNA Hervidor Eléctrico 1.8L",
+    "niche": "tech",
+    "price": {
+      "amount": 169,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $298 MXN, 43% OFF. Vendedor: SIGNA, Tienda oficial, Mercado Líder Platinum, 4.8/5 (4,014 opiniones), envío gratis (FULL, llega 3 dic). Hervidor eléctrico de acero inoxidable, 1,000 W, 1.8 L, modelo EL8C5. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — SIGNA, Tienda oficial (MLM4459250252)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]

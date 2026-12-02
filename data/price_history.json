@@ -134,5 +134,37 @@
     "product_id": "amazon-fire-tv-stick-4k-select",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 623.9,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ugreen-caja-ssd-m2-20gbps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 782.29,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "mountup-soporte-doble-brazo-mc8014b",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 459,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "logitech-combo-mk250",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 169,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "signa-hervidor-electrico-18l",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
