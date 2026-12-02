@@ -2461,5 +2461,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005004921468312"
+    },
+    "id": "ugreen-100w-gan-6-en-1",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3M87LAN"
+    },
+    "name": "UGREEN 100W GaN 6-en-1 Escritorio",
+    "niche": "tech",
+    "price": {
+      "amount": 727.82,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (1,038 reseñas), +5,000 vendidos. Lista MX$1,673.75. Estación de carga rápida de escritorio GaN 100W 6-en-1. Variante verificada: GaN 100W US (no es la variante \"con regleta\" ni el cargador 200W de viaje). Envío gratis (19–30 dic). Checkout verificado MX$569.73 (descuento vendedor −MX$20.09 + PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. OJO: el precio vivo (MX$727.82) está por encima de la pista de ~MX$670, pero el total con cupones queda por debajo. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 569.73,
+      "checkout_max": 727.82
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

@@ -163,8 +163,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 91
-    assert len(verified) == 90
+    assert len(products) == 92
+    assert len(verified) == 91
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -282,6 +282,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 445.9
     assert by_id["ugreen-wifi-6-ax900"]["price"]["amount"] == 223.98
     assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 798.71
+    # Ronda 19 AE (1 producto, verificación en vivo 2 dic 2026, noche).
+    assert by_id["ugreen-100w-gan-6-en-1"]["price"]["amount"] == 727.82
 
 
 def test_links_de_referido_verificados():
@@ -428,6 +430,8 @@ def test_links_de_referido_verificados():
     assert by_id["baseus-bowie-h1i"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3ybzq5f"
     assert by_id["ugreen-wifi-6-ax900"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3UNbbE5"
     assert by_id["ugreen-microfono-usb-rgb"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c377In4p"
+    # Ronda 19 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
+    assert by_id["ugreen-100w-gan-6-en-1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3M87LAN"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -519,6 +523,7 @@ def test_links_de_referido_verificados():
                 ("baseus-bowie-h1i", "aliexpress"),
                 ("ugreen-wifi-6-ax900", "aliexpress"),
                 ("ugreen-microfono-usb-rgb", "aliexpress"),
+                ("ugreen-100w-gan-6-en-1", "aliexpress"),
             }:
                 assert url is None
 
@@ -537,7 +542,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 90
+    assert len(history) == 91
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -624,9 +629,9 @@ def test_build_solo_publica_con_link(tmp_path):
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 107
-    assert summary["products"] == 87
-    assert summary["verified"] == 87
+    assert summary["pages"] == 108
+    assert summary["products"] == 88
+    assert summary["verified"] == 88
     assert summary["pending"] == 0
     assert summary["posts"] == 16
     assert summary["drafts"] == 67
@@ -636,16 +641,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 87
+    assert len(product_pages) == 88
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 107
+    assert sitemap.count("<url>") == 108
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "87 con precio verificado" in home
+    assert "88 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -669,7 +674,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 87
+    assert home.count("sparkline sparkline--card") == 88
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
