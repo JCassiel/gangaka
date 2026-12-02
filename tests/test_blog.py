@@ -37,7 +37,11 @@ def use_data(monkeypatch, data_dir):
 
 
 ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
-              "top-5-mayor-descuento-diciembre-2026"]
+              "top-5-mayor-descuento-diciembre-2026",
+              "ugreen-caja-ssd-m2-20gbps",
+              "mountup-soporte-doble-brazo-mc8014b",
+              "logitech-combo-mk250",
+              "signa-hervidor-electrico-18l"]
 
 
 # --- Frontmatter y carga de posts ---
@@ -51,7 +55,7 @@ def test_parse_post_file_frontmatter():
     assert fm["type"] == "product"
     assert fm["product_id"] == "ayn-thor-base"
     assert fm["draft"] == "true"
-    assert body.startswith("La AYN Thor Base 8+128GB")
+    assert body.startswith('Si llevas meses diciendo "ya no juego como antes"')
 
 
 def test_parse_post_file_sin_frontmatter_falla(tmp_path):
@@ -66,7 +70,7 @@ def test_load_posts_borradores_excluidos():
         DATA / "posts", {p["id"]: p for p in load("products.json")})
     assert posts == []
     assert errors == []
-    assert drafts == 4
+    assert drafts == 8
 
 
 def test_checkout_range_en_datos():
@@ -107,9 +111,9 @@ def test_validate_products_rango_checkout():
 def test_borradores_no_se_generan(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 18
+    assert summary["pages"] == 22
     assert summary["posts"] == 0
-    assert summary["drafts"] == 4
+    assert summary["drafts"] == 8
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" in blog_index
     for slug in ALL_DRAFTS:
@@ -142,11 +146,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 22  # 18 base + 4 posts
-    assert summary["posts"] == 4
+    assert summary["pages"] == 30  # 22 base + 8 posts
+    assert summary["posts"] == 8
     assert summary["drafts"] == 0
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 22
+    assert sitemap.count("<url>") == 30
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -220,11 +224,11 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "/blog/sony-wh-1000xm5/" not in ficha_sony
     home = read(out, "index.html")
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): top-5, switch-2 y thor-max. Thor Base queda fuera
+    # descendente): ugreen-caja-ssd, top-5 y signa. Thor Max queda fuera
     # del top 3 pero sí está en el índice del blog.
+    assert "/blog/ugreen-caja-ssd-m2-20gbps/" in home
     assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
-    assert "/blog/nintendo-switch-2/" in home
-    assert "/blog/ayn-thor-max/" in home
+    assert "/blog/signa-hervidor-electrico-18l/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index

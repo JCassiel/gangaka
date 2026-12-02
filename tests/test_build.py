@@ -160,8 +160,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 18
-    assert len(verified) == 17
+    assert len(products) == 22
+    assert len(verified) == 21
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -185,6 +185,10 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 1079
     assert by_id["amazon-echo-pop"]["price"]["amount"] == 949
     assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
+    assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 623.9
+    assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
+    assert by_id["logitech-combo-mk250"]["price"]["amount"] == 459
+    assert by_id["signa-hervidor-electrico-18l"]["price"]["amount"] == 169
 
 
 def test_links_de_referido_verificados():
@@ -224,6 +228,14 @@ def test_links_de_referido_verificados():
     assert by_id["amazon-echo-dot-5"]["links"]["mercadolibre-mx"] == "https://meli.la/1y4cwLp"
     assert by_id["amazon-echo-pop"]["links"]["mercadolibre-mx"] == "https://meli.la/2BKupQy"
     assert by_id["amazon-fire-tv-stick-4k-select"]["links"]["mercadolibre-mx"] == "https://meli.la/1Hf89Cg"
+    # Caja SSD UGREEN, verificada en vivo 1 dic 2026 (MX$623.90, comisión
+    # estimada 3.0%).
+    assert by_id["ugreen-caja-ssd-m2-20gbps"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3NR7Nnf"
+    # ML ronda 2, verificación en vivo 1 dic 2026 (cada meli.la abre el
+    # perfil y luego la publicación).
+    assert by_id["mountup-soporte-doble-brazo-mc8014b"]["links"]["mercadolibre-mx"] == "https://meli.la/2nej4dT"
+    assert by_id["logitech-combo-mk250"]["links"]["mercadolibre-mx"] == "https://meli.la/1LLyvn1"
+    assert by_id["signa-hervidor-electrico-18l"]["links"]["mercadolibre-mx"] == "https://meli.la/1ScLZEo"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -242,6 +254,10 @@ def test_links_de_referido_verificados():
                 ("amazon-echo-dot-5", "mercadolibre-mx"),
                 ("amazon-echo-pop", "mercadolibre-mx"),
                 ("amazon-fire-tv-stick-4k-select", "mercadolibre-mx"),
+                ("ugreen-caja-ssd-m2-20gbps", "aliexpress"),
+                ("mountup-soporte-doble-brazo-mc8014b", "mercadolibre-mx"),
+                ("logitech-combo-mk250", "mercadolibre-mx"),
+                ("signa-hervidor-electrico-18l", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -258,7 +274,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 17
+    assert len(history) == 21
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -332,31 +348,32 @@ def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
     # 5 productos con link de ML verificado + 2 Thor + 3 UGREEN con link
-    # de AliExpress + 4 ML (Ninja, Echo Dot, Echo Pop, Fire TV Select).
-    # 10 páginas base + /blog/ (índice; los 4 posts son borradores)
-    # + 7 fichas nuevas.
-    assert summary["pages"] == 18
-    assert summary["products"] == 14
-    assert summary["verified"] == 14
+    # de AliExpress + 4 ML (Ninja, Echo Dot, Echo Pop, Fire TV Select)
+    # + 1 caja SSD UGREEN + 3 ML ronda 2 (Mountup, Logitech, SIGNA).
+    # 10 páginas base + /blog/ (índice; los 8 posts son borradores)
+    # + 11 fichas nuevas.
+    assert summary["pages"] == 22
+    assert summary["products"] == 18
+    assert summary["verified"] == 18
     assert summary["pending"] == 0
     assert summary["posts"] == 0
-    assert summary["drafts"] == 4
+    assert summary["drafts"] == 8
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 14
+    assert len(product_pages) == 18
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 18
+    assert sitemap.count("<url>") == 22
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "14 con precio verificado" in home
+    assert "18 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
@@ -372,8 +389,8 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    # Destacado: Thor Base, primero por nombre entre los 14 en su mínimo (ratio 1.0).
+    # Destacado: Thor Base, primero por nombre entre los 18 en su mínimo (ratio 1.0).
     assert "/producto/ayn-thor-base/" in home
     assert "AYN Thor Base" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 14
+    assert home.count("sparkline sparkline--card") == 18
