@@ -78,13 +78,22 @@
       "category": {
         "enum": [
           "audio",
+          "celulares",
           "cocina",
+          "conectividad",
+          "consolas",
           "equipo",
           "handhelds",
+          "hogar",
           "hogar-inteligente",
           "juegos",
+          "laptops",
+          "localizadores",
           "pc-hardware",
+          "robot-aspirador",
           "suplementos",
+          "tablets",
+          "tv",
           "wearables"
         ],
         "type": "string"

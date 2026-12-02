@@ -72,6 +72,15 @@ CATEGORY_LABELS = {
     "suplementos": "Suplementos",
     "equipo": "Equipo de entrenamiento",
     "wearables": "Wearables",
+    "celulares": "Celulares",
+    "laptops": "Laptops",
+    "tv": "TV",
+    "conectividad": "Conectividad",
+    "hogar": "Hogar",
+    "robot-aspirador": "Robots aspiradores",
+    "localizadores": "Localizadores",
+    "tablets": "Tablets",
+    "consolas": "Consolas",
 }
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
 # Monedas que rates.json debe traer siempre (además de la base USD).
