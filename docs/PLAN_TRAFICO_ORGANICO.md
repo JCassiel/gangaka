@@ -17,13 +17,13 @@ Documentos base: `docs/PLAN_PROYECCION.md` (fases y metas),
 
 ## 0. Estado de partida (1 dic 2026, verificado en los datos)
 
-- **18 productos**, todos tech: 17 con precio verificado, 1 pendiente.
+- **22 productos**, todos tech: 21 con precio verificado, 1 pendiente.
 - **0 productos con link por producto cargado** (los 25 links están
   pendientes de recoger; los 3 links generales de tienda sí están).
-- **17 observaciones de precio** en `data/price_history.json`,
+- **21 observaciones de precio** en `data/price_history.json`,
   todas `verificacion-manual`, fechas 27 nov–1 dic 2026:
-  9 de Mercado Libre, 5 de AliExpress, 3 de Amazon MX.
-  17 productos tienen historial; **los 17 tienen exactamente 1
+  12 de Mercado Libre, 6 de AliExpress, 3 de Amazon MX.
+  21 productos tienen historial; **los 21 tienen exactamente 1
   observación**. No hay historial real todavía.
 - **Fitness:** 16 productos semilla (9 verificados, 7 por verificar),
   aún fuera de `data/products.json`.
@@ -237,8 +237,8 @@ un mes antes que la meta de `PLAN_PROYECCION.md`. La meta de
 
 ### 2.1 El problema de hoy: el mínimo es el precio de ayer
 
-Con 17 de 18 productos con 1 sola observación, el mínimo
-histórico es igual al precio actual: hoy los 17 verificados
+Con 21 de 22 productos con 1 sola observación, el mínimo
+histórico es igual al precio actual: hoy los 21 verificados
 muestran "Mínimo histórico" porque no hay con qué compararlos.
 El badge es honesto (el cálculo es correcto) pero **débil**:
 no dice si la oferta es buena, solo que no hay datos mejores.
@@ -329,6 +329,18 @@ falla si un enlace interno apunta a una página que no existe (§3.5).
 9. **Fecha de actualización:** "Precios verificados el
    <fecha>". Cuando el precio cambia, el post se actualiza y la
    fecha cambia; no se republica como nuevo.
+10. **Voz: review de YouTuber, no ficha técnica** (regla del
+    dueño, 1 dic 2026): el post vende el producto atacando los
+    puntos de dolor del lector (no tener tiempo para jugar,
+    audífonos que lastiman, la consola que no has comprado),
+    explica por qué te ayuda en tu día a día y qué beneficios
+    reales te da (llevarlo a todos lados, jugar en cualquier
+    rato, reencontrarte con los juegos, jugar con familia y
+    amigos). Tono directo, en segunda persona, entusiasta pero
+    honesto. Sin inventar: cada cifra, especificación y promesa
+    sale de la ficha verificada o de `products.json`; lo que no
+    está verificado no se afirma (ni chip, ni batería, ni
+    rendimiento que no diga la ficha).
 
 JSON-LD: `Product` (precio, moneda, disponibilidad) en la ficha
 y `Article` (título, fecha de publicación y de modificación)
