@@ -7,7 +7,7 @@ product_id: samsung-galaxy-s26-fe
 draft: true
 ---
 
-Tu celular ya va lento, la batería no aguanta el día y cambiarlo por el tope de gama se va arriba de MX$25,000. La versión FE es el punto medio de Samsung: lo esencial de la gama alta sin el precio del Ultra. El Samsung Galaxy S26 FE 5G de 256 GB está en Mercado Libre a MX$14,053.78, en la tienda oficial de Samsung, con 27% OFF.
+Tu celular ya va lento, la batería no aguanta el día y cambiarlo por el tope de gama se va arriba de MX$25,000. La versión FE es el punto medio de Samsung: lo esencial de la gama alta sin el precio del Ultra. El Samsung Galaxy S26 FE 5G de 256 GB está en Mercado Libre a MX$14,159.18, en la tienda oficial de Samsung, con 26% OFF.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -18,7 +18,7 @@ Tu celular ya va lento, la batería no aguanta el día y cambiarlo por el tope d
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Samsung, la ficha marca MX$14,053.78 (precio de lista MX$19,299, 27% OFF), con envío gratis por FULL. La tienda es Samsung, Tienda oficial, con 5.0/5, más de 100 vendidos.
+En Mercado Libre, en la tienda oficial de Samsung, la ficha marca MX$14,159.18 (precio de lista MX$19,299, 26% OFF), con envío gratis por FULL. La tienda es Samsung, Tienda oficial, con 5.0/5, más de 100 vendidos.
 
 Ojo con las opiniones: ese 5.0/5 es con solo 14 opiniones. La calificación es perfecta, pero la base es delgada: tómalo como una buena señal, no como una garantía.
 
@@ -39,7 +39,7 @@ Ojo con las opiniones: ese 5.0/5 es con solo 14 opiniones. La calificación es p
 - Vendedor: Samsung, Tienda oficial, 5.0/5 con solo 14 opiniones, más de 100 vendidos. Compra solo en la tienda oficial.
 - Modelo: Samsung Galaxy S26 FE 5G, 256 GB, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, según la ficha.
-- Precio: MX$14,053.78 frente a un precio de lista de MX$19,299 (27% OFF), verificado en vivo el 2 de diciembre.
+- Precio: MX$14,159.18 frente a un precio de lista de MX$19,299 (26% OFF), verificado en vivo el 2 de diciembre.
 - Opiniones: 5.0/5, pero con solo 14 opiniones: base delgada.
 
 ## Preguntas frecuentes
@@ -50,7 +50,7 @@ Sí: la ficha es de Samsung, Tienda oficial.
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-MX$14,053.78, con precio de lista de MX$19,299: 27% OFF, verificado en vivo el 2 de diciembre.
+MX$14,159.18, con precio de lista de MX$19,299: 26% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿Por qué dices que la base de opiniones es delgada?
 

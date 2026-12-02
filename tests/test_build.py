@@ -303,7 +303,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["dreame-d15"]["price"]["amount"] == 3958.12
     assert by_id["jbl-flip-7"]["price"]["amount"] == 2639.2
     assert by_id["marshall-emberton-iii"]["price"]["amount"] == 3749
-    assert by_id["samsung-galaxy-s26-fe"]["price"]["amount"] == 14053.78
+    assert by_id["samsung-galaxy-s26-fe"]["price"]["amount"] == 14159.18
     assert by_id["roborock-q7-l5"]["price"]["amount"] == 4499
     assert by_id["xiaomi-robot-vacuum-s40"]["price"]["amount"] == 3899
     assert by_id["realme-techlife-buds"]["price"]["amount"] == 289.06
@@ -490,7 +490,7 @@ def test_links_de_referido_verificados():
     assert by_id["dreame-d15"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM4785847170?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["jbl-flip-7"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM6348286462?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["marshall-emberton-iii"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM3557812022?matt_tool=20380413&matt_word=cassielrom"
-    assert by_id["samsung-galaxy-s26-fe"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLMU4900795135?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["samsung-galaxy-s26-fe"]["links"]["mercadolibre-mx"] == "https://meli.la/2DpETcP"
     assert by_id["roborock-q7-l5"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM58115878?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["xiaomi-robot-vacuum-s40"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM62453968?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["realme-techlife-buds"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM63667813?matt_tool=20380413&matt_word=cassielrom"
