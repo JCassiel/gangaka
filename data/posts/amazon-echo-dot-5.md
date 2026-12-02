@@ -4,6 +4,9 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: amazon-echo-dot-5
+image: "amazon-echo-dot-5.jpg"
+image_alt: "Altavoz inteligente Amazon Echo negro sobre una mesa de madera"
+image_credit: "Fabian Hurnaus / Pexels"
 ---
 
 Estás cocinando con las manos ocupadas y quieres música. O estás en la cama y quieres poner una alarma sin agarrar el celular. O quieres apagar las luces sin levantarte. Ahí es donde entra el Echo Dot 5ª gen con Alexa: le hablas y listo. Es la puerta de entrada más barata a una casa que se controla con la voz, y es el asistente virtual más vendido de su categoría en Mercado Libre.

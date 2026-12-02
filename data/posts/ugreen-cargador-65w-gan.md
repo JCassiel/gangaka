@@ -4,6 +4,9 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ugreen-cargador-65w-gan
+image: "ugreen-cargador-65w-gan.jpg"
+image_alt: "Mano sosteniendo un adaptador negro con varios puertos USB"
+image_credit: "Pedro Paiva / Pexels"
 ---
 
 ¿Cuántos cargadores llevas en la mochila? Uno para el celular, uno para la laptop, uno para la handheld… y si sales de viaje, el ladrillo de la laptop que pesa más que la laptop. El dolor es real: cada aparato con su cargador, cada cargador con su cable, y un solo enchufe libre en el café. El cargador UGREEN 65W GaN es la respuesta aburrida pero correcta: un solo cargador, tres puertos, 65W con PD 3.0, y se acabó el malabarismo.

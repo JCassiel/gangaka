@@ -4,6 +4,9 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ninja-crispi-freidora-aire
+image: "ninja-crispi-freidora-aire.jpg"
+image_alt: "Freidora de aire negra junto a una tostadora en una cocina moderna, con galletas recién horneadas"
+image_credit: "Lisa Fotios / Pexels"
 ---
 
 Cocinar en casa todos los días cansa: prender el horno tarda, calienta toda la cocina y luego hay que lavar la charola, la rejilla y media cocina. Y cuando por fin te sientas a comer, ya se te quitaron las ganas. La Ninja Crispi es el atajo para eso: una freidora de aire de vidrio, 4-en-1, con dos recipientes (3.8 L y 1.4 L), para hacer la comida sin prender el horno y sin dejar la cocina hecha un desastre.

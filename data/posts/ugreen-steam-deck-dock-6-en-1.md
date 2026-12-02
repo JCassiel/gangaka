@@ -4,6 +4,9 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ugreen-steam-deck-dock-6-en-1
+image: "ugreen-steam-deck-dock-6-en-1.jpg"
+image_alt: "Primer plano de una Steam Deck mostrando la selección de juegos en pantalla"
+image_credit: "Edgar Almeida / Pexels"
 ---
 
 La Steam Deck es una maravilla en tus manos, pero en el sillón la pantalla se queda corta: quieres jugar en la tele, con la familia o con amigos, y la handheld sola no llega ahí. El dolor es ese: tienes la consola que te llevas a todos lados, pero en casa sigues jugando en una pantallita. El dock 6-en-1 de UGREEN es el puente: lo conectas, la imagen sale por HDMI en 4K a la tele, y sigues cargando con 100W PD mientras juegas. La portátil se vuelve la consola del sillón.
