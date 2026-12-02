@@ -27,8 +27,14 @@ Documentos base: `docs/PLAN_PROYECCION.md` (fases y metas),
   observación y 1 tiene 2**. No hay historial real todavía.
 - **Fitness:** 16 productos semilla (9 verificados, 7 por verificar),
   aún fuera de `data/products.json`.
-- **Sin blog, sin `scripts/poll_prices.py`, sin cron diario**
-  (todo por construir, ver §3 y §5).
+- **Blog: andamiaje construido 1 dic 2026 (noche)** — sección /blog/
+  con índice, posts de producto y listicles, JSON-LD Article, sitemap
+  con posts, test de enlaces internos y soporte `draft: true`
+  (un borrador no se genera). **4 borradores listos para revisión de
+  Cassiel:** AYN Thor Base, AYN Thor Max, Nintendo Switch 2 y top 5
+  descuentos de diciembre 2026. Sin cron diario todavía (ver §5).
+- **Sin `scripts/poll_prices.py` ni cron diario** (todo por construir,
+  ver §5).
 - **Veredicto actual (`scripts/build.py`):** badge "Mínimo
   histórico" si el precio actual ≤ mínimo; "Buen precio" si está
   ≤ 5% sobre el mínimo; si no, sin badge. Veredicto del destacado:
@@ -291,6 +297,9 @@ tuviera tracción: ese momento es este plan). Dos tipos de página:
 
 El sitemap lo regenera `build.py` en cada build (ya lo hace
 con las fichas); los posts entran en el mismo sitemap.
+**Estado 1 dic 2026: implementado** — `/blog/` existe (índice +
+posts), los borradores (`draft: true`) no se generan, y el build
+falla si un enlace interno apunta a una página que no existe (§3.5).
 
 ### 3.2 Plantilla del post de producto (fija, sin improvisar)
 
@@ -325,6 +334,19 @@ JSON-LD: `Product` (precio, moneda, disponibilidad) en la ficha
 y `Article` (título, fecha de publicación y de modificación)
 en el post. `og-image` pendiente en el repo: sin imagen social
 no hay buen CTR en redes; es un pendiente, no un detalle.
+
+**Implementación 1 dic 2026:** la plantilla vive en
+`src/templates/blog_post.html` y el build la compone en
+`scripts/build.py` (`verdict_box_html`, `observations_table_html`,
+`blog_post_jsonld`): título SEO con precio + veredicto generado
+desde los datos (en AliExpress, el rango de checkout
+`checkout_min`/`checkout_max` de `products.json`), sparkline y
+tabla de observaciones generadas desde `price_history.json`,
+botones con los links reales y JSON-LD `Article`. El cuerpo
+Markdown del post (`data/posts/*.md`) lleva solo las secciones
+editoriales (para quién sí/no, qué mirar, FAQ). Al publicar un
+borrador, la fecha debe ser la del día de publicación (regla del
+dueño: la fecha del post es la fecha real de publicación).
 
 ### 3.3 Formatos de listado (el grueso del tráfico)
 
@@ -362,6 +384,12 @@ Cassiel no puede revisar uno por uno sin que se le coma el día.
 Propuesta: **revisión semanal por lote** (el lunes se le entrega
 el lote de la semana con precio y veredicto de cada post; él
 aprueba o corrige en bloque). Decisión de Cassiel (§9.2).
+
+**Primera tanda (1 dic 2026, borradores en `data/posts/`):**
+AYN Thor Base, AYN Thor Max, Nintendo Switch 2 y top 5 descuentos
+de diciembre 2026. Pendientes de la revisión de Cassiel; al
+aprobar cada uno se le quita `draft: true` y se pone la fecha al
+día de publicación.
 
 ### 3.5 Enlaces internos (la red que sube el tráfico)
 
@@ -489,7 +517,8 @@ mantienen.
 - `scripts/poll_prices.py` solo ML + cron diario 08:00 CST.
 - `data/intake.json` en uso; entrada 3/día verificados.
 - Andamiaje del blog (/blog/, plantilla de post, JSON-LD,
-  sitemap con posts, test de enlaces internos).
+  sitemap con posts, test de enlaces internos) — **HECHO 1 dic 2026**
+  (4 borradores: 3 posts + 1 listado).
 - Search Console + Web Analytics en gangaka.com.
 - Cuentas de Instagram y X creadas (si Cassiel lo aprueba).
 - Primeras guías evergreen del plan original (cómo elegir
