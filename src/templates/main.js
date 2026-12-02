@@ -568,6 +568,42 @@
     });
   }
 
+  // Boletín semanal (P0-10 parcial): formulario preparado, sin endpoint.
+  // NEWSLETTER_ENDPOINT vacío = el formulario NO envía ni guarda nada y
+  // muestra el aviso honesto. Al activar el servicio de boletín, poner
+  // aquí su URL de suscripción (ver docs/NEWSLETTER.md) y el submit hará
+  // POST a esa URL; hasta entonces, nada sale del navegador.
+  const NEWSLETTER_ENDPOINT = "";
+
+  function initNewsletterForm() {
+    const form = document.querySelector("[data-newsletter-form]");
+    if (!form) return;
+    const note = document.querySelector("[data-newsletter-note]");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!note) return;
+      if (!NEWSLETTER_ENDPOINT) {
+        note.hidden = false;
+        note.textContent = "El boletín todavía no está activo: no se "
+          + "guardó tu correo. Cuando se abra la lista, este mismo "
+          + "formulario te apuntará.";
+        return;
+      }
+      fetch(NEWSLETTER_ENDPOINT, {
+        method: "POST", body: new FormData(form),
+      }).then(response => {
+        note.hidden = false;
+        note.textContent = response.ok
+          ? "Listo: revisa tu correo para confirmar la suscripción."
+          : "No se pudo registrar tu correo. Inténtalo más tarde.";
+      }).catch(() => {
+        note.hidden = false;
+        note.textContent = "No se pudo registrar tu correo. "
+          + "Inténtalo más tarde.";
+      });
+    });
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
@@ -577,6 +613,7 @@
     initRecommender();
     initFollowButtons();
     initSeguimientos();
+    initNewsletterForm();
   }
 
   if (document.readyState === "loading") {

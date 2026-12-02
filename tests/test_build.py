@@ -1262,6 +1262,20 @@ def test_seguimiento_local(tmp_path):
         assert "te avisamos cuando baje" not in text.lower()
 
 
+def test_formulario_boletin_preparado(tmp_path):
+    """P0-10 parcial: formulario de boletín en la home, sin endpoint:
+    no envía ni guarda nada y lo dice en la propia página."""
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 280
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "data-newsletter-form" in home
+    assert "todavía no está activo" in home
+    assert "aún no recoge correos" in home
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert 'NEWSLETTER_ENDPOINT = ""' in js
+
+
 def test_paginas_por_pais(tmp_path):
     """P1-19: 5 páginas por país + /paises/; México con todo el catálogo,
     los demás solo AliExpress; hreflang recíproco en home y países."""

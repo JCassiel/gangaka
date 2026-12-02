@@ -1277,6 +1277,65 @@ h3 {
   cursor: pointer;
 }
 
+/* --- Boletín semanal (P0-10 parcial) --- */
+
+.newsletter-box {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+}
+
+.newsletter-box h2 {
+  margin-bottom: var(--sp-2);
+}
+
+.newsletter-box form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-top: var(--sp-3);
+}
+
+.newsletter-box label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.newsletter-box input[type="email"] {
+  flex: 1 1 220px;
+  padding: var(--sp-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--fondo);
+  color: var(--tinta);
+  font-size: 0.95rem;
+}
+
+.newsletter-box button[type="submit"] {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.newsletter-soon {
+  color: var(--tinta-2);
+  font-size: 0.9rem;
+  margin-top: var(--sp-2);
+}
+
+.newsletter-note {
+  margin-top: var(--sp-2);
+  font-weight: 600;
+}
+
 .product-comparator {
   margin-top: var(--sp-5);
 }
