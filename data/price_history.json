@@ -1214,5 +1214,61 @@
     "product_id": "1more-sonoflow-mini-hq20",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 4403.56,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-crispi-pro-6-en-1",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1719,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "soundcore-boom-2",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1269,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "redmi-buds-8-pro",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 15499,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "samsung-galaxy-s25-ultra",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1099,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "soundcore-liberty-4-nc",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 864.34,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "qcy-h3-pro",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 370.89,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "infinix-xwatch-h4",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

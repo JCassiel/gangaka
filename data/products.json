@@ -3645,5 +3645,187 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM75225281"
+    },
+    "id": "ninja-crispi-pro-6-en-1",
+    "image": "ninja-crispi-pro-6-en-1.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM75225281?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Ninja Crispi Pro 6-en-1",
+    "niche": "tech",
+    "price": {
+      "amount": 4403.56,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Ninja, MercadoLíder Platinum, +1M ventas. 4.8/5 (45 opiniones), +100 vendidos. Lista $6,999 (37% OFF). Rosa, modelo AS101LAAPK2, 1800 W, contenedor CleanCrisp 5.7 L. Envío gratis FULL. Otra variante del mismo modelo a $5,288. Modelo PRO, distinto del Ninja Crispi 4-en-1. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Ninja",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM38559217"
+    },
+    "id": "soundcore-boom-2",
+    "image": "soundcore-boom-2.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM38559217?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Soundcore Boom 2",
+    "niche": "tech",
+    "price": {
+      "amount": 1719,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Soundcore, MercadoLíder Platinum, +250 mil ventas. 4.9/5 (2,642 opiniones), +1,000 vendidos, MÁS VENDIDO. Lista $2,599 (33% OFF); con cupón $1,633.05. Verde (también Azul y Negro), modelo A3138, 60 W, IPX7. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM65728036"
+    },
+    "id": "redmi-buds-8-pro",
+    "image": "redmi-buds-8-pro.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM65728036?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Redmi Buds 8 Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 1269,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Xiaomi, MercadoLíder Platinum, +93.8 mil seguidores. 4.7/5 (3,426 opiniones), +1,000 vendidos. Lista $1,699 (25% OFF); con cupón $1,205.55. Otra variante de la misma tienda a $1,259 (lista $1,946, 35% OFF). Negro, modelo M2535E1, ANC 55 dB, Hi-Res, 33 h. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Xiaomi",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "celulares",
+    "external_ids": {
+      "mercadolibre-mx": "MLM45524778"
+    },
+    "id": "samsung-galaxy-s25-ultra",
+    "image": "samsung-galaxy-s25-ultra.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM45524778?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Samsung Galaxy S25 Ultra 256 GB",
+    "niche": "tech",
+    "price": {
+      "amount": 15499,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Samsung, MercadoLíder Platinum, +1M ventas, +464.9 mil seguidores. 4.9/5 (25,309 opiniones), +10,000 vendidos, MÁS VENDIDO. Lista $22,999 (32% OFF). Titanium Whitesilver, 12 GB RAM, 256 GB. Envío gratis FULL, 12 meses de garantía de fábrica. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Samsung",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM27803953"
+    },
+    "id": "soundcore-liberty-4-nc",
+    "image": "soundcore-liberty-4-nc.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM27803953?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Soundcore Liberty 4 NC",
+    "niche": "tech",
+    "price": {
+      "amount": 1099,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Soundcore, MercadoLíder Platinum, +250 mil ventas. 4.8/5 (6,738 opiniones), +1,000 vendidos. Lista $1,899 (42% OFF); con cupón $1,044.05. Blanco, modelo A3947, ANC adaptable, Hi-Res, 50 h. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM42620829"
+    },
+    "id": "qcy-h3-pro",
+    "image": "qcy-h3-pro.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM42620829?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "QCY H3 Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 864.34,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial QCY (verificada), MercadoLíder Platinum, +50 mil ventas. 4.8/5 (15,465 opiniones, 7,437 comentarios), +10,000 vendidos. Lista $1,731.06 (50% OFF). Negro; blanco $918.12, violeta $916.26. Envío gratis FULL, +50 en stock. El precio verificado en vivo hoy es $864.34: subió frente a la pista vieja de $732–$811 (dic 2025–abr 2026). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial QCY",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM69727717"
+    },
+    "id": "infinix-xwatch-h4",
+    "image": "infinix-xwatch-h4.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM69727717?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Infinix Xwatch H4",
+    "niche": "fitness",
+    "price": {
+      "amount": 370.89,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Infinix (verificada), MercadoLíder Platinum, +5 mil ventas, +10 mil seguidores. 4.8/5 (227 opiniones), +1,000 vendidos. Lista $856.63 (56% OFF). Negro (también azul y gris). Envío gratis FULL, +50 en stock. Otras publicaciones oficiales del mismo modelo a $385.32 y $394.02. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Infinix",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
