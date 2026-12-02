@@ -2492,6 +2492,58 @@ precio final en AliExpress varía por cuenta y cupones. Ojo: solo
 
 ---
 
+### A53. UGREEN 100W GaN 6-en-1 Escritorio — vie 29 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$727.82,
+lista MX$1,673.75, 57% OFF; checkout verificado MX$569.73
+(descuento vendedor −MX$20.09 + código PJ1B7FVZ044J −MX$118
++ Perks −MX$20, sin Tax). Vendedor: Ugreen Official Store,
+98.6% de reseñas positivas, 2.6M seguidores. 4.9/5 (1,038
+reseñas verificadas), +5,000 vendidos. Estación de carga
+rápida de escritorio GaN 100W 6-en-1, variante verificada
+GaN 100W US (no es la variante "con regleta" ni el cargador
+200W GaN de viaje). Envío gratis (19–30 dic). OJO: el precio
+vivo (MX$727.82) está por encima de la pista de ~MX$670, pero
+el total con cupones queda por debajo. Link de referido:
+https://s.click.aliexpress.com/e/_c3M87LAN
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código PJ1B7FVZ044J venció. Esta pieza va
+el 29 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Estación UGREEN 100W GaN 6-en-1 por MX$569.73 en checkout verificado.
+>
+> La estación UGREEN 100W GaN 6-en-1 está en MX$727.82 en ficha (57% OFF sobre MX$1,673.75), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$569.73 con código. 100W GaN para laptop, teléfono y tablet en un solo enchufe de escritorio.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Tu escritorio también es un nido de cargadores?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Cargador #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN 100W GaN 6-en-1 Escritorio: MX$727.82 en ficha, MX$569.73 en checkout (57% OFF). 100W para todo el escritorio. https://s.click.aliexpress.com/e/_c3M87LAN
+
+**Facebook (texto exacto propuesto):**
+
+> Estación UGREEN 100W GaN 6-en-1 por MX$569.73 en checkout verificado: UGREEN 100W GaN 6-en-1 Escritorio en MX$727.82 (57% OFF sobre MX$1,673.75). Vendedor: Ugreen Official Store, 98.6% de reseñas positivas, 2.6M seguidores. En checkout verificado queda en MX$569.73 (descuento vendedor −MX$20.09 + código PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax). Estación de escritorio GaN 100W 6-en-1, variante GaN 100W US. Envío gratis (19–30 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c3M87LAN
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** escritorio ordenado con una estación de carga y varios dispositivos conectados.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2513,10 +2565,10 @@ precio final en AliExpress varía por cuenta y cupones. Ojo: solo
       16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
       A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
       para A47, 24 ene para A48, 25 ene para A49, 26 ene para A50,
-      27 ene para A51 y 28 ene para A52).
+      27 ene para A51 y 28 ene para A52, 29 ene para A53).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A52,
+      con un máximo de una por día; si prefiere otras fechas para A9–A53,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
