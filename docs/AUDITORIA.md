@@ -63,5 +63,11 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   verificadas) y sitemap 200. Nota: las primeras cargas del despliegue
   fallaron con ERR_SSL_VERSION_OR_CIPHER_MISMATCH y luego cargaron al
   recargar (transitorio). www pendiente (CNAME + regla 301 en curso).
+- 1 dic 2026 — www LISTO: CNAME www → gangaka.pages.dev (proxied) +
+  regla "www a dominio principal" (301, conserva ruta y query).
+  Verificado: www.gangaka.com/ → 301 a https://gangaka.com/ y
+  www.gangaka.com/tech/ → 301 a https://gangaka.com/tech/. Primera
+  comprobación dio error 522 por propagación; dos minutos después ya
+  redirigía bien.
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
