@@ -1,0 +1,294 @@
+"""Tests de la sección /blog/ de Gangaka: borradores, posts de producto,
+listicle, JSON-LD y enlaces internos (plan §3)."""
+
+import json
+import re
+import shutil
+from pathlib import Path
+
+import pytest
+
+import build as B
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def published_data(tmp_path, slugs):
+    """Copia data/ a tmp y quita `draft: true` de los posts indicados."""
+    dest = tmp_path / "data"
+    shutil.copytree(DATA, dest)
+    for slug in slugs:
+        path = dest / "posts" / f"{slug}.md"
+        text = path.read_text(encoding="utf-8")
+        assert "draft: true" in text, slug
+        path.write_text(text.replace("draft: true", "draft: false"),
+                        encoding="utf-8")
+    return dest
+
+
+def use_data(monkeypatch, data_dir):
+    monkeypatch.setattr(B, "DATA_DIR", data_dir)
+    monkeypatch.setattr(B, "POSTS_DIR", data_dir / "posts")
+
+
+ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
+              "top-5-mayor-descuento-diciembre-2026"]
+
+
+# --- Frontmatter y carga de posts ---
+
+
+def test_parse_post_file_frontmatter():
+    fm, body = B.parse_post_file(DATA / "posts" / "ayn-thor-base.md")
+    assert fm["slug"] == "ayn-thor-base"
+    assert fm["date"] == "2026-12-01"
+    assert fm["updated"] == "2026-12-01"
+    assert fm["type"] == "product"
+    assert fm["product_id"] == "ayn-thor-base"
+    assert fm["draft"] == "true"
+    assert body.startswith("La AYN Thor Base 8+128GB")
+
+
+def test_parse_post_file_sin_frontmatter_falla(tmp_path):
+    bad = tmp_path / "mal.md"
+    bad.write_text("Sin frontmatter\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="frontmatter"):
+        B.parse_post_file(bad)
+
+
+def test_load_posts_borradores_excluidos():
+    posts, errors, drafts = B.load_posts(
+        DATA / "posts", {p["id"]: p for p in load("products.json")})
+    assert posts == []
+    assert errors == []
+    assert drafts == 4
+
+
+def test_checkout_range_en_datos():
+    by_id = {p["id"]: p for p in load("products.json")}
+    assert B.checkout_range(by_id["ayn-thor-base"]) == (6612.56, 7632.56)
+    assert B.checkout_range(by_id["ayn-thor-max"]) == (9156.64, 10876.64)
+    assert B.checkout_range(by_id["nintendo-switch-2"]) is None
+    assert B.checkout_range(by_id["sony-wh-1000xm5"]) is None
+
+
+def test_format_range_y_precio_del_post():
+    assert B.format_range(6612.56, 7632.56, "MXN") == "MX$6,612.56–7,632.56"
+    by_id = {p["id"]: p for p in load("products.json")}
+    assert B.post_price_display(by_id["ayn-thor-base"]) == "MX$6,612.56–7,632.56"
+    assert B.post_price_display(by_id["ayn-thor-max"]) == "MX$9,156.64–10,876.64"
+    assert B.post_price_display(by_id["nintendo-switch-2"]) == "$10,999 MXN"
+
+
+def test_validate_products_rango_checkout():
+    ok = {"id": "x", "niche": "tech", "category": "audio",
+          "price": {"status": "verified", "currency": "MXN", "amount": 100,
+                    "min": None, "max": None,
+                    "checkout_min": 90, "checkout_max": 110,
+                    "source": "s", "source_date": "2026-12-01"},
+          "links": {"aliexpress": "https://s.click.aliexpress.com/e/_x"},
+          "stores": ["aliexpress"]}
+    B.validate_products([ok])  # no lanza
+    with pytest.raises(ValueError, match="van juntos"):
+        B.validate_products([dict(ok, price={**ok["price"], "checkout_max": None})])
+    with pytest.raises(ValueError, match="invertido"):
+        B.validate_products([dict(ok, price={**ok["price"],
+                                            "checkout_min": 120})])
+
+
+# --- Borradores: no se generan ---
+
+
+def test_borradores_no_se_generan(tmp_path):
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 11
+    assert summary["posts"] == 0
+    assert summary["drafts"] == 4
+    blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
+    assert "Próximamente" in blog_index
+    for slug in ALL_DRAFTS:
+        assert f"/blog/{slug}/" not in blog_index
+        assert not (out / "blog" / slug).exists()
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://gangaka.com/blog/" in sitemap
+    for slug in ALL_DRAFTS:
+        assert f"/blog/{slug}/" not in sitemap
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "Del blog" in home
+    assert "/blog/ayn-thor-base/" not in home
+
+
+# --- Posts publicados: contenido generado desde los datos ---
+
+
+@pytest.fixture()
+def published_site(tmp_path, monkeypatch):
+    data_dir = published_data(tmp_path, ALL_DRAFTS)
+    use_data(monkeypatch, data_dir)
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    return out, summary
+
+
+def read(out, *parts):
+    return (out.joinpath(*parts)).read_text(encoding="utf-8")
+
+
+def test_posts_publicados_resumen(published_site):
+    out, summary = published_site
+    assert summary["pages"] == 15  # 11 base + 4 posts
+    assert summary["posts"] == 4
+    assert summary["drafts"] == 0
+    sitemap = read(out, "sitemap.xml")
+    assert sitemap.count("<url>") == 15
+    for slug in ALL_DRAFTS:
+        assert f"https://gangaka.com/blog/{slug}/" in sitemap
+
+
+def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "ayn-thor-base", "index.html")
+    assert "AYN Thor Base 8+128 hoy: MX$6,612.56–7,632.56 (mínimo histórico)" in html_text
+    assert "VEREDICTO" in html_text
+    assert "Mínimo histórico" in html_text
+    assert "Confianza del mínimo: baja" in html_text
+    assert "1 observación" in html_text
+    # Sparkline + tabla de observaciones generadas desde price_history.json.
+    assert "sparkline sparkline--detail" in html_text
+    assert "<td>2026-12-01</td>" in html_text
+    assert "AliExpress" in html_text
+    assert "$7,372.90 MXN" in html_text
+    assert "Verificación manual" in html_text
+    # Botón de compra con el link real verificado.
+    assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
+    assert 'rel="sponsored nofollow"' in html_text
+    # JSON-LD Article (plan §3.2) y fecha de actualización.
+    assert '"@type": "Article"' in html_text
+    assert '"datePublished": "2026-12-01"' in html_text
+    assert "Precios verificados el 2026-12-01" in html_text
+    assert "Cassiel" not in html_text
+
+
+def test_post_thor_max_rango(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "ayn-thor-max", "index.html")
+    assert "AYN Thor Max hoy: MX$9,156.64–10,876.64 (mínimo histórico)" in html_text
+    assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
+    assert '"@type": "Article"' in html_text
+
+
+def test_post_switch2_precio_y_link_ml(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "nintendo-switch-2", "index.html")
+    assert "Nintendo Switch 2 hoy: $10,999 MXN (mínimo histórico)" in html_text
+    assert "https://meli.la/2XVAr65" in html_text
+    assert "Mercado Libre" in html_text
+    assert "$10,999 MXN" in html_text
+
+
+def test_post_listicle_top5(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "top-5-mayor-descuento-diciembre-2026", "index.html")
+    assert "Top 5 ofertas con mayor descuento (diciembre 2026)" in html_text
+    assert '"@type": "Article"' in html_text
+    # Los 5 puestos, cada uno con enlace a su ficha.
+    for pid in ("huawei-freeclip-2", "huawei-freeclip",
+                "mario-kart-world-switch-2", "nintendo-switch-2", "ayn-thor-max"):
+        assert f"/producto/{pid}/" in html_text
+    assert "42% OFF" in html_text
+    assert "35% OFF" in html_text
+    # El criterio explica por qué los Sony XM5 no entran.
+    assert "WH-1000XM5" in html_text
+    assert "no publica precio de lista" in html_text
+
+
+def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
+    out, _ = published_site
+    ficha = read(out, "producto", "ayn-thor-base", "index.html")
+    assert "/blog/ayn-thor-base/" in ficha
+    assert "Leer el análisis completo en el blog" in ficha
+    # Un producto sin post no enlaza a ningún post (la navegación al
+    # índice /blog/ sí aparece en todas las páginas).
+    ficha_sony = read(out, "producto", "sony-wh-1000xm5", "index.html")
+    assert "Leer el análisis completo en el blog" not in ficha_sony
+    assert "/blog/sony-wh-1000xm5/" not in ficha_sony
+    home = read(out, "index.html")
+    # La home lista los 3 más recientes (misma fecha: desempata el slug
+    # descendente): top-5, switch-2 y thor-max. Thor Base queda fuera
+    # del top 3 pero sí está en el índice del blog.
+    assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
+    assert "/blog/nintendo-switch-2/" in home
+    assert "/blog/ayn-thor-max/" in home
+    blog_index = read(out, "blog", "index.html")
+    assert "AYN Thor Base 8+128 hoy" in blog_index
+    assert "/blog/ayn-thor-base/" in blog_index
+
+
+def test_blog_sin_nombre_personal(published_site):
+    out, _ = published_site
+    for page in (out / "blog").rglob("*.html"):
+        assert "Cassiel" not in page.read_text(encoding="utf-8")
+
+
+def test_meta_description_post_producto(published_site):
+    out, _ = published_site
+    html_text = read(out, "blog", "ayn-thor-base", "index.html")
+    m = re.search(r'<meta name="description" content="([^"]+)">', html_text)
+    assert m is not None
+    assert len(m.group(1)) <= 160
+    assert "MX$6,612.56" in m.group(1)
+    assert "2026-12-01" in m.group(1)
+
+
+# --- Enlaces internos y regla de publicación ---
+
+
+def test_validate_internal_links():
+    pages = {"/": "", "/blog/": "", "/producto/x/": ""}
+    B.validate_internal_links(pages, '<a href="/blog/">blog</a>', "x")
+    B.validate_internal_links(pages, '<link href="/main.css?v=abc">', "x")
+    with pytest.raises(ValueError, match="enlace interno roto"):
+        B.validate_internal_links(pages, '<a href="/producto/no-existe/">x</a>', "x")
+
+
+def test_enlace_interno_roto_falla_el_build(tmp_path, monkeypatch):
+    data_dir = published_data(tmp_path, ["ayn-thor-base"])
+    post = data_dir / "posts" / "ayn-thor-base.md"
+    post.write_text(post.read_text(encoding="utf-8")
+                    + "\n[Enlace roto](/producto/no-existe/)\n",
+                    encoding="utf-8")
+    use_data(monkeypatch, data_dir)
+    with pytest.raises(ValueError, match="enlace interno roto"):
+        B.build_site(tmp_path / "site")
+
+
+def test_post_de_producto_sin_link_no_se_publica(tmp_path, monkeypatch):
+    data_dir = published_data(tmp_path, ["ayn-thor-base"])
+    products_path = data_dir / "products.json"
+    products = json.loads(products_path.read_text(encoding="utf-8"))
+    for p in products:
+        if p["id"] == "ayn-thor-base":
+            p["links"]["aliexpress"] = None
+    products_path.write_text(
+        json.dumps(products, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8")
+    use_data(monkeypatch, data_dir)
+    with pytest.raises(ValueError, match="no tiene link de referido"):
+        B.build_site(tmp_path / "site")
+
+
+def test_listicle_solo_productos_con_link():
+    by_id = {p["id"]: p for p in load("products.json")}
+    _, body = B.parse_post_file(DATA / "posts"
+                                / "top-5-mayor-descuento-diciembre-2026.md")
+    linked = set(re.findall(r"/producto/([a-z0-9-]+)/", body))
+    assert linked, "el listicle no enlaza a ninguna ficha"
+    for pid in linked:
+        assert pid in by_id, f"producto inexistente: {pid}"
+        assert B.is_publishable(by_id[pid]), f"sin link activo: {pid}"
