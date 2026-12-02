@@ -771,6 +771,64 @@ def calculator_options_html(coupons: list) -> str:
     return "".join(options)
 
 
+def comparator_html(product: dict, stores_by_id: dict) -> str:
+    """Comparador multi-tienda (P0-9): una fila por tienda del producto.
+
+    Solo la tienda con link de referido efectivo muestra el precio
+    verificado; las demás se marcan "Sin verificar": el modelo de datos
+    tiene UN precio por producto y no se inventa un precio por tienda.
+    Solo aparece en productos con más de una tienda (hoy, 4 de 132)."""
+    stores = product.get("stores") or []
+    if len(stores) < 2:
+        return ""
+    price = product["price"]
+    if price.get("amount") is not None:
+        display = format_money(price["amount"], price["currency"])
+    elif price.get("min") is not None:
+        display = format_range(price["min"], price["max"], price["currency"])
+    else:
+        display = "—"
+    rows = []
+    verified_names = []
+    for store_id in stores:
+        url = (product.get("links") or {}).get(store_id)
+        store = stores_by_id.get(store_id, {})
+        name = store.get("name", store_id)
+        if url:
+            verified_names.append(name)
+            rows.append(
+                "<tr>"
+                f"<td>{html.escape(name)}</td>"
+                f"<td>{html.escape(display)}</td>"
+                f'<td><a href="{html.escape(url, quote=True)}" '
+                'rel="sponsored nofollow">Comprar →</a></td>'
+                "</tr>"
+            )
+        else:
+            rows.append(
+                "<tr>"
+                f"<td>{html.escape(name)}</td>"
+                "<td>Sin verificar</td>"
+                "<td>—</td>"
+                "</tr>"
+            )
+    verified = " y ".join(verified_names) if verified_names else "ninguna tienda"
+    return (
+        '<div class="product-comparator">'
+        '<p class="eyebrow">COMPARAR</p>'
+        '<h2 class="product-buy-title">Comparar tiendas</h2>'
+        '<table class="comparator-table">'
+        "<thead><tr><th>Tienda</th><th>Precio</th><th></th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody>"
+        "</table>"
+        f'<p class="comparator-note">El precio mostrado es el único precio '
+        f"verificado del producto (verificado en {html.escape(verified)}). "
+        "Las demás tiendas no tienen su precio verificado por separado y no "
+        "se publica hasta verificarlo en la ronda diaria.</p>"
+        "</div>"
+    )
+
+
 def product_jsonld(product: dict, site: dict, rates: dict) -> str:
     """JSON-LD Product solo cuando el precio está verificado."""
     price = product["price"]
@@ -1553,6 +1611,7 @@ def build_site(out_dir: Path) -> dict:
                 360, 110, "detail",
             ),
             "buy_html": buy_html(p, stores_by_id),
+            "comparator_html": comparator_html(p, stores_by_id),
             "blog_post_link_html": (
                 f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
                 "Leer el análisis completo en el blog →</a></p>"

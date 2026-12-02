@@ -967,6 +967,29 @@ def test_pagina_cupones(tmp_path):
     assert sitemap.count("<url>") == 257
 
 
+def test_comparador_multi_tienda(tmp_path):
+    """P0-9: las 4 fichas con 2+ tiendas muestran el comparador (precio
+    verificado solo en la tienda con link; las demás, 'Sin verificar');
+    las fichas de una sola tienda no lo muestran."""
+    by_id = {p["id"]: p for p in load("products.json")}
+    stores_by_id = {s["id"]: s for s in load("stores.json")}
+    assert B.comparator_html(by_id["ayn-thor-base"], stores_by_id) == ""
+    out = tmp_path / "site"
+    B.build_site(out)
+    ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Comparar tiendas" in ficha
+    assert "Mercado Libre" in ficha
+    assert "$10,999 MXN" in ficha
+    assert "https://meli.la/2XVAr65" in ficha
+    assert "Amazon México" in ficha
+    assert "Sin verificar" in ficha
+    assert "único precio verificado" in ficha
+    base = (out / "producto" / "ayn-thor-base" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Comparar tiendas" not in base
+
+
 # --- Tema fitness (naranja) vs tech (lima) ---
 
 

@@ -1106,6 +1106,38 @@ h3 {
   font-weight: 600;
 }
 
+/* --- Comparador multi-tienda (P0-9) --- */
+
+.product-comparator {
+  margin-top: var(--sp-5);
+}
+
+.comparator-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.comparator-table th,
+.comparator-table td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-1);
+  border-bottom: 1px solid var(--linea);
+}
+
+.comparator-table th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.comparator-note {
+  font-size: 0.88rem;
+  color: var(--tinta-2);
+}
+
 .empty-state {
   background: var(--superficie);
   border: 1px solid var(--linea);
