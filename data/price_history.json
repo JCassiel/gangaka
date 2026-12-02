@@ -446,5 +446,29 @@
     "product_id": "magcubic-hy300-pro",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 856.35,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "aiwa-aws10bt",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 561.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-magflow-qi2-2-25w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 218.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "kz-zsn-pro-x",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

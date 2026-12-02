@@ -1344,7 +1344,7 @@
       "mercadolibre-mx": "MLM72155320"
     },
     "id": "xiaomi-smart-band-10-pro",
-    "image": null,
+    "image": "xiaomi-smart-band-10-pro.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/1LMVwZH"
     },
@@ -1370,7 +1370,7 @@
       "mercadolibre-mx": "MLM44713410"
     },
     "id": "xiaomi-robot-vacuum-e5",
-    "image": null,
+    "image": "xiaomi-robot-vacuum-e5.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/2BRECJR"
     },
@@ -1396,7 +1396,7 @@
       "aliexpress": "1005009402878815"
     },
     "id": "moondrop-space-travel-2",
-    "image": null,
+    "image": "moondrop-space-travel-2.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_mMLfO3Z"
     },
@@ -1424,7 +1424,7 @@
       "aliexpress": "1005006593373628"
     },
     "id": "8bitdo-ultimate-2c-bluetooth",
-    "image": null,
+    "image": "8bitdo-ultimate-2c-bluetooth.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_mtj1vB5"
     },
@@ -1452,7 +1452,7 @@
       "aliexpress": "1005006959700436"
     },
     "id": "qcy-melobuds-pro",
-    "image": null,
+    "image": "qcy-melobuds-pro.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_mMymokL"
     },
@@ -1480,7 +1480,7 @@
       "aliexpress": "1005007548262802"
     },
     "id": "ugreen-cargador-30w-gan",
-    "image": null,
+    "image": "ugreen-cargador-30w-gan.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_mOsioIf"
     },
@@ -1508,7 +1508,7 @@
       "aliexpress": "1005012326042028"
     },
     "id": "magcubic-hy300-pro",
-    "image": null,
+    "image": "magcubic-hy300-pro.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_mPXXIpd"
     },
@@ -1523,6 +1523,88 @@
       "min": null,
       "note": "Cyber Monday: ficha MX$669.90 (lista MX$2,252.80, 70% OFF; precio sin impuestos). Precio final aproximado MX$712.09–850.09: MX$712.09 con un cupón de un solo uso de la cuenta (−MX$118) y Perks (−MX$20), verificado en checkout e incluyendo impuestos (MX$180.19); con el cupón de la ficha (MX$113 en MX$640) el total sería ~MX$737.09, no verificado en checkout. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis desde México (entrega 3–9 dic). Vendedor: Magcubic Projectors Store (Brand+), 4.9/5 (1,727 reseñas) — la ficha aclara que las reseñas y ventas son agregadas de artículos similares de varios vendedores; este vendedor registra 71 ventas. Solo quedan 3 unidades. Variante HY300Pro-White, US Plug. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — Magcubic Projectors Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM28251698"
+    },
+    "id": "aiwa-aws10bt",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1xSUWwx"
+    },
+    "name": "Aiwa AWS10BT",
+    "niche": "tech",
+    "price": {
+      "amount": 856.35,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial AIWA, 4.8/5 (901 opiniones), +500 vendidos, MÁS VENDIDO. Lista $1,190 (28% OFF). Envío gratis FULL (llega mañana). Precio efectivo $813.53 con el cupón 5% OFF en Electrónicos (compra mínima $500, tope $100, vigente hasta 31 dic 2026). Bocina Boombox Bluetooth, IPX5, RGB, color negro. El precio sugerido de $649 no existe en vivo. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial AIWA",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007030916142"
+    },
+    "id": "ugreen-magflow-qi2-2-25w",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c2vF9fm5"
+    },
+    "name": "UGREEN MagFlow Qi2.2 25W",
+    "niche": "tech",
+    "price": {
+      "amount": 561.9,
+      "checkout_max": 561.9,
+      "checkout_min": 441.81,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$561.90 (lista MX$968.79, 42% OFF). Precio final aproximado MX$441.81–561.90: MX$441.81 con el descuento de vendedor (−MX$20.09), el cupón (−MX$80 en pedidos de MX$400+) y Perks (−MX$20), verificado en checkout (sin impuesto en este pedido). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Variante verificada 'Qi2 Upgrade 25W': solo pad + cable USB-C, requiere cargador USB-C de 25W+ propio; la variante con cargador US 30W cuesta MX$755.90. Envío gratis (entrega 18–29 dic). Vendedor: Ugreen Official Store, 98.6% positivas, 2.6M seguidores, 4.5/5 con solo 19 reseñas (173 vendidos; hay 2 menciones de sobrecalentamiento y una reseña dice que no carga un Galaxy S24 Ultra: es para iPhone/MagSafe, 15W en iPhone 12–15 y 25W en 16–17). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005009266952579"
+    },
+    "id": "kz-zsn-pro-x",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3LNBbN3"
+    },
+    "name": "KZ ZSN Pro X",
+    "niche": "tech",
+    "price": {
+      "amount": 218.9,
+      "checkout_max": 285.67,
+      "checkout_min": 265.67,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$218.90 (lista MX$437.80, 50% OFF). Precio final aproximado MX$265.67–285.67: MX$265.67 con Perks (−MX$20), verificado en checkout e incluyendo impuestos (MX$66.77; la ficha no incluye impuestos). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). El cupón MX$50 en MX$250 no aplica a 1 unidad; sí comprando 2. Variante por defecto 'ZSN Pro X BlackNoMic' (también con micrófono, tipo C y dorada). Envío gratis (entrega 14–22 dic). Vendedor: KZ Flagship Store (Brand+), 97.5% positivas, 4.8/5 (380 reseñas), 3,000+ vendidos. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — KZ Flagship Store",
       "source_date": "2026-12-02",
       "status": "verified"
     },
