@@ -1,0 +1,285 @@
+{
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía, porque su foto principal solo se puede extraer del listing oficial con una tarea de navegador (la API/ficha no es accesible desde la VM). Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto.",
+  "pendientes": [
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "nintendo-switch-2",
+      "item_id": "MLM48921521",
+      "listing_url": "https://api.mercadolibre.com/items/MLM48921521",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ayn-thor-max",
+      "item_id": "1005010724920508",
+      "listing_url": "https://es.aliexpress.com/item/1005010724920508.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "mario-kart-world-switch-2",
+      "item_id": "MLM51929491",
+      "listing_url": "https://api.mercadolibre.com/items/MLM51929491",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "huawei-freeclip",
+      "item_id": "MLM29351013",
+      "listing_url": "https://api.mercadolibre.com/items/MLM29351013",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "sony-wh-1000xm5",
+      "item_id": "MLM19176887",
+      "listing_url": "https://api.mercadolibre.com/items/MLM19176887",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "huawei-freeclip-2",
+      "item_id": "MLM64237212",
+      "listing_url": "https://api.mercadolibre.com/items/MLM64237212",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ayn-thor-base",
+      "item_id": "1005010724920508",
+      "listing_url": "https://es.aliexpress.com/item/1005010724920508.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ugreen-steam-deck-dock-6-en-1",
+      "item_id": "1005006634832058",
+      "listing_url": "https://es.aliexpress.com/item/1005006634832058.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ugreen-steam-deck-dock-9-en-1",
+      "item_id": "1005006634832058",
+      "listing_url": "https://es.aliexpress.com/item/1005006634832058.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ugreen-cargador-65w-gan",
+      "item_id": "1005003416182958",
+      "listing_url": "https://es.aliexpress.com/item/1005003416182958.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ninja-crispi-freidora-aire",
+      "item_id": "MLM4837725314",
+      "listing_url": "https://api.mercadolibre.com/items/MLM4837725314",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "amazon-echo-dot-5",
+      "item_id": "MLM1649534433",
+      "listing_url": "https://api.mercadolibre.com/items/MLM1649534433",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "amazon-echo-pop",
+      "item_id": "MLM3130495418",
+      "listing_url": "https://api.mercadolibre.com/items/MLM3130495418",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "amazon-fire-tv-stick-4k-select",
+      "item_id": "MLM4686055490",
+      "listing_url": "https://api.mercadolibre.com/items/MLM4686055490",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "ugreen-caja-ssd-m2-20gbps",
+      "item_id": "1005008487639799",
+      "listing_url": "https://es.aliexpress.com/item/1005008487639799.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "mountup-soporte-doble-brazo-mc8014b",
+      "item_id": "MLM2249088813",
+      "listing_url": "https://api.mercadolibre.com/items/MLM2249088813",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "logitech-combo-mk250",
+      "item_id": "MLM2556719893",
+      "listing_url": "https://api.mercadolibre.com/items/MLM2556719893",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "signa-hervidor-electrico-18l",
+      "item_id": "MLM4459250252",
+      "listing_url": "https://api.mercadolibre.com/items/MLM4459250252",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "birdman-falcon-performance",
+      "item_id": "MLM18486364",
+      "listing_url": "https://api.mercadolibre.com/items/MLM18486364",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "creatina-hs-hero-sport-creapure",
+      "item_id": "MLMU718728163",
+      "listing_url": "https://api.mercadolibre.com/items/MLMU718728163",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "walking-pad-bluelander",
+      "item_id": "MLM55874347",
+      "listing_url": "https://api.mercadolibre.com/items/MLM55874347",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "kettlebell-12kg-hierro",
+      "item_id": "MLMU3115619613",
+      "listing_url": "https://api.mercadolibre.com/items/MLMU3115619613",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "tapete-monzo-pvc",
+      "item_id": "MLM-2207606419",
+      "listing_url": "https://api.mercadolibre.com/items/MLM-2207606419",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "huawei-watch-gt-5",
+      "item_id": "MLMU3733875990",
+      "listing_url": "https://api.mercadolibre.com/items/MLMU3733875990",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "huawei-watch-fit-5",
+      "item_id": "MLM67714382",
+      "listing_url": "https://api.mercadolibre.com/items/MLM67714382",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "on-whey-gold-standard-5lb",
+      "item_id": "MLM50563339",
+      "listing_url": "https://api.mercadolibre.com/items/MLM50563339",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "cellucor-c4-original",
+      "item_id": "MLM70644806",
+      "listing_url": "https://api.mercadolibre.com/items/MLM70644806",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "mancuerna-ajustable-lincky-24kg",
+      "item_id": "MLMU716057383",
+      "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "banco-ejercicio-bywell",
+      "item_id": "MLM50393997",
+      "listing_url": "https://api.mercadolibre.com/items/MLM50393997",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "shaker-joyee-acero-720ml",
+      "item_id": "MLM67182197",
+      "listing_url": "https://api.mercadolibre.com/items/MLM67182197",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "huawei-band-10",
+      "item_id": "MLM46202402",
+      "listing_url": "https://api.mercadolibre.com/items/MLM46202402",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "xiaomi-smart-band-9-active",
+      "item_id": "MLM5626610134",
+      "listing_url": "https://api.mercadolibre.com/items/MLM5626610134",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "tapo-c200",
+      "item_id": "MLM3837938444",
+      "listing_url": "https://api.mercadolibre.com/items/MLM3837938444",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://api.mercadolibre.com/items/<MLM> en Chrome (macOS C) y copiar pictures[0].url (o el og:image de la ficha); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "xiaomi-tv-box-s-3rd-gen",
+      "item_id": "MLM2528241851",
+      "listing_url": "https://api.mercadolibre.com/items/MLM2528241851",
+      "motivo": "La API pública de Mercado Libre devuelve 403 desde la VM (PolicyAgent) y la ficha no se puede leer con fetch de texto; la URL de la foto principal requiere tarea de navegador.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir https://es.aliexpress.com/item/<id>.html en la nube (Env 1) y copiar la URL de la imagen principal (ae01.alicdn.com); descargar con curl y estandarizar con: python3 scripts/standardize_product_image.py <archivo-descargado> <product-id>. Al añadir la foto, quitar esta entrada del registro.",
+      "id": "8bitdo-ultimate-2c",
+      "item_id": "1005005470604431",
+      "listing_url": "https://es.aliexpress.com/item/1005005470604431.html",
+      "motivo": "La ficha de AliExpress no devuelve contenido útil con fetch de texto; la URL de la imagen principal requiere tarea de navegador.",
+      "tienda": "aliexpress"
+    }
+  ]
+}
