@@ -514,7 +514,7 @@ def test_links_de_referido_verificados():
     assert by_id["playstation-5-slim-digital-825gb"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM2561866001?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["dreame-d15"]["links"]["mercadolibre-mx"] == "https://meli.la/2FZAAfg"
     assert by_id["jbl-flip-7"]["links"]["mercadolibre-mx"] == "https://meli.la/1HQqug5"
-    assert by_id["marshall-emberton-iii"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM3557812022?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["marshall-emberton-iii"]["links"]["mercadolibre-mx"] == "https://meli.la/1saCgaf"
     assert by_id["samsung-galaxy-s26-fe"]["links"]["mercadolibre-mx"] == "https://meli.la/2DpETcP"
     assert by_id["roborock-q7-l5"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM58115878?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["xiaomi-robot-vacuum-s40"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM62453968?matt_tool=20380413&matt_word=cassielrom"
