@@ -133,6 +133,24 @@ de estos puntos se registra como rechazado con motivo.
 Manolo puede buscar un precio y recomendarlo en la página
 cuando sea bueno (con cupón/promo incluido).
 
+- **Privacidad (1 dic 2026, Cassiel):** cero nombre personal en
+  el sitio visible. Nada de "Cassiel" en notas, fuentes ni
+  placeholders. Contacto genérico del dominio:
+  contacto@gangaka.com (con redirección al correo personal).
+- **Solo Amazon, AliExpress y Mercado Libre (1 dic 2026,
+  Cassiel):** nada de Facebook Marketplace ni venta entre
+  particulares. Un producto que solo exista como anuncio de
+  Marketplace se omite COMPLETAMENTE del catálogo (datos y
+  historial), aunque su precio esté verificado.
+- **Solo se publica con link de referido efectivo (1 dic 2026,
+  Cassiel):** el build solo publica productos con al menos un
+  link no-null en `links{}`. Si un producto es incompatible,
+  no se puede generar su link, o el link no funciona
+  específicamente para ese producto, se omite y se busca otro
+  similar de otra publicación; si no se encuentra, se omite el
+  producto por completo. Los productos sin link quedan en datos
+  como pendientes de recoger su link, pero no se publican.
+
 Para no perder candidatos se propone un archivo ligero
 `data/intake.json` (a crear cuando arranque el pipeline): una
 fila por candidato con `name`, `niche`, `store`, `url`,
