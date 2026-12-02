@@ -2078,6 +2078,106 @@ precio final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A45. SoundPEATS H3 — jue 21 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,924.44,
+lista MX$5,007.18, 62% OFF; checkout verificado MX$1,421.40
+(cupón de tienda DILIMH3 −MX$244.47 + código MXBF4 −MX$200 +
+Coins −MX$38.57 + Perks −MX$20, sin Tax). Vendedor: SoundPEATS
+Official Store. 4.7/5 (538 reseñas verificadas), +2,000 vendidos.
+Audífonos híbridos 1DD+2BA, HiFi, ANC adaptativa 55 dB, LDAC.
+Color negro. Envío gratis (13–22 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mM8CJTN
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; los cupones DILIMH3 y MXBF4 vencieron.
+Esta pieza va el 21 ene: hay que re-verificar el precio ANTES de
+publicar. El precio final en AliExpress varía por cuenta y cupones.
+Ojo: la pista de ~MX$1,368 no correspondía a este listado oficial.
+
+**Instagram — caption:**
+
+> Tres drivers por lado y ANC de 55 dB por menos de $1,500 en checkout verificado.
+>
+> El SoundPEATS H3 está en MX$1,924.44 en ficha (62% OFF sobre MX$5,007.18), en la tienda oficial de SoundPEATS en AliExpress. En checkout verificado queda en MX$1,421.40 con cupón de tienda y código. Drivers híbridos 1DD+2BA, HiFi, ANC adaptativa de 55 dB y LDAC.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿ANC o sonido HiFi: qué pesa más para ti?
+
+**Hashtags IG:** #Gangaka #OfertasTech #SoundPEATS #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> SoundPEATS H3: MX$1,924.44 en ficha, MX$1,421.40 en checkout (62% OFF). 3 drivers, ANC 55dB, LDAC. https://s.click.aliexpress.com/e/_mM8CJTN
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos híbridos con ANC de 55 dB por menos de $1,500 en checkout verificado: SoundPEATS H3 en MX$1,924.44 (62% OFF sobre MX$5,007.18). Vendedor: SoundPEATS Official Store, 4.7/5 con 538 reseñas verificadas, +2,000 vendidos. En checkout verificado queda en MX$1,421.40 (cupón de tienda DILIMH3 −MX$244.47 + código MXBF4 −MX$200 + Coins + Perks, sin Tax). Drivers híbridos 1DD+2BA, HiFi, ANC adaptativa de 55 dB y LDAC. Color negro. Envío gratis (13–22 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y los cupones vencieron: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mM8CJTN
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos TWS negros junto a su estuche de carga sobre un escritorio.
+
+---
+
+### A46. HAYLOU Solar Ultra GPS — vie 22 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,266.97,
+lista MX$2,533.93, 50% OFF; checkout verificado MX$1,000.32
+(código MXBF16 −MX$190 + Coins −MX$56.65 + Perks −MX$20, sin
+Tax). Vendedor: Haylou Official Store. 4.8/5 (1,279 reseñas
+verificadas), +3,000 vendidos. Smartwatch AMOLED 1.6", GPS de
+5 satélites, 5ATM, llamadas Bluetooth. Variante Black-22MM
+Purple. Envío gratis (12–23 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mLR39rH
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF16 venció. Esta pieza va
+el 22 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. Otro listado
+oficial (HF009) tiene checkout verificado de MX$938.72.
+
+**Instagram — caption:**
+
+> GPS de 5 satélites y AMOLED por MX$1,000.32 en checkout verificado.
+>
+> El HAYLOU Solar Ultra GPS está en MX$1,266.97 en ficha (50% OFF sobre MX$2,533.93), en la tienda oficial de HAYLOU en AliExpress. En checkout verificado queda en MX$1,000.32 con código. AMOLED de 1.6", GPS de 5 satélites, 5ATM y llamadas Bluetooth.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿GPS integrado o reloj con el teléfono: qué prefieres?
+
+**Hashtags IG:** #Gangaka #OfertasTech #HAYLOU #Smartwatch #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> HAYLOU Solar Ultra GPS: MX$1,266.97 en ficha, MX$1,000.32 en checkout (50% OFF). AMOLED 1.6", GPS, 5ATM. https://s.click.aliexpress.com/e/_mLR39rH
+
+**Facebook (texto exacto propuesto):**
+
+> Smartwatch con GPS de 5 satélites por MX$1,000.32 en checkout verificado: HAYLOU Solar Ultra GPS en MX$1,266.97 (50% OFF sobre MX$2,533.93). Vendedor: Haylou Official Store, 4.8/5 con 1,279 reseñas verificadas, +3,000 vendidos. En checkout verificado queda en MX$1,000.32 (código MXBF16 −MX$190 + Coins + Perks, sin Tax). AMOLED de 1.6", GPS de 5 satélites, 5ATM y llamadas Bluetooth. Variante Black-22MM Purple. Envío gratis (12–23 dic).
+>
+> Otro listado oficial (HF009) tiene checkout verificado de MX$938.72.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mLR39rH
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona corriendo al aire libre con un smartwatch en la muñeca.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2097,10 +2197,10 @@ precio final en AliExpress varía por cuenta y cupones.
       3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
       para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39,
       16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
-      A43 y 20 ene para A44).
+      A43, 20 ene para A44, 21 ene para A45 y 22 ene para A46).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A44,
+      con un máximo de una por día; si prefiere otras fechas para A9–A46,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
