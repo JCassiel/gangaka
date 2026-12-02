@@ -87,6 +87,11 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
 - **Buen precio:** competitivo frente a su propio historial — el
   veredicto ("Mínimo histórico" / "Buen precio") lo refleja; un
   precio alto sin descuento no es una oferta.
+- **Precio efectivo (cupones y promos bancarias):** el precio que
+  cuenta es el efectivo tras cupones y promociones bancarias
+  (Buen Fin, Black Friday, Cyber Monday, MSI, bonificaciones).
+  Si hay cupón o promo vigente, se anota y el veredicto se
+  calcula sobre el precio efectivo.
 - **Necesidad real o nicho específico:** algo que alguien realmente
   necesita o busca dentro de tech o fitness, no relleno de catálogo.
 - **Vendedor oficial, no revendedor:** la tienda es la oficial de
@@ -97,6 +102,8 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
 Principio general: si una persona ve la página, el producto le
 tiene que interesar de verdad. Un producto que falle cualquiera
 de estos puntos se registra como rechazado con motivo.
+Manolo puede buscar un precio y recomendarlo en la página
+cuando sea bueno (con cupón/promo incluido).
 
 Para no perder candidatos se propone un archivo ligero
 `data/intake.json` (a crear cuando arranque el pipeline): una
@@ -332,6 +339,9 @@ verificado y su mínimo"), ni publicar un precio sin su fecha.
 **Contenido que no es el post:** el canal no es un RSS. Cada
 publicación lleva el veredicto ("mínimo histórico", "espera")
 y el precio con moneda; sin eso es ruido y la gente se va.
+Cuando aplique, la publicación incluye el cupón o la promoción
+bancaria vigente y el precio efectivo tras aplicarla — eso es
+lo que hace que la oferta valga.
 
 ## 5. Automatización y operación (el trabajo de ingeniero de datos)
 
