@@ -750,6 +750,14 @@ h3 {
   color: var(--tinta-2);
 }
 
+/* Precio por cada 100 g en suplementos (P1-20). */
+.price-per-unit {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
 .product-price .local-price {
   flex-basis: 100%;
   display: block;

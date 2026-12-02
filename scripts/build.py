@@ -448,6 +448,59 @@ def price_html(product: dict, rates: dict) -> str:
     )
 
 
+def _to_grams(value: str, unit: str) -> float | None:
+    amount = float(value.replace(",", "."))
+    unit = unit.lower()
+    if unit == "kg":
+        grams = amount * 1000
+    elif unit == "lb":
+        grams = amount * 453.59237
+    else:
+        grams = amount
+    return grams if grams > 0 else None
+
+
+def parse_weight_grams(name: str, note: str | None = None) -> float | None:
+    """Gramaje del producto en gramos, o None si no se puede determinar.
+
+    Se busca en el nombre ("1.14 kg", "330 g", "5 lb"); si la nota
+    verificada corrige el gramaje ("la ficha indica 470 g"), manda la
+    nota — es el dato verificado del listing, no el nombre.
+    """
+    if note:
+        override = re.search(
+            r"indica\s+(\d[.,]?\d*)\s*(kg|g|lb)", note, re.IGNORECASE
+        )
+        if override:
+            return _to_grams(override.group(1), override.group(2))
+    matches = re.findall(r"(\d[.,]?\d*)\s*(kg|g|lb)", name, re.IGNORECASE)
+    if not matches:
+        return None
+    # El último gramaje del nombre (evita "100% Whey" y en rangos
+    # "2.5–24 kg" el peso útil es el máximo).
+    value, unit = matches[-1]
+    return _to_grams(value, unit)
+
+
+def price_per_unit_html(product: dict) -> str:
+    """Precio por cada 100 g (P1-20): solo suplementos con gramaje
+    determinable y precio verificado de monto único. Vacío si no aplica
+    (otras categorías, sin gramaje o precio por verificar)."""
+    if product.get("category") != "suplementos":
+        return ""
+    price = product["price"]
+    if price["status"] != "verified" or price["amount"] is None:
+        return ""
+    grams = parse_weight_grams(product["name"], price.get("note"))
+    if not grams:
+        return ""
+    per_100g = round(float(price["amount"]) / grams * 100, 2)
+    return (
+        '<p class="price-per-unit">≈ '
+        f"{format_money(per_100g, price['currency'])} por cada 100 g</p>"
+    )
+
+
 def history_html(product: dict, history: list) -> str:
     """Línea de mínimo: "Mínimo histórico" solo con ≥7 observaciones;
     con menos, "Mínimo de N días" (nunca "histórico" con 1 dato)."""
@@ -1499,6 +1552,7 @@ def product_card(product: dict, rates: dict, history: list) -> str:
             220, 48, "card",
         ),
         "price_html": price_html(product, rates),
+        "price_per_unit_html": price_per_unit_html(product),
         "history_html": history_html(product, history),
     }
     return render_template(tpl, ctx)
@@ -1749,6 +1803,7 @@ def build_site(out_dir: Path) -> dict:
             "category": p["category"],
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": price_html(p, rates),
+            "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
             "product_badge": price_badge(p, history),
             "product_sparkline": sparkline_svg(

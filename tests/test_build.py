@@ -1028,6 +1028,52 @@ def test_paginas_por_categoria(tmp_path):
     assert 'href="/categoria/audio/"' in home
 
 
+def test_parse_weight_grams():
+    """P1-20: gramaje desde el nombre; la nota verificada corrige."""
+    assert B.parse_weight_grams("Birdman Falcon Performance 1.14 kg") == 1140.0
+    assert B.parse_weight_grams("Creatina HS Hero Sport Creapure 330 g") == 330.0
+    assert B.parse_weight_grams(
+        "Optimum Nutrition Gold Standard 100% Whey 5 lb"
+    ) == pytest.approx(2267.96, abs=0.01)
+    assert B.parse_weight_grams(
+        "Cellucor C4 Original 455 g",
+        "Pre-entreno, 50 servicios (la ficha indica 470 g).",
+    ) == 470.0
+    assert B.parse_weight_grams("Mancuerna Ajustable Lincky 2.5–24 kg") == 24000.0
+    assert B.parse_weight_grams("Shaker Joyee Acero Inoxidable 720 ml") is None
+    assert B.parse_weight_grams("Nintendo Switch 2") is None
+
+
+def test_precio_por_gramo_suplementos(tmp_path):
+    """P1-20: los 6 suplementos muestran su precio por cada 100 g en
+    ficha y tarjeta; ningún otro producto lo muestra."""
+    by_id = {p["id"]: p for p in load("products.json")}
+    esperados = {
+        "birdman-falcon-performance": "≈ $85 MXN por cada 100 g",
+        "creatina-hs-hero-sport-creapure": "≈ $105.76 MXN por cada 100 g",
+        "on-whey-gold-standard-5lb": "≈ $81.26 MXN por cada 100 g",
+        "cellucor-c4-original": "≈ $170 MXN por cada 100 g",
+        "birdman-creatina-450g": "≈ $98 MXN por cada 100 g",
+        "birdman-creatine-for-women": "≈ $137.64 MXN por cada 100 g",
+    }
+    for pid, linea in esperados.items():
+        assert linea in B.price_per_unit_html(by_id[pid])
+    assert B.price_per_unit_html(by_id["kettlebell-12kg-hierro"]) == ""
+    assert B.price_per_unit_html(by_id["mancuerna-ajustable-lincky-24kg"]) == ""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for pid, linea in esperados.items():
+        ficha = (out / "producto" / pid / "index.html").read_text(encoding="utf-8")
+        assert linea in ficha
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    con_linea = {f.parent.name for f in fichas
+                 if "por cada 100 g" in f.read_text(encoding="utf-8")}
+    assert con_linea == set(esperados)
+    sups = (out / "categoria" / "suplementos" / "index.html").read_text(
+        encoding="utf-8")
+    assert sups.count("por cada 100 g") == 6
+
+
 def test_buscar_json_indice_estatico(tmp_path):
     """P0-7: /buscar.json con el catálogo publicable (id, nombre, nicho,
     categoría, precio, mínimo, fecha, URL)."""
