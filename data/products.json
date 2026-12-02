@@ -2635,5 +2635,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005010747991019"
+    },
+    "id": "soundpeats-cove-pro",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4MNlqq1"
+    },
+    "name": "SoundPEATS Cove Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 882.08,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "SoundPEATS Official Store. 4.6/5 (97 reseñas), 304 vendidos. Lista MX$2,275.59. Diadema over-ear con ANC 56dB, Bluetooth 6.0, LDAC, 95 h de batería. Color verificado: Black. Envío gratis (14–23 dic). Checkout verificado MX$726.40 (PJ1B7FVZ044J −MX$118 + Monedas −MX$17.68 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$773 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — SoundPEATS Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 726.4,
+      "checkout_max": 882.08
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
