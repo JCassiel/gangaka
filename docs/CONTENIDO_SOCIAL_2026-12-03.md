@@ -2700,6 +2700,109 @@ precio final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A57. TANGZU Wan'er SG II — mar 2 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$452.90;
+checkout verificado MX$485.79 (código MXBF15 −MX$80
++ monedas −MX$9.07 + Tax MX$121.96). Vendedor: TANGZU Official
+Store. 4.8/5 (219 reseñas verificadas), +1,000 vendidos.
+Audífonos intraurales de un solo driver dinámico de 10 mm PET.
+Variante verificada: SG II base BLACK NO MIC-3.5MM (NO las
+ediciones Red Lion, Jade Dragon ni India). Envío gratis
+(11–18 dic). OJO: el Tax empuja el total por encima de la ficha
+(rango MX$452.90 → MX$485.79); la pista de ~MX$240–277 no
+correspondía a esta ficha oficial. Link de referido:
+https://s.click.aliexpress.com/e/_c4LDPFH7
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF15 venció. Esta pieza va
+el 2 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Audífonos TANGZU Wan'er SG II por MX$485.79 en checkout verificado.
+>
+> El TANGZU Wan'er SG II está en MX$452.90 en ficha, en la tienda oficial de TANGZU en AliExpress. En checkout verificado queda en MX$485.79 con código. Un solo driver dinámico de 10 mm PET, con cable de 3.5 mm: sin latencia ni batería.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: esta es la base sin micrófono, no las ediciones Red Lion ni Jade Dragon.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Con cable o inalámbricos?
+
+**Hashtags IG:** #Gangaka #OfertasTech #TANGZU #Audio #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> TANGZU Wan'er SG II: MX$452.90 en ficha, MX$485.79 en checkout. Driver de 10 mm PET, cable 3.5 mm, sin latencia. https://s.click.aliexpress.com/e/_c4LDPFH7
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos TANGZU Wan'er SG II por MX$485.79 en checkout verificado: TANGZU Wan'er SG II en MX$452.90. Vendedor: TANGZU Official Store. En checkout verificado queda en MX$485.79 (código MXBF15 −MX$80 + monedas −MX$9.07 + Tax MX$121.96). Un solo driver dinámico de 10 mm PET, variante base BLACK NO MIC-3.5MM (no las ediciones Red Lion, Jade Dragon ni India). Envío gratis (11–18 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones. Ojo: el Tax deja el total por encima de la ficha.
+>
+> https://s.click.aliexpress.com/e/_c4LDPFH7
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos intraurales con cable sobre una mesa junto a un teléfono.
+
+---
+
+### A58. GameSir G8+ — mié 3 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$983.72;
+checkout verificado MX$794.03 (código MXBF3 −MX$150
++ monedas −MX$19.69 + Perks −MX$20, sin Tax). Vendedor: GameSir
+Official Store. 4.9/5 (677 reseñas verificadas), +3,000 vendidos.
+Control Bluetooth con efecto Hall para Nintendo Switch 2,
+Android, iPhone, iPad, tablets y PC. Variante verificada: G8 Plus
+and bag (NO el G8 Galileo USB-C). Envío gratis (14–22 dic).
+OJO: solo la variante con bolsa se puede enviar a México — la
+variante G8 Plus sola no envía a Cuernavaca y la variante con
+estuche está agotada. La pista de ~MX$872 quedó entre el precio
+vivo y el total con cupones. Link de referido:
+https://s.click.aliexpress.com/e/_c3scRDc1
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF3 venció. Esta pieza va
+el 3 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Control GameSir G8+ por MX$794.03 en checkout verificado.
+>
+> El GameSir G8+ está en MX$983.72 en ficha, en la tienda oficial de GameSir en AliExpress. En checkout verificado queda en MX$794.03 con código. Bluetooth con efecto Hall, para Switch 2, Android, iPhone, iPad, tablets y PC.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: solo la "G8 Plus and bag" envía a México.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Teléfono como consola?
+
+**Hashtags IG:** #Gangaka #OfertasTech #GameSir #Gaming #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> GameSir G8+: MX$983.72 en ficha, MX$794.03 en checkout. Bluetooth con efecto Hall, para Switch 2, Android, iOS y PC. https://s.click.aliexpress.com/e/_c3scRDc1
+
+**Facebook (texto exacto propuesto):**
+
+> Control GameSir G8+ por MX$794.03 en checkout verificado: GameSir G8+ en MX$983.72. Vendedor: GameSir Official Store. En checkout verificado queda en MX$794.03 (código MXBF3 −MX$150 + monedas −MX$19.69 + Perks −MX$20, sin Tax). Bluetooth con efecto Hall, para Nintendo Switch 2, Android, iPhone, iPad, tablets y PC, variante G8 Plus and bag (no el G8 Galileo USB-C). Envío gratis (14–22 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones. Ojo: solo la variante con bolsa envía a México.
+>
+> https://s.click.aliexpress.com/e/_c3scRDc1
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** control de videojuegos con un teléfono montado, sobre una mesa.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2722,10 +2825,11 @@ precio final en AliExpress varía por cuenta y cupones.
       A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
       para A47, 24 ene para A48, 25 ene para A49, 26 ene para A50,
       27 ene para A51 y 28 ene para A52, 29 ene para A53, 30 ene para
-      A54, 31 ene para A55 y 1 feb para A56).
+      A54, 31 ene para A55, 1 feb para A56, 2 feb para A57 y 3 feb
+      para A58).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A56,
+      con un máximo de una por día; si prefiere otras fechas para A9–A58,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
