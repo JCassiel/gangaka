@@ -1,4 +1,4 @@
-# Contenido social — tanda 3 dic 2026 (Gangaka: 10 spotlights)
+# Contenido social — tanda 3 dic 2026 (Gangaka: 13 spotlights)
 
 **Borrador, 2 dic 2026. NADA de esto está publicado ni programado.**
 Todo texto aquí requiere la aprobación de Cassiel al texto exacto antes de
@@ -8,7 +8,8 @@ publicarse. TikTok queda fuera: omitido por decisión de Cassiel el 1 dic
 ## Fuentes y reglas
 
 - **Gangaka:** todas las cifras y enlaces salen de
-  `~/workspace/gangaka/data/products.json` (verificado en vivo 1 dic 2026).
+  `~/workspace/gangaka/data/products.json` (verificado en vivo 1 dic 2026;
+  los 3 productos nuevos de la ronda 4, el 2 dic 2026).
   Nada inventado. Los precios de Mercado Libre se re-verifican el día de
   la publicación; las fechas de entrega de la verificación ("llega 2 dic",
   "llega 3 dic") **no** se citan en los textos porque ya estarían pasadas.
@@ -45,6 +46,11 @@ choca con 2 dic (caja SSD UGREEN), 11 dic (Mountup MC8014B) ni 14 dic
 (hervidor SIGNA). El 10 dic coincide con la Alerta 1 de TrabajaIA
 (tanda 02): distinta marca y distintas cuentas, pero mismo día.
 
+**Añadido 2 dic (ronda 2 del turno nocturno):** 3 spotlights más (A11–A13)
+para los 3 productos nuevos de la ronda 4, el vie 18, sáb 19 y dom 20 dic,
+los primeros días libres después del 17 dic. No chocan con las piezas de
+Gangaka hasta el 17 dic ni con las alertas de TrabajaIA (10, 13 y 15 dic).
+
 | Día | Marca | Red | Pieza |
 |-----|-------|-----|-------|
 | Jue 3 dic | Gangaka | IG / X / FB | Spotlight 1: dock UGREEN 9-en-1 |
@@ -57,6 +63,9 @@ choca con 2 dic (caja SSD UGREEN), 11 dic (Mountup MC8014B) ni 14 dic
 | Jue 10 dic | Gangaka | IG / X / FB | Spotlight 8: Amazon Echo Pop |
 | Mié 16 dic | Gangaka | IG / X / FB | Spotlight 9: Huawei FreeClip 1ª gen |
 | Jue 17 dic | Gangaka | IG / X / FB | Spotlight 10: Huawei Band 10 |
+| Vie 18 dic | Gangaka | IG / X / FB | Spotlight 11: Baseus Bowie MH1 |
+| Sáb 19 dic | Gangaka | IG / X / FB | Spotlight 12: Ninja Pro 4 en 1 freidora 5 qt |
+| Dom 20 dic | Gangaka | IG / X / FB | Spotlight 13: Magcubic HY320PRO |
 
 ---
 
@@ -439,6 +448,142 @@ referido: https://meli.la/1UojkzU
 **Imagen sugerida (Pexels):** banda inteligente en la muñeca durante
 una caminata.
 
+### A11. Baseus Bowie MH1 — vie 18 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,263.75,
+lista MX$3,413.59, 63% OFF. Precio final aproximado MX$545.92–1,053.75
+(mínimo verificado en checkout con el código AEGLMH11; sin cupón,
+MX$1,053.75; el código ALIMX13 mostró error y su total de MX$511.37 no
+está garantizado). Vendedor: BASEUS Co.,Ltd. Store (tienda propia de la
+marca; su nombre visible no es "BASEUS Official Store"), 97.3%
+positivas, 849.9K seguidores, 4.8/5 (863 reseñas), +2,000 vendidos.
+Envío gratis (entrega 18–29 dic), devoluciones gratis 90 días. Over-ear
+con ANC 48dB. Link de referido:
+https://s.click.aliexpress.com/e/_mrt6003
+
+**Aviso de fecha:** el precio es de Cyber Monday (verificado 2 dic) y el
+cupón AEGLMH11 puede haber vencido para el 18 dic (Cyber Monday terminó
+el 3 dic a las 19:59 CT). Por eso esta pieza exige re-verificar el precio
+antes de publicar y quitar toda mención al cupón si ya no aplica.
+
+**Instagram — caption:**
+
+> Cancelación de ruido sin pagar precio de flagship.
+>
+> Los Baseus Bowie MH1 (over-ear, ANC 48dB) están en ficha MX$1,263.75, 63% OFF sobre MX$3,413.59, en la tienda propia de Baseus en AliExpress (4.8/5, 863 reseñas, +2,000 vendidos). Envío gratis.
+>
+> Ojo: es precio aproximado — en AliExpress el total varía por cuenta y por los cupones que te apliquen. En la verificación del 2 dic, con el código AEGLMH11 el total quedó en MX$545.92; sin cupón, MX$1,053.75.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Para trabajar, viajar o concentrarte?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Baseus #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~175 caracteres + enlace):**
+
+> Baseus Bowie MH1 (over-ear, ANC 48dB): ficha MX$1,263.75 (63% OFF, antes MX$3,413.59); final aprox. MX$545.92–1,053.75 con cupón AEGLMH11, tienda propia Baseus, envío gratis. https://s.click.aliexpress.com/e/_mrt6003
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos over-ear con cancelación de ruido sin pagar precio de flagship: Baseus Bowie MH1 en ficha MX$1,263.75 (63% OFF sobre MX$3,413.59). Vendedor: BASEUS Co.,Ltd. Store, tienda propia de la marca en AliExpress, 4.8/5 con 863 reseñas y +2,000 vendidos. Envío gratis (entrega 18–29 dic), devoluciones gratis 90 días.
+>
+> Es precio aproximado: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. En la verificación del 2 dic, con el código AEGLMH11 el total quedó en MX$545.92; sin cupón, MX$1,053.75. El código ALIMX13 mostró error, así que su total de MX$511.37 no está garantizado.
+>
+> https://s.click.aliexpress.com/e/_mrt6003
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos over-ear negros sobre un
+escritorio junto a una laptop.
+
+### A12. Ninja Pro 4 en 1 freidora de aire 5 qt — sáb 19 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $2,011.30, lista
+$3,799, 47% OFF. Precio efectivo $1,861.30 con cupón $150 OFF en
+compras desde $1,200 (cupón por umbral, conviene confirmar su aplicación
+en checkout). En la página de Cupones también se vio en vivo 10% OFF
+Electrónicos (mín. $1,500, tope $300), que daría $1,810.17 — no
+verificado en checkout. Vendedor: Ninja, Tienda oficial, Mercado Líder
+Platinum, 4.9/5 (417 opiniones), +1,000 vendidos, MÁS VENDIDO. Envío
+gratis (FULL). 4 meses sin intereses con tarjeta Mercado Pago (no 12).
+Modelo AF141LAA. Link de referido: https://meli.la/1qg4aoy
+
+**Instagram — caption:**
+
+> Freír con aire, sin llenar la cocina de aceite.
+>
+> La freidora Ninja Pro 4 en 1 (5 qt, modelo AF141LAA) está en $2,011.30, 47% OFF sobre $3,799, en la tienda oficial de Ninja en Mercado Libre (4.9/5, 417 opiniones, +1,000 vendidos, MÁS VENDIDO). Envío gratis (FULL).
+>
+> Con el cupón de $150 OFF en compras desde $1,200 podría quedar en $1,861.30 (conviene confirmar su aplicación en checkout).
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Papas, pollo o verduras?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Ninja #FreidoraDeAire #MercadoLibre
+
+**X (texto exacto propuesto, ~157 caracteres + enlace):**
+
+> Ninja Pro 4 en 1, freidora de aire 5 qt: $2,011.30 (47% OFF, antes $3,799), tienda oficial Ninja en Mercado Libre, 4.9/5, +1,000 vendidos, envío gratis FULL. https://meli.la/1qg4aoy
+
+**Facebook (texto exacto propuesto):**
+
+> La freidora Ninja más barata de la familia: Ninja Pro 4 en 1, 5 qt (modelo AF141LAA), en $2,011.30 (47% OFF sobre $3,799). Vendedor: Ninja, Tienda oficial en Mercado Libre, 4.9/5 con 417 opiniones y +1,000 vendidos, MÁS VENDIDO. Envío gratis (FULL). 4 meses sin intereses con tarjeta Mercado Pago.
+>
+> Con el cupón de $150 OFF en compras desde $1,200 podría quedar en $1,861.30; conviene confirmar su aplicación en checkout. En la página de Cupones también se vio 10% OFF en Electrónicos, que daría $1,810.17, sin verificar en checkout.
+>
+> https://meli.la/1qg4aoy
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** freidora de aire en una cocina ordenada,
+con papas fritas.
+
+### A13. Magcubic HY320PRO — dom 20 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $1,390.96, lista
+$3,156.80, 55% OFF. Precio efectivo $1,240.96 con cupón $150 OFF en
+compras desde $1,200 (cupón por umbral, conviene confirmar su aplicación
+en checkout). En la página de Cupones también se vio en vivo 5% OFF
+Electrónicos (mín. $500, tope $100), que daría $1,321.41 — no verificado
+en checkout. Vendedor: Magcubic, Tienda oficial, Mercado Líder
+Platinum, 4.6/5 (51 opiniones), +100 vendidos, MÁS VENDIDO. Envío
+gratis (FULL). Full HD 1920×1080, Wi-Fi 6, Android, color blanco. 4
+meses sin intereses con tarjeta Mercado Pago. Link de referido:
+https://meli.la/1s4YByF
+
+**Instagram — caption:**
+
+> Cine en casa sin comprar tele nueva.
+>
+> El proyector Magcubic HY320PRO (Full HD 1920×1080, Wi-Fi 6, Android) está en $1,390.96, 55% OFF sobre $3,156.80, en la tienda oficial de Magcubic en Mercado Libre (4.6/5, 51 opiniones, +100 vendidos, MÁS VENDIDO). Envío gratis (FULL). Color blanco.
+>
+> Con el cupón de $150 OFF en compras desde $1,200 podría quedar en $1,240.96 (conviene confirmar su aplicación en checkout).
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Qué película vas a ver primero?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Proyector #CineEnCasa #MercadoLibre
+
+**X (texto exacto propuesto, ~165 caracteres + enlace):**
+
+> Magcubic HY320PRO, proyector Full HD con Wi-Fi 6 y Android: $1,390.96 (55% OFF, antes $3,156.80), tienda oficial Magcubic en Mercado Libre, 4.6/5, envío gratis FULL. https://meli.la/1s4YByF
+
+**Facebook (texto exacto propuesto):**
+
+> Cine en casa por menos de $1,400: proyector Magcubic HY320PRO, Full HD 1920×1080, Wi-Fi 6 y Android, en $1,390.96 (55% OFF sobre $3,156.80). Vendedor: Magcubic, Tienda oficial en Mercado Libre, 4.6/5 con 51 opiniones y +100 vendidos, MÁS VENDIDO. Envío gratis (FULL). Color blanco. 4 meses sin intereses con tarjeta Mercado Pago.
+>
+> Con el cupón de $150 OFF en compras desde $1,200 podría quedar en $1,240.96; conviene confirmar su aplicación en checkout. En la página de Cupones también se vio 5% OFF en Electrónicos, que daría $1,321.41, sin verificar en checkout.
+>
+> https://meli.la/1s4YByF
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** proyector encendido en una sala oscura,
+con la imagen proyectada en la pared.
+
 ---
 
 ## Checklist antes de publicar (cada pieza)
@@ -455,10 +600,11 @@ una caminata.
 ## Pendiente de decisión de Cassiel
 
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
-- [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic). Los
-      spotlights A9 y A10 (16 y 17 dic) quedan fuera del rango 3–10 dic
-      porque ese rango tiene 8 días para 10 piezas con un máximo de una
-      por día; si prefiere otras fechas para A9 y A10, se mueven.
+- [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
+      para A11–A13). Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
+      del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
+      con un máximo de una por día; si prefiere otras fechas para A9–A13,
+      se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
       y distintas cuentas).
@@ -475,5 +621,5 @@ una caminata.
   ninguno de sus 3 spotlights Gangaka: caja SSD UGREEN 2 dic, Mountup
   MC8014B 11 dic, hervidor SIGNA 14 dic).
 - `~/workspace/gangaka/data/products.json` (precios, descuentos, tiendas,
-  reseñas y enlaces de referido de los 10 productos; verificado en vivo
-  1 dic 2026).
+  reseñas y enlaces de referido de los 13 productos; los 10 primeros
+  verificados en vivo 1 dic 2026 y los 3 nuevos de la ronda 4 el 2 dic 2026).
