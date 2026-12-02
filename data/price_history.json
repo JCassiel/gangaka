@@ -78,5 +78,61 @@
     "product_id": "ayn-thor-base",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 905.91,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ugreen-steam-deck-dock-6-en-1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1134.38,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ugreen-steam-deck-dock-9-en-1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 567.89,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ugreen-cargador-65w-gan",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 3125,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ninja-crispi-freidora-aire",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1079,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "amazon-echo-dot-5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 949,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "amazon-echo-pop",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 517,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "amazon-fire-tv-stick-4k-select",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

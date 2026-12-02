@@ -278,5 +278,180 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005006634832058"
+    },
+    "id": "ugreen-steam-deck-dock-6-en-1",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3eS3r9b"
+    },
+    "name": "UGREEN Steam Deck Dock 6-in-1",
+    "niche": "tech",
+    "price": {
+      "amount": 905.91,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: MX$905.91 (antes MX$1,651.85, 45% OFF). Envío gratis, entrega estimada 18–29 dic. Cupón opcional en la ficha: MX$150 off desde MX$900 (código MXBF3, vigente hasta 3 dic 19:59 CT) — si aplica, quedaría en MX$755.91 (total no verificado en checkout). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (346 reseñas), +2,000 vendidos. Hub plegable USB-C 6 puertos (HDMI 4K, 100W PD). Variante 6-in-1 5Gbps. Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store (1005006634832058)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005006634832058"
+    },
+    "id": "ugreen-steam-deck-dock-9-en-1",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3eS3r9b"
+    },
+    "name": "UGREEN Steam Deck Dock 9-in-1",
+    "niche": "tech",
+    "price": {
+      "amount": 1134.38,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: MX$1,134.38 (antes MX$2,064.87, 45% OFF). Envío gratis, entrega estimada 18–29 dic. Cupón opcional en la ficha: MX$190 off desde MX$1,100 (código MXBF16, vigente hasta 3 dic 19:59 CT) — si aplica, quedaría en MX$944.38 (total no verificado en checkout). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (346 reseñas), +2,000 vendidos. Hub plegable USB-C 9 puertos (HDMI 4K, DisplayPort, RJ45, 100W PD, 10Gbps). Variante 9-in-1; MX$228.47 más que la 6-in-1. Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store (1005006634832058)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005003416182958"
+    },
+    "id": "ugreen-cargador-65w-gan",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c35BzkQh"
+    },
+    "name": "UGREEN Cargador 65W GaN",
+    "niche": "tech",
+    "price": {
+      "amount": 567.89,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: MX$567.89 (antes MX$1,310.15, 57% OFF). Envío gratis, entrega estimada 18–29 dic. Cupón opcional en la ficha: MX$80 off desde MX$400 (código MXBF15, vigente hasta 3 dic 19:59 CT) — si aplica, quedaría en MX$487.89 (total no verificado en checkout). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (2,217 reseñas), +10,000 vendidos. Cargador GaN 65W, 3 puertos (2 USB-C + 1 USB-A), PD 3.0, QC 4.0/3.0, sin cable incluido. Mismo precio para enchufe EU y US. Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store (1005003416182958)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM4837725314"
+    },
+    "id": "ninja-crispi-freidora-aire",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2vMvQVC"
+    },
+    "name": "Ninja Crispi Freidora de Aire 4-en-1",
+    "niche": "tech",
+    "price": {
+      "amount": 3125,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $4,499 MXN, 30% OFF. Vendedor: Ninja, Tienda oficial, Mercado Líder Platinum, 4.9/5 (794 opiniones), +1,000 vendidos, envío gratis (FULL, llega 3 dic). Freidora de vidrio 4-en-1 (3.8 L + 1.4 L). Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Ninja, Tienda oficial (MLM4837725314)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM1649534433"
+    },
+    "id": "amazon-echo-dot-5",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1y4cwLp"
+    },
+    "name": "Amazon Echo Dot 5ª gen con Alexa",
+    "niche": "tech",
+    "price": {
+      "amount": 1079,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Precio de lista $1,570 MXN, 31% OFF. Vendedor: Nuvitu Electronics, Tienda oficial (revendedor autorizado; no existe tienda oficial de Amazon en Mercado Libre), Mercado Líder Platinum, 4.8/5 (197,508 opiniones), +250,000 vendidos, #1 en Asistentes Virtuales, envío gratis (FULL, llega 4 dic). Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Nuvitu Electronics, Tienda oficial (MLM1649534433)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3130495418"
+    },
+    "id": "amazon-echo-pop",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2BKupQy"
+    },
+    "name": "Amazon Echo Pop con Alexa",
+    "niche": "tech",
+    "price": {
+      "amount": 949,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Vendedor: Platinum CDMX, Tienda oficial (revendedor autorizado; no existe tienda oficial de Amazon en Mercado Libre), Mercado Líder Platinum, 4.9/5 (99,812 opiniones), +100,000 vendidos, #2 en Asistentes Virtuales, envío gratis (FULL, llega 3 dic). El precio de $819 de algunas fuentes no existe para el Pop estándar (el más barato es $948–$949). Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Platinum CDMX, Tienda oficial (MLM3130495418)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "mercadolibre-mx": "MLM4686055490"
+    },
+    "id": "amazon-fire-tv-stick-4k-select",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1Hf89Cg"
+    },
+    "name": "Amazon Fire TV Stick 4K Select",
+    "niche": "tech",
+    "price": {
+      "amount": 517,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Vendedor: Coolbox, Tienda oficial, Mercado Líder Platinum, 4.6/5 (7,252 opiniones), +10,000 vendidos, #2 en Media Streaming, envío gratis (llega 8–11 dic, no es FULL). Corre Vega OS 1.0, NO Android/Fire OS: restringe la instalación de apps (sin Play Store ni sideloading). Alternativa FULL en la misma ficha: Electro Shop, Tienda oficial, $599. El Fire TV Stick 4K estándar (Fire OS) cuesta $899–$999 en ML y no se carga. Verificado en vivo 1 dic 2026.",
+      "source": "Mercado Libre MX — Coolbox, Tienda oficial (MLM4686055490)",
+      "source_date": "2026-12-01",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
