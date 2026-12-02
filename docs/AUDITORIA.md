@@ -82,5 +82,8 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   Cassiel los envía cuando esté en su Mac. Revisar antes de aplicar:
   contraste lima sobre oscuro, sparklines con 1 observación, ruta de
   main.js, y que cada bloque esté completo.
+- 1 dic 2026 — Descargados 10/10 archivos v3 a Descargas del Mac
+  (tarea de recuperación; sin modificar el chat, sin aplicar nada).
+  Pendiente: Cassiel los envía cuando esté en su Mac.
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
