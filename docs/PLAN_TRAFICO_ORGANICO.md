@@ -113,6 +113,19 @@ fila por candidato con `name`, `niche`, `store`, `url`,
 a diario; lo que lleva 7 días en `candidate` sin verificar se
 descarta (el precio ya cambió).
 
+### 1.2c Variantes y empatía con el visitante (1 dic 2026, Cassiel)
+
+- **Dos versiones por producto:** la versión más barata y la
+  versión calidad-precio (p. ej., AYN Thor base y Thor Pro/Max).
+  Ambas se verifican y se muestran; el visitante elige según
+  su bolsillo.
+- **Pensar como el visitante:** es gente que tarda mucho tiempo
+  en juntar ese dinero. El trabajo es ayudarles a encontrar un
+  buen precio correctamente — no empujarles el producto más caro.
+- **Rechazado 1 dic 2026:** thermal pads (phase-change) —
+  demasiado específico y de nicho; una persona curiosa no lo
+  va a comprar.
+
 ### 1.3 Meta diaria: 3 productos verificados/día (15/semana)
 
 No "infinitos": el coste real por producto es de **25–35 minutos**:
