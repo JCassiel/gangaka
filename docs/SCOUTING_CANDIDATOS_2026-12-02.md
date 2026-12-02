@@ -4346,3 +4346,229 @@ se verifica y se carga, la ronda 26 necesitará scouting nuevo otra vez.
 > (2 dic, al alza); Bip 6 pista $1,619 corroborada en JoDi (indicio MLA100005472319
 > sin confirmar); Bose Flex II pista $2,599 corroborada en Debate 9 nov; Nest Hub 2
 > pista $1,199 NO corroborada (histórico $1,610–1,939).
+
+## Ronda 26 — scouting nuevo (2 dic 2026)
+
+> **Solo investigación web. Nada verificado en vivo, nada cargado al sitio.**
+> Precios pista = lo que publicó la fuente; la verificación en vivo decide.
+> Esta ronda aporta **29 candidatos NUEVOS** (8 en TOP 8 + 6 en segunda línea +
+> 15 en reservas ronda 27).
+> No toca las 6 reservas de la ronda 26 (Bowie M2s, StormBox 2, PicoGo AR11,
+> Moto G67, Edge 60 Neo, KZ AS10 Pro) ni los EN HOLD (Skullcandy Smokin' Buds
+> 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) — esperan decisión
+> de Cassiel. Sin Amazon (aparcado). Sin thermal pads (demasiado nicho).
+
+### Método y cruce anti-duplicados
+
+- Un investigador, búsquedas web 2 dic 2026 ~11:30–12:00 CST. Cruce anti-duplicados
+  contra rondas 1–25, `data/products.json` (132 productos) y las reservas de las
+  rondas 6–26. Ninguno de los 29 nuevos está cargado; ninguno es un rechazado de
+  rondas 1–25 (incluidos los 21 descartes nuevos de la ronda 25 y los 6 AE
+  rechazados en la verificación de la ronda 23). Los 6 AE de reservas/segunda línea
+  de la ronda 25 ya se verificaron y 3 se cargaron (Nexode 130W, Vention 100W,
+  X5 Lite) — no se re-listan. El pool para verificar en la ronda 26 es: 6 reservas
+  (ronda 25) + 29 nuevos de esta sección.
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren
+  entonces. Los 6 AE de este TOP 8 dependen de él — **verificar los AE HOY (2 dic)
+  o mañana temprano**.
+- **⚠️ ML Cyber Monday fue el 30 nov.** Las pistas ML de esta ronda (Debate,
+  25 nov) pueden estar ya muertas — verificar en la sesión de Cassiel en la Mac C.
+- **⚠️ Composición del TOP 8: 6 AE + 2 ML; handhelds 3, conectividad 2, audio 1,
+  celulares 2.** Más equilibrada que la ronda 25 (7 AE + 1 ML, 5 de gaming): el
+  audio vuelve al TOP 8 con el Retro Cube 2 y los celulares con 2 (S26 base + A27 5G).
+- **⚠️ Lección rondas 21–25: los modelos desaparecen de las tiendas oficiales**
+  (Air7, Air6, Solar 5, Bip 5, Watch 5 Active, RG35XX Plus, Adaman, Pro 3, C211).
+  Por eso esta ronda prioriza modelos con ficha VIVA observada el 2 dic: los 6 AE
+  del TOP 8 traen pista de AliDeals o de ficha AE con crawl del 2 dic 2026; los 2 ML
+  traen pista de Debate del 25 nov (una semana, verificar vigencia).
+- **⚠️ Lección rondas 12–25 AE: las pistas en EUR de España NO corresponden a
+  disponibilidad en México.** Los 6 AE del TOP 8 traen pista en USD (convertida a
+  MXN, sin verificar en ficha). El único EUR de la ronda (HAYLOU Smart Watch 2 Pro,
+  €21.93) va a segunda línea, NUNCA al TOP 8, marcado como alto riesgo.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026).
+  Los precios AE en USD se muestran como observados y su equivalente en MXN va
+  marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.**
+  Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un
+  porcentaje. OJO ronda 13 y 22: en el Faro y en el Wan'er SG II el Tax subió el
+  total POR ENCIMA de la ficha.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el
+  item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla.
+  No se inventa ninguno.
+- **Actualizaciones a notas existentes (no son candidatos nuevos):** el **Anbernic
+  RG DS Plus** (duda ronda 25) ahora tiene pista fresca AliDeals **$113.27 USD**
+  (de $289.32), 231 vendidos, 2 dic — el coordinador puede promoverlo a candidato;
+  el **GameSir T4 Kaleid** (descartado ronda 7, solo mayoreo) ahora tiene pista
+  retail AliDeals **$37.09 USD** (de $46.99), 3,438 vendidos, 2 dic — el descarte
+  era por falta de pista retail; el coordinador puede re-evaluarlo; el **GameSir
+  Pocket Taco** (mencionado sin precio, línea 480) ahora tiene pista **$27.99 USD**
+  (hxcpcgaming, Cyber Monday) — puede promoverse.
+
+## TOP 8 para verificación en vivo (mezcla AliExpress + Mercado Libre)
+
+### Handhelds — AE
+
+#### 1. TRIMUI SMART PRO S (consola retro, 4.96" IPS, A523, sticks Hall, RGB) — $94.82 USD ≈ $1,864 MXN *convertido* (AliExpress)
+- **Precio pista:** **$94.82 USD** (AliDeals, **2 dic 2026**, de $226.01, −58%, 480 vendidos).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?vault=1&cat=Games+%26+accessories · YouTube Critical Hits (Black Friday AE, cupón BLACKAE4) https://www.youtube.com/watch?v=WIzFPFyuuh8
+- **Por qué podría pasar:** **el más fuerte de la ronda.** Pantalla IPS 4.96" (la más grande del catálogo potencial), A523, sticks Hall, RGB, Linux: el escalón grande de TRIMUI por encima del Brick (TOP 8 ronda 25, 3.2"). Abre la línea Smart Pro (ninguna cargada). Precio con −58% sobre ancla inflada, pero el absoluto ($94.82) es el dato que vale.
+- **Verificación pendiente:** TRIMUI (Brand+) Store + variante exacta (**SMART PRO S**, no el Smart Pro base ni el Brick/Pro/Hammer) + reseñas/volumen + envío a México + Tax en checkout.
+
+#### 2. Anbernic RG VITA (consola Android, 5.46" IPS táctil, 5000 mAh) — $122.24 USD ≈ $2,403 MXN *convertido* (AliExpress)
+- **Precio pista:** **$122.24 USD** (AliDeals, **2 dic 2026**, de $381.98, −68%, 633 vendidos).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?vault=1&cat=Games+%26+accessories
+- **Por qué podría pasar:** pantalla táctil 5.46" (la más grande de Anbernic en el pool), Android, 5000 mAh, WiFi 5, streaming: el handheld Android grande que ningún cargado cubre (el RG DS es doble pantalla 4", el CubeXX es Linux 3.95"). Distinto del **RG VITA** de otras marcas (no confundir con PS Vita). El −68% es contra ancla inflada; el absoluto $122.24 es el dato.
+- **Verificación pendiente:** Anbernic Official Store + variante exacta (**RG VITA**, no RG DS/DS Plus ni RG Rotate) + reseñas/volumen + envío a México + Tax en checkout.
+
+#### 3. MIYOO Mini Flip (consola retro plegable, 2.8" IPS, Linux) — $54.04 USD ≈ $1,062 MXN *convertido* (AliExpress)
+- **Precio pista:** **$54.04 USD** (AliDeals, **2 dic 2026**, de $134.58, −59%, 336 vendidos).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?page=2&campaign=super_friday&country=DZ¤cy=USD&cat=Games+%26+accessories
+- **Por qué podría pasar:** **modelo 2026 de Miyoo** (el plegable de la marca, hermano del Mini V4 del TOP 8 ronda 25): 2.8" IPS, Linux abierto (OnionOS), WiFi, hasta PS1, en formato flip que protege la pantalla. Distinto del **Mini V4** (no plegable) y del **Mini Plus** cargado (3.5", pendiente de stock). Precio por debajo del V4 ($37–45) no: es más caro, pero es el formato flip, otro nicho.
+- **Verificación pendiente:** MIYOO Official Store + **stock** (el Mini Plus no tenía stock en la oficial el 1 dic — verificar que el Flip sí lo tenga) + variante exacta (**Mini Flip**, 64G) + reseñas/volumen + envío + Tax en checkout.
+
+### Conectividad — AE
+
+#### 4. Vention 65W Power Bank 20000mAh (cable USB-C integrado, PD, laptop) — $36.60 USD ≈ $720 MXN *convertido* (AliExpress)
+- **Precio pista:** **$36.60 USD** (AliDeals, **2 dic 2026**, de $81.34, −55%, **7,774 vendidos**).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?page=26&campaign=bestsellers&country=DZ¤cy=USD
+- **Por qué podría pasar:** **el mayor volumen de la ronda.** 65W con cable USB-C integrado para laptop, 20000 mAh, por $720 MXN: el escalón de 65W por debajo del Vention 100W cargado en la ronda 25 ($893.64) y por encima del Baseus 22.5W. Vention ya tiene tienda oficial confirmada (Flagship Store, 98.5%) y el 100W pasó verificación el 2 dic.
+- **Verificación pendiente:** VEnTIOn Flagship Store + variante exacta (**65W 20000mAh con cable integrado**, no el 100W FKCH0 cargado ni el 10000mAh 22.5W) + reseñas/volumen + envío + Tax en checkout.
+
+#### 5. Baseus 100W 20000mAh Power Bank (cable USB-C retráctil, laptop) — $68.24 USD ≈ $1,342 MXN *convertido* (AliExpress)
+- **Precio pista:** **$68.24 USD** (AliDeals, **2 dic 2026**, de $149.98, −54%, 1,740 vendidos).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?vault=1&cat=Mobile+phone+accessories
+- **Por qué podría pasar:** 100W, 20000 mAh, **cable USB-C retráctil integrado** (no hay que llevar cable): el power bank de laptop con cable que no se pierde. Distinto del **Vention 100W** cargado (cable fijo, no retráctil) y del **PicoGo AR11** (45W, reserva ronda 26). El −54% es contra ancla inflada; el absoluto $68.24 es el dato.
+- **Verificación pendiente:** BASEUS Official Store (o BASEUS Overseas Flagship Store) + variante exacta (**100W 20000mAh retráctil**, no el 45W PicoGo ni el Adaman 22.5W) + reseñas/volumen + envío + Tax en checkout.
+
+### Audio — AE
+
+#### 6. 8BitDo Retro Cube 2 Speaker (bocina BT portátil, sonido estéreo, dock de carga) — $40.49 USD ≈ $796 MXN *convertido* (AliExpress)
+- **Precio pista:** **$40.49 USD** (AliDeals, **2 dic 2026**, de $49.99, −19%, 1,372 vendidos).
+- **Fuente:** AliDeals https://alideals.hamiz.net/11-11-sale?page=2&campaign=super_friday&country=DZ¤cy=USD&cat=Games+%26+accessories
+- **Por qué podría pasar:** **abre el audio de 8BitDo en el sitio** (la marca solo está en mandos). Bocina BT 5.3 con sonido estéreo, dock de carga inalámbrica incluido, diseño retro que combina con los mandos 8BitDo: la bocina de escritorio para quien ya tiene el mando. Por debajo de la Boom Go 3i cargada y de la Flip 7.
+- **Verificación pendiente:** 8BitDo Official Store + variante exacta (**Retro Cube 2**, no la Cube 1) + reseñas/volumen + envío + Tax en checkout.
+
+### Celulares — ML
+
+#### 7. Samsung Galaxy S26 256GB (gama alta, 12 GB RAM) — $16,579 MXN (Mercado Libre)
+- **Precio pista:** **$16,579 MXN** (de $22,499, −26%), envío Full, 12 MSI.
+- **Fuente:** Debate, **25 nov 2026** (Black Friday). https://www.debate.com.mx/tecnologia/samsung-galaxy-s26-de-256-gb-con-15-msi-en-mercado-libre-al-estilo-black-friday-20261125-0129.html
+- **Por qué podría pasar:** el **S26 base** (no FE ni Ultra, ambos cargados): gama alta 2026 con 256 GB por $16,579, por debajo del S26 FE cargado ($14,159, pero ese es FE) y muy por debajo del Ultra ($22,999+). La categoría celulares ya está abierta y el S26 base cubre el hueco entre el FE y el Ultra.
+- **Verificación pendiente (sesión ML de Cassiel):** vendedor oficial Samsung + MLA exacto + envío Full + confirmar que es el **S26 base 256 GB** (no FE ni Ultra) + vigencia (pista del 25 nov, hace 7 días).
+
+#### 8. Samsung Galaxy A27 5G 128GB (gama media, 5G) — $4,435 MXN (Mercado Libre)
+- **Precio pista:** **$4,435 MXN** (de $8,499, −47%), 15 MSI.
+- **Fuente:** Debate, **25 nov 2026**. https://www.debate.com.mx/7-celulares-xiaomi-motorola-samsung-y-cubot-en-oferta-por-menos-de-5000-pesos-en-mercado-libre-t202611250076.html
+- **Por qué podría pasar:** **el mayor descuento del lote ML (−47%).** Gama media 5G con 128 GB por $4,435: el Samsung barato con 5G, por debajo del A37 5G ($7,232, Amazon) y del Edge 70. Distinto del **Galaxy A37 5G** (otro modelo, más caro) y del **A17** (duda, tienda sin confirmar).
+- **Verificación pendiente (sesión ML de Cassiel):** vendedor oficial Samsung + MLA exacto + envío Full + confirmar que es el **A27 5G 128 GB** (no A37 ni A17) + vigencia (pista del 25 nov, hace 7 días).
+
+## Segunda línea (6)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Anbernic RG Rotate (handheld Android, 3.5" IPS, T618, 3+32 GB) | **$82.59 USD ≈ $1,624 MXN** *convertido* | AliExpress | AliDeals, **2 dic 2026** https://alideals.hamiz.net/11-11-sale?vault=1&cat=Games+%26+accessories | 182 vendidos, 5★ — volumen bajo. Android con T618, WiFi 5/BT, streaming: el Android barato por debajo del RG VITA (TOP 8 #2). Distinto del VITA (5.46") y del DS (doble pantalla) |
+| S2 | GameSir X5s (mando móvil inalámbrico, BT/2.4G, Hall effect, Switch 2) | **$31.45–32.89 USD ≈ $618–647 MXN** *convertido* | AliExpress | Ficha AE, crawl **2 dic 2026** | **1K+ vendidos, 4.9★.** El inalámbrico por encima del X5 Lite cargado ($486.87, USB-C): BT + 2.4G, Switch 2/PC/iOS/Android, app. Distinto del X5 Lite (cableado) y de la edición Hatsune Miku ($86.16, no es esa) |
+| S3 | UGREEN Nexode 67W 20000mAh (PB550, cable USB-C integrado, laptop) | **$54.22 USD ≈ $1,066 MXN** *convertido* (de $148.55, −63%) | AliExpress | AliDeals, **2 dic 2026** https://alideals.hamiz.net/11-11-sale?vault=1&cat=Mobile+phone+accessories | 1,988 vendidos. 67W por cable integrado + USB-C + USB-A, display digital: el escalón 67W entre el Vention 65W (TOP 8 #4) y el Nexode 130W cargado. Distinto del Nexode 65W CD244 cargado (cargador de pared, no power bank) |
+| S4 | Vention 140W GaN Charger (pantalla inteligente, laptop) | **$48.39 USD ≈ $951 MXN** *convertido* (de $87.98, −45%) | AliExpress | AliDeals, **2 dic 2026** https://alideals.hamiz.net/11-11-sale?page=2&campaign=bestsellers&country=DZ¤cy=USD&vault=1&cat=Mobile+phone+accessories | 1,436 vendidos. 140W GaN con display: el cargador de pared potente de Vention, par del Vention 100W cargado. Distinto del Vention 65W (TOP 8 #4, power bank) |
+| S5 | Baseus 140W GaN Charger (PD, laptop) | **$36.03 USD ≈ $708 MXN** *convertido* (de $99.98, −64%) | AliExpress | AliDeals, **2 dic 2026** https://alideals.hamiz.net/11-11-sale?page=2&campaign=bestsellers&country=DZ¤cy=USD&vault=1&cat=Mobile+phone+accessories | **6,786 vendidos.** 140W por $708: el GaN barato de Baseus. Distinto del Baseus 100W (TOP 8 ronda 24, cargado) y del UGREEN 200W cargado |
+| S6 | HAYLOU Smart Watch 2 Pro (1.85" IPS, IP68, metal, SpO2) | **€21.93 ≈ $454 MXN** *convertido* ($24.57 USD ≈ $483 MXN *convertido*) | AliExpress | unite4buy https://unite4buy.com/HAYLOU-Smart-Watch-2-Pro-buy/ | **⚠️ Pista en EUR (tracker): alto riesgo, NO va al TOP 8 por regla.** Haylou Official Store. Distinto del RS5 (TOP 8 ronda 24) y del Watch 2 (otra generación). Si el vivo MX confirma ~$25 USD en la oficial, es candidato principal |
+
+## Reservas ronda 27 (sin verificar — se mantienen para la ronda 27)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| Baseus 10000mAh Magnetic Power Bank PD 27W (magnético, iPhone) | $38.91 USD ≈ $765 MXN | AliDeals, 2 dic 2026 — 7,529 vendidos. Distinto del PicoGo AM61 magnético (45W, TOP 8 ronda 25): este es 27W PD, otro SKU |
+| Baseus 3-in-1 Magnetic Wireless Charger Qi2.2 25W (iPhone + Watch + AirPods) | $37.84 USD ≈ $744 MXN | AliDeals, 2 dic 2026 — 2,694 vendidos. Cargador 3 en 1 magnético: el de mesita de noche |
+| Baseus BH1 NC (over-ear, ANC 45dB, LDAC, 80 h) | $31.53 USD ≈ $620 MXN | AliDeals, 2 dic 2026 — 2,210 vendidos. Distinto del Bowie MH1/H1i cargados (otros modelos Baseus) |
+| SoundPEATS POP Clip2 (open-ear clip, BT 6.0, LDAC, 500+ vendidos) | $37.81 USD ≈ $743 MXN | Ficha AE, crawl 2 dic 2026 — 4.8★. El open-ear de pinza por encima del Arc (161 vendidos) |
+| SoundPEATS Arc (open-ear clip, 12 mm, 48 h, VGP2026) | $20.52 USD ≈ $403 MXN | Ficha AE, crawl 2 dic 2026 — solo 161 vendidos (débil). El open-ear barato |
+| Baseus Inspire XC1 Sound by Bose (ear clip, BT 6.1, 4 mics) | $139.24 USD ≈ $2,737 MXN | Ficha AE, crawl 2 dic 2026 — 4,000+ vendidos, 4.8★. Caro ($2,737): el premium con sonido Bose |
+| Baseus 100W Car Charger (PD QC, cable retráctil, 4 puertos) | $18.01 USD ≈ $354 MXN | AliDeals, 2 dic 2026 — 3,578 vendidos. Distinto del cargador de coche 160W cargado (otro modelo) |
+| Xiaomi POCO C85 256GB | $3,332 MXN (de $4,999, −33%) | Debate, 25 nov 2026 (ML) — verificar vendedor oficial Xiaomi + vigencia |
+| Xiaomi Redmi 15C 256GB | $3,735 MXN (de $5,610, −33%) | Debate, 25 nov 2026 (ML) — verificar vendedor oficial Xiaomi + vigencia |
+| Motorola Moto G57 Power 128GB | $3,114 MXN (de $4,562, −31%) | Debate, 25 nov 2026 (ML) — verificar vendedor oficial Motorola + vigencia |
+| Xiaomi POCO C81 Pro 64GB | $2,230 MXN (de $2,599, −14%) | Debate, 25 nov 2026 (ML) — verificar vendedor oficial Xiaomi + vigencia |
+| Honor X5c Plus 256GB | $2,381 MXN (de $4,973, −52%) | Debate, 25 nov 2026 (ML) — verificar vendedor oficial Honor + vigencia |
+| Honor Play 10 | $1,722 MXN (mínimo 30 días, −9%) | Radar de Productos, 2 dic 2026 (ML) https://radardeproductos.com.mx/celulares/cyber-monday — verificar vendedor oficial Honor + vigencia |
+| Cubot P90 256GB | $3,137.60 MXN (de $4,185.22, −25%) | Debate, 25 nov 2026 (ML) — verificar que Cubot tenga tienda oficial en ML + vigencia |
+| Bywell CA020 (caminadora eléctrica plegable, 2 HP, 10 km/h, 120 kg) | $2,219 MXN (de $2,994, −25%) | El Imparcial, **15 jul 2026** (ML) — **pista vieja (140 días)**; verificar vigencia + vendedor oficial Bywell (la tienda existe: el banco Bywell está cargado) |
+
+## Revisados y se mantienen fuera (sin cambio de conteo, salvo los 2 nuevos descartes)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Caminadora LUMO 2 en 1 plegable (1 HP, 10 km/h, 100 kg) | $2,370–2,890 MXN (Debate abr 2026 / merca20 ene 2026) | **NUEVO DESCARTE (+1):** pistas de 8–11 meses, sin observación reciente; sin evidencia de tienda oficial LUMO en ML. Descartados 288 → **289** |
+| R36S / R36 Ultra (handhelds retro genéricos, 3.5"–4") | ~$40.65 USD (AliDeals, 2 dic 2026) | **NUEVO DESCARTE (+1):** sin marca oficial — genéricos de traders; no hay tienda oficial que verificar (patrón R36S, ronda 20). Descartados 289 → **290** |
+
+## Dudas (no se pudo verificar por fuente; no van a candidatos)
+
+| Producto | Pista | Duda |
+|----------|-------|------|
+| Samsung Galaxy A17 (128 GB) | $3,299 MXN (de $4,499) (Expansión, 27 nov 2026) https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026 | La fuente no nombra tienda (¿ML? ¿Samsung? ¿otra?). Sin vendedor confirmado no va a candidatos; verificar en la sesión ML si la ficha es de la tienda oficial Samsung |
+| SoundPEATS Air6 Pro (TWS, ANC 58dB, BT 6.0, LDAC, Snapdragon Sound, 52 h) | $83.48 USD ≈ $1,641 MXN (ficha AE, crawl 2 dic 2026) | Solo 57 vendidos para un TWS de $83 — volumen muy bajo; el H3 ya está cargado ($1,421.40) y el Air5 Pro+ es duda de la ronda 6. Verificar volumen real en ficha antes de considerar |
+
+## Qué falta verificar en vivo — Ronda 26 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday
+   termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 6 AE de este TOP 8
+   dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. Las pistas ML
+   (Debate, 25 nov) pueden estar ya muertas (el Cyber Monday de ML fue el 30 nov).
+   **Los 2 ML se verifican en la sesión de Cassiel en la Mac C.**
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial
+   de la marca (AE: TRIMUI Brand+ Store; Anbernic Official Store; MIYOO Official
+   Store; VEnTIOn Flagship Store; BASEUS Official Store; 8BitDo Official Store. ML:
+   Samsung Official Store). **Los puntos decisivos de esta ronda son el SMART PRO S**
+   (¿la ficha es de la tienda TRIMUI Brand+ o de un trader?) **y el RG VITA** (¿la
+   ficha es del Anbernic Official Store?) **y el Mini Flip** (¿hay stock en la tienda
+   oficial MIYOO?) **y el S26 base** (¿es el S26 base 256 GB y no el FE/Ultra?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen —
+   verificar el total de checkout de cada AE y publicar el rango ficha → checkout
+   verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13)
+   y en el Wan'er SG II (ronda 22) el Tax subió el total POR ENCIMA de la ficha.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al
+   abrirla. No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** SMART PRO S vs Smart Pro base vs Brick /
+   Brick Pro / Brick Hammer; RG VITA vs RG DS / DS Plus vs RG Rotate vs RG CubeXX
+   cargado; Mini Flip vs Mini V4 (TOP 8 ronda 25) vs Mini Plus cargado; Vention 65W
+   vs Vention 100W cargado (FKCH0) vs Vention 140W GaN (S4); Baseus 100W retráctil
+   vs Vention 100W vs PicoGo AR11 (reserva ronda 26) vs Adaman 22.5W; Retro Cube 2
+   vs Retro Cube 1 vs Boom Go 3i cargada; S26 base vs S26 FE cargado vs S26 Ultra
+   cargado; A27 5G vs A37 5G vs A17 (duda); X5s vs X5 Lite cargado; Nexode 67W PB550
+   vs Nexode 65W CD244 cargado (pared) vs Nexode 130W cargado; Vention 140W GaN vs
+   Baseus 140W GaN (S5); Smart Watch 2 Pro vs RS5 (TOP 8 ronda 24) vs Watch 2.
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga
+   siendo bueno (ojo ML: confirmar envío Full en los 2).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y
+   verificar que abre la publicación correcta. **OJO: si SiteStripe dice no elegible,
+   NO se carga aunque la ficha pase (patrón Air5 Pro, ronda 20).**
+8. **Ojo con los precios viejos:** Bywell CA020 (15 jul 2026, 140 días); S26 base /
+   A27 5G / POCO C85 / Redmi 15C / G57 Power / C81 Pro / X5c Plus / Cubot P90
+   (25 nov 2026, hace 7 días); Honor Play 10 (2 dic, fresco); Smart Watch 2 Pro
+   (unite4buy, sin fecha — el precio €21.93 viene de un tracker con rango
+   14 dic 2023 – 2 dic 2026, verificar vigencia). Y ojo con las discrepancias:
+   X5s $31.45 (ficha AE, 1K+ vendidos) vs $32.89 (otra ficha AE, 217 vendidos) vs
+   $29.69–37.29 (accio, B2B); UGREEN 67W $54.22 (AliDeals) vs $25.10–25.30 (accio,
+   B2B — no usar) vs $54.99 (Best Buy US, no es AE).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot
+   aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e,
+   E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8
+   ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los
+   **celulares**? Ya abiertos (S26 FE/Ultra cargados; S26 base + A27 5G en este TOP 8);
+   (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en
+   reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa
+   QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las
+   **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML);
+   (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas
+   nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese
+   día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1
+   mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato
+   de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no
+   oficial) — decisión pendiente de Cassiel; (j) **el pool sigue vivo pero delgado**
+   — quedan 6 reservas (ronda 25) + 29 nuevos de esta ronda, así que la ronda 27
+   probablemente necesitará scouting nuevo otra vez.
+10. **Total acumulado:** 446 (rondas 1–25) + 29 nuevos (ronda 26: 8 en TOP 8 + 6 en
+    segunda línea + 15 en reservas ronda 27) = **475 candidatos scoutados**;
+    descartados acumulados: 288 + 2 nuevos = **290**. ML sin verificar: **8** (Bose
+    Flex II + 4 dudas bloqueadas + 3 nuevos: Edge 70, G67, Edge 60 Neo) + 2 nuevos
+    de esta ronda (S26 base, A27 5G) + 7 en reservas ronda 27 (POCO C85, Redmi 15C,
+    G57 Power, C81 Pro, X5c Plus, Play 10, Cubot P90) + 1 duda (A17).
