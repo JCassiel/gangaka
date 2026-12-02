@@ -2349,5 +2349,117 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005013312082687"
+    },
+    "id": "8bitdo-ultimate-3c-plus",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c34AE8Vf"
+    },
+    "name": "8BitDo Ultimate 3C+",
+    "niche": "tech",
+    "price": {
+      "amount": 673.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "8Bitdo Official Store, 99.2% positivas, 151.9K seguidores. 4.9/5 (220 reseñas), 900+ vendidos. Lista MX$802.26. Mando inalámbrico para PC y Android, joystick TMR de doble anillo de fuerza (OJO: el anuncio dice TMR, no Hall effect como decía la pista; la pista de ~MX$356 tampoco correspondía). Color Stealth Black. Envío gratis (12–23 dic). Checkout verificado MX$515.61 (PJ1B7FVZ044J −MX$118 + Perks −MX$20 + Coins −MX$20.29, sin Tax; sin monedas MX$535.90); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 8Bitdo Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 515.61,
+      "checkout_max": 673.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005012646252123"
+    },
+    "id": "baseus-bowie-h1i",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3ybzq5f"
+    },
+    "name": "Baseus Bowie H1i",
+    "niche": "tech",
+    "price": {
+      "amount": 445.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "BASEUS Overseas Flagship Store (tienda insignia de la marca, 97.4% positivas). 4.9/5 (13 reseñas — pocas, pero 500+ vendidos). Lista MX$1,125.08. Audífonos over-ear BT 5.3 con ANC. Color negro. Envío gratis desde México (4–11 dic; OJO: el envío gratis solo aparece con destino Cuernavaca fijado). Checkout verificado MX$435.90 (MXBF15 −MX$80 + Perks −MX$20 + Tax MX$90.00 por envío desde México); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — BASEUS Overseas Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 435.9,
+      "checkout_max": 445.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005002283440143"
+    },
+    "id": "ugreen-wifi-6-ax900",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3UNbbE5"
+    },
+    "name": "UGREEN Adaptador WiFi 6 AX900",
+    "niche": "tech",
+    "price": {
+      "amount": 223.98,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.8/5 (248 reseñas), +1,000 vendidos. Lista MX$413.62. Adaptador USB WiFi 6, variante verificada AX900 WiFi6 (el título mezcla AX900/AX1800/AC1300 — elegir AX900 WiFi6). Envío gratis (19–30 dic). Checkout verificado MX$223.98 (sin cupón, Perks ni monedas: ningún umbral MXBF alcanzado; sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 223.98,
+      "checkout_max": 223.98
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007637121104"
+    },
+    "id": "ugreen-microfono-usb-rgb",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c377In4p"
+    },
+    "name": "UGREEN Micrófono USB con RGB",
+    "niche": "tech",
+    "price": {
+      "amount": 798.71,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (15 reseñas — pocas, 93 vendidos). Lista MX$1,477.49. Micrófono USB condensador, 7 modos RGB, monitoreo en tiempo real. Variante USB Microphone. Envío gratis (19–30 dic). Checkout verificado MX$680.71 (PJ1B7FVZ044J −MX$118, sin Perks ni Coins ni Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 680.71,
+      "checkout_max": 798.71
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

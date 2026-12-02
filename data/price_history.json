@@ -686,5 +686,37 @@
     "product_id": "ugreen-200w-gan",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 673.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "8bitdo-ultimate-3c-plus",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 445.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "baseus-bowie-h1i",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 223.98,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-wifi-6-ax900",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 798.71,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-microfono-usb-rgb",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
