@@ -160,8 +160,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 11
-    assert len(verified) == 10
+    assert len(products) == 18
+    assert len(verified) == 17
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -178,6 +178,13 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
     assert by_id["nintendo-switch-2"]["price"]["amount"] == 10999
     assert by_id["ayn-thor-base"]["price"]["amount"] == 7372.9
+    assert by_id["ugreen-steam-deck-dock-6-en-1"]["price"]["amount"] == 905.91
+    assert by_id["ugreen-steam-deck-dock-9-en-1"]["price"]["amount"] == 1134.38
+    assert by_id["ugreen-cargador-65w-gan"]["price"]["amount"] == 567.89
+    assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3125
+    assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 1079
+    assert by_id["amazon-echo-pop"]["price"]["amount"] == 949
+    assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
 
 
 def test_links_de_referido_verificados():
@@ -205,6 +212,18 @@ def test_links_de_referido_verificados():
     # (un solo link sirve a las dos variantes Thor; comisión estimada 7%).
     assert by_id["ayn-thor-base"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3cUz5xX"
     assert by_id["ayn-thor-max"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3cUz5xX"
+    # Links UGREEN del banner SiteStripe, verificados en vivo 1 dic 2026
+    # (un solo link sirve a las dos variantes del dock; comisiones
+    # estimadas 3.0% dock y 9.0% cargador).
+    assert by_id["ugreen-steam-deck-dock-6-en-1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3eS3r9b"
+    assert by_id["ugreen-steam-deck-dock-9-en-1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3eS3r9b"
+    assert by_id["ugreen-cargador-65w-gan"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c35BzkQh"
+    # Links ML de la verificación 1 dic 2026 (cada meli.la abre el perfil
+    # y luego la publicación; comisión 9% en los cuatro).
+    assert by_id["ninja-crispi-freidora-aire"]["links"]["mercadolibre-mx"] == "https://meli.la/2vMvQVC"
+    assert by_id["amazon-echo-dot-5"]["links"]["mercadolibre-mx"] == "https://meli.la/1y4cwLp"
+    assert by_id["amazon-echo-pop"]["links"]["mercadolibre-mx"] == "https://meli.la/2BKupQy"
+    assert by_id["amazon-fire-tv-stick-4k-select"]["links"]["mercadolibre-mx"] == "https://meli.la/1Hf89Cg"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -216,6 +235,13 @@ def test_links_de_referido_verificados():
                 ("huawei-freeclip-2", "mercadolibre-mx"),
                 ("ayn-thor-base", "aliexpress"),
                 ("ayn-thor-max", "aliexpress"),
+                ("ugreen-steam-deck-dock-6-en-1", "aliexpress"),
+                ("ugreen-steam-deck-dock-9-en-1", "aliexpress"),
+                ("ugreen-cargador-65w-gan", "aliexpress"),
+                ("ninja-crispi-freidora-aire", "mercadolibre-mx"),
+                ("amazon-echo-dot-5", "mercadolibre-mx"),
+                ("amazon-echo-pop", "mercadolibre-mx"),
+                ("amazon-fire-tv-stick-4k-select", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -232,7 +258,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 10
+    assert len(history) == 17
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -305,11 +331,13 @@ def test_check_no_escribe_y_pasa():
 def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    # 5 productos con link de ML verificado + 2 Thor con link de AliExpress.
-    # 10 páginas base + /blog/ (índice; los 4 posts son borradores).
-    assert summary["pages"] == 11
-    assert summary["products"] == 7
-    assert summary["verified"] == 7
+    # 5 productos con link de ML verificado + 2 Thor + 3 UGREEN con link
+    # de AliExpress + 4 ML (Ninja, Echo Dot, Echo Pop, Fire TV Select).
+    # 10 páginas base + /blog/ (índice; los 4 posts son borradores)
+    # + 7 fichas nuevas.
+    assert summary["pages"] == 18
+    assert summary["products"] == 14
+    assert summary["verified"] == 14
     assert summary["pending"] == 0
     assert summary["posts"] == 0
     assert summary["drafts"] == 4
@@ -319,16 +347,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 7
+    assert len(product_pages) == 14
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 11
+    assert sitemap.count("<url>") == 18
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "7 con precio verificado" in home
+    assert "14 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
@@ -344,8 +372,8 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    # Destacado: Thor Base, primero por nombre entre los 7 en su mínimo (ratio 1.0).
+    # Destacado: Thor Base, primero por nombre entre los 14 en su mínimo (ratio 1.0).
     assert "/producto/ayn-thor-base/" in home
     assert "AYN Thor Base" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 7
+    assert home.count("sparkline sparkline--card") == 14

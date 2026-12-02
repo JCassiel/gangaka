@@ -107,7 +107,7 @@ def test_validate_products_rango_checkout():
 def test_borradores_no_se_generan(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 11
+    assert summary["pages"] == 18
     assert summary["posts"] == 0
     assert summary["drafts"] == 4
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
@@ -142,11 +142,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 15  # 11 base + 4 posts
+    assert summary["pages"] == 22  # 18 base + 4 posts
     assert summary["posts"] == 4
     assert summary["drafts"] == 0
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 15
+    assert sitemap.count("<url>") == 22
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
