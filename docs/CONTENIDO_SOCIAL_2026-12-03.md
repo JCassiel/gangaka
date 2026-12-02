@@ -1880,6 +1880,204 @@ final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A41. UGREEN 13-in-1 Hub Triple Monitor — dom 17 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,406.90,
+lista MX$2,344.83, 40% OFF; checkout verificado MX$1,166.72
+(descuento del vendedor −MX$40.18 + cupón de AliExpress −MX$200,
+sin Tax). Vendedor: Ugreen Official Store. 4.8/5 (117 reseñas
+verificadas), 800+ vendidos. Variante verificada: 13-in-1 2HDMI 1DP
+(4K, 2xHDMI + 1xDP, 10Gbps, PD100W, SD/TF, RJ45). Envío gratis
+(18–29 dic). Ojo: la pista de ~MX$615 era de UGREEN Direct Store,
+que NO es la tienda oficial. Link de referido:
+https://s.click.aliexpress.com/e/_mL4Mbej
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; los cupones vencieron. Esta pieza va el
+17 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Tres monitores en 4K con un solo cable USB-C.
+>
+> El UGREEN 13-in-1 Hub Triple Monitor está en MX$1,406.90 en ficha (40% OFF sobre MX$2,344.83), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$1,166.72 con descuento del vendedor y cupón. Dos HDMI y una DisplayPort en 4K, 10 Gbps, carga PD de 100 W, red y tarjetas.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y no te confundas con la pista de $615: esa era de una tienda que no es la oficial.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Cuántos monitores tiene tu escritorio?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #USBCHub #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Hub 13-en-1 Triple Monitor: MX$1,406.90 en ficha, MX$1,166.72 en checkout verificado (40% OFF). 4K, 3 monitores, PD100W. https://s.click.aliexpress.com/e/_mL4Mbej
+
+**Facebook (texto exacto propuesto):**
+
+> Un hub 13-en-1 para tres monitores en 4K por menos de $1,200 en checkout verificado: UGREEN 13-in-1 Hub Triple Monitor en MX$1,406.90 (40% OFF sobre MX$2,344.83). Vendedor: Ugreen Official Store, 4.8/5 con 117 reseñas verificadas, 800+ vendidos. En checkout verificado queda en MX$1,166.72 (descuento del vendedor + cupón de AliExpress, sin Tax). Variante verificada: 13-in-1 2HDMI 1DP (4K, 2xHDMI + 1xDP, 10Gbps, PD100W, SD/TF, RJ45). Envío gratis (18–29 dic).
+>
+> Ojo: la pista de ~MX$615 era de UGREEN Direct Store, que no es la tienda oficial.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y los cupones vencieron: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mL4Mbej
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** estación de trabajo con laptop y dos monitores externos en un escritorio ordenado.
+
+---
+
+### A42. SoundPEATS Clip1 — lun 18 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$897.94,
+lista MX$2,432.68, 63% OFF; checkout verificado MX$641.53
+(cupón de tienda DILIMCLIP6 −MX$120.53 + Coins −MX$17.88 +
+cupón de AliExpress −MX$118, sin Tax). Vendedor: SoundPEATS
+Official Store. 4.6/5 (73 reseñas verificadas), 182 vendidos.
+Audífonos open-ear tipo clip, Bluetooth 5.4, Dolby Audio, LDAC,
+Hi-Res. Color negro. Envío gratis (13–22 dic).
+Link de referido: https://s.click.aliexpress.com/e/_mLb1u8T
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón DILIMCLIP6 venció. Esta pieza va
+el 18 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Música sin taparte el oído por menos de $650 en checkout verificado.
+>
+> El SoundPEATS Clip1 está en MX$897.94 en ficha (63% OFF sobre MX$2,432.68), en la tienda oficial de SoundPEATS en AliExpress. En checkout verificado queda en MX$641.53 con cupón de tienda, monedas y cupón. Open-ear tipo clip, Bluetooth 5.4, Dolby Audio y LDAC.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Audífonos dentro del oído o tipo clip?
+
+**Hashtags IG:** #Gangaka #OfertasTech #SoundPEATS #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> SoundPEATS Clip1: MX$897.94 en ficha, MX$641.53 en checkout verificado (63% OFF). Open-ear, Dolby, LDAC. https://s.click.aliexpress.com/e/_mLb1u8T
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos open-ear tipo clip por menos de $650 en checkout verificado: SoundPEATS Clip1 en MX$897.94 (63% OFF sobre MX$2,432.68). Vendedor: SoundPEATS Official Store, 4.6/5 con 73 reseñas verificadas, 182 vendidos. En checkout verificado queda en MX$641.53 (cupón de tienda DILIMCLIP6 + Coins + cupón de AliExpress, sin Tax). Bluetooth 5.4, Dolby Audio, LDAC y Hi-Res. Color negro. Envío gratis (13–22 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mLb1u8T
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona caminando por la calle con audífonos tipo clip, de día.
+
+---
+
+### A43. UGREEN Max5c — mar 19 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$701.90,
+lista MX$1,210.17, 42% OFF; checkout verificado MX$527.45
+(cupón de tienda 8876CU −MX$56.45 + cupón de AliExpress −MX$118,
+sin Tax). Vendedor: Ugreen Official Store, 98.6% positivas.
+4.9/5 (1,140 reseñas verificadas), +5,000 vendidos. Audífonos
+over-ear, ANC 43 dB, LDAC, Hi-Res, 75 h, audio espacial. Color
+azul (predeterminado). Envío gratis (18–29 dic).
+Link de referido: https://s.click.aliexpress.com/e/_mNYWTMn
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón 8876CU venció. Esta pieza va el
+19 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Cancelación de ruido y 75 horas de batería por menos de $530 en checkout verificado.
+>
+> El UGREEN Max5c está en MX$701.90 en ficha (42% OFF sobre MX$1,210.17), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$527.45 con cupón de tienda y cupón. ANC de 43 dB, LDAC, Hi-Res y 75 horas por carga.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Over-ear o in-ear para trabajar?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Max5c: MX$701.90 en ficha, MX$527.45 en checkout verificado (42% OFF). ANC 43dB, LDAC, 75 h. https://s.click.aliexpress.com/e/_mNYWTMn
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos over-ear con ANC por menos de $530 en checkout verificado: UGREEN Max5c en MX$701.90 (42% OFF sobre MX$1,210.17). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 con 1,140 reseñas verificadas, +5,000 vendidos. En checkout verificado queda en MX$527.45 (cupón de tienda 8876CU + cupón de AliExpress, sin Tax). ANC de 43 dB, LDAC, Hi-Res, 75 horas y audio espacial. Color azul. Envío gratis (18–29 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mNYWTMn
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona con audífonos over-ear trabajando en una laptop con café en un escritorio.
+
+---
+
+### A44. realme Buds Air8 — mié 20 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,245.90,
+lista MX$2,249.13, 45% OFF; checkout verificado MX$1,409.65
+(cupón de AliExpress −MX$190 + Tax MX$353.75; el Tax sube el
+total por encima de la ficha). Vendedor: realme Official Store.
+4.9/5 (51 reseñas verificadas), 800+ vendidos. Audífonos TWS,
+cancelación 55 dB, drivers duales 11+6 mm, hasta 58 h, IP55,
+Bluetooth 5.4. Color Master Grey (predeterminado). Envío gratis
+(12–21 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mOmpsl5
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón de AliExpress venció. Esta pieza
+va el 20 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Cancelación de 55 dB y 58 horas por menos de $1,500 en checkout verificado.
+>
+> El realme Buds Air8 está en MX$1,245.90 en ficha (45% OFF sobre MX$2,249.13), en la tienda oficial de realme en AliExpress. En checkout verificado queda en MX$1,409.65 con cupón de AliExpress. Ojo: el total sube por el Tax de MX$353.75, que en este checkout sí apareció. Cancelación de 55 dB, drivers duales y hasta 58 horas.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿ANC fuerte o batería larga: qué pesa más para ti?
+
+**Hashtags IG:** #Gangaka #OfertasTech #realme #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> realme Buds Air8: MX$1,245.90 en ficha, MX$1,409.65 en checkout (45% OFF, Tax aparte). ANC 55dB, 58 h. https://s.click.aliexpress.com/e/_mOmpsl5
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos TWS con ANC de 55 dB por menos de $1,500 en checkout verificado: realme Buds Air8 en MX$1,245.90 (45% OFF sobre MX$2,249.13). Vendedor: realme Official Store, 4.9/5 con 51 reseñas verificadas, 800+ vendidos. En checkout verificado queda en MX$1,409.65 (cupón de AliExpress −MX$190 + Tax MX$353.75). Cancelación de 55 dB, drivers duales de 11+6 mm, hasta 58 horas, IP55 y Bluetooth 5.4. Color Master Grey. Envío gratis (12–21 dic).
+>
+> Ojo con el Tax: en este checkout sí apareció línea de impuestos (MX$353.75) y deja el total por encima de la ficha.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mOmpsl5
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos TWS negros junto a su estuche de carga sobre un escritorio.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1897,11 +2095,12 @@ final en AliExpress varía por cuenta y cupones.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
       para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
       3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
-      para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39
-      y 16 ene para A40).
+      para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39,
+      16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
+      A43 y 20 ene para A44).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A40,
+      con un máximo de una por día; si prefiere otras fechas para A9–A44,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
