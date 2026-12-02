@@ -620,6 +620,16 @@ h3 {
   display: none;
 }
 
+/* --- Productos relacionados en la ficha (P1-14) --- */
+
+.related-products {
+  margin-top: var(--sp-5);
+}
+
+.related-products h2 {
+  margin-bottom: var(--sp-3);
+}
+
 .product-card {
   position: relative;
   display: flex;

@@ -1480,6 +1480,37 @@ def product_card(product: dict, rates: dict, history: list) -> str:
     return render_template(tpl, ctx)
 
 
+def related_products_html(product: dict, publishable: list, rates: dict,
+                          history: list, limit: int = 4) -> str:
+    """Productos relacionados en la ficha (P1-14): misma categoría, luego
+    mismo nicho, luego el resto; siempre publicables y sin el propio
+    producto. Reutiliza product_card (misma tarjeta que el catálogo)."""
+    out: list[dict] = []
+    seen = {product["id"]}
+
+    def add(pool: list) -> None:
+        for p in pool:
+            if len(out) >= limit:
+                return
+            if p["id"] not in seen:
+                seen.add(p["id"])
+                out.append(p)
+
+    by_name = sorted(publishable, key=lambda p: p["name"])
+    add([p for p in by_name if p["category"] == product["category"]])
+    add([p for p in by_name if p["niche"] == product["niche"]])
+    add(by_name)
+    if not out:
+        return ""
+    cards = "".join(product_card(p, rates, history) for p in out)
+    return (
+        '<section class="related-products" aria-label="Productos relacionados">'
+        "<h2>También te puede interesar</h2>"
+        f'<div class="product-grid">{cards}</div>'
+        "</section>"
+    )
+
+
 def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
     """Panel 'Radar del día': el destacado, o un estado honesto si no hay
     ningún producto publicable (hoy todos los links son null)."""
@@ -1660,6 +1691,7 @@ def build_site(out_dir: Path) -> dict:
             "price_source": source,
             "price_source_date": source_date,
             "product_image_html": product_image_html(p),
+            "related_html": related_products_html(p, publishable, rates, history),
         }
         content = render_template(product_tpl, ctx) + product_jsonld(p, site, rates)
         product_og = None

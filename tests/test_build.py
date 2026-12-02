@@ -1,6 +1,7 @@
 """Tests de scripts/build.py: funciones puras, reglas de datos y build completo."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -938,6 +939,53 @@ def test_jsonld_aggregate_rating(tmp_path):
         encoding="utf-8"
     )
     assert '"aggregateRating"' not in gt5
+
+
+def test_related_products_html():
+    """P1-14: relacionados = misma categoría, luego mismo nicho, luego el
+    resto; sin el propio producto; siempre 4 y publicables."""
+    publishable = [p for p in load("products.json") if B.is_publishable(p)]
+    rates = load("rates.json")
+    history = load("price_history.json")
+    by_id = {p["id"]: p for p in publishable}
+    switch = by_id["nintendo-switch-2"]
+    html = B.related_products_html(switch, publishable, rates, history)
+    assert "También te puede interesar" in html
+    assert html.count('<article class="product-card"') == 4
+    links = re.findall(r"/producto/([a-z0-9-]+)/", html)
+    assert len(set(links)) == 4
+    assert switch["id"] not in links
+    # La primera es de la misma categoría (handhelds), ordenada por nombre.
+    same_cat = sorted(
+        (p for p in publishable
+         if p["category"] == switch["category"] and p["id"] != switch["id"]),
+        key=lambda p: p["name"],
+    )
+    assert links[0] == same_cat[0]["id"]
+    # Categoría con un solo publicable: cae al mismo nicho y al resto.
+    solo = next(p for p in publishable if p["category"] == "consolas")
+    html_solo = B.related_products_html(solo, publishable, rates, history)
+    links_solo = re.findall(r"/producto/([a-z0-9-]+)/", html_solo)
+    assert len(set(links_solo)) == 4
+    assert solo["id"] not in links_solo
+
+
+def test_fichas_con_relacionados(tmp_path):
+    """P1-14: cada ficha publicada muestra 4 relacionados sin repetirse."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    assert len(fichas) == 128
+    for ficha in fichas:
+        text = ficha.read_text(encoding="utf-8")
+        assert "También te puede interesar" in text
+        assert text.count('<article class="product-card"') == 4
+        # Solo la sección de relacionados (el JSON-LD al final de la
+        # ficha también enlaza al propio producto).
+        section = text.split("También te puede interesar")[1].split("</section>")[0]
+        links = re.findall(r"/producto/([a-z0-9-]+)/", section)
+        assert len(set(links)) == 4
+        assert ficha.parent.name not in links
 
 
 def test_buscar_json_indice_estatico(tmp_path):
