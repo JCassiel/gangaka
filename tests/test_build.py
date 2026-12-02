@@ -830,6 +830,25 @@ def test_build_home_radar_del_dia(tmp_path):
     assert home.count("sparkline sparkline--card") == 128
 
 
+def test_pagina_404_real(tmp_path):
+    """P0-4: 404.html real con noindex, enlaces útiles y fuera del
+    sitemap (fin del soft-404: la URL inexistente ya no devuelve la home)."""
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 256
+    page = (out / "404.html").read_text(encoding="utf-8")
+    assert "Esta página no existe" in page
+    assert "Página no encontrada" in page
+    assert '<meta name="robots" content="noindex, max-image-preview:large">' in page
+    for href in ('href="/"', 'href="/tech/"', 'href="/fitness/"',
+                 'href="/blog/"'):
+        assert href in page
+    assert "contacto@gangaka.com" in page
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "404.html" not in sitemap
+    assert sitemap.count("<url>") == 256
+
+
 # --- Tema fitness (naranja) vs tech (lima) ---
 
 

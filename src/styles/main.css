@@ -954,6 +954,35 @@ h3 {
   color: var(--tinta);
 }
 
+/* --- Página 404 --- */
+
+.error-404 {
+  max-width: 44rem;
+  padding: var(--sp-6) 0;
+}
+
+.error-404 h1 {
+  margin: 0 0 var(--sp-3);
+}
+
+.error-404-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+.error-404-links a {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.error-404-note {
+  font-size: 0.9rem;
+  color: var(--tinta-2);
+}
+
 /* --- Ficha de producto --- */
 
 .product-badges-row {

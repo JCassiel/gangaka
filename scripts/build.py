@@ -1143,7 +1143,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
                 theme: str = "tech",
                 og_image: tuple[str, int, int] | None = None,
                 og_type: str = "website",
-                og_extra: str = "") -> str:
+                og_extra: str = "",
+                noindex: bool = False) -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
@@ -1154,6 +1155,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
 
     og_type: "website" por defecto; los posts del blog usan "article"
     con og_extra (article:published_time / article:modified_time).
+
+    noindex: la página no debe indexarse (p. ej. la 404).
     """
     base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
     header_html, footer_html = render_header_footer(site, active)
@@ -1184,6 +1187,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "language": site.get("language", "es-MX"),
         "page_title": title,
         "meta_description": description,
+        "robots_meta": ("noindex, max-image-preview:large" if noindex
+                        else "max-image-preview:large"),
         "canonical_url": f"https://{site['domain']}{path}",
         "favicon_html": favicon_html,
         "og_type": og_type,
@@ -1590,6 +1595,20 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+
+        # 404.html real (P0-4): Cloudflare Pages la sirve para cualquier
+        # URL inexistente. No va a `pages` (ni sitemap, ni conteo de
+        # páginas) y lleva noindex; sus enlaces internos sí se validan.
+        not_found_tpl = (TEMPLATES_DIR / "404.html").read_text(encoding="utf-8")
+        not_found_html = render_page(
+            site, rates, not_found_tpl,
+            f"Página no encontrada — {site['site_name']}",
+            "La página que buscaste no existe en Gangaka.",
+            "/404.html", "inicio",
+            noindex=True,
+        )
+        validate_internal_links(pages, not_found_html, "/404.html")
+        (tmp / "404.html").write_text(not_found_html, encoding="utf-8")
 
         # Activos estáticos
         shutil.copyfile(STYLES_FILE, tmp / "main.css")
