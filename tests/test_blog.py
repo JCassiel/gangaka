@@ -19,13 +19,13 @@ def load(name):
 
 
 def published_data(tmp_path, slugs):
-    """Copia data/ a tmp y quita `draft: true` de los posts indicados."""
+    """Copia data/ a tmp y quita `draft: true` de los posts indicados
+    (los ya publicados se dejan como están)."""
     dest = tmp_path / "data"
     shutil.copytree(DATA, dest)
     for slug in slugs:
         path = dest / "posts" / f"{slug}.md"
         text = path.read_text(encoding="utf-8")
-        assert "draft: true" in text, slug
         path.write_text(text.replace("draft: true", "draft: false"),
                         encoding="utf-8")
     return dest
@@ -41,7 +41,11 @@ ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
               "ugreen-caja-ssd-m2-20gbps",
               "mountup-soporte-doble-brazo-mc8014b",
               "logitech-combo-mk250",
-              "signa-hervidor-electrico-18l"]
+              "signa-hervidor-electrico-18l",
+              "ugreen-cargador-65w-gan",
+              "ninja-crispi-freidora-aire",
+              "amazon-echo-dot-5",
+              "ugreen-steam-deck-dock-6-en-1"]
 
 
 # --- Frontmatter y carga de posts ---
@@ -54,7 +58,7 @@ def test_parse_post_file_frontmatter():
     assert fm["updated"] == "2026-12-01"
     assert fm["type"] == "product"
     assert fm["product_id"] == "ayn-thor-base"
-    assert fm["draft"] == "true"
+    assert "draft" not in fm  # publicado: sin línea draft
     assert body.startswith('Si llevas meses diciendo "ya no juego como antes"')
 
 
@@ -65,12 +69,12 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
         B.parse_post_file(bad)
 
 
-def test_load_posts_borradores_excluidos():
+def test_load_posts_todos_publicados():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert posts == []
+    assert len(posts) == 12
     assert errors == []
-    assert drafts == 8
+    assert drafts == 0
 
 
 def test_checkout_range_en_datos():
@@ -105,30 +109,33 @@ def test_validate_products_rango_checkout():
                                             "checkout_min": 120})])
 
 
-# --- Borradores: no se generan ---
+# --- Posts publicados: contenido generado desde los datos ---
 
 
-def test_borradores_no_se_generan(tmp_path):
+def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 22
-    assert summary["posts"] == 0
-    assert summary["drafts"] == 8
+    assert summary["pages"] == 47
+    assert summary["posts"] == 12
+    assert summary["drafts"] == 0
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
-    assert "Próximamente" in blog_index
+    assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS:
-        assert f"/blog/{slug}/" not in blog_index
-        assert not (out / "blog" / slug).exists()
+        assert f"/blog/{slug}/" in blog_index
+        assert (out / "blog" / slug / "index.html").is_file()
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://gangaka.com/blog/" in sitemap
     for slug in ALL_DRAFTS:
-        assert f"/blog/{slug}/" not in sitemap
+        assert f"/blog/{slug}/" in sitemap
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
+    # La home lista los 3 más recientes (misma fecha: desempata el slug
+    # descendente): dock UGREEN, cargador UGREEN y caja SSD.
+    for slug in ("ugreen-steam-deck-dock-6-en-1",
+                 "ugreen-cargador-65w-gan",
+                 "ugreen-caja-ssd-m2-20gbps"):
+        assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
-
-
-# --- Posts publicados: contenido generado desde los datos ---
 
 
 @pytest.fixture()
@@ -146,11 +153,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 30  # 22 base + 8 posts
-    assert summary["posts"] == 8
+    assert summary["pages"] == 47  # 22 base + 12 posts + 13 fichas fitness
+    assert summary["posts"] == 12
     assert summary["drafts"] == 0
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 30
+    assert sitemap.count("<url>") == 47
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -224,11 +231,11 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "/blog/sony-wh-1000xm5/" not in ficha_sony
     home = read(out, "index.html")
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): ugreen-caja-ssd, top-5 y signa. Thor Max queda fuera
-    # del top 3 pero sí está en el índice del blog.
+    # descendente): dock UGREEN, cargador UGREEN y caja SSD. Thor Max
+    # queda fuera del top 3 pero sí está en el índice del blog.
+    assert "/blog/ugreen-steam-deck-dock-6-en-1/" in home
+    assert "/blog/ugreen-cargador-65w-gan/" in home
     assert "/blog/ugreen-caja-ssd-m2-20gbps/" in home
-    assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
-    assert "/blog/signa-hervidor-electrico-18l/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index
