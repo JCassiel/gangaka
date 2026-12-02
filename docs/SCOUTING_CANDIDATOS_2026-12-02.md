@@ -3334,3 +3334,128 @@ JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8
 8. **Ojo con los precios viejos:** Tune 770NC (3 oct 2026 — el más viejo de la ronda, probablemente muerto); Q11i/C50i (reservas ronda 8, sin fecha exacta en la tabla); 100W GaN (27 nov, cupón XEDU3C); 65W 8 puertos (ronda 4, sin fecha exacta); Tapo C402 (30 nov, fresco); Sound Party (23–25 nov, mínimo histórico); Creatine For Women (2 dic, fresquísimo). Y ojo con las discrepancias: Sound Party $67.80 vs $76.83 USD (dos listados); 100W GaN $34.10 vs ficha $27.46 USD (precio con cupón vs sin cupón); C50i $649.01 vs $679 (actualización de pista).
 9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8 ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15 (ML bloqueado); realme 15 y Reno16 F en TOP 8 ronda 16; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel; (j) **el pool está AGOTADO: la ronda 20 necesitará scouting nuevo obligatoriamente** — las 8 líneas que quedan en reservas no son utilizables sin decisión de Cassiel o pista nueva.
 10. **Total acumulado:** 391 (rondas 1–18) + 0 nuevos (ronda 19: los 8 salen de reservas, ya contados) = **391 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
+
+---
+
+## Ronda 20 — TOP 8 para verificación en vivo (2 dic 2026, madrugada)
+
+**Ronda de SCOUTING NUEVO OBLIGATORIO:** el pool de reservas estaba agotado — las 8 líneas de la ronda 19 siguen sin ser utilizables sin decisión de Cassiel o pista nueva, así que **NINGUNA se re-incluye en el TOP 8** (Smart Tag, DualSense y PearlClip Pro siguen bloqueados por decisiones pendientes; OPPO Watch X3 sigue solo-EUR; las 4 dudas siguen sin tienda; ninguna búsqueda web de esta ronda resolvió su bloqueo con evidencia). **5 candidatos NUEVOS en el TOP 8 + 3 rescates de reservas** (C15 Nexode 100W, D3 Blade 100W, C2 Ultimate 2). Además 5 candidatos nuevos van a reservas ronda 21. El total acumulado pasa a **401** y los descartados a **245**. Composición: **5 AE (verificables ahora) + 3 ML (pendientes de sesión)**.
+
+### Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), búsquedas web 2 dic ~06:45–07:00 CST. Cruce anti-duplicados contra rondas 1–19, `data/products.json` (92 productos, 91 verificados) y las reservas de las rondas 6–19. Ninguno de los 8 está cargado; ninguno es un rechazado de rondas 1–19 (incluidos los 23 de rondas 12–19 AE). Los EN HOLD (Skullcandy Smokin' Buds 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan decisión de Cassiel. Sin Amazon (aparcado).
+- **⚠️ Lección rondas 12–19 AE: las pistas en EUR de España NO corresponden a disponibilidad en México.** Los 4 AE con pista en USD traen su equivalente en MXN marcado como *convertido, sin verificar en ficha*. El 5º AE (Ultimate 2) trae pista en EUR como referencia secundaria (OneFindMe €37.34, precios comprobados 12 nov 2026) PERO con pista MXN de respaldo (Promodescuentos $740) y es un mando 8BitDo — marca que ya vende y envía a MX en AE (2C y 3C+ cargados) — no un teléfono/tablet solo-España; la verificación decide el envío. El KZ Castor Pro quedó en reservas justamente por pista solo-EUR + tienda por confirmar.
+- **⚠️ ML SIGUE BLOQUEADO (sin cambios desde 2 dic ~03:55):** Mercado Libre exige sesión para buscar y no hay login guardado; la sesión del Mac C también está cerrada; Gmail conectado no tiene correos de ML; la ruta de texto (meli.la) da 403. Los 40 de ML (rondas 11–19) quedan pendientes a que Cassiel inicie sesión al despertar. **Los 3 ML de esta ronda se verifican en esa misma sesión, cuando él inicie sesión** — no se re-verifican antes. NO se re-incluye ninguno de los 40 bloqueados en el TOP 8. Con esta ronda, los ML pendientes suben a **43**.
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren entonces. Los 5 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov: varias pistas ML pueden estar ya muertas; la verificación en vivo decide.
+- **⚠️ Haylou Watch 5 NO EXISTE (descartado):** las búsquedas devuelven el HUAWEI Watch 5 (€215+, otra marca) y genéricos "Watch 5" de tiendas sin marca; HAYLOU no tiene ningún Watch 5 en su línea (Watch 3, Watch 4S, Watch Hyper, Solar Lite 2, Solar Ultra, Solar 5, Faro, S40). No se cuenta como candidato.
+- **⚠️ JBL Flip 6 investigado y DESCARTADO:** Debate (2025) lo lista en ML "con distribuidor autorizado" desde $1,709–1,799 MXN — el mismo patrón que el Tab A11 (ronda 11), que apunta a FALLA por la regla de tienda oficial; no hay evidencia de JBL Official Store en ML y las pistas son de 2025. No entra al TOP 8 ni a reservas.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.** Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un porcentaje. OJO ronda 13: en el Faro el Tax (MX$100.95) subió el total de checkout (MX$401.88) POR ENCIMA de la ficha (MX$374.67) — el rango se publica ficha → checkout aunque el checkout sea mayor.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ Concentración de marca (anotado, no bloqueante):** entran **3 TWS** (Air5 Pro, MeloBuds N70, Buds T310) en la misma ronda. Son de marcas distintas (SoundPEATS, QCY, realme) y dos tiendas distintas (AE + ML); el pool nuevo no deja alternativa mejor. Se anota porque 3 TWS en una ronda saturan audio — si alguno cae, el reemplazo natural es el KZ Castor Pro (reservas).
+
+## Descartados en esta ronda (con razón)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Haylou Watch 5 | Sin precio (genéricos €11.81; HUAWEI Watch 5 €215+) | No existe como producto Haylou; confusión con HUAWEI Watch 5 y genéricos |
+| JBL Flip 6 | $1,709–1,799 MXN en ML "con distribuidor autorizado" (Debate, 2025) | Sin evidencia de JBL Official Store en ML + pistas de 2025; mismo patrón que el Tab A11 (apunta a FALLA por regla oficial) |
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+### PC / hardware — AE
+
+#### 1. UGREEN Nexode 100W GaN (cargador de pared) — $41.20–42.99 USD ≈ $810–845 MXN *convertido* (AliExpress)
+- **Precio pista:** **$41.20–42.99 USD ≈ $810–845 MXN** *convertido* (ficha $41.20 de $100.98, −57%; $42.99 de $99.98, −57%).
+- **Fuente:** C15 ronda 3 — **RESCATE** de reserva ronda 3. Pista actualizada: ChapatuPromo, **1 dic 2026, "Verificada hoy"**. InstaShop (1 dic 2026) marca este modelo "más alto de lo habitual" vs su mínimo de €41.64 — verificar en vivo antes de cantar victoria.
+- Brick de pared 100W GaN para laptop + celular + tablet: el escalón de pared de la escalera UGREEN (30W cargado, 65W cargado a $567.89). **OJO: no es el 100W 6-en-1 de escritorio cargado en la ronda 19 ni el 200W GaN de viaje de la ronda 17 — es el cargador de pared Nexode.** El precio real varía muchísimo por cuenta (monedas/cupones) — aplica la regla de rango de AliExpress.
+- **Verificación pendiente:** Ugreen Official Store + variante exacta (pared 100W, no escritorio ni viaje) + reseñas/volumen + envío + Tax en checkout.
+
+### PC / hardware — AE
+
+#### 2. Baseus Blade 100W 20000mAh (power bank para laptop) — $758 MXN / ~$52.42 USD ≈ $1,030 MXN *convertido* (AliExpress)
+- **Precio pista:** **$758 MXN** (de $1,059, −28%; Promodescuentos, 4 nov 2026) · **~$52.42 USD ≈ $1,030 MXN** *convertido* (InstaShop, 26 nov 2026).
+- **Fuente:** D3 ronda 4 — **RESCATE** de reserva ronda 4. Pista actualizada: InstaShop confirma **BASEUS Official Store, 97.7% positivas, 1,552 reseñas, 6k+ vendidos**; rango 60 días €44.29–56.60, precio habitual. También Promodescuentos $623–654 con cupones DiDi (28 días atrás) — el $758 es sin DiDi.
+- Power bank plana de 20,000 mAh y 100W: carga laptop (MacBook Pro 14" hasta 0.78 veces), no solo celular; forma plana que encaja junto al portátil en el maletín. El tier alto de las power banks Baseus (la de 45W, D2 ronda 4, sigue sin cargar).
+- **Verificación pendiente:** BASEUS Official Store + confirmar capacidad 20,000 mAh y 100W (hay varias fichas del mismo modelo) + reseñas/volumen + envío + Tax en checkout.
+
+### Audio — AE
+
+#### 3. SoundPEATS Air5 Pro (TWS LDAC, ANC 55dB) — $54.59 USD ≈ $1,073 MXN *convertido* (AliExpress)
+- **Precio pista:** **$54.59 USD ≈ $1,073 MXN** *convertido* (mínimo histórico).
+- **Fuente:** **NUEVO ronda 20** — ChapatuPromo, 19 mar 2026. **⚠️ Pista de marzo 2026 (8.5 meses) — probablemente muerta o movida; entra porque SoundPEATS Official Store ya demostró envío a MX (H3 y Clip1 cargados) y la verificación decide.**
+- TWS con LDAC + Snapdragon Sound, ANC 55dB, 6 micrófonos, 35 h: el TWS premium de SoundPEATS — más barato que el H3 cargado ($1,421.40), con el ángulo ANC + LDAC a ~$1,073. Distinto del H3 (intrauditivo Hi-Fi) y del Clip1 (open-ear).
+- **Verificación pendiente:** SoundPEATS Official Store + precio vigente (si la pista murió, se rechaza) + reseñas/volumen + envío + Tax en checkout.
+
+### Audio — AE
+
+#### 4. QCY MeloBuds N70 (TWS ANC 56dB, LDAC, BT 6.0, 50 h) — $43.57 USD ≈ $856 MXN *convertido* (AliExpress)
+- **Precio pista:** **$43.57 USD ≈ $856 MXN** *convertido* (ChartBuy, datos 23 nov 2026; **QCY Official Store, vendedor verificado**; media 90 días €39.41, mínimo €38.12; con cupón ESBF06 €34.09). Lista oficial qcy.com: $59.99 USD.
+- **Fuente:** **NUEVO ronda 20** — ChartBuy 23 nov 2026 + qcy.com.
+- ANC adaptativo de 56dB (el más profundo de QCY), LDAC Hi-Res, Bluetooth 6.0, 6 micrófonos, 50 h de reproducción, carga inalámbrica, detección intraural: el flagship TWS de QCY por encima del MeloBuds Pro cargado en la ronda 6. Distinto del MeloBuds Pro (ANC 46dB, 34 h) — este es el N70, no mezclar listados.
+- **Verificación pendiente:** QCY Official Store + variante exacta (N70, no MeloBuds Pro/ANC) + reseñas/volumen + envío + Tax en checkout.
+
+### Juegos — AE
+
+#### 5. 8BitDo Ultimate 2 (mando inalámbrico PC/Android, TMR, base de carga) — €37.34 ≈ $772 MXN *convertido* (AliExpress)
+- **Precio pista:** **€37.34 ≈ $772 MXN** *convertido* (OneFindMe, precios comprobados 12 nov 2026, 4.9★, 4,766 pedidos) · $740 MXN (Promodescuentos, 3 may 2026 — expiró 10 may).
+- **Fuente:** C2 ronda 3 — **RESCATE** de reserva ronda 3. Pista actualizada (la de ronda 3 era $667 MXN, 1 nov 2026; la fresca es OneFindMe 12 nov).
+- Joysticks TMR de 2ª generación, gatillos Hall, botones traseros conmutables, base de carga, 2.4G + BT + cable, 1000 Hz: el flagship de 8BitDo para PC/Android, por encima del 2C cargado ($300–412) y del 3C+ cargado en la ronda 18 ($515.61). **OJO: solo PC/Android — NO es la versión Bluetooth para Switch (el Ultimate 2 BT es otro listado, $69.99); verificar la variante 2.4G con base.**
+- **Verificación pendiente:** 8Bitdo Official Store + variante 2.4G con base de carga (no BT Switch) + reseñas/volumen + envío + Tax en checkout.
+
+### Wearables — ML
+
+#### 6. Xiaomi Smart Band 10 (estándar, AMOLED 1.72") — $899–910 MXN (Mercado Libre)
+- **Precio pista:** **$910 MXN** (radar de productos, catálogo ML 10 nov 2026) · **$899 MXN** (mi.com MX, lista oficial) · $849 lanzamiento (Debate, ago 2025).
+- **Fuente:** **NUEVO ronda 20** — radar de productos 10 nov 2026 + mi.com. La **Band 10 Pro** (con GPS, $1,221) ya está cargada (G2 ronda 6) — esta es la estándar, sin GPS, otro producto.
+- AMOLED 1.72" 60Hz, 1500 nits, 21 días de batería, 5ATM: la banda fitness barata de Xiaomi — fitness barato, categoría prioritaria. El precio normal es ~$910, así que el ángulo es "la banda Xiaomi de referencia a su precio normal", no una ganga extrema.
+- **Verificación pendiente (sesión ML de Cassiel):** Xiaomi Official Store + MLA exacto + envío Full + confirmar que es la Band 10 estándar (no la Pro).
+
+### Audio — ML
+
+#### 7. realme Buds T310 (TWS ANC 46dB, IP55, 40 h) — $513–609 MXN (Mercado Libre)
+- **Precio pista:** **$609 MXN** (realme, promo navideña en ML) · **$513 MXN** (Digitaltrends).
+- **Fuente:** **NUEVO ronda 20** — realme (promo) + Digitaltrends.
+- ANC 46dB, IP55, 40 h, driver de 12.4 mm: el TWS ANC barato de realme — hueco entre los realme TechLife Buds (TOP 8 ronda 14, ML bloqueado) y los Buds Air8 cargados en AE ($1,409.65). Distinto del Air8 (otro modelo, otra tienda).
+- **Verificación pendiente (sesión ML de Cassiel):** realme Official Store + MLA exacto + envío + confirmar modelo T310 (no T300/T110).
+
+### Cocina — ML
+
+#### 8. Ninja Blast BC151BK (licuadora portátil, 532 ml, USB-C) — $919 MXN (Mercado Libre)
+- **Precio pista:** **$919 MXN** en ML (Debate, 18 abr 2026) · $1,799 lista SharkNinja MX.
+- **Fuente:** **NUEVO ronda 20** — Debate 18 abr 2026. **⚠️ Pista de abril 2026 (7.5 meses) — verificar vigencia; entra porque abre el sub-nicho "licuadora portátil" (las Ninja cargadas son de sobremesa: Crispi, Pro 4-en-1, BL610, Foodi SS101).**
+- Vaso portátil de 532 ml, recargable por USB-C, para smoothies y batidos fuera de casa: conecta con el público fitness (proteína/creatina Birdman) — el batido se hace donde se entrena, no solo en la cocina.
+- **Verificación pendiente (sesión ML de Cassiel):** Ninja Official Store + MLA exacto + precio vigente (si el precio murió, se rechaza) + envío.
+
+## Reservas ronda 21 (sin verificar — se mantienen para la ronda 21)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| OPPO Watch X3 | €160 ≈ $3,310 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+| JBL Live Beam 4 | $2,229 MXN | Duda rondas 4/8 (ML) — Expansión 27 nov 2026; tienda sin especificar (re-verificado por web 2 dic: sin evidencia de ML oficial) |
+| Sony WH-CH730N | $1,799 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| JBL Endurance Race 2 | $1,399 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| Huawei FreeBuds Neo | $1,499 MXN | Duda (Expansión 27 nov 2026) — tienda sin especificar |
+| SoundPEATS PearlClip Pro (open-ear clip, BT 5.4) | $43.89 USD ≈ $863 MXN | S2 ronda 7 (AE) — solo si el Clip1 se agota; el Clip1 PASÓ en ronda 15 |
+| UGREEN Smart Tag Bluetooth Tracker | $8.16 USD ≈ $160 MXN (cupón → ~$82) | G14 ronda 7 (AE) — categoría localizadores pendiente de decisión |
+| Sony DualSense blanco (control PS5) | €48.95 ≈ $1,013 MXN | G4 ronda 9 (AE) — ⚠️ riesgo de falsificación en AE; solo si la tienda es oficial Sony |
+| KZ Castor Pro (IEM 2DD con switches de afinación) | €9.09–13.11 ≈ $188–271 MXN *convertido* | **NUEVO ronda 20** (AE) — OneFindMe 13 nov 2026 (4.8★, 2,697 pedidos) / ChartBuy 22 nov 2026 (KZ Choice Store, 95.9%); pista solo-EUR + tienda por confirmar (Choice, no "KZ Official Store" en lo visto) — queda en reservas hasta pista en USD/MXN con tienda oficial |
+| realme Buds Air7 (TWS ANC 52dB, 52 h, LHDC) | $28–30 USD ≈ $550–590 MXN *convertido* | **NUEVO ronda 20** (AE) — Accio, nov 2026; pista de agregador B2B, no retail AE — queda en reservas hasta pista retail con tienda oficial |
+| UGREEN Revodok 9-in-1 hub USB-C (HDMI 4K60, RJ45, PD100W) | $21.35–25.66 USD ≈ $420–504 MXN *convertido* | **NUEVO ronda 20** (AE) — ChapatuPromo 7 nov 2026; varias fichas Revodok con precios muy distintos ($16.37–128.87 USD: el dock DisplayLink es otro producto) — queda en reservas: verificar variante exacta antes de promover |
+| Redmi Buds 6 (estándar) | $311 MXN (de $399) | **NUEVO ronda 20** (ML) — Debate, oct 2025; pista de hace ~14 meses + el Buds 6 Active (N40, ~$289) ya cubre el hueco barato — queda en reservas |
+| SoundPEATS Air5 Pro+ XMEMS | $104.05 USD ≈ $2,046 MXN *convertido* | **NUEVO ronda 20** (AE) — ChapatuPromo, 19 mar 2026; hermano Pro+ del Air5 Pro (TOP 8 esta ronda) — entra solo si el Air5 Pro pasa y se agota, o con pista fresca |
+
+**El pool ya NO está agotado:** tras la ronda 20 quedan 13 líneas de reserva para la ronda 21 (8 viejas sin utilizar + 5 nuevas) — pero solo las 5 nuevas son utilizables sin una decisión de Cassiel; las 8 viejas siguen bloqueadas (3 decisiones pendientes, 1 solo-EUR, 4 dudas sin tienda).
+
+## Qué falta verificar en vivo — Ronda 20 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 5 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y varias pistas ML pueden estar ya muertas. **Los 3 ML esperan la sesión de Cassiel en ML** (bloqueo rondas 11–19, sin cambios) — con esta ronda los ML pendientes suben a **43**.
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (AE: UGREEN, Baseus, SoundPEATS, QCY, 8Bitdo; ML: Xiaomi, realme, Ninja). **Los puntos decisivos de esta ronda son el Air5 Pro** (¿la pista de marzo sigue viva en SoundPEATS Official Store?) **y el Ultimate 2** (¿la variante 2.4G con base está en 8Bitdo Official Store y envía a México?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen — verificar el total de checkout de cada AE y publicar el rango ficha → checkout verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13) el Tax subió el total POR ENCIMA de la ficha — el rango se publica ficha → checkout aunque el checkout sea mayor.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** Nexode 100W pared vs 100W 6-en-1 escritorio (cargado ronda 19) vs 200W GaN viaje (cargado ronda 17) vs cargador 65W cargado ($567.89, de viaje); Blade 100W vs power bank Baseus 45W (D2 ronda 4, sin cargar); Air5 Pro vs H3 cargado ($1,421.40) vs Air5 Pro+ en reservas; N70 vs MeloBuds Pro cargado (ronda 6); Ultimate 2 (2.4G PC con base) vs Ultimate 2C cargado vs Ultimate 2 BT Switch (otro listado, $69.99) vs 3C+ cargado (ronda 18); Band 10 estándar vs Band 10 Pro cargada; T310 vs TechLife Buds (TOP 8 ronda 14, ML bloqueado) vs Air8 cargado (AE); Blast portátil vs Ninja de sobremesa cargadas (Crispi, Pro 4-en-1, BL610, Foodi SS101).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo AE: envío desde China, confirmar que envía a México; ojo Ninja Blast: el envío ML puede no ser gratis).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** Air5 Pro (19 mar 2026 — el más viejo de la ronda, probablemente muerto); Blast (18 abr 2026); Ultimate 2 ($740 de may 2026 expiró; la fresca es OneFindMe 12 nov); T310 (promo navideña, sin fecha exacta); Band 10 (10 nov, fresca); N70 (23 nov, fresca); Blade (4 nov / 26 nov); Nexode (1 dic, fresquísima). Y ojo con las discrepancias: Nexode $41.20 vs $42.99 USD (dos fichas); Blade $758 vs ~$52.42 USD (con cupones vs ficha); Ultimate 2 €37.34 vs $740 MXN (EUR vs MXN, dos fechas); T310 $609 vs $513 MXN (dos fuentes).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8 ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15 (ML bloqueado); realme 15 y Reno16 F en TOP 8 ronda 16; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel; (j) **el pool ya no está agotado** — quedan 13 líneas en reservas ronda 21 (8 viejas bloqueadas + 5 nuevas utilizables), así que la ronda 21 tiene material sin scouting nuevo obligatorio.
+10. **Total acumulado:** 391 (rondas 1–19) + 10 nuevos (ronda 20: 5 en TOP 8 + 5 en reservas) = **401 candidatos scoutados**; descartados acumulados: 243 + 2 (Haylou Watch 5, JBL Flip 6) = **245**.
