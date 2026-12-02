@@ -3589,5 +3589,61 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005008379012998"
+    },
+    "id": "1more-sonoflow-se-hq31",
+    "image": "1more-sonoflow-se-hq31.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4XNn1VF"
+    },
+    "name": "1MORE SonoFlow SE HQ31",
+    "niche": "tech",
+    "price": {
+      "amount": 781.03,
+      "checkout_max": 781.03,
+      "checkout_min": 647.36,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "1MORE Flagship Store (1MORE Official Store), 94.8% positivas, 9,498 seguidores. 5.0/5 (27 reseñas), 213 vendidos. Lista MX$1,551.61 (50% OFF). Variante verificada: Oat-white (azul y rosa también a MX$781.03; negro MX$836.90 agotado); queda 1 unidad por color. ANC híbrido + LDAC. Envío gratis, entrega 12–21 dic. Checkout verificado MX$647.36 (cupones −MX$118, Coins −MX$15.67; sin monedas MX$663.03); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 1MORE Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005008358599837"
+    },
+    "id": "1more-sonoflow-mini-hq20",
+    "image": "1more-sonoflow-mini-hq20.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4Ui4CTT"
+    },
+    "name": "1MORE SonoFlow MINI HQ20",
+    "niche": "tech",
+    "price": {
+      "amount": 373.64,
+      "checkout_max": 373.64,
+      "checkout_min": 316.21,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "1MORE Flagship Store (1MORE Official Store), 94.8% positivas, 9,499 seguidores. 4.7/5 (33 reseñas), 201 vendidos. Lista MX$1,215.34 (69% OFF). Variante verificada: Oat-white (light-blue, negro y rosa a MX$400.90 agotados); solo queda Oat-white a este precio. On-ear, 65 h de batería. Envío gratis, entrega 12–21 dic. Checkout verificado MX$316.21 (cupones −MX$50, Coins −MX$7.43; sin monedas MX$323.64); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 1MORE Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

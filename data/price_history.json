@@ -1198,5 +1198,21 @@
     "product_id": "skullcandy-smokin-buds-xt",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 781.03,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "1more-sonoflow-se-hq31",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 373.64,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "1more-sonoflow-mini-hq20",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
