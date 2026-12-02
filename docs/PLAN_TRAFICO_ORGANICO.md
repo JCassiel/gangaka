@@ -521,14 +521,15 @@ ingresos por referidos > $0 y con tendencia.
 
 ## 9. Decisiones que necesita Cassiel
 
-1. **¿Keepa API (€49/mes)?** Cobertura de Amazon MX
+1. **¿Keepa API? DECIDIDO 1 dic: NO por ahora.** Filosofía de
+   Cassiel: no gastar hasta que el proyecto genere dinero — nada
+   de plugins ni apps que cuesten. Cobertura de Amazon MX
    verificada (domainId 11); el precio (Starter €49/mes,
    20 tokens/min) verificado 1 dic 2026 en
-   keepa.com/api/pricing. Con Keepa, el mínimo
-   histórico es real desde el día 1; sin ella, se construye
-   con sondeo diario gratis y los veredictos tardan 2–4
-   semanas en tener dientes. Alternativa gratis: usar solo la
-   extensión de Keepa para verificar a mano.
+   keepa.com/api/pricing. Ruta gratis: sondeo diario + extensión
+   de Keepa para verificar a mano; los veredictos tardan 2–4
+   semanas en tener dientes. Se reevalúa cuando haya tráfico o
+   ingresos.
 2. **¿Cadencia de contenido y aprobación por lote semanal?**
    1 post de producto/día (lun–vie) + 1–2 listados/semana,
    con revisión en bloque los lunes (~30 min). Si prefiere
@@ -537,9 +538,9 @@ ingresos por referidos > $0 y con tendencia.
 3. **¿Cuentas y canales ahora?** Crear Instagram y X de
    Gangaka (@gangaka, verificar disponibilidad), canal de
    WhatsApp + Telegram para alertas, y página de Facebook
-   (bajo su perfil personal). TikTok: decidir el correo
-   (el Gmail trabajaia.lat@gmail.com es de TrabajaIA, no de
-   Gangaka) y si entra ahora o en el mes 2. Y si el newsletter
+   (bajo su perfil personal). TikTok: correo decidido 1 dic
+   (gangaka.lat@gmail.com, se crea desde su celular) y si entra
+   ahora o en el mes 2. Y si el newsletter
    semanal de Gangaka usa Buttondown con lista separada
    (mismo backend que el plan de TrabajaIA) o espera a
    febrero 2027.
