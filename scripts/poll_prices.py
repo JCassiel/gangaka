@@ -247,6 +247,7 @@ def run_poll(products: list, history: list, today: str, rates: dict,
                 report["skipped"].append(f"{pid} [{store}]: sin external_ids, se omite")
                 continue
             product_currency = (product.get("price") or {}).get("currency") or "MXN"
+            report["consulted"] += 1
             try:
                 if store == "mercadolibre-mx":
                     found = fetch_ml_price(external_id, get_json)
@@ -264,7 +265,6 @@ def run_poll(products: list, history: list, today: str, rates: dict,
             except PollError as exc:
                 report["errors"].append(str(exc))
                 continue
-            report["consulted"] += 1
             if found is None:
                 log(f"{pid} [{store}]: sin precio válido hoy (pausado/sin stock); sin fila")
                 continue
@@ -284,8 +284,19 @@ def run_poll(products: list, history: list, today: str, rates: dict,
     return new_history, report
 
 
+def today_cst() -> str:
+    """Fecha de hoy en America/Mexico_City (la zona del sitio y del cron).
+    Si el sistema no tiene la zona horaria, usa la fecha local."""
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Mexico_City")).date().isoformat()
+    except Exception:  # noqa: BLE001 - sin tzdata, fecha local
+        return date.today().isoformat()
+
+
 def main() -> int:
-    today = date.today().isoformat()
+    today = today_cst()
     try:
         products = load_json(PRODUCTS_FILE)
         history = load_json(HISTORY_FILE)
