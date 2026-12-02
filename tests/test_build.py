@@ -321,7 +321,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["xiaomi-robot-vacuum-s40"]["price"]["amount"] == 3899
     assert by_id["realme-techlife-buds"]["price"]["amount"] == 289.06
     assert by_id["dreame-d15-plus"]["price"]["amount"] == 7499
-    assert by_id["samsung-galaxy-s26-ultra"]["price"]["amount"] == 25499
+    assert by_id["samsung-galaxy-s26-ultra"]["price"]["amount"] == 25690.24
     assert by_id["realme-15"]["price"]["amount"] == 5457.12
     assert by_id["soundcore-q20i"]["price"]["amount"] == 599.01
     assert by_id["sony-wh-ch520"]["price"]["amount"] == 699
@@ -511,7 +511,7 @@ def test_links_de_referido_verificados():
     # Links ML lotes 1-11 (matt_tool=20380413, matt_word=cassielrom);
     # 23 de 24 verificados 200 por curl 2 dic 2026; el S26 FE no se pudo
     # verificar desde la VM (muro anti-bot de ML) y queda marcado en el reporte.
-    assert by_id["playstation-5-slim-digital-825gb"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM2561866001?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["playstation-5-slim-digital-825gb"]["links"]["mercadolibre-mx"] == "https://meli.la/29ryczH"
     assert by_id["dreame-d15"]["links"]["mercadolibre-mx"] == "https://meli.la/2FZAAfg"
     assert by_id["jbl-flip-7"]["links"]["mercadolibre-mx"] == "https://meli.la/1HQqug5"
     assert by_id["marshall-emberton-iii"]["links"]["mercadolibre-mx"] == "https://meli.la/1saCgaf"
@@ -520,8 +520,8 @@ def test_links_de_referido_verificados():
     assert by_id["xiaomi-robot-vacuum-s40"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM62453968?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["realme-techlife-buds"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM63667813?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["dreame-d15-plus"]["links"]["mercadolibre-mx"] == "https://meli.la/2UXAhjw"
-    assert by_id["samsung-galaxy-s26-ultra"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM2751815709?matt_tool=20380413&matt_word=cassielrom"
-    assert by_id["realme-15"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM5667541442?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["samsung-galaxy-s26-ultra"]["links"]["mercadolibre-mx"] == "https://meli.la/1eJCvp8"
+    assert by_id["realme-15"]["links"]["mercadolibre-mx"] == "https://meli.la/1asXH49"
     assert by_id["soundcore-q20i"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM6510184356?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["sony-wh-ch520"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM3780016383?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["soundcore-space-one-pro"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM3732662854?matt_tool=20380413&matt_word=cassielrom"
@@ -702,7 +702,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 144
+    assert len(history) == 145
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

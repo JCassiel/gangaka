@@ -1150,5 +1150,13 @@
     "product_id": "ninja-professional-plus-bn701laa",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 25690.24,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "samsung-galaxy-s26-ultra",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

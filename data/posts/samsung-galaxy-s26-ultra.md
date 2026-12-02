@@ -7,7 +7,7 @@ product_id: samsung-galaxy-s26-ultra
 draft: false
 ---
 
-Quieres el mejor Galaxy que hay, con la mejor cámara y el máximo rendimiento, pero el precio de lista se va arriba de MX$37,000. El Samsung Galaxy S26 Ultra de 512 GB está en Mercado Libre a MX$25,499, en la tienda oficial de Samsung, con 32% OFF.
+Quieres el mejor Galaxy que hay, con la mejor cámara y el máximo rendimiento, pero el precio de lista se va arriba de MX$37,000. El Samsung Galaxy S26 Ultra de 512 GB está en Mercado Libre a MX$25,690.24, en la tienda oficial de Samsung, con 32% OFF.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -18,7 +18,7 @@ Quieres el mejor Galaxy que hay, con la mejor cámara y el máximo rendimiento, 
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Samsung, la ficha marca MX$25,499 (precio de lista MX$37,999, 32% OFF), con envío gratis por FULL. La tienda es Samsung, Tienda oficial, con 4.9/5 y 8,469 opiniones, más de 1,000 vendidos.
+En Mercado Libre, en la tienda oficial de Samsung, la ficha marca MX$25,690.24 (precio de lista MX$37,999, 32% OFF), con envío gratis por FULL. La tienda es Samsung, Tienda oficial, con 4.9/5 y 8,469 opiniones, más de 1,000 vendidos. Ojo: la oferta destacada del catálogo hoy es de NUVITU a MX$23,999; la de Samsung Tienda oficial a MX$25,690.24 sigue en «Otras opciones de compra».
 
 Ojo con el stock: la ficha marca "¡ÚLTIMA UNIDAD!". La disponibilidad puede cambiar rápido: si te decides, no lo dejes para después.
 
@@ -39,7 +39,7 @@ Ojo con el stock: la ficha marca "¡ÚLTIMA UNIDAD!". La disponibilidad puede ca
 - Vendedor: Samsung, Tienda oficial, 4.9/5 con 8,469 opiniones, más de 1,000 vendidos. Compra solo en la tienda oficial.
 - Modelo: Samsung Galaxy S26 Ultra, 512 GB, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, según la ficha.
-- Precio: MX$25,499 frente a un precio de lista de MX$37,999 (32% OFF), verificado en vivo el 2 de diciembre.
+- Precio: MX$25,690.24 frente a un precio de lista de MX$37,999 (32% OFF), verificado en vivo el 2 de diciembre.
 - Stock: la ficha marca "¡ÚLTIMA UNIDAD!".
 
 ## Preguntas frecuentes
@@ -50,7 +50,7 @@ Sí: la ficha es de Samsung, Tienda oficial, con 4.9/5 y 8,469 opiniones.
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-MX$25,499, con precio de lista de MX$37,999: 32% OFF, verificado en vivo el 2 de diciembre.
+MX$25,690.24, con precio de lista de MX$37,999: 32% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿Quedan muchas unidades?
 
