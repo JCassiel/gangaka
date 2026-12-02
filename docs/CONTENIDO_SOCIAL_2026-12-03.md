@@ -2544,6 +2544,162 @@ precio final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A54. UGREEN Nexode 100W GaN Pared — sáb 30 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$773.57,
+lista MX$1,907.98, 59% OFF; checkout verificado MX$615.48
+(descuento vendedor −MX$20.09 + código PJ1B7FVZ044J −MX$118
++ Perks −MX$20, sin Tax). Vendedor: Ugreen Official Store,
+98.6% de reseñas positivas, 2.6M seguidores. 4.9/5 (2,254
+reseñas verificadas), +10,000 vendidos. Cargador de pared
+GaN 100W Nexode Pro, variante verificada US GaN 100W (no es
+el 100W GaN 6-en-1 de escritorio de ronda 19 ni el cargador
+200W GaN de viaje de ronda 17). Envío gratis (19–30 dic).
+OJO: la pista de ~MX$810–845 quedó por encima del precio vivo:
+la oferta real es mejor de lo esperado. Link de referido:
+https://s.click.aliexpress.com/e/_c3yhLqhB
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código PJ1B7FVZ044J venció. Esta pieza va
+el 30 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Cargador UGREEN Nexode 100W GaN por MX$615.48 en checkout verificado.
+>
+> El cargador UGREEN Nexode 100W GaN está en MX$773.57 en ficha (59% OFF sobre MX$1,907.98), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$615.48 con código. 100W GaN de pared para cargar la laptop de verdad en un solo enchufe.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Tu cargador actual sí levanta la laptop?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Cargador #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Nexode 100W GaN Pared: MX$773.57 en ficha, MX$615.48 en checkout (59% OFF). 100W para la laptop en un enchufe. https://s.click.aliexpress.com/e/_c3yhLqhB
+
+**Facebook (texto exacto propuesto):**
+
+> Cargador UGREEN Nexode 100W GaN por MX$615.48 en checkout verificado: UGREEN Nexode 100W GaN Pared en MX$773.57 (59% OFF sobre MX$1,907.98). Vendedor: Ugreen Official Store, 98.6% de reseñas positivas, 2.6M seguidores. En checkout verificado queda en MX$615.48 (descuento vendedor −MX$20.09 + código PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax). Cargador de pared GaN 100W Nexode Pro, variante US GaN 100W. Envío gratis (19–30 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c3yhLqhB
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** cargador de pared conectado a una laptop en un escritorio.
+
+---
+
+### A55. QCY MeloBuds N70 — dom 31 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$930.90,
+lista MX$2,115.68, 56% OFF; checkout verificado MX$760.90
+(código MXBF3 −MX$150 + Perks −MX$20, sin Tax). Vendedor: QCY
+Official Store, 97.5% de reseñas positivas, 2.1M seguidores.
+4.8/5 (4,580 reseñas verificadas), +10,000 vendidos. Audífonos
+TWS con ANC adaptativa, Bluetooth 6.0, LDAC, 6 micrófonos,
+50 h de batería, estuche de 480 mAh con carga inalámbrica,
+IPX5. Color verificado: TIGOLD. Envío gratis (12–23 dic).
+OJO: la pista de ~MX$856 quedó entre el precio vivo y el total
+con cupones. Link de referido:
+https://s.click.aliexpress.com/e/_c4NyIsgV
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF3 venció. Esta pieza va
+el 31 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Audífonos QCY MeloBuds N70 por MX$760.90 en checkout verificado.
+>
+> Los QCY MeloBuds N70 están en MX$930.90 en ficha (56% OFF sobre MX$2,115.68), en la tienda oficial de QCY en AliExpress. En checkout verificado quedan en MX$760.90 con código. ANC adaptativa, LDAC y 50 horas de batería.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Cuánto ruido aguanta tu trayecto sin ANC?
+
+**Hashtags IG:** #Gangaka #OfertasTech #QCY #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> QCY MeloBuds N70: MX$930.90 en ficha, MX$760.90 en checkout (56% OFF). ANC adaptativa, LDAC, 50 h. https://s.click.aliexpress.com/e/_c4NyIsgV
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos QCY MeloBuds N70 por MX$760.90 en checkout verificado: QCY MeloBuds N70 en MX$930.90 (56% OFF sobre MX$2,115.68). Vendedor: QCY Official Store, 97.5% de reseñas positivas, 2.1M seguidores. En checkout verificado quedan en MX$760.90 (código MXBF3 −MX$150 + Perks −MX$20, sin Tax). ANC adaptativa, Bluetooth 6.0, LDAC, 6 micrófonos, 50 h de batería, estuche con carga inalámbrica, IPX5. Color TIGOLD. Envío gratis (12–23 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c4NyIsgV
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona con audífonos in-ear en el transporte público.
+
+---
+
+### A56. 8BitDo Ultimate 2 — lun 1 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$812.85;
+checkout verificado MX$674.85 (código PJ1B7FVZ044J −MX$118
++ Perks −MX$20, sin Tax). Vendedor: 8Bitdo Official Store,
+99.2% de reseñas positivas, 151.9K seguidores. 4.9/5 (1,208
+reseñas verificadas), +5,000 vendidos. Control inalámbrico con
+joysticks TMR, gatillos conmutables y control de movimiento.
+Variante verificada: 2.4G con base de carga para PC/Android
+(NO la variante Bluetooth para Switch), color morado. Envío
+gratis (12–23 dic). OJO: el precio de lista de la ficha
+(MX$10,024.01) está claramente inflado; el precio vivo
+(MX$812.85) es el ancla real. La pista de ~MX$772 quedó entre
+el precio vivo y el total con cupones. Link de referido:
+https://s.click.aliexpress.com/e/_c3BVVZAd
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código PJ1B7FVZ044J venció. Esta pieza va
+el 1 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Control 8BitDo Ultimate 2 por MX$674.85 en checkout verificado.
+>
+> El 8BitDo Ultimate 2 está en MX$812.85 en ficha, en la tienda oficial de 8BitDo en AliExpress. En checkout verificado queda en MX$674.85 con código. Joysticks TMR, 2.4G con base de carga para PC y Android.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: esta es la 2.4G con base, no la Bluetooth para Switch.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Tu control ya tiene drift?
+
+**Hashtags IG:** #Gangaka #OfertasTech #8BitDo #Gaming #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> 8BitDo Ultimate 2: MX$812.85 en ficha, MX$674.85 en checkout. Joysticks TMR, 2.4G con base para PC/Android. https://s.click.aliexpress.com/e/_c3BVVZAd
+
+**Facebook (texto exacto propuesto):**
+
+> Control 8BitDo Ultimate 2 por MX$674.85 en checkout verificado: 8BitDo Ultimate 2 en MX$812.85. Vendedor: 8Bitdo Official Store, 99.2% de reseñas positivas, 151.9K seguidores. En checkout verificado queda en MX$674.85 (código PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax). Joysticks TMR, gatillos conmutables, control de movimiento, variante 2.4G con base de carga para PC/Android (no la Bluetooth para Switch), color morado. Envío gratis (12–23 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones. Ojo: el precio de lista de la ficha (MX$10,024.01) está inflado; el precio vivo es el ancla real.
+>
+> https://s.click.aliexpress.com/e/_c3BVVZAd
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** control de videojuegos sobre un escritorio junto a una PC.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2565,10 +2721,11 @@ precio final en AliExpress varía por cuenta y cupones.
       16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
       A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
       para A47, 24 ene para A48, 25 ene para A49, 26 ene para A50,
-      27 ene para A51 y 28 ene para A52, 29 ene para A53).
+      27 ene para A51 y 28 ene para A52, 29 ene para A53, 30 ene para
+      A54, 31 ene para A55 y 1 feb para A56).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A53,
+      con un máximo de una por día; si prefiere otras fechas para A9–A56,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
