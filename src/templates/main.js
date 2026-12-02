@@ -9,6 +9,10 @@
 // 3) Medición de clics salientes: cada clic en un botón de compra envía un
 //    beacon POST a /api/clicks (Pages Function), sin bloquear la navegación
 //    ni usar cookies.
+// 4) Medición de Core Web Vitals (P1-22): LCP, CLS e INP con
+//    PerformanceObserver nativo (sin librerías ni cookies); un solo beacon
+//    POST a /api/vitals al salir de la página. Los valores quedan en los
+//    logs del Worker (sin KV no hay agregación; ver docs/RENDIMIENTO.md).
 (() => {
   "use strict";
 
@@ -329,11 +333,49 @@
     compute();
   }
 
+  function initWebVitals() {
+    if (!("PerformanceObserver" in window) || !navigator.sendBeacon) return;
+    let lcp = null, cls = 0, inp = null, sent = false;
+    try {
+      const lcpObs = new PerformanceObserver(list => {
+        const entries = list.getEntries();
+        const last = entries[entries.length - 1];
+        if (last) lcp = Math.round(last.renderTime || last.loadTime || last.startTime);
+      });
+      lcpObs.observe({ type: "largest-contentful-paint", buffered: true });
+      const clsObs = new PerformanceObserver(list => {
+        list.getEntries().forEach(e => { if (!e.hadRecentInput) cls += e.value; });
+      });
+      clsObs.observe({ type: "layout-shift", buffered: true });
+      // INP aproximado: duración máxima de eventos con interacción.
+      const inpObs = new PerformanceObserver(list => {
+        list.getEntries().forEach(e => {
+          if (e.interactionId) inp = Math.max(inp || 0, Math.round(e.duration));
+        });
+      });
+      inpObs.observe({ type: "event", buffered: true, durationThreshold: 16 });
+    } catch (e) { return; }
+    function send() {
+      if (sent || lcp === null) return;
+      sent = true;
+      try {
+        navigator.sendBeacon("/api/vitals", JSON.stringify({
+          path: location.pathname,
+          lcp_ms: lcp,
+          cls: Math.round(cls * 1000) / 1000,
+          inp_ms: inp,
+        }));
+      } catch (e) { /* la medición nunca debe romper la navegación */ }
+    }
+    window.addEventListener("pagehide", send);
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
     initClickTracking();
     initCalculator();
+    initWebVitals();
   }
 
   if (document.readyState === "loading") {

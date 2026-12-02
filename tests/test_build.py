@@ -878,6 +878,33 @@ def test_medicion_clics_salientes(tmp_path):
     assert 'data-click-product="nintendo-switch-2"' in ficha
 
 
+def test_imagen_hero_eager_y_vitals(tmp_path):
+    """P1-22: la imagen principal de ficha y post es eager + fetchpriority
+    (es el LCP); main.js mide LCP/CLS/INP y envía beacon a /api/vitals;
+    el worker lo registra."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'loading="eager"' in ficha
+    assert 'fetchpriority="high"' in ficha
+    assert 'decoding="async"' in ficha
+    assert 'loading="lazy"' not in ficha
+    listicle = (out / "blog" / "top-5-fitness-diciembre-2026" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'loading="eager"' in listicle
+    assert 'fetchpriority="high"' in listicle
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "/api/vitals" in js
+    assert "largest-contentful-paint" in js
+    assert "layout-shift" in js
+    assert "pagehide" in js
+    worker = (out / "_worker.js").read_text(encoding="utf-8")
+    assert "/api/vitals" in worker
+    assert "web_vitals" in worker
+    assert "lcp_ms" in worker
+
+
 def test_parse_rating():
     """P1-16: parse_rating extrae (rating, conteo) de la nota verificada;
     sin conteo no inventa nada."""

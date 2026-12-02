@@ -726,7 +726,8 @@ def product_image_html(product: dict) -> str:
             '<figure class="product-media">'
             f'<img class="product-image" src="/productos/{html.escape(image, quote=True)}" '
             f'alt="{html.escape(product["name"], quote=True)}" '
-            f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" loading="lazy">'
+            f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" '
+            f'loading="eager" fetchpriority="high" decoding="async">'
             "</figure>"
         )
     return (
@@ -1931,7 +1932,8 @@ def build_site(out_dir: Path) -> dict:
                 '<figure class="product-media">'
                 f'<img class="product-image" src="{html.escape(rel, quote=True)}" '
                 f'alt="{html.escape(display_title, quote=True)}" '
-                f'width="{image_url[1]}" height="{image_url[2]}" loading="lazy">'
+                f'width="{image_url[1]}" height="{image_url[2]}" '
+                f'loading="eager" fetchpriority="high" decoding="async">'
                 "</figure>"
             )
         content = render_template(blog_post_tpl, {
