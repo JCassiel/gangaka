@@ -42,6 +42,10 @@ JS_FILE = TEMPLATES_DIR / "main.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
 FITNESS_HERO_FILE = ASSETS_DIR / "fitness-hero.webp"
+# Fotos de producto: JPEG 1200x900 (4:3), calidad 85, sin EXIF.
+PRODUCT_IMAGES_DIR = ASSETS_DIR / "productos"
+PRODUCT_IMAGE_WIDTH = 1200
+PRODUCT_IMAGE_HEIGHT = 900
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -292,6 +296,7 @@ def load_data() -> dict:
     validate_with_schema(products, SCHEMAS_DIR / "products.schema.json", "products.json")
     validate_with_schema(stores, SCHEMAS_DIR / "stores.schema.json", "stores.json")
     validate_products(products)
+    validate_product_images(products)
     validate_stores(stores)
     validate_price_history(history, {p["id"] for p in products})
     validate_rates(rates)
@@ -483,6 +488,82 @@ def is_publishable(product: dict) -> bool:
     un producto, el producto se omite y se busca otro similar.
     """
     return any((product.get("links") or {}).values())
+
+
+def jpeg_dimensions(path: Path) -> tuple[int, int] | None:
+    """Lee (ancho, alto) de un JPEG sin dependencias (marcador SOF0/SOF1/SOF2).
+
+    Mismo código que usa TrabajaIA para las dimensiones reales de las
+    imágenes de sus posts.
+    """
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):  # SOF0/1/2
+            height = int.from_bytes(data[i + 5:i + 7], "big")
+            width = int.from_bytes(data[i + 7:i + 9], "big")
+            return width, height
+        if marker == 0xDA:  # SOS: empieza el escaneo, no hay más SOF
+            return None
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        i += 2 + length
+    return None
+
+
+def validate_product_images(products: list) -> None:
+    """Foto de producto: si `image` está puesto, el archivo debe existir
+    en src/assets/productos/ y medir 1200x900.
+
+    La regla completa (publicado => foto o registro en
+    data/pending_photos.json) la exige el test test_product_images.py;
+    aquí solo se valida lo declarado, para que un archivo ausente o con
+    otras dimensiones rompa el build en vez de publicar una ficha rota.
+    """
+    for p in products:
+        image = p.get("image")
+        if image is None:
+            continue
+        path = PRODUCT_IMAGES_DIR / image
+        if not path.is_file():
+            raise ValueError(
+                f"{p['id']}: image declarado pero falta el archivo: {path}")
+        dims = jpeg_dimensions(path)
+        if dims != (PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT):
+            raise ValueError(
+                f"{p['id']}: image debe medir "
+                f"{PRODUCT_IMAGE_WIDTH}x{PRODUCT_IMAGE_HEIGHT}, mide {dims}")
+
+
+def product_image_html(product: dict) -> str:
+    """Foto de la ficha: <img> estándar si hay image, o el hueco
+    reservado (mismo que antes) mientras la foto está pendiente."""
+    image = product.get("image")
+    if image:
+        return (
+            '<figure class="product-media">'
+            f'<img class="product-image" src="/productos/{html.escape(image, quote=True)}" '
+            f'alt="{html.escape(product["name"], quote=True)}" '
+            f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" loading="lazy">'
+            "</figure>"
+        )
+    return (
+        '<div class="product-media-slot" aria-label="Espacio reservado para imagen oficial del producto">'
+        "<div>"
+        f'<p class="eyebrow">{html.escape(NICHES[product["niche"]]["title"])} · {html.escape(CATEGORY_LABELS[product["category"]])}</p>'
+        f'<p class="product-media-title">{html.escape(product["name"])}</p>'
+        "</div>"
+        '<p class="product-media-caption">Imagen oficial pendiente del pipeline de APIs de tiendas.</p>'
+        "</div>"
+    )
 
 
 def buy_html(product: dict, stores_by_id: dict) -> str:
@@ -878,11 +959,15 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
 
 def render_page(site: dict, rates: dict, content_html: str, title: str,
                 description: str, path: str, active: str,
-                theme: str = "tech") -> str:
+                theme: str = "tech",
+                og_image: tuple[str, int, int] | None = None) -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
     tech no llevan el atributo.
+
+    og_image: (url absoluta, ancho, alto) para el og:image de la página;
+    si no se pasa, se usa la imagen global /og-image.jpg cuando existe.
     """
     base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
     header_html, footer_html = render_header_footer(site, active)
@@ -891,7 +976,15 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         if FAVICON_FILE.exists() else ""
     )
     og_tags = ""
-    if OG_IMAGE_FILE.exists():
+    if og_image is not None:
+        og_url, og_w, og_h = og_image
+        og_tags = (
+            f'<meta property="og:image" content="{og_url}">\n  '
+            f'<meta property="og:image:width" content="{og_w}">\n  '
+            f'<meta property="og:image:height" content="{og_h}">\n  '
+            f'<meta name="twitter:image" content="{og_url}">'
+        )
+    elif OG_IMAGE_FILE.exists():
         og_url = f"https://{site['domain']}/og-image.jpg"
         og_tags = (
             f'<meta property="og:image" content="{og_url}">\n  '
@@ -1120,14 +1213,22 @@ def build_site(out_dir: Path) -> dict:
             "price_note": note,
             "price_source": source,
             "price_source_date": source_date,
+            "product_image_html": product_image_html(p),
         }
         content = render_template(product_tpl, ctx) + product_jsonld(p, site, rates)
+        product_og = None
+        if p.get("image"):
+            product_og = (
+                f"https://{site['domain']}/productos/{p['image']}",
+                PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT,
+            )
         pages[f"/producto/{p['id']}/"] = render_page(
             site, rates, content,
             f"{p['name']} — precio y ofertas — {site['site_name']}",
             f"Precio de {p['name']} verificado y seguido a diario. "
             f"{note}"[:160],
             f"/producto/{p['id']}/", p["niche"], theme=p["niche"],
+            og_image=product_og,
         )
 
     # Blog: índice + un post por publicación (los borradores no se generan).
@@ -1234,6 +1335,11 @@ def build_site(out_dir: Path) -> dict:
             shutil.copyfile(OG_IMAGE_FILE, tmp / "og-image.jpg")
         if FITNESS_HERO_FILE.exists():
             shutil.copyfile(FITNESS_HERO_FILE, tmp / "fitness-hero.webp")
+        if PRODUCT_IMAGES_DIR.is_dir():
+            dest_dir = tmp / "productos"
+            dest_dir.mkdir(exist_ok=True)
+            for img in sorted(PRODUCT_IMAGES_DIR.glob("*.jpg")):
+                shutil.copyfile(img, dest_dir / img.name)
 
         if out_dir.exists():
             shutil.rmtree(out_dir)
