@@ -54,5 +54,19 @@
     "referral_url": "https://s.click.aliexpress.com/e/_c3Z6j9mH",
     "requirements": "Cuenta Portals; pago mínimo ~$16 USD reportado",
     "status": "active"
+  },
+  {
+    "id": "eneba",
+    "name": "Eneba",
+    "program_url": "https://www.eneba.com/become-affiliate",
+    "referral_url": null,
+    "commission": "2-5% por venta, cookie 30 días; pago por PayPal o transferencia; las tarjetas regalo no generan comisión",
+    "cookie": "30 días",
+    "countries": [
+      "MX"
+    ],
+    "status": "pending-link",
+    "requirements": "Solicitud de afiliado aprobada por el manager de Eneba (responde en 1-3 días hábiles); solo vendedores con buena reputación (500+ reseñas, 98%+)",
+    "how_to_collect": "Solicitud en eneba.com/become-affiliate — NO enviada (decisión de Cassiel 2 dic 2026: esperar a tener tráfico). El link solo se carga cuando el manager la apruebe y se copie del panel de afiliado. Sin inventar."
   }
 ]

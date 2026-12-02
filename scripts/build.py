@@ -76,6 +76,7 @@ NICHES = {
 CATEGORY_LABELS = {
     "handhelds": "Handhelds y consolas",
     "juegos": "Juegos",
+    "juegos-digitales": "Juegos digitales",
     "audio": "Audio",
     "pc-hardware": "PC y hardware",
     "cocina": "Cocina",
