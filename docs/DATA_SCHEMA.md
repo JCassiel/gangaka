@@ -28,6 +28,14 @@
 | `stores` | string[] | Ids de `stores.json` donde se consigue. Cada uno debe tener entrada en `links` (aunque sea `null`). |
 | `links` | objeto | `{store_id: url \| null}`. `null` = link pendiente de recoger del navegador de Cassiel. Nunca inventar una URL. |
 | `external_ids` | objeto | Opcional. `{store_id: id}`. Id del anuncio/producto en la tienda para el sondeo diario por API (`mercadolibre-mx`: `MLM...`, `aliexpress`: id numérico del producto). Sin él, esa tienda no se sondea aunque tenga link. Ver `docs/PLAN_POLLING_PRECIOS.md`. |
+| `image` | string \| null | Foto real del producto, sacada de su listing oficial: `src/assets/productos/<id>.jpg`, **JPEG 1200×900 (4:3), calidad 85, sin EXIF**. `null` = foto pendiente (ver `data/pending_photos.json`). Nunca una foto genérica de stock ni generada. |
+
+**Fotos de producto (estándar 1200×900):**
+
+- La ficha muestra la foto arriba, `<img src="/productos/<id>.jpg" alt="<nombre>" width="1200" height="900">`, y la usa como `og:image` (1200×900). El build copia `src/assets/productos/*.jpg` al sitio.
+- Regla: un producto publicado (con link activo) debe tener `image` no nulo **o** estar registrado en `data/pending_photos.json` con su motivo y su `listing_url`; el test `test_product_images.py` lo exige. Si `image` está puesto, el archivo debe existir y medir 1200×900 o el build falla.
+- Para estandarizar una foto descargada del listing: `python3 scripts/standardize_product_image.py <imagen-origen> <product-id>` (recorta al centro a 4:3, redimensiona a 1200×900, JPEG q85 sin EXIF, y verifica las dimensiones). Después: poner `"image": "<id>.jpg"` en `products.json` y quitar la entrada en `data/pending_photos.json`.
+- Nota: el build **no** copia `src/assets/blog/` al sitio (las fotos de los posts aún no se renderizan); solo `src/assets/productos/` se copia.
 
 **Reglas de calidad (las hace cumplir `build.py`, el build falla si se
 rompen):**
