@@ -1,0 +1,2401 @@
+# Scouting Gangaka — Ronda 3 (2026-12-02)
+
+Solo investigación web. **Nada verificado en vivo, nada cargado al sitio.**
+Precios pista = lo que publicó la fuente; la verificación en vivo decide.
+
+- **Fecha de la ronda:** 2 dic 2026 (búsquedas entre 04:00 y 05:00 UTC, o sea 22:00–23:00 CST del 1 dic y madrugada del 2 dic).
+- **Conversión de referencia:** 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026).
+- **Fuentes:** Promodescuentos, ChapatuPromo, Debate, RadarDeProductos, JoDi Promos, InstaShop, productosmx.shop, datobarato.com, Veredicto, Facebook Detector de Ofertas MX / Ofertones México / Radar de Ofertas / EL TOP.
+- **NO repetidos:** se cruzó contra `docs/SCOUTING_CANDIDATOS_2026-12-01.md` (80 candidatos, 31 descartados), `data/products.json` (22 productos) y `docs/PLAN_FITNESS_SEMILLA.md` (16 fitness). Nada de esta lista duplica esos archivos.
+- **Regla de calidad (PLAN_TRAFICO_ORGANICO.md §1.2b):** vendedor oficial, buenas reseñas, buen precio, envío gratis salvo oferta muy buena con envío no excesivo. Solo Amazon / AliExpress / Mercado Libre con link de referido.
+- **⚠️ URGENTE — AliExpress:** Cyber Monday termina **3 dic 19:59 CT** y los códigos MXBF vencen **3 dic 19:59 CT**. Los precios de AliExpress de esta ronda que dependan de cupones/monedas pueden morir el 3 dic.
+- **⚠️ Amazon MX aparcado:** la verificación en vivo de Amazon sigue bloqueada por detección de automatización (decisión de Cassiel 1 dic 20:22). Los candidatos Amazon de esta ronda se verifican por la ruta "Cassiel navega, Manolo solo lee" o con los links SiteStripe que él copie.
+- **⚠️ ARS ≠ MXN:** varias cuentas de ofertas (Descuentos Rata, Cazador de Ofertas) publican precios de Mercado Libre **Argentina** en pesos argentinos ($28,743, $69,990, $154,289). Esos NO son MXN y van a descartados, no a candidatos.
+
+## Candidatos principales (30)
+
+### Mandos y controles (AliExpress)
+
+#### C1. 8BitDo Ultimate 2C — ≈ $406 MXN (AliExpress)
+- **Precio pista:** €19.64 ≈ $406 MXN.
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (el más fresco de la ronda). Mínimo 34 días €18.83 / máximo €27.17.
+- **Por qué podría pasar:** 8Bitdo Official Store (98.5% positivas), 2,539 reseñas, 10,000+ vendidos. El mando barato con Hall effect más vendido de AliExpress; variante barata del Ultimate 2 (C2).
+
+#### C2. 8BitDo Ultimate 2 — $667 MXN (AliExpress)
+- **Precio pista:** $667 MXN (de $1,015, −34%).
+- **Fuente:** Promodescuentos, 1 nov 2026. También $734–759 con cupón (23 sep 2026).
+- **Por qué podría pasar:** versión calidad-precio del 2C (mejores gatillos, TMR/Hall, Bluetooth + 2.4G + cable). Par perfecto con C1: barato (2C) + calidad-precio (2).
+
+#### C3. GameSir Nova Lite — $188 MXN (AliExpress)
+- **Precio pista:** $188 MXN (de $587, −68%).
+- **Fuente:** Promodescuentos (grupo Nintendo), 25 nov 2026.
+- **Por qué podría pasar:** Hall effect, Bluetooth, Switch/PC/móvil. El precio más bajo de toda la ronda. Verificar en vivo que no dependa de comprar 3 ítems (otra publicación del mismo mando a $176 exigía 3 productos en el carrito).
+
+#### C4. GameSir G7 Pro (alámbrico, licencia Xbox) — $684–768 MXN (AliExpress)
+- **Precio pista:** $684 MXN con monedas (13 nov 2026); $768 con monedas (1 nov 2026).
+- **Fuente:** Promodescuentos, 13 nov 2026.
+- **Por qué podría pasar:** GameSir es Brand+ en AliExpress; mando Xbox licenciado con Hall effect a precio de mando genérico. OJO: el precio depende de monedas. La versión inalámbrica 1000Hz está a $1,303 y la edición Zenless Zone Zero a $2,207 (5 y 4 nov 2026) — no son el mismo producto, no mezclar.
+
+#### C5. GameSir X4 Aileron (mando móvil, licencia Xbox) — $1,329 MXN (AliExpress)
+- **Precio pista:** $1,329 MXN (de $1,953, −32%).
+- **Fuente:** Promodescuentos, 11 nov 2026. Envío gratis.
+- **Por qué podría pasar:** mando telescópico para móvil con licencia Xbox, categoría nueva para el sitio (gaming móvil). Verificar vendedor oficial GameSir en la ficha.
+
+### Cargadores y power banks
+
+#### C6. Anker Nano 30W — $193.55 MXN (Amazon MX, por confirmar tienda)
+- **Precio pista:** $193.55 MXN (−45%).
+- **Fuente:** geekzilla.tech, Black Friday Anker, ~27 nov 2026.
+- **Por qué podría pasar:** Anker es marca top en cargadores; 30W USB-C a menos de $200 es precio de entrada. La tienda es presumiblemente Amazon MX (Geekzilla enlaza ahí habitualmente) — **confirmar en vivo**; si no es Amazon/AE/ML, no entra.
+
+#### C7. Anker 65W 3 puertos — $399 MXN (Amazon MX, por confirmar tienda)
+- **Precio pista:** $399 MXN (−50%).
+- **Fuente:** geekzilla.tech, Black Friday Anker, ~27 nov 2026.
+- **Por qué podría pasar:** 65W para laptop + 2 dispositivos más por $399; el UGREEN 65W ya en el sitio está a $567.89, así que este sería el más barato de su tier. Confirmar tienda en vivo.
+
+#### C8. Anker Nano 45W GaN con pantalla — $459 MXN (Amazon MX, por confirmar tienda)
+- **Precio pista:** $459 MXN (−43%).
+- **Fuente:** geekzilla.tech, Black Friday Anker, ~27 nov 2026.
+- **Por qué podría pasar:** GaN con pantalla de potencia (nicho curioso, útil para saber qué está cargando). Confirmar tienda en vivo.
+
+#### C9. Anker 100W 3 puertos con pantalla — $799 MXN (Amazon MX, por confirmar tienda)
+- **Precio pista:** $799 MXN (−47%).
+- **Fuente:** geekzilla.tech, Black Friday Anker, ~27 nov 2026.
+- **Por qué podría pasar:** 100W para MacBook + 2 puertos más; compite directo con el UGREEN Nexode 100W (C15). Confirmar tienda en vivo.
+
+#### C10. Anker Soundcore P20i — $329 MXN (Amazon MX)
+- **Precio pista:** $329 MXN (−49%).
+- **Fuente:** Promodescuentos, 10 nov 2026 (Amazon).
+- **Por qué podría pasar:** TWS barato de marca conocida; buen complemento del catálogo de audio (FreeClip $1,925 / Sony XM5 $4,699 dejan hueco abajo). Verificación por ruta Amazon (Cassiel navega).
+
+#### C11. Anker Soundcore Space Q45 — $1,899 MXN (Mercado Libre)
+- **Precio pista:** $1,899 MXN (de $3,199, −40%), envío Full.
+- **Fuente:** Debate, 24 nov 2026.
+- **Por qué podría pasar:** over-ear con ANC, el escalón entre los TWS baratos y el Sony XM5 ($4,699). Verificar vendedor oficial Anker/Soundcore en ML.
+
+### Audio (Samsung, Baseus)
+
+#### C12. Samsung Galaxy Buds4 — $2,015.79 MXN (Mercado Libre)
+- **Precio pista:** $2,015.79 MXN (de $2,999, −32%).
+- **Fuente:** Debate, 26 nov 2026 (Black Friday Samsung, tienda oficial Samsung en ML).
+- **Por qué podría pasar:** TWS Samsung con ANC a ~$2,000; tienda oficial Samsung. Versión barata de C13.
+
+#### C13. Samsung Galaxy Buds4 Pro — $2,799 MXN (Mercado Libre)
+- **Precio pista:** $2,799 MXN (de $4,099, −31%), envío Full.
+- **Fuente:** Debate, 17 nov 2026.
+- **Por qué podría pasar:** flagship Samsung con ANC; el precio varía por color (negro $3,109 el 28 oct / $3,019 el 17 oct) — verificar el color barato en vivo. Par con C12: barato + Pro.
+
+#### C14. Baseus Bowie MC2 Air (clip-on, open-ear) — $523 MXN (AliExpress)
+- **Precio pista:** $523 MXN (de $948, 44% OFF).
+- **Fuente:** Facebook Radar de Ofertas, 11 nov 2026. Vendedor: BASEUS Co., Ltd. Store, +16,000 vendidos.
+- **Por qué podría pasar:** diseño clip-on open-ear (mismo nicho que el FreeClip que Cassiel usa y prefiere), SuperBass 2.0, 4 micrófonos con IA, IP67. A $523 es el open-ear más barato del catálogo potencial.
+
+### Cargador UGREEN 100W
+
+#### C15. UGREEN Nexode 100W GaN (+ cable PD 1M) — $297–810 MXN (AliExpress)
+- **Precio pista:** $297.14 MXN pagados por un usuario (con monedas + cupones + pago en USD por PayPal); ficha sin monedas ≈ $41.20 USD ≈ $810 MXN.
+- **Fuente:** Promodescuentos (usuario Dino013, Buen Fin) + ChapatuPromo, 1 dic 2026 (ficha $41.20, de $100.98, −57%).
+- **Por qué podría pasar:** Ugreen Official Store; 100W para laptop es el siguiente tier del cargador 65W ya publicado ($567.89). OJO: el precio real varía muchísimo por cuenta (monedas/cupones) — aplica la regla de rango de AliExpress. InstaShop (1 dic 2026) marca este modelo "más alto de lo habitual" vs su mínimo de €41.64 — verificar en vivo antes de cantar victoria.
+
+### Teclados
+
+#### C16. Redragon K630 Dragonborn 60% RGB — $689 MXN (Mercado Libre)
+- **Precio pista:** $689 MXN (27% OFF de $951), envío FULL "Llega gratis mañana".
+- **Fuente:** Facebook Oferton MX, 29 oct 2026; también $669.75 (29% OFF) en Facebook Steve Melo, 15 oct 2026. Vendedor: **Tienda oficial Redragon** en ML, 4.8★, +1,000 vendidos, MÁS VENDIDO, 1º en Teclados Físicos Redragon.
+- **Por qué podría pasar:** el teclado mecánico 60% más vendido de ML México, tienda oficial, reseñas sólidas. **⚠️ Precio de octubre 2026 — verificar vigencia en vivo, puede estar muerto.** El $28,743 que circula en la misma captura es ARS (ML Argentina), NO usar.
+
+### Streaming / TV Box (Mercado Libre)
+
+#### C17. Xiaomi TV Box S (3rd Gen) 4K — $1,383 MXN (Mercado Libre)
+- **Precio pista:** $1,383 MXN.
+- **Fuente:** datobarato.com, guía actualizada **1 dic 2026** (ML).
+- **Por qué podría pasar:** Google TV nativo, 4K Dolby Vision + HDR10+, Chromecast integrado, 2 GB RAM. La guía lo llama "el rey absoluto del streaming". Categoría nueva para Gangaka (streaming) con mucho tráfico potencial. Verificar vendedor oficial Xiaomi en vivo.
+
+#### C18. Roku Express HD — $649 MXN (Mercado Libre)
+- **Precio pista:** $649 MXN.
+- **Fuente:** datobarato.com, guía actualizada 1 dic 2026 (ML).
+- **Por qué podría pasar:** el streamer más simple y barato para adultos mayores / segunda TV; interfaz Roku, canales gratuitos. Par barato del C17.
+
+### Cámaras de seguridad Tapo (Mercado Libre)
+
+#### C19. Tapo C200 (interior) — $399 MXN (Mercado Libre)
+- **Precio pista:** $399 MXN.
+- **Fuente:** Melibel, actualizado 29 nov 2026 (rango $349–839); LadyOferta: ML $399, últ. 28 nov 2026, 54 observaciones. Amazon $499.
+- **Por qué podría pasar:** la cámara interior más popular de TP-Link; dos fuentes independientes coinciden en $399. Verificar vendedor oficial TP-Link en vivo.
+
+#### C20. Tapo C500 (exterior) — $799 MXN (Mercado Libre)
+- **Precio pista:** $799 MXN (normal $1,266, −36%).
+- **Fuente:** Veredicto, 30 nov 2026 (ML + Amazon).
+- **Por qué podría pasar:** exterior con movimiento; el descuento es real contra su propio normal. Par exterior del C19.
+
+#### C21. Tapo C310 (exterior 2K) — $629 MXN (Mercado Libre)
+- **Precio pista:** $629 MXN (de $699, −10%), 4.8★ (11,384 reseñas), +10,000 vendidos, MÁS VENDIDO.
+- **Fuente:** Facebook MacroOfertas, 27 nov 2026.
+- **Por qué podría pasar:** la Tapo exterior con más reseñas de la lista; precio bajo y probado por volumen. Verificar vendedor oficial.
+
+#### C22. Tapo C530WS 3K (exterior) — $1,199 MXN (Mercado Libre)
+- **Precio pista:** $1,199 MXN (normal $1,534, −21%).
+- **Fuente:** Veredicto, 30 nov 2026.
+- **Por qué podría pasar:** 3K, el tier alto de la familia Tapo exterior; descuento real contra su normal.
+
+#### C23. Tapo C545D dual 2K doble lente — $1,599 MXN (Mercado Libre)
+- **Precio pista:** $1,599 MXN (de $1,799), 4.9★, MÁS VENDIDO.
+- **Fuente:** Facebook Ofertas Flash, 18 nov 2026.
+- **Por qué podría pasar:** doble lente (una fija + una con movimiento), el modelo más completo de la familia; 4.9★.
+- **Nota:** la Tapo C520WS ($999, Veredicto 30 nov) ya era candidata N11 de la ronda 2 ($949, 8 oct) — no es nueva, solo se actualiza la pista.
+
+### Pantallas / TV (Mercado Libre)
+
+#### C24. LG Nano 4K 50" (2026) — $5,890 MXN (Mercado Libre)
+- **Precio pista:** $5,890 MXN (de $12,218.70, −51%), 15 MSI.
+- **Fuente:** merca20, ~11 nov 2026. Vendedor: **tienda oficial LG en ML**, 4.9★ (37 opiniones).
+- **Por qué podría pasar:** TV 4K de marca top a mitad de precio de lista, tienda oficial. Categoría nueva (TV) para el sitio. La de 55" está a $5,990 (Debate, 16 nov 2026, −55% de $13,518, envío Full) — casi el mismo precio por 5" más; verificar ambas en vivo y publicar la que salga mejor.
+
+### Cocina tech (Mercado Libre)
+
+#### C25. Nespresso Vertuo Pop + Aeroccino (negro) — $2,019 MXN (Mercado Libre)
+- **Precio pista:** $2,019 MXN.
+- **Fuente:** productosmx.shop, precios actualizados 24 nov 2026 (ML).
+- **Por qué podría pasar:** la Vertuo Pop con espumador de leche incluido; el mismo modelo solo estaba a $3,500 (resenalibre, 23 nov; mínimo registrado $2,099) y en sep 2026 llegó a $1,745 (Facebook Ofertones, 16 sep — viejo). Verificar vendedor oficial Nespresso en vivo.
+
+#### C26. Nespresso Essenza Mini (negro) + cápsulas — $2,713 MXN (Mercado Libre)
+- **Precio pista:** $2,713 MXN.
+- **Fuente:** productosmx.shop, precios actualizados 24 nov 2026 (ML).
+- **Por qué podría pasar:** la Nespresso de entrada; el pack con cápsulas de regalo añade valor. Verificar vendedor oficial.
+
+### Fitness / wearables
+
+#### C27. Xiaomi Smart Band 9 Active — $590 MXN (Mercado Libre)
+- **Precio pista:** $590 MXN (de $999, 40% OFF), 4.8★ (22,684 reseñas), +10,000 vendidos, envío gratis.
+- **Fuente:** Facebook EL TOP, **2 dic 2026 (hoy)**; JoDi Promos: $543.96 (de $918.47, −41%), verificado 1 dic 2026.
+- **Por qué podría pasar:** la banda fitness más vendida de ML México; 18 días de batería, 5ATM, pantalla 1.47" 60Hz. Precio de hoy, dos fuentes coinciden (~$544–590). Fitness barato que complementa el Huawei Band 10 del plan semilla (aún sin verificar).
+
+#### C28. Garmin Vivoactive 5 (Black/Slate) — $3,412 MXN (Amazon MX)
+- **Precio pista:** $3,412 MXN (de $5,299, −36%), 3 MSI de $1,137.
+- **Fuente:** Debate, 22 nov 2026 (Amazon México).
+- **Por qué podría pasar:** GPS, AMOLED 1.2", 11 días de batería, 30+ perfiles deportivos, control de recuperación. El Garmin con mejor relación precio/funciones de la lista. Verificación por ruta Amazon (Cassiel navega).
+
+#### C29. Garmin Vivoactive 6 (negro) — $4,723 MXN (Mercado Libre)
+- **Precio pista:** $4,723 MXN (de $6,299, −25%).
+- **Fuente:** Promodescuentos, 13 nov 2026 (ML).
+- **Por qué podría pasar:** el sucesor del C28 con pantalla más grande y más funciones; −25% real. Par con C28: Vivoactive 5 barato + 6 nuevo.
+
+#### C30. Par mancuernas hexagonales Bluelander 20 lb (9 kg c/u) — $898 MXN (Mercado Libre)
+- **Precio pista:** $898 MXN (de $1,709, 47% OFF), cupón → $808.20.
+- **Fuente:** Facebook Ofertones México 2.0, 7 oct 2026; también $899 (47% OFF) en Facebook Sofía Ramírez, 17 jul 2026. Vendedor: **tienda oficial Bluelander**, +5,000 vendidos, MÁS VENDIDO, 4.9★ (1,809 reseñas).
+- **Por qué podría pasar:** el par de mancuernas más vendido de ML; tienda oficial, reseñas excelentes. **⚠️ Precio de octubre 2026 — verificar vigencia en vivo.** La mancuerna ajustable Lincky del plan semilla es otro producto (no duplica).
+
+## Segunda línea (17)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | 8BitDo Ultimate 3C+ | $356 MXN | AliExpress | Promodescuentos, 9 nov 2026 | El 2C (C1) es más fresco; este es su hermano menor con cupón de vendedor |
+| S2 | 8BitDo R8 mouse retro Xbox Edition | $666 MXN con monedas | AliExpress | Promodescuentos, nov 2026 | Precio depende de monedas; mouse retro con licencia Xbox, curioso |
+| S3 | Anker MagGo 2 Pro Qi2.2 25W 10,000 mAh | $1,899 MXN | Amazon MX* | geekzilla.tech, ~27 nov 2026 | Power bank magnético Qi2.2; *confirmar tienda |
+| S4 | Anker Prime Power Bank 27,650 mAh 250W | $2,899 MXN | Amazon MX* | geekzilla.tech, ~27 nov 2026 | Premium; *confirmar tienda |
+| S5 | UGREEN 100W GaN 6-en-1 escritorio | $34.10 USD ≈ $670 MXN (ficha $27.46 USD ≈ $540 MXN) | AliExpress | ChapatuPromo, 27 nov 2026, cupón XEDU3C | Variante escritorio del C15; sin cables incluidos |
+| S6 | UGREEN 100W GaN escritorio con regleta | $44.05 USD ≈ $866 MXN (ficha $54.14 USD ≈ $1,064 MXN) | AliExpress | ChapatuPromo, 30 nov 2026 | Cargador + 2 enchufes AC; precio ficha alto, verificar |
+| S7 | JBL Tune 770NC | $1,093 MXN (de $1,632, −33%) | Mercado Libre | Debate, 3 oct 2026 | ⚠️ Precio de octubre; over-ear ANC barato |
+| S8 | Amazon Fire TV Stick 3ª gen | $559 MXN | Mercado Libre | datobarato.com, 1 dic 2026 | FHD (no 4K); más caro que el 4K Select ya publicado ($517) — solo si el Select se agota |
+| S9 | Onn 4K Google TV | $897 MXN (de $1,300, −31%), envío Full | Mercado Libre | Debate, 25 sep 2026 | ⚠️ Precio de septiembre; Chromecast + Google TV 4K barato |
+| S10 | Tapo C402 kit solar | $1,453 MXN (normal $1,580) | Mercado Libre | Veredicto, 30 nov 2026 | Cámara solar, nicho; sin cableado |
+| S11 | Kit 3× Tapo C500 | $2,182 MXN, envío Full | Mercado Libre | Debate, 20 nov 2026 | Pack de 3 del C20; verificar que el pack salga más barato que 3 sueltas |
+| S12 | LG Nano 4K 55" (2026) | $5,990 MXN (de $13,518, −55%), envío Full | Mercado Libre | Debate, 16 nov 2026 | Casi mismo precio que la 50" (C24); publicar la que gane en vivo |
+| S13 | Aiwa QLED 43" (AW43RKQ, Roku) | $3,699 MXN (−25%), envío Full | Mercado Libre | Debate, 26 oct 2026 | ⚠️ Precio de octubre; QLED + Roku integrado |
+| S14 | Amazfit Balance 3 | $6,157 MXN (mín en 22 días) | Mercado Libre | RadarDeProductos, 23 nov 2026 | 21 días de batería; más caro que los Garmin C28/C29, solo si baja |
+| S15 | Par mancuernas hexagonales Raganet 25 lb c/u | $1,159 MXN (de $1,899, −38%), envío Full | Mercado Libre | Debate, 2 oct 2026 | ⚠️ Precio de octubre; alternativa pesada al C30 |
+| S16 | Mancuerna hexagonal 15 lb individual | $270.51 MXN; par ~$509 con cupón CUPON7 | Mercado Libre | Promodescuentos, Black Friday 2026 | Individual, no par; envío gratis con Meli+ (revisar por zona) |
+| S17 | Ninja cafetera Nespresso 12 tazas CFN601 | $3,970 MXN (43% OFF de $6,999.99); cupón → $3,434.05 | Por confirmar (captura ML/Amazon) | Facebook Chester Ofertas, 27 nov 2026 | 3-en-1 (espresso, cápsula, molido); tienda por confirmar en vivo |
+
+## Descartados en esta ronda (con razón)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Garmin Forerunner 265 | $9,499 MXN (ML, RadarDeProductos 23 nov 2026) | Precio normal, sin descuento; mínimo $7,645 el 03/11 — no es oferta |
+| Garmin Forerunner 170 Music | $7,099 MXN (10 nov 2026) | Ya no está en el catálogo de ML (RadarDeProductos 30 nov) |
+| Roku Premiere 4K/HDR | $537 MXN (Debate, 11 jun 2026) | Precio de junio 2026, posiblemente muerto |
+| TV Box SJROHE (Android 14, WiFi 6) | $598 MXN (Debate, 18 mar 2026) | Precio de marzo 2026 + marca desconocida sin tienda oficial |
+| Monitores (RadarDeProductos 12/12) | 27" FHD 120Hz $1,898 ML (−7%, mín desde 15/11); 24" FHD 100Hz $1,629; 27" QHD 100Hz $2,849 | La página lista especificaciones, NO nombra modelos — imposible verificar un producto concreto |
+| LG UltraGear 24" 144Hz | $2,999 MXN (Debate, 12 abr 2026) | Precio de abril 2026, posiblemente muerto |
+| Keychron (K2/K3/V3/Q1/Q3/Q6 Ultra) | keychron.mx $2,379–5,190; Coppel $2,766–3,575 (venta internacional); Europa €99–250 | Sin fuente válida en tiendas permitidas: keychron.mx es tienda propia, Coppel no es Amazon/AE/ML, Europa cobra en EUR |
+| Baseus Bowie WM02 / WM01 / WM03 | WM02 $3,736.85 Liverpool (revendedor Honupe); WM01 $299 / WM03 $329 Liverpool; Europa €9.79–22.66 | Sin fuente MXN en tiendas permitidas (Liverpool no permitido; Europa en EUR) |
+| Soundcore Space A40 | Sanborns $1,499; Coppel $1,889; anker-latam.com $1,499; Amazon US $59.99 USD | Sin fuente ML/AliExpress con precio MXN |
+| Nespresso Inissia + 30 cápsulas | $69,990 (Threads Descuentos Rata, 26 nov 2026) | Pesos argentinos (ML Argentina), NO MXN |
+| Nespresso Essenza Mini C30 | $154,289 (Cazador de Ofertas, 5 nov 2026) | Pesos argentinos, NO MXN |
+| Redragon K630 Dragonborn | $28,743 (Descuentos Rata, 25 nov 2026) | Pesos argentinos (ML Argentina, tienda Dust2), NO MXN — el candidato real es C16 ($689 ML México) |
+| Motorola LED 43" (MOT43FLE11) | $3,799 MXN (−36%, Debate 26 oct 2026) | Peor panel que la Aiwa QLED (S13) al mismo precio |
+| Nespresso Vertuo Pop gris + Aeroccino | $3,499 MXN (productosmx.shop, 24 nov 2026) | Mismo producto que C25 negro ($2,019), más caro |
+| Nespresso Vertuo Pop solo | $3,500 MXN (resenalibre, 23 nov 2026) | El pack con Aeroccino (C25, $2,019) es mejor compra |
+| Tapo C217 | $1,429 MXN (normal $1,679, Veredicto 30 nov 2026) | Sin ángulo claro frente a C20/C21/C22; queda fuera por cupo, no por mala |
+| Tapo C520WS | $999 MXN (Veredicto, 30 nov 2026) | Ya era candidata N11 de la ronda 2 ($949, 8 oct) — no nueva, solo pista actualizada |
+
+## Top 5 para verificación en vivo (mezcla AliExpress + Mercado Libre)
+
+1. **8BitDo Ultimate 2C — ≈ $406 MXN (AliExpress).** El candidato más fuerte de la ronda: pista fresquísima (2 dic 2026), tienda oficial 98.5%, 2,539 reseñas, 10,000+ vendidos. Verificar: precio final en ficha + envío gratis + link SiteStripe.
+2. **Xiaomi Smart Band 9 Active — $590 MXN (Mercado Libre).** Precio de hoy (2 dic 2026), 4.8★ con 22,684 reseñas, +10,000 vendidos. Fitness barato, categoría prioritaria. Verificar: vendedor oficial Xiaomi + envío Full + link Afiliados.
+3. **GameSir Nova Lite — $188 MXN (AliExpress).** −68%, Hall effect, el más barato de la ronda. Verificar: que el precio no exija comprar 3 ítems y que el vendedor sea GameSir oficial.
+4. **Tapo C200 — $399 MXN (Mercado Libre).** Dos fuentes independientes coinciden en $399 (Melibel 29 nov + LadyOferta 28 nov). Verificar: vendedor oficial TP-Link + envío + link Afiliados.
+5. **Xiaomi TV Box S (3rd Gen) — $1,383 MXN (Mercado Libre).** Guía del 1 dic 2026; Google TV 4K Dolby Vision + Chromecast. Categoría nueva (streaming) con potencial de tráfico. Verificar: vendedor oficial Xiaomi + envío Full + link Afiliados.
+
+**Reservas si alguno cae:** Anker Nano 30W $193.55 (Amazon MX, ruta Cassiel-navega), Samsung Galaxy Buds4 $2,015.79 (ML, tienda oficial Samsung), UGREEN Nexode 100W (AE, rango $297–810, aplicar regla de rango).
+
+
+---
+
+# Scouting Gangaka — Ronda 4 (2026-12-02)
+
+Investigación web únicamente. **Nada verificado en vivo, nada cargado al sitio, ningún archivo escrito.** Precios pista = lo que publicó la fuente; la verificación en vivo decide.
+
+## Método y cruce anti-duplicados
+
+- **Fecha de la ronda:** 2 dic 2026 (búsquedas 00:51–01:10 CST).
+- **Conversión de referencia:** 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios en EUR/USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **Fuentes:** Promodescuentos, ChapatuPromo, Debate, RadarDeProductos, InstaShop, Veredicto, datobarato.com, comparalo.mx, lado.mx, Expansión, productosmx.shop, Facebook (Superofertones, Cazadores de Ofertas ML México, iluy), YouTube (CholloCupones).
+- **NO repetidos:** se cruzó contra `docs/SCOUTING_CANDIDATOS_2026-12-01.md` (rondas 1 y 2: 80 candidatos, 31 descartados), `docs/SCOUTING_CANDIDATOS_2026-12-02.md` (ronda 3: 47 candidatos, 17 descartados), `data/products.json` (39 productos cargados) y `docs/PLAN_FITNESS_SEMILLA.md` (16 fitness). Nada de esta lista duplica esos archivos.
+- **Regla de calidad (PLAN_TRAFICO_ORGANICO.md §1.2b):** vendedor oficial, buenas reseñas, buen precio, envío gratis salvo oferta muy buena con envío no excesivo. Solo Amazon / AliExpress / Mercado Libre con link de referido.
+- **⚠️ URGENTE — AliExpress:** Cyber Monday termina **3 dic 19:59 CT** y los códigos MXBF vencen **3 dic 19:59 CT**. Los precios de AliExpress de esta ronda que dependan de cupones/monedas pueden morir el 3 dic. Después: Navidad AE 7–13 dic, Brand Day 20–23 dic (alidatos.com).
+- **⚠️ Mercado Libre:** Calendario de Adviento activo desde el 1 dic (ofertas diarias solo en la app; día 1: Honey Whale) y **12/12 el sábado 12 dic**. Cupones nuevos del 1 dic: $600 off en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+, $63 en $500, $150 en $1,200, $313 en $2,500 (Facebook Ulises Zamudio, 1 dic 2026). Esos cupones pueden mejorar varios precios de esta ronda en la verificación en vivo.
+- **⚠️ Amazon MX aparcado:** la verificación en vivo de Amazon sigue bloqueada por detección de automatización (decisión de Cassiel 1 dic 20:22). No hay candidatos Amazon en esta ronda; los que aparecieron en fuentes van a descartados/dudas.
+- **⚠️ ARS ≠ MXN:** esta ronda no trajo precios argentinos, pero se mantiene la advertencia: varias cuentas de ofertas publican ML Argentina en pesos argentinos. Verificar siempre la moneda.
+
+---
+
+# Ronda 4 — 2 dic 2026
+
+> **Solo candidatos, nada cargado.** Ningún producto de esta sección
+> está en `data/products.json` ni en `data/price_history.json`.
+> Todo precio aquí es una **pista de agregador/buscador**, no un precio
+> verificado en ficha viva. Antes de cargar cualquier producto, Manolo
+> debe verificarlo en vivo con el navegador: precio actual en la ficha,
+> vendedor oficial, reviews, envío y link de referido funcional.
+
+## Candidatos principales (26)
+
+### Audio — AliExpress
+
+#### D1. Baseus Bowie MH1 over-ear ANC 48dB — $543 MXN (AliExpress)
+- **Precio pista:** **$543 MXN** (con cupón vendedor AEGLMH11 + cupón app ALIMX13; desde sección monedas puede bajar más; en ML desde $1,100).
+- **Fuente:** Promodescuentos, **10 nov 2026**. https://www.promodescuentos.com/ofertas/baseus-bowie-mh1-1206898
+- **Por qué podría pasar:** over-ear con ANC adaptativo 48dB a $543, la mitad que en ML; el escalón barato del audio over-ear (Sony XM5 $4,699 deja hueco enorme abajo). Verificar vendedor oficial Baseus en la ficha.
+
+#### D2. Baseus Power Bank 45W 20000mAh con cables integrados — $487–496 MXN (AliExpress)
+- **Precio pista:** **$487 MXN** (Promodescuentos, 13 nov 2026, monedas + cupones; cables dobles integrados, cable retráctil, pantalla digital) · **€23.95 ≈ $496 MXN** (InstaShop, actualizado 27 nov 2026; **BASEUS Official Store, 93.9% positivas, 924 reseñas, 3k+ vendidos**; rango 30 días €21.91–28.24 — "más alto de lo habitual, quizá conviene esperar").
+- **Fuente:** Promodescuentos https://www.promodescuentos.com/ofertas/powerbank-baseus-de-20000mah-1208441 · InstaShop https://shop.instasite.store/es/product/10173/baseus-45w-20000mah-power-bank-built-in-10000mah-usb-c-light
+- **Por qué podría pasar:** dos fuentes independientes coinciden en ~$490; tienda oficial confirmada por InstaShop; 45W carga celular y tablet. OJO: otra ficha del mismo modelo en InstaShop marca €35.22 ≈ $729 MXN (1 dic 2026, "precio habitual") — hay varias fichas del mismo producto; verificar en vivo cuál es la barata y la capacidad exacta (el título de una ficha mezcla 10,000/20,000 mAh).
+- **⚠️ Precio con cupones/monedas: Cyber Monday termina 3 dic 19:59 CT.**
+
+#### D3. Baseus Blade 100W 20000mAh para laptop y celular — $758 MXN (AliExpress)
+- **Precio pista:** **$758 MXN** (de $1,059, −28%).
+- **Fuente:** Promodescuentos, 13 nov 2026 (mencionado en la oferta de la power bank D2). https://www.promodescuentos.com/ofertas/powerbank-baseus-de-20000mah-1208441
+- **Por qué podría pasar:** 100W = carga laptop, no solo celular; el tier alto de las power banks Baseus. Par con D2: 45W barata + 100W laptop. Verificar vendedor oficial Baseus.
+
+#### D4. UGREEN Uno Robot 65W GaN — $315 MXN (AliExpress)
+- **Precio pista:** **$315 MXN** (de $534, −41%; solo 28 monedas + cupones de tienda y de AliExpress).
+- **Fuente:** Promodescuentos, **15 nov 2026**. https://www.promodescuentos.com/ofertas/aliexpress-cargador-ugreen-65w-gan-robot-seccion-monedas-1210318
+- **Por qué podría pasar:** el robot de UGREEN en 65W (el A3 de la ronda 1 era el robot 100W a $904; este es su hermano barato). Diseño curioso con pantalla, mismo nicho que el cargador 65W ya publicado ($567.89). Verificar Ugreen Official Store y vigencia (publicado hace +2 semanas).
+- **⚠️ Precio con monedas/cupones: Cyber Monday termina 3 dic 19:59 CT.**
+
+#### D5. Baseus cargador de coche magnético 160W, 4 puertos — $263–370 MXN (AliExpress)
+- **Precio pista:** **$263 MXN** (de $991, −73%; Promodescuentos) · **€17.86 ≈ $370 MXN** (InstaShop, actualizado 1 dic 2026; **BASEUS Official Store, 97.5% positivas, 622 reseñas, 6k+ vendidos**; rango 13 días €17.71–18.19 — "de los más bajos").
+- **Fuente:** Promodescuentos (sidebar) · InstaShop https://shop.instasite.store/es/product/12627/baseus-160w-type-c-magnetic-fast-car-charger-4-fast-charging
+- **Por qué podría pasar:** tienda oficial confirmada, 6k+ vendidos recientes, precio en mínimos; gadget curioso (carga magnética + 4 puertos, 160W) para el coche. Las dos fuentes difieren ($263 probablemente con monedas/cupones vs $370 ficha) — aplicar regla de rango en la verificación.
+- **⚠️ El precio bajo depende de cupones/monedas: Cyber Monday termina 3 dic 19:59 CT.**
+
+#### D6. Baseus BC1 clip-on open-ear BT 6.0 — €20.61 ≈ $426 MXN (AliExpress)
+- **Precio pista:** **€20.61 ≈ $426 MXN** (USD $22.26; rango 33 días €19.07–21.96 — precio habitual).
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (hoy). https://shop.instasite.store/es/product/10501/baseus-bc1-wireless-ear-clip-earbuds-open-ear-bluetooth-6-0-
+- **Por qué podría pasar:** clip-on open-ear (mismo nicho que el FreeClip que Cassiel usa y prefiere y que el Bowie MC2 Air C14 de la ronda 3), BT 6.0, 4 micrófonos, IP55, Super Bass. Precio de hoy, el más fresco de la ronda. Verificar vendedor oficial Baseus en la ficha (InstaShop no lo muestra en el extracto; en Amazon MX el mismo modelo está a $339, pero Amazon está aparcado).
+
+#### D7. Baseus cargador magnético inalámbrico 3 en 1 Qi2.2 25W — €36.20 ≈ $749 MXN (AliExpress)
+- **Precio pista:** **€36.20 ≈ $749 MXN** (USD $39.09; rango 13 días €36.05–37.04 — precio habitual).
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (hoy). https://shop.instasite.store/es/product/12622/baseus-3-in-1-magnetic-wireless-charger-qi2-2-25w-fast-charg
+- **Por qué podría pasar:** una sola base carga iPhone + Apple Watch + AirPods (Qi2.2, 25W); el gadget de mesita de noche que resuelve el enredo de 3 cargadores. Precio de hoy. Verificar vendedor oficial Baseus y envío.
+
+### Suplementos — Mercado Libre (fitness)
+
+#### D8. Birdman Creatina Monohidratada 450 g (90 porciones) — $359–418 MXN (Mercado Libre)
+- **Precio pista:** **$359 MXN** (de $559, −36%; Facebook iluy, 30 nov 2026) · **$363 MXN** (de $559, −35%; lado.mx, ~oct 2026) · **$418 MXN** (Veredicto, **2 dic 2026** — hoy — "Buen precio ↓24%", normal $553, 21 vendedores en ML) · productosmx.shop Radar: $443.
+- **Fuente:** Veredicto https://www.veredicto.com.mx/categoria/suplementos · lado.mx https://lado.mx/noticia/22012730/ · Facebook https://www.facebook.com/groups/569425012204990/permalink/1166627005818118/
+- **Por qué podría pasar:** **el candidato más fuerte de la ronda.** Tienda Oficial Birdman (MercadoLíder Platinum, +250k ventas) según lado.mx; #1 en ventas de Suplementos Deportivos en ML, +750k unidades vendidas; 4 fuentes coinciden en $359–443. Es OTRO producto distinto a la creatina HS Hero Sport Creapure ya cargada ($349): marca Birdman, la que Cassiel consume, y abre la línea Birdman en creatina (la Falcon Performance 1.14 kg ya está cargada a $969). Verificar en vivo: MLA exacto, vendedor oficial Birdman, precio vigente (el rango $359–443 sugiere varias fichas; publicar la oficial más barata).
+
+#### D9. Birdman Creatine Refresher (creatina + electrolitos, Pink Lemonade, 30 porciones) — $311 MXN (Mercado Libre)
+- **Precio pista:** **$311 MXN** (−35% vs precio original, verificado vs promedio 30 días por el algoritmo DatoBarato; envío Full).
+- **Fuente:** datobarato.com, actualizado ~29 nov–1 dic 2026. https://www.datobarato.com/oferta/birdman-creatine-refresher-creatina-monohidratada-con-electrolitos-magnesio-y-vitaminas-pink-lemonade-30-porciones-mlm46537778 — **MLM46537778** (en la URL).
+- **Por qué podría pasar:** creatina con electrolitos, magnesio y vitaminas — variante con ángulo propio frente a la monohidratada pura (D8): para entrenar con calor/sudor. Descuento validado contra historial, no contra ancla inflada. Verificar vendedor oficial Birdman en vivo.
+
+#### D10. Birdman Falcon Performance 1.9 kg (Choco Bronze) — $1,098 MXN (Mercado Libre)
+- **Precio pista:** **$1,098 MXN** (de $1,689, −34%), 4.8★ (8,059 reseñas), +50,000 vendidos, MÁS VENDIDO #2 en Suplementos Birdman.
+- **Fuente:** Facebook Superofertones, **29 nov 2026** (captura de ficha ML). https://www.facebook.com/permalink.php?story_fbid=pfbid0cicVF27wwndobR5JxYKAAqYxFHifQGnz3xeYnK985uHA8odo5ooBeQb3G72x4zz5l&id=100095031326743
+- **Por qué podría pasar:** vendedor **tienda oficial Birdman** en la captura; es la variante GRANDE (1.9 kg) de la Falcon Performance 1.14 kg ya cargada ($969) — no duplica, es otro SKU por tamaño, con mejor precio por kilo. Verificar MLA exacto y precio vigente en vivo.
+
+### Cocina tech — Mercado Libre (familia Ninja, Debate 26 nov 2026)
+
+> Los D11–D17 salen de dos notas de Debate (Buen Fin ~14 nov y recopilación 26 nov 2026). La familia Ninja ya tiene en el sitio la Crispi ($3,125) y como candidatos la Max XL AF161 ($2,599, M5) y la DoubleStack XL (descartada, >$3,000). Estos 7 son modelos distintos, no duplican.
+
+#### D11. Ninja Pro 4 en 1 freidora de aire 5 qt — $1,779 MXN (Mercado Libre)
+- **Precio pista:** **$1,779 MXN** (de $3,799, −53%), 12 MSI.
+- **Fuente:** Debate, ~14 nov 2026 (Buen Fin). https://www.debate.com.mx/viral/ninja-tira-la-casa-por-la-venta-este-buen-fin-con-electrodomesticos-desde-699-en-mercado-libre-20261114-0182.html
+- **Por qué podría pasar:** la freidora Ninja MÁS BARATA de la familia (5 qt, 4 funciones, hasta 75% menos grasa); por debajo de la Crispi y la Max XL. Verificar vendedor oficial Ninja y vigencia (precio de Buen Fin, hace ~2.5 semanas).
+
+#### D12. Ninja Nutri-Blender BN300 licuadora personal 700W — $1,195 MXN (Mercado Libre)
+- **Precio pista:** **$1,195 MXN** (de $2,199, −45%), 2 vasos de 20 oz con tapas.
+- **Fuente:** Debate, **26 nov 2026**. https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** licuadora personal para smoothies/batidos (tritura hielo y fruta congelada); el formato individual que complementa a las licuadoras familiares (Oster XtremeMix $1,700, candidata M7). Verificar vendedor oficial Ninja.
+
+#### D13. Ninja BL610 licuadora 1000W jarra 2.1 L — $1,479 MXN (Mercado Libre)
+- **Precio pista:** **$1,479 MXN** (de $2,499, −40%), 6 MSI.
+- **Fuente:** Debate, **26 nov 2026**. https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** licuadora familiar 1000W con jarra grande, más barata que la XtremeMix ($1,700) y que la Foodi SS101 ($1,754). Par con D12: personal + familiar. Verificar vendedor oficial Ninja.
+
+#### D14. Ninja Foodi SS101 licuadora 2 en 1 (smoothies + bowls) — $1,754 MXN (Mercado Libre)
+- **Precio pista:** **$1,754 MXN** (de $3,199, −45%), 6 MSI, motor 1,200W smartTORQUE, 6 programas Auto-iQ.
+- **Fuente:** Debate, **26 nov 2026** (también en la nota de Buen Fin ~14 nov, mismo precio). https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** dos fuentes/fechas coinciden en $1,754; hace smoothie bowls y mantequillas de frutos secos, ángulo distinto a una licuadora normal. Verificar vendedor oficial Ninja.
+
+#### D15. Ninja XL AF181 freidora de aire 6.5 qt — $2,469 MXN (Mercado Libre)
+- **Precio pista:** **$2,469 MXN** (de $3,999, −38%), 12 MSI.
+- **Fuente:** Debate, **26 nov 2026**. https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** más capacidad que la Max XL AF161 ($2,599, M5) por $130 MENOS; la freidora familiar grande al mejor precio de la familia. Verificar vendedor oficial Ninja.
+
+#### D16. Ninja Creami 7 en 1 máquina de helados — $3,398 MXN (Mercado Libre)
+- **Precio pista:** **$3,398 MXN** (de $5,999, −43%), 12 MSI, 7 programas, 2 recipientes.
+- **Fuente:** Debate, **26 nov 2026**. https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** helados, gelatos, sorbetes y malteadas en casa (incluye opciones veganas/sin azúcar — conecta con el público fitness/vegetariano del sitio); categoría nueva (postres helados). Ticket alto pero descuento real. Verificar vendedor oficial Ninja.
+
+#### D17. Ninja Express Chop procesador de alimentos — $699.30 MXN (Mercado Libre)
+- **Precio pista:** **$699.30 MXN** (de $999, −30%), 3 MSI.
+- **Fuente:** Debate, **26 nov 2026**. https://www.debate.com.mx/9-electrodomesticos-ninja-con-descuento-en-mercado-libre-para-equipar-la-cocina-t202611260028.html
+- **Por qué podría pasar:** el Ninja más barato de todos; picar/moler verduras, ajos, hierbas y nueces con un toque. OJO: la nota de Buen Fin (~14 nov) dice "45% de descuento" para el mismo $699 vs $999 — ese porcentaje está mal (es 30%); el precio $699 coincide en ambas notas. Verificar vendedor oficial Ninja.
+
+### Hogar / entretenimiento — Mercado Libre
+
+#### D18. Proyector Magcubic HY320 FHD 1080p — $1,397 MXN (Mercado Libre)
+- **Precio pista:** **$1,397 MXN** (de $3,148, −55%), resolución nativa Full HD 1920×1080, LCD.
+- **Fuente:** Debate, **30 nov 2026**. https://www.debate.com.mx/tecnologia/por-cyber-monday-2026-mercado-libre-remata-proyector-magcubic-con-55-es-tipo-cine-20261130-0112.html
+- **Por qué podría pasar — RE-EVALUACIÓN:** en la ronda 1 se descartó porque sus precios eran de **junio 2026** (5 meses). Ahora hay precio FRESCO de Cyber Monday (30 nov 2026). Cine en casa por $1,397 sin comprar TV. Verificar en vivo: vendedor (Magcubic no tiene tienda oficial clara en ML — si no hay oficial ni reputación alta, DESCARTAR de nuevo), reviews de la publicación, envío Full.
+- **⚠️ Candidato condicional: la verificación de vendedor decide.**
+
+#### D19. Barra de sonido Samsung 3.1 canales DTS Virtual:X — $3,739 MXN (Mercado Libre)
+- **Precio pista:** **$3,739 MXN** (de $4,399, −15%), 15 MSI, canal central dedicado para diálogos.
+- **Fuente:** Debate, **26 nov 2026** (tienda oficial Samsung en ML). https://www.debate.com.mx/samsung-tira-la-casa-por-la-ventana-en-el-black-friday-con-sus-descuentos-en-mercado-libre-t202611260031.html
+- **Por qué podría pasar:** tienda oficial Samsung confirmada en la fuente; descuento modesto (−15%) pero real contra su propio precio; el escalón serio de barras (las Aiwa $598–$1,643 y la Daewoo $2,007 son la gama baja/media). Verificar MLA exacto y envío Full.
+
+#### D20. Torre de sonido Samsung MX-ST40F 160W con batería — $4,799 MXN (Mercado Libre)
+- **Precio pista:** **$4,799 MXN** (de $10,000, −52%), batería recargable, sonido bidireccional.
+- **Fuente:** Debate, **26 nov 2026** (tienda oficial Samsung en ML). https://www.debate.com.mx/samsung-tira-la-casa-por-la-ventana-en-el-black-friday-con-sus-descuentos-en-mercado-libre-t202611260031.html
+- **Por qué podría pasar:** tienda oficial Samsung; −52% anunciado (ancla probablemente inflada, verificar contra historial); torre portátil con batería para reuniones/posadas. Verificar MLA exacto, precio vigente y envío.
+
+#### D21. Samsung Galaxy Watch Ultra — $5,490 MXN (Mercado Libre)
+- **Precio pista:** **$5,490 MXN** (9% por debajo del normal de 30 días, $5,999; nota 5.3/6 del Radar).
+- **Fuente:** RadarDeProductos, registro **30 nov 2026**. https://radardeproductos.com.mx/smartwatch/panorama/uso/pagar/ofertas
+- **Por qué podría pasar:** descuento REAL verificado contra historial (no contra ancla), con NFC para pagar sin contacto; el wearable premium con datos, no con marketing. Ticket alto — va como candidato principal solo por la calidad del dato; si el ticket no convence, pasa a segunda línea. Verificar vendedor oficial Samsung.
+
+#### D22. Aspiradora robot Samsung Powerbot-E (aspira + trapea) — $4,919 MXN (Mercado Libre)
+- **Precio pista:** **$4,919 MXN**, Wi-Fi, sensores anticaída y de obstáculos, autonomía hasta 2.5 h, 15 MSI.
+- **Fuente:** Debate, **26 nov 2026** (tienda oficial Samsung en ML). https://www.debate.com.mx/samsung-tira-la-casa-por-la-ventana-en-el-black-friday-con-sus-descuentos-en-mercado-libre-t202611260031.html
+- **Por qué podría pasar:** tienda oficial Samsung; categoría nueva para el sitio (robot aspirador) con precio en MXN y tienda oficial — justo lo que faltó en la ronda 1, donde los robots se descartaron por precios en EUR de España. Verificar MLA exacto y precio vigente (la nota no da precio regular de referencia).
+
+### Celulares y cómputo — Mercado Libre (categorías nuevas)
+
+> **Advertencia de categoría:** celulares y laptops NO están en el catálogo actual de Gangaka. Estos 4 candidatos se presentan para que Cassiel decida si el sitio abre esas categorías (tienen tráfico alto y ticket alto = comisión alta, pero cambian el posicionamiento "tech curiosa / gadgets" hacia tienda generalista).
+
+#### D23. Xiaomi Redmi Note 13 Pro 4G/5G (200 MP con OIS) — $4,299 MXN (Mercado Libre)
+- **Precio pista:** **$4,299 MXN**, envío Full, 4.8/5.0 en la guía.
+- **Fuente:** datobarato.com, guía actualizada **1 dic 2026** (también actualizada 2 dic 06:40 UTC). https://www.datobarato.com/recomendaciones/celulares/mejor-camara-gama-media
+- **Por qué podría pasar:** sensor 200 MP con OIS real, AMOLED 1.5K 120Hz, batería 5,000 mAh con carga 67W; "el ganador indiscutible" de la guía, el celular gama media con mejor cámara en ML. Verificar vendedor oficial Xiaomi y MLA exacto (la guía no publica el MLA en el texto).
+
+#### D24. HP Laptop 14-dq6015dx (Intel N150, Rose Gold) — $4,176 MXN (Mercado Libre)
+- **Precio pista:** **$4,176 MXN** (de $6,460, −35%, ahorro $2,284), envío Full.
+- **Fuente:** Debate, **1 dic 2026**. https://www.debate.com.mx/tecnologia/buscas-regalo-de-navidad-esta-laptop-hp-tiene-2284-de-descuento-en-mercado-libre-20261201-0135.html
+- **Por qué podría pasar:** laptop por menos de $4,200 con Windows 11; regalo de Navidad típico. OJO: 4 GB RAM y 128 GB almacenamiento son justos (estudio/documentos, no más); el Radar de Laptops (30 nov) muestra varias laptops de $8,800+ POR ENCIMA de su precio típico, así que este −35% hay que validarlo contra historial, no contra ancla. Verificar vendedor oficial HP y MLA exacto.
+
+#### D25. JBL PartyBox 130 — $6,929 MXN (Mercado Libre)
+- **Precio pista:** **$6,929 MXN** (de $9,999, −30%), envío Full, hasta 15 h de batería, luces integradas, Bluetooth.
+- **Fuente:** Debate, **30 nov 2026** (Cyber Monday). https://www.debate.com.mx/tecnologia/jbl-partybox-130-con-30-de-descuento-asi-puedes-conseguirla-por-cyber-monday-en-mercado-libre-20261230-0141.html
+- **Por qué podría pasar:** la bocina de fiestas de JBL (posadas/Navidad = temporada exacta); ticket alto pero marca top. Verificar vendedor oficial JBL y MLA exacto.
+
+#### D26. Motorola Edge 70 Fusion + Moto Buds — $6,882 MXN (Mercado Libre)
+- **Precio pista:** **$6,882 MXN** (de $10,999, −37%), 12 MSI, envío Full, color azul Silhouette, 256 GB / 8 GB RAM, 5G.
+- **Fuente:** Debate, **30 nov 2026** (Cyber Monday). https://www.debate.com.mx/tecnologia/por-cyber-monday-el-motorola-edge-70-fusion-esta-en-rebaja-de-37-en-mercado-libre-con-moto-buds-20261130-0126.html
+- **Por qué podría pasar:** celular gama media + audífonos Moto Buds incluidos en el paquete (verificar que los audífonos vengan en la variante elegida, advierte la propia nota). Verificar vendedor oficial Motorola y MLA exacto.
+
+## Segunda línea (18)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | UGREEN GaN 45W con pantalla inteligente | **$282–318 MXN** (monedas + cupones; ~$300 con cambio a USD) | AliExpress | Promodescuentos (update 12 oct 2026) https://www.promodescuentos.com/ofertas/cargador-ugreen-gan-de-45w-con-pantalla-inteligente-monedas-cupones-1195927 | Precio de octubre; el cargador con pantalla más barato de UGREEN. Verificar vigencia; si sigue vivo, es candidato principal. ⚠️ Cyber Monday termina 3 dic 19:59 CT |
+| S2 | 8BitDo SN30 2.4G para SNES/SFC original (Jade Green) | **€22.07 ≈ $457 MXN** (USD $23.84; mín 34 días €19.16 — más alto de lo habitual) | AliExpress | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/8910/8bitdo-sn30-2-4g-wireless-gamepad-for-original-snes-sfc-jade | **8Bitdo Official Store, 99.1% positivas, 840 reseñas, 2k+ vendidos.** Mando retro para la SNES ORIGINAL (nicho coleccionista, no Switch/PC). Esperar a que baje a ~€19 |
+| S3 | Vention USB-C Hub 4K 60Hz (HDMI, RJ45, PD 100W, SD/TF) | **$258 MXN** | AliExpress | Promodescuentos (sidebar, fecha sin confirmar) | Hub completo por $258; Vention es marca conocida de accesorios. Fecha no confirmada en lo visto — verificar vendedor oficial Vention y vigencia |
+| S4 | UGREEN Studio Pro 48dB ANC over-ear | **$554 MXN** (de $1,270, −56%) | AliExpress | Promodescuentos (sidebar, fecha sin confirmar) | Over-ear ANC al mismo precio que el Bowie MH1 (D1); dos opciones del mismo tier. Fecha no confirmada — verificar |
+| S5 | UGREEN auriculares clip-on open-ear deportivos | **$272 MXN** (de $327) | AliExpress | Promodescuentos (sidebar, fecha sin confirmar) | Open-ear con ganchos por $272, el más barato del nicho clip-on. Fecha no confirmada — verificar vendedor oficial |
+| S6 | Baseus Bowie H1i over-ear ANC BT 5.3 | **$343 MXN** | AliExpress | Promodescuentos (publicado hace +2 semanas) https://www.promodescuentos.com/ofertas/baseus-bowie-h1i-audifonos-inalambricos-over-ear-bluetooth-53-anc-1203995 | Over-ear ANC barato; tercera opción del tier $343–554 (H1i / MH1 / Studio Pro). Verificar vigencia y vendedor oficial |
+| S7 | Anker Soundcore C50i (clip abierto, 28h, IP55) | **$679 MXN** | Mercado Libre | Promodescuentos (sidebar, fecha sin confirmar) | Open-ear clip de Anker/Soundcore; entre el BC1 ($426, AE) y el FreeClip ($1,925, ML). Fecha no confirmada — verificar vendedor oficial |
+| S8 | Baseus GaN3 cargador de escritorio 100/65W | **€38.98 ≈ $807 MXN** (USD $42.10; mín 65 días €28.22 — más alto de lo habitual) | AliExpress | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/4984/baseus-gan3-100-65w-desktop-fast-charger-qc-3-0-4-0-usb-c-ty | Esperar: su mínimo es €28.22 ≈ $584 MXN. No cargar a $807 |
+| S9 | Baseus lápiz óptico 3ª gen para iPad (compatible Apple Pencil) | **€18.18 ≈ $376 MXN** (USD $19.64; mín €16.72 — más alto de lo habitual) | AliExpress | InstaShop, actualizado 2 dic 2026 https://shop.instasite.store/es/product/9504/baseus-3rd-gen-bluetooth-stylus-pen-for-apple-pencil-palm-re | **BASEUS Official Store, 97.1%, 422 reseñas, 1k+ vendidos.** Alternativa barata al Apple Pencil (iPad 2018–2026). Nicho iPad; esperar al mínimo |
+| S10 | Baseus lámpara LED de escritorio con pinza (USB recargable) | **€15.09 ≈ $312 MXN** (USD $16.30; mín €11.79 — más alto de lo habitual) | AliExpress | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/600/baseus-clip-on-led-desk-lamp-stepless-dimmable-usb-rechargea | **BASEUS Official Store, 96.6%, 86 reseñas.** Bajó 13% pero sigue arriba del mínimo. Esperar |
+| S11 | UGREEN Switch KVM HDMI 8K 60Hz (USB-C, USB 3.0) | **€54.15 ≈ $1,120 MXN** (USD $58.49; rango €45.28–58.20 — precio habitual) | AliExpress | InstaShop, actualizado 2 dic 2026 https://shop.instasite.store/es/product/5115/ugreen-8k-60hz-hdmi-kvm-switch-usb-c-usb-3-0-kvm-switcher-fo | Un monitor/teclado/mouse para 2 PCs; nicho home office pro. Verificar vendedor oficial UGREEN |
+| S12 | UGREEN cargador GaN de escritorio 65W, 8 puertos USB-C/A | **$550 MXN** (de $974, −44%) | AliExpress | Promodescuentos, 5 nov 2026 https://www.promodescuentos.com/ofertas/aliexpress-ugreen-cargador-gan-de-escritorio-65w-8-puertos-usb-c-y-usb-a-1204413 | Estación de escritorio 8 puertos; duplica en concepto a S5/S6 de la ronda 3 (variantes 100W). Verificar vigencia (nov) |
+| S13 | Samsung Galaxy A35 5G (50 MP OIS, IP67) | **$4,799 MXN** | Mercado Libre | datobarato.com, guía actualizada 1 dic 2026 https://www.datobarato.com/recomendaciones/celulares/mejor-camara-gama-media | Procesado natural + 4 años de actualizaciones Android; el más caro de los 3 celulares baratos de la guía. Solo si se abre la categoría celulares |
+| S14 | Motorola Moto G84 5G (50 MP OIS, cuero vegano) | **$3,899 MXN** | Mercado Libre | datobarato.com, guía actualizada 1 dic 2026 https://www.datobarato.com/recomendaciones/celulares/mejor-camara-gama-media | El celular más barato de la guía; pOLED 120Hz, 256 GB / 8 GB. Solo si se abre la categoría celulares |
+| S15 | Birdman Falcon Performance 552 g (Vainilla) | **$598.79 MXN** (rango $449–699) | Mercado Libre | Melibel, actualizado 29 nov 2026 https://melibel.app/productos/precio-3104127-birdman-falcon-performance-proteina-en-polvo-vegana-con-creatina-bcaas-y-enzimas-sin-lactosa-vainilla-552g/ | Variante CHICA de la Falcon ya cargada (1.14 kg, $969); para probar sabor/tamaño. Verificar vendedor oficial Birdman |
+| S16 | Birdman Creatina Monohidratada en cápsulas | **$503 MXN** (de $699, −28%) | Mercado Libre | Facebook iluy, 30 nov 2026 https://www.facebook.com/groups/569425012204990/permalink/1166627005818118/ | Cápsulas = peor valor por porción que el polvo (D8, $359–418/90 porciones). Solo si hay demanda de formato cápsula |
+| S17 | Ninja Professional BL660 licuadora 1,100W | **$1,865 MXN** (de $3,999, −53%) | Mercado Libre | Debate, ~14 nov 2026 https://www.debate.com.mx/viral/ninja-tira-la-casa-por-la-venta-este-buen-fin-con-electrodomesticos-desde-699-en-mercado-libre-20261114-0182.html | Jarra + vasos portátiles; duplica en parte a la Oster XtremeMix ($1,700, M7) y a la BL610 (D13, $1,479). Tercera opción de licuadora Ninja |
+| S18 | TVs baratas 4K/FHD (pack comparalo.mx) | ChiQ 50″ Roku TV 4K **$4,276** · TCL 43Q6K 4K QLED Google TV **$4,680** · Hisense 43A65NV 4K **$4,559** · Motorola 43″ Google TV **$3,499** · Hisense 32″ Fire TV **$3,105** | Mercado Libre (según la guía) | comparalo.mx, guía ~19 nov 2026 https://comparalo.mx/guias/televisiones/smart-tv-menos-5000/ | Pack de 5 TVs <$5,000 con datos verificados por la guía; la Aiwa QLED 43″ $3,699 ya era S13 de la ronda 3 y la LG Nano 50″/55″ ya eran C24/S12. Publicar solo 1–2 tras verificar vendedor oficial de cada marca en vivo |
+
+## Descartados en esta ronda (con razón)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Samsung Galaxy S26 256 GB | $16,579 MXN (Debate, 26 nov 2026, tienda oficial Samsung ML) | Ticket alto, gama alta fuera del público objetivo de Gangaka |
+| Samsung Galaxy S25 Ultra 256 GB | $16,069 MXN (Debate, 26 nov 2026, tienda oficial Samsung ML) | Ticket alto, gama alta |
+| Samsung Galaxy Watch Ultra2 47 mm LTE | $7,934 MXN (de $12,999, −38%; Debate, 26 nov 2026) | Ticket alto; el Watch Ultra normal (D21, $5,490) ya cubre el nicho premium con dato de historial |
+| Samsung Galaxy Watch9 | $6,999 MXN (RadarDeProductos, 30 nov 2026, −7% vs normal $7,499) | Ticket alto para un −7%; el público de wearables baratos ya tiene Band 9 Active ($599) y Watch 6 Active ($720) |
+| Amazfit GTR Mini | $2,304 MXN (RadarDeProductos, 30 nov 2026) | Precio NORMAL de 30 días, sin descuento |
+| Amazfit GTS 2e | $2,835 MXN (RadarDeProductos, 30 nov 2026, −10% vs $3,150) | Ya descartado en la ronda 1 (wearable premium, nicho cubierto por Huawei Watch GT 5 / Fit 5); se mantiene el descarte |
+| Ninja Slushi FS301 máquina de bebidas congeladas | $4,999 MXN (Debate ~14 nov) vs **$5,999 MXN** (Debate 26 nov) | Ticket alto + nicho (granizados) + precio INCONSISTENTE entre dos notas de la misma fuente ($1,000 de diferencia) |
+| Ninja DoubleStack XL | $3,639–3,895 MXN (Debate, 13 y 24 nov 2026) | Ya descartado en la ronda 1 (duplica Crispi/Max XL con ticket más alto); se mantiene — sigue >$3,000 |
+| Lavadoras Samsung EcoBubble 20 kg / 23 kg | $9,999 / $10,999 MXN (Debate, 26 nov 2026) | Línea blanca, fuera del nicho tech/fitness de Gangaka |
+| Baseus Inspire XP1 ANC −50dB | €114.31 ≈ $2,365 MXN (InstaShop, 2 dic 2026) | Ticket alto + "más alto de lo habitual" (mín €105.93); el audio ANC barato ya tiene 3 opciones en $343–554 |
+| Birdman Proteína Fitmingo 510 g + Creatina + Shaker (kit) | $1,481 MXN (Promodescuentos, 19 sep 2026) | Precio de septiembre 2026 (2.5 meses), sin observación reciente |
+| Roku Premiere 4K/HDR | $537 MXN (Debate, 11 jun 2026) | Ya descartado en la ronda 3 (precio de junio 2026); se mantiene |
+| Onn 4K Google TV $897 / Aiwa QLED 43″ $3,699 | Debate, 25 sep / 26 oct 2026 | Ya en la ronda 3 (S9/S13); no son nuevos, no se re-listan |
+| Redmi Watch 5 Lite $786 MXN (RadarDeProductos, 30 nov 2026, −6%) | — | Ya cubierto como variante de M9 (ronda 1, Redmi Watch 6 Active $720); no es candidato nuevo |
+| UGREEN FineTrack localizador $296 / Baseus Bowie MC2 $775 / Soundcore AeroClip $1,499 | Amazon MX (Promodescuentos, sidebars) | Amazon MX aparcado (verificación bloqueada); además el MC2 Air ya es C14 de la ronda 3 en AliExpress |
+| HONOR Earbuds 4 | $799 MXN (Buen Fin HONOR, Promodescuentos) | Tienda sin confirmar (probablemente tienda propia HONOR, no ML/AE/Amazon) |
+
+## Dudas (no se pudo verificar por fuente; no van a candidatos)
+
+| Producto | Pista | Duda |
+|----------|-------|------|
+| Sony WH-CH730N | $1,799 MXN (de $3,499, −49%; Expansión, 27 nov 2026) https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026 | Expansión NO especifica la tienda (mezcla Coppel, Walmart, Amazon, ML). Sin tienda confirmada no entra |
+| JBL Vibe Beam 2 | $844 MXN (de $1,299, −35%; Expansión, 27 nov 2026) | Misma duda: tienda no especificada |
+| JBL Endurance Race 2 | $1,399 MXN (de $1,999, −30%; Expansión, 27 nov 2026) | Misma duda: tienda no especificada |
+| JBL Live Beam 4 | $2,229 MXN (de $3,499, −36%; Expansión, 27 nov 2026) | Misma duda: tienda no especificada |
+| Motorola Moto Buds Bass | $799 MXN (de $1,299; Expansión, 27 nov 2026) | Misma duda: tienda no especificada |
+| Samsung Galaxy Buds3 FE | $2,457.73 MXN (Expansión, 27 nov 2026; en Coppel $1,599) | Coppel no es tienda permitida; la fuente ML no está confirmada. Además los Buds4/Buds4 Pro ya son C12/C13 de la ronda 3 |
+| Poco X6 Pro 5G | Sin precio en el texto (datobarato.com, guía 1–2 dic 2026) | La guía lo recomienda (#4, Dimensity 8300 Ultra, 64 MP OIS) pero NO publica su precio; imposible poner pista |
+| Infinix Note 50 Pro AI | Sin precio en el texto (datobarato.com, guía 1–2 dic 2026) | Igual que el Poco: recomendado (#5, 108 MP OIS, carga inalámbrica 30W) sin precio publicado |
+| Cargador Baseus 100W USB-C (ML) | $245 MXN (Promodescuentos, sidebar) | Sin fecha ni vendedor en lo visto; verificar si es tienda oficial Baseus en ML |
+| Novoo cargador GaN 67W | $286.14 MXN (Promodescuentos, ML) https://www.promodescuentos.com/ofertas/novoo-67w-gan-cargador-carga-rapida-usb-y-2-tipo-c-con-cable-1151474 | Marca desconocida, sin tienda oficial identificable |
+| GameSir Pocket Taco P1 / Magcubic HY350Max / bocina Tronsmart | Sin precio (YouTube CholloCupones, lista Black Friday AE México) https://www.youtube.com/watch?v=jw-NnZN-gds | Lista sin precios; el Pocket Taco es mando móvil plegable (categoría nueva) y el HY350Max es el hermano mayor del HY320 (D18) — buscar precio antes de considerar |
+| Oster DiamondForce CKSTAF60WDDF 6 L | $949 MXN (Debate, 13 nov 2026, Buen Fin) | Posible DUPLICADO de M6 (ronda 1: Oster DiamondForce 4 L, $948): mismo modelo CKSTAF60WDDF con capacidad distinta según la nota (4 L vs 6 L). Verificar capacidad real en la ficha antes de listar |
+| Anker Soundcore P20i / Anker Nano 30W/65W/45W/100W | Ronda 3 (C6–C10) | Ya son candidatos de la ronda 3; Expansión/Promodescuentos no aportan precios nuevos distintos |
+
+## Qué falta verificar en vivo — Ronda 4 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva (varias observaciones son de octubre–mediados de noviembre 2026; Cyber Monday termina 3 dic y los códigos MXBF vencen 3 dic 19:59 CT; los cupones ML del 1 dic pueden mejorar los precios altos).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (Baseus, UGREEN, Birdman, Ninja, Samsung, Xiaomi, Motorola, HP, JBL, 8BitDo, Vention, Anker). Los agregadores casi nunca lo dicen. **D18 (HY320) depende de esto para no volver a descartarse.**
+3. **Reviews:** rating y número de reseñas de la publicación concreta (D8/D10 tienen datos de la fuente; el resto no).
+4. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno.
+5. **Link de referido:** generar desde SiteStripe (AliExpress) o linkbuilder (ML) y verificar que abre la publicación correcta.
+6. **Prioridad sugerida para la verificación:** D8 (Birdman Creatina 450 g, $359–418, tienda oficial, 4 fuentes), D2 (Baseus power bank 45W, ~$490, tienda oficial confirmada), D9 (Birdman Refresher $311, MLM46537778), D11 (Ninja Pro 4 en 1, $1,779, la Ninja más barata), D18 (HY320 $1,397, re-evaluación), D1 (Bowie MH1 $543), D6 (Baseus BC1 $426, precio de hoy), D23 (Redmi Note 13 Pro $4,299 — solo si se abre celulares).
+7. **Variantes por producto (regla 1.2c):** D2/D3 son la pareja de power banks Baseus (45W / 100W Blade); D1/S4/S6 son el trio over-ear ANC barato (MH1 $543 / Studio Pro $554 / H1i $343); D8/D9/S16 son la familia de creatina Birdman (polvo 450 g / Refresher / cápsulas); D8+D10+Falcon 1.14 kg cargada son la línea Birdman completa; D11/D15/M5/Crispi son la familia de freidoras Ninja (Pro 4 en 1 / AF181 6.5 qt / Max XL / Crispi vidrio); D12/D13/D14/S17 son la familia de licuadoras Ninja (personal / 1,000W / Foodi 2 en 1 / BL660); D23/S13/S14 son el trio de celulares gama media (Redmi Note 13 Pro / A35 / G84); D19/D20 son la pareja de audio Samsung (barra 3.1 / torre).
+8. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abren las categorías celulares y laptops? (D23–D26, S13–S14); (b) ¿se publica el HY320 (D18) si no hay tienda oficial Magcubic pero el vendedor tiene buena reputación?; (c) ¿entra la TV como categoría? (S18, 5 modelos <$5,000).
+9. **Ojo con los precios viejos:** S1 (oct 2026), S12 (5 nov 2026), D4 (15 nov), D11/D17/S17 (Buen Fin ~14 nov), D3/D2-Parcial (13 nov) — la verificación en vivo puede matarlos; no cargarlos con el precio del agregador. Y ojo con las discrepancias entre notas de la misma fuente: Express Chop 45% vs 30% (el precio $699 coincide, el % no) y Slushi $4,999 vs $5,999.
+10. **Total acumulado:** 80 (rondas 1–2) + 47 (ronda 3) + 44 (ronda 4: 26 principales + 18 segunda línea) = **171 candidatos scoutados**; descartados acumulados: 31 + 17 + 16 = **64**.
+
+---
+
+## TOP 8 para verificación en vivo
+
+1. **Birdman Creatina Monohidratada 450 g (90 porciones) — $359–418 MXN (Mercado Libre).** Tienda Oficial Birdman (MercadoLíder Platinum, +250k ventas), #1 en Suplementos Deportivos ML. Fuentes: Veredicto 2 dic 2026 ($418, normal $553) https://www.veredicto.com.mx/categoria/suplementos · lado.mx ($363) https://lado.mx/noticia/22012730/ · Facebook 30 nov ($359). **MLA no publicado en la fuente — buscar en vivo por nombre + tienda oficial Birdman.**
+2. **Baseus Power Bank 45W 20000mAh con cables integrados — $487–496 MXN (AliExpress).** BASEUS Official Store (93.9%, 924 reseñas, 3k+ vendidos). Fuentes: Promodescuentos 13 nov https://www.promodescuentos.com/ofertas/powerbank-baseus-de-20000mah-1208441 · InstaShop 27 nov https://shop.instasite.store/es/product/10173/baseus-45w-20000mah-power-bank-built-in-10000mah-usb-c-light — **el enlace InstaShop lleva a la ficha de AliExpress**. ⚠️ Precio con monedas/cupones; Cyber Monday termina 3 dic 19:59 CT.
+3. **Birdman Creatine Refresher (Pink Lemonade, 30 porciones) — $311 MXN (Mercado Libre).** Envío Full, descuento validado vs promedio 30 días. Fuente: datobarato.com https://www.datobarato.com/oferta/birdman-creatine-refresher-creatina-monohidratada-con-electrolitos-magnesio-y-vitaminas-pink-lemonade-30-porciones-mlm46537778 — **MLM46537778**.
+4. **Ninja Pro 4 en 1 freidora de aire 5 qt — $1,779 MXN (Mercado Libre).** De $3,799 (−53%), 12 MSI. Fuente: Debate ~14 nov 2026 https://www.debate.com.mx/viral/ninja-tira-la-casa-por-la-venta-este-buen-fin-con-electrodomesticos-desde-699-en-mercado-libre-20261114-0182.html — **MLA no publicado en la fuente; buscar en vivo por nombre + tienda oficial Ninja.**
+5. **Proyector Magcubic HY320 FHD — $1,397 MXN (Mercado Libre).** De $3,148 (−55%). Fuente: Debate 30 nov 2026 https://www.debate.com.mx/tecnologia/por-cyber-monday-2026-mercado-libre-remata-proyector-magcubic-con-55-es-tipo-cine-20261130-0112.html — **MLA no publicado; verificar vendedor en vivo (condicional: sin oficial ni buena reputación, se descarta de nuevo).**
+6. **Baseus Bowie MH1 over-ear ANC 48dB — $543 MXN (AliExpress).** Cupones vendedor AEGLMH11 + app ALIMX13. Fuente: Promodescuentos 10 nov 2026 https://www.promodescuentos.com/ofertas/baseus-bowie-mh1-1206898 — **el enlace Promodescuentos lleva a la ficha de AliExpress**. ⚠️ Cyber Monday termina 3 dic 19:59 CT.
+7. **Xiaomi Redmi Note 13 Pro 4G/5G — $4,299 MXN (Mercado Libre).** 200 MP OIS, AMOLED 120Hz, 67W, envío Full. Fuente: datobarato.com, guía 1 dic 2026 https://www.datobarato.com/recomendaciones/celulares/mejor-camara-gama-media — **MLA no publicado; solo si Cassiel aprueba abrir la categoría celulares.**
+8. **Baseus BC1 clip-on open-ear BT 6.0 — €20.61 ≈ $426 MXN (AliExpress).** Precio actualizado 2 dic 2026 (hoy). Fuente: InstaShop https://shop.instasite.store/es/product/10501/baseus-bc1-wireless-ear-clip-earbuds-open-ear-bluetooth-6-0- — **el enlace InstaShop lleva a la ficha de AliExpress**. Verificar vendedor oficial Baseus en la ficha.
+
+**Reservas si alguno cae:** UGREEN Uno Robot 65W $315 (AE, Promodescuentos 15 nov), Ninja Nutri-Blender BN300 $1,195 (ML, Debate 26 nov), Birdman Falcon Performance 1.9 kg $1,098 (ML, tienda oficial Birdman, Facebook 29 nov), Baseus cargador coche 160W $263–370 (AE, BASEUS Official Store, InstaShop 1 dic).
+
+---
+
+# Ronda 5 — 2 dic 2026
+
+> **Solo candidatos, nada cargado.** Ningún producto de esta sección
+> está en `data/products.json` ni en `data/price_history.json`.
+> Todo precio aquí es una **pista de agregador/buscador**, no un precio
+> verificado en ficha viva. Antes de cargar cualquier producto, Manolo
+> debe verificarlo en vivo con el navegador: precio actual en la ficha,
+> vendedor oficial, reviews, envío y link de referido funcional.
+
+## Método y cruce anti-duplicados
+
+- **Fecha de la ronda:** 2 dic 2026 (búsquedas 01:10–01:40 CST, aprox.).
+- **Conversión de referencia:** 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026).
+- **Fuentes (Mercado Libre):** Debate, RadarDeProductos, Veredicto, El Imparcial, productosmx.shop, Promodescuentos (cupones), GeekandLife, lado.mx/Xataka, Frankfurter Tageszeitung. Fuentes (AliExpress): ChapatuPromo, Promodescuentos, InstaShop. JoDi Promos no devolvió productos de AliExpress (es ML); Debate no aportó nada nuevo de AliExpress (sus precios AE eran en EUR para España).
+- **NO repetidos:** se cruzó contra `docs/SCOUTING_CANDIDATOS_2026-12-01.md` (rondas 1 y 2: 80 candidatos, 31 descartados), `docs/SCOUTING_CANDIDATOS_2026-12-02.md` (ronda 3: 47 candidatos, 17 descartados; ronda 4: 44 candidatos, 16 descartados), `data/products.json` (42 productos cargados) y `docs/PLAN_FITNESS_SEMILLA.md` (16 fitness). Nada de esta lista duplica esos archivos. Las 4 reservas de la ronda 4 (UGREEN Uno Robot 65W, Ninja Nutri-Blender BN300, Birdman Falcon 1.9 kg, Baseus cargador coche 160W) no se tocan.
+- **Regla de calidad (PLAN_TRAFICO_ORGANICO.md §1.2b):** vendedor oficial, buenas reseñas, buen precio, envío gratis salvo oferta muy buena con envío no excesivo. Solo Amazon / AliExpress / Mercado Libre con link de referido.
+- **⚠️ AliExpress:** Cyber Monday termina **3 dic 19:59 CT** y los códigos MXBF vencen **3 dic 19:59 CT**. Los precios de AliExpress de esta ronda que dependan de cupones/monedas pueden morir el 3 dic.
+- **⚠️ Mercado Libre:** Calendario de Adviento activo desde el 1 dic (ofertas diarias solo en la app) y **12/12 el sábado 12 dic**. Cupones del 1 dic corroborados vigentes en diciembre por Promodescuentos (verificado hace 8 h): $600 off en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+, $63 en $500, $150 en $1,200, $313 en $2,500.
+- **⚠️ Amazon MX aparcado:** la verificación en vivo de Amazon sigue bloqueada por detección de automatización (decisión de Cassiel 1 dic 20:22). Sin candidatos Amazon en esta ronda.
+- **⚠️ ARS ≠ MXN:** varias cuentas de ofertas publican ML Argentina en pesos argentinos. Esos van a descartados, no a candidatos.
+
+## Candidatos principales — Mercado Libre (15)
+
+### Audio
+
+#### E1. Anker Soundcore Space One (over-ear ANC, LDAC) — $1,269 MXN
+- **Precio pista:** $1,269 MXN (de $2,299, −44%), envío gratuito según la fuente.
+- **Fuente:** Debate, **25 nov 2026**. https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html
+- **Por qué podría pasar:** ANC adaptativa, Hi-Res LDAC, 40 h con ANC / 55 h sin ANC; el escalón serio entre los TWS baratos y el Sony XM5 ($4,699). El Space Q45 ya es candidato C11 de la ronda 3 ($1,899) — este es su hermano menor $630 más barato. Verificar vendedor oficial Soundcore/Anker en ML.
+- **Cupón:** $1,269 ≥ $1,200 → **$150 off → $1,119** (verificar elegibilidad en checkout).
+
+#### E2. Anker Soundcore Life Q30 (over-ear ANC híbrido, Hi-Res) — $899 MXN
+- **Precio pista:** $899 MXN (de $1,599, −43%), 24 MSI; mismo precio en azul y negro.
+- **Fuente:** Debate, **25 nov 2026**. https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html
+- **Por qué podría pasar:** ANC híbrida, drivers 40 mm, 40 h de autonomía, ecualización por app; el over-ear ANC por menos de $900. Par con E1: Q30 barato + Space One calidad-precio. Verificar vendedor oficial.
+- **Cupón:** $899 ≥ $500 → **$63 off → $836**.
+
+#### E3. Anker Soundcore P31i (TWS con ANC) — $599.01 MXN
+- **Precio pista:** $599.01 MXN (de $1,199, −50%), 24 MSI.
+- **Fuente:** Debate, **25 nov 2026**. https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html
+- **Por qué podría pasar:** TWS con ANC a ~$600, el hueco entre los Redmi Buds 6 Active (candidato N40, ~$289) y los Galaxy Buds4 (C12, $2,015.79). Verificar vendedor oficial.
+- **Cupón:** $599.01 ≥ $500 → **$63 off → $536.01**.
+
+#### E4. Anker Soundcore Q11i (diadema) — $426 MXN
+- **Precio pista:** $426 MXN (de $799, −46%), con cupón adicional disponible en la plataforma según la fuente (monto no especificado).
+- **Fuente:** Debate, **25 nov 2026**. https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html
+- **Por qué podría pasar:** la diadema más barata de la familia Soundcore; precio de entrada al audio de marca. Verificar vendedor oficial y el cupón de la ficha.
+- **Cupón:** $426 < $500 → **ninguno de los de umbral**; solo el cupón propio de la ficha si aplica.
+
+#### E5. JBL Grip (bocina portátil IP68, 14 h) — $893–949 MXN
+- **Precio pista:** **$893 MXN** verde Squad (de $1,570, −43%, envío Full) · **$949 MXN** blanca (de $1,599, −40%, envío Full).
+- **Fuente:** Debate, **20 nov 2026** (verde) y **25 nov 2026** (blanca). http://www.debate.com.mx/tecnologia/bocina-jbl-grip-bluetooth-con-resistencia-ip68-y-14-horas-de-bateria-tiene-43-de-descuento-20261120-0214.html · http://www.debate.com.mx/tecnologia/la-jbl-grip-blanca-te-convencera-con-40-off-en-mercado-libre-de-ser-la-mejor-opcion-ip68-20261125-0189.html
+- **Por qué podría pasar:** JBL de verdad por menos de $1,000: 16 W RMS, Bluetooth 5.4, Auracast (estéreo con 2 unidades), IP68, 385 g. Dos fuentes/fechas coinciden en el rango. La bocina portátil chica que falta entre la Aiwa AWKF3 (N16, $282) y la JBL Xtreme 5 (N18, $4,246). Verificar vendedor oficial JBL.
+- **Cupón:** $893–949 ≥ $500 → **$63 off → $830–886**.
+
+#### E6. Skullcandy Dime 3 (TWS) — $290 MXN
+- **Precio pista:** $290 MXN, **12% por debajo del precio normal de 30 días ($330)** — descuento real verificado contra historial, no contra ancla.
+- **Fuente:** RadarDeProductos, registro **23 nov 2026**. https://radardeproductos.com.mx/audifonos/cyber-monday
+- **Por qué podría pasar:** marca conocida de audio, TWS por menos de $300 con baja real comprobada por el Radar; el regalo barato de Navidad. Verificar vendedor oficial Skullcandy y envío.
+- **Cupón:** $290 < $500 → **ninguno**.
+
+### Wearables
+
+#### E7. Xiaomi Redmi Watch 6 — $1,696 MXN
+- **Precio pista:** $1,696 MXN, nota 5.6/6 del Radar.
+- **Fuente:** RadarDeProductos, registro **16 nov 2026**. https://radardeproductos.com.mx/smartwatch/panorama/uso-rango/bateria-hasta-8000
+- **Por qué podría pasar:** el Watch 6 (no Active) es modelo distinto al Redmi Watch 6 Active (M9, $720, ya scoutado): pantalla y funciones superiores, batería de semana. El escalón entre el Watch 6 Active y el Huawei Watch Fit 5 ($2,271.29 cargado). Verificar vendedor oficial Xiaomi.
+- **Cupón:** $1,696 ≥ $1,200 → **$150 off → $1,546**.
+
+#### E8. Xiaomi Redmi Watch 6 Lite — $1,066 MXN
+- **Precio pista:** $1,066 MXN, nota 5.6/6 del Radar.
+- **Fuente:** RadarDeProductos, registro **16 nov 2026**. https://radardeproductos.com.mx/smartwatch/panorama/uso-rango/bateria-hasta-8000
+- **Por qué podría pasar:** misma nota 5.6 que el Watch 6 por $630 menos; el punto medio exacto entre el Watch 6 Active ($720) y el Watch 6 ($1,696). Verificar vendedor oficial Xiaomi.
+- **Cupón:** $1,066 ≥ $500 → **$63 off → $1,003**.
+
+#### E9. Honor Watch X5i — $644 MXN
+- **Precio pista:** $644 MXN, nota 5.1/6 del Radar.
+- **Fuente:** RadarDeProductos, registro **16 nov 2026**. https://radardeproductos.com.mx/smartwatch/panorama/uso-rango/bateria-hasta-8000
+- **Por qué podría pasar:** smartwatch completo de 46 mm por $644 — más barato que el Redmi Watch 6 Active ($720) con mejor nota que varios de su rango; abre la marca Honor en wearables (nueva para el sitio). Verificar vendedor oficial Honor.
+- **Cupón:** $644 ≥ $500 → **$63 off → $581**.
+
+#### E10. Xiaomi Band 10 — $1,093 MXN
+- **Precio pista:** $1,093 MXN, nota 4.8/6 del Radar.
+- **Fuente:** RadarDeProductos, registro **16 nov 2026**. https://radardeproductos.com.mx/smartwatch/panorama/uso-rango/bateria-hasta-8000
+- **Por qué podría pasar:** la sucesora de la Band 9 Active ($599, ya cargada) — modelo distinto, no duplica. La banda Xiaomi actual con mejor pantalla/sensores. Verificar vendedor oficial Xiaomi.
+- **Cupón:** $1,093 ≥ $500 → **$63 off → $1,030**.
+
+### Cocina tech
+
+#### E11. Ninja Professional Plus BN701LAA licuadora 1400W — $1,696 MXN
+- **Precio pista:** $1,696 MXN (de $2,499, −32%), envío Full.
+- **Fuente:** Debate, **9 nov 2026** (comparativa Oster XtremeMix vs Ninja BN701). https://www.debate.com.mx/viral/oster-xtreme-mix-vs-ninja-professional-plus-cual-conviene-mas-en-mercado-libre-20261109-0095.html — otras notas Debate (abr–jul 2026) la marcan $1,838–1,960; la de noviembre es la más fresca y la más barata.
+- **Por qué podría pasar:** motor 1400W, jarra 2.1 L, 3 programas Auto-iQ, cuchillas Total Crushing (tritura hielo); la licuadora familiar potente entre la BL610 1000W (D13, $1,479) y la Foodi SS101 (D14, $1,754). Verificar vendedor oficial Ninja y vigencia (precio de hace 3 semanas).
+- **Cupón:** $1,696 ≥ $1,200 → **$150 off → $1,546**.
+
+### Streaming
+
+#### E12. Roku Streaming Stick 2025 (HD) — $688.37 MXN
+- **Precio pista:** $688.37 MXN, 3 MSI.
+- **Fuente:** El Imparcial, **9 nov 2026**. https://www.elimparcial.com/dinero/2026/11/09/mercado-libre-ofrece-el-roku-streaming-stick-2025-en-688-mxn-para-convertir-televisores-viejos-en-smart-tv/?outputType=amp-type
+- **Por qué podría pasar:** **vendedor Universo Electronico, MercadoLíder Platinum** (según la fuente); el dispositivo más vendido de su categoría; control por voz, Netflix/YouTube/Disney+/HBO Max, CPU quad-core. Modelo distinto al Roku Express HD (C18, $649, ronda 3): formato stick. Verificar MLA exacto y envío gratis.
+- **Cupón:** $688.37 ≥ $500 → **$63 off → $625.37**.
+
+### Hogar inteligente
+
+#### E13. Google Nest Audio — $1,449 MXN
+- **Precio pista:** desde **$1,449 MXN** en Mercado Libre (lista $1,835), rango publicado $1,449–2,349.
+- **Fuente:** GeekandLife, guía consultada el **26 nov 2026**. https://geekandlife.com.mx/2026/11/26/que-bocina-inteligente-comprar-mexico-2026-guia-uso-presupuesto/
+- **Por qué podría pasar:** la bocina del ecosistema Google (Chromecast integrado, multi-room, 30 W, woofer 75 mm) — la alternativa a Alexa que el sitio no tiene (Echo Dot 5 y Echo Pop ya cargados son Amazon). OJO: la fuente da rango, no ficha concreta; verificar vendedor y MLA exacto en vivo (Google no tiene tienda oficial clara en ML — si no hay oficial ni reputación alta, descartar).
+- **Cupón:** $1,449 ≥ $1,200 → **$150 off → $1,299**.
+
+### Fitness / suplementos
+
+#### E14. Birdman Creatine For Women (40 porciones) — $479 MXN
+- **Precio pista:** $479 MXN (normal $608, **−21%**, veredicto "Buen precio"), 7 vendedores en ML.
+- **Fuente:** Veredicto, edición **2 dic 2026 (hoy)**. https://www.veredicto.com.mx/categoria/suplementos
+- **Por qué podría pasar:** creatina con inositol, ácido hialurónico y vitaminas — variante con ángulo propio (público femenino) frente a la monohidratada pura (D8, $359–418); descuento real contra historial, no contra ancla. Verificar vendedor oficial Birdman y envío Full. Variante Pink Lemonade 348 g también listada a $479 (normal $497, solo −3%, veredicto "Espera" — publicar la de 40 porciones, no esa).
+- **Cupón:** $479 < $500 → **ninguno** (queda a $21 del umbral; con otro artículo podría aplicar el de $63).
+
+#### E15. Birdman Creatina Monohidratada 600 g — $687 MXN
+- **Precio pista:** $687 MXN (normal $859, **−20%**, veredicto "Buen precio", **mínimo histórico**), 10 vendedores en ML.
+- **Fuente:** Veredicto, edición **2 dic 2026 (hoy)**. https://www.veredicto.com.mx/categoria/suplementos
+- **Por qué podría pasar:** SKU distinto a la de 450 g (D8, $359–418): más gramos, mejor precio por porción, mínimo histórico comprobado. Completa la línea Birdman (450 g / 600 g / cápsulas S16). Verificar vendedor oficial Birdman.
+- **Cupón:** $687 ≥ $500 → **$63 off → $624**.
+
+## Resumen de cupones del 1 dic sobre los 15 de ML
+
+| Cupón | Aplicaría a | Efectivo resultante |
+|---|---|---|
+| $63 en $500 | E2 Life Q30, E3 P31i, E5 JBL Grip, E8 Watch 6 Lite, E9 Honor X5i, E10 Band 10, E12 Roku Stick, E15 Creatina 600 g | $836 / $536.01 / $830–886 / $1,003 / $581 / $1,030 / $625.37 / $624 |
+| $150 en $1,200 | E1 Space One, E7 Watch 6, E11 BN701, E13 Nest Audio | $1,119 / $1,546 / $1,546 / $1,299 |
+| $313 en $2,500; $600 en $5,000+; $1,080 en $9,000+; $2,520 en $18,000+ | Ningún candidato individual llega | — |
+| Ninguno (< $500) | E4 Q11i $426, E6 Dime 3 $290, E14 Creatine For Women $479 | — |
+
+## Segunda línea — Mercado Libre (8)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|---|---|---|---|
+| S1 | Soundcore Q20i (diadema) | $599 (de $999, −40%), 24 MSI | Debate, 25 nov 2026 | Misma familia E1–E4; entre Q11i ($426) y Life Q30 ($899). Cupón $63 → $536 |
+| S2 | Soundcore P30i (TWS) | $519 (de $999, −48%) → $493.05 con cupón de ficha | Debate, 25 nov 2026 | Hermano del P31i (E3); publicar uno de los dos, no ambos |
+| S3 | Soundcore Space One Pro | $1,999 (de $3,999, −50%) | Debate, 25 nov 2026 | Tier alto de la familia; solo si el Space One (E1) se agota |
+| S4 | Sony WH-CH720N | $1,423 ML (Amazon $1,329) | Frankfurter Tageszeitung, Black Friday 2026 | ⚠️ La promo era "únicamente hasta el domingo 29 nov 23:59" — verificar si el precio sigue vivo; si murió, descartar |
+| S5 | Roku Streaming Stick Plus 4K | $799–935 (Debate 30 sep / 31 ago); JoDi Promos $915.78 verificado hace ~8 días | Debate + JoDi Promos, nov 2026 | Precios viejos (sep/ago); el Stick 2025 (E12) es más fresco. Solo si el 4K confirma precio |
+| S6 | Starlink Mini (1ª gen) | $2,375–2,399 (de $2,999, −20%), envío Full | Debate, 13 nov 2026 (Buen Fin) | ⚠️ Requiere plan mensual Starlink ($950–$2,150/mes) — el hardware no basta; verificar vendedor oficial Starlink. Categoría nueva (conectividad) |
+| S7 | Huawei Watch Fit 4 Pro | $3,146 (nota 4.6/6) | RadarDeProductos, 16 nov 2026 | Ticket alto; entre Fit 5 ($2,271) y GT 5 ($3,699) ya cargados — solo si baja |
+| S8 | Aiwa AWK17-BK (audífonos) | $284, precio más bajo en 30 días | RadarDeProductos, 23 nov 2026 | Barato con baja real; marca Aiwa ya tiene barras en el sitio. Verificar vendedor oficial |
+
+## Descartados — Mercado Libre (17)
+
+| Producto | Pista | Razón |
+|---|---|---|
+| Amazon Echo Show 5 (3ª gen) $1,499; Echo Dot Max $1,699 | Debate 28 nov / 15 nov 2026 | Precios **Amazon MX**, no ML |
+| Fire TV Stick 4K $599; 4K Max $1,099; Fire TV Cube $2,099 | T3 Latam, 27 nov 2026 | Precios **Amazon MX**, no ML (en ML el 4K estándar cuesta $899–999 según nota de products.json) |
+| Samsung Galaxy A37 $769.999 | Diario El Analista (feed Google News) | **Pesos argentinos** (ML Argentina), NO MXN |
+| Creatinas Suplesnake / Neer Nutrition ($7,990–$65,990) | suplesnake.apanio.store / neernutrition.com | Precios en **CLP/ARS**, tiendas no permitidas, no ML |
+| Suplementos FindTheDeal (Optimum, Dymatize, Amix…) | findthedeal.org, dic 2026 | Precios en **EUR (España)**, no ML México |
+| Cámaras Tapo C610/C210/C660/C410, Xiaomi C300/C400 | FindTheDeal, dic 2026 | Precios en **EUR**, no ML México; la familia Tapo ya está cubierta en ML |
+| Soundcore Space Q45 $1,557 | Debate, 24 oct 2026 | Ya es C11 (ronda 3, $1,899) — solo actualización de pista, no nuevo |
+| Soundcore C50i $649.01 | Debate, 25 nov 2026 | Ya es S7 (ronda 4, $679) — solo actualización de pista, no nuevo |
+| Oster XtremeMix $1,640 | Debate, 9 nov 2026 | Ya es M7 (ronda 1, $1,700) — solo actualización de pista, no nuevo |
+| Ninja BL610 $1,469 | productosmx.shop, 28 nov 2026 | Ya es D13 (ronda 4, $1,479) — mismo precio, no nuevo |
+| Licuadora Oster BLSTKAG 800W | productosmx.shop, 1 dic 2026 | Visto $749–727 vs normal $599–675: **subió de precio**, no es oferta |
+| Redmi Watch 6 Active $720; Huawei Band 10 $629–691; Huawei Watch GT 5 $3,075 | RadarDeProductos, 30 nov 2026 | Ya scoutados/cargados (M9; Band 10 $641; GT 5 $3,699) — actualizaciones, no nuevos |
+| Amazfit GTS 2e $2,835; Galaxy Watch Ultra $5,490; Galaxy Watch9 $6,999; Amazfit GTR Mini $2,304; Amazfit Balance 3 $6,347; Redmi Watch 5 Lite $786–829 | RadarDeProductos, 30 nov / 16 nov 2026 | Ya descartados en rondas 1/3/4 o variante de M9 — se mantienen los descartes |
+| JBL PartyBox 130 $6,929; Ninja DoubleStack XL $3,639–3,895; Oster DiamondForce 4L $948; barra Kbroad $269; Roku Express HD $649; Fire TV Stick 4K Select $517 | Debate / Radar, nov 2026 | Ya candidatos o cargados en rondas anteriores / products.json |
+| Nintendo Switch OLED $5,790 (con Mario Wonder + NSO) | merca20, Hot Sale may 2026 | Precio de **mayo 2026** (6 meses), posiblemente muerto |
+| Google Nest Mini 2nd Gen $999–2,599 | ocompra.com / Sears / Sanborns | Sin fuente ML con precio concreto y vendedor verificable; los listados son de otras tiendas o sin fecha |
+| Xiaomi Redmi Note 17 Pro | Debate (mencionado sin precio) | Sin pista de precio publicada — no se puede listar |
+
+## Nota para la verificación de reservas (no es candidato nuevo)
+
+- **Birdman Falcon Performance 1.9 kg:** Veredicto hoy (2 dic) la lista a **$1,267** (normal $1,350, −6%, veredicto "Espera"), distinto del $1,098 de Facebook (29 nov) que tiene el otro verificador. Que el verificador de la reserva lo tenga en cuenta.
+
+## Candidatos principales — AliExpress (13)
+
+### Audio
+
+#### F1. Baseus EP10 Pro ANC Bluetooth 6.0 (50dB, LDAC, IP55) — €21.71 ≈ $449 MXN *convertido*
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (hoy). https://shop.instasite.store/es/product/59/baseus-ep10-pro-anc-bluetooth-6-0-earbuds-50db-noise-canceli
+- **Por qué podría pasar:** **el más fuerte de la ronda AE.** Vendido por **BASEUS Co.,Ltd. Store, 96.6% positivas, 4,982 reseñas, 13k+ vendidos**, score InstaShop 86/100 "Recommended". Historial 66 días: mín. €21.21 / máx. €24.70 — "de los más bajos". Envío gratis 9–14 días según InstaShop. Par barato del EP10 base (ver segunda línea).
+- **Cupones:** no depende de cupones según la fuente. **Verificación pendiente:** precio final en ficha + envío a México.
+
+#### F2. HAYLOU Flowbuds N55 (ANC adaptativa 54dB, BT 6.0, LDAC, 40h, IPX5) — $21.88–25 USD ≈ $430–492 MXN *convertido*
+- **Fuente:** ChapatuPromo, publicado **1 dic 2026** (verificada hoy; cupones `PORKY4 | KEIKO4`). https://chapatupromo.com/haylou-flowbuds-n55-wireless-earbuds/ · InstaShop, actualizado 30 nov 2026. https://shop.instasite.store/es/product/9759/haylou-flowbuds-n55-wireless-earbuds-54db-adaptive-anc-bluet
+- **Por qué podría pasar:** **Haylou Official Store, 94.4% positivas, 1,306 reseñas, 4k+ vendidos.** Driver 12.4 mm, 6 micrófonos ENC, 12h por carga (10h con ANC). InstaShop: rango 32 días €21.35–24.58, ahora €22.74 — "más alto de lo habitual, quizá conviene esperar" (el mínimo es €21.35 ≈ $442 MXN). La ficha ChapatuPromo marca $21.88 USD; el titular $25 USD.
+- **⚠️ Precio con cupones** (PORKY4/KEIKO4). **Verificación pendiente:** precio final en ficha + envío.
+
+#### F3. HAYLOU S40 ANC over-ear (50dB, BT 6.0, LDAC, audio espacial 360°, 90h) — €37.58 ≈ $778 MXN *convertido* / $38.85 USD ≈ $764 MXN *convertido*
+- **Fuente:** InstaShop, actualizado **26 nov 2026**. https://shop.instasite.store/es/product/8437/haylou-s40-anc-wireless-headphones-with-50db-noise-cancellin · ChapatuPromo, 23 y 29 nov 2026 (cupones `PORKY4 | KEIKO4`). https://chapatupromo.com/haylou-s40-anc-wireless-headphone/
+- **Por qué podría pasar:** **Haylou Official Store, 94.7% positivas, 2,264 reseñas, 3k+ vendidos.** Doble driver 40+20 mm, micrófono desmontable profesional, 90h sin ANC / 60h con ANC, carga 10 min = 5h. Rango 29 días €36.51–40.08 — precio habitual, cerca del mínimo. El over-ear ANC con más batería de la ronda; escalón entre el Bowie MH1 cargado ($543–$1,264) y el Sony XM5 ($4,699).
+- **⚠️ El precio ChapatuPromo usa cupones.** **Verificación pendiente:** precio final + envío.
+
+#### F4. QCY MeloBuds (ANC 46dB, LDAC, 34h) — €30.29 ≈ $627 MXN *convertido*
+- **Fuente:** InstaShop, lista "Best budget ANC earbuds under $40", precios revisados **1 dic 2026** (lista actualizada 20 nov 2026). https://shop.instasite.store/es/best/best-anc-earbuds-under-150-ils
+- **Por qué podría pasar:** **96.4% positivas, 4,341 reseñas, 10k+ vendidos** — el TWS ANC con más volumen de la lista; la lista lo nombra "overall pick". Rango 65 días €28.38–33.09. Marca QCY (tienda oficial QCY en AE, por confirmar en ficha).
+- **Verificación pendiente:** vendedor oficial QCY en la ficha + precio final + envío. Es el único candidato cuya URL de producto individual no devolvió el buscador (la fuente es la lista comparativa).
+
+### Cargadores y redes
+
+#### F5. UGREEN 30W GaN 3 puertos PD 3.0 — $14.66 USD ≈ $288 MXN *convertido* (ficha $12.65 USD ≈ $249 MXN *convertido*)
+- **Fuente:** ChapatuPromo, publicado **1 dic 2026** (verificada hoy). https://chapatupromo.com/ugreen-30w-gan-charger-3/
+- **Por qué podría pasar:** el tier de entrada de la familia UGREEN GaN que falta en el sitio (35W A10 $254 / 65W cargado $567.89 / 100W C15 $810): 30W, 3 puertos, compacto. Sin cable incluido (avisar en la ficha).
+- **Verificación pendiente:** Ugreen Official Store + variante/enchufe (US) + envío. Precio sin cupón visible en la fuente.
+
+#### F6. UGREEN Adaptador WiFi AX900/AX1800 WiFi 6 USB (doble banda 5/2.4 GHz) — $9.34 USD ≈ $184 MXN *convertido* (ficha $10.40 USD ≈ $204 MXN *convertido*)
+- **Fuente:** ChapatuPromo, publicado **1 dic 2026** (verificada hoy). https://chapatupromo.com/ugreen-wifi-adapter-ax900-ax1800/
+- **Por qué podría pasar:** **categoría nueva** (redes): darle WiFi 6 a una PC de escritorio o laptop vieja sin abrir el equipo, por ~$184 MXN. −49%.
+- **Verificación pendiente:** Ugreen Official Store + **variante exacta** (el título mezcla AX900 / AX1800 / AC1300 — son variantes distintas en una misma ficha) + envío + compatibilidad (Windows 10/11 según el modelo).
+
+#### F7. UGREEN Receptor Bluetooth 5.4 para coche (AUX, micrófonos, cancelación de ruido) — $17.99 USD ≈ $354 MXN *convertido* (ficha $13.52 USD ≈ $266 MXN *convertido*)
+- **Fuente:** ChapatuPromo, publicado **28 nov 2026**. https://chapatupromo.com/ugreen-bluetooth-5-4-car-receiver/
+- **Por qué podría pasar:** **categoría nueva** (auto): modernizar el estéreo de un coche sin Bluetooth por ~$266–354 MXN. Gadget curioso que resuelve una necesidad real.
+- **Verificación pendiente:** Ugreen Official Store + precio real (titular y ficha difieren: $17.99 vs $13.52 USD) + envío.
+
+### Webcam y PC
+
+#### F8. FIFINE K420 webcam 1440p QHD con micrófono + trípode — €20.09–20.64 ≈ $416–427 MXN *convertido*
+- **Fuente:** InstaShop, actualizado **1 dic 2026** (dos fichas). https://shop.instasite.store/es/product/9135/fifine-1440p-full-hd-webcam-with-microphone-and-tripod-for-d · https://shop.instasite.store/es/product/5606/fifine-1440p-full-hd-webcam-for-computer-with-microphone-and
+- **Por qué podría pasar:** **categoría nueva** (webcam — la UGREEN 2K fue descartada en ronda 1; esta es otra marca/modelo). Ficha 1: **Stone's Store, 98% positivas, 1,791 reseñas, 5k+ vendidos**; ficha 2: **FIFINE Choice Store, 96.8%, 1,805 reseñas, 5k+ vendidos**. 1440p, micrófono, trípode y tapa de privacidad incluidos. Rango 34–65 días €19.43–22.99 — precio habitual, cerca del mínimo.
+- **Verificación pendiente:** **confirmar tienda oficial FIFINE en la ficha** (Stone's Store vende FIFINE pero el extracto no lo llama tienda oficial; la segunda ficha es Choice Store, no "Official Store") + elegir la ficha barata + envío.
+
+#### F9. GameSir GM500 mouse gaming alámbrico ultraligero — $14.77–17.55 USD ≈ $290–345 MXN *convertido*
+- **Fuente:** ChapatuPromo, listas "Mínimo de mínimos en PC-Components" 12, 13, 17 y 19 nov 2026 (mínimo histórico en todas). https://chapatupromo.com/minimo-de-minimos-en-pc-components-martes-17-noviembre-2026/
+- **Por qué podría pasar:** mouse gaming de marca (GameSir es Brand+ en AE) por ~$290 MXN; **categoría nueva** (mouse gaming — los mouse UGREEN A5 son de oficina). Cupones `GAMESIR11103 + OTD1103`.
+- **⚠️ Precio con cupones de vendedor + plataforma; observaciones de mediados de nov 2026 — verificar vigencia.** **Verificación pendiente:** GameSir Official Store + precio actual + envío.
+
+#### F10. UGREEN Teclado inalámbrico 2.4GHz 104 teclas — $19.67–24.79 USD ≈ $387–487 MXN *convertido* (InstaShop €24.49 ≈ $507 MXN *convertido*)
+- **Fuente:** ChapatuPromo, 13–19 nov 2026 (mínimo histórico, cupones `OTD1103` / `SUPEREDU02`). https://chapatupromo.com/ugreen-wireless-keyboard-2-4ghz-104/ · InstaShop, actualizado **1 dic 2026**. https://shop.instasite.store/es/product/6846/ugreen-wireless-keyboard-2-4ghz-104-keys-for-laptop-windows-
+- **Por qué podría pasar:** **Ugreen Official Store, 98% positivas, 118 reseñas, 35 vendidos recientes** (InstaShop). Teclado completo con teclado numérico para home office por ~$390–500 MXN; el teclado de membrana que complementa los mecánicos AJAZZ/AULA (ronda 1) y el combo Logitech MK250 cargado. InstaShop: rango 65 días €21.37–27.52, ahora €24.49 — precio habitual.
+- **⚠️ OJO:** las leyendas son EN/RU/KO (o HE/EN/KO según variante) — **no hay versión en español**; avisar en la ficha. Volumen reciente bajo (35 vendidos). **Verificación pendiente:** variante de leyendas + precio vigente (nov) + envío.
+
+### Proyectores y gadgets
+
+#### F11. Magcubic HY300 Pro (Android 14, WiFi 6, 720p nativo, 290 ANSI) — $750 MXN / $42.18–70.99 USD ≈ $829–1,396 MXN *convertido*
+- **Fuente:** Promodescuentos, **$750 MXN** (de $2,249, −67%; listado en el post de códigos Black Friday, 19 nov 2026). https://www.promodescuentos.com/ofertas/aliexpress-black-friday-en-aliexpress-ya-inicio-en-evento-y-aqui-les-dejo-codigos-funcionando-a-partir-de-hoy-vigencia-del-1911-0312-1211772 · ChapatuPromo, 25–26 nov 2026: $42.18 USD (cupones `AESS03 | EDUMAY3 | ROY3`), $63.60, $67.36 y $70.99 USD según ficha. https://chapatupromo.com/magcubic-8k-wifi6-projector-290ansi/
+- **Por qué podría pasar:** **re-evaluación con precio fresco** (en ronda 1 se descartó por precios de junio 2026; ahora hay 5 observaciones de nov 2026). Proyector portátil con Android 14 por ~$750–830 MXN con cupones. **No duplica** al HY320PRO cargado en ML ($1,390.96): el HY300 Pro es 720p nativo, el HY320PRO es 1080p.
+- **⚠️ El precio bajo depende de cupones; hay varias fichas con precios distintos ($42–71 USD) — aplicar regla de rango.** **Verificación pendiente:** tienda oficial Magcubic en AE (en ML sí la tiene; en AE por confirmar) + variante exacta (existe HY300 Pro+ con altavoz 5W, ver segunda línea) + envío.
+
+#### F12. Xteink X4 Pro lector e-ink de bolsillo 4.3" (luz frontal, táctil, 72 g) — $1,375 MXN (70 USD con cupón de 11 USD, sin impuesto)
+- **Fuente:** Promodescuentos (post 1212920; comentarios del **24 nov 2026** — fecha exacta del post no visible en el extracto). https://www.promodescuentos.com/ofertas/aliexpress-xteink-x4-pro-version-global-negro-70usd-con-cupon-de-11-usd-sin-impuesto-1212920 · Especificaciones en xteink.com y Digital Trends ES.
+- **Por qué podría pasar:** **categoría nueva** (e-reader): lector E-Ink de bolsillo que se adhiere magnéticamente al teléfono (MagSafe/Qi2), luz frontal cálida/fría, pantalla táctil + botones, batería 1,100 mAh, microSD hasta 512 GB, EPUB/TXT sin DRM. Un comentario de usuario en el post afirma que la tienda oficial de Xteink en AliExpress es más confiable que su web propia para envío/devoluciones. El gadget curioso más distintivo de la ronda.
+- **⚠️ Precio con cupón de vendedor de 11 USD.** **Verificación pendiente:** tienda oficial Xteink en AE + stock (la web oficial lo marcó agotado en julio 2026 — verificar que la ficha AE tenga stock) + versión global vs china + envío.
+
+#### F13. Anbernic RG DDS consola portátil retro 4.7" LTPS (8GB/128GB) — $5,067 MXN
+- **Fuente:** Promodescuentos, **18 nov 2026**. https://www.promodescuentos.com/ofertas/consola-portatil-anbernic-rg-dds-8gb-128gb-1211440
+- **Por qué podría pasar:** handheld retro con pantalla LTPS 4.7" (1280×960 o 1280×800), 8GB RAM / 128GB; categoría handhelds retro distinta al Miyoo Mini Plus (pendiente sin stock) y al Thor (gama alta $7,373–$10,617). Precio de lista $8,943, −43%.
+- **Verificación pendiente:** **Anbernic Official Store en la ficha** (la página Promodescuentos no rindió el precio en texto — el dato viene del extracto de búsqueda; confirmar precio vigente + vendedor + envío). Ticket alto; es el candidato más débil de los 13 por falta de datos de vendedor.
+
+## Segunda línea — AliExpress (9)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|---|---|---|---|
+| T1 | UGREEN USB-C Hub 10Gbps 4K60Hz HDMI PD100W | $23.59 USD ≈ $464 MXN *convertido* (ficha $18.83 ≈ $370 MXN) | ChapatuPromo, 1 dic 2026. https://chapatupromo.com/ugreen-usb-c-hub-10gbps-2/ | **Riesgo de duplicar A4** (Hub UGREEN 7 en 1 Dual HDMI, ronda 1, $556): verificar en vivo que no sea la misma ficha/modelo antes de promoverlo |
+| T2 | Baseus Bass EP10 ANC (base, no Pro) | €15.29 ≈ $316 MXN *convertido* | InstaShop, lista "Best budget ANC earbuds", precios revisados 1 dic 2026. https://shop.instasite.store/es/best/best-anc-earbuds-under-150-ils | El más barato de la lista (30 modelos); par barato del EP10 Pro (F1). Sin datos de vendedor/reseñas en lo visto — verificar antes de promover |
+| T3 | UGREEN Max5c over-ear ANC 43dB (LDAC, hasta 75h) | €38.50 ≈ $797 MXN *convertido* | InstaShop, lista ANC, precios revisados 1 dic 2026 (misma URL que F4) | 97.6% positivas, 1,149 reseñas, 3,614 vendidos. Tercera opción over-ear tras S40 (F3) y MH1 cargado; solo si S40 cae |
+| T4 | UGREEN Hyper-Fast Scroll Mouse BT 5.4 2.4G 5000DPI | $17.84 USD ≈ $351 MXN *convertido* | ChapatuPromo, 13 nov 2026 (mínimo histórico) | Variante del mouse UGREEN A5 (4000 DPI ergonómico); verificar que no sea la misma ficha |
+| T5 | UGREEN Docking Station 9-in-1 DisplayLink (triple display, 4K60Hz, RJ45, PD100W) | $112.84 USD ≈ $2,218 MXN *convertido* | ChapatuPromo, 25 nov 2026 (cupones AFGD10/7SEBAS10/7RRRR10). https://chapatupromo.com/ugreen-usb-c-docking-station-3/ | Docking pro de escritorio, distinta del Steam Deck Dock cargado. Ticket alto; nicho home office pro |
+| T6 | UGREEN DisplayLink Docking 2xDP 2xHDMI Dual 4K@60Hz | $125.43 USD ≈ $2,466 MXN *convertido* | ChapatuPromo, 12–25 nov 2026 (mínimo histórico, cupón OTD1120 −$20) | Docking pro para macOS con doble DisplayPort; ticket alto |
+| T7 | UGREEN Teclado inalámbrico BT 5.3 & 2.4G 78 teclas | $23.40 USD ≈ $460 MXN *convertido* | ChapatuPromo, 12–17 nov 2026 (mínimo histórico, cupón OTD1104) | Variante compacta del teclado 104 (F10); leyendas RU/EN |
+| T8 | HAYLOU Mori Pro (ANC 43dB, BT 5.4, 28h) | $19.79 USD ≈ $389 MXN *convertido* | ChapatuPromo, 23 oct 2026 | Precio de octubre 2026, sin observación reciente; el N55 (F2) lo supera en ANC (54dB) y batería |
+| T9 | Magcubic HY300 Pro+ (altavoz 5W, Android 14, 720p) | €53.06 ≈ $1,098 MXN *convertido* | InstaShop, actualizado 29 nov 2026 (rango 33 días €47.76–56.80, precio habitual) | Variante del HY300 Pro (F11) con altavoz; esperar al mínimo €47.76 ≈ $988 MXN |
+
+## Descartados — AliExpress (27)
+
+| Producto | Pista | Razón |
+|---|---|---|
+| HAYLOU Flowbuds N50 | $25.18 USD ≈ $495 MXN (ChapatuPromo, 29 oct 2026) | Duplica al N55 (F2, modelo superior y más fresco); precio de octubre |
+| UGREEN Vertical Mouse 4000DPI 6 botones | $17.34–18.76 USD (ChapatuPromo, nov 2026) | Variante del mouse UGREEN A5 (ronda 1) — no es producto nuevo |
+| UGREEN Webcam 2K HD Mini | $25.68–28.43 USD (ChapatuPromo, nov 2026) | Ya descartada en ronda 1 (segunda línea); la webcam nueva es la FIFINE K420 (F8) |
+| UGREEN 65W GaN Uno Robot | $28.33 USD ≈ $557 MXN (ChapatuPromo, 1 dic 2026) | **RESERVA — no se toca** (se verifica por otro lado) |
+| UGREEN Nexode 100W GaN | $41.20–42.99 USD (ChapatuPromo, 1 dic 2026) | Ya es C15 (ronda 3) |
+| UGREEN 100W GaN 6-en-1 escritorio / con regleta | $34.10 / $44.05 USD (ChapatuPromo, 27–30 nov 2026) | Ya son S5/S6 (ronda 3) |
+| UGREEN Dock Steam Deck 6/9 puertos | — | Cargado en products.json |
+| Baseus Bowie MH1 / MC2 Air / BC1 | — | Cargado / C14 (ronda 3) / D6 rechazado en ronda 4 |
+| Baseus Power Bank 45W 20000mAh | $487–496 MXN | D2 rechazado en ronda 4 (agotado) |
+| Baseus cargador coche magnético 160W | $263–370 MXN | **RESERVA — no se toca** |
+| Baseus GaN3 escritorio / lápiz iPad / lámpara pinza | €38.98 / €18.18 / €15.09 | Ya son S8/S9/S10 (ronda 4) |
+| 8BitDo Ultimate 2C / 2 / 3C+ / SN30 / R8 | — | Cargado / C2 / S1 / S2 (ronda 4) / S2 (ronda 3) |
+| GameSir Nova Lite / G7 Pro / X4 Aileron | $188 / $684–768 / $1,329 MXN | C3 (precio bundle, rechazado) / C4 / C5 (ronda 3) |
+| Anker Nano 30W/45W/65W/100W, Soundcore P20i | $193–799 MXN | C6–C10 (ronda 3), Amazon MX aparcado |
+| Lenovo LP40 TWS | €7.56 ≈ $156 MXN | Ya es A9 (ronda 1); el otro listado Lenovo genérico (€8.94) no identifica modelo |
+| Lenovo LE302 OWS (open-ear) | Sin precio MXN (En Cancha, 19 nov 2026, Chile) | Sin precio aplicable a México |
+| Blackview Air 12 (conducción ósea, pantalla táctil) | €23.74 ≈ $491 MXN (InstaShop, 1 dic 2026) | Solo 14 reseñas y 16 vendidos — volumen insuficiente para la regla de calidad |
+| HTC 4 Wireless Headphones (2 pares, ANC) | €17.58 ≈ $364 MXN (InstaShop, 1 dic 2026) | Marca dudosa, sin tienda oficial identificable |
+| Sony WH-1000XM6 | €250.11 (AS/comunidadinformativa, 27 nov 2026) | Precio en **EUR para España** (cupón ESBF35); sin envío a México ni precio MXN verificado |
+| AirPods Pro 3 | €174.47 (27 nov 2026) | Precio en **EUR para España**; sin precio MXN |
+| Samsung Galaxy S26 Ultra 12/256GB | €904.11 (27 nov 2026) | Precio en **EUR para España**; ticket alto, gama alta fuera del público |
+| Xiaomi 17T 256GB | €451 (27 nov 2026) | Precio en **EUR para España**; sin precio MXN |
+| Xiaomi 13 Ultra 5G **usado** 12/256GB | $6,262 MXN (Promodescuentos) | **USADO** — no pasa la regla de calidad |
+| Netac DDR5 32GB (16GB×2) | $365.99–435.99 USD ≈ $7,196–8,571 MXN *convertido* (ChapatuPromo, nov 2026) | RAM de escritorio, fuera del nicho tech/gadgets de Gangaka; ticket alto |
+| Intel Xeon E5 (varios) | $3.47–$25 USD aprox. (ChapatuPromo, nov 2026) | CPUs de servidor usados, fuera del nicho |
+| UGREEN FineTrack localizador / UGREEN Smart Finder | Sin precio MXN en lo visto | Ya mencionado en descartados ronda 4 (Amazon MX aparcado) |
+| GameSir G7 Pro edición Zenless Zone Zero | Sin precio MXN (En Cancha, 19 nov 2026, Chile) | Sin precio aplicable a México; el G7 Pro base ya es C4 |
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **Anker Soundcore Space One — $1,269 MXN (Mercado Libre; $1,119 con cupón $150 off).** Over-ear ANC con LDAC, 40 h con ANC. Fuente: Debate 25 nov 2026 https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html — verificar vendedor oficial Soundcore/Anker + envío.
+2. **Baseus EP10 Pro ANC — €21.71 ≈ $449 MXN (AliExpress).** BASEUS Co.,Ltd. Store, 96.6%, 4,982 reseñas, 13k+ vendidos, en mínimos de 66 días. Fuente: InstaShop, actualizado 2 dic 2026 https://shop.instasite.store/es/product/59/baseus-ep10-pro-anc-bluetooth-6-0-earbuds-50db-noise-canceli — verificar precio final en ficha + envío.
+3. **Birdman Creatina Monohidratada 600 g — $687 MXN (Mercado Libre; $624 con cupón $63 off).** Mínimo histórico (Veredicto 2 dic 2026, "Buen precio"), 10 vendedores. Fuente: https://www.veredicto.com.mx/categoria/suplementos — verificar vendedor oficial Birdman.
+4. **HAYLOU Flowbuds N55 — $21.88–25 USD ≈ $430–492 MXN (AliExpress).** Haylou Official Store, 94.4%, 1,306 reseñas, ANC 54dB + LDAC. Fuente: ChapatuPromo 1 dic 2026 https://chapatupromo.com/haylou-flowbuds-n55-wireless-earbuds/ — ⚠️ precio con cupones PORKY4/KEIKO4; verificar precio final + envío.
+5. **JBL Grip — $893–949 MXN (Mercado Libre; $830–886 con cupón $63 off).** Bocina IP68, 16 W RMS, Bluetooth 5.4, Auracast. Dos fuentes coinciden (Debate 20 y 25 nov 2026) — verificar vendedor oficial JBL.
+6. **Ninja Professional Plus BN701LAA — $1,696 MXN (Mercado Libre; $1,546 con cupón $150 off).** Licuadora 1400W, jarra 2.1 L, Auto-iQ. Fuente: Debate 9 nov 2026 https://www.debate.com.mx/viral/oster-xtreme-mix-vs-ninja-professional-plus-cual-conviene-mas-en-mercado-libre-20261109-0095.html — verificar vendedor oficial Ninja y vigencia (precio de hace 3 semanas).
+7. **HAYLOU S40 ANC over-ear — €37.58 ≈ $778 MXN (AliExpress).** Haylou Official Store, 94.7%, 2,264 reseñas, 90h de batería, micrófono desmontable. Fuente: InstaShop 26 nov 2026 https://shop.instasite.store/es/product/8437/haylou-s40-anc-wireless-headphones-with-50db-noise-cancellin — ⚠️ precio ChapatuPromo con cupones; verificar precio final + envío.
+8. **Roku Streaming Stick 2025 (HD) — $688.37 MXN (Mercado Libre; $625.37 con cupón $63 off).** Vendedor Universo Electronico, MercadoLíder Platinum (según la fuente). Fuente: El Imparcial 9 nov 2026 https://www.elimparcial.com/dinero/2026/11/09/mercado-libre-ofrece-el-roku-streaming-stick-2025-en-688-mxn-para-convertir-televisores-viejos-en-smart-tv/?outputType=amp-type — verificar MLA exacto y envío gratis.
+
+**Reservas si alguno cae:** Birdman Creatine For Women $479 (ML, Veredicto 2 dic), QCY MeloBuds €30.29 ≈ $627 MXN (AE, verificar vendedor QCY), UGREEN 30W GaN $288 (AE, pista fresquísima 1 dic), Xiaomi Redmi Watch 6 $1,696 (ML, $1,546 con cupón), UGREEN Adaptador WiFi $184 (AE, verificar variante AX900/AX1800), Magcubic HY300 Pro $750 (AE, ⚠️ cupones, varias fichas).
+
+## Qué falta verificar en vivo — Ronda 5 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva (varias observaciones son de octubre–mediados de noviembre 2026; Cyber Monday termina 3 dic y los códigos MXBF vencen 3 dic 19:59 CT; los cupones ML del 1 dic pueden mejorar los precios altos).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (Soundcore/Anker, JBL, Xiaomi, Honor, Ninja, Roku, Google, Birdman, Baseus, HAYLOU, QCY, UGREEN, FIFINE, GameSir, Magcubic, Xteink, Anbernic). Los agregadores casi nunca lo dicen. **E13 (Nest Audio) y F8 (FIFINE K420) dependen de esto: Google no tiene tienda oficial clara en ML y la ficha FIFINE puede ser Choice Store, no oficial.**
+3. **Reviews:** rating y número de reseñas de la publicación concreta (E1–E15 y F1–F13 traen datos de la fuente salvo excepciones; confirmar en ficha).
+4. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno.
+5. **Link de referido:** generar desde SiteStripe (AliExpress) o linkbuilder (ML) y verificar que abre la publicación correcta.
+6. **Prioridad sugerida para la verificación:** E1 (Space One), F1 (EP10 Pro), E15 (Creatina 600 g), F2 (Flowbuds N55), E5 (JBL Grip), E11 (BN701), F3 (S40), E12 (Roku Stick).
+7. **Variantes por producto (regla 1.2c):** E1/E2/E3/E4 + S1/S2/S3 son la familia Soundcore completa (diadema barata Q11i/Q20i, ANC Q30/Space One/Pro, TWS P30i/P31i); E7/E8 + M9 son la familia Redmi Watch 6 (Active/Lite/6); E14/E15 + D8/D9/S16 son la familia creatina Birdman; E12/S5 son la pareja Roku (Stick 2025 HD / Stick Plus 4K); F1/T2 son la pareja Baseus EP10 (base / Pro); F2/F3 son la pareja HAYLOU (TWS N55 / over-ear S40, ambos BT 6.0 + LDAC + tienda oficial); F11/T9 son la pareja Magcubic HY300 (Pro / Pro+); F5 + cargador 65W cargado + C15 (100W) completan la escalera UGREEN GaN (30/65/100W).
+8. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abren las categorías celulares y laptops? (D23–D26, S13–S14, pendientes desde la ronda 4); (b) ¿entra la TV como categoría? (S18 ronda 4, 5 modelos <$5,000); (c) ¿entra conectividad (Starlink Mini, S6 ML) como categoría? Requiere plan mensual ($950–$2,150/mes) además del hardware.
+9. **Ojo con los precios viejos:** E11 (9 nov), E12 (9 nov), E5-verde (20 nov), E7–E10 (16 nov), S5 (sep/ago), F9/F10 (12–19 nov), F8 (1 dic, dos fichas), T8 (23 oct) — la verificación en vivo puede matarlos; no cargarlos con el precio del agregador.
+10. **Total acumulado:** 171 (rondas 1–4) + 45 (ronda 5: 15 ML + 8 ML segunda línea + 13 AE + 9 AE segunda línea) = **216 candidatos scoutados**; descartados acumulados: 64 + 44 (ronda 5: 17 ML + 27 AE) = **108**.
+# Ronda 6 — 2 dic 2026
+
+## Método y cruce anti-duplicados
+
+- Dos investigadores en paralelo (Mercado Libre + AliExpress), cruce anti-duplicados contra rondas 1–5, `products.json` (49 productos) y las 6 reservas de la ronda 5 (no tocadas: Birdman Creatine For Women, QCY MeloBuds, UGREEN 30W GaN, Redmi Watch 6, UGREEN WiFi, Magcubic HY300 Pro).
+- Fuentes ML: Debate, Veredicto (edición 2 dic 2026), RadarDeProductos (registro 30 nov), GeekandLife (guía 1 dic), lado.mx, JoDi Promos, merca20, El Imparcial, Promodescuentos.
+- Contexto de temporada: los precios de Debate del 15–25 nov son remanentes de Buen Fin / Black Friday; Cyber Monday de ML fue el 30 nov y varios precios ML pueden haber muerto con el fin de la promo. Calendario de Adviento ML activo desde el 1 dic (ofertas diarias solo en app) y 12/12 el sábado 12 dic. Cupones ML del 1 dic vigentes (verificados por Promodescuentos): $63 en $500, $150 en $1,200, $313 en $2,500, $600 en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+. Los "efectivo con cupón" de abajo son aplicación aritmética del cupón de umbral, a confirmar en checkout (no siempre acumula con el cupón propio de la ficha).
+
+## Candidatos principales — Mercado Libre (12)
+
+### Audio
+
+#### G1. Sony WF-C510 True Wireless (negro) — $727 MXN
+- **Precio pista:** **$727 MXN** (de $1,719, **−57%**), 3 MSI, envío Full.
+- **Fuente:** Debate, **21 nov 2026**. https://www.debate.com.mx/tecnologia/sony-esta-rematando-con-57-en-mercado-libre-estos-audifonos-true-wireless-ipx4-20261121-0078.html
+- TWS compacto (4.6 g por audífono), Bluetooth 5.3, IPX4, hasta 11 h por carga. El TWS de marca más barato del catálogo potencial. **Cupón:** $727 ≥ $500 → $63 off → **$664 efectivo**.
+- **Verificación pendiente:** vendedor oficial Sony en ML + MLA exacto + vigencia (precio de hace 11 días, puede haber muerto con Cyber Monday).
+
+#### G2. Xiaomi Smart Band 10 Pro (con GPS) — $1,221 MXN
+- **Precio pista:** **$1,221 MXN** (de $2,999, **−59%**), 6 MSI, envío Full.
+- **Fuente:** Debate, **23 nov 2026**. https://www.debate.com.mx/tecnologia/xiaomi-remata-estos-smartwatches-antes-del-black-friday-en-mercado-libre-cual-conviene-20261123-0137.html
+- Modelo DISTINTO a la Band 10 (E10 ronda 5, $1,093): la Pro trae GPS y hasta 21 días de batería, pantalla más brillante, seguimiento deportivo. **Cupón:** $1,221 ≥ $1,200 → $150 off → **$1,071 efectivo**.
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + vigencia.
+
+### Robot aspirador (categoría NUEVA)
+
+#### G3. Xiaomi Robot Vacuum E5 — $1,899 MXN
+- **Precio pista:** **$1,899 MXN** (precio de referencia consultado el 1 dic 2026).
+- **Fuente:** GeekandLife, guía publicada **1 dic 2026**. https://geekandlife.com.mx/2026/12/01/que-robot-aspiradora-comprar-mexico-2026-guia-uso-presupuesto/
+- El robot aspirador de entrada de la guía ("el más barato para empezar"): aspira + mopa húmeda, 110 min de autonomía. En la ronda 1 los robots se descartaron por precios en EUR de España; este es el primero con precio MXN en ML. Abre la categoría robot aspirador. **Cupón:** $1,899 ≥ $1,200 → $150 off → **$1,749 efectivo**.
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + envío Full + % de descuento (la guía no da precio regular).
+
+#### G4. Dreame D9 Max Gen 2 — $3,266 MXN
+- **Precio pista:** **$3,266 MXN** (referencia 1 dic 2026).
+- **Fuente:** GeekandLife, guía **1 dic 2026** (misma URL que G3).
+- Tier medio de la guía: aspira + trapea, 6,000 Pa, navegación 360° LDS, mapa multipisos, 285 min de batería. Abre la marca Dreame. **Cupón:** $3,266 ≥ $2,500 → $313 off → **$2,953 efectivo**.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío.
+
+#### G5. Roborock Q7 L5 — $4,499 MXN
+- **Precio pista:** **$4,499 MXN** (referencia 1 dic 2026).
+- **Fuente:** GeekandLife, guía **1 dic 2026** (misma URL que G3).
+- LiDAR por menos de $5,000: 8,000 Pa, doble antienredos, contenedor grande, 150 min. Abre la marca Roborock. **Cupón:** $4,499 ≥ $2,500 → $313 off → **$4,186 efectivo**.
+- **Verificación pendiente:** vendedor oficial Roborock + MLA exacto + envío.
+
+#### G6. Dreame D10 Plus Gen 2 — $5,698 MXN
+- **Precio pista:** **$5,698 MXN** (cupón de ficha $250 → **$5,448**; precio regular publicado $9,299).
+- **Fuente:** GeekandLife, guía **1 dic 2026** (misma URL que G3).
+- Vaciado automático de polvo hasta 90 días, LiDAR, evita obstáculos, 6,000 Pa, 285 min. **Cupón:** $5,698 ≥ $5,000 → $600 off → **$5,098 efectivo** (o $5,448 con el cupón de ficha; verificar si acumulan).
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío.
+
+#### G7. Dreame D15 Plus — $6,499 MXN
+- **Precio pista:** **$6,499 MXN** (referencia 1 dic 2026).
+- **Fuente:** GeekandLife, guía **1 dic 2026** (misma URL que G3).
+- La guía lo llama "el de mejor ficha por su precio": viene con estación, 300 min de autonomía. Tier alto de la familia Dreame en ML. **Cupón:** $6,499 ≥ $5,000 → $600 off → **$5,899 efectivo**.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío. Ticket alto; el más débil de los 5 robots por precio.
+
+### Hogar inteligente / localizadores (categoría NUEVA)
+
+#### G8. Samsung SmartTag2 (2023, Bluetooth + UWB, IP67, blanco) — $477 MXN
+- **Precio pista:** **$477 MXN** (normal $944, **−49%**, veredicto Veredicto "Buen precio"), 6 vendedores en ML.
+- **Fuente:** Veredicto, edición **2 dic 2026 (hoy)**. https://www.veredicto.com.mx/categoria/MLM_AUDIFONOS (el ítem es el #14 de esa página)
+- Descuento REAL validado contra historial (no contra ancla), −49%. Localizador con UWB para encontrar llaves/mochila/maleta desde el celular Samsung. Categoría nueva para el sitio (el UGREEN FineTrack se descartó por estar en Amazon aparcado). **Cupón:** $477 < $500 → ninguno (queda a $23 del umbral).
+- **Verificación pendiente:** vendedor oficial Samsung + MLA exacto + envío.
+
+### Cocina tech
+
+#### G9. Cafetera Oster BVSTDC03B Frappé 3 en 1 (cafetera + licuadora, vaso 650 ml) — $1,569 MXN
+- **Precio pista:** **$1,569 MXN** (de $2,478, **−36%**), envío Full, color negro.
+- **Fuente:** Debate, **15 nov 2026**. https://www.debate.com.mx/viral/prepara-frappes-y-cafe-frio-en-casa-con-esta-cafetera-oster-al-36-de-descuento-20261115-0140.html
+- 2 aparatos en 1 (cafetera de goteo + licuadora para frappés y café frío), vaso reutilizable de 650 ml. Ángulo distinto a las cafeteras de goteo N25–N29 (ronda 2): esta hace bebidas frías/granizadas. **Cupón:** $1,569 ≥ $1,200 → $150 off → **$1,419 efectivo**.
+- **Verificación pendiente:** vendedor oficial Oster + MLA exacto + vigencia (precio de hace 17 días).
+
+#### G10. Batidora de inmersión Oster FPSTHB2610 (blanca) — $469 MXN
+- **Precio pista:** **$469 MXN** (de $733, **−36%**).
+- **Fuente:** Debate, **15 nov 2026** (nota "6 electrodomésticos Oster"). https://www.debate.com.mx/viral/renueva-tu-cocina-con-estos-6-electrodomesticos-oster-que-estan-en-oferta-desde-419-en-el-buen-fin-20261115-0148.html
+- La batidora de inmersión más barata de marca conocida; categoría nueva (batidoras) para el sitio, ticket de entrada. **Cupón:** $469 < $500 → ninguno.
+- **Verificación pendiente:** vendedor oficial Oster + MLA exacto + vigencia.
+
+### Bocinas portátiles
+
+#### G11. Aiwa AWS10BT bocina portátil Bluetooth 30W (RGB, resistente al agua) — $799 MXN
+- **Precio pista:** **$799 MXN** (de $1,190, **−32%**), cupón de ficha $150 → **$649 MXN**.
+- **Fuente:** lado.mx, Buen Fin (~13 nov 2026). https://lado.mx/noticia/22304779/
+- 30W, iluminación RGB, resistente al agua, 10 h de batería, Bluetooth 5.0. El escalón entre la Aiwa AWKF3 (N16, $282, 5W) y las barras Aiwa ya cargadas. **Cupón:** $799 ≥ $500 → $63 off → $736 (el cupón de ficha de $150 da mejor efectivo, $649; verificar si acumulan).
+- **Verificación pendiente:** vendedor oficial Aiwa + MLA exacto + vigencia (precio de Buen Fin, hace ~3 semanas).
+
+### Cargadores
+
+#### G12. Samsung Cargador Duo Carga Súper Rápida 2024 (50W, negro) — $940 MXN
+- **Precio pista:** **$940 MXN** (normal $1,890, **−50%**, veredicto Veredicto "Buen precio"), 8 vendedores en ML.
+- **Fuente:** Veredicto, edición **2 dic 2026 (hoy)** (mismo listado general que G8, ítem #10).
+- Descuento real contra historial, −50%. Cargador doble (2 dispositivos a la vez) de Samsung, marca top. **Cupón:** $940 ≥ $500 → $63 off → **$877 efectivo**.
+- **Verificación pendiente:** vendedor oficial Samsung + MLA exacto + envío + confirmar que es el modelo Duo 50W 2024 (hay varios cargadores Samsung parecidos).
+
+## Segunda línea — Mercado Libre (8)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|---|---|---|---|
+| S1 | Samsung Cargador Fast 3.0 Tipo-C a C 45W (1.8 m, negro) | **$359 MXN** (normal $731, −50%, veredicto "Espera"), 10 vendedores | Veredicto, edición 2 dic 2026 (mismo listado que G8, ítem #8) | Veredicto dice "Espera" (no es el momento óptimo); el Duo 50W (G12) tiene mejor veredicto. Promover solo si el G12 cae |
+| S2 | Birdman Creatina Monohidratada Performance en polvo, lata de 700 g | **$959 MXN** (normal $1,025, −6%, veredicto "Espera"), 9 vendedores | Veredicto, edición 2 dic 2026. https://www.veredicto.com.mx/categoria/suplementos | SKU nuevo (lata 700 g, distinto a 450 g D8 y 600 g E15), pero −6% es flojo y el veredicto es "Espera". Solo si baja más |
+| S3 | JBL Go 5 (bocina portátil Bluetooth, resistente al agua) | **$642 MXN** (mínimo en 28 días; normal $656) | RadarDeProductos, registro 23 nov 2026. https://radardeproductos.com.mx/bocinas/black-friday/jbl | Precio real pero apenas ~2% bajo su normal: no es una oferta fuerte. La JBL Grip (E5) ya cubre el nicho bocina JBL chica |
+| S4 | Caminadora eléctrica plegable Walking Pad 2.5 HP (control remoto, cabe debajo de la cama) | **$2,599 MXN** (de $4,999, −48%), 12 MSI | merca20, ~oct 2026 (hace ~49 días). https://www.merca20.com/mercado-libre-liquida-caminadora-electrica-plegable-con-48-de-descuento-tiene-control-remoto-y-cabe-debajo-de-la-cama/ | Precio VIEJO (octubre) y la fuente NO identifica la marca del walking pad (el Walking Pad Bluelander ya está cargado; este es otro modelo, sin marca confirmada). Verificar marca + vigencia antes de promover |
+| S5 | Cafetera eléctrica programable de 12 tazas (sin marca identificada en la fuente) | **$869.54 MXN** (de $1,932, −55%) | Debate, 25 nov 2026 (nota "7 cafeteras"). https://www.debate.com.mx/7-cafeteras-fabulosas-desde-219-pesos-y-con-descuentos-inigualables-de-mercado-libre-t202611250071.html | −55% anunciado pero la nota NO identifica la marca ni el modelo. Sin marca no entra; verificar en vivo qué cafetera es |
+| S6 | Oster Plancha Diamond Steam Max S8200 | **$609 MXN** (de $1,096, −44%), 3 MSI | Debate, 15 nov 2026 (nota "6 electrodomésticos Oster", misma URL que G10) | Plancha de ropa: fuera del nicho tech/fitness de Gangaka. Solo si se abre "hogar" |
+| S7 | Dreame L10s Ultra Gen 2 | **$17,736 MXN** | GeekandLife, guía 1 dic 2026 (misma URL que G3) | El robot prémium de la guía; ticket demasiado alto para el público objetivo. Solo si baja de $12,000 |
+| S8 | PlayStation 5 con 2 juegos | **$11,999–12,499 MXN** (36 MSI según la nota) | lado.mx / Xataka, 27 nov 2026. https://lado.mx/trending/41664/ | Precio NO confirmado en el extracto ("puede que... 11,999"); consola de gama alta, ticket muy alto. Verificar precio real en ML antes de considerar |
+
+## Condicionales — categorías pendientes de decisión de Cassiel (6)
+
+> No son candidatos principales. Solo si Cassiel abre la categoría.
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|---|---|---|---|
+| C1 | Realme 15 5G (256 GB, cámara Sony 50 MP, 6,500 mAh, AMOLED 144Hz) | **$5,159.98 MXN** (de $12,926.56, −60%), cupón $500 → **$4,659.98**; 15 MSI | lado.mx, Buen Fin. https://lado.mx/noticia/22304772/ | **Tienda oficial Realme en ML** según la fuente. El celular con mejor descuento de la ronda (el ancla $12,926 parece inflada; validar contra historial). Categoría celulares |
+| C2 | OPPO Reno16 F 5G (AMOLED 120Hz, 7,000 mAh, 80W, 8/128 GB) | **$8,511.31 MXN** (de $15,999, −46%), cupón $150 → **$8,361.31**; 15 MSI | lado.mx, Buen Fin. https://lado.mx/noticia/22304778/ | **Tienda oficial OPPO en ML**; incluye audífonos Enco Buds3 + funda edición Pingu + cargador. Categoría celulares |
+| C3 | Motorola Edge 70 Fusion Edición FIFA Mundial 2026 (8/256 GB, 5,200 mAh) | **$7,299 MXN** (de $10,999), cupón bancario → **$6,899**; 12 MSI, envío gratis | lado.mx / Xataka, 28 nov 2026. https://lado.mx/noticia/22429456/ | Variante de edición limitada del D26 (ronda 4, $6,882 estándar). Categoría celulares |
+| C4 | Xiaomi Poco M7 (8 GB RAM, 256 GB, Dual SIM, plateado) | **$3,899 MXN** (de $4,399, −11%) | JoDi Promos, verificado hace ~1 día. https://jodipromos.com/mx/jodi_producto/celular-xiaomi-poco-m7-8-gb-de-ram-256-gb-rom-dual-sim-plateado/ | El celular más barato de los condicionales; descuento modesto (−11%). Categoría celulares |
+| C5 | Aiwa QLED 65" con Roku TV integrado | **$7,861 MXN** | lado.mx / Xataka, 27 nov 2026. https://lado.mx/trending/41664/ | Precio sin lista de referencia en el extracto. Categoría TV |
+| C6 | Samsung Pantalla 55" Mini LED M70HAF 4K Vision AI Smart TV (2026) | **$7,999 MXN** (de $9,999, −20%) | JoDi Promos, verificado hace 16 h. https://jodipromos.com/mx/jodi_producto/samsung-pantalla-55-mini-led-m70haf-4k-vision-ai-smart-tv-2026/?media_type=image&origen=carrusel | Categoría TV |
+
+## Descartados — Mercado Libre (ronda 6)
+
+| Producto | Pista | Razón |
+|---|---|---|
+| Huawei FreeBuds SE 3 / SE 2 | $105,900 COP (ML Colombia) / €25.65 (Europa) / $809–819 MXN en Coppel | Sin precio MXN en Mercado Libre: los precios ML son en pesos colombianos y los EUR son de España; Coppel no es tienda permitida |
+| Sony MDR-E9LP (alámbricos) | $139 MXN (normal $275, −49%, veredicto "Espera"), 2 vendedores | Audífonos alámbricos básicos, veredicto "Espera", solo 2 vendedores |
+| Proyector BXAUM 4K/Android 12/WiFi 6 | $589.50 MXN (de $942, −37%) | Marca genérica sin tienda oficial identificable (JoDi Promos) |
+| Disfraz de Santa Claus 10 piezas $637; villa navideña con tren $778; esferas navideñas $229; flores NICELUZ $178.79 | El Imparcial / merca20, 23–28 nov 2026 | Decoración navideña, fuera del nicho tech/fitness |
+| Lavadora Mabe 22 kg $6,255 (tienda oficial Mabe); Lavadora Midea 16 kg $6,499; Refrigerador Whirlpool Top Mount 14 pies $9,698 | Debate / El Imparcial, 28–30 nov 2026 | Línea blanca, fuera del nicho tech/fitness |
+| LEGO Technic / Botanicals / Disney, Hot Wheels Mega Garage, Funko Pop, UNO Gigante | $129–1,999 MXN (Veredicto top deals, 2 dic) | Juguetes/coleccionables, fuera del nicho (el único LEGO previo, Creator 31147, ya era N42 ronda 2) |
+| Sony WH-CH720N $1,423 ML | Frankfurter Tageszeitung, Black Friday 2026 | Ya era S4 (segunda línea, ronda 5); la promo era "únicamente hasta el domingo 29 nov 23:59" — probablemente muerta, no es candidato nuevo |
+| Soundcore C50i $649.01 / Q20i $599 / P30i $519 / Space One Pro $1,999 / Life Q30 $899 / P31i $599.01 / Q11i $426 | Debate, 25 nov 2026 | Ya candidatos ronda 5 (E1–E4, S1–S3) o ronda 4 (S7): solo actualización de pista, no nuevos |
+| Redmi Watch 6 Active $720; Watch 5 Lite $786; Huawei Band 10 $629; Watch GT 5 $3,075; Galaxy Watch Ultra $5,490; Galaxy Watch9 $6,999; Amazfit GTS 2e $2,835 | RadarDeProductos, registro 30 nov 2026 | Ya scoutados, cargados o descartados en rondas 1–5; se mantienen los estados |
+| Ninja Crispi $2,899.99; BL610 $1,469; BN701 $1,696; XtremeMix $1,700; cafeteras N25–N29; Oster DiamondForce 4 L $948; Oster BLST4125 $1,629 | Debate / productosmx.shop, nov 2026 | Ya cargados en products.json o candidatos rondas 1–5 |
+| Motorola Edge 70 Fusion estándar $6,882; HP Laptop 14-dq6015dx $4,176; LG Nano 50"/55"; Galaxy Buds4/Pro; JBL Grip $893–949 | Debate, nov 2026 | Ya candidatos rondas 3–4 (D24, D26, C24/S12, C12/C13) o verificado y rechazado en ronda 5 (JBL Grip: oficial $1,999, 1 reseña) |
+| Skullcandy Dime 3 $290; Aiwa AWK17-BK $284 | RadarDeProductos, 23 nov 2026 | Ya E6/S8 (ronda 5) |
+| Samsung Galaxy S25 Ultra / S26, Galaxy Watch Ultra2, lavadoras Samsung | Debate, 26 nov 2026 | Ya descartados ronda 4 (ticket alto / línea blanca) |
+
+## Candidatos principales — AliExpress (14)
+
+- **Conversión de referencia:** 1 USD = 19.66 MXN · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios en USD/EUR se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ URGENTE — AliExpress:** Cyber Monday termina **3 dic 19:59 CT** y los códigos MXBF vencen **3 dic 19:59 CT**. Los precios que dependan de cupones/monedas pueden morir el 3 dic.
+- **Item ID de AliExpress:** en NINGUNO de los extractos de agregador de esta ronda apareció el item ID numérico. Los enlaces de InstaShop/ChapatuPromo/ChartBuy llevan a la ficha de AliExpress — el verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+
+### Audio
+
+#### G1 (AE). MOONDROP Space Travel 2 HiFi TWS (BT 6.0, ANC, modo gaming) — €25.07 ≈ $519 MXN *convertido* / $20.06 USD ≈ $394 MXN con cupón
+- **Precio pista:** **€25.07 ≈ $519 MXN** (InstaShop, actualizado **2 dic 2026** — hoy; rango 34 días €23.01–27.93, precio habitual) · **$20.06 USD ≈ $394 MXN** (de $30.14, −33%, cupón `OTD1103`; ChapatuPromo, 12 nov 2026).
+- **Precio de lista:** $30.14 USD.
+- **Vendedor:** **MOONDROP Official Store** (97.3% positivas, 1,907 reseñas, 4k+ vendidos; Shopli: 4.9, 1,860 valoraciones, 4,714+ pedidos). Envío gratis 12–21 días según InstaShop (Shopli marca envío pagado — verificar).
+- **Fuentes:** [InstaShop](https://shop.instasite.store/es/product/9506/moondrop-space-travel-2-hifi-tws-wireless-earphones-bluetoot) (2 dic 2026) · [ChapatuPromo](https://chapatupromo.com/moondrop-space-travel-2-earphone/) (12 nov 2026) · [Shopli](https://www.tryshopli.com/es/product/3256809216564063).
+- Marca audiófila con tienda oficial confirmada por dos fuentes, precio de hoy, el TWS ANC con BT 6.0 más barato con volumen real. Categoría nueva para el sitio (audio audiófilo barato). **⚠️ El precio bajo ($394) depende del cupón OTD1103 — Cyber Monday termina 3 dic 19:59 CT.**
+
+#### G2 (AE). FIFINE K688 micrófono dinámico USB/XLR — $40.03 USD ≈ $787 MXN *convertido*
+- **Precio pista:** **$40.03 USD ≈ $787 MXN** (de $100.07, −60%; ChapatuPromo, 19 nov 2026) · **€42.52 ≈ $880 MXN** (InstaShop, actualizado 1 dic 2026; rango 33 días €40.50–49.45 — "de los más bajos") · otra ficha ChapatuPromo: $48.95 USD (de $116.96, −58%).
+- **Precio de lista:** ~$100–120 USD según ficha.
+- **Vendedor:** sin confirmar en el extracto (se espera FIFINE Official Store; la familia FIFINE ya tiene candidatos B10–B14 en rondas anteriores sin tienda confirmada aún).
+- **Fuentes:** [ChapatuPromo](https://chapatupromo.com/fifine-recording-xlr-dynamic-microphone/) (19 nov 2026) · [InstaShop](https://shop.instasite.store/es/product/9621/fifine-usb-xlr-dynamic-microphone-with-shock-mount-touch-mut) (1 dic 2026).
+- Micrófono dinámico USB+XLR (el salto de calidad frente a los condensadores USB B10–B14), con monitoreo en tiempo real, perilla de ganancia y mute táctil; dos fuentes coinciden en el rango $787–880. Variante blanca K688W a $54.69 USD (ChapatuPromo) — par por color. **Verificación pendiente:** tienda oficial FIFINE + precio final + envío.
+
+#### G3 (AE). 8BitDo Ultimate 2C Bluetooth (Switch / Switch 2) — €19.64 ≈ $406 MXN *convertido* / $177 MXN con monedas
+- **Precio pista:** **€19.64 ≈ $406 MXN** (InstaShop, actualizado **2 dic 2026** — hoy; rango 34 días €18.83–27.17) · **$177 MXN** en sección monedas (Promodescuentos, 15 nov 2026; usuarios reportan haberlo pagado $109–$200 con monedas y cupones; otros $224–277 según cuenta).
+- **Precio de lista:** ~€27.17 / ~$553 MXN según fuentes.
+- **Vendedor:** sin confirmar en el extracto (se espera 8Bitdo Official Store; el 2C 2.4G ya cargado es de esa tienda, 99.2%).
+- **Fuentes:** [InstaShop](https://shop.instasite.store/es/product/9871/8bitdo-ultimate-2c-bluetooth-gaming-controller-with-hall-eff) (2 dic 2026) · [Promodescuentos](https://www.promodescuentos.com/ofertas/control-8bitdo-ultimate-2c-bluetooth-controller-hall-effect-nintendo-switch-1210172) (15 nov 2026).
+- **NO duplica** al 2C cargado (ese es la variante 2.4G para PC, item 1005005470604431, $418.09): este es la variante **Bluetooth para Switch/Switch 2/OLED/Lite**, con Hall effect; comentarios de usuarios confirman que funciona en Switch 2 sin retraso por Bluetooth. **⚠️ El precio de $177 depende totalmente de monedas/cupones por cuenta — aplicar regla de rango; la ficha marca €19.64 ≈ $406 MXN.**
+
+#### G4 (AE). UGREEN Nexode PD 165W Power Bank 25000mAh (140W PD 3.1) — €54.73 ≈ $1,132 MXN *convertido*
+- **Precio pista:** **€54.73 ≈ $1,132 MXN** (de €66.03 ref., −17%; −9.3% bajo la media real de 90 días €60.34; **mínimo de 90 días**).
+- **Vendedor:** **Ugreen Official Store** (95.4% positivo, Nivel A · Vendedor Verificado según ChartBuy), +1,549 pedidos reales, AliExpress Choice.
+- **Fuente:** [ChartBuy](https://www.chartbuy.com/es/products/ugreen-nexode-pd-165w-25000mah-power-bank-140w-pd3-1-portabl-1005007182206007-12000048470184070) (datos actualizados 29 nov 2026; ChartBuy 99/100).
+- La power bank laptop más potente del catálogo potencial (165W total, 140W PD 3.1 por puerto, cables duales USB-C integrados), en su mínimo histórico verificado contra 90 días — no contra ancla inflada. Cupón de hoy AEES06 (−€6, cupón de España — verificar equivalente MX). **Verificación pendiente:** precio final en MXN en ficha + envío + confirmar que el cupón aplicable en MX no sea solo ES.
+
+#### G5 (AE). Lenovo LP40 Pro TWS — €9.00 ≈ $186 MXN *convertido*
+- **Precio pista:** **€9.00 ≈ $186 MXN** (InstaShop, precios revisados 28 nov 2026; rango desde 28 sep — no publicado en el extracto, mínimo de la lista).
+- **Vendedor:** sin confirmar en el extracto (se espera tienda oficial Lenovo; InstaShop lo nombra "overall pick" de su lista de TWS baratos).
+- **Fuente:** [InstaShop — Best cheap wireless earbuds](https://shop.instasite.store/es/best/best-cheap-wireless-earbuds-under-80-ils) (precios revisados 28 nov 2026).
+- **98% positivas, 6,882 reseñas, 28k+ vendidos** — el TWS más barato de la ronda con volumen masivo. **NO duplica** al LP40 (A9, ronda 1): el LP40 Pro es modelo distinto. **Verificación pendiente:** vendedor oficial Lenovo en la ficha (InstaShop advierte que hay muchas imitaciones de los LP40 — la misma advertencia aplica aquí) + envío.
+
+#### G6 (AE). Baseus 100W 20000mAh Power Bank PD (para laptop) — €48.75 ≈ $1,009 MXN *convertido*
+- **Precio pista:** **€48.75 ≈ $1,009 MXN** (InstaShop, actualizado 1 dic 2026; rango 42 días €46.56–60.28, precio habitual; lista "Best power bank" lo marca pick para laptops).
+- **Vendedor:** sin confirmar en el extracto (se espera BASEUS Official Store).
+- **Fuentes:** [InstaShop](https://shop.instasite.store/es/product/7808/baseus-100w-power-bank-20000mah-pd-fast-charging-laptop-batt) (1 dic 2026) · [InstaShop — Best power bank](https://shop.instasite.store/es/best/best-power-bank) (1 dic 2026).
+- **97.8% positivas, 1,553 reseñas, 6,461 vendidos**; 100W PD para laptop por ~$1,009. **⚠️ POSIBLE DUPLICADO de D3 (Baseus Blade 100W 20000mAh, $758, ronda 4):** el título InstaShop no dice "Blade" pero puede ser la misma ficha/producto con otro listado. **Verificar en vivo que no sea la misma ficha que D3 antes de promoverlo; si es la misma, es solo actualización de pista, no candidato nuevo.**
+
+### Cargadores
+
+#### G7 (AE). UGREEN MagFlow Qi2.2 25W cargador magnético 2 en 1 (iPhone + AirPods) — $28.03 USD ≈ $551 MXN *convertido*
+- **Precio pista:** **$28.03 USD ≈ $551 MXN** (de $48.32, −42%, cupón `OTD1104`; ChapatuPromo, 17 nov 2026) · **€29.32 ≈ $607 MXN** (ChartBuy, datos 29 nov 2026; ref. €49.70, −41%; media 90 días €28.74, mínimo €27.86).
+- **Vendedor:** **Ugreen Official Store** (95.9% positivo, Nivel A · Vendedor Verificado según ChartBuy), AliExpress Choice.
+- **Fuentes:** [ChapatuPromo](https://chapatupromo.com/ugreen-magflow-qi2-2-25w-wireless/) (17 nov 2026) · [ChartBuy](https://www.chartbuy.com/es/products/ugreen-qi2-2-25w-15w-2-in-1-magnetic-wireless-charger-stand--1005009327896904-12000061235356052) (29 nov 2026).
+- Qi2.2 certificado 25W, carga iPhone + AirPods en una sola base plegable; dos fuentes independientes coinciden en ~$551–607. ChartBuy dice "ESPERAR BAJADA" (precio en media, no en mínimo) — el verificador decide si el precio MX con cupones lo deja mejor. **⚠️ El precio ChapatuPromo depende del cupón OTD1104 — Cyber Monday termina 3 dic 19:59 CT.**
+
+#### G8 (AE). UGREEN 160W GaN con pantalla inteligente (PD 3.1, 140W por puerto) — €64.73 ≈ $1,339 MXN *convertido*
+- **Precio pista:** **€64.73 ≈ $1,339 MXN** (USD $69.91; rango 32 días €62.29–80.11, "precio habitual").
+- **Vendedor:** sin confirmar en el extracto (se espera Ugreen Official Store).
+- **Fuente:** [InstaShop](https://shop.instasite.store/es/product/10294/ugreen-160w-gan-charger-with-smart-display-pd-3-1-qc4-0-140w) (actualizado 1 dic 2026).
+- El tier más alto de la familia UGREEN GaN (160W total, 140W por puerto PD 3.1, pantalla inteligente), por encima del Nexode 100W (C15, $810) y del 65W cargado ($567.89). **Verificación pendiente:** vendedor oficial + envío + variante de enchufe (US) + si el precio MX con cupones MXBF baja del rango.
+
+### Audio (cont.)
+
+#### G9 (AE). Lenovo LP75 TWS deportivo (BT 5.3, pantalla LED, IPX5) — €12.40 ≈ $257 MXN *convertido*
+- **Precio pista:** **€12.40 ≈ $257 MXN** (InstaShop, revisado 28 nov 2026; rango €11.39–14.70) · $11.85 USD (AliDeals).
+- **Vendedor:** sin confirmar en el extracto (se espera tienda oficial Lenovo).
+- **Fuentes:** [InstaShop — Best cheap wireless earbuds](https://shop.instasite.store/es/best/best-cheap-wireless-earbuds-under-80-ils) (28 nov 2026) · [AliDeals](https://alideals.hamiz.net/review/lenovo-lp75-sports-wireless-earphones-with-micsbut-review-3256807297124665-es).
+- 92.3% positivas, 1,841 reseñas, 6,457 vendidos; TWS deportivo con ganchos, control por botón y pantalla LED de batería; distinto del LP40/LP40 Pro (formato deportivo). **Verificación pendiente:** vendedor oficial Lenovo (imitaciones frecuentes en la línea LP) + envío.
+
+#### G10 (AE). QCY T13 ANC TWS (BT 5.3, 30h) — €22.40 ≈ $463 MXN *convertido*
+- **Precio pista:** **€22.40 ≈ $463 MXN** (InstaShop, revisado 1 dic 2026; rango 65 días €19.60–23.41).
+- **Vendedor:** sin confirmar en el extracto (se espera QCY Official Store; el MeloBuds de la misma lista es QCY Official Store 96.4%).
+- **Fuente:** [InstaShop — Best budget ANC earbuds](https://shop.instasite.store/es/best/best-anc-earbuds-under-150-ils) (precios revisados 1 dic 2026).
+- **96.9% positivas, 426 reseñas, 2,034 vendidos**; ANC por ~$463, el escalón barato del ANC QCY. **NO duplica** al MeloBuds (reserva ronda 5): modelo distinto, más barato. Envío a Israel €2.13 (9–14 días) — verificar envío a México (puede ser pagado; si el total final sigue <$500 MXN, pasa). **Verificación pendiente:** vendedor oficial QCY + envío a México.
+
+#### G11 (AE). KZ ZSN Pro X IEM con cable (1BA+1DD híbrido, HiFi) — $13.93 USD ≈ $274 MXN *convertido*
+- **Precio pista:** **$13.93 USD ≈ $274 MXN** (de $31.67, −56%; ChapatuPromo, publicado hace ~6 días, ~26 nov 2026) · ficha en la misma página: $12.03 USD ≈ $237 MXN.
+- **Precio de lista:** $31.67–31.83 USD.
+- **Vendedor:** sin confirmar en el extracto (se espera KZ Official Store / Linsoul).
+- **Fuente:** [ChapatuPromo](https://chapatupromo.com/kz-zsn-pro-x-metal/) (~26 nov 2026).
+- 4.9★, 1,879 pedidos (onefindme, precios comprobados 13 nov 2026); el IEM híbrido clásico para gaming (oír pasos) y música HiFi por ~$274. **Categoría nueva** (audio con cable / IEM) para el sitio. **Verificación pendiente:** vendedor oficial KZ + variante con/sin micrófono (hay versión con mic y sin mic; avisar en la ficha) + envío.
+
+#### G12 (AE). Lenovo GM2 Pro TWS gaming — €12.66 ≈ $262 MXN *convertido*
+- **Precio pista:** **€12.66 ≈ $262 MXN** (InstaShop, revisado 28 nov 2026; rango €11.37–13.74).
+- **Vendedor:** sin confirmar en el extracto (se espera tienda oficial Lenovo).
+- **Fuente:** [InstaShop — Best cheap wireless earbuds](https://shop.instasite.store/es/best/best-cheap-wireless-earbuds-under-80-ils) (28 nov 2026).
+- TWS gaming in-ear con micrófono, distinto del LP75 (deportivo) y del LP40 Pro (general); tercer modelo Lenovo barato con precio fresco. **Verificación pendiente:** vendedor oficial Lenovo + envío.
+
+#### G13 (AE). Baseus 45W GaN (1 puerto USB-C) — €13.05 ≈ $270 MXN *convertido*
+- **Precio pista:** **€13.05 ≈ $270 MXN** (variante 45W Black EU; InstaShop, revisado **2 dic 2026** — hoy; rango 66 días €7.28–10.98 para la opción más barata de la página — ojo: ese rango corresponde a otra variante/wattaje menor).
+- **Vendedor:** sin confirmar en el extracto (se espera BASEUS Official Store).
+- **Fuente:** [InstaShop — Best tech gifts](https://shop.instasite.store/es/best/best-tech-gifts-under-100-ils) (lista actualizada 2 dic 2026).
+- **97.7% positivas, 654 reseñas, 2,773 vendidos, envío gratis 11–19 días**; el cargador GaN 45W de Baseus por ~$270, entre el UGREEN 35W (A10, $254) y el 65W cargado ($567.89). **⚠️ La variante citada es EU (enchufe europeo) — verificar que exista variante US y su precio; si solo hay EU, DESCARTAR (necesitaría adaptador).**
+
+#### G14 (AE). GameSir G8+ mando móvil Bluetooth — $751 MXN
+- **Precio pista:** **$751 MXN** (Promodescuentos, publicado hace +2 semanas, ~mediados nov 2026).
+- **Vendedor:** sin confirmar en el extracto (se espera GameSir Official Store; Movicio confirma que GameSir vende directo en su tienda oficial de AliExpress).
+- **Fuente:** [Promodescuentos](https://www.promodescuentos.com/ofertas/gamesir-g8-1209970).
+- Mando móvil Bluetooth con sticks Hall effect tamaño consola (el G8 Galileo USB-C es ~€77.69 en España; el G8+ Bluetooth es su hermano inalámbrico). Complementa al X4 Aileron (C5, $1,329) por casi la mitad. **Verificación pendiente:** vendedor oficial GameSir + vigencia (publicado hace +2 semanas) + confirmar que es el G8+ Bluetooth y no el G8 Galileo USB-C.
+
+## Segunda línea — AliExpress (8)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|---|---|---|---|
+| T1 | UGREEN Power Bank 100W/140W | €59.04 ≈ $1,222 MXN *convertido* | InstaShop — Best power bank, 1 dic 2026 | 98.3% positivas, 2,173 reseñas, 6k+ vendidos — overall pick de la lista. **Posible solape con G4 (Nexode 165W 25000mAh): verificar que sea ficha/modelo distinto antes de promover** |
+| T2 | Baseus 145W 20800mAh Power Bank (PD 100W, pantalla digital) | €56.64 ≈ $1,172 MXN *convertido* | InstaShop, actualizado 1 dic 2026 | Rango 42 días €49.49–61.86, precio habitual; sin datos de vendedor en el extracto. Tercera opción de power bank laptop tras G4/G6 |
+| T3 | QCY MeloBuds Pro HT08 (ANC 46dB, LDAC, 34h) | €35.51 ≈ $735 MXN *convertido* | InstaShop — Best ANC earbuds, revisado 1 dic 2026 | 97.2% positivas, pero solo 136 reseñas y 214 vendidos — volumen bajo; el MeloBuds base (reserva ronda 5) es mejor compra por menos |
+| T4 | UGREEN Qi2 cargador magnético de coche 15W (soporte + LED) | €23.08 ≈ $478 MXN *convertido* / $22.53 USD ≈ $443 MXN | InstaShop, 1 dic 2026 (Ugreen Official Store, 96.5%, 1,207 reseñas, 3k+ vendidos) · ChapatuPromo verificada hoy | Categoría auto nueva; segunda opción MagFlow tras G7. Verificar variante (15W vs 25W) y envío |
+| T5 | Essager Power Bank 20000mAh carga rápida | €30.54 ≈ $632 MXN *convertido* | InstaShop — Best tech gifts, 2 dic 2026 | 97.2% positivas, 4,717 reseñas, 8,627 vendidos, envío gratis — pero entrega hasta 60 días y marca de segundo tier; solo si Baseus/UGREEN fallan |
+| T6 | UGREEN Qi2.2 Magflow Power Bank 10000mAh (25W inalámbrico) | €60.22 ≈ $1,246 MXN *convertido* | InstaShop, actualizado 2 dic 2026 | **En su máximo de 34 días (€53.62–60.22) — "más alto de lo habitual, quizá conviene esperar"**. Esperar al mínimo €53.62 ≈ $1,109 MXN |
+| T7 | SoundPEATS Air4 Pro (ANC, aptX Lossless, BT 5.3) | $42.87 USD ≈ $843 MXN *convertido* (de $125.98) | ChapatuPromo — Mínimo de mínimos en audífonos, **18 mar 2026** | Precio de marzo 2026 (8.5 meses), sin observación reciente. Re-verificar vigencia antes de considerar |
+| T8 | HAYLOU Solar 5 smartwatch (AMOLED 1.58", llamadas BT, 100+ deportes) | $29.99–31.39 USD ≈ $590–617 MXN *convertido* (de $59.98–69.98) | ChapatuPromo, **mar–abr 2026** (post individual 13 abr 2026, cupones PORKY4/KEIKO4) | Precio de abril 2026 (7.5 meses), sin observación reciente. El smartwatch barato ya tiene Redmi Watch 6 Active ($720) y Honor X5i (E9). Re-verificar vigencia |
+
+## Descartados — AliExpress (21)
+
+| Producto | Pista | Razón |
+|---|---|---|
+| Anbernic RG35XX / RG35XX H / RG40XX H | €44.99–60.66 (España, oct–nov 2026) | Precios en **EUR para España** (cupones ES); sin pista MXN ni envío a México. Igual que en rondas anteriores: sin precio aplicable a México |
+| Maono PD100X micrófono dinámico USB/XLR | €35.14 (FindTheDeal / sgaming.es, nov 2026) | Precio en **EUR para España**; sin pista AE en MXN. El micrófono dinámico de la ronda es el FIFINE K688 (G2) |
+| Tronsmart T7 / T7 Lite bocina | €40.96 / €31.59 (11.11, España) | Precios en **EUR para España**; sin pista MXN |
+| Edifier NeoBuds Pro 2 | ~55 € (España) / $59.99 USD ref. | Sin pista de AliExpress en MXN; solo precios de España/Amazon |
+| Aqara Hub M2 | ~$50–60 USD ref. / Amazon MX $1,616 | Sin pista de AliExpress; solo referencias generales y Amazon MX |
+| Xiaomi Mi Smart Scale 2 | ML $384 (Debate, dic 2025) | Sin pista de AliExpress; la única referencia es ML de dic 2025 (1 año) |
+| SoundPEATS Capsule3 Pro | $36–39 USD mayorista (MOQ 100) | Solo precios de mayoreo (Alibaba/Accio); sin pista minorista AE |
+| GameSir T4 Kaleid | $21.50–37.90 USD mayorista | Solo precios de mayoreo; sin pista minorista AE |
+| AJAZZ AK680 / AK680 MAX | $9.90–13.99 / $28–31 USD mayorista | Solo precios de mayoreo; sin pista minorista AE |
+| AJAZZ AK870 | €141.16 (buscaelmejor, 14 nov 2026) | Ticket alto para un teclado 87 teclas; el AK820/Pro ya cubre la marca por menos |
+| 8BitDo Pro 2 | $27–33 USD mayorista | Solo precios de mayoreo; sin pista minorista AE con fecha |
+| Govee tira LED RGBIC 5 m | Amazon MX $377–419 | Sin pista de AliExpress; solo Amazon MX (aparcado) |
+| Earfun Air Pro 4 / 4+ | ~$65–75 USD ref. (Root-Nation) | Sin pista de AliExpress con fecha; solo referencias de precio global |
+| SwitchBot Hub 2 | 59.95–79 € (España) / tiendas MX $1,157 | Sin pista de AliExpress; solo EUR España y tiendas mexicanas |
+| Baseus Bowie MA10 | Sin pista AE | Solo precios de Guatemala/Costa Rica/Europa; sin pista AE en MXN |
+| STTKGZD clip-on bone conduction | €4.91 ≈ $102 MXN (InstaShop, 2 dic 2026) | Marca genérica sin tienda oficial; 51k vendidos pero sin marca que respalde |
+| HaveDeer localizador Samsung/Android | €6.49 ≈ $134 MXN (InstaShop, 2 dic 2026) | Marca genérica sin tienda oficial; compite con el FineTrack ya descartado |
+| saimili / MJJC tiras LED COB | €3.37–4.21 (InstaShop, 2 dic 2026) | Marcas genéricas sin tienda oficial; fuera del nicho (iluminación decorativa suelta) |
+| Lenovo LP40 (base) | — | Ya es A9 (ronda 1); el LP40 Pro (G5) y LP75 (G9) son modelos distintos |
+| QCY MeloBuds (base) | — | **RESERVA ronda 5 — no se toca** |
+| Baseus Bowie MC2 Air | — | Ya es C14 (ronda 3) |
+
+## Condicionales — AliExpress (celulares / laptops / TV / conectividad)
+
+**Ninguno nuevo en esta ronda.** No se encontró ninguna oferta nueva de AliExpress en esas categorías con pista en MXN. Se mantienen los condicionales ya listados (Starlink Mini S6 ronda 5; Redmi Note 13 Pro D23, HP Laptop D24, Motorola Edge 70 D26, TVs S18 ronda 4) a la espera de la decisión de Cassiel.
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **Sony WF-C510 — $727 MXN (−57%, envío Full, 3 MSI).** Sony de verdad al precio de un TWS genérico; el candidato más fuerte de la ronda. Fuente: Debate 21 nov 2026. Verificar: vendedor oficial Sony + vigencia (precio de hace 11 días).
+2. **MOONDROP Space Travel 2 — €25.07 ≈ $519 MXN (ficha) / $20.06 USD ≈ $394 MXN con cupón OTD1103 (AliExpress).** MOONDROP Official Store, 97.3%, 1,907 reseñas, precio actualizado hoy (2 dic 2026). Verificar: precio final en ficha + envío a México + link SiteStripe. ⚠️ El precio bajo depende del cupón — Cyber Monday termina 3 dic 19:59 CT.
+3. **Xiaomi Smart Band 10 Pro — $1,221 MXN (−59%, envío Full, 6 MSI; $1,071 con cupón $150).** La banda Xiaomi tope con GPS y 21 días de batería. Fuente: Debate 23 nov 2026. Verificar: vendedor oficial Xiaomi + vigencia.
+4. **8BitDo Ultimate 2C Bluetooth (Switch) — €19.64 ≈ $406 MXN (ficha) / $177 MXN con monedas (AliExpress).** Variante distinta del 2C cargado (ese es 2.4G PC); usuarios confirman que funciona en Switch 2. Verificar: que la ficha sea la variante Bluetooth + vendedor 8Bitdo Official Store + precio real con/sin monedas (regla de rango).
+5. **Xiaomi Robot Vacuum E5 — $1,899 MXN ($1,749 con cupón $150).** Abre la categoría robot aspirador con precio MXN en ML (lo que faltó en la ronda 1). Fuente: GeekandLife, guía 1 dic 2026. Verificar: vendedor oficial Xiaomi + envío Full + MLA exacto.
+6. **FIFINE K688 — $40.03 USD ≈ $787 MXN (AliExpress).** Micrófono dinámico USB/XLR, dos fuentes coinciden ($787–880), InstaShop "de los más bajos". Verificar: tienda oficial FIFINE en la ficha + precio final + envío.
+7. **Samsung SmartTag2 — $477 MXN (−49% vs historial, veredicto "Buen precio").** Descuento real validado, categoría nueva (localizador). Fuente: Veredicto, edición 2 dic 2026 (hoy). Verificar: vendedor oficial Samsung + MLA exacto.
+8. **Lenovo LP40 Pro — €9.00 ≈ $186 MXN (AliExpress).** 98% positivas, 6,882 reseñas, 28k+ vendidos — el TWS con más volumen de la ronda al precio más bajo. Verificar: vendedor oficial Lenovo (hay imitaciones en la línea LP) + envío.
+
+**Reservas si alguno cae:** UGREEN Nexode 165W 25000mAh €54.73 ≈ $1,132 MXN (G4 AE, mínimo de 90 días), Oster BVSTDC03B Frappé 3 en 1 $1,569 ($1,419 con cupón $150; G9 ML), UGREEN MagFlow Qi2.2 25W $28.03 USD ≈ $551 MXN (G7 AE, tienda oficial confirmada), KZ ZSN Pro X $13.93 USD ≈ $274 MXN (G11 AE, categoría nueva IEM), Dreame D9 Max Gen 2 $3,266 ($2,953 con cupón $313; G4 ML), Aiwa AWS10BT $799 → $649 con cupón de ficha (G11 ML).
+
+## Qué falta verificar en vivo — Ronda 6 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva (varias observaciones son del 15–25 nov; Cyber Monday termina 3 dic 19:59 CT y los códigos MXBF vencen 3 dic 19:59 CT; varios precios dependen de cupones/monedas por cuenta).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (Sony, Xiaomi, Dreame, Roborock, Samsung, Oster, Aiwa, MOONDROP, FIFINE, 8BitDo, UGREEN, Baseus, Lenovo, QCY, KZ, GameSir). Los agregadores casi nunca lo dicen. **G3–G7 (robots ML) y G8 (SmartTag2) dependen de esto; G5/G9/G12 (Lenovo AE) dependen de esto por las imitaciones de la línea LP.**
+3. **Variantes por producto (regla 1.2c):** G3 (AE) 2C Bluetooth vs 2.4G cargado — no mezclar fichas; G6 (AE) posible duplicado de D3 Blade — verificar ficha; G13 (AE) variante US vs EU; G11 (AE) con/sin micrófono; G7/T4 (AE) 15W vs 25W; G3–G7 (ML) son la familia robot aspirador (E5 barato, D9 Max, Q7 L5, D10 Plus, D15 Plus); G5/G9/G12 (AE) son el trío Lenovo LP barato (Pro / deportivo / gaming); G4/G6/T1/T2 (AE) son la familia power bank para laptop; G10 (AE) T13 ANC vs MeloBuds (reserva ronda 5) son la pareja QCY.
+4. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo G10 AE: InstaShop marca envío €2.13 a Israel; verificar a México).
+5. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta; extraer el item ID de la URL de cada ficha AE (ninguno apareció en los extractos de agregador).
+6. **Ojo con los precios viejos:** S4 (oct 2026), G9/G10/S6 (15 nov), G11 (13 nov), G1 (21 nov), T7 (mar 2026), T8 (abr 2026) — la verificación en vivo puede matarlos; no cargarlos con el precio del agregador.
+7. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abren las categorías celulares y laptops? (D23–D26, S13–S14 ronda 4 + C1–C4 ronda 6); (b) ¿entra la TV como categoría? (S18 ronda 4 + C5–C6 ronda 6); (c) ¿entra conectividad (Starlink Mini, S6 ronda 5) como categoría? Requiere plan mensual ($950–2,150/mes) además del hardware; (d) ¿se abre "hogar" (plancha Oster S6) o "robot aspirador" (G3–G7) como categoría nueva?
+8. **Total acumulado:** 216 (rondas 1–5) + 42 (ronda 6: 12 ML + 8 ML segunda línea + 14 AE + 8 AE segunda línea) = **258 candidatos scoutados**; descartados acumulados: 108 + 34 (ronda 6: 13 ML + 21 AE) = **142**.
+
+# Ronda 7 — 2 dic 2026
+
+## Método y cruce anti-duplicados
+
+- Dos investigadores en paralelo (Mercado Libre + AliExpress), cruce anti-duplicados contra rondas 1–6, `products.json` (57 productos) y las 6 reservas de la ronda 6 (no tocadas: Oster Frappé, Dreame D9 Max, Aiwa AWS10BT, UGREEN Nexode 165W, MagFlow Qi2.2, KZ ZSN Pro X).
+- Fuentes ML: Debate, El Imparcial, merca20, lado.mx, JoDi Promos, RadarDeProductos (registro 12 nov 2026), GeekandLife (guía 1 dic 2026), Expansión, Pixelados. Búsquedas 01:41–02:10 CST.
+- Fuentes AE: ChapatuPromo (listas "Mínimo de mínimos" audífonos 30 nov, smartwatches 1 dic, PC-components 1 dic), InstaShop (fichas con vendedor + historial, 2 dic), OneFindMe (comparativa mandos, precios comprobados 12 nov 2026), Promodescuentos (cupones + ofertas 24–28 nov). Búsquedas 01:41–02:45 CST.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD/EUR se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ URGENTE — Cyber Monday termina 3 dic 19:59 CT.** Los cupones BFMXLETY01–08 de Promodescuentos ($50 en $250 / $100 en $600 / $150 en $900 / $200 en $1,300 / $350 en $2,100 / $600 en $3,800 / $1,000 en $6,200 / $1,200 en $8,000) vencen el 3 dic. Los precios de esta ronda que dependan de cupones/monedas pueden morir el 3 dic. Después: Navidad AE 7–13 dic, Brand Day 20–23 dic. Cyber Monday de ML fue el 30 nov; muchos precios ML de esta ronda son remanentes de Buen Fin (13–17 nov) / Black Friday (11–30 nov) y pueden haber muerto. Calendario de Adviento ML activo desde el 1 dic (ofertas diarias solo en app) y 12/12 el sábado 12 dic. Cupones ML del 1 dic vigentes: $63 en $500, $150 en $1,200, $313 en $2,500, $600 en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+. Los "efectivo con cupón" son aplicación aritmética del cupón de umbral, a confirmar en checkout.
+- **⚠️ Lección ronda 6 — el precio de ficha NO incluye impuestos en muchos artículos AE** (Choice/enviados por AliExpress y algunos desde México): el checkout suma una línea de Tax (ej. MX$69.91 cargador UGREEN 30W, MX$143.03 MOONDROP, MX$180.19 Magcubic HY300 Pro). **Ninguna fuente de esta ronda indica si el artículo es Choice o enviado por AliExpress** (salvo que se diga lo contrario); el verificador debe anotarlo en la ficha y publicar el rango ficha → total de checkout verificado.
+- **⚠️ Item ID de AliExpress:** en **NINGUNO** de los extractos de agregador de esta ronda apareció el item ID numérico. Los enlaces de InstaShop/ChapatuPromo/OneFindMe llevan a la ficha de AliExpress — el verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ ARS/EUR/COP ≠ MXN:** varias fuentes traen precios en EUR para España o en COP/ARS. Esos van a descartados, no a candidatos.
+
+## Candidatos principales — Mercado Libre (12)
+
+### Wearables
+
+#### H1. Huawei Watch Fit 4 (GPS, AMOLED 1.82") — $1,979 MXN
+- **Precio pista:** **$1,979 MXN** (de $3,499, **−43%**), envío Full.
+- **Fuente:** Debate, **19 nov 2026**. https://www.debate.com.mx/tecnologia/huawei-watch-fit-4-con-gps-tiene-43-de-descuento-en-mercado-libre-cuesta-menos-de-2000-20261119-0228.html
+- GPS independiente, AMOLED 1.82" hasta 2,000 nits, 7–10 días de batería, 100+ modos deportivos. Es el modelo DISTINTO al Fit 4 Pro (S7 ronda 5, $3,146) y al Fit 5 cargado ($2,271.29): el escalón entre el Redmi Watch 6 Lite ($1,066) y el Fit 5. ⚠️ OJO: los portales colombianos (Pixelados, Technocio) publican el mismo modelo a $449,900 **COP** — no confundir; el precio MXN es el de Debate.
+- **Cupón:** $1,979 ≥ $1,200 → **$150 off → $1,829 efectivo**.
+- **Verificación pendiente:** vendedor oficial Huawei en ML + MLA exacto + vigencia (precio de hace 13 días, puede haber muerto con Cyber Monday).
+
+#### H2. Xiaomi Watch S5 46 mm — $2,899 MXN
+- **Precio pista:** **$2,899 MXN** (de $6,999, **−58%**), 15 MSI, correa de silicona plateada.
+- **Fuente:** Debate, **7 nov 2026**. https://www.debate.com.mx/tecnologia/elige-entre-4-smartwatch-xiaomi-con-mas-de-50-de-descuento-en-mercado-libre-20261107-0120.html
+- El descuento porcentual más alto de la familia Xiaomi (−58%); caja de 46 mm, pantalla 1.4". Modelo nuevo para el sitio (no es Redmi Watch ni Smart Band). El wearable Xiaomi de gama media-alta entre el Redmi Watch 6 ($1,696) y el Huawei Watch GT 5 cargado ($3,699).
+- **Cupón:** $2,899 ≥ $2,500 → **$313 off → $2,586 efectivo**.
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + vigencia (precio de hace 25 días — el más viejo de los principales; verificar primero que sigue vivo).
+
+### Audio
+
+#### H3. Samsung Galaxy Buds FE (blanco) — $1,879 MXN
+- **Precio pista:** **$1,879 MXN** (de $2,499, **−25%**).
+- **Fuente:** JoDi Promos, **verificado hace 1 día** (1 dic 2026). https://jodipromos.com/mx/jodi_producto/audifonos-inalambricos-samsung-galaxy-buds-fe-blanco/
+- Pista FRESCA (ayer). TWS Samsung con ANC por debajo de los Buds4 (C12, $2,015.79): modelo distinto, no duplica (los Buds FE son la gama de entrada FE; los Buds4/Buds4 Pro son la línea nueva). El escalón Samsung entre los TWS baratos y los Buds4.
+- **Cupón:** $1,879 ≥ $1,200 → **$150 off → $1,729 efectivo**.
+- **Verificación pendiente:** vendedor oficial Samsung en ML + MLA exacto + envío Full.
+
+#### H4. JBL Vibe Beam 2 (TWS, ANC, 40 h) — $669–844 MXN
+- **Precio pista:** **$669 MXN** (de $1,999, **−66%**, 3 MSI, envío gratis; El Imparcial, **29 oct 2026**) · **$844 MXN** (de $1,299, −35%; Expansión, **27 nov 2026**).
+- **Fuente:** El Imparcial https://www.elimparcial.com/dinero/2026/10/29/mercado-libre-remata-los-audifonos-jbl-vibe-beam-2-con-cancelacion-de-ruido-por-669-pesos-y-meses-sin-intereses/ · Expansión https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026
+- JBL con ANC y 40 h de batería total por menos de $850; la fuente de octubre identifica vendedor: **tienda oficial Nuvitu Electronics, MercadoLíder Platinum**, despacho directo del almacén de ML. Resuelve la duda de la ronda 4 (Expansión no especificaba tienda): ahora hay vendedor identificado.
+- **⚠️ Dos precios en conflicto** ($669 de octubre vs $844 de noviembre) y el $669 tiene más de un mes — aplicar regla de rango en la verificación; publicar el que confirme la ficha.
+- **Cupón:** $669–844 ≥ $500 → **$63 off → $606–781 efectivo**.
+- **Verificación pendiente:** vendedor (Nuvitu Electronics vs tienda oficial JBL) + MLA exacto + cuál de los dos precios sigue vivo.
+
+#### H5. Skullcandy Smokin' Buds XT (TWS, IPX4, 20 h) — $304.99 MXN
+- **Precio pista:** **$304.99 MXN**.
+- **Fuente:** JoDi Promos, **verificado hace 1 hora** (2 dic 2026). https://jodipromos.com/mx/jodi_producto/audifonos-skullcandy-smokin-buds-xt-bluetooth-inalambricos-resistentes-al-agua-ipx4-20h-bateria/
+- **La pista más fresca de toda la ronda (hace 1 hora).** TWS de marca conocida por ~$305, IPX4, 20 h de batería; el regalo barato de Navidad. Par barato del Skullcandy Dime 3 (E6 ronda 5, $290): modelo distinto, con mejor resistencia al agua.
+- **Cupón:** $304.99 < $500 → ninguno.
+- **Verificación pendiente:** vendedor oficial Skullcandy + MLA exacto + envío + % de descuento (JoDi no publica precio de lista).
+
+#### H6. Anker Soundcore Boom Go 3i (bocina portátil 15W, IP68, 24 h) — $949 MXN
+- **Precio pista:** **$949 MXN** (de $1,699, **−44%**).
+- **Fuente:** JoDi Promos, **verificado hace 16 horas** (1–2 dic 2026). https://jodipromos.com/mx/jodi_producto/bocina-bluetooth-portatil-anker-soundcore-boom-go-3i-15w-ip68-impermeable-hasta-24-horas-de-bateria-con-carga-de-emergencia-luces-led-rgb-bassup-2-0-bluetooth-6-0-para-exterior-ngero/
+- Pista fresca; bocina Soundcore 15W con IP68, 24 h, luces LED RGB, BassUp 2.0, Bluetooth 6.0 y carga de emergencia (sirve de power bank). El escalón entre la Aiwa AWKF3 (N16, $282, 5W) y la JBL Grip (E5 ronda 5, $893–949, rechazada en vivo por precio oficial $1,999): misma franja de precio, marca distinta, sin el problema de la Grip.
+- **Cupón:** $949 ≥ $500 → **$63 off → $886 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker en ML + MLA exacto + envío.
+
+### Cocina tech
+
+#### H7. Ninja Air Fryer Pro AF141LAA (freidora de aire 5 qt, 4 funciones) — $1,839 MXN
+- **Precio pista:** **$1,839 MXN** (de $3,799, **−51%**), 6 MSI, envío Full.
+- **Fuente:** Debate, **9 nov 2026**. https://www.debate.com.mx/viral/5-electrodomesticos-ninja-que-ya-tienen-oferta-de-buen-fin-en-mercado-libre-20261109-0172.html
+- Modelo DISTINTO a la Ninja Pro 4 en 1 (D11 ronda 4, $1,779, verificada y cargada): la AF141LAA es la Air Fryer Pro de la misma capacidad (5 qt, 4 funciones: freír, rostizar, recalentar, deshidratar) a $60 más. Si la Pro 4 en 1 se agota o sube, esta es su sustituta directa en el mismo tier. ⚠️ Precio de hace 23 días.
+- **Cupón:** $1,839 ≥ $1,200 → **$150 off → $1,689 efectivo**.
+- **Verificación pendiente:** vendedor oficial Ninja + MLA exacto + vigencia + confirmar que no es la misma ficha que la Pro 4 en 1 (D11).
+
+#### H8. Ninja Professional BL710WM (licuadora 1,000W, Total Crushing) — $1,569 MXN
+- **Precio pista:** **$1,569 MXN** (de $2,999, **−47%**), 12 MSI.
+- **Fuente:** Debate, **9 nov 2026** (misma URL que H7).
+- Licuadora 1,000W con Total Crushing por $1,569 — entre la BL610 (D13, $1,479, 1,000W) y la Foodi SS101 (D14, $1,754): modelo distinto (BL710WM vs BL610), con 12 MSI frente a 6 de la BL610. ⚠️ Precio de hace 23 días.
+- **Cupón:** $1,569 ≥ $1,200 → **$150 off → $1,419 efectivo**.
+- **Verificación pendiente:** vendedor oficial Ninja + MLA exacto + vigencia + diferencia real frente a la BL610 (misma potencia, ¿qué cambia?).
+
+### PC / gaming
+
+#### H9. Logitech G305 Lightspeed (mouse gaming inalámbrico, HERO 12K) — $869 MXN
+- **Precio pista:** **$869 MXN**.
+- **Fuente:** JoDi Promos, **verificado hace 1 día** (1 dic 2026). https://jodipromos.com/mx/jodi_producto/logitech-g305-lightspeed-mouse-inalambrico-para-juegos-sensor-hero-12k-12-000-dpi-ligero-6-botones-programables-duracion-de-bateria-de-250-horas-memoria-incorporada-pc-mac-color-lila/
+- Pista fresca; el mouse gaming inalámbrico más vendido de Logitech (sensor HERO 12K, 250 h de batería, 6 botones programables, memoria incorporada), por $869. Modelo distinto al G203 (N37 ronda 2, $387, alámbrico): este es inalámbrico Lightspeed, el escalón gaming serio. Color lila en la pista — verificar otros colores/precio.
+- **Cupón:** $869 ≥ $500 → **$63 off → $806 efectivo**.
+- **Verificación pendiente:** vendedor oficial Logitech + MLA exacto + envío + % de descuento (JoDi no publica precio de lista).
+
+### Robot aspirador (categoría nueva, otra marca/modelo — el E5 ya está cargado)
+
+#### H10. Dreame D15 (solo aspira, 300 min) — $3,999 MXN
+- **Precio pista:** **$3,999 MXN**, calificación **10.0/10** del Radar.
+- **Fuente:** RadarDeProductos, registro **12 nov 2026**. https://radardeproductos.com.mx/aspiradoras-robot/panorama/precio/hasta-9000
+- **La mejor calificación de su segmento (10.0)** según el Radar; modelo DISTINTO al D15 Plus (G7 ronda 6, $6,499, con estación): este es el D15 base, solo aspira, 300 min de autonomía, $2,500 menos. El robot con mejor nota por menos de $4,000.
+- **Cupón:** $3,999 ≥ $2,500 → **$313 off → $3,686 efectivo**.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío + confirmar que es el D15 base (sin estación) y no el Plus.
+
+#### H11. Mova E20s Pro (aspira + trapea, 285 min) — $4,899 MXN
+- **Precio pista:** **$4,899 MXN**, calificación **9.8/10** del Radar.
+- **Fuente:** RadarDeProductos, registro **12 nov 2026** (misma URL que H10).
+- **Abre la marca Mova** (nueva para el sitio); segunda mejor calificación del segmento (9.8), aspira + trapea, 285 min, por debajo del Roborock Q7 L5 (G5, $4,499) en precio-calidad según el Radar. ⚠️ Registro de hace 20 días.
+- **Cupón:** $4,899 ≥ $2,500 → **$313 off → $4,586 efectivo**.
+- **Verificación pendiente:** vendedor oficial Mova + MLA exacto + envío + garantía en México (marca nueva, verificar refacciones).
+
+#### H12. Xiaomi Robot Vacuum S40 (solo aspira, 180 min) — $3,521 MXN
+- **Precio pista:** **$3,521 MXN**, calificación **7.8/10** del Radar.
+- **Fuente:** RadarDeProductos, registro **12 nov 2026** (misma URL que H10).
+- Modelo DISTINTO al E5 cargado ($1,999): el S40 es el escalón superior de Xiaomi (solo aspira, 180 min), entre el E5 y el D9 Max (reserva ronda 6, $3,266). Misma marca que el E5, otro modelo, sin duplicar.
+- **Cupón:** $3,521 ≥ $2,500 → **$313 off → $3,208 efectivo**.
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + envío + % de descuento (el Radar no da precio regular).
+
+## Segunda línea — Mercado Libre (7)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| S1 | Logitech MX Keys Mini (teclado BT retroiluminado, español) | **$1,549 MXN** | JoDi Promos, verificado hace 7 días. https://jodipromos.com/mx/jodi_producto/teclado-bluetooth-logitech-mx-keys-mini-retroiluminado-usb-c-grafito-espanol-espana/ | Variante compacta del MX Keys S (N38 ronda 2, $1,609.30): $60 menos, sin teclado numérico. Promover si el MX Keys S cae o se agota |
+| S2 | Aiwa AWS600BT bocina portátil Bluetooth waterproof | **$799 MXN** (de $1,666, −52%) | JoDi Promos, verificado hace 4 días. https://jodipromos.com/mx/jodi_producto/bocina-portatil-aiwa-aws600bt-con-bluetooth-waterproof-negra/ | Modelo distinto a la AWS10BT (reserva ronda 6, $799→$649): mismo precio de lista, otra bocina Aiwa. Solo si la AWS10BT cae |
+| S3 | Ecovacs Deebot N20e (con estación, 300 min) | **$5,599–5,999 MXN**, calificación 9.3/10 | RadarDeProductos, registro 12–13 nov 2026. https://radardeproductos.com.mx/aspiradoras-robot/panorama/precio/hasta-9000 | Abre la marca Ecovacs; dos registros difieren ($5,599 el 13 nov / $5,999 el 12 nov). Tercera opción de robot con estación tras D10 Plus y D15 Plus |
+| S4 | Mova E20s Pro Plus (con estación, 150 min) | **$5,499 MXN**, calificación 8.1/10 | RadarDeProductos, registro 12 nov 2026 (misma URL que H10) | Variante con estación del H11; menos autonomía (150 min) y peor nota (8.1 vs 9.8). Solo si el E20s Pro cae |
+| S5 | Ninja Professional BN801 (sistema 3 en 1: licuadora + vasos + procesador) | **$3,240 MXN** (de $5,499, −41%), 12 MSI, envío Full | Debate, 9 nov 2026 (misma URL que H7) | El sistema Ninja más completo; ticket alto ($3,240) y duplica en parte a BL610 + Express Chop. Solo si baja de $3,000 |
+| S6 | Dreame L40s AE (robot prémium) | **$14,999 MXN** (de $27,999, −46%), 15 MSI | Xataka México vía lado.mx, ~16 nov 2026. https://lado.mx/noticia/22325229/ | Robot prémium con navegación 3DAdapt; ticket demasiado alto para el público objetivo. Solo si baja de $12,000 |
+| S7 | Oster plancha de vapor vertical plegable (blanca) | **$595 MXN** (de $961 aprox., −38%), 3 MSI | Debate, 15 nov 2026. https://www.debate.com.mx/viral/renueva-tu-cocina-con-estos-6-electrodomesticos-oster-que-estan-en-oferta-desde-419-en-el-buen-fin-20261115-0148.html | Plancha de ropa: fuera del nicho tech/fitness. Solo si Cassiel abre la categoría "hogar" (la Diamond Steam Max S8200 $609 ya era S6 ronda 6) |
+
+## Candidatos principales — AliExpress (14)
+
+### Mandos
+
+#### G1. GameSir Cyclone 2 (Switch / PC / móvil, TMR + Hall, base de carga) — €40.88–45.88 ≈ $846–949 MXN *convertido*
+- **Precio pista:** **€40.88–45.88 ≈ $846–949 MXN** (rango por variante).
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (hoy). https://shop.instasite.store/es/product/9751/gamesir-cyclone-2-wireless-controller-for-nintendo-switch-2-
+- **Vendedor:** **GameSir Official Store, 98% positivas, 3,122 reseñas, 5k+ vendidos** (confirmado en la ficha InstaShop). Score InstaShop 78/100.
+- **El candidato más fuerte de la ronda (AE).** Mando premium de GameSir con sticks y gatillos Hall effect (sin drift), 1000 Hz, tri-modo (BT / 2.4G / cable), base de carga incluida, para Switch, PC, iOS y Android. Es el escalón superior del Nova Lite (C3, $188, rechazado por precio bundle) y del G7 Pro (C4): el mando "bueno" de GameSir por menos de $1,000. **OJO:** el precio está en el **máximo de 34 días** (€40.52–45.88; ayer 1 dic marcaba €40.87 y hoy €45.88) — InstaShop dice "más alto de lo habitual, quizá conviene esperar". La verificación en vivo decide si el precio MX con cupones lo deja cerca de €40.88 (~$846) o de €45.88 (~$949).
+- **Cupón:** ninguno en la fuente; aplicar BFMXLETY si sigue vivo hasta el 3 dic.
+- **Verificación pendiente:** precio final en ficha + variante exacta (hay 3 opciones; la versión con base de carga es la cara) + confirmar que el receptor 2.4G viene incluido para PC + envío a México + Tax en checkout.
+
+### Cargadores
+
+#### G2. UGREEN 200W GaN Travel Charger (PD 3.1, 140W por puerto, 4 puertos) — €66.28 ≈ $1,371 MXN *convertido*
+- **Precio pista:** **€66.28 ≈ $1,371 MXN** (USD $71.58; rango 66 días €60.37–82.41).
+- **Fuente:** InstaShop, actualizado **2 dic 2026** (hoy). https://shop.instasite.store/es/product/4434/ugreen-200w-gan-travel-charger-pd-3-1-140w-qc-4-0-3-0-fast-c
+- **Vendedor:** **Ugreen Official Store, 96.9% positivas, 711 reseñas, 1k+ vendidos** (confirmado en la ficha InstaShop). Score 79/100.
+- El tier más alto de la familia UGREEN GaN (200W total, 140W PD 3.1 por puerto, QC 4.0): dos laptops a la vez + 2 dispositivos más, en un solo cargador de viaje. Completa la escalera del sitio (35W A10 $254 / 65W cargado $567.89 / 100W C15 $810 / 160W G8 AE $1,339 / 200W este). **OJO:** "más alto de lo habitual" (mínimo 66 días €60.37 ≈ $1,249 MXN); el 30 nov marcaba €62.79 y hoy €66.28. Verificar si el precio MX con cupones lo acerca al mínimo.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** vendedor oficial (confirmado por InstaShop, re-confirmar en ficha) + variante de enchufe (US, no EU/KR) + si incluye cable 100W+ (InstaShop advierte que no) + envío + Tax en checkout.
+
+### Audio — TWS
+
+#### G3. SoundPEATS H3 Hybrid (1DD + 2BA, HiFi, BT) — $69.58 USD ≈ $1,368 MXN *convertido* (cupón → ~$1,112 MXN)
+- **Precio pista:** **$69.58 USD ≈ $1,368 MXN** (de $222.20, −69%); con cupón **-$13 DILIMH3 → $56.58 USD ≈ $1,112 MXN**.
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico). https://chapatupromo.com/minimo-de-minimos-en-audifonos-lunes-30-noviembre-2026/
+- TWS híbrido (1 driver dinámico + 2 balanced armature por lado) — la configuración audiófila que el sitio no tiene en TWS; abre la marca SoundPEATS (nueva para el sitio) por el lado HiFi, distinto del Air4 Pro (T7 ronda 6, precio viejo de marzo). El −69% es contra ancla inflada ($222.20), pero el "mínimo histórico" de ChapatuPromo es contra su propio seguimiento.
+- **Cupón:** **DILIMH3 (-$13 USD)**; además BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** tienda oficial SoundPEATS en la ficha + reseñas/volumen de la publicación concreta + envío a México + Tax en checkout + confirmar que el cupón DILIMH3 sigue vivo.
+
+#### G4. realme Buds Air8 (dual drivers 11+6 mm, ANC 55dB) — $45.03 USD ≈ $885 MXN *convertido*
+- **Precio pista:** **$45.03 USD ≈ $885 MXN** (de $144.75, −69%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico). Misma URL que G3.
+- TWS de realme (marca de celulares con tienda oficial en AE) con doble driver y ANC de 55dB por ~$885: el hueco entre los TWS baratos (MeloBuds reserva $627 / T13 ANC $463) y los Galaxy Buds4 ($2,015). Abre la marca realme en audio. El −69% es contra ancla inflada; el dato que vale es el mínimo histórico.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** tienda oficial realme en la ficha + reseñas/volumen + envío + Tax en checkout.
+
+#### G5. realme Buds Air8 Pro (TWS, Master Design, versión global) — $69.91 USD ≈ $1,374 MXN *convertido*
+- **Precio pista:** **$69.91 USD ≈ $1,374 MXN** (de $149.80, −53%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico). Misma URL que G3.
+- La versión Pro del G4 (mejor ANC/audio, diseño Master): par barato + Pro por modelo, como pide la regla de variantes. Solo publicar uno de los dos si el precio en vivo no distingue bien; el G4 es el barato y este el calidad-precio.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** tienda oficial realme + que sea versión global (no china) + reseñas/volumen + envío + Tax.
+
+#### G6. SoundPEATS Clip1 (open-ear clip, BT 5.4, Dolby) — $34.82 USD ≈ $685 MXN *convertido* (cupón → ~$567 MXN)
+- **Precio pista:** **$34.82 USD ≈ $685 MXN** (de $118.75, −43%); con cupón **-$6 DILIMCLIP6 → $28.82 USD ≈ $567 MXN**.
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **19 nov 2026** (mínimo histórico).
+- Open-ear tipo clip (mismo nicho que el FreeClip que Cassiel usa y prefiere, el Bowie MC2 Air C14 y el Baseus BC1 D6 rechazado): el clip-on más barato del catálogo potencial con marca conocida, BT 5.4 y Dolby. A ~$567 con cupón es el open-ear de entrada.
+- **Cupón:** **DILIMCLIP6 (-$6 USD)**; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** tienda oficial SoundPEATS + reseñas/volumen + vigencia (precio del 19 nov, hace 13 días) + envío + Tax. ⚠️ El cupón DILIMCLIP6 es de noviembre; verificar que siga vivo.
+
+#### G7. MOONDROP CHU II (IEM dinámico, cable intercambiable) — $19.63 USD ≈ $386 MXN *convertido*
+- **Precio pista:** **$19.63 USD ≈ $386 MXN** (de $23.10, −15%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico). Misma URL que G3.
+- El IEM audiófilo de entrada de MOONDROP (misma tienda oficial que el Space Travel 2, G1 AE ronda 6, 97.3%): cable intercambiable, driver dinámico de alto rendimiento, por ~$386. Par con cable del KZ ZSN Pro X (reserva ronda 6, $274): dos IEM baratos, dos marcas audiófilas. El descuento es modesto (−15%) pero es mínimo histórico, no ancla inflada.
+- **Cupón:** ninguno en la fuente.
+- **Verificación pendiente:** MOONDROP Official Store en la ficha + variante con/sin micrófono + envío a México + Tax.
+
+### Wearables — familia HAYLOU (ChapatuPromo, lista "Mínimo de mínimos en smartwatches", 1 dic 2026, todos mínimo histórico)
+
+> Los 5 HAYLOU salen de la misma lista del 1 dic 2026: https://chapatupromo.com/minimo-de-minimos-en-smartwatches-martes-1-diciembre-2026/ — todos en mínimo histórico según el seguimiento de ChapatuPromo. HAYLOU ya tiene tienda oficial confirmada en AE (N55 F2 y S40 F3, ronda 5: 94.4–94.7%). La familia cubre de $546 a $1,255 sin solaparse con Redmi Watch 6 Active ($720, ML) ni Huawei Watch Fit 5 ($2,271, cargado).
+
+#### G8. HAYLOU Solar Neo 2 (AMOLED 1.43", llamadas BT) — $27.76 USD ≈ $546 MXN *convertido*
+- **Precio pista:** **$27.76 USD ≈ $546 MXN** (de $65.99, −58%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- **El smartwatch más barato de la ronda con pantalla AMOLED y llamadas Bluetooth.** Por debajo del Redmi Watch 6 Active ($720) con mejor pantalla que la Band 9 Active ($599). El punto de entrada a los wearables HAYLOU.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Haylou Official Store + reseñas/volumen + envío + Tax.
+
+#### G9. HAYLOU Watch 4S GPS (AMOLED 1.43", GPS) — $37.96 USD ≈ $746 MXN *convertido*
+- **Precio pista:** **$37.96 USD ≈ $746 MXN** (de $77, −51%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- **El GPS más barato de la ronda:** AMOLED + GPS por ~$746, en el mismo precio que el Redmi Watch 6 Active ($720, sin GPS). Para correr/caminar sin llevar el celular.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Haylou Official Store + confirmar GPS real (no solo "GPS" en el título) + reseñas/volumen + envío + Tax.
+
+#### G10. HAYLOU Velo (AMOLED 1.96", llamadas BT, 100+ deportes) — $44.21 USD ≈ $869 MXN *convertido*
+- **Precio pista:** **$44.21 USD ≈ $869 MXN** (de $77, −43%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- La pantalla más grande de la familia barata (1.96") con llamadas y 100+ modos deportivos; el punto medio entre el 4S GPS ($746) y el Solar Ultra ($1,048).
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Haylou Official Store + reseñas/volumen + envío + Tax.
+
+#### G11. HAYLOU Solar Ultra GPS (AMOLED 1.6", GPS 5 satélites) — $53.30 USD ≈ $1,048 MXN *convertido*
+- **Precio pista:** **$53.30 USD ≈ $1,048 MXN** (de $108.12, −51%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- GPS de 5 satélites (más preciso que el 4S) con AMOLED; el escalón GPS serio por ~$1,048, todavía por debajo del Redmi Watch 6 ($1,696, ML).
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Haylou Official Store + confirmar GPS 5 satélites + reseñas/volumen + envío + Tax.
+
+#### G12. HAYLOU Watch Hyper (AMOLED 1.97", GPS dual-band) — $63.82 USD ≈ $1,255 MXN *convertido*
+- **Precio pista:** **$63.82 USD ≈ $1,255 MXN** (de $128.55, −50%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- El tope de la familia HAYLOU: AMOLED 1.97" + GPS de doble banda (el más preciso), por ~$1,255. El wearable con GPS dual-band más barato del catálogo potencial.
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Haylou Official Store + confirmar GPS dual-band + reseñas/volumen + envío + Tax.
+
+### PC / hubs
+
+#### G13. UGREEN Uno USB C HUB 6-en-1 (4K60Hz, PD100W, 10Gbps) — $22.24 USD ≈ $437 MXN *convertido*
+- **Precio pista:** **$22.24 USD ≈ $437 MXN** (de $41.19, −46%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en PC-components", **1 dic 2026** (mínimo histórico). https://chapatupromo.com/minimo-de-minimos-en-pc-components-martes-1-diciembre-2026/
+- Hub 6-en-1 de la línea Uno (diseño con carita, como el robot 65W) con 4K60Hz, PD 100W y USB 3.2 10Gbps por ~$437: el hub completo más barato de UGREEN en la ronda, por debajo del Hub 10Gbps T1 ($370–464, ronda 5) con más puertos. Distinto del Steam Deck Dock cargado (ese es plegable para handhelds).
+- **Cupón:** ninguno en la fuente; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Ugreen Official Store + puertos exactos (la ficha mezcla variantes) + envío + Tax. OJO: no confundir con el otro hub Uno de la misma lista (S4, $20.75, 4K60Hz/2K120Hz sin PD100W declarado).
+
+### Localizadores (categoría NUEVA)
+
+#### G14. UGREEN Smart Tag Bluetooth Tracker (buscador de llaves) — $8.16 USD ≈ $160 MXN *convertido* (cupón → ~$82 MXN)
+- **Precio pista:** **$8.16 USD ≈ $160 MXN** (de $23.30, −65%); con cupón **-$4 SHAVIM127 → $4.16 USD ≈ $82 MXN**.
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico). Misma URL que G3.
+- **El producto más barato de la ronda y categoría nueva para el sitio** (el UGREEN FineTrack se descartó por estar en Amazon aparcado; el SmartTag2 es G8 de ML ronda 6). Localizador BT de UGREEN por ~$160 (o ~$82 con cupón) para llaves/mochila/maleta. ⚠️ El cupón de -$4 sobre $8.16 suena demasiado bueno: probablemente exige mínimo de compra o es solo para la primera compra; verificar en checkout antes de cantar victoria.
+- **Cupón:** **SHAVIM127 (-$4 USD)**; BFMXLETY hasta el 3 dic.
+- **Verificación pendiente:** Ugreen Official Store + compatibilidad (¿solo Android / Find My Device? ¿o también Apple Find My?) + alcance real + envío (puede ser pagado; si el total final sigue <$250 MXN, pasa) + Tax + vigencia del cupón.
+
+## Segunda línea — AliExpress (8)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | HAYLOU Watch Faro (pantalla 2.01", llamadas) | **$20.83 USD ≈ $410 MXN** *convertido* (de $45, −54%) | AliExpress | ChapatuPromo, lista smartwatches, **1 dic 2026** (mínimo histórico) | El smartwatch más barato de toda la ronda; pantalla enorme 2.01" pero sin GPS ni AMOLED declarado. Promover solo si el Solar Neo 2 (G8) cae |
+| S2 | SoundPEATS PearlClip Pro (open-ear clip, BT 5.4) | **$43.89 USD ≈ $863 MXN** *convertido* (de $95.41) | AliExpress | ChapatuPromo, lista audífonos, **20 nov 2026** | Hermano Pro del Clip1 (G6): más caro sin ángulo claro frente al Clip1 con cupón ($567). Solo si el Clip1 se agota |
+| S3 | 1MORE Q20 TWS (BT, flash-sale) | **$13.60 USD ≈ $267 MXN** *convertido* (de $79.98, −83%) | AliExpress | ChapatuPromo, lista audífonos, **30 nov 2026** (mínimo histórico) | El TWS más barato de la ronda con marca real (1MORE, ecosistema Xiaomi). El −83% es contra ancla inflada; verificar reseñas/volumen en ficha antes de promover |
+| S4 | UGREEN Uno USB C HUB (4K60Hz / 2K120Hz HDMI) | **$20.75 USD ≈ $408 MXN** *convertido* (de $38.44, −46%) | AliExpress | ChapatuPromo, lista PC-components, **1 dic 2026** (mínimo histórico) | Variante del G13 sin PD100W declarado. **Verificar en vivo que no sea la misma ficha que G13 antes de promover** |
+| S5 | UGREEN USB HUB 7 puertos USB 3.0 (con interruptores individuales, 5Gbps) | **$35.17 USD ≈ $691 MXN** *convertido* (de $63.74, −45%) | AliExpress | ChapatuPromo, lista PC-components, **1 dic 2026** (mínimo histórico) | Hub USB-A puro para escritorio (sin HDMI/PD): útil pero menos versátil que el G13. Solo si hay demanda de hub USB-A |
+| S6 | COLMI R09 Smart Ring (anillo inteligente, con estuche de carga) | **$37.04 USD ≈ $728 MXN** *convertido* (de $76.47, −52%) | AliExpress | ChapatuPromo, lista smartwatches, **1 dic 2026** (mínimo histórico) | **Categoría nueva** (anillo inteligente: sueño, frecuencia cardíaca, pasos). Marca COLMI de segundo tier; verificar vendedor + reseñas antes de promover |
+| S7 | Vention cable USB-C a USB-C 240W (1 m) | **$40 MXN** con monedas (1.5 m $47; 2 m $55) | AliExpress | Promodescuentos, **24 nov 2026**. https://www.promodescuentos.com/ofertas/aliexpress-cable-vention-de-240-w-tipo-c-a-usb-c-1212825 | Cable 240W de marca conocida por $40, pero el precio depende de monedas + truco de favoritos (dar like, cerrar app, ir a sección monedas). Verificar vendedor oficial Vention + precio sin monedas |
+| S8 | DOOGEE BoneBeat Swim (conducción ósea, BT 5.4, IP68) | **$50.66 USD ≈ $996 MXN** *convertido* (de $108.56, −53%) | AliExpress | ChapatuPromo, lista audífonos, **30 nov 2026** (mínimo histórico) | Conducción ósea para nadar (IP68, no tapa el oído). Nicho natación; marca DOOGEE de segundo tier. Solo si se abre el nicho natación |
+
+## Actualizaciones (no son candidatos nuevos — ya scoutados en rondas 1–6)
+
+| Producto | Pista nueva | Estado anterior |
+|---|---|---|
+| 8BitDo Ultimate 2 (TMR, base de carga) | **€37.34 ≈ $773 MXN** (OneFindMe, precios comprobados **12 nov 2026**; 4.9★, 4,766 pedidos) | Ya es **C2 (ronda 3, $667 MXN**, Promodescuentos 1 nov). Subió vs $667 — no es mejor pista, solo actualización |
+| UGREEN Max5c over-ear ANC 43dB | **$36.70 USD ≈ $722 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico; cupón -$3 `8876CU` → ~$663) | Ya es **T3 (ronda 5, segunda línea, €38.50 ≈ $797 MXN)**. Bajó ~$75; sigue en segunda línea |
+| UGREEN DisplayLink Dock 2xDP 2xHDMI | **$145.43 USD ≈ $2,860 MXN** (ChapatuPromo, **1 dic 2026**, mínimo histórico) | Ya es **T6 (ronda 5, segunda línea, $125.43 USD)**. Subió $20 — peor pista |
+| UGREEN Docking Station 9-in-1 DisplayLink | **$128.87 USD ≈ $2,534 MXN** (ChapatuPromo, **1 dic 2026**, mínimo histórico) | Ya es **T5 (ronda 5, segunda línea, $112.84 USD)**. Subió $16 — peor pista |
+| UGREEN micrófono USB con RGB | **$41.52 USD ≈ $816 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **B10 (ronda 1, $38.79 USD)**. Subió — solo actualización |
+| UGREEN receptor BT 5.4 para coche | **$13.52 USD ≈ $266 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **F7 (ronda 5, $13.52 USD)**. Mismo precio |
+| HAYLOU S40 ANC over-ear | **$40.10 USD ≈ $789 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **F3 (ronda 5, €37.58 ≈ $778 MXN)**. Mismo rango |
+| UGREEN USB C HUB Dual HDMI 7-in-1 | **$28.27 USD ≈ $556 MXN** (ChapatuPromo, **1 dic 2026**, mínimo histórico) | Ya es **A4 (ronda 1, $28.27 USD)**. Mismo precio |
+| UGREEN USB C HUB 10Gbps 4K60Hz | **$18.83 USD ≈ $370 MXN** (ChapatuPromo, **1 dic 2026**, mínimo histórico) | Ya es **T1 (ronda 5, segunda línea, $18.83 USD)**. Mismo precio |
+| SoundPEATS Air4 Pro | **$42.87 USD ≈ $843 MXN** (ChapatuPromo, **18 mar 2026**) | Ya es **T7 (ronda 6, segunda línea)** con ese mismo precio viejo de marzo. Sin pista nueva |
+| LG Nano 4K 50" | $5,890 MXN (merca20, ~11 nov 2026) | Ya es C24 (ronda 3) — solo actualización de pista, no nuevo |
+| Ninja BL610 | $1,469 MXN (cupón → $1,414) (merca20, ~30 nov 2026) | Ya es D13 (ronda 4) — solo actualización de pista, no nuevo |
+| Redmi Watch 6 Active $764 / Watch 6 Lite $1,066 / Smart Band 10 Pro $1,137 | Debate, 7 nov 2026 | Ya scoutados (M9 / E8 / G2) — actualizaciones de pista, no nuevos |
+| Dreame D9 Max Gen 2 | $2,923 MXN (RadarDeProductos, 12 nov 2026) | **RESERVA ronda 6 — no se toca** (además el precio difiere del de la guía GeekandLife, $3,266) |
+| Roborock Q7 L5 | $3,499 MXN (RadarDeProductos, 12 nov 2026) | Ya es G5 (ronda 6) — solo actualización de pista (vs $4,499 de la guía) |
+| Dreame D15 Plus $6,499 / D10 Plus Gen 2 $5,698 | GeekandLife / Radar, nov 2026 | Ya son G7 / G6 (ronda 6) |
+
+## Condicionales — Mercado Libre (categorías pendientes de decisión de Cassiel, 2 nuevos)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| C1 | Lenovo IdeaPad Slim 3 IA PC (Intel Core 3 304, OLED WUXGA 14", 8 GB RAM) | **$8,999 MXN** (de $17,499, −48%), 12 MSI, envío Full | Debate, 13 nov 2026. https://www.debate.com.mx/tecnologia/lenovo-ideapad-slim-3-ia-pc-baja-de-precio-en-mercado-libre-por-buen-fin-2026-y-sorprende-con-esta-funcion-20261113-0119.html | Laptop con NPU (IA) por menos de $9,000; pantalla OLED. Categoría laptops — solo si Cassiel la abre. OJO: 8 GB RAM justos |
+| C2 | Horno Oster con freidora de aire | **$2,299 MXN** (−39%), 3 MSI | Debate, nota Buen Fin 12 nov 2026. https://www.debate.com.mx/viral/a-que-hora-comienza-el-buen-fin-2026-en-mercado-libre-fecha-y-ofertas-20261112-0197.html | La nota NO identifica el modelo exacto. Sin modelo no entra; verificar en vivo qué horno Oster es antes de considerar |
+
+## Condicionales — AliExpress (categorías pendientes de decisión de Cassiel, 2 nuevos)
+
+> No son candidatos principales. Solo si Cassiel abre la categoría. Ambos con envío desde México e impuestos incluidos según la fuente (excepción a la regla del Tax).
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| C1 | Cubot A50 (Unisoc T620, 6 GB RAM, 128 GB) | **$1,900 MXN** | Promodescuentos, **28 nov 2026**. https://www.promodescuentos.com/ofertas/cubot-a50-mas-barato-que-en-meli-1214372 | **Tienda oficial Cubot**, enviado desde México. Celular barato para "la abuelita, la tía o el reparto". Categoría celulares |
+| C2 | Honor Pad X9Q tablet (6 GB + 128 GB) | **$2,911 MXN** (de $8,972, −68%) | Promodescuentos, **26 nov 2026**. https://www.promodescuentos.com/ofertas/aliexpress-honor-pad-zona-6gb-128gb-envio-desde-mexico-1213446 | Envío desde México, precio ya incluye impuestos. Cupón MXBF17. El ancla $8,972 parece inflada; validar contra historial. Categoría tablets (nueva) |
+
+## Descartados en esta ronda — Mercado Libre (25)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| AirPods 4 reacondicionados | $315.55 MXN (El Imparcial, 10 nov 2026) | Ya descartado en la ronda 2 (reacondicionado, sin cable, 3 meses de garantía, vendedor sin registro SAT). Se mantiene |
+| Huawei FreeBuds SE 2 / SE 3 | $85,900 / $105,900 (Pixelados, Technocio) | Precios en **COP** (ML Colombia), no MXN. Ya descartados en la ronda 6 por lo mismo |
+| Huawei FreeBuds SE 4 | $798–1,499 MXN (Debate, 11 feb 2026) | Precio de **febrero 2026** (10 meses), rango sin ficha concreta |
+| Huawei WiFi BE3 (router Wi-Fi 7) | $738–1,299 MXN (Debate, 11 feb 2026) | Precio de **febrero 2026**; además es conectividad, categoría condicional |
+| Xiaomi Power Bank 10,000 mAh 22.5W Lite $339 / Redmi Buds 8 Lite $449 / Redmi Watch 5 Active $619 / Xiaomi Sound Outdoor 30W $939 | Debate, 11 feb 2026 | Precios de **febrero 2026** (10 meses), sin observación reciente |
+| Tapo C210 / C410 / C410 Kit | €24.99–64.99 (FindTheDeal, dic 2026, España) / $505–963 (Sears, Digitalife, tiendas MX) | Sin pista en **Mercado Libre México**: los precios son EUR de España o de otras tiendas mexicanas (Sears, Digitalife), no ML |
+| Set Gym Black Mamut 20 kg (mancuernas + barra + kettlebell) | $1,178 MXN (Debate, 13 abr 2026) | Precio de **abril 2026** (7.5 meses), sin observación reciente |
+| Motorola Edge 70 Fusion | $815,999 (MDZ Online, 25 nov 2026) | Precio en **ARS** (ML Argentina), no MXN |
+| Dreame X60 Ultra | $26,999 MXN (UltraOfertas, Amazon MX) | **Amazon MX** (aparcado) + ticket altísimo |
+| Ecovacs Deebot T90 Omni | $23,865 MXN (Elektra) | Tienda Elektra, no ML; ticket alto |
+| CMF by Nothing Headphone (1) Pro + bocina CMF Speaker S | $7,572 MXN (nexa.plus, ~24 nov 2026) | Combo con ticket alto y sin % de descuento claro; nicho premium |
+| Sonos Ace $6,928 / Sonos Era 300 $7,917 | JoDi Promos, verificado hace 1–2 días | Ticket alto, gama premium fuera del público objetivo |
+| HyperX Cloud Stinger Core Wireless | $3,059 MXN (JoDi, verificado hace 7 días) | Sin % de descuento publicado; ticket alto para un headset gaming |
+| Audífonos gamer BOGAST 2.4GHz | $479.86 MXN (JoDi, verificado hace 5 días) | Marca genérica sin tienda oficial identificable |
+| Samsung Galaxy Buds3 FE $2,457.73 | Expansión, 27 nov 2026 (Coppel $1,599) | Tienda ML no confirmada; Coppel no es tienda permitida. Duda de la ronda 4, se mantiene |
+| Sony WH-CH730N $1,799 / JBL Endurance Race 2 $1,399 / JBL Live Beam 4 $2,229 / Huawei FreeBuds Neo $1,499 / Motorola Moto Buds Bass $799 | Expansión, 27 nov 2026 | Tienda no especificada en la fuente. Dudas de la ronda 4, se mantienen |
+| LG Nano 4K 50" $5,890 | merca20, ~11 nov 2026 | Ya es C24 (ronda 3) — solo actualización de pista, no nuevo |
+| Ninja BL610 $1,469 (cupón → $1,414) | merca20, ~30 nov 2026 | Ya es D13 (ronda 4) — solo actualización de pista, no nuevo |
+| Redmi Watch 6 Active $764 / Watch 6 Lite $1,066 / Smart Band 10 Pro $1,137 | Debate, 7 nov 2026 | Ya scoutados (M9 / E8 / G2) — actualizaciones de pista, no nuevos |
+| Dreame D9 Max Gen 2 $2,923 (Radar) | RadarDeProductos, 12 nov 2026 | **RESERVA ronda 6 — no se toca** (además el precio difiere del de la guía GeekandLife, $3,266) |
+| Roborock Q7 L5 $3,499 (Radar) | RadarDeProductos, 12 nov 2026 | Ya es G5 (ronda 6) — solo actualización de pista (vs $4,499 de la guía) |
+| Dreame D15 Plus $6,499 / D10 Plus Gen 2 $5,698 | GeekandLife / Radar, nov 2026 | Ya son G7 / G6 (ronda 6) |
+| Roborock Q10 VF+ $8,449 | RadarDeProductos, 12 nov 2026 | Ticket alto (>$8,000) para el público objetivo |
+| Ecovacs Deebot Teo+ $3,310 | RadarDeProductos, 13 nov 2026 | Calificación 5.5/10 — demasiado baja para la regla de calidad |
+| Set mancuernas ajustables 20 kg $1,350–1,650 / banco step $620–750 / banco plegable $2,250–2,650 / Lumo Walking Pad $6,200–6,950 | familysouvenirs.shop, ~nov 2026 | La fuente NO identifica marca ni modelo de ninguno — sin marca no entran |
+
+## Descartados en esta ronda — AliExpress (24 según el investigador AE; 21 filas, varias agrupan varios modelos)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Tronsmart T7 / T7 Lite bocina | €40.96 / €31.59 (androidayuda, 11.11 España) | Precios en **EUR para España** (cupones ES); sin pista MXN ni envío a México |
+| QCY H3 Pro over-ear ANC 50dB | $1,799–2,858 MXN (Sanborns/Sears, sin fecha AE) | Sin pista de AliExpress: solo tiendas mexicanas (Sanborns/Sears, no permitidas) y a precio de lista |
+| Anker Soundcore Liberty 4 NC | $1,098 MXN (Debate, may 2026, ML) | Sin pista de AliExpress: solo ML/Amazon MX (aparcado); precio de mayo 2026 |
+| Amazfit Bip 6 | $1,619 MXN (JoDi Promos, verificado 1 dic) | Sin pista de AliExpress: JoDi compara ML/Amazon; el precio es de esas tiendas, no AE |
+| Flydigi Vader 4 Pro mando | $69–75 USD mayoreo / $89.99 tienda (accio/retropalm) | Solo precios de **mayoreo** (Alibaba) o tienda sin fecha AE; sin pista minorista de AliExpress |
+| KZ ZS10 Pro 2 IEM | $23.96–24.60 USD mayoreo / Amazon MX $1,143 | Solo precios de **mayoreo** (Alibaba, MOQ 10) o Amazon MX; sin pista minorista AE |
+| Edifier NeoBuds Pro 2 / W820NB Plus | ~$55 USD ref. / $36.90–47.50 mayoreo | Solo precios de mayoreo (Alibaba, MOQ 1–2) o referencias globales; sin pista minorista AE con fecha |
+| Baseus Bowie H1 Pro | $52.85–66 USD mayoreo (accio) | Solo precio de **mayoreo** (MOQ 10); sin pista minorista AE |
+| HIFIMAN Ananda Nano / HE1000se / Arya Organic / HE-R10 / HE600 | $249.59–1,629.52 USD (ChapatuPromo 30 nov / Promodescuentos 26 nov $4,904 MXN) | Ticket alto ($4,900–32,000 MXN), nicho audiófilo extremo; fuera del público objetivo |
+| HIFIMAN RE-400 IEM | $74.43 USD ≈ $1,463 MXN (ChapatuPromo 30 nov) | IEM con cable de nicho audiófilo sin datos de vendedor/reseñas en la fuente; el CHU II (G7) cubre el nicho por $386 |
+| TRN BAX Pro / TRN JAWS / MOONDROP METEOR | $287.70 / $99.11 / $499.94 USD (ChapatuPromo 30 nov) | Ticket alto para IEM de nicho audiófilo ($1,949–9,833 MXN); sin datos de vendedor en la fuente |
+| Amazfit Cheetah 2 Pro | $461.52 USD ≈ $9,073 MXN (ChapatuPromo 1 dic) | Ticket alto para un smartwatch; el nicho premium ya lo cubren Huawei Watch GT 5 / Fit 5 |
+| UGREEN Thunderbolt 4 Dock 13-in-1 | $212.39 USD ≈ $4,176 MXN (ChapatuPromo 1 dic) | Ticket alto, nicho pro (Thunderbolt 4); el público del sitio no paga $4,000+ por un dock |
+| DOOGEE ANYWISE W1 PRO smartwatch | $82.79 USD ≈ $1,628 MXN (ChapatuPromo 1 dic) | Marca de segundo tier, sin datos de vendedor/reseñas en la fuente; la familia HAYLOU cubre el rango por menos |
+| DOOGEE BoneAir Swim | $58.69 USD ≈ $1,153 MXN (ChapatuPromo 30 nov) | Duplica al BoneBeat (S8, $996) siendo más caro; mismo nicho, peor precio |
+| Lenovo LE253 TWS (pack 5/10 piezas) | $37.40 USD (ChapatuPromo 30 nov) | Pack de **mayoreo** (5/10 piezas), no venta minorista |
+| Lenovo LE257 TWS | $10.73 USD ≈ $211 MXN (ChapatuPromo 30 nov) | Línea Lenovo con **imitaciones frecuentes** (misma advertencia que LP40/LP40 Pro); sin vendedor oficial confirmado en la fuente |
+| Monster XKO07 / XKO01 / XKT32 TWS | $13.62–20.65 USD (ChapatuPromo 30 nov) | Sin datos de vendedor/reseñas en la fuente; marca con muchos modelos genéricos en AE |
+| UGREEN webcam 2K HD Mini | $25.68 / $21.83 USD (ChapatuPromo 1 dic) | Ya **descartada en ronda 1** (segunda línea); la webcam nueva es la FIFINE K420 (F8, ronda 5). Se mantiene el descarte |
+| TRN V90PRO IEM / OneOdio A71 headset / UGREEN Wallet card / UGREEN Aux adapter 5.4 / UGREEN RCA aptX HD / UGREEN Slim mouse | $22.87 / $22.67 / $21.32 / $18.19 / $18.42 / $15.86 USD (ChapatuPromo 30 nov / 1 dic) | Vistos, fuera por cupo: nichos muy estrechos (IEM audiófilo, headset con cable, tarjeta localizadora, adaptadores BT, mouse slim) sin datos de vendedor en la fuente. Re-evaluar si la ronda 8 necesita relleno |
+| Baseus Bowie MA10 / Lenovo LP40 base / QCY MeloBuds base | — | Ya scoutados (MA10 descartado ronda 6; LP40 es A9 ronda 1; MeloBuds es reserva ronda 5) — no se tocan |
+
+## Dudas — Mercado Libre (no se pudo verificar por fuente; no van a candidatos)
+
+| Producto | Pista | Duda |
+|----------|-------|------|
+| Horno Oster con freidora de aire $2,299 | Debate, 12 nov 2026 | Modelo no identificado en la nota (ver C2) |
+| Samsung Galaxy Buds3 FE | $2,457.73 (Expansión, 27 nov) | Tienda ML no confirmada; en Coppel $1,599 (no permitido) |
+| Sony WH-CH730N / JBL Endurance Race 2 / JBL Live Beam 4 / Huawei FreeBuds Neo / Moto Buds Bass | Expansión, 27 nov 2026 | Tienda no especificada (mezcla Coppel, Walmart, Amazon, ML) |
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **GameSir Cyclone 2 — €40.88–45.88 ≈ $846–949 MXN (AliExpress).** GameSir Official Store confirmada (98%, 3,122 reseñas, 5k+ vendidos). El mando premium de la ronda. Fuente: InstaShop, actualizado 2 dic 2026 https://shop.instasite.store/es/product/9751/gamesir-cyclone-2-wireless-controller-for-nintendo-switch-2- — verificar: precio final (está en máximo de 34 días; buscar el extremo bajo ~$846) + variante con base + receptor 2.4G incluido + envío + Tax.
+2. **Huawei Watch Fit 4 — $1,979 MXN ($1,829 con cupón $150) (Mercado Libre).** GPS + AMOLED 1.82", −43%, envío Full. Fuente: Debate 19 nov 2026. Verificar: vendedor oficial Huawei + vigencia (precio de hace 13 días).
+3. **Samsung Galaxy Buds FE — $1,879 MXN ($1,729 con cupón $150) (Mercado Libre).** Pista fresquísima (JoDi, verificado hace 1 día). Verificar: vendedor oficial Samsung + envío Full.
+4. **Skullcandy Smokin' Buds XT — $304.99 MXN (Mercado Libre).** La pista más fresca de la ronda (JoDi, hace 1 hora). TWS de marca por ~$305. Verificar: vendedor oficial Skullcandy + envío.
+5. **HAYLOU Solar Neo 2 — $27.76 USD ≈ $546 MXN (AliExpress).** AMOLED + llamadas por menos que el Redmi Watch 6 Active ($720). Fuente: ChapatuPromo, lista smartwatches 1 dic 2026 https://chapatupromo.com/minimo-de-minimos-en-smartwatches-martes-1-diciembre-2026/ — verificar: tienda oficial Haylou + reseñas/volumen + envío + Tax.
+6. **Anker Soundcore Boom Go 3i — $949 MXN ($886 con cupón $63) (Mercado Libre).** Bocina IP68 15W, pista fresca (JoDi, hace 16 h). Verificar: vendedor oficial Soundcore + envío.
+7. **MOONDROP CHU II — $19.63 USD ≈ $386 MXN (AliExpress).** IEM audiófilo barato, mínimo histórico. Fuente: ChapatuPromo, lista audífonos 30 nov 2026 https://chapatupromo.com/minimo-de-minimos-en-audifonos-lunes-30-noviembre-2026/ — verificar: MOONDROP Official Store + variante con/sin micrófono + envío + Tax.
+8. **Logitech G305 Lightspeed — $869 MXN ($806 con cupón $63) (Mercado Libre).** Mouse gaming inalámbrico HERO 12K, pista fresca (JoDi, hace 1 día). Verificar: vendedor oficial Logitech + envío.
+
+**Reservas si alguno cae:** JBL Vibe Beam 2 $669–844 MXN ($606–781 con cupón $63; ML, dos precios en conflicto), HAYLOU Watch 4S GPS $37.96 USD ≈ $746 MXN (AE, el GPS más barato), realme Buds Air8 $45.03 USD ≈ $885 MXN (AE, abre realme en audio), Dreame D15 $3,999 MXN ($3,686 con cupón $313; ML, calificación 10.0/10 del Radar), SoundPEATS Clip1 $34.82 USD ≈ $685 MXN (~$567 con cupón DILIMCLIP6; AE, open-ear clip), UGREEN Uno USB C HUB 6-en-1 $22.24 USD ≈ $437 MXN (AE, 4K60Hz + PD100W), Xiaomi Watch S5 $2,899 MXN ($2,586 con cupón $313; ML, −58% pero precio de hace 25 días), UGREEN 200W GaN Travel Charger €66.28 ≈ $1,371 MXN (AE, tienda oficial confirmada; hoy por encima de su mínimo €60.37).
+
+## Qué falta verificar en vivo — Ronda 7 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. Varias observaciones son del 7–25 nov (Buen Fin/Black Friday); Cyber Monday de ML fue el 30 nov y Cyber Monday de AE termina 3 dic 19:59 CT; los códigos BFMXLETY vencen ese día; los cupones de vendedor AE DILIMH3/DILIMCLIP6/SHAVIM127/8876CU son de noviembre y pueden estar muertos. Los más frescos (JoDi 1–2 dic: H3, H5, H6, H9; InstaShop/ChapatuPromo 1–2 dic: G1, G2, G8–G13) son los más seguros.
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: Huawei, Xiaomi, Samsung, JBL/Nuvitu, Skullcandy, Soundcore/Anker, Ninja, Logitech, Dreame, Mova, Ecovacs; AE: GameSir y UGREEN ya confirmados por InstaShop — re-confirmar en ficha; SoundPEATS, realme, MOONDROP y HAYLOU por confirmar). Los agregadores casi nunca lo dicen. **H4 (Vibe Beam 2) y H11 (Mova) dependen de esto en ML; G3–G7 y G8–G12 dependen de esto en AE.**
+3. **Tax en checkout (lección ronda 6, solo AE):** anotar si el artículo es Choice / enviado por AliExpress y publicar el rango ficha → total de checkout verificado. Ninguna fuente de esta ronda lo indica.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos).
+5. **Variantes por producto (regla 1.2c):** H7 vs D11 (AF141LAA vs Pro 4 en 1, mismo tier); H8 vs D13 (BL710WM vs BL610, misma potencia); H10 vs G7 (D15 base vs D15 Plus con estación); H11 vs S4 (Mova E20s Pro vs Pro Plus); H1 vs S7 ronda 5 (Fit 4 vs Fit 4 Pro); H3 vs C12/C13 (Buds FE vs Buds4/Pro); G4/G5 pareja realme Buds Air8 (base / Pro); G6/S2 pareja SoundPEATS clip (Clip1 / PearlClip Pro); G7 + KZ ZSN Pro X (reserva ronda 6) pareja IEM barata (MOONDROP / KZ); G8–G12 + S1 familia HAYLOU completa; G13/S4 pareja de hubs Uno (6-en-1 PD100W / 4K60Hz simple); G2 + 160W G8 AE + 100W C15 + 65W cargado completan la escalera UGREEN GaN (35/65/100/160/200W); G1 + Nova Lite/G7 Pro/X4 Aileron/G8+ familia de mandos GameSir.
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo H5: JoDi no indica envío; ojo G14: el cupón -$4 puede exigir mínimo de compra; ojo G7: envío a México sin confirmar).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** H2 (7 nov), H7/H8/S5 (9 nov), H10–H12/S3/S4 (12 nov), H1 (19 nov), H4-$669 (29 oct), G6 (19 nov), S2 (20 nov), S7 (24 nov) — la verificación en vivo puede matarlos; no cargarlos con el precio del agregador. Y ojo con los precios "en máximo": G1 (€45.88, máx 34 días) y G2 (€66.28, por encima del mínimo €60.37) — si el precio MX no baja con cupones, esperar. Y ojo con las discrepancias: Vibe Beam 2 $669 vs $844; Ecovacs N20e $5,599 vs $5,999; Roborock Q7 L5 $3,499 (Radar) vs $4,499 (guía).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abren las categorías celulares y laptops? (C1 Lenovo IdeaPad Slim 3 ML + C1 Cubot A50 AE, se suman a D23–D26, S13–S14, C1–C4 rondas 4–6); (b) ¿entra la TV como categoría? (S18 ronda 4 + C5–C6 ronda 6); (c) ¿entra conectividad (Starlink Mini, S6 ronda 5) como categoría?; (d) ¿se abre "hogar" (plancha Oster S7 ML) o se amplía "robot aspirador" con Mova/Ecovacs (H10–H12, S3–S4)?; (e) ¿entra la categoría localizadores? (G14 UGREEN Smart Tag AE + SmartTag2 ML ronda 6); (f) ¿entra el anillo inteligente (S6 COLMI R09 AE) como categoría nueva?; (g) ¿entra tablets? (C2 Honor Pad X9Q AE).
+10. **Total acumulado:** 258 (rondas 1–6) + 41 (ronda 7: 12 ML + 7 ML segunda línea + 14 AE + 8 AE segunda línea) = **299 candidatos scoutados**; descartados acumulados: 142 + 49 (ronda 7: 25 ML + 24 AE) = **191**. Además 4 condicionales nuevos en esta ronda (2 ML + 2 AE), no contados como candidatos — misma convención que la ronda 6. Nota de conteo: el investigador ML contó sus 2 condicionales dentro de su total (21 = 12+7+2, total propio 279); el investigador AE no contó los suyos (22 = 14+8, total propio 280). La cifra combinada aquí (299) usa la convención de la ronda 6: solo principales + segunda línea.
+
+# Ronda 8 — 2 dic 2026
+
+## Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–7, `products.json` (65 productos) y las reservas de la ronda 7 (no tocadas: JBL Vibe Beam 2, HAYLOU Watch 4S GPS, realme Buds Air8, Dreame D15, SoundPEATS Clip1, UGREEN Uno Hub 6-en-1, Xiaomi Watch S5, UGREEN 200W GaN).
+- Fuentes ML: Debate (artículo Soundcore 25 nov 2026, Samsung 26 nov, Motorola 30 nov), merca20 (AIWA 9 nov, caminadora 14 oct), JoDi Promos (verificaciones 30 nov–2 dic), mibolsillo (Echo Show 5 oct–nov, PartyBox 24 oct), El Imparcial, buscapromos (ML diciembre), RadarDeProductos (página 12/12 smartwatch, 30 nov). Búsquedas 02:12–02:25 CST.
+- Fuentes AE: ChapatuPromo (listas "Mínimo de mínimos" 30 nov: audífonos, smartwatches, PC-components, smartphones), InstaShop (fichas con vendedor + historial, actualizado 2 dic), FRIKIdelTO (ofertas 2 dic, canal ES), nolodejesescapar (Black Friday AE, ES), Promodescuentos + promossale + pokupar (cupones MXBF). Búsquedas 02:12–02:25 CST.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD/EUR se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ URGENTE — Cyber Monday termina MAÑANA 3 dic 19:59 CT.** Los códigos MXBF1–8 (MX$50 en $250 / $100 en $600 / $150 en $900 / $200 en $1,300 / $350 en $2,100 / $600 en $3,800 / $1,000 en $6,200 / $1,200 en $8,000, solo app móvil) vencen el 3 dic 19:59 CT, confirmados hoy en Promodescuentos, pokupar y promossale. Los cupones de vendedor AE DILIMH3/DILIMCLIP6/SHAVIM127/8876CU son de noviembre y pueden estar muertos. Después: Navidad AE 7–13 dic, Brand Day 20–23 dic; 12/12 el sábado 12 dic (ML + AE); Calendario de Adviento ML activo desde el 1 dic (ofertas diarias solo en app). Cupones ML del 1 dic vigentes (umbrales $63 en $500, $150 en $1,200, $313 en $2,500, $600 en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+); los "efectivo con cupón" son aplicación aritmética del cupón de umbral, a confirmar en checkout. RadarCupón añade: 15% con HSBC / DiDi / Afirme en ML (tarjetas específicas, no general).
+- **⚠️ Lección ronda 6 — el precio de ficha NO incluye impuestos en muchos artículos AE** (Choice/enviados por AliExpress y algunos desde México): el checkout suma una línea de Tax (ej. MX$69.91 cargador UGREEN 30W, MX$143.03 MOONDROP, MX$180.19 Magcubic HY300 Pro, MX$101.85 CHU II). **Ninguna fuente de esta ronda indica si el artículo es Choice o enviado por AliExpress** (salvo que se diga lo contrario); el verificador debe anotarlo en la ficha y publicar el rango ficha → total de checkout verificado.
+- **⚠️ Item ID de AliExpress:** en **NINGUNO** de los extractos de agregador de esta ronda apareció el item ID numérico. Los enlaces de ChapatuPromo/InstaShop llevan a la ficha de AliExpress — el verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno. **Excepción:** el HAYLOU Solar Lite 2 (G2) sí tiene item ID porque la tarea de verificación de la ronda 7 lo dejó anotado (1005010470633671, ficha viva MX$484.31).
+- **⚠️ ARS/EUR/COP ≠ MXN:** varias fuentes traen precios en EUR para España (FRIKIdelTO, nolodejesescapar) o en COP/ARS. Los EUR de España van a segunda línea con la conversión marcada (el precio en ficha MX puede diferir) o a descartados si no hay nada más; los COP/ARS van a descartados.
+- **⚠️ Ronda 8 es más delgada que la 7 en AE:** las listas ChapatuPromo del 30 nov ya las minó la ronda 7 (audífonos, smartwatches, PC-components). Lo nuevo de AE en esta ronda son los huecos que la 7 dejó (HAYLOU Watch 3, Solar Lite 2, mouse vertical UGREEN, hub 13-en-1) + segunda línea con precios EUR de España. En ML la ronda 8 es fuerte: la familia Soundcore completa (8 modelos) + Echo Show 5 + AIWA + torre Samsung + caminadora ENDORFIT MAX.
+
+## Candidatos principales — Mercado Libre (12)
+
+### Audio — familia Soundcore completa (Debate, 25 nov 2026)
+
+> Los 8 Soundcore salen del mismo artículo: https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html — "9 audífonos Soundcore con hasta 56% de descuento en Mercado Libre", 25 nov 2026. El noveno es el Space One ($1,269), ya cargado en $969.04 (ronda 5): este listado es MÁS CARO, solo actualización. Debate NO identifica al vendedor en el artículo: la verificación debe confirmar tienda oficial Soundcore/Anker en cada ficha. La familia cubre de $426 a $1,999 sin solaparse con el Space One cargado ($969) ni con el Boom Go 3i cargado ($949).
+
+#### H1. Anker Soundcore Life Q30 (diadema, ANC híbrida, Hi-Res, 40 h) — $899 MXN
+- **Precio pista:** **$899 MXN** (de $1,599, **−43%**), 24 MSI.
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque). Variante azul marino y negra al mismo precio.
+- ANC híbrida con modos (transporte/exteriores/interiores), drivers 40 mm, ecualización personalizable por app, almohadillas suaves, 40 h de batería. La diadema ANC de entrada de Soundcore: por debajo del Space One cargado ($969) con la misma ANC híbrida y Hi-Res, $70 menos. UltraOfertas confirma el mismo precio ($899, de $1,599, −44%) el 2 dic.
+- **Cupón:** $899 ≥ $500 → **$63 off → $836 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker en ML + MLA exacto + envío Full + confirmar que el precio sigue vivo (pista de hace 7 días).
+
+#### H2. Anker Soundcore Space Q45 (diadema, ANC adaptativa, LDAC, 65 h) — $1,557 MXN
+- **Precio pista:** **$1,557 MXN** (de $3,199, **−51%**), 9 MSI, envío Full. Variante azul; la negra al mismo precio según Debate 7 nov.
+- **Fuente:** Debate, **7 nov 2026** (artículo "5 audífonos Anker Soundcore") y **12 nov 2026** (remate Buen Fin, $1,557, envío Full). https://www.debate.com.mx/tecnologia/5-audifonos-anker-soundcore-en-oferta-en-mercado-libre-hasta-56-de-descuento-20261107-0140.html
+- ANC adaptativa, Hi-Res Wireless con LDAC, BT 5.3, 50 h con ANC / 65 h sin ANC. El tope de la familia Q: por encima del Space One cargado ($969) y por debajo del Space One Pro (H8, $1,999). **⚠️ Tres precios en conflicto según la fecha:** $1,532 (Buen Fin, 16 nov, modelo negro), $1,557 (7 y 12 nov), $1,899 (24 nov, −40%, Debate "7 motivos"). Aplicar regla de rango en la verificación; publicar el que confirme la ficha.
+- **Cupón:** $1,557 ≥ $1,200 → **$150 off → $1,407 efectivo** (si el vivo es $1,899: $1,749).
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + cuál de los tres precios sigue vivo + envío Full.
+
+#### H3. Anker Soundcore Q20i (diadema, ANC híbrida, BassUp, Hi-Res, 40 h) — $599 MXN
+- **Precio pista:** **$599 MXN** (de $999, **−40%**), 24 MSI.
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- Diadema con ANC híbrida + BassUp (graves intensificados), Hi-Res, 40 h con ANC. La diadema ANC más barata de Soundcore: $300 menos que el Q30 (H1) con la misma ANC híbrida y 40 h; el escalón de entrada a la ANC de diadema.
+- **Cupón:** $599 ≥ $500 → **$63 off → $536 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío.
+
+#### H4. Anker Soundcore Q11i (diadema, 60 h, almohadillas desmontables) — $426 MXN
+- **Precio pista:** **$426 MXN** (de $799, **−46%**), cupón adicional en plataforma según Debate.
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- **La diadema más barata de la ronda y la de mayor autonomía (60 h):** drivers 40 mm, control de graves, 22 ajustes de EQ preestablecidos, almohadillas desmontables. Sin ANC declarado (la diferencia frente al Q20i, H3): el precio lo compensa — $426 por una diadema BT de marca con 60 h.
+- **Cupón:** $426 < $500 → ninguno de umbral; Debate menciona cupón adicional en la plataforma (verificar en ficha).
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío + confirmar el cupón adicional.
+
+#### H5. Anker Soundcore P30i (TWS, ANC adaptativa, 45 h) — $519 MXN
+- **Precio pista:** **$519 MXN** (de $999, **−48%**); con el cupón activo de la plataforma → **$493.05**.
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- TWS con ANC adaptativa, estuche compacto, 45 h totales, graves optimizados, micrófonos para llamadas. El TWS ANC más barato de Soundcore: por debajo del MeloBuds Pro cargado (MX$459.10, AE) en precio de lista, pero este es ML con envío Full y sin Tax.
+- **Cupón:** $519 ≥ $500 → **$63 off → $456 efectivo** (además del cupón de plataforma que ya lo deja en $493.05; no se suman dos cupones de umbral — verificar en ficha cuál aplica).
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío + cuál cupón aplica realmente.
+
+#### H6. Anker Soundcore P31i (TWS, traducción en tiempo real, audio espacial, IP55, 50 h) — $599.01 MXN
+- **Precio pista:** **$599.01 MXN** (de $1,199, **−50%**), 24 MSI.
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- El TWS con más funciones de la familia: traducción en tiempo real, audio espacial, ANC adaptativa, Hi-Res, IP55, carga rápida, 50 h. El "Pro" del P30i (H5) por $80 más: traducción + espacial + IP55. OJO: el extracto de búsqueda de merca20 atribuyó el $599.01 al P30i — el artículo dice P31i; el P30i es $519 (H5).
+- **Cupón:** $599.01 ≥ $500 → **$63 off → $536.01 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío + confirmar traducción en tiempo real (función de app, no de hardware).
+
+#### H7. Anker Soundcore C50i (open-ear FlexiClip, BT 6.0, IP55, 28 h) — $649.01 MXN
+- **Precio pista:** **$649.01 MXN** (de $1,499, **−56%** — el mayor % de la selección Soundcore).
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- Open-ear tipo clip (FlexiClip, alrededor de la oreja sin obstruir el canal), drivers 12 mm, BT 6.0, IP55, 28 h, IA para voz en llamadas. El mismo nicho que el FreeClip que Cassiel usa y prefiere, el Clip1 (reserva ronda 7, ~$567 con cupón) y el PearlClip Pro (S2 ronda 7): el clip-on de marca grande por $649, con el mayor descuento porcentual de la familia.
+- **Cupón:** $649.01 ≥ $500 → **$63 off → $586.01 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío + confirmar que es el modelo C50i (no el C40i/C30i).
+
+#### H8. Anker Soundcore Space One Pro (diadema, ANC 4 niveles, LDAC, 60 h) — $1,999 MXN
+- **Precio pista:** **$1,999 MXN** (de $3,999, **−50%**).
+- **Fuente:** Debate, **25 nov 2026** (misma URL que el bloque).
+- La diadema más avanzada de Soundcore: ANC adaptativa de 4 niveles, LDAC (Hi-Res), multipunto, 60 h, carga rápida (8 h con 5 min). El tope de la familia por $1,999: $442 más que el Q45 (H2) con ANC de 4 niveles y multipunto. Por debajo del Sony XM5 cargado ($4,699) a menos de la mitad.
+- **Cupón:** $1,999 ≥ $1,200 → **$150 off → $1,849 efectivo**.
+- **Verificación pendiente:** vendedor oficial Soundcore/Anker + MLA exacto + envío Full.
+
+### Hogar inteligente
+
+#### H9. Amazon Echo Show 5 3ª gen (Alexa con pantalla 5.5", videollamadas) — $1,479–1,499 MXN
+- **Precio pista:** **$1,479–1,499 MXN** (lista $2,199, **−32%** en Buen Fin; el "Mejor precio" de la ficha era $1,479).
+- **Fuente:** mibolsillo, **13 nov 2026** (Buen Fin: $1,499, de $2,199, −32%, 12 MSI, acceso anticipado a Alexa+). https://www.mibolsillo.com/tecnologia/amazon-echo-show-5-con-acceso-anticipado-a-alexa-cae-32-en-el-buen-fin-queda-en-1499-20261113-0027.html · mibolsillo, **2 oct 2026** ($1,489; "Mejor precio" $1,479 vendido por Todostore tienda oficial; 4.7★ 27,540 opiniones, +50,000 vendidos, MÁS VENDIDO #3 en asistentes virtuales). https://www.mibolsillo.com/tecnologia/mercado-libre-remata-la-alexa-echo-show-5-con-descuento-consiguela-por-solo-1489-20261002-0037.html
+- Pantalla táctil 5.5", Alexa, videollamadas, control de hogar inteligente, cámara con cubierta física, botón de micrófonos. Complementa los Echo Dot 5 ($1,079) y Echo Pop ($949) ya cargados: la Echo CON pantalla, el escalón siguiente del ecosistema Alexa en el sitio. ⚠️ Precios viejos en Debate ($1,289 jun 2026, $1,390 sep 2026) — el vivo manda; la pista útil es $1,479–1,499 (oct–nov).
+- **Cupón:** $1,479–1,499 ≥ $1,200 → **$150 off → $1,329–1,349 efectivo**.
+- **Verificación pendiente:** vendedor (Todostore tienda oficial vs otros) + MLA exacto + vigencia (pista de hace 19 días, puede haber muerto con Cyber Monday) + confirmar que es la 3ª gen (no la 2ª).
+
+### Audio — TWS con estuche de pantalla
+
+#### H10. AIWA AWTWSGPROB (TWS, estuche con pantalla táctil, BT 5.4, ANC, IPX4) — $397 MXN
+- **Precio pista:** **$397 MXN** (de $999, **−60%**).
+- **Fuente:** merca20, **9 nov 2026**. https://www.merca20.com/aiwa-remata-audifonos-inalambricos-con-pantalla-touch-en-el-estuche-cuestan-397-pesos-tienen-microfono-integrado-y-su-bateria-dura-horas/?utm_source=rss&utm_medium=rss&utm_campaign=aiwa-remata-audifonos-inalambricos-con-pantalla-touch-en-el-estuche-cuestan-397-pesos-tienen-microfono-integrado-y-su-bateria-dura-horas
+- **Tienda oficial AIWA confirmada en la fuente** (MercadoLíder, +10,000 vendidos, 4.8★ 6,245 opiniones). El gancho es el estuche con pantalla táctil (controlar funciones sin sacar el celular), BT 5.4, ANC, micrófono para llamadas, IPX4. El TWS más barato de la ronda con tienda oficial confirmada. ⚠️ Batería corta: **4.5 h por carga** (el total con estuche no se publica en la fuente) — anotarlo en la nota, no esconderlo.
+- **Cupón:** $397 < $500 → ninguno.
+- **Verificación pendiente:** vendedor oficial AIWA (confirmado por merca20, re-confirmar en ficha) + MLA exacto + vigencia (pista de hace 23 días) + autonomía total con estuche.
+
+### Audio — torre de sonido
+
+#### H11. Samsung Torre de Sonido MX-ST40F (160W, batería, bidireccional) — $4,799 MXN
+- **Precio pista:** **$4,799 MXN** (de $10,000, **−52%**), MSI.
+- **Fuente:** Debate, **26 nov 2026** (artículo "Samsung tira la casa por la ventana en el Black Friday"). https://www.debate.com.mx/samsung-tira-la-casa-por-la-ventana-en-el-black-friday-con-sus-descuentos-en-mercado-libre-t202611260031.html
+- **Tienda oficial Samsung en ML** (el artículo es de ofertas de la tienda oficial). Torre vertical 160W con batería recargable (se mueve por la casa), sonido bidireccional, para reuniones. La bocina más potente del catálogo potencial: por encima de la Boom Go 3i cargada (15W, $949) y de la Aiwa AWS10BT cargada ($856.35) — otro tier, para fiestas en casa, no portátil de bolsillo. Ticket alto ($4,799) pero −52% real contra lista de la propia Samsung.
+- **Cupón:** $4,799 ≥ $2,500 → **$313 off → $4,486 efectivo**.
+- **Verificación pendiente:** vendedor oficial Samsung + MLA exacto + vigencia (pista de hace 6 días, fresca) + envío Full + peso/dimensiones (no es portátil de mochila).
+
+### Fitness — cardio
+
+#### H12. ENDORFIT MAX Caminadora Eléctrica Plegable (2 HP, 14 km/h) — $3,849 MXN
+- **Precio pista:** **$3,849 MXN** (de $11,459, **−66%**).
+- **Fuente:** JoDi Promos, **verificado hace 2 días** (30 nov–1 dic 2026). https://jodipromos.com/mx/jodi_producto/caminadora-electrica-endorfit-max-plegable-de-2-hp-y-14-km-h/
+- Caminadora plegable 2 HP, velocidad máxima 14 km/h (se puede correr, no solo caminar), control remoto. Misma marca que el walking pad cargado (Bluelander/ENDORFIT, $2,599): el escalón superior — la caminadora de verdad frente al walking pad. ⚠️ El "antes" $11,459 parece inflado (el −66% es contra ancla); el dato que vale es el $3,849 verificado por JoDi hace 2 días y que 14 km/h a ese precio es competitivo frente a Centurfit 2.75HP ($3,199–3,599, S2).
+- **Cupón:** $3,849 ≥ $2,500 → **$313 off → $3,536 efectivo**.
+- **Verificación pendiente:** vendedor oficial ENDORFIT/Bluelander + MLA exacto + envío + confirmar 14 km/h y plegable + peso máximo soportado.
+
+## Segunda línea — Mercado Libre (2)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| S1 | JBL PartyBox Encore Essential 2 (bocina 100W, 15 h, karaoke) | **$4,899 MXN** (−12%), envío gratis | mibolsillo, **24 oct 2026** | 100W con 15 h de batería para karaoke en casa. Solo −12% y precio de hace 39 días; ticket alto. Solo si baja de $4,000 (la Encore 2 Plus a $6,299 está descartada por lo mismo) |
+| S2 | Centurfit Caminadora Eléctrica 2.75 HP Plegable (14 km/h, BT, app) | **$3,199–3,599 MXN** | buscapromos, ML diciembre 2026 (sin fecha exacta) | 2.75 HP, 14 km/h, Bluetooth + app, 3 niveles de inclinación. Modelo exacto sin confirmar en la fuente (hay dos registros: $3,199 y $3,599). Solo si la ENDORFIT MAX (H12) cae o sube; verificar modelo en vivo antes de promover |
+
+## Candidatos principales — AliExpress (4)
+
+### Wearables — familia HAYLOU (los huecos que dejó la ronda 7)
+
+> La ronda 7 minó la lista ChapatuPromo "Mínimo de mínimos en smartwatches" del 1 dic (G8–G12 + S1 Faro). La lista del 30 nov trae dos modelos más que la 7 no listó: el Watch 3 y el Solar Lite 2. Fuente: https://chapatupromo.com/minimo-de-minimos-en-smartwatches-lunes-30-noviembre-2026/ — todos en mínimo histórico según el seguimiento de ChapatuPromo.
+
+#### G1. HAYLOU Watch 3 (AMOLED 1.85", llamadas BT, salud 24 h) — $28.41 USD ≈ $559 MXN *convertido*
+- **Precio pista:** **$28.41 USD ≈ $559 MXN** (de $57.98, **−51%**).
+- **Fuente:** ChapatuPromo, lista smartwatches, **30 nov 2026** (mínimo histórico). Misma URL que el bloque.
+- AMOLED 1.85" (la pantalla más grande de los HAYLOU baratos junto al Velo 1.96"), llamadas Bluetooth, monitoreo de salud 24 h. Por el mismo precio que el Solar Lite 2 (G2, $559) con pantalla más grande (1.85" vs 1.43"): el par barato de HAYLOU, como pide la regla de variantes — uno grande (Watch 3) y uno compacto (Solar Lite 2).
+- **Cupón:** ninguno en la fuente; MXBF1 ($50 en $250) hasta el 3 dic → ~$509 efectivo.
+- **Verificación pendiente:** Haylou Official Store + reseñas/volumen + envío + Tax en checkout.
+
+#### G2. HAYLOU Solar Lite 2 (AMOLED 1.43", salud 24 h) — $28.41 USD ≈ $559 MXN *convertido* · ficha viva MX$484.31
+- **Precio pista:** **$28.41 USD ≈ $559 MXN** (de $57.98, −51%); **la tarea de verificación de la ronda 7 ya vio la ficha viva: MX$484.31, lista MX$1,282.13, 4.9★ 876 reseñas, Haylou Flagship Store** (item **1005010470633671**).
+- **Fuente:** ChapatuPromo, lista smartwatches, **30 nov 2026** (mínimo histórico). Misma URL que el bloque + dato de ficha de la verificación ronda 7 (1 dic 2026).
+- **El candidato AE con más datos de todos:** la ficha ya existe y está verificada de ayer (precio, tienda, reseñas). AMOLED 1.43", salud 24 h. El compacto del par con el Watch 3 (G1). La ronda 7 lo consideró como sustituto del Solar Neo 2 rechazado y decidió no sustituir (modelo distinto); aquí entra por derecho propio, con su propia pista y su propia ficha.
+- **Cupón:** ninguno en la fuente; MXBF1 hasta el 3 dic.
+- **Verificación pendiente:** re-confirmar la ficha viva (precio MX$484.31, item 1005010470633671) + envío a México + Tax en checkout (la ficha de ayer no anotó Tax — verificarlo esta vez).
+
+### PC / mouse
+
+#### G3. UGREEN Vertical Mouse (inalámbrico BT 5.0 + 2.4G, ergonómico, 4000DPI, 6 botones silencio) — $17.34–18.76 USD ≈ $341–369 MXN *convertido*
+- **Precio pista:** **$17.34–18.76 USD ≈ $341–369 MXN** (de $29.78–30.59, **−37%/−43%**; dos registros de la misma lista).
+- **Fuente:** ChapatuPromo, lista PC-components, **30 nov 2026** (mínimo histórico). https://chapatupromo.com/minimo-de-minimos-en-pc-components-lunes-30-noviembre-2026/
+- Mouse vertical ergonómico (previene dolor de muñeca en jornadas largas), BT 5.0 + 2.4G, 4000DPI, 6 botones silenciosos. El accesorio de escritorio más útil de la ronda para quien trabaja en PC todo el día — el público de Cassiel (él mismo trabaja en PC). Por debajo del Logitech MK250 cargado ($459, combo teclado+mouse) como mouse solo.
+- **Cupón:** ninguno en la fuente; MXBF1 ($50 en $250) hasta el 3 dic → ~$291–319 efectivo.
+- **Verificación pendiente:** Ugreen Official Store + confirmar que los dos precios son variantes del mismo modelo (no dos modelos distintos) + envío + Tax en checkout.
+
+#### G4. UGREEN 13-in-1 USB-C HUB Triple Monitor (4K, 2xHDMI + 1xDP) — $31.26 USD ≈ $615 MXN *convertido*
+- **Precio pista:** **$31.26 USD ≈ $615 MXN** (de $57.89, **−46%**).
+- **Fuente:** ChapatuPromo, lista PC-components, **30 nov 2026** (mínimo histórico). Misma URL que G3.
+- Hub 13-en-1 con triple monitor (2xHDMI + 1xDP, 4K): el hub más completo de UGREEN en la ronda por ~$615 — por encima del Uno 6-en-1 (reserva ronda 7, ~$437) con 7 puertos más y triple pantalla. Para quien trabaja con 2–3 monitores (oficina en casa / setup).
+- **Cupón:** ninguno en la fuente; MXBF1 hasta el 3 dic → ~$565 efectivo.
+- **Verificación pendiente:** Ugreen Official Store + puertos exactos (la ficha mezcla variantes) + envío + Tax en checkout + confirmar que no es el mismo que el DisplayLink 9-in-1 (ese es otro modelo, $128.87, descartado por ticket).
+
+## Segunda línea — AliExpress (9)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Amazfit Active (AMOLED, GPS, salud) | **€69.66 ≈ $1,441 MXN** *convertido* (de €102.24, −32%) | AliExpress | FRIKIdelTO, ofertas **2 dic 2026** (canal ES) | Marca conocida (Zepp/Amazfit), AMOLED + GPS. Precio en EUR para España — convertir y verificar en ficha MX. Solo si el vivo MX queda ≤$1,500 |
+| S2 | OnePlus Nord Buds 4 Pro (TWS) | **€32.64 ≈ $676 MXN** *convertido* | AliExpress | nolodejesescapar, Black Friday AE (ES) | TWS de OnePlus por ~$676. Precio EUR ES, sin % ni reseñas en la fuente. Solo si el vivo MX confirma tienda oficial OnePlus |
+| S3 | Garmin Forerunner 165 (reloj running, GPS, AMOLED) | **€110 ≈ $2,276 MXN** *convertido* | AliExpress | nolodejesescapar, Black Friday AE (ES) | Garmin de entrada para correr. Ticket alto + precio EUR ES. Solo si baja de $2,000 en ficha MX |
+| S4 | Magcubic L018 Proyector (650ANSI, 1080P nativo, Android 14, WiFi6, BT5.4) | **€59.91 ≈ $1,240 MXN** *convertido* (de €93.85, −36%) | AliExpress | FRIKIdelTO, ofertas **2 dic 2026** (canal ES) | Tercer proyector Magcubic potencial (HY320PRO $1,390.96 y HY300 Pro $712.09 ya cargados): 650ANSI + Android 14. Precio EUR ES — verificar en ficha MX antes de promover |
+| S5 | GDLYL HD65 TWS (BT 5.4, pantalla LED en estuche, ANC) | **€19.13 ≈ $396 MXN** *convertido* (de €24.24 máx 35 días; mínimo €18.83) | AliExpress | InstaShop, actualizado **2 dic 2026** (hoy) | **96.2% positivas, 916 reseñas, 2k+ vendidos**; bajó 9% esta semana; "de los más bajos" en 35 días. Marca genérica (GDLYL Global Store) sin reconocimiento — por eso segunda línea, no principal |
+| S6 | Xiaomi Smart Home Hub 2 (Dual Wi-Fi, RJ45) | **$61.71 USD ≈ $1,213 MXN** *convertido* (de $85.71, −28%) | AliExpress | ChapatuPromo, lista smartwatches, **30 nov 2026** (mínimo histórico) | Hub Zigbee/BLE/WiFi para el ecosistema Xiaomi (Tapo no; Xiaomi). Nicho: solo sirve si ya tienes dispositivos Xiaomi. Solo si hay demanda de hub |
+| S7 | UGREEN Mouse Wireless BT 5.0 (ergonómico, 4000DPI, 6 botones silencio) | **$10.39 USD ≈ $204 MXN** *convertido* (de $18.32, −43%) | AliExpress | ChapatuPromo, lista PC-components, **30 nov 2026** (mínimo histórico) | El mouse UGREEN más barato de la lista. Solo si el vertical (G3) cae; mismo nicho, peor ergonomía |
+| S8 | UGREEN Slim Mouse (inalámbrico, delgado) | **$15.86 USD ≈ $312 MXN** *convertido* | AliExpress | ChapatuPromo, lista PC-components, **30 nov / 1 dic 2026** | Descartado en ronda 7 "fuera por cupo" con nota "re-evaluar si la ronda 8 necesita relleno" — aquí está el relleno. Nicho estrecho (mouse slim), sin datos de vendedor en la fuente |
+| S9 | UGREEN Dual HDMI USB-C HUB 8K (adaptador 4K HDMI) | **$11.63 USD ≈ $229 MXN** *convertido* (de $21.53, −46%) | AliExpress | ChapatuPromo, lista PC-components, **30 nov 2026** (mínimo histórico) | Adaptador HDMI doble, ticket mínimo. Solo como accesorio de relleno; verificar que no sea variante del G13/reserva ronda 7 |
+
+## Actualizaciones (no son candidatos nuevos — ya scoutados en rondas 1–7)
+
+| Producto | Pista nueva | Estado anterior |
+|---|---|---|
+| Anker Soundcore Space One | **$1,269 MXN** (de $2,299, −44%) (Debate, **25 nov 2026**) | Ya **cargado en $969.04** (ronda 5). Este listado es $300 MÁS CARO — solo actualización, no mejora nada |
+| Anker Soundcore Space Q45 | **$1,899 MXN** (de $3,199, −40%) (Debate, **24 nov 2026**) vs $1,532 (16 nov) vs $1,557 (7/12 nov) | Ya es **H2 (ronda 8)** con el rango $1,532–1,899 — el vivo decide |
+| Amazon Echo Show 5 3ª gen | **$1,289 MXN** (Debate, jun 2026) / **$1,390 MXN** (Debate, sep 2026) | Precios viejos; la pista útil es $1,479–1,499 (oct–nov, H9 ronda 8) |
+| UGREEN Max5c over-ear ANC 43dB | **$36.70 USD ≈ $722 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico; cupón -$3 `8876CU` → ~$663) | Ya es **T3 (ronda 5, segunda línea)**. Mismo precio que en la actualización de la ronda 7 — sigue en segunda línea |
+| 1MORE Q20 TWS | **$13.60 USD ≈ $267 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **S3 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| HAYLOU Watch Faro (pantalla 2.01", llamadas) | **$20.83 USD ≈ $410 MXN** (ChapatuPromo, **1 dic 2026**, mínimo histórico) | Ya es **S1 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| COLMI R09 Smart Ring | **$37.04 USD ≈ $728 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **S6 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| Vention cable USB-C a USB-C 240W (1 m) | **$40 MXN** con monedas (ChapatuPromo/Promodescuentos, **24 nov 2026**) | Ya es **S7 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| DOOGEE BoneBeat Swim (conducción ósea, IP68) | **$50.66 USD ≈ $996 MXN** (ChapatuPromo, **30 nov 2026**, mínimo histórico) | Ya es **S8 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| SoundPEATS Air4 Pro | **$42.87 USD ≈ $843 MXN** (ChapatuPromo, **18 mar 2026**) | Ya es **T7 (ronda 6, segunda línea)** con ese mismo precio viejo de marzo. Sin pista nueva |
+| Aiwa AWS600BT bocina portátil | **$799 MXN** (de $1,666, −52%) (JoDi Promos, hace 4 días) | Ya es **S2 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| Logitech MX Keys Mini | **$1,549 MXN** (JoDi Promos, hace 7 días) | Ya es **S1 (ronda 7, segunda línea)**. Mismo precio — sigue en segunda línea |
+| Xiaomi Redmi Watch 6 Active $764 / Watch 6 Lite $1,066 / Smart Band 10 Pro $1,137 | Debate, 7 nov 2026 | Ya scoutados (M9 / E8 / G2) — actualizaciones de pista, no nuevos |
+| JBL Vibe Beam 2 $669–844 / HAYLOU Watch 4S GPS $746 / realme Buds Air8 $885 / Dreame D15 $3,999 / SoundPEATS Clip1 $685 / UGREEN Uno Hub 6-en-1 $437 / Xiaomi Watch S5 $2,899 / UGREEN 200W GaN $1,371 | Rondas 6–7 | **RESERVAS rondas 6–7 — no se tocan** |
+| Ecovacs Deebot N20e $5,599–5,999 / Mova E20s Pro Plus $5,499 / Dreame L40s AE $14,999 | RadarDeProductos / Xataka, nov 2026 | Ya son **S3 / S4 / S6 (ronda 7, segunda línea)** — solo actualización, no nuevos |
+| Roborock Q7 L5 | $3,499 MXN (RadarDeProductos, 12 nov 2026) | Ya es G5 (ronda 6) — solo actualización de pista (vs $4,499 de la guía) |
+
+## Condicionales — Mercado Libre (categorías pendientes de decisión de Cassiel, 5 nuevos)
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| C1 | Samsung Galaxy Tab A11 128 GB (Helio G99, 4 GB RAM) | **$2,672 MXN** (de $3,599, −25%), envío Full | Debate, **18 nov 2026**. https://www.debate.com.mx/tecnologia/adelanta-la-navidad-con-la-samsung-galaxy-tab-a11-en-25-de-descuento-con-mercado-libre-20261118-0120.html | Tablet de entrada Samsung para Navidad. OJO: la fuente dice "distribuidor autorizado", NO tienda oficial Samsung — verificar vendedor antes de considerar. Categoría tablets (nueva) |
+| C2 | Lenovo Idea Tab 11" (Dimensity 6300, 6 GB RAM, 128 GB, teclado + lápiz incluidos) | **$4,499 MXN** (de $6,999, −35%) | Debate, **18 nov 2026**. https://www.debate.com.mx/tecnologia/tablet-lenovo-ideal-para-navidad-35-de-descuento-en-mercado-libre-incluye-lapiz-20261118-0211.html | Tablet con teclado y lápiz digital incluidos — el paquete completo por $4,499. Categoría tablets (nueva) |
+| C3 | LG Nano 4K 55" Smart TV 55NU855BPSA (2026, NanoCell) | **$5,990 MXN** (de $13,518, −55%), 6 MSI, envío Full | Debate, **16 nov 2026**. https://www.debate.com.mx/tecnologia/mercado-libre-descuento-a-mas-de-mitad-de-precio-en-pantalla-lg-de-55-nano-4k-20261116-0083.html | TV 55" 2026 con −55%. Modelo DISTINTO al LG Nano 50" (C24 ronda 3, $5,890): 5" más por $100 más. Categoría TV (nueva) |
+| C4 | Starlink Standard 4 kit (antena + router Gen 3) | **$5,319 MXN** (de $7,599, −30%), 12 MSI, envío Full | Debate, **13 nov 2026**. https://www.debate.com.mx/tecnologia/internet-satelital-starlink-con-30-de-descuento-consigue-el-kit-en-mercado-libre-20261113-0250.html | Kit satelital DISTINTO al Starlink Mini S6 (S6 ronda 5): este es el Standard 4 (antena grande, router Gen 3). Requiere plan mensual aparte ($950–2,150/mes) — el hardware solo no da internet. Categoría conectividad (nueva) |
+| C5 | Motorola Edge 70 Fusion 256 GB + Moto Buds incluidos (5G, 8 GB RAM) | **$6,882 MXN** (de $10,999, −37%), 12 MSI, envío Full | Debate, **30 nov 2026** (Cyber Monday). https://www.debate.com.mx/tecnologia/por-cyber-monday-el-motorola-edge-70-fusion-esta-en-rebaja-de-37-en-mercado-libre-con-moto-buds-20261130-0126.html | Celular gama media con audífonos Moto Buds incluidos en el paquete. Pista FRESCA (ayer). Categoría celulares (nueva) |
+
+## Condicionales — AliExpress (categorías pendientes de decisión de Cassiel, 5 nuevos)
+
+> No son candidatos principales. Solo si Cassiel abre la categoría. Precios en USD/EUR convertidos, sin verificar en ficha.
+
+| # | Producto | Pista | Fuente + fecha | Nota |
+|---|----------|-------|----------------|------|
+| C1 | POCO X8 Pro 5G (AMOLED 120Hz) | **$379.05 USD ≈ $7,452 MXN** *convertido* (de $584.36, −35%) | ChapatuPromo, lista smartphones, **30 nov 2026** (mínimo histórico). https://chapatupromo.com/minimo-de-minimos-en-smartphones-lunes-30-noviembre-2026/ | Celular POCO de gama media-alta por ~$7,452. Categoría celulares |
+| C2 | DOOGEE Note56 Pro (Android 16, 6150mAh) | **$106.44 USD ≈ $2,093 MXN** *convertido* (de $171.41, −38%) | ChapatuPromo, lista smartphones, **30 nov 2026** (mínimo histórico). Misma URL que C1 | Celular barato de entrada por ~$2,093. Marca DOOGEE de segundo tier. Categoría celulares |
+| C3 | DOOGEE Note 59 5G (8 GB RAM, 128 GB, 6250mAh) | **$169.99 USD ≈ $3,342 MXN** *convertido* (de $242.84, −30%) | ChapatuPromo, lista smartphones, **30 nov 2026** (mínimo histórico). Misma URL que C1 | Celular 5G barato por ~$3,342. Marca DOOGEE de segundo tier. Categoría celulares |
+| C4 | realme P4 Power 5G (batería 10001mAh, carga 80W) | **$539.90 USD ≈ $10,614 MXN** *convertido* (de $1,079.80, −50%) | ChapatuPromo, lista smartphones, **30 nov 2026** (mínimo histórico). Misma URL que C1 | Batería gigante (10,001mAh) + carga 80W. ⚠️ El precio parece alto frente al lanzamiento en India (~$235 USD) — verificar en ficha antes de creerlo. Categoría celulares |
+| C5 | Xiaomi TV F 43 2026 (4K, Dolby Audio, HDR, MEMC) | **€219.32 ≈ $4,538 MXN** *convertido* (de €329, −33%) | FRIKIdelTO, ofertas **2 dic 2026** (canal ES) | TV Xiaomi 43" 4K 2026 por ~$4,538. Precio EUR ES — verificar en ficha MX. Categoría TV (nueva) |
+
+## Descartados en esta ronda — Mercado Libre (7)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Amazon Fire TV Stick 4K Max (2ª gen, WiFi 6E, 16 GB) | $1,099 (Amazon MX, Buen Fin, Debate 12 nov) / $1,299 (Amazon MX, merca20) / $1,199–1,329 (Sanborns/Sears) | **Sin pista en Mercado Libre México**: todos los precios son de Amazon MX (aparcado) o de Sanborns/Sears (no permitidas). El Fire TV Stick 4K Select ya está cargado ($517) |
+| TP-Link Tapo C220 (cámara 2K 4MP, 360°) | $897 MXN (Home Depot) | **Sin pista en Mercado Libre**: el precio es de Home Depot, no ML. La Tapo C200 ya está cargada ($499) |
+| JBL PartyBox Encore 2 Plus (bocina 100W+, karaoke) | $6,299 MXN (mibolsillo, 24 oct 2026) | Ticket alto (>$6,000) + precio de hace 39 días. La Essential 2 ($4,899) queda en segunda línea como techo |
+| Fossibot DT3 tablet uso rudo 5G (32 GB RAM, 256 GB) | $7,173 MXN (mibolsillo) | Ticket alto + marca nicho (tablet rugerizada) + categoría tablets pendiente |
+| Eilik robot interactivo | $3,580 MXN (mibolsillo, 26 oct 2026) | Juguete/robot para niños — fuera del nicho tech/fitness del sitio |
+| Xiaomi Poco F6 512 GB | −11% (mibolsillo, 27 oct 2026) | Solo 11% de descuento + precio de octubre + categoría celulares pendiente |
+| Hot Wheels Chevy C-10 edición Mariachi (coleccionable, 7,000 unidades) | Agotado en minutos (mibolsillo, 2 dic 2026) | Coleccionismo, agotado — fuera de nicho y sin stock |
+
+## Descartados en esta ronda — AliExpress (16)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Netac DDR5 32GB (16GBx2) RAM | $435.99 USD ≈ $8,572 MXN (ChapatuPromo, 30 nov) | Ticket alto + nicho PC builder (RAM suelta, no es el público del sitio) |
+| UGREEN Thunderbolt 4 Dock 13-in-1 | $212.39 USD ≈ $4,176 MXN (ChapatuPromo, 30 nov) | Ticket alto, nicho pro (Thunderbolt 4); ya descartado en ronda 7 por lo mismo |
+| UGREEN DisplayLink Dock 2xDP 2xHDMI | $145.43 USD ≈ $2,860 MXN (ChapatuPromo, 30 nov) | Ticket alto; ya en segunda línea ronda 5 (T6) y actualizado en ronda 7 — no sube a principal |
+| UGREEN Docking Station 9-in-1 DisplayLink | $128.87 USD ≈ $2,534 MXN (ChapatuPromo, 30 nov) | Ticket alto; ya en segunda línea ronda 5 (T5) y actualizado en ronda 7 — no sube a principal |
+| UGREEN webcam 2K HD Mini | $25.68 USD ≈ $505 MXN (ChapatuPromo, 30 nov) | Ya **descartada en ronda 1** (segunda línea) y confirmada en ronda 7. Se mantiene el descarte |
+| Intel Xeon E5 2667 V3 / E5 2670 V3 (CPU servidor) | $21.11 USD ≈ $415 MXN (ChapatuPromo, 30 nov) | Nicho servidor/segunda mano, fuera del público del sitio |
+| ALSEYE D-Ringer ventilador 120mm LED RGB | $11.93 USD ≈ $235 MXN (ChapatuPromo, 30 nov) | Nicho PC builder (ventilador de gabinete suelto) |
+| UGREEN RJ45 Splitter 1 a 2 | $4.01 USD ≈ $79 MXN (ChapatuPromo, 30 nov) | Accesorio micro (ticket <$100 MXN), sin ángulo de contenido |
+| M.2 SSD PCIE Adapter (aluminio, LED) | $3.47 USD ≈ $68 MXN (ChapatuPromo, 30 nov) | Nicho PC builder, ticket micro |
+| Desk Mat minimalista para escritorio | $10.51 USD ≈ $207 MXN (ChapatuPromo, 30 nov) | No es tecnología (alfombrilla de escritorio) |
+| DOOGEE S300 Plus Thermal 5G (rugged, cámara térmica) | $717.99–782.21 USD ≈ $14,116–15,378 MXN (ChapatuPromo, 30 nov) | Ticket extremo + nicho rugged con cámara térmica |
+| DOOGEE V Max Play 5G (rugged, proyector) | $634.88 USD ≈ $12,482 MXN (ChapatuPromo, 30 nov) | Ticket extremo + nicho rugged con proyector |
+| Unihertz Tank 3 Pro 8849 (rugged, proyector 100 lúmenes) | $522.55 USD ≈ $10,273 MXN (ChapatuPromo, 30 nov) | Ticket extremo + nicho rugged con proyector |
+| HIFIMAN HE1000se / HE-R10 (planar magnético) | $1,629.52 / $1,516.30 USD ≈ $32,036 / $29,810 MXN (ChapatuPromo, 30 nov) | Ticket extremo, nicho audiófilo; ya descartados en ronda 7 |
+| DOOGEE ANYWISE W1 PRO smartwatch (GPS dual, 5ATM) | $87.94 USD ≈ $1,729 MXN (ChapatuPromo, 30 nov) | Ya descartado en ronda 7: marca de segundo tier, sin datos de vendedor/reseñas en la fuente |
+| Amazfit Cheetah 2 Pro smartwatch | $461.52 USD ≈ $9,073 MXN (ChapatuPromo, 30 nov) | Ya descartado en ronda 7: ticket alto para un smartwatch |
+
+## Dudas — Mercado Libre (no se pudo verificar por fuente; no van a candidatos)
+
+| Producto | Pista | Duda |
+|----------|-------|------|
+| Aiwa smartwatch AiwaWatch AWSAM05BB | −26% (JoDi Promos, relacionado del Skullcandy, 2 dic) | Precio no visible en el extracto; modelo Aiwa de reloj (nueva marca de wearable para el sitio). Buscar su ficha JoDi antes de la ronda 9 |
+| RadarDeProductos 12/12 smartwatch — 3 modelos sin nombre | $549 (7 días batería, 2.6) / $585 (18 días, 3.6) / $779 (18 días, 4.3, mínimo $640) — registro 30 nov 2026 | La página del 12/12 no nombra los modelos en el texto (van en gráficas). El de $2,271 es el Huawei Watch Fit 5 (ya cargado). Revisar la página cerca del 12 dic para identificar los otros 3 |
+| Samsung Galaxy Buds3 FE | $2,457.73 (Expansión, 27 nov) | Tienda ML no confirmada; en Coppel $1,599 (no permitido). Duda de la ronda 4, se mantiene |
+| Sony WH-CH730N / JBL Endurance Race 2 / JBL Live Beam 4 / Huawei FreeBuds Neo / Moto Buds Bass | Expansión, 27 nov 2026 | Tienda no especificada (mezcla Coppel, Walmart, Amazon, ML). Dudas de la ronda 4, se mantienen |
+| Centurfit Caminadora 2.75 HP — modelo exacto | $3,199 / $3,599 (buscapromos, ML dic 2026) | Dos registros sin modelo exacto confirmado; pasa a segunda línea (S2) con la condición de verificar modelo en vivo |
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **Anker Soundcore Life Q30 — $899 MXN ($836 con cupón $63) (Mercado Libre).** ANC híbrida, Hi-Res, 40 h, −43%. La diadema ANC de entrada de Soundcore con la pista más sólida de la familia. Fuente: Debate 25 nov 2026 https://www.debate.com.mx/9-audifonos-soundcore-con-hasta-56-de-descuento-en-mercado-libre-t202611250077.html — verificar: vendedor oficial Soundcore/Anker + vigencia (pista de hace 7 días).
+2. **HAYLOU Solar Lite 2 — MX$484.31 en ficha viva (item 1005010470633671) (AliExpress).** AMOLED 1.43", 4.9★ 876 reseñas, Haylou Flagship Store. El único candidato AE con ficha ya vista ayer. Fuente: ChapatuPromo, lista smartwatches 30 nov 2026 https://chapatupromo.com/minimo-de-minimos-en-smartwatches-lunes-30-noviembre-2026/ — verificar: re-confirmar la ficha + envío + Tax en checkout.
+3. **Amazon Echo Show 5 3ª gen — $1,479–1,499 MXN ($1,329–1,349 con cupón $150) (Mercado Libre).** Alexa con pantalla 5.5", MÁS VENDIDO #3 en asistentes, 4.7★ 27,540 opiniones, +50,000 vendidos. Fuente: mibolsillo 13 nov 2026 https://www.mibolsillo.com/tecnologia/amazon-echo-show-5-con-acceso-anticipado-a-alexa-cae-32-en-el-buen-fin-queda-en-1499-20261113-0027.html — verificar: vendedor (Todostore tienda oficial) + vigencia (pista de hace 19 días).
+4. **AIWA AWTWSGPROB — $397 MXN (Mercado Libre).** TWS con estuche de pantalla táctil, BT 5.4, ANC, IPX4, tienda oficial AIWA confirmada en la fuente, 4.8★ 6,245 opiniones, +10,000 vendidos, −60%. Fuente: merca20 9 nov 2026 https://www.merca20.com/aiwa-remata-audifonos-inalambricos-con-pantalla-touch-en-el-estuche-cuestan-397-pesos-tienen-microfono-integrado-y-su-bateria-dura-horas/?utm_source=rss&utm_medium=rss&utm_campaign=aiwa-remata-audifonos-inalambricos-con-pantalla-touch-en-el-estuche-cuestan-397-pesos-tienen-microfono-integrado-y-su-bateria-dura-horas — verificar: vendedor oficial AIWA + vigencia (pista de hace 23 días) + autonomía total con estuche (la fuente solo da 4.5 h por carga).
+5. **HAYLOU Watch 3 — $28.41 USD ≈ $559 MXN (AliExpress).** AMOLED 1.85" + llamadas BT, mínimo histórico, el par barato del Solar Lite 2 con pantalla más grande. Fuente: ChapatuPromo, lista smartwatches 30 nov 2026 (misma URL que el #2) — verificar: Haylou Official Store + reseñas/volumen + envío + Tax.
+6. **Anker Soundcore Space Q45 — $1,557 MXN ($1,407 con cupón $150) (Mercado Libre).** ANC adaptativa, LDAC, 65 h, −51%. Fuente: Debate 7/12 nov 2026 https://www.debate.com.mx/tecnologia/5-audifonos-anker-soundcore-en-oferta-en-mercado-libre-hasta-56-de-descuento-20261107-0140.html — verificar: vendedor oficial + cuál de los tres precios sigue vivo ($1,532 / $1,557 / $1,899).
+7. **Samsung Torre de Sonido MX-ST40F — $4,799 MXN ($4,486 con cupón $313) (Mercado Libre).** 160W con batería, −52%, tienda oficial Samsung, pista fresca (26 nov). Fuente: Debate 26 nov 2026 https://www.debate.com.mx/samsung-tira-la-casa-por-la-ventana-en-el-black-friday-con-sus-descuentos-en-mercado-libre-t202611260031.html — verificar: vendedor oficial Samsung + envío Full.
+8. **UGREEN Vertical Mouse — $17.34–18.76 USD ≈ $341–369 MXN (AliExpress).** Ergonómico BT 5.0 + 2.4G, 4000DPI, mínimo histórico. Fuente: ChapatuPromo, lista PC-components 30 nov 2026 https://chapatupromo.com/minimo-de-minimos-en-pc-components-lunes-30-noviembre-2026/ — verificar: Ugreen Official Store + si los dos precios son variantes del mismo modelo + envío + Tax.
+
+**Reservas si alguno cae:** Soundcore Q20i $599 ($536 con cupón $63; ML), Q11i $426 (ML, 60 h, la diadema más barata), P30i $519 → $493.05 con cupón (ML), P31i $599.01 (ML, traducción en tiempo real), C50i $649.01 (ML, open-ear FlexiClip, −56%), Space One Pro $1,999 (ML, LDAC + multipunto), ENDORFIT MAX $3,849 (ML, caminadora 14 km/h, JoDi verificado hace 2 días), UGREEN 13-in-1 Hub Triple Monitor $31.26 USD ≈ $615 MXN (AE), JBL Vibe Beam 2 $669–844 (reserva ronda 7, ML), HAYLOU Watch 4S GPS $746 (reserva ronda 7, AE), realme Buds Air8 $885 (reserva ronda 7, AE), Dreame D15 $3,999 (reserva ronda 7, ML), SoundPEATS Clip1 $685 (reserva ronda 7, AE), UGREEN Uno Hub 6-en-1 $437 (reserva ronda 7, AE), Xiaomi Watch S5 $2,899 (reserva ronda 7, ML), UGREEN 200W GaN $1,371 (reserva ronda 7, AE).
+
+## Qué falta verificar en vivo — Ronda 8 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. Varias observaciones son de hace 7–25 días (Buen Fin/Black Friday); Cyber Monday de ML fue el 30 nov y Cyber Monday de AE termina **mañana 3 dic 19:59 CT**; los códigos MXBF1–8 vencen ese día; los cupones de vendedor AE DILIMH3/DILIMCLIP6/SHAVIM127/8876CU son de noviembre y pueden estar muertos. Los más frescos (Debate Samsung 26 nov y Motorola 30 nov; JoDi ENDORFIT MAX verificado hace 2 días; InstaShop GDLYL actualizado 2 dic; FRIKIdelTO 2 dic) son los más seguros. **Verificar la ronda 8 HOY (2 dic) o mañana temprano: el 3 dic a las 19:59 CT mueren los cupones MXBF y muchos precios Cyber Monday.**
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: Soundcore/Anker — Debate NO lo dice en el artículo, es el riesgo principal de los 8 Soundcore —, Todostore/AIWA/Samsung/ENDORFIT; AE: Haylou y UGREEN por confirmar). Los agregadores casi nunca lo dicen. **H1–H8 (toda la familia Soundcore) y H11 (torre Samsung) dependen de esto en ML; G1–G4 dependen de esto en AE.**
+3. **Tax en checkout (lección ronda 6, solo AE):** anotar si el artículo es Choice / enviado por AliExpress y publicar el rango ficha → total de checkout verificado. Ninguna fuente de esta ronda lo indica.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos, salvo el Solar Lite 2: 1005010470633671).
+5. **Variantes por producto (regla 1.2c):** H1 vs H3 (Q30 vs Q20i, misma ANC híbrida, $300 de diferencia); H5 vs H6 (P30i vs P31i, traducción + espacial + IP55 por $80); H2 vs H8 (Q45 vs Space One Pro, ANC 4 niveles + multipunto por $442); H7 vs Clip1/PearlClip Pro (C50i vs SoundPEATS clip, mismo nicho open-ear); G1 vs G2 (Watch 3 vs Solar Lite 2, pantalla 1.85" vs 1.43" al mismo precio); G3 vs S7/S8 (vertical vs BT normal vs slim, tres mouses UGREEN); H9 vs Echo Dot 5/Pop cargados (Show 5 con pantalla vs bocinas sin pantalla); H12 vs S2 (ENDORFIT MAX vs Centurfit 2.75HP, misma velocidad 14 km/h); H11 vs Boom Go 3i/AWS10BT cargadas (torre 160W vs bocinas portátiles); H10 vs MeloBuds Pro/QCY (TWS barato ML vs AE).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo H4: Debate menciona cupón adicional sin detallar; ojo H5: dos cupones en juego, solo uno aplica; ojo G2: la ficha de ayer no anotó envío ni Tax).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** H10 (9 nov), H2-$1,532/$1,557 (7/12/16 nov), H9-$1,489 (2 oct) y $1,499 (13 nov), H11 (26 nov, fresco), H12 (JoDi hace 2 días, fresco), G1/G2/G3/G4 (30 nov, frescos), S1 (24 oct), S2 (sin fecha). Y ojo con las discrepancias: Q45 $1,532 vs $1,557 vs $1,899; Echo Show 5 $1,289 vs $1,390 vs $1,479 vs $1,499; Centurfit $3,199 vs $3,599; UGREEN vertical $17.34 vs $18.76; realme P4 Power $539.90 USD (parece alto vs lanzamiento India ~$235 USD — verificar en ficha).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abren las categorías celulares y laptops? (C5 Motorola Edge 70 Fusion ML + C1–C4 AE, se suman a D23–D26, S13–S14, C1–C4 rondas 4–7 y al IdeaPad Slim 3 C1 ronda 7); (b) ¿entra la TV como categoría? (C3 LG Nano 55" ML + C5 Xiaomi TV F 43 AE, se suman a S18 ronda 4, C5–C6 ronda 6 y C2 Honor Pad); (c) ¿entra conectividad (Starlink Standard 4 C4 ML, distinto al Mini S6 ronda 5) como categoría?; (d) ¿se abre "hogar" (plancha Oster S7 ronda 7) o se amplía "robot aspirador" con Mova/Ecovacs (ronda 7)?; (e) ¿entra la categoría localizadores? (G14 ronda 7 + SmartTag2 ML ronda 6); (f) ¿entra el anillo inteligente (S6 COLMI R09 AE, ronda 7) como categoría nueva?; (g) ¿entra tablets? (C1 Tab A11 + C2 Idea Tab ML, se suman a C2 Honor Pad X9Q AE ronda 7).
+10. **Total acumulado:** 299 (rondas 1–7) + 27 (ronda 8: 12 ML + 2 ML segunda línea + 4 AE + 9 AE segunda línea) = **326 candidatos scoutados**; descartados acumulados: 191 + 23 (ronda 8: 7 ML + 16 AE) = **214**. Además 10 condicionales nuevos en esta ronda (5 ML + 5 AE), no contados como candidatos — misma convención que las rondas 6–7.
+
+# Ronda 9 — 2 dic 2026
+
+## Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–8, `data/products.json` (70 productos) y las reservas de las rondas 7–8 (no tocadas: JBL Vibe Beam 2, HAYLOU Watch 4S GPS, realme Buds Air8, Dreame D15, SoundPEATS Clip1, UGREEN Uno Hub 6-en-1, Xiaomi Watch S5, UGREEN 200W GaN, Soundcore Q20i, Q11i, P30i, P31i, C50i, Space One Pro, ENDORFIT MAX, UGREEN 13-in-1 Hub).
+- Fuentes ML: lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026), merca20 (caminadora 14 oct 2026), Milenio (Calendario de Adviento ML, 1 dic 2026), Promodescuentos (Birdman Creatina, 2 dic 2026), RadarDeProductos (páginas 12/12, registro 30 nov 2026). Búsquedas 02:30–02:50 CST.
+- Fuentes AE: FRIKIdelTO (ofertas 2 dic 2026, canal ES), nolodejesescapar (Black Friday AE, 2 dic 2026, ES), InstaShop (fichas con vendedor + historial, actualizado 1–2 dic 2026). Búsquedas 02:30–02:50 CST.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD/EUR se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ URGENTE — AliExpress Cyber Monday termina HOY 3 dic 19:59 CT.** Los códigos MXBF1–8 vencen hoy 19:59 CT. Los precios AE de esta ronda que dependan de cupones/monedas pueden morir esta noche. Los cupones ML del 1 dic (umbrales $63 en $500, $150 en $1,200, $313 en $2,500, $600 en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+) siguen vigentes en su mayoría hasta el 31 dic; el Cyber Monday de ML fue el 30 nov, así que varias pistas ML pueden estar ya muertas o a punto de morir.
+- **⚠️ Lección ronda 6 — el precio de ficha NO incluye impuestos en muchos artículos AE** (Choice/enviados por AliExpress y algunos desde México): el checkout suma una línea de Tax (≈33.5% del subtotal con descuento, verificado en CHU II, KZ, Solar Lite 2, Watch 3). **Ninguna fuente de esta ronda indica si el artículo es Choice o enviado por AliExpress**; el verificador debe anotarlo en la ficha y publicar el rango ficha → total de checkout verificado.
+- **⚠️ Item ID de AliExpress:** en **NINGUNO** de los extractos de agregador de esta ronda apareció el item ID numérico. Los enlaces de InstaShop/FRIKIdelTO/nolodejesescapar llevan a la ficha de AliExpress — el verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ ARS/EUR/COP ≠ MXN:** las fuentes AE de esta ronda traen precios en EUR para España (FRIKIdelTO, nolodejesescapar). Los EUR van a principales solo cuando el producto es fuerte y la tienda es oficial de marca; el precio en ficha MX puede diferir del convertido.
+- **⚠️ Ronda 9 es ML-pesada y AE-delgada:** las listas ChapatuPromo del 30 nov ya las minó la ronda 7 (audífonos, smartwatches, PC-components) y la ronda 8 tomó los huecos. Lo nuevo de AE en esta ronda son 4 fichas con precio EUR de España + 1 segunda línea InstaShop. Varios candidatos AE que parecían nuevos ya estaban en segunda línea de rondas 5–7 (Max5c, Watch Faro, Q20, Air4 Pro, AWS600BT, MX Keys Mini, BoneBeat Swim, LP40 Pro, COLMI R09, Vention) — no se re-listan como nuevos; se proponen para promoción en su propia sección. En ML la ronda 9 es fuerte: bocinas JBL/Marshall/Anker/Sony + hogar inteligente (Echo/Nest/Tapo) + robot aspirador Xiaomi, todo Cyber Monday.
+
+## Candidatos principales — Mercado Libre (13)
+
+### Audio — bocinas JBL (Cyber Monday)
+
+#### H1. JBL Charge 6 (bocina portátil, IP68, 28 h) — $4,499 MXN
+- **Precio pista:** $4,499 MXN (de $6,499, −31%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** la bocina portátil JBL más vendida; IP68, 28 h de batería, carga inversa. Tienda oficial JBL por confirmar en ficha (la fuente no la nombra — mismo riesgo que la familia Soundcore de la ronda 8).
+
+#### H2. JBL Flip 7 (bocina portátil, IP68, 16 h) — $3,199 MXN
+- **Precio pista:** $3,199 MXN (de $4,299, −26%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** la Flip es la bocina portátil más vendida del mundo; el par barato de la Charge 6. Verificar tienda oficial JBL en ficha.
+
+#### H3. JBL Go 4 (bocina ultraportátil, IP67) — $1,299 MXN
+- **Precio pista:** $1,299 MXN (de $1,699, −24%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** la bocina JBL más barata del catálogo; entrada de gama con marca fuerte. Verificar tienda oficial JBL en ficha.
+
+#### H4. JBL Live Beam 3 (TWS, ANC, estuche con pantalla) — $2,999 MXN
+- **Precio pista:** $2,999 MXN (de $4,799, −38%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** TWS premium JBL con estuche de pantalla táctil (mismo concepto que el AIWA AWTWSGPROB de la ronda 8, pero marca JBL). **NO duplica** al Live Beam 4 (duda ronda 4/8, $2,229, tienda sin especificar): el Beam 3 es modelo distinto y más barato aquí. Verificar tienda oficial JBL en ficha.
+
+### Audio — bocina Anker
+
+#### H5. Anker Soundcore Select 4 Go (bocina portátil, IP67, 20 h) — $699 MXN
+- **Precio pista:** $699 MXN (de $1,199, −42%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** el mayor descuento de la ronda (−42%) en la bocina más barata; Anker Official Store por confirmar en ficha. Complementa al Boom Go 3i ya cargado ($949, más grande).
+
+### Audio — Marshall
+
+#### H6. Marshall Emberton III (bocina portátil, IP67, 32 h) — $3,999 MXN
+- **Precio pista:** $3,999 MXN (de $4,999, −20%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** marca premium con descuento real; abre Marshall en el sitio (ningún Marshall cargado). Verificar tienda oficial en ficha.
+
+#### H7. Marshall Willen II (bocina ultraportátil, IP67, 17 h) — $2,499 MXN
+- **Precio pista:** $2,499 MXN (de $3,799, −34%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** la Marshall más barata; par chico del Emberton III. Verificar tienda oficial en ficha.
+
+### Audio — Sony
+
+#### H8. Sony WH-CH520 (diadema BT, 50 h) — $999 MXN
+- **Precio pista:** $999 MXN (de $1,599, −38%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** la diadema Sony más barata; 50 h de batería, marca fuerte a precio de entrada. Verificar tienda oficial Sony en ficha.
+
+#### H9. Sony LinkBuds S (TWS, ANC, Hi-Res) — $1,999 MXN
+- **Precio pista:** $1,999 MXN (de $3,199, −38%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** TWS Sony con ANC e Hi-Res a precio medio; el par Sony del MeloBuds Pro/AWTWSGPROB. Verificar tienda oficial Sony en ficha.
+
+### Hogar inteligente — robot aspirador
+
+#### H10. Xiaomi Robot Vacuum X20 Pro (aspira y trapea, estación) — $4,999 MXN
+- **Precio pista:** $4,999 MXN (de $8,499, −41%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** robot con estación a menos de la mitad de su lista; Xiaomi Official Store por confirmar. **Categoría pendiente** (robot aspirador) — candidato fuerte para abrirla; el E5 ya cargado ($1,899 aprox.) es el modelo de entrada, este es el de estación. Verificar vendedor oficial Xiaomi + envío Full.
+
+### Hogar inteligente — asistentes y cámaras
+
+#### H11. Amazon Echo Show 8 3ª gen (Alexa con pantalla 8\", videollamadas) — $1,599 MXN
+- **Precio pista:** $1,599 MXN (de $2,499, −36%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** Alexa con pantalla al precio de una bocina sin pantalla; Amazon Official Store por confirmar. **NO duplica** al Echo Show 5 3ª gen (H9 ronda 8, $1,479–1,499): pantalla más grande (8\" vs 5.5\") por ~$100 más. Verificar vendedor oficial + vigencia (la pista del Show 5 era de hace 19 días).
+
+#### H12. TP-Link Tapo C210 (cámara Wi-Fi 360°, 3MP, visión nocturna) — $599 MXN
+- **Precio pista:** $599 MXN (de $999, −40%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** **REVIVE de descartado:** la C210 fue descartada en la ronda 7 por falta de pista en ML México (solo precios EUR de España y de Sears/Digitalife). Ahora hay pista ML con −40% y tienda oficial TP-Link por confirmar. Par de la C200 ya cargada (fija, 1080p): esta gira 360° y es 3MP. Verificar vendedor oficial TP-Link en ficha.
+
+#### H13. Google Nest Hub 2ª gen (asistente con pantalla 7\", control de sueño) — $1,199 MXN
+- **Precio pista:** $1,199 MXN (de $1,799, −33%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026).
+- **Por qué podría pasar:** el Hub de Google a precio de Echo Dot; abre Google Nest en el sitio (ningún Nest cargado). Verificar tienda oficial Google en ficha.
+
+## Segunda línea — Mercado Libre (20)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | TCL RayNeo Air 4 Pro (gafas AR, 1200 nits, 120Hz) | $9,490 MXN (de $12,999, −27%, 2 cupones) | TCL Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Gafas AR: nicho; ticket alto. El XREAL cargado ($4,870) es más barato. Solo si se abre AR premium |
+| S2 | JBL Boombox 3 (bocina portátil, 24 h, IP67) | $9,999 MXN (de $13,999, −29%) | JBL Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | La bocina grande de JBL; ticket alto. Solo si hay demanda de bocina grande |
+| S3 | Marshall Stockwell II (bocina portátil, 20 h) | $4,999 MXN (de $7,499, −33%) | Tienda oficial (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Marshall mediana; el Emberton III (H6) es más barato. Solo si el H6 cae |
+| S4 | Sony DualSense Midnight Black (control PS5) | $1,699 MXN | Sony Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Control original PS5; par del blanco (S5). Solo si se abre accesorios PlayStation |
+| S5 | Sony DualSense (blanco, control PS5) | $1,549 MXN | Sony Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | $150 menos que el Midnight Black; mismo control. Publicar el que gane en vivo |
+| S6 | Sony Pulse Explore (TWS PS5/PS Portal, micrófonos duales) | $3,499 MXN (de $4,999, −30%) | Sony Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | TWS para PlayStation; nicho. Solo si se abre accesorios PlayStation |
+| S7 | Anker Soundcore Sleep A20 (TWS para dormir, sin ANC) | $2,299 MXN (de $3,499, −34%) | Anker Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Nicho sueño; distinto a todos los TWS del sitio. Solo si se abre el nicho |
+| S8 | Anker Soundcore Liberty 5 (TWS, ANC adaptativa, LDAC) | $2,999 MXN (de $4,499, −33%) | Anker Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | TWS Anker premium; el P31i (reserva ronda 8, $599) cubre el nicho barato. Solo si el P31i cae |
+| S9 | Anker Soundcore Flare Mini (bocina portátil, LED, IP67) | $999 MXN (de $1,499, −33%) | Anker Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Bocina Anker con luz LED; entre la Select 4 Go ($699) y la Boom Go 3i ($949). Solo si la Select 4 Go cae |
+| S10 | JBL Tune Flex 2 (TWS, ANC adaptativa, 48 h) | $1,299 MXN (de $1,999, −35%) | JBL Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | TWS JBL de entrada; el Vibe Beam 2 (reserva ronda 7, $669–844) es más barato. Solo si el Vibe Beam 2 cae |
+| S11 | Marshall Major V (diadema BT, 100 h) | $3,499 MXN (de $4,999, −30%) | Tienda oficial (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | 100 h de batería, marca premium; el Q30 (ronda 8, $899) es mucho más barato. Solo si se abre Marshall premium |
+| S12 | JBL Charge 5 WiFi (bocina portátil, Wi-Fi, 20 h) | $3,299 MXN (de $4,499, −27%) | JBL Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | La Charge 5 con Wi-Fi; la Charge 6 (H1, $4,499) es el modelo nuevo. Solo si la H1 cae |
+| S13 | Sony SRS-XB100 (bocina ultraportátil, IP67) | $1,199 MXN (de $1,699, −29%) | Sony Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | La bocina Sony más barata; par Sony de la Go 4 (H3). Solo si la H3 cae |
+| S14 | Xiaomi Robot Vacuum X20 Max (aspira y trapea, estación) | $7,500 MXN (de $12,999, −42%) | Xiaomi Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | El hermano mayor del X20 Pro (H10, $4,999); ticket alto. Solo si el H10 cae o se agota |
+| S15 | Amazon Echo Spot 2024 (despertador inteligente con pantalla) | $999 MXN (de $1,499, −33%) | Amazon Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Despertador Alexa barato; entre el Echo Pop cargado ($517) y el Show 8 (H11). Solo si hay demanda de reloj/despertador |
+| S16 | TP-Link Tapo P110 (enchufe inteligente Wi-Fi, con monitoreo) | $399 MXN (de $699, −43%) | TP-Link Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | El accesorio más barato de la ronda; buen descuento pero ticket muy bajo para post propio. Solo como complemento de la C210 (H12) |
+| S17 | Amazon Echo Hub (panel de control de hogar inteligente 8\") | $2,499 MXN (de $3,499, −29%) | Amazon Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Panel de control; nicho hogar inteligente avanzado. Solo si el Show 8 (H11) funciona |
+| S18 | Google Nest Thermostat (termostato inteligente) | $2,299 MXN (de $3,199, −28%) | Google Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Termostato; nicho hogar inteligente, poco común en México. Solo si se abre Nest |
+| S19 | LG StanbyME 2 (pantalla portátil 27\" con batería, QHD) | $33,999 MXN | LG Official Store (por confirmar) | Lista Cyber Monday ML, 2 dic 2026 | Ticket extremo; categoría TV premium. **Solo si Cassiel abre TV premium** |
+| S20 | PlayStation 5 con 2 juegos | $11,999–12,499 MXN | Tienda oficial (por confirmar) | Lista Cyber Monday ML / Xataka, 27 nov 2026 | Consola de sobremesa; ticket alto. **Solo si Cassiel abre consolas de sobremesa** |
+
+## Candidatos principales — AliExpress (4)
+
+### Audio — diadema Xiaomi
+
+#### G1. REDMI Headphone Neo (diadema BT, ANC adaptable 42dB, Hi-Res, driver 40 mm) — €33.05 ≈ $684 MXN *convertido*
+- **Precio pista:** €33.05 ≈ $684 MXN *convertido* (de €65.99, −50%).
+- **Fuente:** FRIKIdelTO, ofertas 2 dic 2026 (canal ES). https://www.frikidelto.com/comprar/aliexpress
+- **Por qué podría pasar:** diadema ANC de Xiaomi/REDMI a precio de TWS; ANC adaptable 42dB, Hi-Res, driver 40 mm. La fuente dice "Official". **Verificación pendiente:** ficha MX (precio en MXN + Tax en checkout), tienda oficial REDMI/Xiaomi en ficha, reseñas/volumen.
+
+### Wearables — smartwatch Wear OS
+
+#### G2. OnePlus Watch 2 (Wear OS, GPS dual, 100 h) — €57 ≈ $1,180 MXN *convertido*
+- **Precio pista:** €57 ≈ $1,180 MXN *convertido* (lista ~€299, −81% aprox.).
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/
+- **Por qué podría pasar:** smartwatch Wear OS con GPS dual y 100 h de batería a precio de liquidación; OnePlus es marca fuerte. **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial OnePlus en ficha, reseñas/volumen, vigencia (precio EUR de España).
+
+### Hogar — robot aspirador
+
+#### G3. ILIFE A30 Pro (robot aspirador, aspira y trapea) — €80 ≈ $1,656 MXN *convertido*
+- **Precio pista:** €80 ≈ $1,656 MXN *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/
+- **Por qué podría pasar:** robot aspirador barato (el más barato de la ronda en cualquier tienda); ILIFE es marca conocida de robots. **Categoría pendiente** (robot aspirador) — par barato del X20 Pro (H10, ML, $4,999). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial ILIFE en ficha, reseñas/volumen.
+
+### Gaming — control PlayStation
+
+#### G4. Sony DualSense (blanco, control PS5) — €48.95 ≈ $1,013 MXN *convertido*
+- **Precio pista:** €48.95 ≈ $1,013 MXN *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/
+- **Por qué podría pasar:** control original PS5 ~$500 MXN más barato que la pista ML ($1,549, S5). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial Sony en ficha, vigencia (precio EUR de España). OJO: el DualSense en AE tiene riesgo de falsificación — la tienda oficial es decisiva; si no es oficial, descartar en verificación.
+
+## Segunda línea — AliExpress (1)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Lenovo XT53 TWS (BT 5.4, pantalla LED, reducción de ruido) | €22.65 ≈ $469 MXN *convertido* | Por confirmar | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/12648/lenovo-xt53-tws-wireless-bluetooth-v5-4-earbuds-with-led-dig | InstaShop advierte: precio estable 90 días, **no hay descuento real** (el −69% es contra ancla inflada). Solo si el precio MX con monedas/cupones baja de ~$400 |
+
+## Promociones propuestas desde segunda línea (rondas 5–7) — NO son candidatos nuevos, no se cuentan en el total
+
+Estos 7 ya estaban scoutados en segunda línea y siguen vigentes; se proponen para promoción a principales porque la ronda 9 trae pocos AE nuevos. La verificación en vivo decide si suben.
+
+| # | Producto | Pista | Origen | Nota |
+|---|----------|-------|--------|------|
+| P1 | UGREEN Max5c over-ear ANC 43dB (LDAC, 75 h) | $36.70 USD ≈ $722 MXN; cupón 8876CU → ~$663 | T3 ronda 5 (segunda línea); actualización ronda 7 (bajó de €38.50 ≈ $797) | Over-ear ANC barato de UGREEN; verificar tienda oficial + cupón vigente |
+| P2 | HAYLOU Watch Faro (AMOLED 2.01\", llamadas BT) | $20.83 USD ≈ $410 MXN | S1 ronda 7 (segunda línea, mínimo histórico 1 dic) | El smartwatch más barato de la ronda 7; verificar tienda oficial Haylou + si es AMOLED |
+| P3 | 1MORE Q20 TWS (BT, flash-sale) | $13.60 USD ≈ $267 MXN | S3 ronda 7 (segunda línea, mínimo histórico 30 nov) | El TWS más barato con marca real (1MORE, ecosistema Xiaomi); verificar reseñas/volumen en ficha |
+| P4 | SoundPEATS Air4 Pro (ANC, aptX Lossless, BT 5.3) | $42.87 USD ≈ $843 MXN | T7 ronda 6 (segunda línea); precio de marzo 2026, sin pista nueva | Precio viejo (8.5 meses) — re-verificar vigencia antes de considerar |
+| P5 | Aiwa AWS600BT bocina portátil BT waterproof | $799 MXN (de $1,666, −52%) | S2 ronda 7 (segunda línea, JoDi verificado hace 4 días) | Modelo distinto a la AWS10BT cargada; mismo precio de lista. Verificar tienda oficial Aiwa |
+| P6 | Logitech MX Keys Mini (teclado BT retroiluminado, español) | $1,549 MXN | S1 ronda 7 (segunda línea, JoDi verificado hace 7 días) | Variante compacta del MX Keys S (N38 ronda 2, $1,609.30): $60 menos, sin numérico |
+| P7 | DOOGEE BoneBeat Swim (conducción ósea, BT 5.4, IP68) | $50.66 USD ≈ $996 MXN | S8 ronda 7 (segunda línea, mínimo histórico 30 nov) | Conducción ósea para nadar; nicho natación. Solo si se abre el nicho |
+
+## Condicionales nuevos (5 AE — no se cuentan como candidatos, misma convención que rondas 6–8)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| C1 | Redmi Note 17 Pro 5G | €192 ≈ $3,974 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/ | Antes mencionado sin precio (ronda 6, descartados); ahora con pista. Categoría celulares |
+| C2 | Redmi Note 17 Pro Max | €247 ≈ $5,111 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 (misma URL que C1) | Modelo nuevo en el archivo. Categoría celulares |
+| C3 | Xiaomi Redmi Note 14 Pro Plus | €170 ≈ $3,518 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 (misma URL que C1) | Modelo nuevo en el archivo. Categoría celulares |
+| C4 | POCO X8 (8/256, no Pro) | €185 ≈ $3,828 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 (misma URL que C1) | Distinto del POCO X8 Pro (C1 ronda 8, $379.05 USD). Categoría celulares |
+| C5 | Xiaomi Redmi Note 15 Pro Plus 5G | €235 ≈ $4,863 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 (misma URL que C1) | Modelo nuevo en el archivo. Categoría celulares |
+
+## Descartados (12)
+
+| Producto | Pista | Fuente | Motivo |
+|----------|-------|--------|--------|
+| Magcubic HY320 (proyector, ML) | $1,397 MXN | Debate, 30 nov 2026 (Cyber Monday) | El HY320PRO ya cargado ($1,390.96) es mejor modelo y $6 MXN más barato. No tiene sentido publicar el peor al mismo precio |
+| Honey Whale vehículo eléctrico (ML) | $6,250 MXN (de $12,602, −50%) | Milenio, Calendario de Adviento ML, 1 dic 2026 https://www.milenio.com/consejos/mercado-libre-calendario-adviento-2026-como-reclamar-recompensas | Movilidad eléctrica: fuera del nicho (tecnología/fitness/hogar). Ticket alto |
+| Nintendo Switch OLED + Super Mario Bros. Wonder + NSO (ML) | $5,790 MXN (de $8,598.99, −32%) | Búsqueda web, 2 dic 2026 | Precio de **Hot Sale mayo 2026** (6.5 meses): viejo, sin vigencia |
+| Meta Quest 3S 128GB (AE) | €291.31 ≈ $6,028 MXN *convertido* | nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/ | Ticket alto; nicho VR (fuera del nicho principal) |
+| Mini PC Firebat F1P (16/512) (AE) | €335.92 ≈ $6,953 MXN *convertido* | nolodejesescapar, 2 dic 2026 (misma URL) | Marca genérica; ticket alto; mini PC es nicho |
+| Xiaomi G Pro 27Qi 2026 (monitor gaming 27\") (AE) | €193.78 ≈ $4,011 MXN *convertido* | nolodejesescapar, 2 dic 2026 (misma URL) | Monitor gaming: ticket alto, nicho; el sitio no tiene monitores |
+| Ryzen 5 3600 / 5600G / 5700X (AE) | €113–195 ≈ $2,338–4,035 MXN *convertido* | nolodejesescapar, 2 dic 2026 (misma URL) | Nicho PC builder (armado de PC); sin tienda oficial clara en la fuente |
+| AirPods con cancelación de ruido (AE) | €107.59 ≈ $2,227 MXN *convertido* | nolodejesescapar, 2 dic 2026 (misma URL) | Apple en AliExpress: riesgo alto de falsificación; sin tienda oficial Apple en AE |
+| Smart Watch Men con ECG y PPG (ChiBear) (AE) | €16.37 ≈ $339 MXN *convertido* | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/12122/smart-watch-men-with-ecg-and-ppg-bluetooth-calls-waterproof- | Marca genérica (ChiBear, JOOENIOK 3C Smartwatch Store); solo 15 reseñas, 76.9% positivas |
+| Smart Watch 2.01\" HD (CHAONB) (AE) | €6.61 ≈ $137 MXN *convertido* | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/10794/men-s-and-women-s-smart-watch-with-2-01-inch-hd-full-touch-s | Marca genérica (CHAONB, Stone's Store); smartwatch sin marca a precio de juguete |
+| Xiaomi Smart Band 11 Active (AE) | €29.12 ≈ $603 MXN *convertido* | InstaShop, actualizado 1 dic 2026 https://shop.instasite.store/es/product/9230/xiaomi-smart-band-11-active-global-version-1-47-inch-tft-scr | Vendedor **Willvast Store** (no oficial Xiaomi); 59 reseñas. La Band 9 Active ya está cargada |
+| Braun MultiQuick 3 / Braun FS1000 (AE/Amazon ES) | €15.99–~€30 | FRIKIdelTO, 2 dic 2026 https://www.frikidelto.com/comprar/aliexpress | Cuidado personal (batidora de mano / afeitadora): fuera del nicho |
+
+## Actualizaciones (no son candidatos nuevos — ya scoutados en rondas 1–8 o cargados)
+
+| Producto | Pista nueva | Estado |
+|----------|-------------|--------|
+| MOONDROP Space Travel 2 (AE) | €25.07 ≈ $519 MXN (InstaShop, actualizado 2 dic 2026; mínimo 30 días €23.01; 97.3% positivas, 1,907 reseñas, 4k+ vendidos; MOONDROP Official Store) https://shop.instasite.store/es/product/9506/moondrop-space-travel-2-hifi-tws-wireless-earphones-bluetoot | **YA CARGADO** (`moondrop-space-travel-2`). Precio actualizado para la ficha; no es candidato nuevo |
+| AYN Thor Base 8/128 (AE) | €351.44 ≈ $7,273 MXN (nolodejesescapar, 2 dic 2026) | Ya cargado (MX$7,372.90). Precio EUR similar al MX |
+| Nintendo Switch 2 (AE) | €355.40 ≈ $7,355 MXN (nolodejesescapar, 2 dic 2026) | Ya cargado ($10,999 MXN). El precio EUR es de España y no aplica a MX |
+| POCO X8 Pro (AE) | €205 ≈ $4,243 MXN (nolodejesescapar, 2 dic 2026) vs $379.05 USD ≈ $7,452 MXN (ChapatuPromo, ronda 8 C1) | **Discrepancia sin resolver:** dos pistas muy distintas (variante 8/256 vs 12/512, o precio EUR vs USD). Verificar en ficha antes de tocar el condicional |
+| Xiaomi TV F 43 2026 (AE) | €191.65 ≈ $3,967 MXN (FRIKIdelTO, 2 dic 2026) | Ya es C5 (ronda 8, condicional TV). Mismo precio |
+| Amazfit Active (AE) | €69.66 ≈ $1,441 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S1 (ronda 8, segunda línea). Mismo precio |
+| OnePlus Nord Buds 4 Pro (AE) | €32.64 ≈ $675 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S2 (ronda 8, segunda línea). Mismo precio |
+| Garmin Forerunner 165 (AE) | €110 ≈ $2,276 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S3 (ronda 8, segunda línea). Mismo precio |
+| Magcubic L018 (AE) | €59.91 ≈ $1,240 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S4 (ronda 8, segunda línea). Mismo precio |
+| Starlink Mini (ML) | $2,375–2,399 MXN (de $2,999, −20%, envío Full; Debate, 13 nov 2026, Buen Fin) | Ya es condicional (ronda 5, Mini S6). Nueva pista de precio; requiere plan mensual aparte |
+| Birdman Creatina Monohidratada 450 g (90 porciones) (ML) | $363 MXN (Promodescuentos, 2 dic 2026) https://www.promodescuentos.com/ofertas/birdman-creatina-monohidratada-en-polvo-90-porciones-1205583 | Ya es **D8 (ronda 4, TOP 8 #1)**: la misma pista ($363 lado.mx, $359 Facebook 30 nov, $418 Veredicto 2 dic). Sigue vigente; no es candidato nuevo |
+| Aiwa QLED 65\" con Roku TV (ML) | $7,861 MXN (lado.mx / Xataka, 27 nov 2026) | Ya es C5 (ronda 8, condicional TV). Sin cambio |
+| Lenovo LP40 Pro TWS (AE) | €7.91 ≈ $164 MXN (InstaShop, actualizado 1 dic 2026; rango €7.64–10.72 en 66 días) https://shop.instasite.store/es/product/684/lenovo-lp40-pro-tws-wireless-bluetooth-5-4-hifi-stereo-gamin | Ya es G5 (ronda 6) y TOP 8 #8 ronda 6. Bajó de €9.00 ≈ $186 a €7.91 ≈ $164. OJO: InstaShop advierte imitaciones en la línea LP — vendedor oficial decisivo |
+| Caminadora eléctrica plegable Walking Pad 2.5 HP (ML) | $2,599 MXN (de $4,999, −48%), 12 MSI $263.86 (merca20, 14 oct 2026) https://www.merca20.com/mercado-libre-liquida-caminadora-electrica-plegable-con-48-de-descuento-tiene-control-remoto-y-cabe-debajo-de-la-cama/ | **Duda, no candidata:** el artículo no nombra la marca; podría ser la Centurfit 2.75 HP (S2 ronda 8, $3,199/$3,599) o la Bluelander ya cargada. Confirmar marca antes de considerarla |
+| RadarDeProductos 12/12 (ML) | Laptops, celulares, tablets y robot aspirador: **ningún modelo con descuento real comprobado al 30 nov 2026** (todo en precio normal o arriba del normal) https://radardeproductos.com.mx/laptops/12-12 · https://radardeproductos.com.mx/celulares/12-12 · https://radardeproductos.com.mx/tablets/12-12 · https://radardeproductos.com.mx/aspiradoras-robot/12-12 | Vigilar el **sábado 12 dic** (12/12): los precios pueden bajar ese día. Robot aspirador más bajo: $1,899 (precio típico) y $2,689 (subió antes de bajar) — sin marca en el texto |
+| Calendario de Adviento ML | Descuentos diarios solo en app desde el 1 dic 2026 (Honey Whale 1 dic: vehículo eléctrico $6,250; por venir Samsung, Reebok, Mattel, L'Oréal) https://www.milenio.com/consejos/mercado-libre-calendario-adviento-2026-como-reclamar-recompensas | Vigilar cada día de diciembre: puede dar pistas nuevas de electrónica/fitness |
+
+## Reservas rondas 7–8 (sin verificar — se mantienen para la ronda 9)
+
+JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8 $885 (AE), Dreame D15 $3,999 (ML), SoundPEATS Clip1 $685 (AE), UGREEN Uno Hub 6-en-1 $437 (AE), Xiaomi Watch S5 $2,899 (ML), UGREEN 200W GaN $1,371 (AE), Soundcore Q20i $599 (ML), Q11i $426 (ML), P30i $519 (ML), P31i $599.01 (ML), C50i $649.01 (ML), Space One Pro $1,999 (ML), ENDORFIT MAX $3,849 (ML), UGREEN 13-in-1 Hub ~$615 (AE).
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **JBL Charge 6 — $4,499 MXN (de $6,499, −31%) (Mercado Libre).** La bocina portátil JBL más vendida, IP68, 28 h. La pista ML más sólida de la ronda. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial JBL + vigencia (Cyber Monday ML fue el 30 nov).
+2. **Anker Soundcore Select 4 Go — $699 MXN (de $1,199, −42%) (Mercado Libre).** El mayor descuento de la ronda en la bocina más barata; IP67, 20 h. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial Anker + vigencia.
+3. **Xiaomi Robot Vacuum X20 Pro — $4,999 MXN (de $8,499, −41%) (Mercado Libre).** Robot con estación a menos de la mitad de su lista; abre la categoría robot aspirador si Cassiel lo aprueba. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial Xiaomi + envío Full.
+4. **Marshall Emberton III — $3,999 MXN (de $4,999, −20%) (Mercado Libre).** Marca premium con descuento real; abre Marshall en el sitio. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial + vigencia.
+5. **REDMI Headphone Neo — €33.05 ≈ $684 MXN *convertido* (de €65.99, −50%) (AliExpress).** Diadema ANC adaptable 42dB, Hi-Res, driver 40 mm, de Xiaomi/REDMI. Fuente: FRIKIdelTO, 2 dic 2026 https://www.frikidelto.com/comprar/aliexpress — verificar: ficha MX (precio en MXN + Tax en checkout) + tienda oficial REDMI/Xiaomi + reseñas/volumen.
+6. **JBL Flip 7 — $3,199 MXN (de $4,299, −26%) (Mercado Libre).** La bocina portátil más vendida del mundo; par barato de la Charge 6. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial JBL + vigencia.
+7. **OnePlus Watch 2 — €57 ≈ $1,180 MXN *convertido* (lista ~€299) (AliExpress).** Smartwatch Wear OS, GPS dual, 100 h, a precio de liquidación. Fuente: nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/ — verificar: ficha MX (precio en MXN + Tax) + tienda oficial OnePlus + reseñas/volumen.
+8. **Amazon Echo Show 8 3ª gen — $1,599 MXN (de $2,499, −36%) (Mercado Libre).** Alexa con pantalla 8\" al precio de una bocina sin pantalla. Fuente: lista Cyber Monday ML (búsqueda web, 2 dic 2026) — verificar: vendedor oficial Amazon + vigencia.
+
+**Reservas si alguno cae:** HAYLOU Watch Faro $410 (AE, P2 — segunda línea ronda 7), UGREEN Max5c ~$663 con cupón (AE, P1 — segunda línea ronda 5), JBL Live Beam 3 $2,999 (ML, H4), Sony WH-CH520 $999 (ML, H8), más las 16 reservas de las rondas 7–8.
+
+## Qué falta verificar en vivo — Ronda 9 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. Cyber Monday de AE termina **HOY 3 dic 19:59 CT** (códigos MXBF mueren hoy); el Cyber Monday de ML fue el 30 nov y varias pistas pueden estar ya muertas. Los cupones ML del 1 dic siguen en su mayoría hasta el 31 dic. **Verificar la ronda 9 HOY (2 dic) o mañana temprano: los 4 AE dependen del Cyber Monday.**
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: JBL, Anker, Marshall, Xiaomi, Sony, Amazon, TP-Link, Google, TCL, LG — la lista Cyber Monday NO nombra tiendas en lo visto, es el riesgo principal de los 13 H + 20 S; AE: REDMI/Xiaomi, OnePlus, ILIFE, Sony, Lenovo). **H1–H13 y S1–S20 dependen de esto en ML; G1–G4 dependen de esto en AE.** El DualSense AE (G4) se descarta si la tienda no es oficial Sony (riesgo de falsificación).
+3. **Tax en checkout (lección ronda 6, solo AE):** anotar si el artículo es Choice / enviado por AliExpress y publicar el rango ficha → total de checkout verificado. Ninguna fuente de esta ronda lo indica. Los 4 AE son EUR de España: el precio MX en ficha puede diferir del convertido.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** H1 vs H2 vs H3 (Charge 6 / Flip 7 / Go 4, tres tamaños JBL); H6 vs H7 vs S3 vs S11 (Emberton III / Willen II / Stockwell II / Major V, familia Marshall); H8 vs S10 (WH-CH520 vs Tune Flex 2, diadema barata vs TWS JBL); H10 vs S14 (X20 Pro vs X20 Max, estación $4,999 vs $7,500); H11 vs H9 ronda 8 (Show 8 vs Show 5, pantalla 8\" vs 5.5\" por ~$100); H12 vs C200 cargada (C210 360° 3MP vs C200 fija 1080p); H5 vs S9 (Select 4 Go vs Flare Mini, bocina Anker $699 vs $999); G4 vs S4/S5 (DualSense AE €48.95 vs ML $1,549/$1,699); G1 vs Q30/S40 (diadema ANC barata AE vs ML).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo H10: robot grande, confirmar envío Full; ojo G1–G4: envío desde China/España, confirmar que envía a México).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** la caminadora de merca20 es del 14 oct; el Starlink Mini del 13 nov (Buen Fin); el Air4 Pro (P4) es de marzo 2026. Y ojo con las discrepancias: POCO X8 Pro $379.05 USD vs €205; Echo Show 8 $1,599 vs Show 5 $1,479–1,499; DualSense blanco ML $1,549 vs AE €48.95 ≈ $1,013; Tapo C210 $599 (nueva pista ML) vs €24.99–64.99 (España, ronda 7).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? (H10 X20 Pro $4,999 + S14 X20 Max $7,500 + G3 ILIFE A30 Pro €80 + Ecovacs N20e S3 ronda 7); (b) ¿se abren los **celulares en AE**? (C1–C5, se suman a C1–C4 rondas 4–8 y al Motorola Edge 70 Fusion ML); (c) ¿entra la **TV premium**? (S19 LG StanbyME 2 $33,999; Aiwa QLED 65\" $7,861 ya era C5 ronda 8; LG Nano 55\" $5,990 S12 ronda 3); (d) ¿entran las **consolas de sobremesa**? (S20 PS5 con 2 juegos $11,999); (e) ¿entra el **anillo inteligente**? (COLMI R09, S6 ronda 7 — sigue pendiente); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda.
+10. **Total acumulado:** 326 (rondas 1–8) + 38 (ronda 9: 13 ML + 20 ML segunda línea + 4 AE + 1 AE segunda línea) = **364 candidatos scoutados**; descartados acumulados: 214 + 12 (ronda 9: 3 ML + 9 AE) = **226**. Además 5 condicionales nuevos en esta ronda (5 AE), no contados como candidatos — misma convención que las rondas 6–8.
+
+# Ronda 10 — 2 dic 2026
+
+## Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–9, `data/products.json` (72 productos) y las reservas de las rondas 7–9 (no tocadas: JBL Vibe Beam 2, HAYLOU Watch 4S GPS, realme Buds Air8, Dreame D15, SoundPEATS Clip1, UGREEN Uno Hub 6-en-1, Xiaomi Watch S5, UGREEN 200W GaN, Soundcore Q20i, Q11i, P30i, P31i, C50i, Space One Pro, ENDORFIT MAX, UGREEN 13-in-1 Hub; más OnePlus Watch 2 EN HOLD y S20+ $4,999 posible confusión de modelo).
+- Fuentes ML: Promodescuentos (búsqueda, 2 dic 2026), Debate (Huawei/Tapo/Starlink/Fika, 10 sep–30 nov 2026), geekzilla.tech (Cyber Monday, 2 dic 2026), Expansión (Black Friday, 27 nov 2026), adn40 (Costco, 1 dic 2026), frankfurtertageszeitung (Sony CH720N, 28 nov 2026), RadarDeProductos (smartwatch 12/12, registro 30 nov 2026), Milenio (Calendario de Adviento ML, 1 dic 2026), JoDi Promos (Huawei Watch Fit 5 Pro, 2 dic 2026). Búsquedas 02:30–03:10 CST.
+- Fuentes AE: FRIKIdelTO (ofertas 2 dic 2026, canal ES), nolodejesescapar (Black Friday AE, TOP ofertas, 2 dic 2026, ES), cholloterapia (Huawei GT 7 Pro, 1 dic 2026, ES), InstaShop (fichas con vendedor + historial, actualizado 1–2 dic 2026), alidatos (calendario AE diciembre 2026), radarcupon.com.mx / cazanga.net (cupones AE, 1–2 dic 2026). Búsquedas 02:30–03:10 CST.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD/EUR se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ URGENTE — AliExpress Cyber Monday termina HOY 3 dic 19:59 CT.** Los códigos MXBF1–8 vencen hoy 19:59 CT. Los precios AE de esta ronda que dependan de cupones/monedas pueden morir esta noche. El Cyber Monday de ML fue el 30 nov, así que varias pistas ML pueden estar ya muertas o a punto de morir; los cupones ML del 1 dic (umbrales $63 en $500, $150 en $1,200, $313 en $2,500, $600 en $5,000+, $1,080 en $9,000+, $2,520 en $18,000+) siguen vigentes en su mayoría hasta el 31 dic.
+- **⚠️ Lección ronda 6 — el precio de ficha NO incluye impuestos en muchos artículos AE** (Choice/enviados por AliExpress y algunos desde México): el checkout suma una línea de Tax (≈33.5% del subtotal con descuento, verificado en CHU II, KZ, Solar Lite 2, Watch 3). **Ninguna fuente de esta ronda indica si el artículo es Choice o enviado por AliExpress**; el verificador debe anotarlo en la ficha y publicar el rango ficha → total de checkout verificado.
+- **⚠️ Item ID de AliExpress:** en **NINGUNO** de los extractos de agregador de esta ronda apareció el item ID numérico. Los enlaces de FRIKIdelTO/nolodejesescapar/cholloterapia llevan a la ficha de AliExpress — el verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ ARS/EUR/COP ≠ MXN:** las fuentes AE de esta ronda traen precios en EUR para España (FRIKIdelTO, nolodejesescapar, cholloterapia). Los EUR van a principales solo cuando el producto es fuerte y la tienda es oficial de marca; el precio en ficha MX puede diferir del convertido.
+- **⚠️ Ronda 10 es DELGADA (y es honesto decirlo):** las rondas 1–9 ya minaron los agregadores (Promodescuentos, Debate, FRIKIdelTO, nolodejesescapar, RadarDeProductos) y lo nuevo de hoy es poco: 7 principales ML + 8 principales AE. Varios candidatos que parecían nuevos ya estaban cargados (XM5, Thor, Watch Fit 5, Band 10, Redmi Watch 6, Tapo C200, Space One, Magcubic HY320PRO) o en segunda línea/reservas de rondas 5–9 (Forerunner 165, Amazfit Active, Magcubic L018, Nord Buds 4 Pro, DualSense, OnePlus Watch 2, REDMI Headphone Neo, Starlink, Live Beam 4, Vibe Beam 2) — no se re-listan como nuevos; van a actualizaciones. Lo nuevo de ML viene de Promodescuentos/Debate/Expansión (Sony XM4C, Vivoactive 6, TechLife Buds, Fit 5 Pro, Tapo C500/C201, PartyBox 130); lo nuevo de AE viene de nolodejesescapar/cholloterapia/FRIKIdelTO (Nothing Ear, HONOR X5i, H50 Pro, GT 7 Pro, Forerunner 255/265, OPPO Watch X3, ECOVACS T50 PRO Omni).
+
+## Candidatos principales — Mercado Libre (7)
+
+### Audio — diadema Sony
+
+#### H1. Sony WH-1000XM4C (diadema ANC, Hi-Res, 30 h) — $2,991 MXN
+- **Precio pista:** $2,991 MXN (actualizado hace 7 días, 23 nov 2026; sin lista visible en la fuente).
+- **Fuente:** Promodescuentos, 23 nov 2026 (actualizado 25 nov). https://www.promodescuentos.com/ofertas/mercado-libre-audifonos-sony-wh-1000xm4c-noise-cancelling-1204974
+- **Por qué podría pasar:** el flagship ANC anterior de Sony a precio de gama media; la fuente dice "Vendidos por la tienda oficial" y lista cupones Meli+ (MELIMASPBFY) + bancos (BBVA/Santander/MP/Afirme). El XM5 ya cargado cuesta $4,699 — este es ~$1,700 menos por el modelo anterior. Verificar vendedor oficial Sony en ficha + vigencia (la pista es del 23 nov, Cyber Monday ML fue el 30 nov).
+
+### Wearables — Garmin
+
+#### H2. Garmin Vivoactive 6 (smartwatch AMOLED, seguimiento salud) — $4,723 MXN
+- **Precio pista:** $4,723 MXN (de $6,299, −25%).
+- **Fuente:** Promodescuentos, 13 nov 2026. https://www.promodescuentos.com/ofertas/smartwatch-garmin-vivoactive-6-negro-1208864
+- **Por qué podría pasar:** Garmin fitness con AMOLED y seguimiento de salud completo; abre la familia Vivoactive (ningún Vivoactive cargado; el Forerunner 165 es solo segunda línea AE). Verificar vendedor oficial Garmin en ficha + vigencia (precio de hace 19 días, Buen Fin).
+
+### Audio — TWS realme
+
+#### H3. realme TechLife Buds (TWS, ANC, 36 h) — $341 MXN
+- **Precio pista:** $341 MXN.
+- **Fuente:** Promodescuentos, 19 nov 2026. https://www.promodescuentos.com/ofertas/aliexpress-realme-techlife-buds-audifonos-bluetooth-con-anc-mediante-ia-36-hrs-1124154
+- **Por qué podría pasar:** TWS con ANC a precio de entrada; realme es marca real y el más barato de la ronda con ANC. **NO duplica** al realme Buds Air8 (reserva ronda 7, $885, AE): modelo distinto y mucho más barato. Verificar vendedor oficial realme en ficha + vigencia.
+
+### Wearables — Huawei
+
+#### H4. Huawei Watch Fit 5 Pro (AMOLED, zafiro, ECG, NFC, 3000 nits) — $3,701 MXN
+- **Precio pista:** $3,701 MXN (de $6,999, −47%), 12 MSI.
+- **Fuente:** Debate, 10 sep 2026 (Huawei distribuidor oficial en ML); JoDi Promos lo listó el 2 dic 2026 con −33%. https://www.debate.com.mx/tecnologia/
+- **Por qué podría pasar:** el Fit 5 Pro es el hermano mayor del Fit 5 ya cargado ($2,271.29): cristal de zafiro, ECG, NFC y 3,000 nits. **⚠️ Precio de hace ~3 meses (10 sep)** — la pista de JoDi de hoy no trae precio exacto; verificar en vivo si el $3,701 sigue vigente o si bajó. Verificar vendedor oficial Huawei en ficha.
+
+### Hogar inteligente — cámaras TP-Link
+
+#### H5. TP-Link Tapo C500 kit 3 cámaras (exteriores 360°, Wi-Fi) — $2,182 MXN
+- **Precio pista:** $2,182 MXN, envío Full.
+- **Fuente:** Debate, 20 nov 2026.
+- **Por qué podría pasar:** kit de 3 cámaras exteriores 360° por el precio de ~2 cámaras sueltas; abre el kit multi-cámara (la C200 cargada es 1 cámara interior fija). Verificar vendedor oficial TP-Link en ficha + vigencia.
+
+#### H6. TP-Link Tapo C201 (cámara interior Wi-Fi, 1080p) — $399 MXN
+- **Precio pista:** $399 MXN (últ. actualización 28 nov 2026, 54 observaciones).
+- **Fuente:** LadyOferta, 28 nov 2026.
+- **Por qué podría pasar:** la cámara Tapo más barata del catálogo; par de entrada de la C200 ya cargada ($499, fija 1080p) y de la C210 (H12 ronda 9, $599, 360° 3MP). Verificar vendedor oficial TP-Link en ficha.
+
+### Audio — bocina fiesta JBL
+
+#### H7. JBL PartyBox 130 (bocina fiesta, 15 h, luces, consola DJ) — $6,929 MXN
+- **Precio pista:** $6,929 MXN (de $9,999, −30%), envío Full.
+- **Fuente:** Debate, 30 nov 2026 (Cyber Monday). https://www.debate.com.mx/tecnologia/jbl-partybox-130-con-30-de-descuento-asi-puedes-conseguirla-por-cyber-monday-en-mercado-libre-20261130-0141.html
+- **Por qué podría pasar:** bocina para fiestas con luces, consola tipo DJ y entrada de micrófono/guitarra (karaoke); la bocina JBL más grande de la ronda, con envío Full. Ticket alto pero marca fuerte + Full. Verificar vendedor oficial JBL en ficha + vigencia (Cyber Monday ML fue el 30 nov).
+
+## Segunda línea — Mercado Libre (8)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Anker Soundcore Space 2 (diadema ANC) | $1,799 MXN | Anker Official Store (por confirmar) | Promodescuentos, 13 nov 2026 https://www.promodescuentos.com/ofertas/mercado-libre-soundcore-space-2-1208484 | Diadema ANC Anker; entre el Life Q30 cargado ($899) y el Space Q45 cargado ($1,557.69). Precio de hace 19 días — verificar vigencia |
+| S2 | Xiaomi Redmi Watch 6 Active (smartwatch, llamadas BT) | $674 MXN (con cupón) | Xiaomi Official Store (por confirmar) | Promodescuentos, ~18 nov 2026 https://www.promodescuentos.com/ofertas/mercado-libre-xiaomi-redmi-watch-6-active-con-cupon-1207087 | Distinto del Redmi Watch 6 cargado (base): versión Active, más barata. La fuente advierte "puede que ya no sea válida" (>2 semanas) — verificar vigencia |
+| S3 | Sony WH-CH730N (diadema ANC, 207 g) | $1,799 MXN (de $3,499, −49%) | Por confirmar | Expansión, Black Friday, 27 nov 2026 https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026 | El mayor % de descuento en diadema Sony (−49%); la fuente no nombra la tienda. Solo si la tienda es oficial Sony |
+| S4 | JBL Endurance Race 2 (TWS deportivos, IP68) | $1,399 MXN (de $1,999, −30%) | Por confirmar | Expansión, Black Friday, 27 nov 2026 (misma URL que S3) | TWS deportivos JBL; la fuente no nombra la tienda. Solo si la tienda es oficial JBL |
+| S5 | Huawei FreeBuds Neo (TWS, ANC) | $1,499 MXN (de $2,499, −40%) + cupón hasta $2,000 extra; paquete de $8,499 a $4,999 | Por confirmar | Expansión, Black Friday, 27 nov 2026 (misma URL que S3) | Modelo nuevo en el archivo; la fuente no nombra la tienda. Solo si la tienda es oficial Huawei |
+| S6 | Motorola Moto Buds Bass (TWS) | $799 MXN (de $1,299, −39%) | Por confirmar | Expansión, Black Friday, 27 nov 2026 (misma URL que S3) | TWS baratos de Motorola; la fuente no nombra la tienda. Solo si la tienda es oficial Motorola |
+| S7 | HTC NE76 (TWS traductores, 135 idiomas, pantalla táctil, GPS) | $292–390 MXN (dos publicaciones) | Por confirmar | Promodescuentos, 19 nov 2026 https://www.promodescuentos.com/ofertas/audifonos-traductores-135-idiomas-in-ear-htc-ne76-bluetooth-con-cancelacion-de-ruido-y-modo-sueno-1213287 | Nicho traductor (134–135 idiomas en tiempo real, pantalla en el estuche). HTC es marca real pero el vendedor es decisivo — verificar que sea oficial |
+| S8 | Xiaomi Power Bank 33W 20000mAh (cable integrado) | $549 MXN (precio oficial mi.com, referencia; pista ML por verificar) | Xiaomi Official Store (por confirmar en ML) | mi.com MX, 2 dic 2026 (InStock, cable integrado) | Power bank oficial Xiaomi a precio de referencia $549 en la tienda directa de Xiaomi; sin pista ML todavía — el verificador busca la ficha en ML tienda oficial Xiaomi |
+
+## Candidatos principales — AliExpress (8)
+
+### Audio — TWS Nothing
+
+#### G1. Nothing Ear (TWS, Hi-Res, ANC inteligente, ChatGPT, 40.5 h) — €60.80 ≈ $1,258 MXN *convertido*
+- **Precio pista:** €60.80 ≈ $1,258 MXN *convertido* (de €89, −32%), cupón ESBF02 (−€2).
+- **Fuente:** FRIKIdelTO, ofertas 2 dic 2026 (canal ES). https://www.frikidelto.com/comprar/aliexpress
+- **Por qué podría pasar:** TWS Hi-Res con ANC inteligente e integración de ChatGPT; abre Nothing en el sitio (ningún Nothing cargado). **Verificación pendiente:** ficha MX (precio en MXN + Tax en checkout), tienda oficial Nothing en ficha, reseñas/volumen.
+
+### Wearables — HONOR
+
+#### G2. HONOR Watch X5i (AMOLED 1.97", 21 días, llamadas BT, IP68) — €29.50 ≈ $610 MXN *convertido*
+- **Precio pista:** €29.50 ≈ $610 MXN *convertido* (de €49, −40%).
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** el smartwatch más barato con marca real de la ronda; AMOLED grande, 21 días de batería, llamadas BT, IP68. Abre HONOR en wearables. **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial HONOR en ficha, reseñas/volumen.
+
+### Hogar — robot aspirador Xiaomi
+
+#### G3. Xiaomi H50 Pro (robot aspirador, 15,000 Pa, brazos duales) — €342.51 ≈ $7,087 MXN *convertido*
+- **Precio pista:** €342.51 ≈ $7,087 MXN *convertido* (de €499.99, −31%).
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** robot aspirador premium de Xiaomi con 15,000 Pa y brazos duales; par AE del X20 Pro (H10 ronda 9, ML, $4,999) y del E5 ya cargado ($1,899 aprox.). **Categoría pendiente** (robot aspirador). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial Xiaomi en ficha, reseñas/volumen.
+
+### Wearables — Huawei flagship
+
+#### G4. Huawei Watch GT 7 Pro (AMOLED, detección de caídas, deporte) — €255.01 ≈ $5,276 MXN *convertido*
+- **Precio pista:** €255.01 ≈ $5,276 MXN *convertido* con cupón ESBF35/AEES35.
+- **Fuente:** cholloterapia, 1 dic 2026 (ES). https://cholloterapia.com/reloj-inteligente-huawei-watch-gt-7-pro-un-oferton-que-revoluciona-tu-deporte-captura-tus-caidas-y-disfruta-de-su-pantalla-amoled-no-dejes-pasar-esta-oportunidad-unica/
+- **Por qué podría pasar:** el GT 7 Pro es el flagship nuevo de Huawei (2026): AMOLED, detección de caídas; el GT 5 41 mm cargado es el modelo anterior y más barato. Ticket alto pero marca + flagship. **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial Huawei en ficha, reseñas/volumen.
+
+### Wearables — Garmin deportivo
+
+#### G5. Garmin Forerunner 255 (GPS, multideporte) — €149 ≈ $3,083 MXN *convertido*
+- **Precio pista:** €149 ≈ $3,083 MXN *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** Garmin deportivo serio (GPS multideporte) a precio medio; par del Forerunner 165 (S3 ronda 8, €110). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial Garmin en ficha, reseñas/volumen.
+
+#### G6. Garmin Forerunner 265 (AMOLED, multideporte) — €180 ≈ $3,724 MXN *convertido*
+- **Precio pista:** €180 ≈ $3,724 MXN *convertido* (177,07 € con cupón IFPBEBF1).
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** el hermano mayor del Forerunner 165 con AMOLED; el Garmin deportivo con pantalla AMOLED más barato de la ronda. **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial Garmin en ficha, reseñas/volumen.
+
+### Wearables — OPPO
+
+#### G7. OPPO Watch X3 (Wear OS) — €160 ≈ $3,310 MXN *convertido*
+- **Precio pista:** €160 ≈ $3,310 MXN *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** smartwatch Wear OS de OPPO; abre OPPO en wearables (ningún OPPO cargado). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial OPPO en ficha, reseñas/volumen.
+
+### Hogar — robot aspirador ECOVACS
+
+#### G8. ECOVACS DEEBOT T50 PRO Omni Gen3 (robot, estación Omni) — €237 ≈ $4,904 MXN *convertido*
+- **Precio pista:** €237 ≈ $4,904 MXN *convertido*, cupón ESBF35 + PayPal.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- **Por qué podría pasar:** robot con estación Omni de ECOVACS (marca top de robots) a menos de $5,000; par AE del X20 Pro (H10 ronda 9, ML, $4,999). **Categoría pendiente** (robot aspirador). **Verificación pendiente:** ficha MX (precio en MXN + Tax), tienda oficial ECOVACS en ficha, reseñas/volumen.
+
+## Segunda línea — AliExpress (3)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Garmin Edge 540 (ciclocomputador GPS) | €180 ≈ $3,724 MXN *convertido* | Por confirmar | nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/black-friday-aliexpress/ | Ciclocomputador, no smartwatch; nicho ciclismo. Solo si se abre el nicho |
+| S2 | Sony WH-1000XM6 (diadema ANC, Hi-Res) | €250 ≈ $5,175 MXN *convertido*, cupón ESBF35 | Por confirmar | nolodejesescapar, 2 dic 2026 (misma URL que S1) | El XM6 no está cargado, pero el precio AE convertido ($5,175) es más alto que las pistas ML expiradas ($4,175–4,389). Solo si la ficha MX baja de ~$4,500 |
+| S3 | TANGZU Wan'er SG II (IEM, driver dinámico, 3.5 mm) | $359 MXN | Por confirmar | Promodescuentos, 19 nov 2026 https://www.promodescuentos.com/ofertas/aliexpress-realme-techlife-buds-audifonos-bluetooth-con-anc-mediante-ia-36-hrs-1124154 | IEM de TANGZU (marca real de audio audiófilo); nicho IEM. Solo si se abre el nicho y la tienda es oficial TANGZU |
+
+## Condicionales nuevos (7 — 2 ML + 5 AE — no se cuentan como candidatos, misma convención que rondas 6–9)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| C1 | Samsung Galaxy S26 Ultra | $27,999 MXN (de $38,999, −28%) | Por confirmar | Expansión, Black Friday, 27 nov 2026 https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026 | Categoría celulares; Cyber Weeks Samsung 23 nov–6 dic. Sin tienda ML clara en la fuente |
+| C2 | Samsung Galaxy S26 FE | $14,499 MXN (de $19,299, −25%) | Por confirmar | Expansión, Black Friday, 27 nov 2026 (misma URL que C1) | Categoría celulares; mismo evento que C1. Sin tienda ML clara |
+| C3 | Samsung Galaxy A57 5G | €276.54 ≈ $5,722 MXN *convertido* (de €469.99, −41%) | Por confirmar | nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) https://nolodejesescapar.com/black-friday-aliexpress/ | Categoría celulares; modelo nuevo en el archivo |
+| C4 | POCO X8 Pro Max 5G 12/256GB | €373 ≈ $7,717 MXN *convertido* | Por confirmar | nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) (misma URL que C3) | Categoría celulares; distinto del POCO X8 Pro (C1 ronda 8) y del POCO X8 (C4 ronda 9) |
+| C5 | HONOR Magic 8 Pro | €733 ≈ $15,166 MXN *convertido* | Por confirmar | nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) (misma URL que C3) | Categoría celulares; ticket alto |
+| C6 | Xiaomi Redmi Pad 2 Pro | €181 ≈ $3,745 MXN *convertido* | Por confirmar | nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) (misma URL que C3) | Categoría tablets; modelo nuevo en el archivo |
+| C7 | Xiaomi Pad 8 | €310 ≈ $6,414 MXN *convertido* | Por confirmar | nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) (misma URL que C3) | Categoría tablets; modelo nuevo en el archivo |
+
+## Descartados (17)
+
+| Producto | Pista | Fuente | Motivo |
+|----------|-------|--------|--------|
+| Sony WH-1000XM6 (ML) | $4,175 MXN (con cupón) / $4,389 MXN (HSBC/Afirme) | Promodescuentos, 27 nov / 12 nov 2026 | **Pistas expiradas:** la de $4,175 dice "Ya expiró el código" (26 nov); la de $4,389 "expiró hace 3 sem". El XM6 sigue sin pista vigente en ML |
+| Anker Audífonos $899 (ML) | $899 MXN (de $1,599, −44%) | Promodescuentos, 9 nov 2026 | **Duplicado probable del Life Q30 cargado** ($899.01): mismo precio, misma marca, sin modelo en la fuente |
+| Sony WH-CH720N (ML) | $1,423 MXN (ML) / $1,329 MXN (Amazon) | frankfurtertageszeitung, 28 nov 2026 | **Promo expirada:** vigente solo hasta dom 29 nov 23:59 |
+| JBL Live 780 NC (Costco) | $2,099 MXN (de $2,899, −27.6%), vigente 16 nov–20 dic | adn40, 1 dic 2026 | **Costco, requiere membresía activa** — no es ML/AE/Amazon |
+| Bose QuietComfort Ultra Earbuds 2ª gen (ML/Amazon) | $5,939 MXN (de $6,599, −10%) | Expansión, Black Friday, 27 nov 2026 | Descuento débil (10%) + ticket alto |
+| Samsung Galaxy Buds3 FE (Coppel) | $2,457.73 MXN (de $4,496); $1,599 en Coppel | Expansión, Black Friday, 27 nov 2026 | **Canal Coppel** (no ML/AE); la pista $2,457 no nombra tienda |
+| Motorola Edge 70 Fusion FIFA (Suburbia) | $5,399.20 MXN (de $10,999, −41.8%) | Expansión, Black Friday, 27 nov 2026 | **Canal Suburbia** (no ML/AE); el modelo ya es condicional ML |
+| Fika Smart (robot aspirador, ML) | $3,300 MXN (de $11,499, −71%) | El Imparcial, 20 MAYO 2026 | **Precio de hace 6.5 meses**, sin vigencia; marca poco conocida |
+| Apple AirPods Pro 3 (AE) | €174 ≈ $3,601 MXN *convertido* | nolodejesescapar, 2 dic 2026 | Apple en AliExpress: riesgo alto de falsificación; sin tienda oficial Apple en AE |
+| Apple iPad 2025 11ª (AE) | €357 ≈ $7,389 MXN *convertido* | nolodejesescapar, 2 dic 2026 | Apple en AliExpress: riesgo alto de falsificación + ticket alto |
+| OUKITEL P1000E Plus (estación de energía, AE) | €305 ≈ $6,313 MXN *convertido* | nolodejesescapar, 2 dic 2026 | Estación de energía portátil: fuera del nicho; ticket alto |
+| Smartwatch genérico (ChartBuy, AE) | €19.78 ≈ $409 MXN *convertido* | ChartBuy, 1 dic 2026 | Marca genérica (GUHUAVMI Head Office Direct Store); smartwatch sin marca |
+| TP-Link Tapo C260 4K (AE/ES) | €54.99 | FRIKIdelTO, 2 dic 2026 | Solo precio EUR de España, sin pista MX |
+| TP-Link Tapo C665G KIT (AE/ES) | €154.99 | FRIKIdelTO, 2 dic 2026 | Solo precio EUR de España, sin pista MX |
+| TP-Link Archer AX18 (Amazon ES) | €39.99 (de €69.90, −43%) | FRIKIdelTO, 2 dic 2026 | Canal Amazon España, no MX |
+| roborock Qrevo Edge 2 (Amazon ES) | €549.99 ≈ $11,380 MXN (de €889.99, −38%) | FRIKIdelTO, 2 dic 2026 | Canal Amazon España, no MX |
+| Amazon x4 (geekzilla.tech, Cyber Monday) | Echo Show 11 $3,099; Echo Dot 5ª gen $899; Bose SoundLink Flex 2ª gen $2,200; Lenovo LOQ Gaming Laptop $16,998 | geekzilla.tech, 2 dic 2026 https://geekzilla.tech/cyber-monday-2026-descuentos-en-tecnologia/ | **Canal Amazon** (Amazon MX parked por decisión de Cassiel, 1 dic 20:22); el LOQ además es laptop (categoría pendiente) |
+
+## Actualizaciones (no son candidatos nuevos — ya scoutados en rondas 1–9 o cargados)
+
+| Producto | Pista nueva | Estado |
+|----------|-------------|--------|
+| JBL Charge 6 (ML) | $2,199 MXN según geekzilla.tech (Cyber Monday, 2 dic 2026) https://geekzilla.tech/cyber-monday-2026-descuentos-en-tecnologia/ | **YA CARGADO** ($3,519.20, verificado en vivo 2 dic). **Discrepancia sin resolver:** geekzilla dice $2,199 (probablemente Amazon u otro canal, o error) vs $3,519.20 verificado en ML. No tocar la ficha sin verificar en vivo |
+| JBL Vibe Beam 2 (ML) | $844 MXN (de $1,299, −35%) (Expansión, Black Friday, 27 nov 2026) | Reserva ronda 7 ($669–844). Confirma el extremo alto del rango |
+| JBL Live Beam 4 (ML) | $2,229 MXN (de $3,499, −36%) (Expansión, Black Friday, 27 nov 2026) | Duda rondas 4/8 ($2,229, tienda sin especificar). Confirma el precio; sigue sin tienda |
+| Motorola Edge 70 Fusion (ML) | $5,399.20 MXN en Suburbia (de $10,999, −41.8%) (Expansión, 27 nov 2026) | Ya es condicional ML. Nueva pista de precio, pero en Suburbia (canal no válido) |
+| Garmin Forerunner 165 (AE) | €157.04 ≈ $3,249 MXN (FRIKIdelTO, 2 dic 2026) vs €110 ≈ $2,276 MXN (nolodejesescapar, 2 dic 2026) | Ya es S3 (ronda 8, segunda línea). **Discrepancia de fuentes:** dos precios EUR distintos el mismo día — verificar en ficha |
+| Magcubic L018 (AE) | €59.91 ≈ $1,240 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S4 (ronda 8, segunda línea). Mismo precio |
+| Xiaomi TV F 43 2026 (AE) | €219.32 ≈ $4,538 MXN (FRIKIdelTO, 2 dic 2026) | Ya es C5 (ronda 8, condicional TV). Mismo precio |
+| Amazfit Active (AE) | €69.66 ≈ $1,441 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S1 (ronda 8, segunda línea). Mismo precio |
+| OnePlus Nord Buds 4 Pro (AE) | €32.64 ≈ $675 MXN (FRIKIdelTO, 2 dic 2026) | Ya es S2 (ronda 8, segunda línea). Mismo precio |
+| REDMI Headphone Neo (AE) | €33.05 ≈ $684 MXN (FRIKIdelTO, 2 dic 2026) | Ya es G1 (ronda 9). **RECHAZADO en verificación ronda 9** (listado oficial no disponible en MX; alternativa LinkSmart no oficial, 0 reseñas). Mismo precio — sigue rechazado |
+| OnePlus Watch 2 (AE) | €57 ≈ $1,179 MXN (nolodejesescapar, 2 dic 2026) | Ya es G2 (ronda 9). **EN HOLD** (TechPulse MX Store, no oficial). Precio EUR confirmado |
+| Sony DualSense blanco (AE) | €48.95 ≈ $1,013 MXN, cupón IFPVNVRP (nolodejesescapar, 2 dic 2026) | Ya es G4 (ronda 9). Mismo precio, cupón anotado |
+| Sony WH-1000XM5 (AE) | €161.51 ≈ $3,342 MXN, cupón IFPBEBF1 (nolodejesescapar, 2 dic 2026) | **YA CARGADO** (ML, $4,699). La pista AE es ~$1,357 más barata que ML — vale verificar si la ficha MX existe con tienda oficial Sony (podría bajar el precio de la ficha) |
+| AYN Thor (AE) | €280 ≈ $5,793 MXN (nolodejesescapar, 2 dic 2026) | **YA CARGADO** (Thor Base MX$7,372.90). Pista AE más barata — variante por confirmar en ficha |
+| POCO X8 Pro (AE) | €225 ≈ $4,655 MXN (nolodejesescapar, 2 dic 2026) vs €205 antes; $379.05 USD ≈ $7,452 MXN (ChapatuPromo, ronda 8 C1) | Ya es C1 (ronda 8, condicional celulares). **Discrepancia sin resolver:** €205–225 vs $379.05 USD |
+| Redmi Note 17 Pro / 17 Pro Max / Note 14 Pro Plus / POCO X8 / Note 15 Pro Plus (AE) | €192 / €247 / €170 / €185 / €235 (nolodejesescapar, 2 dic 2026) | Ya son C1–C5 (ronda 9, condicionales celulares). Precios confirmados, sin cambio |
+| Starlink Standard 4 (ML) | $5,319 MXN (Debate, 13 nov 2026, Buen Fin) | Ya es condicional (ronda 5, Mini S6). Nueva pista: el Standard 4 a $5,319 (el Mini S6 $2,375–2,399, ronda 9). Requiere plan mensual aparte ($950–2,150/mes) |
+| RadarDeProductos smartwatch 12/12 (ML) | Sin descuentos reales al 30 nov 2026; 8 modelos seguidos (el $2,271 es el Watch Fit 5 cargado) https://radardeproductos.com.mx/smartwatch/12-12 | Vigilar el **sábado 12 dic** (12/12): los precios pueden bajar ese día |
+| Calendario AE diciembre 2026 (alidatos) | Navidad 7–13 dic, ofertas de temporada 15–18 dic, Brand Day 20–23 dic, **12.12 el 12 dic** (segundo evento más grande) | Vigilar el 12 dic en AE; el Cyber Monday muere hoy 3 dic 19:59 CT |
+| Calendario de Adviento ML | Descuentos diarios solo en app desde el 1 dic 2026 (por venir Samsung, Reebok, Mattel, L'Oréal) https://www.milenio.com/consejos/mercado-libre-calendario-adviento-2026-como-reclamar-recompensas | Vigilar cada día de diciembre: puede dar pistas nuevas de electrónica/fitness |
+| Birdman Creatina Monohidratada 450 g (ML) | $363 MXN (Promodescuentos, 2 dic 2026) | Ya es D8 (ronda 4, TOP 8 #1). Sigue vigente; no es candidato nuevo |
+
+## Reservas rondas 7–9 (sin verificar — se mantienen para la ronda 10)
+
+JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8 $885 (AE), Dreame D15 $3,999 (ML), SoundPEATS Clip1 $685 (AE), UGREEN Uno Hub 6-en-1 $437 (AE), Xiaomi Watch S5 $2,899 (ML), UGREEN 200W GaN $1,371 (AE), Soundcore Q20i $599 (ML), Q11i $426 (ML), P30i $519 (ML), P31i $599.01 (ML), C50i $649.01 (ML), Space One Pro $1,999 (ML), ENDORFIT MAX $3,849 (ML), UGREEN 13-in-1 Hub ~$615 (AE). **OnePlus Watch 2 EN HOLD** (TechPulse MX Store, no oficial; ficha MX$2,197.81, checkout MX$2,089.90, link _c3oYnEFx ya generado — decisión de Cassiel). **S20+ $4,999 posible confusión de modelo** (el $4,999 podría ser la S20+, no la X20 Pro — verificar en vivo). **Ronda 9 sin verificar todavía:** Xiaomi Robot Vacuum X20 Pro $4,999 (ML), Marshall Emberton III $3,999 (ML), JBL Flip 7 $3,199 (ML), Amazon Echo Show 8 $1,599 (ML). **Promociones propuestas desde segunda línea (rondas 5–7, siguen pendientes):** UGREEN Max5c ~$663 con cupón (AE), HAYLOU Watch Faro $410 (AE), 1MORE Q20 $267 (AE), SoundPEATS Air4 Pro $843 (AE, precio de marzo 2026), Aiwa AWS600BT $799 (ML), Logitech MX Keys Mini $1,549 (ML), DOOGEE BoneBeat Swim $996 (AE).
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+1. **Sony WH-1000XM4C — $2,991 MXN (Mercado Libre).** Flagship ANC anterior de Sony a precio de gama media; la fuente dice tienda oficial + cupones Meli+/bancos. La pista ML más sólida de la ronda (actualizada hace 7 días). Fuente: Promodescuentos, 23 nov 2026 https://www.promodescuentos.com/ofertas/mercado-libre-audifonos-sony-wh-1000xm4c-noise-cancelling-1204974 — verificar: vendedor oficial Sony + vigencia.
+2. **Garmin Vivoactive 6 — $4,723 MXN (de $6,299, −25%) (Mercado Libre).** Garmin fitness AMOLED; abre la familia Vivoactive. Fuente: Promodescuentos, 13 nov 2026 https://www.promodescuentos.com/ofertas/smartwatch-garmin-vivoactive-6-negro-1208864 — verificar: vendedor oficial Garmin + vigencia (precio de hace 19 días).
+3. **JBL PartyBox 130 — $6,929 MXN (de $9,999, −30%) (Mercado Libre).** Bocina fiesta JBL, envío Full, Cyber Monday; luces + consola DJ + karaoke. Fuente: Debate, 30 nov 2026 https://www.debate.com.mx/tecnologia/jbl-partybox-130-con-30-de-descuento-asi-puedes-conseguirla-por-cyber-monday-en-mercado-libre-20261130-0141.html — verificar: vendedor oficial JBL + vigencia.
+4. **HONOR Watch X5i — €29.50 ≈ $610 MXN *convertido* (de €49, −40%) (AliExpress).** AMOLED 1.97", 21 días, llamadas BT, IP68; el smartwatch más barato con marca real de la ronda. Fuente: nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/black-friday-aliexpress/ — verificar: ficha MX (precio en MXN + Tax en checkout) + tienda oficial HONOR + reseñas/volumen.
+5. **Nothing Ear — €60.80 ≈ $1,258 MXN *convertido* (de €89, −32%) (AliExpress).** TWS Hi-Res ANC con integración de ChatGPT; abre Nothing en el sitio. Fuente: FRIKIdelTO, 2 dic 2026 https://www.frikidelto.com/comprar/aliexpress — verificar: ficha MX (precio en MXN + Tax) + tienda oficial Nothing + reseñas/volumen.
+6. **TP-Link Tapo C500 kit 3 cámaras — $2,182 MXN (Mercado Libre).** Kit 3 cámaras exteriores 360°, envío Full. Fuente: Debate, 20 nov 2026 — verificar: vendedor oficial TP-Link + vigencia.
+7. **Garmin Forerunner 265 — €180 ≈ $3,724 MXN *convertido* (AliExpress).** AMOLED multideporte; el Garmin deportivo serio de la ronda (hermano mayor del 165). Fuente: nolodejesescapar, 2 dic 2026 https://nolodejesescapar.com/black-friday-aliexpress/ — verificar: ficha MX (precio en MXN + Tax) + tienda oficial Garmin + reseñas/volumen.
+8. **realme TechLife Buds — $341 MXN (Mercado Libre).** TWS con ANC a precio de entrada; el más barato de la ronda con marca real. Fuente: Promodescuentos, 19 nov 2026 https://www.promodescuentos.com/ofertas/aliexpress-realme-techlife-buds-audifonos-bluetooth-con-anc-mediante-ia-36-hrs-1124154 — verificar: vendedor oficial realme + vigencia.
+
+**Reservas si alguno cae:** Huawei Watch GT 7 Pro €255.01 ≈ $5,276 (AE), Garmin Forerunner 255 €149 ≈ $3,083 (AE), OPPO Watch X3 €160 ≈ $3,310 (AE), ECOVACS DEEBOT T50 PRO Omni €237 ≈ $4,904 (AE), Xiaomi H50 Pro €342.51 ≈ $7,087 (AE), Huawei Watch Fit 5 Pro $3,701 (ML), TP-Link Tapo C201 $399 (ML), más las reservas de las rondas 7–9.
+
+## Qué falta verificar en vivo — Ronda 10 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina HOY 3 dic 19:59 CT** (códigos MXBF mueren hoy); los 8 AE principales dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y varias pistas ML pueden estar ya muertas (Fit 5 Pro es de sep, Vivoactive 6 y Space 2 del 13 nov, XM4C del 23 nov, Tapo C500 del 20 nov).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: Sony, Garmin, realme, Huawei, TP-Link, JBL, Anker, Xiaomi, Motorola; AE: Nothing, HONOR, Xiaomi, Huawei, Garmin, OPPO, ECOVACS, Sony, TANGZU). **H1–H7 y S1–S8 dependen de esto en ML** (las fuentes de Expansión S3–S6 NO nombran tienda; el S8 ni siquiera tiene pista ML); **G1–G8 dependen de esto en AE.** El HTC NE76 (S7) se descarta si el vendedor no es oficial.
+3. **Tax en checkout (lección ronda 6, solo AE):** anotar si el artículo es Choice / enviado por AliExpress y publicar el rango ficha → total de checkout verificado. Ninguna fuente de esta ronda lo indica. Los 8 AE son EUR de España: el precio MX en ficha puede diferir del convertido.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** H1 vs XM5 cargado ($2,991 vs $4,699, modelo anterior vs actual); H4 vs Fit 5 cargado (Fit 5 Pro $3,701 vs Fit 5 $2,271.29: zafiro/ECG/NFC/3000 nits); H5 vs C200 cargada vs H12 ronda 9 (C500 kit 3 exteriores $2,182 vs C200 1 interior $499 vs C210 360° $599); H6 vs C200/C210 (C201 $399, la Tapo más barata); H7 vs Boombox 3 (S2 ronda 9, $9,999, bocina grande JBL); G5 vs G6 vs S3 ronda 8 (Forerunner 255 €149 vs 265 €180 vs 165 €110–157.04); G3 vs H10 ronda 9 vs E5 cargado (H50 Pro €342.51 vs X20 Pro $4,999 vs E5 $1,899 aprox.); G8 vs H10 ronda 9 (T50 PRO Omni €237 vs X20 Pro $4,999); S1 vs Life Q30/Space Q45 cargados (Space 2 $1,799 vs Q30 $899 vs Q45 $1,557.69); S2 vs Redmi Watch 6 cargado (Active $674 vs base); S3 vs H1 (CH730N $1,799 vs XM4C $2,991).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo H7: bocina grande, confirmar envío Full; ojo G1–G8: envío desde China/España, confirmar que envía a México).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** Fit 5 Pro (10 sep), Vivoactive 6 y Space 2 (13 nov), Tapo C500 (20 nov), XM4C (23 nov), WH-CH730N/Endurance Race 2/FreeBuds Neo/Moto Buds Bass (27 nov, Black Friday), Fika (20 may, descartado). Y ojo con las discrepancias: Charge 6 $2,199 (geekzilla) vs $3,519.20 (verificado ML); Forerunner 165 €110 vs €157.04 (mismo día, dos fuentes); POCO X8 Pro €205–225 vs $379.05 USD; XM5 AE €161.51 ≈ $3,342 vs ML $4,699; Thor AE €280 ≈ $5,793 vs MX$7,372.90 cargado.
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? (H10 ronda 9 X20 Pro $4,999 + S14 X20 Max $7,500 + G3 ILIFE A30 Pro €80 + G3 ronda 10 H50 Pro €342.51 + G8 T50 PRO Omni €237 + Ecovacs N20e S3 ronda 7 — ya hay 6 robots en espera, la categoría no puede seguir en limbo); (b) ¿se abren los **celulares**? (C1–C7 esta ronda: S26 Ultra $27,999, S26 FE $14,499, A57 €276.54, X8 Pro Max €373, Magic 8 Pro €733; se suman a C1–C5 rondas 4–9 y al Motorola Edge 70 Fusion ML); (c) ¿se abren las **tablets**? (C6 Redmi Pad 2 Pro €181, C7 Xiaomi Pad 8 €310; se suman a Galaxy Tab A11 $2,672 "distribuidor autorizado" y Lenovo Idea Tab $4,499); (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? (S20 ronda 9 PS5 con 2 juegos $11,999); (f) ¿entra el **anillo inteligente**? (COLMI R09, S6 ronda 7 — sigue pendiente); (g) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
+10. **Total acumulado:** 364 (rondas 1–9) + 26 (ronda 10: 7 ML + 8 ML segunda línea + 8 AE + 3 AE segunda línea) = **390 candidatos scoutados**; descartados acumulados: 226 + 17 (ronda 10: 8 ML + 9 AE) = **243**. Además 7 condicionales nuevos en esta ronda (2 ML + 5 AE), no contados como candidatos — misma convención que las rondas 6–9.
+
+---
+
+## Ronda 11 — TOP 8 para verificación en vivo (2 dic 2026, madrugada)
+
+**Ronda de categorías pendientes:** los 8 salen de rondas anteriores (principales sin verificar, reservas y condicionales) — **0 candidatos nuevos**, así que el total acumulado se mantiene en **390** y los descartados en **243**. La ronda existe para resolver el limbo: 2 robots, 2 tablets, 1 celular, 1 consola, 1 localizador y 1 anillo inteligente — 7 categorías que Cassiel aún no ha aprobado.
+
+### Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–10, `data/products.json` (75 productos, 74 verificados) y las reservas de las rondas 7–10. Ninguno de los 8 está cargado; ninguno es un rechazado de rondas 1–10 (el ECOVACS T50 PRO Omni, rechazado en la verificación AE de la ronda 10, NO se re-verifica). Los EN HOLD (Skullcandy Smokin' Buds 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan decisión de Cassiel.
+- **⚠️ URGENTE — AliExpress Cyber Monday termina HOY 3 dic 19:59 CT.** Los códigos MXBF mueren hoy. Los 3 AE de esta ronda (ILIFE A30 Pro, Galaxy A57, COLMI R09) dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov: varias pistas ML pueden estar ya muertas (Tab A11 e Idea Tab son del 18 nov; PS5 del 27 nov; X20 Pro de la lista Cyber Monday del 2 dic).
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en EUR/USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.** Los 3 artículos enviados desde China NO mostraron Tax en checkout (HONOR X5i, Nothing Ear, Forerunner 265), mientras el ECOVACS enviado desde México sí (MX$1,396.42, ~12.3%). El ~33.5% de China solo se vio en CHU II, KZ, Solar Lite 2 y Watch 3. **El Tax es específico por artículo/canal: verificar checkout y publicar el rango ficha → total verificado, nunca asumir un porcentaje.**
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+### Robot aspirador (categoría NUEVA — 2 de los 5 robots en limbo)
+
+#### 1. Xiaomi Robot Vacuum X20 Pro (aspira y trapea, estación) — $4,999 MXN (Mercado Libre)
+- **Precio pista:** $4,999 MXN (de $8,499, −41%).
+- **Fuente:** lista de ofertas Cyber Monday ML (búsqueda web, 2 dic 2026) — H10 ronda 9, sin verificar desde la ronda 9.
+- **Tienda esperada:** Xiaomi Official Store (por confirmar).
+- **Por qué podría pasar:** robot con estación a menos de la mitad de su lista; el E5 ya cargado ($1,999 aprox.) es el modelo de entrada, este es el de estación. Candidato fuerte para abrir la categoría robot aspirador.
+- **Verificar:** vendedor oficial Xiaomi + envío Full + MLA exacto + confirmar que es el X20 Pro y no el S20+ (la reserva de las rondas 7–9 advierte posible confusión de modelo con el mismo precio $4,999).
+
+#### 2. ILIFE A30 Pro (robot aspirador, aspira y trapea) — €80 ≈ $1,656 MXN *convertido* (AliExpress)
+- **Precio pista:** €80 ≈ $1,656 MXN *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) — G3 ronda 9.
+- **Tienda esperada:** ILIFE Official Store (por confirmar).
+- **Por qué podría pasar:** el robot aspirador más barato de cualquier tienda en el archivo; ILIFE es marca conocida de robots. Par barato del X20 Pro (ML, $4,999): entrada vs estación.
+- **Verificar:** ficha MX (precio en MXN + Tax en checkout) + tienda oficial ILIFE en ficha + reseñas/volumen + envío a México.
+
+### Tablets (categoría NUEVA — las 2 con pista en MXN)
+
+#### 3. Samsung Galaxy Tab A11 128 GB (Helio G99, 4 GB RAM) — $2,672 MXN (Mercado Libre)
+- **Precio pista:** $2,672 MXN (de $3,599, −25%), envío Full.
+- **Fuente:** Debate, **18 nov 2026** — C1 ronda 8 (condicionales). https://www.debate.com.mx/tecnologia/adelanta-la-navidad-con-la-samsung-galaxy-tab-a11-en-25-de-descuento-con-mercado-libre-20261118-0120.html
+- **Tienda esperada:** ⚠️ la fuente dice "distribuidor autorizado", NO tienda oficial Samsung — **el punto decisivo de la verificación**.
+- **Por qué podría pasar:** tablet de entrada Samsung para Navidad; el modelo más barato de la categoría con pista en MXN.
+- **Verificar:** vendedor en ficha (si no es tienda oficial Samsung, falla por la regla de tienda oficial) + vigencia (pista del 18 nov, Cyber Monday ML fue el 30 nov) + MLA exacto.
+
+#### 4. Lenovo Idea Tab 11" (Dimensity 6300, 6 GB RAM, 128 GB, teclado + lápiz incluidos) — $4,499 MXN (Mercado Libre)
+- **Precio pista:** $4,499 MXN (de $6,999, −35%).
+- **Fuente:** Debate, **18 nov 2026** — C2 ronda 8 (condicionales). https://www.debate.com.mx/tecnologia/tablet-lenovo-ideal-para-navidad-35-de-descuento-en-mercado-libre-incluye-lapiz-20261118-0211.html
+- **Tienda esperada:** Lenovo Official Store (por confirmar).
+- **Por qué podría pasar:** tablet con teclado y lápiz digital incluidos — el paquete completo por $4,499. Par con la Tab A11: entrada Samsung vs paquete Lenovo.
+- **Verificar:** vendedor oficial Lenovo + que el teclado y el lápiz vengan incluidos en la variante elegida + vigencia (18 nov) + MLA exacto.
+
+### Celulares (categoría NUEVA)
+
+#### 5. Samsung Galaxy A57 5G — €276.54 ≈ $5,722 MXN *convertido* (AliExpress)
+- **Precio pista:** €276.54 ≈ $5,722 MXN *convertido* (de €469.99, −41%).
+- **Fuente:** nolodejesescapar, Black Friday AE, 2 dic 2026 (ES) — C3 ronda 10 (condicionales).
+- **Tienda esperada:** Samsung Official Store (por confirmar).
+- **Por qué podría pasar:** modelo nuevo de la gama media Samsung a ~$5,722; el celular de precio medio más equilibrado de los condicionales (por debajo del S26 FE $14,499 y del Magic 8 Pro €733 ≈ $15,166).
+- **Verificar:** ficha MX (precio en MXN + Tax en checkout) + tienda oficial Samsung en ficha + reseñas/volumen + envío a México. ⚠️ Cyber Monday AE muere 3 dic 19:59 CT.
+
+### Consolas de sobremesa (categoría NUEVA)
+
+#### 6. PlayStation 5 con 2 juegos — $11,999–12,499 MXN (Mercado Libre)
+- **Precio pista:** $11,999–12,499 MXN (36 MSI según la nota).
+- **Fuente:** lado.mx / Xataka, 27 nov 2026 — S20 ronda 9 (también S8 ronda 6). https://lado.mx/trending/41664/
+- **Tienda esperada:** tienda oficial (por confirmar — Sony/PlayStation).
+- **Por qué podría pasar:** la consola de sobremesa más vendida, con 2 juegos incluidos; abre la categoría consolas de sobremesa.
+- **Verificar:** ⚠️ el precio NO está confirmado en el extracto ("puede que... 11,999") — verificar el precio real en ML antes de considerar + vendedor oficial + qué 2 juegos incluye + envío. Ticket alto ($11,999+).
+
+### Localizadores (categoría NUEVA)
+
+#### 7. Samsung SmartTag2 (2023, Bluetooth + UWB, IP67, blanco) — $477 MXN (Mercado Libre)
+- **Precio pista:** $477 MXN (normal $944, **−49%**, veredicto Veredicto "Buen precio"), 6 vendedores en ML.
+- **Fuente:** Veredicto, edición **2 dic 2026** — G8 ronda 6. https://www.veredicto.com.mx/categoria/MLM_AUDIFONOS (ítem #14 de esa página)
+- **Tienda esperada:** Samsung Official Store (por confirmar).
+- **Por qué podría pasar:** descuento REAL validado contra historial (no contra ancla), −49%. Localizador con UWB para encontrar llaves/mochila/maleta desde el celular Samsung. El UGREEN FineTrack se descartó por estar en Amazon aparcado; este es el localizador viable en ML.
+- **Verificar:** vendedor oficial Samsung + MLA exacto + envío. Cupón: $477 < $500 → ninguno (queda a $23 del umbral).
+
+### Anillo inteligente (categoría NUEVA)
+
+#### 8. COLMI R09 Smart Ring (anillo inteligente, con estuche de carga) — $37.04 USD ≈ $728 MXN *convertido* (AliExpress)
+- **Precio pista:** $37.04 USD ≈ $728 MXN *convertido* (de $76.47, −52%).
+- **Fuente:** ChapatuPromo, lista smartwatches, **1 dic 2026** (mínimo histórico) — S6 ronda 7 (segunda línea).
+- **Tienda esperada:** COLMI Official Store (por confirmar).
+- **Por qué podría pasar:** anillo inteligente (sueño, frecuencia cardíaca, pasos) con estuche de carga; el wearable más distinto del catálogo y la categoría nueva más barata de la ronda.
+- **Verificar:** ⚠️ COLMI es marca de segundo tier — vendedor oficial + reseñas/volumen en ficha antes de promover + ficha MX (precio en MXN + Tax) + tallas disponibles + envío a México. ⚠️ Cyber Monday AE muere 3 dic 19:59 CT.
+
+## Reservas ronda 11 (sin verificar — se mantienen para la ronda 12)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| Dreame D15 (solo aspira, 300 min, 10.0/10 Radar) | $3,999 MXN (cupón → $3,686) | H10 ronda 7 (ML) |
+| Xiaomi H50 Pro (robot, 15,000 Pa, brazos duales) | €342.51 ≈ $7,087 MXN | G3 ronda 10 (AE) |
+| Ecovacs Deebot N20e (con estación, 300 min, 9.3/10) | $5,599–5,999 MXN | S3 ronda 7 (ML) |
+| Xiaomi Robot Vacuum X20 Max (aspira y trapea, estación) | $7,500 MXN (de $12,999, −42%) | S14 ronda 9 (ML) |
+| Mova E20s Pro (aspira + trapea, 285 min, 9.8/10) | $4,899 MXN (cupón → $4,586) | H11 ronda 7 (ML) |
+| Dreame D9 Max Gen 2 (6,000 Pa, LDS) | $3,266 MXN (cupón → $2,953) | G4 ronda 6 (ML) |
+| Roborock Q7 L5 (LiDAR, 8,000 Pa) | $4,499 MXN (cupón → $4,186) | G5 ronda 6 (ML) |
+| Dreame D10 Plus Gen 2 (vaciado automático 90 días) | $5,698 MXN (cupón → $5,098) | G6 ronda 6 (ML) |
+| Dreame D15 Plus (con estación, 300 min) | $6,499 MXN (cupón → $5,899) | G7 ronda 6 (ML) |
+| Xiaomi Robot Vacuum S40 (solo aspira, 180 min) | $3,521 MXN (cupón → $3,208) | H12 ronda 7 (ML) |
+| Redmi Pad 2 Pro | €181 ≈ $3,745 MXN | C6 ronda 10 (AE) |
+| Xiaomi Pad 8 | €310 ≈ $6,414 MXN | C7 ronda 10 (AE) |
+| Honor Pad X9Q (6 GB + 128 GB, envío desde México) | $2,911 MXN (de $8,972, −68%) | C2 ronda 7 (AE) |
+| Samsung Galaxy S26 FE | $14,499 MXN (de $19,299, −25%) | C2 ronda 10 (ML) |
+| Samsung Galaxy S26 Ultra | $27,999 MXN (de $38,999, −28%) | C1 ronda 10 (ML) |
+| POCO X8 Pro Max 5G 12/256GB | €373 ≈ $7,717 MXN | C4 ronda 10 (AE) |
+| HONOR Magic 8 Pro | €733 ≈ $15,166 MXN | C5 ronda 10 (AE) |
+| Motorola Edge 70 Fusion 256 GB (+ Moto Buds) | $6,882 MXN (de $10,999, −37%) | C5 ronda 8 (ML) |
+| realme 15 5G (256 GB, cámara Sony 50 MP) | $5,159.98 MXN (cupón → $4,659.98) | C1 ronda 6 (ML) |
+| OPPO Reno16 F 5G (7,000 mAh, 80W) | $8,511.31 MXN (cupón → $8,361.31) | C2 ronda 6 (ML) |
+| Amazon Echo Show 8 3ª gen (Alexa, pantalla 8") | $1,599 MXN (de $2,499, −36%) | H11 ronda 9 (ML) |
+| Marshall Emberton III (bocina, IP67, 32 h) | $3,999 MXN | H6 ronda 9 (ML) |
+| JBL Flip 7 (bocina, IP68, 16 h) | $3,199 MXN | H2 ronda 9 (ML) |
+| Huawei Watch GT 7 Pro (AMOLED, detección de caídas) | €255.01 ≈ $5,276 MXN | G4 ronda 10 (AE) |
+| Huawei Watch Fit 5 Pro (zafiro, ECG, NFC, 3000 nits) | $3,701 MXN (de $6,999, −47%) | H4 ronda 10 (ML) |
+| realme TechLife Buds (TWS, ANC, 36 h) | $341 MXN | H3 ronda 10 (ML) |
+| UGREEN Smart Tag Bluetooth Tracker | $8.16 USD ≈ $160 MXN (cupón → ~$82) | G14 ronda 7 (AE) |
+| Sony DualSense blanco (control PS5) | €48.95 ≈ $1,013 MXN | G4 ronda 9 (AE) — ⚠️ riesgo de falsificación en AE; solo si la tienda es oficial Sony |
+
+## Qué falta verificar en vivo — Ronda 11 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina HOY 3 dic 19:59 CT** (códigos MXBF mueren hoy); los 3 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y varias pistas ML pueden estar ya muertas (Tab A11 e Idea Tab del 18 nov, PS5 del 27 nov, SmartTag2 del 2 dic — esa es fresca).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: Xiaomi, ILIFE — AE —, Samsung, Lenovo, Sony; AE: ILIFE, Samsung, COLMI). **El punto decisivo de esta ronda es la Tab A11** (la fuente dice "distribuidor autorizado", no tienda oficial) y el **COLMI R09** (marca de segundo tier: vendedor + reseñas deciden).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen — verificar el total de checkout de cada AE y publicar el rango ficha → checkout verificado, sin asumir porcentaje por país de envío.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** X20 Pro vs E5 cargado (estación $4,999 vs entrada $1,999); ILIFE A30 Pro vs X20 Pro (barato vs estación); Tab A11 vs Idea Tab (entrada Samsung $2,672 vs paquete Lenovo $4,499); A57 vs S26 FE/S26 Ultra (gama media ~$5,722 vs $14,499/$27,999); SmartTag2 vs UGREEN Smart Tag (ML $477 vs AE ~$160); COLMI R09 vs ningún anillo cargado (categoría nueva, sin par).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo PS5: consola grande, confirmar envío Full; ojo AE: envío desde China, confirmar que envía a México).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** Tab A11 e Idea Tab (18 nov), PS5 (27 nov), SmartTag2 (2 dic, fresca), X20 Pro (lista Cyber Monday 2 dic, fresca), ILIFE/A57 (2 dic, frescas), COLMI R09 (1 dic, mínimo histórico). Y ojo con el precio NO confirmado del PS5 ("puede que... 11,999") y la posible confusión X20 Pro vs S20+ ($4,999 en ambos).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan 5 robots en espera tras el rechazo del T50 PRO Omni en ronda 10 (X20 Pro, X20 Max, ILIFE A30 Pro, H50 Pro, N20e) + la familia GeekandLife/Radar (D9 Max, Q7 L5, D10 Plus, D15 Plus, S40, D15, E20s Pro) — la ronda 11 verifica 2 (X20 Pro, ILIFE); si pasan, la categoría se abre con ellos; (b) ¿se abren los **celulares**? A57 en TOP 8 ronda 11; S26 Ultra/FE, X8 Pro Max, Magic 8 Pro, Edge 70 Fusion, realme 15, Reno16 F en reservas; (c) ¿se abren las **tablets**? Tab A11 + Idea Tab en TOP 8; Redmi Pad 2 Pro, Xiaomi Pad 8, Honor Pad X9Q en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11; (f) ¿entra el **anillo inteligente**? COLMI R09 en TOP 8 ronda 11; (g) ¿entra la categoría **localizadores**? SmartTag2 en TOP 8; UGREEN Smart Tag en reservas; (h) ¿entra **hogar**? (plancha Oster fuera del nicho tech/fitness; Echo Show 8 en reservas — hogar inteligente, categoría que ya existe); (i) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (j) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (k) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (l) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
+10. **Total acumulado:** 390 (rondas 1–10) + 0 nuevos (ronda 11: los 8 salen de rondas anteriores, ya contados) = **390 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
