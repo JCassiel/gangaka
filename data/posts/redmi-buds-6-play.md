@@ -17,7 +17,7 @@ Los audífonos que venían con el celular ya se escuchan bajito o se les acabó 
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Xiaomi, la ficha marca MX$279 (precio de lista MX$299), con envío gratis por FULL. La tienda es Xiaomi, Tienda oficial, con 4.8/5 y 261,026 opiniones, más de 100,000 vendidos.
+En Mercado Libre, en la tienda oficial de Xiaomi, la ficha marca MX$279 (precio de lista MX$299), con envío gratis por FULL. Ojo: la oferta principal que muestra la ficha hoy es de MX$269 con el vendedor ARIFY; la de Xiaomi Tienda oficial a MX$279 sigue en «Otras opciones de compra». La tienda es Xiaomi, Tienda oficial, con 4.8/5 y 261,026 opiniones, más de 100,000 vendidos.
 
 Ojo con el nombre: la tienda oficial solo tiene los Redmi Buds 6 Play, no el Buds 6 normal. Este post es de los Redmi Buds 6 Play, y así debes buscarlos: si una ficha dice solo "Redmi Buds 6", no es este modelo.
 

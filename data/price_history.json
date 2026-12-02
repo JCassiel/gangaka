@@ -1134,5 +1134,21 @@
     "product_id": "ninja-nutri-blender-bn300",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2077.96,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1573.72,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-professional-plus-bn701laa",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

@@ -227,14 +227,14 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1689
     # Ronda 4 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
-    assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2011.3
+    assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2077.96
     assert by_id["magcubic-hy320pro"]["price"]["amount"] == 1390.96
     # Reservas ronda 4 (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["ninja-nutri-blender-bn300"]["price"]["amount"] == 1178.78
     assert by_id["baseus-cargador-coche-160w"]["price"]["amount"] == 362.17
     # Ronda 5 (5 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-space-one"]["price"]["amount"] == 969.04
-    assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1562
+    assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1573.72
     assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 455.92
     assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 480.91
     assert by_id["haylou-s40-anc"]["price"]["amount"] == 782.84
@@ -702,7 +702,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 142
+    assert len(history) == 144
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

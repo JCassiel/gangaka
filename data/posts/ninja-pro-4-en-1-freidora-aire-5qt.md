@@ -17,9 +17,9 @@ Cocinar en casa todos los días cansa: prender el horno tarda, calienta toda la 
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $2,011.30 MXN (precio de lista $3,799 MXN, 47% OFF), con envío gratis por FULL y llegada mañana. La tienda es Ninja, Tienda oficial, con 4.9/5 y 417 opiniones, más de 1,000 vendidos y distintivo MÁS VENDIDO.
+En Mercado Libre, en la tienda oficial de Ninja, la ficha marca $2,077.96 MXN (precio de lista $3,799 MXN, 45% OFF), con envío gratis por FULL y llegada mañana. La tienda es Ninja, Tienda oficial, con 4.9/5 y 417 opiniones, más de 1,000 vendidos y distintivo MÁS VENDIDO.
 
-El precio efectivo quedaría en $1,861.30 MXN con el cupón de $150 OFF en compras desde $1,200. Es un cupón por umbral, así que conviene confirmar su aplicación en checkout. En la página de Cupones también se vio en vivo un 10% OFF en Electrónicos (mínimo $1,500, tope $300), que daría $1,810.17 MXN: eso no está verificado en checkout, tómalo como posibilidad, no como hecho. Y ojo con los meses sin intereses: los reales son 4 meses sin intereses con tarjeta Mercado Pago, no 12. Verificado en vivo el 2 de diciembre de 2026.
+El precio efectivo quedaría en $1,927.96 MXN con el cupón de $150 OFF en compras desde $1,200. Es un cupón por umbral, así que conviene confirmar su aplicación en checkout. En la página de Cupones también se vio en vivo un 10% OFF en Electrónicos (mínimo $1,500, tope $300), que daría $1,870.16 MXN: eso no está verificado en checkout, tómalo como posibilidad, no como hecho. Y ojo con los meses sin intereses: los reales son 4 meses sin intereses con tarjeta Mercado Pago, no 12. Verificado en vivo el 2 de diciembre de 2026.
 
 ## Para quién sí
 
@@ -38,7 +38,7 @@ El precio efectivo quedaría en $1,861.30 MXN con el cupón de $150 OFF en compr
 
 - Vendedor: Ninja, Tienda oficial, 4.9/5 con 417 opiniones, más de 1,000 vendidos, MÁS VENDIDO. Compra solo en la tienda oficial.
 - Modelo: AF141LAA, freidora de aire 4 en 1 de 5 qt, según la ficha de la tienda oficial.
-- Precio: $2,011.30 MXN frente a un precio de lista de $3,799 MXN (47% OFF); efectivo $1,861.30 MXN con el cupón de $150 OFF en $1,200 (confirma su aplicación en checkout). El 10% OFF de Cupones que daría $1,810.17 MXN no está verificado en checkout.
+- Precio: $2,077.96 MXN frente a un precio de lista de $3,799 MXN (45% OFF); efectivo $1,927.96 MXN con el cupón de $150 OFF en $1,200 (confirma su aplicación en checkout). El 10% OFF de Cupones que daría $1,870.16 MXN no está verificado en checkout.
 - Envío: gratis por FULL, llega mañana, según la ficha. Meses sin intereses reales: 4 meses con tarjeta Mercado Pago, no 12.
 
 ## Preguntas frecuentes
@@ -49,7 +49,7 @@ Sí: la ficha es de Ninja, Tienda oficial, con 4.9/5 y 417 opiniones, más de 1,
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-$2,011.30 MXN, con precio de lista de $3,799 MXN: 47% OFF, verificado en vivo el 2 de diciembre de 2026. Con el cupón de $150 OFF en $1,200, el efectivo quedaría en $1,861.30 MXN (confirma su aplicación en checkout).
+$2,077.96 MXN, con precio de lista de $3,799 MXN: 45% OFF, verificado en vivo el 2 de diciembre de 2026. Con el cupón de $150 OFF en $1,200, el efectivo quedaría en $1,927.96 MXN (confirma su aplicación en checkout).
 
 ### ¿Cuándo llega?
 
