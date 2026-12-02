@@ -1014,12 +1014,12 @@ def rss_feed_xml(posts: list, site: dict) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
         "<channel>\n"
-        f"<title>{html.escape(site['site_name'])} — Blog</title>"
-        f"<link>https://{site['domain']}/blog/</link>"
-        f"<description>{html.escape(site['subtitle'])}</description>"
-        "<language>es-MX</language>"
-        f"<lastBuildDate>{last_build}</lastBuildDate>"
-        + "".join(items) +
+        f"<title>{html.escape(site['site_name'])} — Blog</title>\n"
+        f"<link>https://{site['domain']}/blog/</link>\n"
+        f"<description>{html.escape(site['subtitle'])}</description>\n"
+        "<language>es-MX</language>\n"
+        f"<lastBuildDate>{last_build}</lastBuildDate>\n"
+        + "\n".join(items) +
         "\n</channel>\n</rss>\n"
     )
 
