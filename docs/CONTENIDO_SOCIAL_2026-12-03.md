@@ -1679,6 +1679,56 @@ final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A37. COLMI R09 Smart Ring — mié 13 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$505.69,
+lista MX$1,399.90, 64% OFF; checkout verificado MX$420.63
+(cupón MXBF15 −MX$80 + Coins −MX$5.06, sin Tax). Vendedor:
+ColMi official store, 96.6% positivas, 7,385 seguidores,
+4.7/5 (197 reseñas verificadas), +1,000 vendidos. Variante
+negra, talla 8 (por defecto). Monitor de salud y sueño,
+temperatura de piel, hasta 60 días de batería. Envío gratis
+(10–16 dic, iMile/J&T). Otras variantes oficiales MX$453.28
+y MX$539.90. Link de
+referido: https://s.click.aliexpress.com/e/_c2wdEpQN
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón MXBF15 venció. Esta pieza va el
+13 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Salud y sueño sin reloj en la muñeca.
+>
+> El COLMI R09 Smart Ring está en MX$505.69 en ficha (64% OFF sobre MX$1,399.90), en la tienda oficial de COLMI en AliExpress. En checkout verificado baja a MX$420.63 con cupón y monedas. Monitor de salud y sueño, temperatura de piel y hasta 60 días de batería.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Anillo inteligente o smartwatch para medir tu sueño?
+
+**Hashtags IG:** #Gangaka #OfertasTech #COLMI #SmartRing #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> COLMI R09 Smart Ring: MX$505.69 en ficha, MX$420.63 en checkout verificado (64% OFF). Sueño, salud y 60 días de batería. https://s.click.aliexpress.com/e/_c2wdEpQN
+
+**Facebook (texto exacto propuesto):**
+
+> Un anillo que mide tu sueño y tu salud sin reloj pesado: COLMI R09 Smart Ring en MX$505.69 en ficha (64% OFF sobre MX$1,399.90). Vendedor: ColMi official store, 96.6% positivas, 7,385 seguidores, 4.7/5 con 197 reseñas verificadas, +1,000 vendidos. En checkout verificado baja a MX$420.63 (cupón MXBF15 + Coins, sin Tax). Monitor de salud y sueño, temperatura de piel, hasta 60 días de batería. Envío gratis (10–16 dic). Variante negra, talla 8.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c2wdEpQN
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** anillo inteligente negro sobre una mesa, junto a su estuche de carga.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1695,11 +1745,11 @@ final en AliExpress varía por cuenta y cupones.
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
       para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
-      3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33 y 10–12 ene
-      para A34–A36).
+      3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
+      para A34–A36 y 13 ene para A37).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A36,
+      con un máximo de una por día; si prefiere otras fechas para A9–A37,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
