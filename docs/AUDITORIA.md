@@ -85,5 +85,17 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
 - 1 dic 2026 — Descargados 10/10 archivos v3 a Descargas del Mac
   (tarea de recuperación; sin modificar el chat, sin aplicar nada).
   Pendiente: Cassiel los envía cuando esté en su Mac.
+- 1 dic 2026 — V3 "El Radar" APLICADA y DESPLEGADA (commit bf619d2,
+  deploy 3e2e6db2; gangaka.com 200 + sitemap 200 + ficha Claw 200;
+  main.css en vivo con #C8F542). 22 tests en verde (6 nuevos:
+  sparkline vacío/1 obs/2 obs, badge min/good/vacío, featured
+  order+verdict, radar del día en home), build 21 páginas. Producto
+  del día: MSI Claw 8 AI+ nueva — "Está en su mínimo histórico"
+  (todos los verificados están en su mínimo: 1 observación cada
+  uno). 12 sparklines en home (1 hero + 11 tarjetas), 11 badges.
+  Orden de tarjetas: ratio precio/mínimo, desempate fecha más
+  reciente. Nota: `git add -A` volvió a arrastrar
+  .github/workflows/ci.yml y el push fue rechazado; se recompuso sin
+  él (ci.yml sigue solo en local).
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
