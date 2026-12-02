@@ -48,6 +48,11 @@ ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
               "ugreen-steam-deck-dock-6-en-1"]
 
 
+# Borradores nuevos (ronda 3): no se generan hasta quitarles draft.
+NEW_DRAFTS = ["xiaomi-smart-band-9-active", "tapo-c200",
+              "xiaomi-tv-box-s-3rd-gen", "8bitdo-ultimate-2c"]
+
+
 # --- Frontmatter y carga de posts ---
 
 
@@ -69,12 +74,12 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
         B.parse_post_file(bad)
 
 
-def test_load_posts_todos_publicados():
+def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
     assert len(posts) == 12
     assert errors == []
-    assert drafts == 0
+    assert drafts == 4  # los 4 de la ronda 3 siguen en borrador
 
 
 def test_checkout_range_en_datos():
@@ -117,7 +122,7 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     summary = B.build_site(out)
     assert summary["pages"] == 51
     assert summary["posts"] == 12
-    assert summary["drafts"] == 0
+    assert summary["drafts"] == 4
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS:
@@ -127,6 +132,11 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     assert "https://gangaka.com/blog/" in sitemap
     for slug in ALL_DRAFTS:
         assert f"/blog/{slug}/" in sitemap
+    # Los borradores no se generan: ni página, ni índice, ni sitemap.
+    for slug in NEW_DRAFTS:
+        assert f"/blog/{slug}/" not in blog_index
+        assert f"https://gangaka.com/blog/{slug}/" not in sitemap
+        assert not (out / "blog" / slug / "index.html").is_file()
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
     # La home lista los 3 más recientes (misma fecha: desempata el slug
@@ -155,7 +165,7 @@ def test_posts_publicados_resumen(published_site):
     out, summary = published_site
     assert summary["pages"] == 51  # 22 base + 12 posts + 13 fichas fitness + 4 ronda 3
     assert summary["posts"] == 12
-    assert summary["drafts"] == 0
+    assert summary["drafts"] == 4  # los 4 de la ronda 3 siguen en borrador
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 51
     for slug in ALL_DRAFTS:
@@ -303,3 +313,62 @@ def test_listicle_solo_productos_con_link():
     for pid in linked:
         assert pid in by_id, f"producto inexistente: {pid}"
         assert B.is_publishable(by_id[pid]), f"sin link activo: {pid}"
+
+
+# --- Borradores nuevos (ronda 3) ---
+
+
+def test_borradores_nuevos_frontmatter_foto_y_producto_con_link():
+    by_id = {p["id"]: p for p in load("products.json")}
+    for slug in NEW_DRAFTS:
+        fm, body = B.parse_post_file(DATA / "posts" / f"{slug}.md")
+        assert fm["slug"] == slug
+        assert fm["date"] == "2026-12-01"
+        assert fm["updated"] == "2026-12-01"
+        assert fm["type"] == "product"
+        assert fm["product_id"] == slug
+        assert fm["draft"] == "true"
+        assert fm["image"] == f"{slug}.jpg"
+        assert fm["image_alt"]
+        assert fm["image_credit"]
+        assert (REPO / "src" / "assets" / "blog" / f"{slug}.jpg").is_file()
+        assert B.is_publishable(by_id[slug])
+        assert "Cassiel" not in body
+
+
+def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
+    data_dir = published_data(tmp_path, ALL_DRAFTS + NEW_DRAFTS)
+    use_data(monkeypatch, data_dir)
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 55  # 51 + 4 posts nuevos
+    assert summary["posts"] == 16
+    assert summary["drafts"] == 0
+    sitemap = read(out, "sitemap.xml")
+    assert sitemap.count("<url>") == 55
+    esperados = {
+        "xiaomi-smart-band-9-active": (
+            "Xiaomi Smart Band 9 Active hoy: $599 MXN (mínimo histórico)",
+            "https://meli.la/2ZoS8u7"),
+        "tapo-c200": (
+            "TP-Link Tapo C200 hoy: $499 MXN (mínimo histórico)",
+            "https://meli.la/27vEFE8"),
+        "xiaomi-tv-box-s-3rd-gen": (
+            "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (mínimo histórico)",
+            "https://meli.la/1yzhnQQ"),
+        "8bitdo-ultimate-2c": (
+            "8BitDo Ultimate 2C hoy: $418.09 MXN (mínimo histórico)",
+            "https://s.click.aliexpress.com/e/_c3HzVBbP"),
+    }
+    for slug, (titulo, link) in esperados.items():
+        html_text = read(out, "blog", slug, "index.html")
+        assert titulo in html_text
+        assert link in html_text
+        assert '"@type": "Article"' in html_text
+        assert f"https://gangaka.com/blog/{slug}/" in sitemap
+    # Con los 4 publicados, la home lista los 3 más recientes (misma
+    # fecha: desempata el slug descendente): TV Box, Band y dock UGREEN.
+    home = read(out, "index.html")
+    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
+                 "ugreen-steam-deck-dock-6-en-1"):
+        assert f"/blog/{slug}/" in home
