@@ -977,6 +977,21 @@ def build_site(out_dir: Path) -> dict:
     if post_errors:
         raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
     post_by_product = {p["product_id"]: p for p in posts if p["type"] == "product"}
+    # Título y descripción de cada post (los de producto se generan desde
+    # los datos: nombre + precio + veredicto). Se calculan aquí porque la
+    # home y el índice los usan antes de generar las páginas de los posts.
+    for post in posts:
+        if post["type"] == "product":
+            product = post["product"]
+            _verdict, tone = featured_verdict(product, history)
+            label = VERDICT_LABELS[tone]
+            post["display_title"] = (
+                f"{product['name']} hoy: {post_price_display(product)} ({label})"
+            )
+            post["description"] = blog_meta_description(product, history, label)
+        else:
+            post["display_title"] = post["title"]
+            post["description"] = post["description"]
     # Regla del dueño (1 dic 2026): solo se publica lo que tiene link
     # de referido efectivo. Los productos sin link quedan en datos,
     # pendientes de que su link se recoja y se verifique.
@@ -1111,12 +1126,8 @@ def build_site(out_dir: Path) -> dict:
     for post in posts:
         if post["type"] == "product":
             product = post["product"]
-            _verdict, tone = featured_verdict(product, history)
-            label = VERDICT_LABELS[tone]
-            display_title = (
-                f"{product['name']} hoy: {post_price_display(product)} ({label})"
-            )
-            description = blog_meta_description(product, history, label)
+            display_title = post["display_title"]
+            description = post["description"]
             intro = (
                 verdict_box_html(product, history)
                 + '<div class="blog-price-block">'
@@ -1140,12 +1151,10 @@ def build_site(out_dir: Path) -> dict:
                 f"Post actualizado el {post['updated']}"
             )
         else:
-            display_title = post["title"]
+            display_title = post["display_title"]
             description = post["description"]
             intro = ""
             updated_line = f"Post actualizado el {post['updated']}"
-        post["display_title"] = display_title
-        post["description"] = description
         content = render_template(blog_post_tpl, {
             "post_date": post["date"],
             "display_title": display_title,
