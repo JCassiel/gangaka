@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (34 de 40 fotos cargadas; quedan 6: 4 de ML + Ninja Nutri-Blender BN300 + Baseus cargador coche 160W.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (36 de 45 fotos cargadas; quedan 9: 4 de ML + Anker Soundcore Space One + Ninja Professional Plus BN701LAA + Baseus EP10 Pro ANC + HAYLOU Flowbuds N55 + HAYLOU S40 ANC.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -34,18 +34,42 @@
       "tienda": "mercadolibre-mx"
     },
     {
-      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo /p/MLM44628454) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "ninja-nutri-blender-bn300",
-      "item_id": "MLM44628454",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM44628454",
+      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "anker-soundcore-space-one",
+      "item_id": "MLM29041007",
+      "listing_url": "https://www.mercadolibre.com.mx/p/MLM29041007",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "mercadolibre-mx"
     },
     {
-      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress 1005012155701410 (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "baseus-cargador-coche-160w",
-      "item_id": "1005012155701410",
-      "listing_url": "https://es.aliexpress.com/item/1005012155701410.html",
+      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "ninja-professional-plus-bn701laa",
+      "item_id": "MLM52768030",
+      "listing_url": "https://www.mercadolibre.com.mx/p/MLM52768030",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "baseus-ep10-pro-anc",
+      "item_id": "1005008870372901",
+      "listing_url": "https://es.aliexpress.com/item/1005008870372901.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "haylou-flowbuds-n55",
+      "item_id": "1005011755232439",
+      "listing_url": "https://es.aliexpress.com/item/1005011755232439.html",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "haylou-s40-anc",
+      "item_id": "1005010305059795",
+      "listing_url": "https://es.aliexpress.com/item/1005010305059795.html",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "aliexpress"
     }

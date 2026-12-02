@@ -1130,7 +1130,7 @@
       "mercadolibre-mx": "MLM44628454"
     },
     "id": "ninja-nutri-blender-bn300",
-    "image": null,
+    "image": "ninja-nutri-blender-bn300.jpg",
     "links": {
       "mercadolibre-mx": "https://meli.la/24k6f5H"
     },
@@ -1156,7 +1156,7 @@
       "aliexpress": "1005012155701410"
     },
     "id": "baseus-cargador-coche-160w",
-    "image": null,
+    "image": "baseus-cargador-coche-160w.jpg",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c45nEchR"
     },
@@ -1169,6 +1169,142 @@
       "min": null,
       "note": "Cyber Monday: ficha MX$362.17 (lista MX$1,005.01, 64% OFF). Precio final aproximado: el cupón MXBF1 (MX$50 OFF en MX$250, vigente hasta 3 dic 19:59 CT) podría bajarlo a MX$312.17 — no verificado en checkout. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 18–29 dic). Vendedor: BASEUS Official Store, 98.6% positivas, 3.5M seguidores, 4.9/5 (681 reseñas), 5,000+ vendidos. Variante 160W Black (única), magnético, USB-C. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — BASEUS Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM29041007"
+    },
+    "id": "anker-soundcore-space-one",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/17TQHiS"
+    },
+    "name": "Anker Soundcore Space One",
+    "niche": "tech",
+    "price": {
+      "amount": 969.04,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Soundcore, 4.8/5 (5,888 opiniones), +10,000 vendidos. Lista $2,299 (57% OFF). Envío gratis FULL (llega mañana). Bluetooth 5.3, Hi-Res, 40 h con ANC, color negro. Ningún cupón aplicable a una sola unidad (los de Ankerdirectmx exigen compra mínima de $1,270). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM52768030"
+    },
+    "id": "ninja-professional-plus-bn701laa",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1RhJBzY"
+    },
+    "name": "Ninja Professional Plus BN701LAA",
+    "niche": "tech",
+    "price": {
+      "amount": 1562,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Ninja, 4.9/5 (13,583 opiniones), +50,000 vendidos, MÁS VENDIDO. Lista $2,499.99 (37% OFF). Envío gratis FULL (llega mañana). 1400 W, jarra 2.1 L, Auto-iQ. El $1,546.38 que aparece en la ficha es precio mayorista por llevar 2 o más unidades, no un cupón. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Ninja",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005008870372901"
+    },
+    "id": "baseus-ep10-pro-anc",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4o4xPxR"
+    },
+    "name": "Baseus EP10 Pro ANC",
+    "niche": "tech",
+    "price": {
+      "amount": 455.92,
+      "checkout_max": 455.92,
+      "checkout_min": 355.92,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$455.92 (lista MX$803.33, 43% OFF). Precio final aproximado MX$355.92–455.92: MX$355.92 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+, vigente hasta 3 dic 19:59 CT) y Perks (−MX$20), verificado en checkout. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 18–29 dic). Vendedor: BASEUS Co.,Ltd. Store, 97.3% positivas, 849.9K seguidores, 4.8/5 (4,961 reseñas), 10,000+ vendidos. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — BASEUS Co.,Ltd. Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005011755232439"
+    },
+    "id": "haylou-flowbuds-n55",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4c1Mb25"
+    },
+    "name": "HAYLOU Flowbuds N55",
+    "niche": "tech",
+    "price": {
+      "amount": 480.91,
+      "checkout_max": 480.91,
+      "checkout_min": 380.91,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$480.91 (lista MX$1,034.54, 53% OFF). Precio final aproximado MX$380.91–480.91: MX$380.91 con el cupón MXBF15 (−MX$80) y Perks (−MX$20), verificado en checkout; con monedas de AliExpress puede bajar a MX$356.80. Los cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: Haylou Official Store, 96.9% positivas, 410.6K seguidores, 4.7/5 (1,323 reseñas), 5,000+ vendidos. ANC 54 dB, LDAC. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005010305059795"
+    },
+    "id": "haylou-s40-anc",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3M9rFwl"
+    },
+    "name": "HAYLOU S40 ANC",
+    "niche": "tech",
+    "price": {
+      "amount": 782.84,
+      "checkout_max": 782.84,
+      "checkout_min": 644.84,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$782.84 (lista MX$1,769.77, 55% OFF). Precio final aproximado MX$644.84–782.84: MX$644.84 con cupones (−MX$118) y Perks (−MX$20), verificado en checkout; con monedas de AliExpress puede bajar a MX$605.67. Los cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: Haylou Official Store, 96.9% positivas, 410.6K seguidores, 4.8/5 (233 reseñas), 1,000+ vendidos. 90 h de batería (ANC apagado), LDAC, ANC 50 dB. El micrófono desmontable no quedó confirmado en la ficha. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
       "source_date": "2026-12-02",
       "status": "verified"
     },

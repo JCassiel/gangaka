@@ -342,5 +342,45 @@
     "product_id": "baseus-cargador-coche-160w",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 969.04,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "anker-soundcore-space-one",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1562,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-professional-plus-bn701laa",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 455.92,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "baseus-ep10-pro-anc",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 480.91,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-flowbuds-n55",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 782.84,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-s40-anc",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
