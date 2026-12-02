@@ -869,6 +869,13 @@ def test_medicion_clics_salientes(tmp_path):
     assert "/api/clicks" in worker_text
     assert "env.ASSETS.fetch" in worker_text
     assert "outgoing_click" in worker_text
+    # P0-3b: conteos en KV (binding CLICS_KV) + lectura GET /api/clicks.
+    assert "env.CLICS_KV" in worker_text
+    assert "clics:total:${product_id}" in worker_text
+    assert "clics:${day}:${product_id}:${store}" in worker_text
+    assert "waitUntil" in worker_text
+    assert 'request.method === "GET"' in worker_text
+    assert "last_7_days" in worker_text
     assert not (out / "functions").exists()
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "/api/clicks" in js

@@ -38,15 +38,22 @@ El Worker responde 204 y escribe el evento en los **logs del Worker**
 (Cloudflare dashboard → Workers & Pages → `gangaka` → Logs), en formato
 JSON con `event: "outgoing_click"`.
 
-## Pendiente (agregación)
+## Agregación en KV (P0-3b, HECHO 2 dic 2026)
 
-Para ver conteos por producto/tienda/día en un panel hay que agregar un
-binding **KV** al proyecto `gangaka` desde el dashboard de Cloudflare
-(Workers & Pages → Settings → Functions → KV namespace bindings) y
-hacer que el Worker incremente un contador por clave
-`clics:<fecha>:<product_id>:<store>`. Sin ese paso, la medición existe
-pero solo se consulta en los logs. No se inventó ningún contador: hasta
-que el KV exista, no hay cifras de clics que reportar.
+El namespace **`gangaka-clics`** y el binding **`CLICS_KV`** (variable
+`CLICS_KV`, entorno Production) se crearon desde el dashboard 2 dic 2026
+y entraron en vigor con el siguiente deployment. El Worker incrementa
+con `ctx.waitUntil` (sin retrasar el 204) las claves:
+
+- `clics:total:<product_id>`
+- `clics:total:<product_id>:<store>`
+- `clics:<yyyy-mm-dd>:<product_id>:<store>` (fecha UTC)
+
+Lectura: `GET /api/clicks?product=<id>` devuelve JSON
+`{product_id, total, by_store, last_7_days}` (sin caché). Sin
+`?product=` o con un id inválido: 400. Sin binding KV: total 0.
+KV no tiene incremento atómico: los conteos son aproximados. Si el
+incremento falla, el beacon sigue devolviendo 204.
 
 **Intento vía API (2 dic 2026, BLOQUEADO):** con las mismas credenciales
 que usa `deploy_site.py`, `GET /accounts/{aid}/storage/kv/namespaces`
@@ -54,17 +61,16 @@ devuelve **401 code 10000** ("Authentication error"), mientras el mismo
 token lee el proyecto `gangaka` (`GET .../pages/projects/gangaka` →
 `success: true`) sin problema. Conclusión: el token no tiene alcance
 Workers KV (o la ruta no está aprobada para el conector). La creación
-del namespace y el binding deben hacerse desde el dashboard.
+del namespace y el binding se hicieron desde el dashboard.
 
-**Pasos en el dashboard (cuando se haga):**
+**Pasos seguidos en el dashboard (ya hechos 2 dic 2026):**
 
 1. Cloudflare → Workers & Pages → `gangaka` → Settings → Functions →
    KV namespace bindings → Add binding.
-2. Variable: `CLICS_KV`. Namespace: crear uno nuevo llamado
-   `gangaka-clics` (o seleccionar el existente si ya se creó).
+2. Variable: `CLICS_KV`. Namespace: `gangaka-clics` (creado nuevo).
 3. Guardar y redesplegar Gangaka (el binding entra en vigor con el
    siguiente deployment).
-4. Entonces actualizar `src/worker/_worker.js`: en cada `POST /api/clicks`
+4. Actualizar `src/worker/_worker.js`: en cada `POST /api/clicks`
    incrementar en `env.CLICS_KV` las claves `clics:total:<product_id>`,
    `clics:total:<product_id>:<store>` y
    `clics:<yyyy-mm-dd>:<product_id>:<store>` (con `ctx.waitUntil` para no
