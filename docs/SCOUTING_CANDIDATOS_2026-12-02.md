@@ -2785,3 +2785,113 @@ JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8
 8. **Ojo con los precios viejos:** S40 (12 nov), TechLife Buds (19 nov), D9 Max/Q7 L5/D10 Plus (guía 1 dic), Watch 4S GPS/Uno Hub (1 dic, mínimo histórico). Y ojo con las discrepancias: Q7 L5 $3,499 (Radar, 12 nov) vs $4,499 (guía, 1 dic); D10 Plus $5,698 vs cupón de ficha $250 ($5,448) vs cupón ML $600 ($5,098) — verificar si acumulan.
 9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera tras la ronda 13: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 en TOP 8 ronda 14 + D15 Plus y D15 en reservas; (b) ¿se abren los **celulares**? Magic 8 Pro en TOP 8 ronda 14; S26 Ultra, Edge 70 Fusion, realme 15, Reno16 F en reservas; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
 10. **Total acumulado:** 390 (rondas 1–13) + 0 nuevos (ronda 14: los 8 salen de rondas anteriores, ya contados) = **390 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
+
+## Ronda 15 — TOP 8 para verificación en vivo (2 dic 2026, madrugada)
+
+**Ronda de reservas:** los 8 salen de rondas anteriores (reservas de la ronda 14) — **0 candidatos nuevos**, así que el total acumulado se mantiene en **390** y los descartados en **243**. La ronda cierra el limbo de los AE con pista en USD (los 4 AE son verificables ahora) y avanza 3 ML de reservas + el flagship que quedaba. Composición: **4 AE (verificables ahora) + 4 ML (pendientes de sesión)**.
+
+### Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–14, `data/products.json` (79 productos, 78 verificados) y las reservas de las rondas 6–14. Ninguno de los 8 está cargado; ninguno es un rechazado de rondas 1–14 (incluidos los 10 de rondas 12–14 AE: H50 Pro, Redmi Pad 2 Pro, X8 Pro Max, GT 7 Pro, Xiaomi Pad 8, Honor Pad X9a, HONOR Magic 8 Pro — solo 4 de 10 pasaron: COLMI R09, HAYLOU Watch Faro, Watch 4S GPS, Uno Hub). Los EN HOLD (Skullcandy Smokin' Buds 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan decisión de Cassiel.
+- **⚠️ Lección rondas 12–14 AE (4 de 10): las pistas en EUR de España NO corresponden a disponibilidad en México.** Celulares/tablets nuevos (A57, X8 Pro Max, Redmi Pad 2 Pro, GT 7 Pro, Xiaomi Pad 8, Magic 8 Pro) no se pueden enviar a México en AE. Por eso esta ronda NO trae ningún candidato con pista solo-EUR: los 4 AE traen pista en USD (convertida a MXN, sin verificar en ficha) y los 4 ML en MXN. Los tres EUR-only que quedan en reservas (UGREEN 200W GaN, Garmin Forerunner 255, OPPO Watch X3) siguen fuera por el mismo patrón.
+- **⚠️ ML SIGUE BLOQUEADO (2 dic ~03:55, sin cambios):** Mercado Libre exige sesión para buscar y no hay login guardado; la sesión del Mac C también está cerrada; Gmail conectado no tiene correos de ML; la ruta de texto (meli.la) da 403. Los 19 de ML (5 de ronda 11 + 4 de ronda 12 + 5 de ronda 13 + 5 de ronda 14) quedan pendientes a que Cassiel inicie sesión al despertar. **Los 4 ML de esta ronda se verifican en esa misma sesión, cuando él inicie sesión** — no se re-verifican antes. NO se re-incluye ninguno de los 19 bloqueados en el TOP 8.
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren entonces. Los 4 AE de esta ronda (13-in-1 Hub, Clip1, Max5c, Buds Air8) dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov: varias pistas ML (Watch S5 del 7 nov, D15 Plus y Edge 70 Fusion de guías del 30 nov–1 dic) pueden estar ya muertas; la verificación en vivo decide.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.** Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un porcentaje. OJO ronda 13: en el Faro el Tax (MX$100.95) subió el total de checkout (MX$401.88) POR ENCIMA de la ficha (MX$374.67) — el rango se publica ficha → checkout aunque el checkout sea mayor.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **⚠️ S26 Ultra solo si hay espacio tras 7 más baratos (orden del encargo):** entra como #8, el ÚNICO flagship de la ronda, con ticket $27,999 y la advertencia explícita. Los otros 7 son todos más baratos (de $615 a $6,882).
+- **Por qué NO entran en el TOP 8 (decisiones documentadas):** **UGREEN Smart Tag** ($160, AE) — categoría localizadores pendiente de decisión de Cassiel; no se abre una categoría nueva sin su visto bueno. **Sony DualSense** (€48.95 ≈ $1,013 MXN, AE) — riesgo de falsificación en AE; solo si la tienda es oficial Sony, y no hay evidencia de ello. **UGREEN 200W GaN Travel Charger** (€66.28, AE), **Garmin Forerunner 255** (€149, AE) y **OPPO Watch X3** (€160, AE) — pista solo-EUR; el patrón rondas 12–14 va en contra. **realme 15 5G** ($5,159.98, ML) y **OPPO Reno16 F 5G** ($8,511.31, ML) — celulares de reserva; solo 2 celulares entran en esta ronda (Edge 70 Fusion + S26 Ultra) y estos dos quedan para la ronda 16. **JBL Vibe Beam 2** ($669–844, ML) — dos precios en conflicto en la fuente; queda en reservas hasta que haya una pista limpia. **Anker Soundcore Space One Pro** ($1,999, ML) — la familia Soundcore ya tiene Q30/Q45/Space One cargados; queda en reservas. **ENDORFIT MAX** ($3,849, ML) — caminadora, ticket alto y nicho de equipo grande; queda en reservas. **TP-Link Tapo C201** ($399, ML) — cámara de hogar inteligente barata, sin ángulo frente a la Tapo C500 ya verificada en ronda 10; queda en reservas. **JBL Live Beam 3** ($2,999, ML) y **Sony WH-CH520** ($999, ML) — audio ML de segunda línea; quedan en reservas.
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+### PC / hubs — AE
+
+#### 1. UGREEN 13-in-1 USB-C HUB Triple Monitor (4K, 2xHDMI + 1xDP) — $31.26 USD ≈ $615 MXN *convertido* (AliExpress)
+- **Precio pista:** **$31.26 USD ≈ $615 MXN** *convertido* (de $57.89, **−46%**).
+- **Fuente:** ChapatuPromo, lista PC-components, **30 nov 2026** (mínimo histórico).
+- Hub 13-en-1 con triple monitor (2xHDMI + 1xDP, 4K): el hub más completo de UGREEN por ~$615 — por encima del Uno 6-en-1 cargado en ronda 14 (~$437) con 7 puertos más y triple pantalla. Para quien trabaja con 2–3 monitores (oficina en casa / setup). UGREEN oficial ha funcionado (30W GaN, MagFlow Qi2, Uno Hub).
+- **Verificación pendiente:** Ugreen Official Store + puertos exactos (la ficha mezcla variantes) + envío + Tax en checkout. **OJO: confirmar que no es el mismo que el DisplayLink 9-in-1** (ese es otro modelo, $128.87, descartado por ticket). Cupón MXBF1 ($50 en $250) hasta el 3 dic → ~$565 efectivo.
+
+### Audio — AE
+
+#### 2. SoundPEATS Clip1 (open-ear clip, BT 5.4, Dolby) — $34.82 USD ≈ $685 MXN *convertido* (AliExpress)
+- **Precio pista:** **$34.82 USD ≈ $685 MXN** *convertido* (de $118.75, −43%); con cupón **-$6 DILIMCLIP6 → $28.82 USD ≈ $567 MXN**.
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **19 nov 2026** (mínimo histórico).
+- Open-ear tipo clip (mismo nicho que el FreeClip que Cassiel usa y prefiere): el clip-on más barato del catálogo potencial con marca conocida, BT 5.4 y Dolby. A ~$567 con cupón es el open-ear de entrada.
+- **Verificación pendiente:** tienda oficial SoundPEATS + reseñas/volumen + vigencia (precio del 19 nov, hace 13 días) + envío + Tax. **⚠️ El cupón DILIMCLIP6 es de noviembre; verificar que siga vivo.**
+
+#### 3. UGREEN Max5c over-ear ANC 43dB (LDAC, hasta 75 h) — $36.70 USD ≈ $722 MXN *convertido* (AliExpress)
+- **Precio pista:** **$36.70 USD ≈ $722 MXN** *convertido*; cupón **-$3 `8876CU` → ~$663 MXN**.
+- **Fuente:** ChapatuPromo, **30 nov 2026** (mínimo histórico; bajó de €38.50 ≈ $797 en la segunda línea de la ronda 5).
+- Over-ear ANC barato de UGREEN con LDAC y 75 h: el escalón por encima del Q30 cargado ($899) con ANC + LDAC por menos. Tercera opción over-ear tras el S40 (cargado) y el MH1 cargado.
+- **Verificación pendiente:** Ugreen Official Store + cupón 8876CU vigente + reseñas/volumen + envío + Tax.
+
+#### 4. realme Buds Air8 (dual drivers 11+6 mm, ANC 55dB) — $45.03 USD ≈ $885 MXN *convertido* (AliExpress)
+- **Precio pista:** **$45.03 USD ≈ $885 MXN** *convertido* (de $144.75, −69%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en audífonos", **30 nov 2026** (mínimo histórico).
+- TWS de realme (marca de celulares con tienda oficial en AE) con doble driver y ANC de 55dB por ~$885: el hueco entre los TWS baratos (MeloBuds $459, T13 ANC $463) y los Galaxy Buds4 ($2,015). Abre la marca realme en audio. El −69% es contra ancla inflada; el dato que vale es el mínimo histórico.
+- **Verificación pendiente:** tienda oficial realme en la ficha + reseñas/volumen + envío + Tax en checkout. Cupón BFMXLETY hasta el 3 dic.
+
+### Wearables — ML
+
+#### 5. Xiaomi Watch S5 46 mm — $2,899 MXN (Mercado Libre)
+- **Precio pista:** **$2,899 MXN** (de $6,999, **−58%**), 15 MSI, correa de silicona plateada.
+- **Fuente:** Debate, **7 nov 2026**. https://www.debate.com.mx/tecnologia/elige-entre-4-smartwatch-xiaomi-con-mas-de-50-de-descuento-en-mercado-libre-20261107-0120.html
+- El descuento porcentual más alto de la familia Xiaomi (−58%); caja de 46 mm, pantalla 1.4". Modelo nuevo para el sitio (no es Redmi Watch ni Smart Band). El wearable Xiaomi de gama media-alta entre el Redmi Watch 6 ($1,696) y el Huawei Watch GT 5 cargado ($3,699).
+- **Cupón:** $2,899 ≥ $2,500 → **$313 off → $2,586 efectivo**.
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + vigencia (**precio de hace 25 días — el más viejo de los principales; verificar primero que sigue vivo**).
+
+### Robot aspirador (categoría NUEVA) — ML
+
+#### 6. Dreame D15 Plus (con estación, 300 min) — $6,499 MXN (Mercado Libre)
+- **Precio pista:** **$6,499 MXN** (referencia 1 dic 2026).
+- **Fuente:** GeekandLife, guía **1 dic 2026**.
+- La guía lo llama "el de mejor ficha por su precio": viene con estación, 300 min de autonomía. Tier alto de la familia Dreame en ML. **Cupón:** $6,499 ≥ $5,000 → $600 off → **$5,899 efectivo**. Distinto del D15 base (ronda 12, ML bloqueado, $3,999, solo aspira, sin estación): este es el de estación.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío. Ticket alto; el más débil de los 5 robots por precio — es el último robot de la familia que queda por verificar.
+
+### Celulares (categoría NUEVA) — ML
+
+#### 7. Motorola Edge 70 Fusion 256 GB (+ Moto Buds) — $6,882 MXN (Mercado Libre)
+- **Precio pista:** **$6,882 MXN** (de $10,999, **−37%**), 12 MSI, envío Full, Moto Buds incluidos.
+- **Fuente:** Debate, **30 nov 2026** (Cyber Monday). https://www.debate.com.mx/tecnologia/por-cyber-monday-el-motorola-edge-70-fusion-esta-en-rebaja-de-37-en-mercado-libre-con-moto-buds-20261130-0126.html
+- Celular gama media con audífonos Moto Buds incluidos en el paquete (5G, 8 GB RAM, 256 GB). Pista FRESCA (Cyber Monday). Abre la marca Motorola en celulares. OJO: existe una variante Edición FIFA Mundial 2026 (8/256 GB, $7,299 en lado.mx/Xataka, 28 nov) — **no confundir; la verificada es la estándar $6,882**.
+- **Verificación pendiente:** vendedor oficial Motorola en ML + MLA exacto + que los Moto Buds vengan incluidos + envío.
+
+#### 8. Samsung Galaxy S26 Ultra 12/256GB — $27,999 MXN (Mercado Libre) — ⚠️ TICKET MUY ALTO
+- **Precio pista:** **$27,999 MXN** (de $38,999, **−28%**).
+- **Fuente:** Expansión, Black Friday, **27 nov 2026**. https://expansion.mx/tecnologia/2026/11/27/mejores-ofertas-black-friday-y-cyber-monday-2026
+- Cabeza de reservas de la ronda 14. Flagship de Samsung; el celular más caro que ha entrado en un TOP 8. **⚠️ TICKET MUY ALTO: entra solo como #8, tras 7 candidatos más baratos, por orden del encargo.** Cyber Weeks Samsung 23 nov–6 dic.
+- **Verificación pendiente:** vendedor oficial Samsung en ML (**⚠️ la fuente NO indica tienda ML clara — confirmar en vivo que es Samsung Official Store**) + MLA exacto + envío + vigencia (Cyber Monday ML ya terminó el 30 nov).
+
+## Reservas ronda 15 (sin verificar — se mantienen para la ronda 16)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| realme 15 5G (256 GB, cámara Sony 50 MP) | $5,159.98 MXN (cupón → $4,659.98) | C1 ronda 6 (ML) |
+| OPPO Reno16 F 5G (7,000 mAh, 80W) | $8,511.31 MXN (cupón → $8,361.31) | C2 ronda 6 (ML) |
+| JBL Vibe Beam 2 | $669–844 MXN (dos precios en conflicto) | Reserva rondas 7–8 (ML) |
+| Anker Soundcore Q20i / Q11i / P30i / P31i / C50i | $599 / $426 / $519 / $599.01 / $649.01 MXN | Reserva ronda 8 (ML) |
+| Anker Soundcore Space One Pro | $1,999 MXN | Reserva ronda 8 (ML) |
+| ENDORFIT MAX (caminadora, 14 km/h) | $3,849 MXN | Reserva ronda 8 (ML) |
+| TP-Link Tapo C201 | $399 MXN | Reserva ronda 10 (ML) |
+| JBL Live Beam 3 | $2,999 MXN | Segunda línea ronda 9 (ML) |
+| Sony WH-CH520 | $999 MXN | Segunda línea ronda 9 (ML) |
+| realme Buds Air8 Pro (TWS, Master Design, versión global) | $69.91 USD ≈ $1,374 MXN | G5 ronda 7 (AE) — par Pro del Air8 (TOP 8 ronda 15); solo si el base pasa y el Pro distingue |
+| UGREEN Smart Tag Bluetooth Tracker | $8.16 USD ≈ $160 MXN (cupón → ~$82) | G14 ronda 7 (AE) — categoría localizadores pendiente de decisión |
+| Sony DualSense blanco (control PS5) | €48.95 ≈ $1,013 MXN | G4 ronda 9 (AE) — ⚠️ riesgo de falsificación en AE; solo si la tienda es oficial Sony |
+| UGREEN 200W GaN Travel Charger | €66.28 ≈ $1,371 MXN | Reserva rondas 7–8 (AE) — pista solo-EUR |
+| Garmin Forerunner 255 | €149 ≈ $3,083 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+| OPPO Watch X3 | €160 ≈ $3,310 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+
+## Qué falta verificar en vivo — Ronda 15 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 4 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y varias pistas ML pueden estar ya muertas (Watch S5 del 7 nov — la más vieja; D15 Plus y Edge 70 Fusion de guías del 30 nov–1 dic; S26 Ultra del 27 nov). **Los 4 ML esperan la sesión de Cassiel en ML** (bloqueo rondas 11–14, sin cambios).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (AE: UGREEN, SoundPEATS, realme; ML: Xiaomi, Dreame, Motorola, Samsung). **El punto decisivo de esta ronda es el S26 Ultra** (¿hay Samsung Official Store en ML a $27,999, o la pista es de otro vendedor?) y el **Edge 70 Fusion** (¿los Moto Buds vienen incluidos de verdad?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen — verificar el total de checkout de cada AE y publicar el rango ficha → checkout verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13) el Tax subió el total POR ENCIMA de la ficha — el rango se publica ficha → checkout aunque el checkout sea mayor.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** 13-in-1 Hub vs Uno 6-en-1 cargado (7 puertos más + triple monitor) vs DisplayLink 9-in-1 (otro modelo, no confundir); Clip1 vs PearlClip Pro (reserva ronda 7, más caro); Max5c vs Q30/Space One cargados (ANC + LDAC por menos); Buds Air8 vs Buds Air8 Pro reserva (base / Pro, solo uno si no distinguen); Watch S5 vs Redmi Watch 6 / GT 5 cargados (escalón Xiaomi medio-alto); D15 Plus vs D15 base bloqueado (con estación vs solo aspira); Edge 70 Fusion estándar vs Edición FIFA Mundial ($7,299, no confundir); S26 Ultra vs S26 FE bloqueado (flagship vs FE, $13,500 de diferencia).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo AE: envío desde China, confirmar que envía a México).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** Watch S5 (7 nov, 25 días), Clip1 (19 nov, 13 días), 13-in-1 Hub / Buds Air8 / Max5c (30 nov, mínimo histórico), D15 Plus (1 dic), Edge 70 Fusion (30 nov, Cyber Monday), S26 Ultra (27 nov, Black Friday). Y ojo con las discrepancias: Max5c €38.50 ≈ $797 (ronda 5) vs $36.70 USD ≈ $722 (30 nov, bajó ~$75); Vibe Beam 2 $669 vs $844 (reserva, sin resolver).
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera tras la ronda 14: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 en TOP 8 ronda 14 + D15 Plus en TOP 8 ronda 15 + D15 en reservas; (b) ¿se abren los **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15; realme 15, Reno16 F en reservas; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
+10. **Total acumulado:** 390 (rondas 1–14) + 0 nuevos (ronda 15: los 8 salen de rondas anteriores, ya contados) = **390 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
