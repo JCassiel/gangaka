@@ -2671,3 +2671,117 @@ JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8
 8. **Ojo con los precios viejos:** Fit 5 Pro (10 sep), N20e (ronda 7), E20s Pro (ronda 7), X20 Max (ronda 9), S26 FE (ronda 10), Pad 8/Faro/X9Q (rondas 7–10). Y ojo con la discrepancia del N20e en reservas ($5,599 vs $5,999) y con la posible confusión X20 Max vs X20 Pro vs S20+.
 9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera tras la ronda 12: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro en TOP 8 ronda 13 + la familia Radar (D9 Max, Q7 L5, D10 Plus, D15 Plus, S40, D15) en reservas; (b) ¿se abren los **celulares**? S26 FE en TOP 8 ronda 13; S26 Ultra, Magic 8 Pro, Edge 70 Fusion, realme 15, Reno16 F en reservas; (c) ¿se abren las **tablets**? Pad 8 y Honor Pad X9Q en TOP 8 ronda 13; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
 10. **Total acumulado:** 390 (rondas 1–12) + 0 nuevos (ronda 13: los 8 salen de rondas anteriores, ya contados) = **390 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
+## Ronda 14 — TOP 8 para verificación en vivo (2 dic 2026, madrugada)
+
+**Ronda de reservas:** los 8 salen de rondas anteriores (reservas de la ronda 13) — **0 candidatos nuevos**, así que el total acumulado se mantiene en **390** y los descartados en **243**. La ronda sigue resolviendo el limbo: 4 robots, 1 audio ML, 1 celular AE, 1 wearable AE y 1 hub AE. Composición: **5 ML (pendientes de sesión) + 3 AE (verificables ahora)**.
+
+### Método y cruce anti-duplicados
+
+- Un investigador (esta ronda), cruce anti-duplicados contra rondas 1–13, `data/products.json` (77 productos, 76 verificados) y las reservas de las rondas 6–13. Ninguno de los 8 está cargado; ninguno es un rechazado de rondas 1–13 (incluidos los 7 de rondas 12–13 AE: H50 Pro, Redmi Pad 2 Pro, X8 Pro Max, GT 7 Pro, Xiaomi Pad 8, Honor Pad X9a — solo 1 de 7 pasó: el HAYLOU Watch Faro). Los EN HOLD (Skullcandy Smokin' Buds 360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan decisión de Cassiel.
+- **⚠️ Lección rondas 12–13 AE (1 de 7): las pistas en EUR de España NO corresponden a disponibilidad en México.** Celulares/tablets nuevos (A57, X8 Pro Max, Redmi Pad 2 Pro, GT 7 Pro, Xiaomi Pad 8) no se pueden enviar a México en AE, y la oferta del Honor Pad X9a expiró. Por eso esta ronda prefiere pistas en MXN o USD con historial de envío a México; el único candidato con pista solo-EUR (HONOR Magic 8 Pro) va marcado **⚠️ ALTO RIESGO** con el motivo, y es el ÚNICO flagship de la ronda (el S26 Ultra queda fuera por ticket $27,999).
+- **⚠️ ML SIGUE BLOQUEADO (2 dic ~03:55, sin cambios):** Mercado Libre exige sesión para buscar y no hay login guardado; la sesión del Mac C también está cerrada; Gmail conectado no tiene correos de ML; la ruta de texto (meli.la) da 403. Los 14 de ML (5 de ronda 11 + 4 de ronda 12 + 5 de ronda 13) quedan pendientes a que Cassiel inicie sesión al despertar. **Los 5 ML de esta ronda se verifican en esa misma sesión, cuando él inicie sesión** — no se re-verifican antes.
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren entonces. Los 3 AE de esta ronda (Magic 8 Pro, Watch 4S GPS, Uno Hub) dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov: varias pistas ML (S40 del 12 nov; D9 Max/Q7 L5/D10 Plus de la guía GeekandLife del 1 dic; TechLife Buds del 19 nov) pueden estar ya muertas; la verificación en vivo decide.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026). Los precios AE en EUR/USD se muestran como observados y su equivalente en MXN va marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.** Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un porcentaje. OJO ronda 13: en el Faro el Tax (MX$100.95) subió el total de checkout (MX$401.88) POR ENCIMA de la ficha (MX$374.67) — el rango se publica ficha → checkout aunque el checkout sea mayor.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el item ID numérico. El verificador debe extraer el ID de la URL de la ficha al abrirla. No se inventa ninguno.
+- **Por qué NO entran en el TOP 8 (decisiones documentadas):** **Samsung Galaxy S26 Ultra** ($27,999 MXN, ML) — ticket muy alto; solo UNO de los dos flagships entra (Magic 8 Pro) y el S26 Ultra queda cabeza de reservas ronda 15. **Dreame D15 Plus** ($6,499 MXN, ML) — 4 robots ya entran en esta ronda (D9 Max, Q7 L5, D10 Plus, S40); el D15 Plus es el más caro de la familia y queda para la ronda 15 junto al D15 ($3,999, ML bloqueado). **Sony DualSense** (€48.95 ≈ $1,013 MXN, AE) — riesgo de falsificación en AE; solo si la tienda es oficial Sony, y no hay evidencia de ello. **UGREEN 200W GaN Travel Charger** (€66.28, AE), **Garmin Forerunner 255** (€149, AE) y **OPPO Watch X3** (€160, AE) — pista solo-EUR; el patrón rondas 12–13 va en contra. **UGREEN Smart Tag** ($160, AE) — categoría localizadores pendiente de decisión de Cassiel; no se abre una categoría nueva sin su visto bueno.
+
+## TOP 8 para verificación en vivo (mezcla Mercado Libre + AliExpress)
+
+### Robot aspirador (categoría NUEVA — 4 más del limbo)
+
+#### 1. Dreame D9 Max Gen 2 (aspira + trapea, 6,000 Pa, LDS) — $3,266 MXN (Mercado Libre)
+- **Precio pista:** **$3,266 MXN** (cupón → **$2,953 efectivo**).
+- **Fuente:** GeekandLife, guía **1 dic 2026**.
+- Tier medio de la guía: aspira + trapea, 6,000 Pa, navegación 360° LDS, mapa multipisos, 285 min de batería. Abre la marca Dreame.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío + vigencia del precio (guía del 1 dic, Cyber Monday ML ya terminó el 30 nov).
+
+#### 2. Roborock Q7 L5 (LiDAR, 8,000 Pa) — $4,499 MXN (Mercado Libre)
+- **Precio pista:** **$4,499 MXN** (cupón → **$4,186 efectivo**).
+- **Fuente:** GeekandLife, guía **1 dic 2026**.
+- LiDAR por menos de $5,000: 8,000 Pa, doble antienredos, contenedor grande, 150 min. Abre la marca Roborock. OJO: RadarDeProductos lo registró a $3,499 el 12 nov — discrepancia de pista; la verificación en vivo decide.
+- **Verificación pendiente:** vendedor oficial Roborock + MLA exacto + envío + precio real.
+
+#### 3. Dreame D10 Plus Gen 2 (vaciado automático 90 días) — $5,698 MXN (Mercado Libre)
+- **Precio pista:** **$5,698 MXN** (cupón de ficha $250 → $5,448; cupón ML → **$5,098 efectivo**; verificar si acumulan; precio regular publicado $9,299).
+- **Fuente:** GeekandLife, guía **1 dic 2026**.
+- Vaciado automático de polvo hasta 90 días, LiDAR, evita obstáculos, 6,000 Pa, 285 min. El robot con estación de la familia Dreame en ML.
+- **Verificación pendiente:** vendedor oficial Dreame + MLA exacto + envío + si los cupones acumulan.
+
+#### 4. Xiaomi Robot Vacuum S40 (solo aspira, 180 min) — $3,521 MXN (Mercado Libre)
+- **Precio pista:** **$3,521 MXN** (cupón → **$3,208 efectivo**), calificación **7.8/10** del Radar.
+- **Fuente:** RadarDeProductos, registro **12 nov 2026**.
+- Modelo DISTINTO al E5 cargado ($1,999): el S40 es el escalón superior de Xiaomi (solo aspira, 180 min), entre el E5 y el D9 Max. Misma marca que el E5, otro modelo, sin duplicar. No confundir con el HAYLOU S40 ANC (audio, ya cargado).
+- **Verificación pendiente:** vendedor oficial Xiaomi + MLA exacto + envío + % de descuento (el Radar no da precio regular).
+
+### Audio
+
+#### 5. realme TechLife Buds (TWS, ANC, 36 h) — $341 MXN (Mercado Libre)
+- **Precio pista:** **$341 MXN**.
+- **Fuente:** Promodescuentos, **19 nov 2026**. https://www.promodescuentos.com/ofertas/aliexpress-realme-techlife-buds-audifonos-bluetooth-con-anc-mediante-ia-36-hrs-1124154
+- TWS con ANC a precio de entrada; realme es marca real y el más barato de la ronda con ANC. **NO duplica** al realme Buds Air8 (reserva ronda 7, $885, AE): modelo distinto y mucho más barato.
+- **Verificación pendiente:** vendedor oficial realme en ficha + vigencia (pista del 19 nov, Cyber Monday ML ya terminó) + envío.
+
+### Celulares (categoría NUEVA)
+
+#### 6. HONOR Magic 8 Pro — €733 ≈ $15,166 MXN *convertido* (AliExpress) — ⚠️ ALTO RIESGO
+- **Precio pista:** **€733 ≈ $15,166 MXN** *convertido*.
+- **Fuente:** nolodejesescapar, Black Friday AE, **2 dic 2026** (ES). https://nolodejesescapar.com/black-friday-aliexpress/
+- Cabeza de reservas de la ronda 13. Flagship de HONOR; abre la marca en celulares. **⚠️ ALTO RIESGO: pista solo-EUR + ticket alto + patrón rondas 12–13 en contra** (A57, X8 Pro Max, Redmi Pad 2 Pro, GT 7 Pro, Xiaomi Pad 8: teléfonos/tablets nuevos que no envían a México en AE). Es el ÚNICO flagship de esta ronda: el S26 Ultra ($27,999) queda fuera por ticket.
+- **Verificación pendiente:** HONOR Official Store + que envíe a México (el punto decisivo) + precio real en MXN en ficha + reseñas/volumen + envío + Tax + item ID.
+
+### Wearables — AE
+
+#### 7. HAYLOU Watch 4S GPS (AMOLED 1.43", GPS) — $37.96 USD ≈ $746 MXN *convertido* (AliExpress)
+- **Precio pista:** **$37.96 USD ≈ $746 MXN** *convertido* (de $77, −51%).
+- **Fuente:** ChapatuPromo, **1 dic 2026** (mínimo histórico).
+- El GPS más barato de la ronda: AMOLED + GPS por ~$746, en el mismo precio que el Redmi Watch 6 Active ($720, sin GPS). Para correr/caminar sin llevar el celular. HAYLOU oficial ha funcionado en rondas 5, 8 y 13 (N55, S40, Solar Lite 2, Watch 3, Faro).
+- **Verificación pendiente:** Haylou Official Store (ojo: el Faro estaba en Haylou Flagship Store, no en "Haylou Official Store" — verificar cuál vende el 4S) + confirmar GPS real (no solo "GPS" en el título) + reseñas/volumen + envío + Tax + item ID.
+
+### PC / hubs — AE
+
+#### 8. UGREEN Uno USB C HUB 6-en-1 (4K60Hz, PD100W, 10Gbps) — $22.24 USD ≈ $437 MXN *convertido* (AliExpress)
+- **Precio pista:** **$22.24 USD ≈ $437 MXN** *convertido* (de $41.19, −46%).
+- **Fuente:** ChapatuPromo, lista "Mínimo de mínimos en PC-components", **1 dic 2026** (mínimo histórico). https://chapatupromo.com/minimo-de-minimos-en-pc-components-martes-1-diciembre-2026/
+- Hub 6-en-1 de la línea Uno (diseño con carita, como el robot 65W) con 4K60Hz, PD 100W y USB 3.2 10Gbps por ~$437: el hub completo más barato de UGREEN en la ronda, por debajo del Hub 10Gbps T1 ($370–464, ronda 5) con más puertos. Distinto del Steam Deck Dock cargado (ese es plegable para handhelds). UGREEN oficial ha funcionado (30W GaN, MagFlow Qi2).
+- **Verificación pendiente:** Ugreen Official Store + puertos exactos (la ficha mezcla variantes) + envío + Tax + item ID. **OJO: no confundir con el otro hub Uno de la misma lista (S4, $20.75, 4K60Hz/2K120Hz sin PD100W declarado).**
+
+## Reservas ronda 14 (sin verificar — se mantienen para la ronda 15)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| Samsung Galaxy S26 Ultra | $27,999 MXN (de $38,999, −28%) | C1 ronda 10 (ML) — ticket muy alto; solo un flagship por ronda |
+| Dreame D15 Plus (con estación, 300 min) | $6,499 MXN (cupón → $5,899) | G7 ronda 6 (ML) — 4 robots ya entran en ronda 14 |
+| Motorola Edge 70 Fusion 256 GB (+ Moto Buds) | $6,882 MXN (de $10,999, −37%) | C5 ronda 8 (ML) |
+| realme 15 5G (256 GB, cámara Sony 50 MP) | $5,159.98 MXN (cupón → $4,659.98) | C1 ronda 6 (ML) |
+| OPPO Reno16 F 5G (7,000 mAh, 80W) | $8,511.31 MXN (cupón → $8,361.31) | C2 ronda 6 (ML) |
+| Xiaomi Watch S5 | $2,899 MXN ($2,586 con cupón) | Reserva rondas 7–8 (ML) |
+| JBL Vibe Beam 2 | $669–844 MXN | Reserva rondas 7–8 (ML) |
+| Anker Soundcore Q20i / Q11i / P30i / P31i / C50i | $599 / $426 / $519 / $599.01 / $649.01 MXN | Reserva ronda 8 (ML) |
+| Anker Soundcore Space One Pro | $1,999 MXN | Reserva ronda 8 (ML) |
+| ENDORFIT MAX (caminadora, 14 km/h) | $3,849 MXN | Reserva ronda 8 (ML) |
+| TP-Link Tapo C201 | $399 MXN | Reserva ronda 10 (ML) |
+| JBL Live Beam 3 | $2,999 MXN | Segunda línea ronda 9 (ML) |
+| Sony WH-CH520 | $999 MXN | Segunda línea ronda 9 (ML) |
+| UGREEN Smart Tag Bluetooth Tracker | $8.16 USD ≈ $160 MXN (cupón → ~$82) | G14 ronda 7 (AE) — categoría localizadores pendiente de decisión |
+| Sony DualSense blanco (control PS5) | €48.95 ≈ $1,013 MXN | G4 ronda 9 (AE) — ⚠️ riesgo de falsificación en AE; solo si la tienda es oficial Sony |
+| UGREEN 200W GaN Travel Charger | €66.28 ≈ $1,371 MXN | Reserva rondas 7–8 (AE) — pista solo-EUR |
+| UGREEN 13-in-1 Hub Triple Monitor | $31.26 USD ≈ $615 MXN | Reserva ronda 8 (AE) |
+| Garmin Forerunner 255 | €149 ≈ $3,083 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+| OPPO Watch X3 | €160 ≈ $3,310 MXN | Reserva ronda 10 (AE) — pista solo-EUR |
+| realme Buds Air8 | $45.03 USD ≈ $885 MXN | Reserva rondas 7–8 (AE) |
+| SoundPEATS Clip1 | $34.82 USD ≈ $685 MXN | Reserva rondas 7–8 (AE) |
+| UGREEN Max5c | ~$663 MXN con cupón | Segunda línea ronda 5 (AE) |
+
+## Qué falta verificar en vivo — Ronda 14 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 3 AE de esta ronda dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber Monday de ML fue el 30 nov y varias pistas ML pueden estar ya muertas (S40 del 12 nov; D9 Max/Q7 L5/D10 Plus de la guía del 1 dic; TechLife Buds del 19 nov). **Los 5 ML esperan la sesión de Cassiel en ML** (bloqueo rondas 11–13, sin cambios).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial de la marca (ML: Dreame, Roborock, Xiaomi, realme; AE: HONOR, HAYLOU, UGREEN). **El punto decisivo de esta ronda es el Magic 8 Pro** (¿hay ficha de HONOR Official Store que envíe a México, o repite el patrón de los teléfonos nuevos?) y la **familia Dreame/Roborock** (¿hay Dreame/Roborock Official Store en ML con estos modelos?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen — verificar el total de checkout de cada AE y publicar el rango ficha → checkout verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13) el Tax subió el total POR ENCIMA de la ficha — el rango se publica ficha → checkout aunque el checkout sea mayor.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al abrirla (ninguno apareció en los extractos). No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** D9 Max vs D10 Plus vs D15 Plus (familia Dreame, vaciado automático solo en D10 Plus/D15 Plus); Q7 L5 vs D9 Max (LiDAR Roborock vs Dreame, mismo rango de precio); S40 vs E5 cargado (escalón superior Xiaomi, solo aspira) vs D9 Max; TechLife Buds vs Buds Air8 reserva (mismo realme, distinto precio); Magic 8 Pro vs S26 Ultra reserva (solo un flagship por ronda); Watch 4S GPS vs Watch 3/Solar Lite 2/Faro cargados (el GPS más barato de HAYLOU); Uno Hub 6-en-1 vs hub Uno S4 ($20.75, sin PD100W) vs Hub 10Gbps T1 ronda 5.
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga siendo bueno (ojo AE: envío desde China, confirmar que envía a México).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y verificar que abre la publicación correcta.
+8. **Ojo con los precios viejos:** S40 (12 nov), TechLife Buds (19 nov), D9 Max/Q7 L5/D10 Plus (guía 1 dic), Watch 4S GPS/Uno Hub (1 dic, mínimo histórico). Y ojo con las discrepancias: Q7 L5 $3,499 (Radar, 12 nov) vs $4,499 (guía, 1 dic); D10 Plus $5,698 vs cupón de ficha $250 ($5,448) vs cupón ML $600 ($5,098) — verificar si acumulan.
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot aspirador**? Quedan en espera tras la ronda 13: X20 Pro (bloqueado por sesión ML), X20 Max, N20e, E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 en TOP 8 ronda 14 + D15 Plus y D15 en reservas; (b) ¿se abren los **celulares**? Magic 8 Pro en TOP 8 ronda 14; S26 Ultra, Edge 70 Fusion, realme 15, Reno16 F en reservas; (c) ¿se abre la categoría **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8; LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5 en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE 12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin' Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar + precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de Cassiel.
+10. **Total acumulado:** 390 (rondas 1–13) + 0 nuevos (ronda 14: los 8 salen de rondas anteriores, ya contados) = **390 candidatos scoutados**; descartados acumulados: **243** (sin cambios en esta ronda).
