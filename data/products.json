@@ -2041,5 +2041,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012443848290"
+    },
+    "id": "haylou-watch-faro",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3ZAQASp"
+    },
+    "name": "HAYLOU Watch Faro",
+    "niche": "fitness",
+    "price": {
+      "amount": 374.67,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Haylou Flagship Store, 98.3% positivas, 3,722 seguidores, tienda insignia de la propia marca (solo productos HAYLOU; la otra tienda llamada Haylou Official Store NO vende el Faro). 4.8/5 (112 reseñas), 900+ vendidos. Lista MX$901.94 (58% OFF). Pantalla HD 2.01\", llamadas por voz, monitor de salud 24 h, +150 modos deportivos. Variante negra. Envío gratis (10–16 dic, iMile/J&T, Choice). Checkout verificado MX$401.88 (MXBF1 −MX$50 + Coins −MX$3.74 + Perks −MX$20, Tax MX$100.95); el Tax sube el total por encima de la ficha, el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 374.67,
+      "checkout_max": 401.88
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

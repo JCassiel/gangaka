@@ -598,5 +598,13 @@
     "product_id": "colmi-r09",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 374.67,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-watch-faro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
