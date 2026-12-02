@@ -1,0 +1,21 @@
+<!-- src/templates/juegos.html -->
+<section class="niche-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Juegos digitales</p>
+    <p class="eyebrow">JUEGOS DIGITALES</p>
+    <h1>Claves digitales para Steam</h1>
+    <p class="page-subtitle">Juegos famosos con buenas reseñas, a precio de clave digital. Cada ficha muestra el precio de referencia en Steam y el mínimo histórico, y solo enlaza a vendedores de Eneba con buena reputación.</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ games_count }} juegos</span>
+      <span class="meta-chip">SOLO VENDEDORES CON REPUTACIÓN</span>
+      <span class="meta-chip">SIN PRECIOS INVENTADOS</span>
+    </div>
+  </div>
+</section>
+
+<section class="container niche-catalog" aria-label="Catálogo de juegos digitales">
+  <div class="product-grid">
+    {{{ game_cards }}}
+  </div>
+  <p class="follow-honest">Precios de referencia: Steam. Mínimos históricos: IsThereAnyDeal. Las claves son de marketplace: revisa la reputación del vendedor y la región de la clave antes de pagar.</p>
+</section>

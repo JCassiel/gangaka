@@ -29,6 +29,8 @@ desde la VM y cubre precio base + reseñas de los pilotos.
 Uso:
     python3 scripts/itad.py search "Stardew Valley"
     python3 scripts/itad.py overview <uuid-del-juego>
+    python3 scripts/itad.py cache  (refresca data/games/itad_cache.json
+        desde data/games.json; sin itad_id no pide nada)
 """
 import json
 import os
@@ -123,15 +125,70 @@ def historical_low(game_id: str, country: str = COUNTRY) -> dict | None:
     return res[0].get("lowest")
 
 
+def build_cache_payload(overview_entries: list, game_id_by_itad_id: dict,
+                        fetched_at: str) -> dict:
+    """Convierte la respuesta de /games/overview/v2 en la caché que lee
+    el build: {id-juego: {itad_id, low_mxn, low_currency, low_shop,
+    low_date, fetched_at}}.
+
+    Forma de cada entrada (overview v2): {"id": uuid, "current":
+    {"price": {"amount", "currency"}, ...}, "lowest": {"price":
+    {"amount", "currency"}, "shop": {"name"}, "timestamp": ISO}}.
+    Sin "lowest" el mínimo queda en null (no se inventa)."""
+    payload = {}
+    for entry in overview_entries or []:
+        itad_id = entry.get("id")
+        game_id = game_id_by_itad_id.get(itad_id)
+        if not game_id:
+            continue
+        lowest = entry.get("lowest") or {}
+        price = lowest.get("price") or {}
+        payload[game_id] = {
+            "itad_id": itad_id,
+            "low_mxn": price.get("amount"),
+            "low_currency": price.get("currency"),
+            "low_shop": (lowest.get("shop") or {}).get("name"),
+            "low_date": (lowest.get("timestamp") or "")[:10] or None,
+            "fetched_at": fetched_at,
+        }
+    return payload
+
+
+def refresh_cache(games_path: Path, cache_path: Path,
+                  country: str = COUNTRY) -> dict:
+    """Lee data/games.json, pide el overview de los juegos con itad_id
+    y escribe data/games/itad_cache.json. Sin itad_id no hay nada que
+    pedir: devuelve {} sin tocar la caché."""
+    games = json.loads(games_path.read_text(encoding="utf-8"))
+    mapping = {g["itad_id"]: g["id"] for g in games if g.get("itad_id")}
+    if not mapping:
+        return {}
+    entries = overview(list(mapping), country)
+    payload = build_cache_payload(
+        entries, mapping, time.strftime("%Y-%m-%d"))
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    return payload
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 2 or argv[1] not in ("search", "overview", "prices"):
+    if len(argv) < 2 or argv[1] not in ("search", "overview", "prices",
+                                        "cache"):
         print(__doc__.split("Uso:")[0].strip())
         print("Uso: itad.py search <título> | overview <uuid> | prices <uuid>")
+        print("     itad.py cache  (refresca data/games/itad_cache.json)")
         return 2
     if argv[1] == "search":
         out = search(" ".join(argv[2:]))
     elif argv[1] == "overview":
         out = overview(argv[2:])
+    elif argv[1] == "cache":
+        out = refresh_cache(ROOT / "data" / "games.json",
+                            ROOT / "data" / "games" / "itad_cache.json")
+        print(f"caché actualizada: {len(out)} juegos")
+        return 0
     else:
         out = prices(argv[2:])
     print(json.dumps(out, indent=2, ensure_ascii=False)[:4000])

@@ -410,8 +410,11 @@ def load_data() -> dict:
                      {p["id"] for p in products})
     validate_price_history(history, {p["id"] for p in products})
     validate_rates(rates)
+    games = load_json(DATA_DIR / "games.json")
+    validate_games(games)
     return {"site": site, "products": products, "stores": stores,
-            "history": history, "rates": rates, "coupons": coupons}
+            "history": history, "rates": rates, "coupons": coupons,
+            "games": games}
 
 
 # --- Precios e historial ---
@@ -1617,11 +1620,26 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     for key in ("inicio", "tech", "fitness", "blog", "cupones", "recomendador"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == active else ""
+    # Menú de juegos digitales: solo existe cuando hay juegos publicables
+    # (site["juegos_nav"] lo pone build_site); sin juegos, enlace vacío.
+    if site.get("juegos_nav"):
+        juegos_class = "nav-active" if active == "juegos" else ""
+        juegos_current = ' aria-current="page"' if active == "juegos" else ""
+        ctx["juegos_nav_html"] = (
+            f'<a class="{juegos_class}"{juegos_current} '
+            'href="/juegos-digitales/">Juegos digitales</a>'
+        )
+    else:
+        ctx["juegos_nav_html"] = ""
     header_html = render_template(header_tpl, ctx)
 
     footer_tpl = (PARTIALS_DIR / "footer.html").read_text(encoding="utf-8")
     footer_ctx = {
         "site_name": site["site_name"],
+        "juegos_footer_html": (
+            '<a href="/juegos-digitales/">Juegos digitales</a>'
+            if site.get("juegos_nav") else ""
+        ),
         "updated_note_html": f"<p>{html.escape(site['updated_note'])}</p>",
         "monetization_note": (
             "Enlaces de afiliados: si compras por un enlace de Gangaka, el sitio "
@@ -1860,12 +1878,130 @@ def country_products(country_id: str, publishable: list) -> list:
     return [p for p in publishable if (p.get("links") or {}).get("aliexpress")]
 
 
+# --- Juegos digitales ---
+
+GAMES_DIR = DATA_DIR / "games"
+ITAD_CACHE_FILE = GAMES_DIR / "itad_cache.json"
+GAME_KEY_REGIONS = ("global", "latam", "mx", "por-verificar")
+
+
+def validate_games(games: list) -> None:
+    """Valida data/games.json: ids únicos y válidos, steam_app_id entero,
+    key_region conocido, eneba_url ausente o URL https, draft booleano."""
+    seen = set()
+    for g in games:
+        gid = g.get("id")
+        if not isinstance(gid, str) or not SLUG_RE.match(gid):
+            raise ValueError(f"juego sin id válido: {gid!r}")
+        if gid in seen:
+            raise ValueError(f"id de juego duplicado: {gid!r}")
+        seen.add(gid)
+        if not isinstance(g.get("steam_app_id"), int):
+            raise ValueError(f"juego {gid}: steam_app_id debe ser entero")
+        if g.get("key_region") not in GAME_KEY_REGIONS:
+            raise ValueError(
+                f"juego {gid}: key_region inválido: {g.get('key_region')!r}")
+        url = g.get("eneba_url")
+        if url is not None and not (isinstance(url, str)
+                                    and url.startswith("https://")):
+            raise ValueError(f"juego {gid}: eneba_url debe ser https o null")
+        if not isinstance(g.get("draft"), bool):
+            raise ValueError(f"juego {gid}: draft debe ser true/false")
+
+
+def load_itad_cache() -> dict:
+    """Mínimos históricos ITAD (data/games/itad_cache.json) o {} si no
+    existe. La caché se refresca con `scripts/itad.py cache` desde una
+    red no bloqueada: la VM no alcanza api.isthereanydeal.com (403 de
+    Cloudflare). Formato: {id-juego: {itad_id, low_mxn, low_shop,
+    low_date}}."""
+    if not ITAD_CACHE_FILE.is_file():
+        return {}
+    return load_json(ITAD_CACHE_FILE)
+
+
+def is_game_publishable(game: dict) -> bool:
+    """Puerta de publicación (regla durable): un juego se publica solo si
+    no es borrador, su clave activa en México (global/latam/mx), tiene
+    link de referido de Eneba y precio Steam de referencia. La EFECTIVIDAD
+    del link (que abra la ficha correcta en Eneba) se verifica en el
+    navegador antes de quitar el draft: este gate solo comprueba presencia
+    y formato, no puede verificar el destino desde la VM."""
+    if game.get("draft"):
+        return False
+    if game.get("key_region") not in ("global", "latam", "mx"):
+        return False
+    url = game.get("eneba_url")
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    return game.get("steam_price_mxn") is not None
+
+
+def game_card_html(game: dict, itad_cache: dict) -> str:
+    """Tarjeta de juego para la sección /juegos-digitales/."""
+    low = itad_cache.get(game["id"]) or {}
+    low_html = ""
+    if low.get("low_mxn") is not None:
+        low_html = (f'<p class="game-low">Mínimo histórico: '
+                    f'{format_money(low["low_mxn"], low.get("low_currency") or "MXN")}</p>')
+    return (
+        '<article class="product-card game-card">'
+        f'<h3><a href="/juegos-digitales/{html.escape(game["id"], quote=True)}/">'
+        f'{html.escape(game["name"])}</a></h3>'
+        f'<p class="game-meta">{html.escape(game.get("developer") or "")} · '
+        f'{html.escape(", ".join(game.get("genres") or []))}</p>'
+        f'<p class="game-price">Steam: '
+        f'{format_money(game["steam_price_mxn"], "MXN")}</p>'
+        f'{low_html}'
+        f'<p class="game-reviews">{game["reviews_positive_pct"]}% positivas · '
+        f'{game["reviews_total"]:,} opiniones en Steam</p>'
+        "</article>"
+    )
+
+
+def game_ficha_html(game: dict, itad_cache: dict) -> str:
+    """Cuerpo de la ficha de un juego publicable."""
+    low = itad_cache.get(game["id"]) or {}
+    low_html = ""
+    if low.get("low_mxn") is not None:
+        low_html = (
+            f'<p>Mínimo histórico: <strong>'
+            f'{format_money(low["low_mxn"], low.get("low_currency") or "MXN")}</strong>'
+            + (f' en {html.escape(low["low_shop"])}' if low.get("low_shop") else "")
+            + (f' ({html.escape(low["low_date"])})' if low.get("low_date") else "")
+            + ' · Fuente: <a href="https://isthereanydeal.com/" rel="nofollow">'
+              'IsThereAnyDeal</a>.</p>'
+        )
+    return (
+        f'<p class="game-meta">{html.escape(game.get("developer") or "")} · '
+        f'{html.escape(", ".join(game.get("genres") or []))}</p>'
+        f'<p>Precio de referencia en Steam: <strong>'
+        f'{format_money(game["steam_price_mxn"], "MXN")}</strong> '
+        f'(verificado {html.escape(game.get("steam_price_date") or "—")}).</p>'
+        f'{low_html}'
+        f'<p>{game["reviews_positive_pct"]}% de reseñas positivas '
+        f'({game["reviews_total"]:,} opiniones en Steam).</p>'
+        f'<p>Clave digital para Steam. Región de la clave: '
+        f'{html.escape(game["key_region"])} — activa en México.</p>'
+        f'<p><a class="buy-button" href="{html.escape(game["eneba_url"], quote=True)}" '
+        f'rel="sponsored nofollow">Comprar la clave en Eneba →</a></p>'
+        f'<p class="follow-honest">Solo vendedores de Eneba con buena '
+        f'reputación (500+ reseñas, 98%+). Revisa la reputación del '
+        f'vendedor antes de pagar.</p>'
+    )
+
+
 def build_site(out_dir: Path) -> dict:
     """Genera el sitio completo en out_dir. Devuelve el resumen del build."""
     data = load_data()
     site, products, stores = data["site"], data["products"], data["stores"]
     history, rates = data["history"], data["rates"]
     coupons = data["coupons"]
+    games = data["games"]
+    itad_cache = load_itad_cache()
+    publishable_games = [g for g in games if is_game_publishable(g)]
+    # El menú de juegos digitales solo existe con juegos publicables.
+    site["juegos_nav"] = bool(publishable_games)
     stores_by_id = {s["id"]: s for s in stores}
     products_by_id = {p["id"]: p for p in products}
     posts, post_errors, drafts = load_posts(POSTS_DIR, products_by_id)
@@ -2093,6 +2229,41 @@ def build_site(out_dir: Path) -> dict:
         "verificado al lado. Sin cuenta, sin correo y sin avisos.",
         "/seguimientos/", "seguimientos",
     )
+
+    # Juegos digitales: sección + fichas SOLO si hay juegos publicables
+    # (puerta is_game_publishable). Sin juegos publicables no se construye
+    # nada: ni página, ni menú, ni entradas en el sitemap.
+    if publishable_games:
+        juegos_tpl = (TEMPLATES_DIR / "juegos.html").read_text(encoding="utf-8")
+        pages["/juegos-digitales/"] = render_page(
+            site, rates, render_template(juegos_tpl, {
+                "games_count": len(publishable_games),
+                "game_cards": "".join(
+                    game_card_html(g, itad_cache) for g in publishable_games
+                ),
+            }),
+            f"Juegos digitales — {site['site_name']}",
+            "Claves digitales de juegos famosos para Steam, con precio de "
+            "referencia, mínimo histórico y vendedores de Eneba con buena "
+            "reputación.",
+            "/juegos-digitales/", "juegos",
+        )
+        game_tpl = (TEMPLATES_DIR / "game.html").read_text(encoding="utf-8")
+        for g in sorted(publishable_games, key=lambda g: g["id"]):
+            pages[f"/juegos-digitales/{g['id']}/"] = render_page(
+                site, rates, render_template(game_tpl, {
+                    "name": g["name"],
+                    "game_body_html": game_ficha_html(g, itad_cache),
+                    "steam_url": (
+                        "https://store.steampowered.com/app/"
+                        f"{g['steam_app_id']}/"
+                    ),
+                }),
+                f"{g['name']} — clave digital — {site['site_name']}",
+                f"Clave digital de {g['name']} para Steam: precio de "
+                "referencia y mínimo histórico verificados.",
+                f"/juegos-digitales/{g['id']}/", "juegos",
+            )
 
     # Fichas de producto (solo publicables: con link de referido)
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
@@ -2449,6 +2620,8 @@ def build_site(out_dir: Path) -> dict:
         "pending": len([p for p in publishable if p["price"]["status"] == "pending"]),
         "posts": len(posts),
         "drafts": drafts,
+        "games": len(publishable_games),
+        "game_drafts": len([g for g in games if g.get("draft")]),
         "stores": len(stores),
         "out_dir": str(out_dir),
     }
