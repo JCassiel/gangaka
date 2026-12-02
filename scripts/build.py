@@ -63,6 +63,7 @@ CATEGORY_LABELS = {
     "juegos": "Juegos",
     "audio": "Audio",
     "pc-hardware": "PC y hardware",
+    "cocina": "Cocina",
 }
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
 # Monedas que rates.json debe traer siempre (además de la base USD).
