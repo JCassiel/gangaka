@@ -47,5 +47,14 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   links inventados. Las descargas NO llegaron al VM (captura fallida dos
   veces; el PDF del chat tiene líneas cortadas y no es recuperable).
   Pendiente: Cassiel envía los 4 archivos desde Descargas de su Mac.
+- 1 dic 2026 — V2 APLICADA (commit ffefcac; archivos enviados por
+  Cassiel desde su Mac): CSS + 3 plantillas verificadas token por token
+  contra build.py — todos los tokens existen en v1; sin buscador,
+  ordenar, paginación ni galería (el resumen del navegador los inventó,
+  los archivos reales no los traen). 2 correcciones quirúrgicas: banner
+  de confianza con texto honesto (sin afirmar revisión diaria por API,
+  que aún no existe) + reglas .brand-name/.hero-copy que faltaban en el
+  CSS. Test actualizado a la copia v2 ("11 con precio verificado").
+  16 tests en verde, build 21 páginas, sin tokens sin resolver.
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
