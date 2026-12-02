@@ -1931,5 +1931,31 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM2284929343"
+    },
+    "id": "garmin-vivoactive-6",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2sHE4g4"
+    },
+    "name": "Garmin Vivoactive 6",
+    "niche": "fitness",
+    "price": {
+      "amount": 5039.0,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Garmin tienda oficial, MercadoLíder Platinum, +1 M ventas, 4.9/5 (81 opiniones), +100 vendidos. Lista $6,299 (20% OFF). Envío gratis FULL (llega el viernes). $15 cashback en Meli Dólar con tarjeta Mercado Pago. Precio mayorista $4,988.61 c/u llevando 2 unidades. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Garmin",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]

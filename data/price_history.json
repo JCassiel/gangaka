@@ -566,5 +566,13 @@
     "product_id": "anker-soundcore-select-4-go",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 5039.0,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "garmin-vivoactive-6",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

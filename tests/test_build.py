@@ -163,8 +163,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 72
-    assert len(verified) == 71
+    assert len(products) == 73
+    assert len(verified) == 72
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -254,6 +254,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 9 ML (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["jbl-charge-6"]["price"]["amount"] == 3519.2
     assert by_id["anker-soundcore-select-4-go"]["price"]["amount"] == 359.79
+    # Ronda 10 ML (1 producto, verificación en vivo 2 dic 2026, noche).
+    assert by_id["garmin-vivoactive-6"]["price"]["amount"] == 5039.0
 
 
 def test_links_de_referido_verificados():
@@ -372,6 +374,8 @@ def test_links_de_referido_verificados():
     # el perfil y luego la publicación, tag cassielrom).
     assert by_id["jbl-charge-6"]["links"]["mercadolibre-mx"] == "https://meli.la/1Z2uWqZ"
     assert by_id["anker-soundcore-select-4-go"]["links"]["mercadolibre-mx"] == "https://meli.la/1X7uyAR"
+    # Ronda 10 ML, verificación en vivo 2 dic 2026, noche.
+    assert by_id["garmin-vivoactive-6"]["links"]["mercadolibre-mx"] == "https://meli.la/2sHE4g4"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -444,6 +448,7 @@ def test_links_de_referido_verificados():
                 ("haylou-watch-3", "aliexpress"),
                 ("jbl-charge-6", "mercadolibre-mx"),
                 ("anker-soundcore-select-4-go", "mercadolibre-mx"),
+                ("garmin-vivoactive-6", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -462,7 +467,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 71
+    assert len(history) == 72
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -549,9 +554,9 @@ def test_build_solo_publica_con_link(tmp_path):
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 88
-    assert summary["products"] == 68
-    assert summary["verified"] == 68
+    assert summary["pages"] == 89
+    assert summary["products"] == 69
+    assert summary["verified"] == 69
     assert summary["pending"] == 0
     assert summary["posts"] == 16
     assert summary["drafts"] == 48
@@ -561,16 +566,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 68
+    assert len(product_pages) == 69
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 88
+    assert sitemap.count("<url>") == 89
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "68 con precio verificado" in home
+    assert "69 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -594,7 +599,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 68
+    assert home.count("sparkline sparkline--card") == 69
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
