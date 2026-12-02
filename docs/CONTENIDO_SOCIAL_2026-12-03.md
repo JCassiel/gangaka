@@ -1729,6 +1729,59 @@ final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A38. HAYLOU Watch Faro — jue 14 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$374.67,
+lista MX$901.94, 58% OFF; checkout verificado MX$401.88
+(cupón MXBF1 −MX$50 + Coins −MX$3.74 + Perks −MX$20,
+Tax MX$100.95; el Tax sube el total por encima de la ficha).
+Vendedor: Haylou Flagship Store, 98.3% positivas, 3,722
+seguidores, tienda insignia de la propia marca (solo productos
+HAYLOU; la tienda llamada Haylou Official Store NO vende el
+Faro). 4.8/5 (112 reseñas verificadas), +900 vendidos. Pantalla
+HD 2.01", llamadas por voz, monitor de salud 24 h, +150 modos
+deportivos. Variante negra. Envío gratis (10–16 dic, iMile/J&T,
+Choice). Link de
+referido: https://s.click.aliexpress.com/e/_c3ZAQASp
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el cupón MXBF1 venció. Esta pieza va el
+14 ene: hay que re-verificar el precio ANTES de publicar. El precio
+final en AliExpress varía por cuenta y cupones, y el checkout suma
+Tax.
+
+**Instagram — caption:**
+
+> Pantalla grande, llamadas y deporte por menos de $400 en ficha.
+>
+> El HAYLOU Watch Faro está en MX$374.67 en ficha (58% OFF sobre MX$901.94), en la tienda insignia de HAYLOU en AliExpress. En checkout verificado queda en MX$401.88 con cupón, monedas y Perks. Pantalla HD de 2.01", llamadas por voz, monitor de salud 24 h y más de 150 modos deportivos.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. El checkout suma Tax.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Smartwatch con pantalla grande o anillo inteligente para medir tu salud?
+
+**Hashtags IG:** #Gangaka #OfertasTech #HAYLOU #Smartwatch #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> HAYLOU Watch Faro: MX$374.67 en ficha, MX$401.88 en checkout verificado (58% OFF). Pantalla 2.01", llamadas y +150 modos. https://s.click.aliexpress.com/e/_c3ZAQASp
+
+**Facebook (texto exacto propuesto):**
+
+> Un smartwatch con pantalla grande por menos de $400 en ficha: HAYLOU Watch Faro en MX$374.67 (58% OFF sobre MX$901.94). Vendedor: Haylou Flagship Store, 98.3% positivas, 3,722 seguidores, 4.8/5 con 112 reseñas verificadas, +900 vendidos. En checkout verificado queda en MX$401.88 (cupón MXBF1 + Coins + Perks, con Tax de MX$100.95). Pantalla HD de 2.01", llamadas por voz, monitor de salud 24 h y más de 150 modos deportivos. Envío gratis (10–16 dic). Variante negra.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones, y el checkout suma Tax.
+>
+> https://s.click.aliexpress.com/e/_c3ZAQASp
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch negro con pantalla encendida en la muñeca de alguien haciendo ejercicio.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1746,10 +1799,10 @@ final en AliExpress varía por cuenta y cupones.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
       para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
       3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
-      para A34–A36 y 13 ene para A37).
+      para A34–A36, 13 ene para A37 y 14 ene para A38).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A37,
+      con un máximo de una por día; si prefiere otras fechas para A9–A38,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
