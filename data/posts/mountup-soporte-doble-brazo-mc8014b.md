@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: mountup-soporte-doble-brazo-mc8014b
-draft: true
 ---
 
 Si trabajas con dos monitores y tu escritorio parece campo de batalla, conoces el dolor: las bases ocupan media mesa, los monitores están a alturas distintas y al final del día te duele el cuello de mirar hacia abajo. El soporte doble brazo Mountup MC8014B ataca justo eso: levanta tus dos monitores de 13 a 32 pulgadas, los deja a la altura de tus ojos y te devuelve el escritorio.

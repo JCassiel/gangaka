@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: signa-hervidor-electrico-18l
-draft: true
 ---
 
 Hervir agua en la estufa es esperar: prendes, esperas, se te olvida, vuelve a hervir. Y el café de la mañana no puede esperar. El hervidor eléctrico SIGNA de 1.8 litros y 1,000 W ataca ese rato muerto: agua caliente en minutos, sin vigilar la estufa, para el café, el té o lo que necesites.

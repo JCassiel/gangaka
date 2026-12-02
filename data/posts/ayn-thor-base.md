@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ayn-thor-base
-draft: true
 ---
 
 Si llevas meses diciendo "ya no juego como antes", este es el punto: no es que dejaste de querer jugar, es que jugar se volvió incómodo. La consola está en la casa, la PC prendida es un ritual, y el rato libre se te va en el celular viendo videos. La AYN Thor Base 8+128GB ataca justo ahí: es una portátil que te llevas a todos lados y en la que caben tus juegos y tus emuladores, para jugar en el camión, en la cama, en un viaje o en ese rato muerto entre una cosa y otra.

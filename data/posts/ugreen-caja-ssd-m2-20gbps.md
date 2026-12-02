@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ugreen-caja-ssd-m2-20gbps
-draft: true
 ---
 
 ¿Tienes un SSD M.2 suelto en un cajón, o tu laptop ya te avisa que no cabe nada más? Ahí está el dolor: pagaste por almacenamiento rápido y ahora está guardado, o vives borrando juegos y archivos para hacer espacio. La caja SSD UGREEN M.2 20Gbps convierte ese SSD suelto en un disco portátil rapidísimo: lo metes, lo conectas por USB-C y ya tienes tus juegos, tus fotos y tu trabajo en el bolsillo.

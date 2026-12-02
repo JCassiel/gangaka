@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: logitech-combo-mk250
-draft: true
 ---
 
 ¿Tu teclado tiene cable y tu mouse también? Entonces conoces el dolor: el escritorio lleno de cables, el teclado atado a un solo lugar y la sensación de que tu puesto de trabajo no se puede mover ni un metro. El combo Logitech MK250 (teclado + mouse Bluetooth) corta ese cable: trabajas sin ataduras, en el escritorio, en la mesa de la cocina o en el sillón, y tu puesto queda limpio.

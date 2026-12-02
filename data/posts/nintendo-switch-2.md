@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: nintendo-switch-2
-draft: true
 ---
 
 La Nintendo Switch 2 es la consola para quien quiere jugar donde sea y con quien sea, sin pedirle permiso al sillón ni a la tele. Si te frenaba el precio, esta es la parte que importa: está en $10,999 MXN en la Tienda oficial Nintendo de Mercado Libre, con 21% de descuento sobre su precio de lista de $13,999 MXN, y el precio efectivo baja a $10,984 MXN con $15 de Meli Dólar usando la tarjeta Mercado Pago. Precio verificado en vivo el 1 de diciembre de 2026.

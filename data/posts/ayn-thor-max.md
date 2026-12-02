@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: ayn-thor-max
-draft: true
 ---
 
 Hay un tipo de jugador que no necesita que le vendan la consola: necesita que le devuelvan el hábito. Si tus juegos llevan meses esperando, si la biblioteca crece y las horas jugadas no, el problema no es el catálogo, es la fricción. La AYN Thor Max 16+512GB es la versión completa de la handheld con controles desmontables de AYN: la llevas a todos lados, caben tus juegos y tus emuladores, y con 16 GB de RAM y 512 GB de almacenamiento no estás borrando un juego para instalar otro a cada rato.
