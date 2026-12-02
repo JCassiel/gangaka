@@ -2281,6 +2281,217 @@ Cuernavaca funciona.
 
 ---
 
+### A49. 8BitDo Ultimate 3C+ — lun 25 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$673.90,
+lista MX$802.26, 16% OFF; checkout verificado MX$515.61
+(código PJ1B7FVZ044J −MX$118 + Perks −MX$20 + Coins −MX$20.29,
+sin Tax; sin monedas MX$535.90). Vendedor: 8Bitdo Official
+Store, 99.2% de reseñas positivas, 151.9K seguidores. 4.9/5
+(220 reseñas verificadas), 900+ vendidos. Mando inalámbrico
+para PC y Android, joystick TMR de doble anillo de fuerza,
+color Stealth Black. Envío gratis (12–23 dic). Link de
+referido: https://s.click.aliexpress.com/e/_c34AE8Vf
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código PJ1B7FVZ044J venció. Esta pieza va
+el 25 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. Ojo: el
+anuncio dice joystick TMR, no Hall effect como decía la pista, y
+la pista de ~MX$356 no correspondía a este listado oficial.
+
+**Instagram — caption:**
+
+> Mando inalámbrico con joystick TMR por MX$515.61 en checkout verificado.
+>
+> El 8BitDo Ultimate 3C+ está en MX$673.90 en ficha (16% OFF sobre MX$802.26), en la tienda oficial de 8BitDo en AliExpress. En checkout verificado queda en MX$515.61 con código. Joystick TMR de doble anillo de fuerza, para PC y Android.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Mando inalámbrico o con cable: qué prefieres?
+
+**Hashtags IG:** #Gangaka #OfertasTech #8BitDo #Gaming #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> 8BitDo Ultimate 3C+: MX$673.90 en ficha, MX$515.61 en checkout (16% OFF). Joystick TMR, inalámbrico para PC y Android. https://s.click.aliexpress.com/e/_c34AE8Vf
+
+**Facebook (texto exacto propuesto):**
+
+> Mando inalámbrico con joystick TMR por MX$515.61 en checkout verificado: 8BitDo Ultimate 3C+ en MX$673.90 (16% OFF sobre MX$802.26). Vendedor: 8Bitdo Official Store, 99.2% de reseñas positivas, 151.9K seguidores. En checkout verificado queda en MX$515.61 (código PJ1B7FVZ044J −MX$118 + Perks + Coins, sin Tax; sin monedas MX$535.90). Joystick TMR de doble anillo de fuerza, para PC y Android, color Stealth Black. Envío gratis (12–23 dic).
+>
+> Ojo: el anuncio dice TMR, no Hall effect.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c34AE8Vf
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** manos sosteniendo un mando de videojuegos frente a una pantalla.
+
+---
+
+### A50. Baseus Bowie H1i — mar 26 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$445.90,
+lista MX$1,125.08, 60% OFF; checkout verificado MX$435.90
+(código MXBF15 −MX$80 + Perks −MX$20 + Tax MX$90.00 por
+envío desde México). Vendedor: BASEUS Overseas Flagship
+Store, tienda insignia de la marca, 97.4% de reseñas
+positivas. 4.9/5 (13 reseñas verificadas), 500+ vendidos.
+Audífonos over-ear BT 5.3 con ANC, color negro. Envío
+gratis desde México (4–11 dic). Link de referido:
+https://s.click.aliexpress.com/e/_c3ybzq5f
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF15 venció. Esta pieza va
+el 26 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. Ojo: solo
+13 reseñas, aunque marca 500+ vendidos; y el envío gratis solo
+aparece con el destino en Cuernavaca fijado.
+
+**Instagram — caption:**
+
+> Audífonos over-ear con ANC por MX$435.90 en checkout verificado.
+>
+> Los Baseus Bowie H1i están en MX$445.90 en ficha (60% OFF sobre MX$1,125.08), en la tienda insignia de Baseus en AliExpress. En checkout verificado quedan en MX$435.90 con código. ANC, Bluetooth 5.3 y envío desde México.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿ANC o audífonos de botón: qué prefieres?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Baseus #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> Baseus Bowie H1i: MX$445.90 en ficha, MX$435.90 en checkout (60% OFF). Over-ear con ANC, BT 5.3, envío desde México. https://s.click.aliexpress.com/e/_c3ybzq5f
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos over-ear con ANC por MX$435.90 en checkout verificado: Baseus Bowie H1i en MX$445.90 (60% OFF sobre MX$1,125.08). Vendedor: BASEUS Overseas Flagship Store, tienda insignia de la marca, 97.4% de reseñas positivas. En checkout verificado quedan en MX$435.90 (código MXBF15 −MX$80 + Perks −MX$20 + Tax MX$90.00 por envío desde México). Bluetooth 5.3 con ANC, color negro. Envío gratis desde México (4–11 dic).
+>
+> Ojo: solo 13 reseñas, aunque marca 500+ vendidos.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c3ybzq5f
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona con audífonos over-ear escuchando música en el transporte público.
+
+---
+
+### A51. UGREEN Adaptador WiFi 6 AX900 — mié 27 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$223.98,
+lista MX$413.62, 46% OFF; checkout verificado MX$223.98
+(sin cupón, Perks ni monedas: ningún umbral MXBF
+alcanzado; sin Tax). Vendedor: Ugreen Official Store,
+98.6% de reseñas positivas, 2.6M seguidores. 4.8/5
+(248 reseñas verificadas), +1,000 vendidos. Adaptador
+USB WiFi 6, variante verificada AX900 WiFi6. Envío
+gratis (19–30 dic). Link de referido:
+https://s.click.aliexpress.com/e/_c3UNbbE5
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 27 ene: hay que
+re-verificar el precio ANTES de publicar. El precio final en
+AliExpress varía por cuenta y cupones. Ojo: hay que elegir
+la variante AX900 WiFi6 al comprar (el título mezcla
+AX900/AX1800/AC1300).
+
+**Instagram — caption:**
+
+> WiFi 6 por USB por MX$223.98 en checkout verificado.
+>
+> El adaptador UGREEN WiFi 6 AX900 está en MX$223.98 en ficha (46% OFF sobre MX$413.62), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$223.98. WiFi 6 plug & play, variante AX900 WiFi6.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Tu PC tiene WiFi 6 o sigue con el viejo?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #WiFi6 #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN WiFi 6 AX900: MX$223.98 en ficha y en checkout (46% OFF). Adaptador USB plug & play, variante AX900 WiFi6. https://s.click.aliexpress.com/e/_c3UNbbE5
+
+**Facebook (texto exacto propuesto):**
+
+> Adaptador USB WiFi 6 por MX$223.98 en checkout verificado: UGREEN Adaptador WiFi 6 AX900 en MX$223.98 (46% OFF sobre MX$413.62). Vendedor: Ugreen Official Store, 98.6% de reseñas positivas, 2.6M seguidores. En checkout verificado queda en MX$223.98 (sin cupón, Perks ni monedas: ningún umbral MXBF alcanzado; sin Tax). WiFi 6 plug & play, variante AX900 WiFi6. Envío gratis (19–30 dic).
+>
+> Ojo: hay que elegir la variante AX900 WiFi6 al comprar.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT): re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c3UNbbE5
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** laptop en un escritorio de trabajo en casa con un adaptador USB conectado.
+
+---
+
+### A52. UGREEN Micrófono USB con RGB — jue 28 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$798.71,
+lista MX$1,477.49, 46% OFF; checkout verificado MX$680.71
+(código PJ1B7FVZ044J −MX$118, sin Perks ni Coins ni Tax).
+Vendedor: Ugreen Official Store, 98.6% de reseñas
+positivas, 2.6M seguidores. 4.9/5 (15 reseñas
+verificadas), 93 vendidos. Micrófono USB condensador,
+7 modos RGB, monitoreo en tiempo real, variante USB
+Microphone. Envío gratis (19–30 dic). Link de referido:
+https://s.click.aliexpress.com/e/_c377In4p
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código PJ1B7FVZ044J venció. Esta pieza va
+el 28 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. Ojo: solo
+15 reseñas y 93 vendidos, poco historial frente a otros UGREEN.
+
+**Instagram — caption:**
+
+> Micrófono USB con RGB por MX$680.71 en checkout verificado.
+>
+> El micrófono UGREEN USB con RGB está en MX$798.71 en ficha (46% OFF sobre MX$1,477.49), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$680.71 con código. Condensador USB, 7 modos RGB y monitoreo en tiempo real.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Grabas con micrófono o con el de la laptop?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Microfono #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Micrófono USB con RGB: MX$798.71 en ficha, MX$680.71 en checkout (46% OFF). Condensador USB, 7 modos RGB. https://s.click.aliexpress.com/e/_c377In4p
+
+**Facebook (texto exacto propuesto):**
+
+> Micrófono USB con RGB por MX$680.71 en checkout verificado: UGREEN Micrófono USB con RGB en MX$798.71 (46% OFF sobre MX$1,477.49). Vendedor: Ugreen Official Store, 98.6% de reseñas positivas, 2.6M seguidores. En checkout verificado queda en MX$680.71 (código PJ1B7FVZ044J −MX$118, sin Perks ni Coins ni Tax). Micrófono condensador USB, 7 modos RGB, monitoreo en tiempo real. Envío gratis (19–30 dic).
+>
+> Ojo: solo 15 reseñas y 93 vendidos, poco historial.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c377In4p
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** micrófono con luces RGB sobre un escritorio junto a una laptop.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2301,10 +2512,11 @@ Cuernavaca funciona.
       para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39,
       16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
       A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
-      para A47 y 24 ene para A48).
+      para A47, 24 ene para A48, 25 ene para A49, 26 ene para A50,
+      27 ene para A51 y 28 ene para A52).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A48,
+      con un máximo de una por día; si prefiere otras fechas para A9–A52,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
