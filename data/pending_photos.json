@@ -1,37 +1,4 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (117 de 121 fotos cargadas; quedan 4: creatina, kettlebell, Watch GT 5, mancuerna Lincky.)",
-  "pendientes": [
-    {
-      "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "creatina-hs-hero-sport-creapure",
-      "item_id": "MLMU718728163",
-      "listing_url": "https://api.mercadolibre.com/items/MLMU718728163",
-      "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "kettlebell-12kg-hierro",
-      "item_id": "MLMU3115619613",
-      "listing_url": "https://api.mercadolibre.com/items/MLMU3115619613",
-      "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "huawei-watch-gt-5",
-      "item_id": "MLMU3733875990",
-      "listing_url": "https://api.mercadolibre.com/items/MLMU3733875990",
-      "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "mancuerna-ajustable-lincky-24kg",
-      "item_id": "MLMU716057383",
-      "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
-      "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    }
-  ]
+  "nota": "Registro de fotos pendientes (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Vacío desde el 2 dic 2026: las 4 fotos pendientes (creatina, kettlebell, Watch GT 5, mancuerna Lincky) se completaron con fotos reales del producto exacto, verificadas visualmente. Todo producto publicado tiene foto.",
+  "pendientes": []
 }

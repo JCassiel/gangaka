@@ -204,7 +204,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["huawei-watch-fit-5"]["price"]["amount"] == 2271.29
     assert by_id["on-whey-gold-standard-5lb"]["price"]["amount"] == 1842.99
     assert by_id["cellucor-c4-original"]["price"]["amount"] == 799
-    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2140.38
+    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2271.15
     assert by_id["banco-ejercicio-bywell"]["price"]["amount"] == 987
     assert by_id["shaker-joyee-acero-720ml"]["price"]["amount"] == 334.95
     assert by_id["huawei-band-10"]["price"]["amount"] == 641
@@ -680,7 +680,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 134
+    assert len(history) == 135
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

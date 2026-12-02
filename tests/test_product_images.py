@@ -70,6 +70,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
         (data_dir / "products.json").read_text(encoding="utf-8"))
     target = next(p for p in products if p["id"] == "nintendo-switch-2")
     target["image"] = "nintendo-switch-2.jpg"
+    # Sin foto, la ficha muestra el hueco reservado (simulado en el
+    # fixture: se quita la foto de la kettlebell antes del build).
+    kettle = next(p for p in products if p["id"] == "kettlebell-12kg-hierro")
+    kettle["image"] = None
     (data_dir / "products.json").write_text(
         json.dumps(products, indent=2, sort_keys=True, ensure_ascii=False)
         + "\n", encoding="utf-8")
@@ -101,9 +105,20 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     assert '<meta property="og:image:width" content="1200">' in ficha
     assert '<meta property="og:image:height" content="900">' in ficha
     assert (out / "productos" / "nintendo-switch-2.jpg").is_file()
-    # Un producto pendiente sigue mostrando el hueco reservado.
+    # La creatina ya tiene foto (2 dic 2026): su ficha muestra la imagen
+    # real + og:image, no el hueco.
     ficha2 = (out / "producto" / "creatina-hs-hero-sport-creapure"
               / "index.html").read_text(encoding="utf-8")
-    assert "product-media-slot" in ficha2
-    assert "Imagen oficial pendiente" in ficha2
-    assert "/productos/creatina-hs-hero-sport-creapure.jpg" not in ficha2
+    assert (
+        '<img class="product-image" src="/productos/creatina-hs-hero-sport-creapure.jpg" '
+        'alt="Creatina HS Hero Sport Creapure 330 g" width="1200" height="900"'
+        in ficha2)
+    assert (
+        '<meta property="og:image" content="https://gangaka.com/productos/'
+        'creatina-hs-hero-sport-creapure.jpg">' in ficha2)
+    # Sin foto, la ficha sigue mostrando el hueco reservado.
+    ficha3 = (out / "producto" / "kettlebell-12kg-hierro"
+              / "index.html").read_text(encoding="utf-8")
+    assert "product-media-slot" in ficha3
+    assert "Imagen oficial pendiente" in ficha3
+    assert "/productos/kettlebell-12kg-hierro.jpg" not in ficha3

@@ -481,14 +481,17 @@ def test_blog_seo_discover_og_image_y_jsonld(published_site):
             'title="Gangaka — Blog" href="/feed.xml">' in html_text)
 
 
-def test_blog_seo_post_sin_foto_no_inventa_og_image(published_site):
+def test_blog_seo_post_con_foto_declara_og_image_real(published_site):
     out, _ = published_site
-    # Los 3 posts de productos sin foto (creatina, kettlebell, mancuerna)
-    # no declaran og:image: mejor ausente que una imagen que no existe.
+    # Las 4 fotos pendientes se completaron el 2 dic 2026: la creatina,
+    # que antes no tenía foto, ahora declara su og:image real (nunca una
+    # imagen que no existe).
     html_text = read(out, "blog", "creatina-hs-hero-sport-creapure",
                      "index.html")
-    assert '<meta property="og:image"' not in html_text
-    assert '"image":' not in html_text
+    assert ('<meta property="og:image" content="https://gangaka.com/productos/'
+            'creatina-hs-hero-sport-creapure.jpg">' in html_text)
+    assert ('"image": "https://gangaka.com/productos/creatina-hs-hero-sport-creapure.jpg"'
+            in html_text)
 
 
 def test_ficha_jsonld_con_imagen(published_site):
