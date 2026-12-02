@@ -75,6 +75,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
         + "\n", encoding="utf-8")
     images_dir = tmp_path / "productos"
     images_dir.mkdir()
+    # Copiar las fotos reales declaradas en products.json (31 a 1 dic 2026):
+    # el build valida cada image declarado contra este directorio.
+    for f in B.PRODUCT_IMAGES_DIR.glob("*.jpg"):
+        shutil.copyfile(f, images_dir / f.name)
     shutil.copyfile(FIXTURE, images_dir / "nintendo-switch-2.jpg")
     monkeypatch.setattr(B, "DATA_DIR", data_dir)
     monkeypatch.setattr(B, "POSTS_DIR", data_dir / "posts")
@@ -98,8 +102,8 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     assert '<meta property="og:image:height" content="900">' in ficha
     assert (out / "productos" / "nintendo-switch-2.jpg").is_file()
     # Un producto pendiente sigue mostrando el hueco reservado.
-    ficha2 = (out / "producto" / "sony-wh-1000xm5" / "index.html").read_text(
-        encoding="utf-8")
+    ficha2 = (out / "producto" / "creatina-hs-hero-sport-creapure"
+              / "index.html").read_text(encoding="utf-8")
     assert "product-media-slot" in ficha2
     assert "Imagen oficial pendiente" in ficha2
-    assert "/productos/sony-wh-1000xm5.jpg" not in ficha2
+    assert "/productos/creatina-hs-hero-sport-creapure.jpg" not in ficha2
