@@ -781,7 +781,7 @@ def test_build_solo_publica_con_link(tmp_path):
     # 125 posts publicados (16 + 95 aprobados por Cassiel + 9 publicados
     # por la regla de auto-publicación + 3 ronda 25 lote AE 3 + 1 listicle
     # fitness, 2 dic 2026);
-    # 3 borradores: guías evergreen P1-18 (2 dic).
+    # 6 borradores: 3 guías P1-18 + 3 comparativas P1-21 (2 dic).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 12 páginas por categoría
@@ -791,7 +791,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert summary["verified"] == 129
     assert summary["pending"] == 0
     assert summary["posts"] == 125
-    assert summary["drafts"] == 3
+    assert summary["drafts"] == 6
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
