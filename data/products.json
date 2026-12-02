@@ -2489,5 +2489,89 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005006579895295"
+    },
+    "id": "ugreen-nexode-100w-gan-pared",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3yhLqhB"
+    },
+    "name": "UGREEN Nexode 100W GaN Pared",
+    "niche": "tech",
+    "price": {
+      "amount": 773.57,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (2,254 reseñas), +10,000 vendidos. Lista MX$1,907.98. Cargador de pared GaN 100W Nexode Pro. Variante verificada: US GaN 100W (no es el 100W 6-en-1 de escritorio de ronda 19 ni el 200W GaN de viaje de ronda 17). Envío gratis (19–30 dic). Checkout verificado MX$615.48 (descuento vendedor −MX$20.09 + PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$810–845 quedó por encima del precio vivo. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 615.48,
+      "checkout_max": 773.57
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005009361746399"
+    },
+    "id": "qcy-melobuds-n70",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4NyIsgV"
+    },
+    "name": "QCY MeloBuds N70",
+    "niche": "tech",
+    "price": {
+      "amount": 930.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "QCY Official Store, 97.5% positivas, 2.1M seguidores. 4.8/5 (4,580 reseñas), +10,000 vendidos. Lista MX$2,115.68. Audífonos TWS con ANC adaptativa, Bluetooth 6.0, LDAC, 6 micrófonos, 50 h de batería, estuche de 480 mAh con carga inalámbrica, IPX5. Color verificado: TIGOLD. Envío gratis (12–23 dic). Checkout verificado MX$760.90 (MXBF3 −MX$150 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$856 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — QCY Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 760.9,
+      "checkout_max": 930.9
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005004698856770"
+    },
+    "id": "8bitdo-ultimate-2",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3BVVZAd"
+    },
+    "name": "8BitDo Ultimate 2",
+    "niche": "tech",
+    "price": {
+      "amount": 812.85,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "8Bitdo Official Store, 99.2% positivas, 151.9K seguidores. 4.9/5 (1,208 reseñas), +5,000 vendidos. Lista MX$10,024.01 (claramente inflada; el precio vivo es el ancla real). Control inalámbrico con joysticks TMR, gatillos conmutables y control de movimiento. Variante verificada: 2.4G con base de carga para PC/Android (NO la variante Bluetooth para Switch). Color: morado. Envío gratis (12–23 dic). Checkout verificado MX$674.85 (PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$772 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 8Bitdo Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 674.85,
+      "checkout_max": 812.85
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

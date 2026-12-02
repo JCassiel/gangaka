@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (84 de 88 fotos cargadas; quedan solo las 4 de ML viejas: creatina, kettlebell, Watch GT 5 y mancuerna Lincky.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (84 de 91 fotos cargadas; quedan 7: 4 de ML viejas + 3 ronda 20 AE.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -32,6 +32,30 @@
       "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
       "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
       "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto y estandarizar con scripts/standardize_product_image.py.",
+      "id": "ugreen-nexode-100w-gan-pared",
+      "item_id": "1005006579895295",
+      "listing_url": "https://es.aliexpress.com/item/1005006579895295.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto y estandarizar con scripts/standardize_product_image.py.",
+      "id": "qcy-melobuds-n70",
+      "item_id": "1005009361746399",
+      "listing_url": "https://es.aliexpress.com/item/1005009361746399.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto y estandarizar con scripts/standardize_product_image.py.",
+      "id": "8bitdo-ultimate-2",
+      "item_id": "1005004698856770",
+      "listing_url": "https://es.aliexpress.com/item/1005004698856770.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
     }
   ]
 }

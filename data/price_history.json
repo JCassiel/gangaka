@@ -726,5 +726,29 @@
     "product_id": "ugreen-100w-gan-6-en-1",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 773.57,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-nexode-100w-gan-pared",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 930.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "qcy-melobuds-n70",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 812.85,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "8bitdo-ultimate-2",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

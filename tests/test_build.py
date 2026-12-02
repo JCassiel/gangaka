@@ -125,10 +125,12 @@ def test_featured_order_y_veredicto():
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
     # Todos en ratio 1.0: desempata la fecha de verificación más reciente,
-    # luego el nombre. Desde la ronda 6 el primero es el 8BitDo Ultimate
-    # 2C Bluetooth (verificado 2 dic; "8" < "A" < "B" < "H" < "M" < "N" <
-    # "Q" < "U" < "X" entre los 26 de esa fecha).
-    assert ordered[0]["id"] == "8bitdo-ultimate-2c-bluetooth"
+    # luego el nombre. Desde la ronda 20 el primero es el 8BitDo Ultimate
+    # 2 (verificado 2 dic; "8bitdo-ultimate-2" es prefijo de
+    # "8bitdo-ultimate-2c-bluetooth" y ordena antes que
+    # "8bitdo-ultimate-3c-plus"; "8" < "A" < "B" < "H" < "M" < "N" <
+    # "Q" < "U" < "X" entre los 29 de esa fecha).
+    assert ordered[0]["id"] == "8bitdo-ultimate-2"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
     assert tone == "min"
@@ -163,8 +165,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 92
-    assert len(verified) == 91
+    assert len(products) == 95
+    assert len(verified) == 94
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -284,6 +286,10 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 798.71
     # Ronda 19 AE (1 producto, verificación en vivo 2 dic 2026, noche).
     assert by_id["ugreen-100w-gan-6-en-1"]["price"]["amount"] == 727.82
+    # Ronda 20 AE (3 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["ugreen-nexode-100w-gan-pared"]["price"]["amount"] == 773.57
+    assert by_id["qcy-melobuds-n70"]["price"]["amount"] == 930.9
+    assert by_id["8bitdo-ultimate-2"]["price"]["amount"] == 812.85
 
 
 def test_links_de_referido_verificados():
@@ -432,6 +438,10 @@ def test_links_de_referido_verificados():
     assert by_id["ugreen-microfono-usb-rgb"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c377In4p"
     # Ronda 19 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
     assert by_id["ugreen-100w-gan-6-en-1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3M87LAN"
+    # Ronda 20 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
+    assert by_id["ugreen-nexode-100w-gan-pared"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3yhLqhB"
+    assert by_id["qcy-melobuds-n70"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c4NyIsgV"
+    assert by_id["8bitdo-ultimate-2"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3BVVZAd"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -524,6 +534,9 @@ def test_links_de_referido_verificados():
                 ("ugreen-wifi-6-ax900", "aliexpress"),
                 ("ugreen-microfono-usb-rgb", "aliexpress"),
                 ("ugreen-100w-gan-6-en-1", "aliexpress"),
+                ("ugreen-nexode-100w-gan-pared", "aliexpress"),
+                ("qcy-melobuds-n70", "aliexpress"),
+                ("8bitdo-ultimate-2", "aliexpress"),
             }:
                 assert url is None
 
@@ -542,7 +555,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 91
+    assert len(history) == 94
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -629,9 +642,9 @@ def test_build_solo_publica_con_link(tmp_path):
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 108
-    assert summary["products"] == 88
-    assert summary["verified"] == 88
+    assert summary["pages"] == 111
+    assert summary["products"] == 91
+    assert summary["verified"] == 91
     assert summary["pending"] == 0
     assert summary["posts"] == 16
     assert summary["drafts"] == 68
@@ -641,16 +654,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 88
+    assert len(product_pages) == 91
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 108
+    assert sitemap.count("<url>") == 111
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "88 con precio verificado" in home
+    assert "91 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -674,7 +687,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 88
+    assert home.count("sparkline sparkline--card") == 91
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
