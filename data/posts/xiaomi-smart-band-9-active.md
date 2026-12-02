@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: xiaomi-smart-band-9-active
-draft: true
 image: "xiaomi-smart-band-9-active.jpg"
 image_alt: "Smartwatch en la muñeca mostrando la app de entrenamiento"
 image_credit: "cottonbro studio / Pexels"

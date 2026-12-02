@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: tapo-c200
-draft: true
 image: "tapo-c200.jpg"
 image_alt: "Cámara de seguridad blanca instalada en una esquina interior"
 image_credit: "Jakub Zerdzicki / Pexels"

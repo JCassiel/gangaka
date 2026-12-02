@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: xiaomi-tv-box-s-3rd-gen
-draft: true
 image: "xiaomi-tv-box-s-3rd-gen.jpg"
 image_alt: "Sala con televisión encendida mostrando una plataforma de streaming"
 image_credit: "Lisa Fotios / Pexels"

@@ -4,7 +4,6 @@ date: 2026-12-01
 updated: 2026-12-01
 type: product
 product_id: 8bitdo-ultimate-2c
-draft: true
 image: "8bitdo-ultimate-2c.jpg"
 image_alt: "Manos sosteniendo un control de videojuegos moderno"
 image_credit: "Eren Li / Pexels"
