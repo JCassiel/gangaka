@@ -440,8 +440,23 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
     return f"Está {diff} sobre su mínimo: espera", "wait"
 
 
+def is_publishable(product: dict) -> bool:
+    """Solo se publica un producto con link de referido efectivo.
+
+    Regla del dueño (1 dic 2026): un producto sin al menos un link
+    no-null en links{} no aparece en el sitio (home, nichos, fichas
+    ni sitemap). Si el link no se puede generar o no funciona para
+    un producto, el producto se omite y se busca otro similar.
+    """
+    return any((product.get("links") or {}).values())
+
+
 def buy_html(product: dict, stores_by_id: dict) -> str:
-    """Botones de compra solo con links reales; si no hay ninguno, aviso honesto."""
+    """Botones de compra solo con links reales.
+
+    Solo se llama con productos publicables (con al menos un link),
+    así que siempre hay al menos un botón; sin botones devuelve "".
+    """
     buttons = []
     for store_id in product.get("stores") or []:
         url = (product.get("links") or {}).get(store_id)
@@ -451,14 +466,9 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
                 f'<li><a href="{html.escape(url, quote=True)}" rel="sponsored nofollow">'
                 f'Comprar en {html.escape(store.get("name", store_id))}</a></li>'
             )
-    if buttons:
-        return '<ul class="buy-list">' + "".join(buttons) + "</ul>"
-    return (
-        '<div class="buy-pending"><p><strong>Enlaces de compra próximamente.</strong> '
-        "Los links de referido de este producto se están recogiendo de las "
-        "cuentas de Cassiel; el precio ya está verificado, el botón llega "
-        "cuando el link exista.</p></div>"
-    )
+    if not buttons:
+        return ""
+    return '<ul class="buy-list">' + "".join(buttons) + "</ul>"
 
 
 def product_jsonld(product: dict, site: dict, rates: dict) -> str:
@@ -559,12 +569,6 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
 
 def product_card(product: dict, rates: dict, history: list) -> str:
     tpl = (PARTIALS_DIR / "product_card.html").read_text(encoding="utf-8")
-    links = product.get("links") or {}
-    has_link = any(links.get(s) for s in product.get("stores") or [])
-    cta = (
-        "" if has_link else
-        '<p class="product-cta-note">Enlace de compra próximamente.</p>'
-    )
     ctx = {
         "slug": product["id"],
         "name": product["name"],
@@ -579,9 +583,49 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         ),
         "price_html": price_html(product, rates),
         "history_html": history_html(product, history),
-        "cta_html": cta,
     }
     return render_template(tpl, ctx)
+
+
+def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
+    """Panel 'Radar del día': el destacado, o un estado honesto si no hay
+    ningún producto publicable (hoy todos los links son null)."""
+    if featured is None:
+        return (
+            '<aside class="radar-panel" aria-label="Radar del producto del día">'
+            '<div class="radar-panel-head">'
+            '<span class="eyebrow">RADAR DEL DÍA</span>'
+            "</div>"
+            '<h2 class="radar-title">Próximamente</h2>'
+            '<p class="radar-verdict radar-verdict--good">'
+            "El radar del día aparece cuando el primer producto tenga su "
+            "link de referido verificado.</p>"
+            "</aside>"
+        )
+    verdict, tone = featured_verdict(featured, history)
+    niche_code = "TECH" if featured["niche"] == "tech" else "FITNESS"
+    return (
+        '<aside class="radar-panel" aria-label="Radar del producto del día">'
+        '<div class="radar-panel-head">'
+        '<span class="eyebrow">RADAR DEL DÍA</span>'
+        f'<span class="radar-meta">{niche_code} · {featured["category"].upper()}</span>'
+        "</div>"
+        '<h2 class="radar-title">'
+        f'<a href="/producto/{featured["id"]}/">{html.escape(featured["name"])}</a>'
+        "</h2>"
+        f"{price_html(featured, rates)}"
+        '<div class="radar-chart">'
+        + sparkline_svg(
+            price_observations(
+                featured["id"], history, featured["price"]["currency"]),
+            320, 96, "hero",
+        )
+        + "</div>"
+        f'<p class="radar-verdict radar-verdict--{tone}">{html.escape(verdict)}</p>'
+        f'<a class="radar-link" href="/producto/{featured["id"]}/">'
+        "Ver historial y ficha completa →</a>"
+        "</aside>"
+    )
 
 
 def build_site(out_dir: Path) -> dict:
@@ -590,45 +634,38 @@ def build_site(out_dir: Path) -> dict:
     site, products, stores = data["site"], data["products"], data["stores"]
     history, rates = data["history"], data["rates"]
     stores_by_id = {s["id"]: s for s in stores}
+    # Regla del dueño (1 dic 2026): solo se publica lo que tiene link
+    # de referido efectivo. Los productos sin link quedan en datos,
+    # pendientes de que su link se recoja y se verifique.
+    publishable = [p for p in products if is_publishable(p)]
 
     pages: dict[str, str] = {}
 
     # Home
     index_tpl = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8")
-    verified = [p for p in products if p["price"]["status"] == "verified"]
+    verified = [p for p in publishable if p["price"]["status"] == "verified"]
     verified_sorted = featured_order(verified, history)
     featured = verified_sorted[0] if verified_sorted else None
-    featured_verdict_text, featured_verdict_tone = (
-        featured_verdict(featured, history) if featured else ("", "good")
+    verified_cards = "".join(
+        product_card(p, rates, history) for p in verified_sorted
     )
+    if not verified_cards:
+        verified_cards = (
+            '<div class="empty-state"><p><strong>Aún no hay ofertas publicadas.</strong> '
+            "Cada producto aparece aquí solo cuando su link de referido "
+            "esté verificado y funcione. Nada se publica sin link de compra."
+            "</p></div>"
+        )
     index_ctx = {
         "h1": site["h1"],
         "subtitle": site["subtitle"],
         "products_verified": len(verified),
-        "products_total": len(products),
+        "products_total": len(publishable),
         "stores_count": len(stores),
-        "tech_count": sum(1 for p in products if p["niche"] == "tech"),
-        "fitness_count": sum(1 for p in products if p["niche"] == "fitness"),
-        "featured_slug": featured["id"] if featured else "",
-        "featured_name": featured["name"] if featured else "",
-        "featured_meta": (
-            f"{'TECH' if featured['niche'] == 'tech' else 'FITNESS'} · "
-            f"{featured['category'].upper()}"
-            if featured else ""
-        ),
-        "featured_price_html": price_html(featured, rates) if featured else "",
-        "featured_sparkline": (
-            sparkline_svg(
-                price_observations(
-                    featured["id"], history, featured["price"]["currency"]),
-                320, 96, "hero",
-            ) if featured else ""
-        ),
-        "featured_verdict": featured_verdict_text,
-        "featured_verdict_tone": featured_verdict_tone,
-        "verified_cards": "".join(
-            product_card(p, rates, history) for p in verified_sorted
-        ),
+        "tech_count": sum(1 for p in publishable if p["niche"] == "tech"),
+        "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
+        "radar_panel_html": radar_panel_html(featured, history, rates),
+        "verified_cards": verified_cards,
     }
     pages["/"] = render_page(
         site, rates, render_template(index_tpl, index_ctx),
@@ -640,16 +677,17 @@ def build_site(out_dir: Path) -> dict:
     niche_tpl = (TEMPLATES_DIR / "niche.html").read_text(encoding="utf-8")
     for niche_id, meta in NICHES.items():
         niche_products = sorted(
-            (p for p in products if p["niche"] == niche_id),
+            (p for p in publishable if p["niche"] == niche_id),
             key=lambda p: p["name"],
         )
         empty_state = ""
         if not niche_products:
             empty_state = (
                 '<div class="empty-state"><p><strong>Próximamente.</strong> '
-                "Este nicho se está armando: los primeros productos con "
-                "precio verificado aparecen aquí en cuanto se carguen. "
-                "Nada se publica sin verificar el precio primero.</p></div>"
+                "Este nicho se está armando: los productos aparecen aquí "
+                "solo cuando tienen su link de referido verificado y su "
+                "precio verificado. Nada se publica sin link de compra."
+                "</p></div>"
             )
         niche_ctx = {
             "niche_title": meta["title"],
@@ -666,9 +704,9 @@ def build_site(out_dir: Path) -> dict:
             f"/{niche_id}/", niche_id,
         )
 
-    # Fichas de producto
+    # Fichas de producto (solo publicables: con link de referido)
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
-    for p in sorted(products, key=lambda p: p["id"]):
+    for p in sorted(publishable, key=lambda p: p["id"]):
         price = p["price"]
         if price["status"] == "verified":
             note = price.get("note") or "Precio verificado."
@@ -749,9 +787,9 @@ def build_site(out_dir: Path) -> dict:
 
     return {
         "pages": len(pages),
-        "products": len(products),
-        "verified": len([p for p in products if p["price"]["status"] == "verified"]),
-        "pending": len([p for p in products if p["price"]["status"] == "pending"]),
+        "products": len(publishable),
+        "verified": len([p for p in publishable if p["price"]["status"] == "verified"]),
+        "pending": len([p for p in publishable if p["price"]["status"] == "pending"]),
         "stores": len(stores),
         "out_dir": str(out_dir),
     }
