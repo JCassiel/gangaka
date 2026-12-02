@@ -4,11 +4,11 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 
 ## Resumen
 
-- Productos en products.json: 132
-- Publicables (con link no nulo): 128
+- Productos en products.json: 133
+- Publicables (con link no nulo): 129
 - No publicables (sin link): 4
 - OK: 56
-- Necesita navegador: 71
+- Necesita navegador: 72
 - Roto: 1
 - Falta: 0
 
@@ -134,6 +134,7 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 | samsung-galaxy-s26-ultra | mercadolibre-mx | https://www.mercadolibre.com.mx/p/MLM2751815709?matt_tool=20380413&matt_word=cassielrom | necesita navegador | Muro de account-verification (VM); go_url = MLM2751815709 (coincide con external_id). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
 | shaker-joyee-acero-720ml | mercadolibre-mx | https://meli.la/34aEGxq | necesita navegador | Resuelve a /social/cassiel con matt_word y matt_tool (200). La resolución al producto es por JS (token ref cifrado). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
 | signa-hervidor-electrico-18l | mercadolibre-mx | https://meli.la/1ScLZEo | necesita navegador | Resuelve a /social/cassiel con matt_word y matt_tool (200). La resolución al producto es por JS (token ref cifrado). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
+| skullcandy-smokin-buds-xt | mercadolibre-mx | https://meli.la/1mZCEwm | necesita navegador | Resuelve a /social/cassiel con matt_word y matt_tool (200). La resolución al producto es por JS (token ref cifrado). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
 | sony-wh-1000xm5 | mercadolibre-mx | https://meli.la/2wqgiDn | necesita navegador | Resuelve a /social/cassiel con matt_word y matt_tool (200). La resolución al producto es por JS (token ref cifrado). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
 | sony-wh-ch520 | mercadolibre-mx | https://www.mercadolibre.com.mx/p/MLM3780016383?matt_tool=20380413&matt_word=cassielrom | necesita navegador | Muro de account-verification (VM); go_url = MLM3780016383 (coincide con external_id). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
 | soundcore-c50i | mercadolibre-mx | https://www.mercadolibre.com.mx/p/MLM3307020329?matt_tool=20380413&matt_word=cassielrom | necesita navegador | Muro de account-verification (VM); go_url = MLM3307020329 (coincide con external_id). Acción: Verificar en navegador (Mac C) que abre la ficha del producto. |
@@ -164,7 +165,7 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 ## Hallazgos
 
 - AliExpress: 55/56 OK desde la VM (salto 302 al ítem correcto con parámetros de afiliado). 2 links compartidos por variantes del mismo listing (AYN Thor Base/Max; UGREEN docks 6-en-1/9-en-1) — correcto.
-- Mercado Libre: 71/72 necesitan verificación en navegador (46 meli.la + 26 /p/MLM, menos el S26 FE ya verificado). Ninguno roto desde la VM.
+- Mercado Libre: 72/72 necesitan verificación en navegador (46 meli.la + 26 /p/MLM, menos el S26 FE ya verificado). Ninguno roto desde la VM.
 - ROTOS (1): soundpeats-h3: El salto 302 apunta al ítem 1005011772965003, distinto del external_id 1005009684386541.
 - Links /p/MLM con MLM distinto al external_id registrado (3): anker-soundcore-boom-go-3i, huawei-watch-fit-4, samsung-galaxy-buds-fe: confirmar en navegador que la /p/ es el mismo producto.
 - 1 link meli.la con verificación previa en navegador: samsung-galaxy-s26-fe (meli.la/2DpETcP, verificado end-to-end 2 dic ~10:08).

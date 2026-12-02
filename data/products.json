@@ -3563,5 +3563,31 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM28233322"
+    },
+    "id": "skullcandy-smokin-buds-xt",
+    "image": "skullcandy-smokin-buds-xt.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1mZCEwm"
+    },
+    "name": "Skullcandy Smokin' Buds XT",
+    "niche": "tech",
+    "price": {
+      "amount": 559,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial de Skullcandy. 4.7/5 (4,195 reseñas). Lista $699 MXN (20% OFF). Color Negro. SKU S2TAW-R740. Envío gratis FULL. Publicación MLM5152236530. Con stock. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Skullcandy",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
