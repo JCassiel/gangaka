@@ -3371,5 +3371,85 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "juegos",
+    "external_ids": {
+      "aliexpress": "1005005708451590"
+    },
+    "id": "gamesir-g7-se",
+    "image": "gamesir-g7-se.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mMnKWqr"
+    },
+    "name": "GameSir G7 SE",
+    "niche": "tech",
+    "price": {
+      "amount": 858.56,
+      "checkout_max": 858.56,
+      "checkout_min": 703.49,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.9/5 (952 reseñas), +4,000 vendidos. Lista MX$1,032.33 (17% OFF). Variante verificada: G7 SE White (hay más colores). Control alámbrico para Xbox/PC con joysticks Hall Effect. Envío gratis. Checkout verificado MX$703.49 (cupones −MX$118, Coins −MX$17.07, Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — GameSir Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM5523558710"
+    },
+    "id": "amazfit-bip-6",
+    "image": "amazfit-bip-6.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1xJeuLw"
+    },
+    "name": "Amazfit Bip 6",
+    "niche": "tech",
+    "price": {
+      "amount": 1619,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Amazfit Tienda oficial (MercadoLíder Platinum, +5 mil ventas), 4.8/5 (355 opiniones), +1,000 vendidos, +50 en stock. Lista $1,799 (10% OFF). Envío gratis FULL. Variante Negro Mesh, 46 mm. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Amazfit",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3464354684"
+    },
+    "id": "bose-soundlink-flex-ii",
+    "image": "bose-soundlink-flex-ii.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2wyn6J7"
+    },
+    "name": "Bose SoundLink Flex II",
+    "niche": "tech",
+    "price": {
+      "amount": 2762,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Bose Tienda oficial (MercadoLíder Platinum, +5 mil ventas), 4.8/5 (322 opiniones), +1,000 vendidos. Lista $3,899 (29% OFF). Envío gratis FULL. 15 MSI de $184.13. ¡ÚLTIMAS 4 UNIDADES! Variante Negro, 2ª generación. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Bose",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
