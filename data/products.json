@@ -1043,5 +1043,85 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005007015955340"
+    },
+    "id": "baseus-bowie-mh1",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mrt6003"
+    },
+    "name": "Baseus Bowie MH1",
+    "niche": "tech",
+    "price": {
+      "amount": 1263.75,
+      "checkout_max": 1053.75,
+      "checkout_min": 545.92,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cyber Monday: ficha MX$1,263.75 (lista MX$3,413.59, 63% OFF). Precio final aproximado: entre MX$545.92 y MX$1,053.75 — en AliExpress el total varía según tu cuenta (cupones y bonificaciones); el mínimo es el total verificado en checkout 2 dic con el código AEGLMH11, el máximo es sin cupón. El código ALIMX13 mostró error (\"can't be applied to this order\"): el total de MX$511.37 que apareció tras intentarlo no está garantizado. Envío gratis (entrega 18–29 dic), devoluciones gratis 90 días. Vendedor: BASEUS Co.,Ltd. Store (tienda propia de la marca; su nombre visible no es \"BASEUS Official Store\"), 97.3% positivas, 849.9K seguidores, 4.8/5 (863 reseñas), 2,000+ vendidos. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — BASEUS Co.,Ltd. Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM63227959"
+    },
+    "id": "ninja-pro-4-en-1-freidora-aire-5qt",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1qg4aoy"
+    },
+    "name": "Ninja Pro 4 en 1 Freidora de Aire 5 qt",
+    "niche": "tech",
+    "price": {
+      "amount": 2011.3,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Ninja, 4.9/5 (417 opiniones), +1,000 vendidos, MÁS VENDIDO. Lista $3,799 (47% OFF). Envío gratis FULL (llega mañana). Precio efectivo con cupón $150 OFF en $1,200: $1,861.30 (cupón por umbral, conviene confirmar su aplicación en checkout). En la página de Cupones también se vio en vivo 10% OFF Electrónicos (mín. $1,500, tope $300), que daría $1,810.17 — no verificado en checkout. MSI reales: 4 meses sin intereses con tarjeta Mercado Pago (no 12). Modelo AF141LAA. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Ninja",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "hogar-inteligente",
+    "external_ids": {
+      "mercadolibre-mx": "MLM75534307"
+    },
+    "id": "magcubic-hy320pro",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1s4YByF"
+    },
+    "name": "Magcubic HY320PRO",
+    "niche": "tech",
+    "price": {
+      "amount": 1390.96,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Magcubic, 4.6/5 (51 opiniones), +100 vendidos, MÁS VENDIDO. Lista $3,156.80 (55% OFF). Envío gratis FULL (llega mañana). Precio efectivo con cupón $150 OFF en $1,200: $1,240.96 (cupón por umbral, conviene confirmar su aplicación en checkout). En la página de Cupones también se vio en vivo 5% OFF Electrónicos (mín. $500, tope $100), que daría $1,321.41 — no verificado en checkout. MSI reales: 4 meses sin intereses con tarjeta Mercado Pago. Modelo HY320PRO, Full HD 1920×1080, Wi-Fi 6, Android, blanco. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Magcubic",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
