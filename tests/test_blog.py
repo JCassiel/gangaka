@@ -52,6 +52,9 @@ ALL_DRAFTS = ["ayn-thor-base", "ayn-thor-max", "nintendo-switch-2",
 NEW_DRAFTS = ["xiaomi-smart-band-9-active", "tapo-c200",
               "xiaomi-tv-box-s-3rd-gen", "8bitdo-ultimate-2c"]
 
+# Borrador nuevo (listicle fitness): no se genera hasta quitarle draft.
+NEW_DRAFTS_FITNESS = ["top-5-fitness-diciembre-2026"]
+
 
 # --- Frontmatter y carga de posts ---
 
@@ -79,7 +82,7 @@ def test_load_posts_publicados_y_borradores():
         DATA / "posts", {p["id"]: p for p in load("products.json")})
     assert len(posts) == 12
     assert errors == []
-    assert drafts == 4  # los 4 de la ronda 3 siguen en borrador
+    assert drafts == 5  # 4 de la ronda 3 + 1 listicle fitness
 
 
 def test_checkout_range_en_datos():
@@ -122,7 +125,7 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     summary = B.build_site(out)
     assert summary["pages"] == 51
     assert summary["posts"] == 12
-    assert summary["drafts"] == 4
+    assert summary["drafts"] == 5
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS:
@@ -133,7 +136,7 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     for slug in ALL_DRAFTS:
         assert f"/blog/{slug}/" in sitemap
     # Los borradores no se generan: ni página, ni índice, ni sitemap.
-    for slug in NEW_DRAFTS:
+    for slug in NEW_DRAFTS + NEW_DRAFTS_FITNESS:
         assert f"/blog/{slug}/" not in blog_index
         assert f"https://gangaka.com/blog/{slug}/" not in sitemap
         assert not (out / "blog" / slug / "index.html").is_file()
@@ -165,7 +168,7 @@ def test_posts_publicados_resumen(published_site):
     out, summary = published_site
     assert summary["pages"] == 51  # 22 base + 12 posts + 13 fichas fitness + 4 ronda 3
     assert summary["posts"] == 12
-    assert summary["drafts"] == 4  # los 4 de la ronda 3 siguen en borrador
+    assert summary["drafts"] == 5  # 4 de la ronda 3 + 1 listicle fitness
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 51
     for slug in ALL_DRAFTS:
@@ -315,6 +318,43 @@ def test_listicle_solo_productos_con_link():
         assert B.is_publishable(by_id[pid]), f"sin link activo: {pid}"
 
 
+def test_listicle_fitness_solo_productos_con_link():
+    by_id = {p["id"]: p for p in load("products.json")}
+    _, body = B.parse_post_file(DATA / "posts"
+                                / "top-5-fitness-diciembre-2026.md")
+    linked = set(re.findall(r"/producto/([a-z0-9-]+)/", body))
+    assert linked == {"shaker-joyee-acero-720ml", "walking-pad-bluelander",
+                      "huawei-watch-gt-5", "banco-ejercicio-bywell",
+                      "huawei-band-10", "on-whey-gold-standard-5lb"}
+    for pid in linked:
+        assert pid in by_id, f"producto inexistente: {pid}"
+        assert by_id[pid]["niche"] == "fitness", f"no es fitness: {pid}"
+        assert B.is_publishable(by_id[pid]), f"sin link activo: {pid}"
+
+
+def test_borrador_listicle_fitness_frontmatter_y_foto():
+    for slug in NEW_DRAFTS_FITNESS:
+        fm, body = B.parse_post_file(DATA / "posts" / f"{slug}.md")
+        assert fm["slug"] == slug
+        assert fm["date"] == "2026-12-01"
+        assert fm["updated"] == "2026-12-01"
+        assert fm["type"] == "listicle"
+        assert fm["draft"] == "true"
+        assert fm["image"] == f"{slug}.jpg"
+        assert fm["image_alt"]
+        assert fm["image_credit"]
+        assert (REPO / "src" / "assets" / "blog" / f"{slug}.jpg").is_file()
+        assert "Cassiel" not in body
+    # El top 5 por descuento coincide con los datos (precio vs lista).
+    _, body = B.parse_post_file(DATA / "posts"
+                                / "top-5-fitness-diciembre-2026.md")
+    for descuento in ("61% OFF", "48% OFF", "47% OFF", "45% OFF",
+                      "40% OFF"):
+        assert descuento in body
+    # Los sin precio de lista no entran y el criterio lo explica.
+    assert "no publican precio de lista" in body
+
+
 # --- Borradores nuevos (ronda 3) ---
 
 
@@ -343,7 +383,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 55  # 51 + 4 posts nuevos
     assert summary["posts"] == 16
-    assert summary["drafts"] == 0
+    assert summary["drafts"] == 1  # el listicle fitness sigue en borrador
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 55
     esperados = {
@@ -368,6 +408,36 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
     # Con los 4 publicados, la home lista los 3 más recientes (misma
     # fecha: desempata el slug descendente): TV Box, Band y dock UGREEN.
+    home = read(out, "index.html")
+    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
+                 "ugreen-steam-deck-dock-6-en-1"):
+        assert f"/blog/{slug}/" in home
+
+
+def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
+    data_dir = published_data(tmp_path,
+                              ALL_DRAFTS + NEW_DRAFTS + NEW_DRAFTS_FITNESS)
+    use_data(monkeypatch, data_dir)
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 56  # 51 + 4 ronda 3 + 1 listicle fitness
+    assert summary["posts"] == 17
+    assert summary["drafts"] == 0
+    sitemap = read(out, "sitemap.xml")
+    assert sitemap.count("<url>") == 56
+    assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
+    html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
+    assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
+    assert '"@type": "Article"' in html_text
+    # Los 5 puestos + la mención, cada uno con enlace a su ficha.
+    for pid in ("shaker-joyee-acero-720ml", "walking-pad-bluelander",
+                "huawei-watch-gt-5", "banco-ejercicio-bywell",
+                "huawei-band-10", "on-whey-gold-standard-5lb"):
+        assert f"/producto/{pid}/" in html_text
+    assert "61% OFF" in html_text
+    assert "48% OFF" in html_text
+    # La home lista los mismos 3 más recientes (el slug del listicle
+    # fitness queda por debajo de los UGREEN al desempatar).
     home = read(out, "index.html")
     for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
                  "ugreen-steam-deck-dock-6-en-1"):

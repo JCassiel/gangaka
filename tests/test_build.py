@@ -409,15 +409,15 @@ def test_build_solo_publica_con_link(tmp_path):
     summary = B.build_site(out)
     # 18 tech publicados + 13 fitness publicados + 4 ronda 3 (Band, C200,
     # TV Box, 8BitDo); 12 posts publicados (8 de la tanda inicial + 4 de
-    # producto: cargador, Crispi, Echo Dot, dock 6-en-1); 4 borradores
-    # (ronda 3: Band, C200, TV Box, 8BitDo).
+    # producto: cargador, Crispi, Echo Dot, dock 6-en-1); 5 borradores
+    # (ronda 3: Band, C200, TV Box, 8BitDo + listicle fitness).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3.
     assert summary["pages"] == 51
     assert summary["products"] == 35
     assert summary["verified"] == 35
     assert summary["pending"] == 0
     assert summary["posts"] == 12
-    assert summary["drafts"] == 4
+    assert summary["drafts"] == 5
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
