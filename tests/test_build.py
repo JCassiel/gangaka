@@ -163,8 +163,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 85
-    assert len(verified) == 84
+    assert len(products) == 87
+    assert len(verified) == 86
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -274,6 +274,9 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 16 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["soundpeats-h3"]["price"]["amount"] == 1924.44
     assert by_id["haylou-solar-ultra-gps"]["price"]["amount"] == 1266.97
+    # Ronda 17 AE (2 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["haylou-watch-hyper"]["price"]["amount"] == 1402.76
+    assert by_id["ugreen-200w-gan"]["price"]["amount"] == 1323.81
 
 
 def test_links_de_referido_verificados():
@@ -412,6 +415,9 @@ def test_links_de_referido_verificados():
     # Ronda 16 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
     assert by_id["soundpeats-h3"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mM8CJTN"
     assert by_id["haylou-solar-ultra-gps"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mLR39rH"
+    # Ronda 17 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
+    assert by_id["haylou-watch-hyper"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mKa4eWX"
+    assert by_id["ugreen-200w-gan"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mKr1ep5"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -497,6 +503,8 @@ def test_links_de_referido_verificados():
                 ("realme-buds-air8", "aliexpress"),
                 ("soundpeats-h3", "aliexpress"),
                 ("haylou-solar-ultra-gps", "aliexpress"),
+                ("haylou-watch-hyper", "aliexpress"),
+                ("ugreen-200w-gan", "aliexpress"),
             }:
                 assert url is None
 
@@ -515,7 +523,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 84
+    assert len(history) == 86
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -602,9 +610,9 @@ def test_build_solo_publica_con_link(tmp_path):
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 101
-    assert summary["products"] == 81
-    assert summary["verified"] == 81
+    assert summary["pages"] == 103
+    assert summary["products"] == 83
+    assert summary["verified"] == 83
     assert summary["pending"] == 0
     assert summary["posts"] == 16
     assert summary["drafts"] == 61
@@ -614,16 +622,16 @@ def test_build_solo_publica_con_link(tmp_path):
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 81
+    assert len(product_pages) == 83
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 101
+    assert sitemap.count("<url>") == 103
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "81 con precio verificado" in home
+    assert "83 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -647,7 +655,7 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 81
+    assert home.count("sparkline sparkline--card") == 83
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---

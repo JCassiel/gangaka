@@ -2293,5 +2293,61 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012614920867"
+    },
+    "id": "haylou-watch-hyper",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mKa4eWX"
+    },
+    "name": "HAYLOU Watch Hyper",
+    "niche": "fitness",
+    "price": {
+      "amount": 1402.76,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Haylou Official Store, 96.9% positivas, 410.6K seguidores. 4.7/5 (54 reseñas), 235 vendidos. Lista MX$2,659.88. Smartwatch AMOLED 1.97\", GPS de doble banda, brújula, mapas offline, respuesta a mensajes, 5ATM. Envío gratis (12–23 dic). Checkout verificado MX$1,126.11 (MXBF4 −MX$200 + Coins −MX$56.65 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1126.11,
+      "checkout_max": 1402.76
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005008375120777"
+    },
+    "id": "ugreen-200w-gan",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mKr1ep5"
+    },
+    "name": "UGREEN 200W GaN Travel Charger",
+    "niche": "tech",
+    "price": {
+      "amount": 1323.81,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.8/5 (713 reseñas), +4,000 vendidos. Lista MX$2,327.42. Cargador de viaje GaN 200W, PD 3.1 140W, QC4.0. Variante verificada: EU GaN 200W (mismo precio que US). Envío gratis (19–30 dic). Checkout verificado MX$1,063.63 (descuento vendedor −MX$40.18 + MXBF4 −MX$200 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 1063.63,
+      "checkout_max": 1323.81
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

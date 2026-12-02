@@ -85,10 +85,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 101
+    assert summary["pages"] == 103
     assert summary["posts"] == 16
     assert summary["drafts"] == 61  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 (2 dic)
-    assert summary["products"] == 81
+    assert summary["products"] == 83
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     assert (

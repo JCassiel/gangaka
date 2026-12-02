@@ -670,5 +670,21 @@
     "product_id": "haylou-solar-ultra-gps",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1402.76,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-watch-hyper",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1323.81,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-200w-gan",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
