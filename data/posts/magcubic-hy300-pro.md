@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: magcubic-hy300-pro
-draft: true
 ---
 
 Una tele grande cuesta miles de pesos y ocupa un mueble entero. Un proyector convierte cualquier pared blanca en una pantalla de cine: películas, series y partidos en grande, en el cuarto o en la sala, sin pagar una tele nueva. El Magcubic HY300 Pro está en AliExpress a MX$669.90 en la ficha, en la tienda Brand+ de Magcubic, con 70% OFF sobre su precio de lista. Ojo: solo quedan 3 unidades.

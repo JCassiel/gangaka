@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-watch-hyper
-draft: true
 ---
 
 Un reloj con GPS de doble banda, pantalla AMOLED y mapas offline suele costar más de $2,500 MXN. El HAYLOU Watch Hyper ataca justo eso: AMOLED de 1.97", GPS de doble banda, brújula y mapas offline, en AliExpress a MX$1,402.76 en ficha. Y en checkout queda en MX$1,126.11 con el código MXBF4.

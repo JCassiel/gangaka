@@ -80,9 +80,9 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 16
+    assert len(posts) == 111
     assert errors == []
-    assert drafts == 77  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 + 3 ronda 20 + 2 ronda 22 (2 dic) + 1 ronda 24 AE (Cove Pro, 2 dic)
+    assert drafts == 7  # 5 borradores ML en revisión + listicle fitness + Skullcandy (2 dic)
 
 
 def test_checkout_range_en_datos():
@@ -123,9 +123,9 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 114
-    assert summary["posts"] == 16
-    assert summary["drafts"] == 77
+    assert summary["pages"] == 236
+    assert summary["posts"] == 111
+    assert summary["drafts"] == 7
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS + NEW_DRAFTS:
@@ -143,9 +143,9 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): TV Box, Band y dock UGREEN.
-    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
-                 "ugreen-steam-deck-dock-6-en-1"):
+    # descendente): Band 10 Pro, Robot Vacuum E5 y Redmi Watch 6 (2 dic).
+    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-e5",
+                 "xiaomi-redmi-watch-6"):
         assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
 
@@ -165,11 +165,11 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 114  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE (2 dic)
-    assert summary["posts"] == 16
-    assert summary["drafts"] == 77  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 + 3 ronda 20 + 2 ronda 22 (2 dic) + 1 ronda 24 AE (Cove Pro, 2 dic)
+    assert summary["pages"] == 236  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic)
+    assert summary["posts"] == 111
+    assert summary["drafts"] == 7  # 5 borradores ML en revisión + listicle fitness + Skullcandy (2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 114
+    assert sitemap.count("<url>") == 236
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -238,16 +238,17 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "Leer el análisis completo en el blog" in ficha
     # Un producto sin post no enlaza a ningún post (la navegación al
     # índice /blog/ sí aparece en todas las páginas).
-    ficha_sony = read(out, "producto", "sony-wh-1000xm5", "index.html")
-    assert "Leer el análisis completo en el blog" not in ficha_sony
-    assert "/blog/sony-wh-1000xm5/" not in ficha_sony
+    ficha_ps5 = read(out, "producto", "playstation-5-slim-digital-825gb",
+                     "index.html")
+    assert "Leer el análisis completo en el blog" not in ficha_ps5
+    assert "/blog/playstation-5-slim-digital-825gb/" not in ficha_ps5
     home = read(out, "index.html")
     # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): TV Box, Band y dock UGREEN. Thor Max queda fuera
+    # descendente): Band 10 Pro, Robot Vacuum E5 y Redmi Watch 6 (2 dic). TV Box queda fuera
     # del top 3 pero sí está en el índice del blog.
-    assert "/blog/xiaomi-tv-box-s-3rd-gen/" in home
-    assert "/blog/xiaomi-smart-band-9-active/" in home
-    assert "/blog/ugreen-steam-deck-dock-6-en-1/" in home
+    assert "/blog/xiaomi-smart-band-10-pro/" in home
+    assert "/blog/xiaomi-robot-vacuum-e5/" in home
+    assert "/blog/xiaomi-redmi-watch-6/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index
@@ -380,11 +381,11 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 114  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE (2 dic)
-    assert summary["posts"] == 16
-    assert summary["drafts"] == 77  # listicle fitness + 7 fitness + 7 tech + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 + 3 ronda 20 + 2 ronda 22 (2 dic) + 1 ronda 24 AE (Cove Pro, 2 dic)
+    assert summary["pages"] == 236  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic)
+    assert summary["posts"] == 111
+    assert summary["drafts"] == 7  # 5 borradores ML en revisión + listicle fitness + Skullcandy (2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 114
+    assert sitemap.count("<url>") == 236
     esperados = {
         "xiaomi-smart-band-9-active": (
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (mínimo histórico)",
@@ -406,10 +407,10 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         assert '"@type": "Article"' in html_text
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
     # Con los 4 publicados, la home lista los 3 más recientes (misma
-    # fecha: desempata el slug descendente): TV Box, Band y dock UGREEN.
+    # fecha: desempata el slug descendente): Band 10 Pro, Robot Vacuum E5 y Redmi Watch 6 (2 dic).
     home = read(out, "index.html")
-    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
-                 "ugreen-steam-deck-dock-6-en-1"):
+    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-e5",
+                 "xiaomi-redmi-watch-6"):
         assert f"/blog/{slug}/" in home
 
 
@@ -419,11 +420,11 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 115  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE (2 dic)
-    assert summary["posts"] == 17
-    assert summary["drafts"] == 76  # quedan los 73 borradores (14 + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6 + 3 reservas ronda 6 + 3 ronda 7 ML + 2 ronda 7 AE + 3 ronda 8 ML + 2 ronda 8 AE + 2 ronda 9 ML + 3 ronda 10 + 1 ronda 11 + 1 ronda 13 + 2 ronda 14 + 4 ronda 15 + 2 ronda 16 + 2 ronda 17 + 4 ronda 18 + 1 ronda 19 + 3 ronda 20 + 2 ronda 22 + 1 ronda 24 AE (Cove Pro), 2 dic)
+    assert summary["pages"] == 237  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic)
+    assert summary["posts"] == 112
+    assert summary["drafts"] == 6  # quedan 6 borradores (5 ML en revisión + Skullcandy, 2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 115
+    assert sitemap.count("<url>") == 237
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
@@ -436,8 +437,8 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     assert "61% OFF" in html_text
     assert "48% OFF" in html_text
     # La home lista los mismos 3 más recientes (el slug del listicle
-    # fitness queda por debajo de los UGREEN al desempatar).
+    # fitness queda por debajo de los Xiaomi al desempatar).
     home = read(out, "index.html")
-    for slug in ("xiaomi-tv-box-s-3rd-gen", "xiaomi-smart-band-9-active",
-                 "ugreen-steam-deck-dock-6-en-1"):
+    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-e5",
+                 "xiaomi-redmi-watch-6"):
         assert f"/blog/{slug}/" in home

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: jbl-charge-6
-draft: true
 ---
 
 Una bocina de celular suena bien en el cuarto, pero en el patio o en la alberca se pierde: el sonido se queda chiquito y sin bajos. Una bocina portátil grande cambia eso por completo: la pones en la mesa y la música suena con cuerpo para todos. La JBL Charge 6 está en Mercado Libre a $3,519.20 MXN, en la tienda oficial de JBL, con 20% OFF sobre su precio de lista. Es la bocina portátil más vendida de JBL, con resistencia IP68 y 28 horas de batería.

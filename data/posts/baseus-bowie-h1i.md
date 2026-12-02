@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: baseus-bowie-h1i
-draft: true
 ---
 
 Escuchar música en el camión o en la calle con audífonos baratos suele significar subir el volumen hasta el tope para tapar el ruido. Los Baseus Bowie H1i atacan justo eso: cancelación activa de ruido (ANC) over-ear con Bluetooth 5.3, en AliExpress a MX$445.90 en ficha. Y en checkout quedan en MX$435.90 con el código MXBF15.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: 8bitdo-ultimate-2
-draft: true
 ---
 
 El control que se mueve solo, los sticks con drift a los pocos meses y la batería que muere a mitad de partida. El 8BitDo Ultimate 2 ataca justo eso: joysticks TMR, conexión 2.4G con base de carga y gatillos conmutables, en AliExpress a MX$812.85 en ficha. Y en checkout queda en MX$674.85 con el código PJ1B7FVZ044J.

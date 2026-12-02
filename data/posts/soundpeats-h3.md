@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: soundpeats-h3
-draft: true
 ---
 
 Unos audífonos con tres drivers por lado, cancelación adaptativa de 55 dB y LDAC suelen costar más de $5,000 MXN. El SoundPEATS H3 ataca justo eso: drivers híbridos de 1DD+2BA, ANC adaptativa de 55 dB y LDAC, en AliExpress a MX$1,924.44 en ficha. Y en checkout queda en MX$1,421.40 con el cupón de tienda DILIMH3 y el código de AliExpress.

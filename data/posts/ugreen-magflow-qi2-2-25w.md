@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-magflow-qi2-2-25w
-draft: true
 ---
 
 Cargar el iPhone con cable todas las noches es un ritual que se vuelve tedioso: enchufar, desenredar, buscar el cable en la oscuridad. Un cargador magnético deja el teléfono cargando con solo acercarlo, y este de UGREEN además es Qi2.2 de 25W, de lo más rápido que hay en carga inalámbrica. Está en AliExpress a MX$561.90 en la ficha, en la tienda oficial de UGREEN, con 42% OFF sobre su precio de lista.

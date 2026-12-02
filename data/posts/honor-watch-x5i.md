@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: honor-watch-x5i
-draft: true
 ---
 
 Un smartwatch de marca por menos de $800 MXN en ficha suena a oferta de marca genérica, pero este es de HONOR: el HONOR Watch X5i está en AliExpress a MX$795.90 en ficha, con 26% OFF sobre su lista, en la tienda insignia de HONOR. Y verificado en checkout baja a MX$657.90 con cupón y Perks.

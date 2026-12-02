@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: huawei-watch-fit-4
-draft: true
 ---
 
 Un reloj que solo da la hora no te dice nada de tu día: ni cuánto caminaste, ni cómo dormiste, ni si tu corazón se aceleró en esa subida. El Huawei Watch Fit 4 es un reloj con GPS y pantalla AMOLED que te pone toda esa información en la muñeca, sin pagar precio de reloj premium. Está en Mercado Libre a $1,997.95 MXN, en la tienda oficial de Huawei, con 42% OFF sobre su precio de lista.

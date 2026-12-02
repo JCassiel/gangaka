@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: aiwa-aws10bt
-draft: true
 ---
 
 Una bocina pequeña se escucha bajito y se pierde en la fiesta; una bocina grande suele costar más de $1,000 MXN. La Aiwa AWS10BT es el punto medio que sí suena: una bocina Boombox con Bluetooth, resistente al agua y con luces RGB, a precio de oferta. Está en Mercado Libre a $856.35 MXN, en la tienda oficial de AIWA, con 28% OFF sobre su precio de lista.

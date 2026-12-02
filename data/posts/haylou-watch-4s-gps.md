@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-watch-4s-gps
-draft: true
 ---
 
 Un smartwatch con GPS y pantalla AMOLED suele costar más de $1,500 MXN. El HAYLOU Watch 4S GPS ataca justo eso: pantalla AMOLED de 1.43", GPS y monitor de salud, en AliExpress a MX$808.32 en ficha. Y en checkout queda en MX$629.94, con cupón, monedas y Perks.

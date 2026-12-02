@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: soundpeats-cove-pro
-draft: true
 ---
 
 Trabajas con ruido de fondo — la calle, la casa, el transporte — y unos audífonos baratos que se quedan sin batería a media tarde no ayudan. Los SoundPEATS Cove Pro son una diadema over-ear con cancelación activa de ruido de 56 dB, Bluetooth 6.0, audio LDAC y 95 horas de batería según la ficha: pensados para ponértelos por la mañana y quitártelos cuando terminas, sin cargarlos entre medias.

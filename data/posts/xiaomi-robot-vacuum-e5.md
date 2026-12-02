@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: xiaomi-robot-vacuum-e5
-draft: true
 ---
 
 El piso se ensucia todos los días y barrer o trapear se come el tiempo libre de la semana. Un robot aspirador lo hace por ti: aspira y trapea mientras tú haces otra cosa. El problema es el precio: los robots aspiradores buenos suelen costar más de $3,000 MXN. El Xiaomi Robot Vacuum E5 está en Mercado Libre a $1,999 MXN, en la tienda oficial de Xiaomi, con 13% OFF sobre su precio de lista.

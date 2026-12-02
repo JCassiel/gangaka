@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: baseus-ep10-pro-anc
-draft: true
 ---
 
 Los in-ear con cancelación de ruido buena cuestan un dineral, y los baratos cancelan poco, se oyen planos y se les acaba la batería a medio día. Los Baseus EP10 Pro ANC son unos in-ear con cancelación de ruido activa, y en AliExpress están a MX$455.92 en la tienda propia de la marca, con envío gratis.

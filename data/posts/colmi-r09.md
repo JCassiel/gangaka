@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: colmi-r09
-draft: true
 ---
 
 Un anillo que mide tu sueño y tu salud sin que lleves un reloj pesado en la muñeca suele costar más de $1,000 MXN. El COLMI R09 ataca justo eso: monitor de salud y sueño, temperatura de piel y hasta 60 días de batería, en AliExpress a MX$505.69 en ficha. Y verificado en checkout baja a MX$420.63 con el cupón y las monedas.

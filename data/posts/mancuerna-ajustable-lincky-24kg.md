@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: mancuerna-ajustable-lincky-24kg
-draft: true
 ---
 
 El problema de entrenar en casa con mancuernas es el espacio: un par de 5 kg, uno de 10, uno de 15… en dos meses tienes una pared llena de hierro y un cuarto que parece bodega. La mancuerna ajustable resuelve eso: una sola mancuerna que va de 2.5 a 24 kg con un selector. Esta Lincky cuesta MX$2,140.38 en Mercado Libre, con 23% OFF sobre su precio de lista de MX$2,799.

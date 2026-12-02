@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-max5c
-draft: true
 ---
 
 Unos over-ear con cancelación de ruido, LDAC y 75 horas de batería suelen costar más de $1,200 MXN. El UGREEN Max5c ataca justo eso: ANC de 43 dB, audio Hi-Res con LDAC y 75 horas por carga, en AliExpress a MX$701.90 en ficha. Y en checkout queda en MX$527.45, con cupón de tienda y cupón de AliExpress. Ojo: el cupón de tienda 8876CU es el que hay que aplicar, no el FH5566 que también aparece en el anuncio.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-solar-ultra-gps
-draft: true
 ---
 
 Un reloj con GPS de 5 satélites, pantalla AMOLED y resistencia 5ATM suele costar más de $2,500 MXN. El HAYLOU Solar Ultra GPS ataca justo eso: AMOLED de 1.6", GPS de 5 satélites y 5ATM, en AliExpress a MX$1,266.97 en ficha. Y en checkout queda en MX$1,000.32 con el código MXBF16.

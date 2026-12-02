@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: anker-soundcore-life-q30
-draft: true
 ---
 
 Trabajar, estudiar o viajar con ruido alrededor es agotador: el vecino con la música, el tráfico, la oficina que nunca se calla. Unos audífonos con cancelación de ruido cambian eso por completo: te pones los audífonos y el mundo baja de volumen. El Anker Soundcore Life Q30 está en Mercado Libre a $899.01 MXN, en la tienda oficial de Soundcore, con 43% OFF sobre su precio de lista. Es la entrada barata a la cancelación de ruido de una marca que se dedica a esto.

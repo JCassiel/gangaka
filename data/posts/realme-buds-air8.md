@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: realme-buds-air8
-draft: true
 ---
 
 Unos audífonos TWS con cancelación de 55 dB, drivers duales y casi 60 horas de autonomía suelen costar más de $2,200 MXN. El realme Buds Air8 ataca justo eso: cancelación de 55 dB, drivers duales de 11+6 mm y hasta 58 horas, en AliExpress a MX$1,245.90 en ficha. Y ojo con el total: en checkout queda en MX$1,409.65, más que la ficha, porque el Tax de MX$353.75 se suma después del cupón.

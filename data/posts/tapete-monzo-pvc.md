@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: tapete-monzo-pvc
-draft: true
 ---
 
 Entrenar en el piso sin tapete es entrenar incómodo: rodillas que duelen, codos que se marcan, sudor en el piso y cero agarre en las posturas. Un tapete no es un lujo, es lo que separa un entrenamiento que disfrutas de uno que abandonas a la semana. Este tapete MONZO de PVC de 183×61 cm cuesta MX$239 en Mercado Libre, con 19% OFF sobre su precio de lista.

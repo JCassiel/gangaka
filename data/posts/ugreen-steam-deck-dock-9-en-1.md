@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-steam-deck-dock-9-en-1
-draft: true
 ---
 
 Tienes la Steam Deck (o una handheld parecida) y la usas siempre en modo portátil, aunque en casa tienes monitor, teclado, mouse y cable de red esperándote. Conectar todo, uno por uno, con adaptadores sueltos, es un ritual cansado: un cable para el monitor, otro para cargar, otro para el internet. El dock UGREEN Steam Deck Dock 9-en-1 es la base que convierte tu handheld en una PC de escritorio: la pones en el dock y todo queda conectado a la vez.

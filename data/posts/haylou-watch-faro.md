@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-watch-faro
-draft: true
 ---
 
 Un smartwatch con pantalla grande, llamadas por voz y más de 150 modos deportivos suele costar más de $900 MXN. El HAYLOU Watch Faro ataca justo eso: pantalla HD de 2.01", llamadas por Bluetooth, monitor de salud 24 horas y más de 150 modos deportivos, en AliExpress a MX$374.67 en ficha. Y en checkout queda en MX$401.88, porque el Tax sube el total por encima de la ficha.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-13-en-1-hub
-draft: true
 ---
 
 Conectar dos monitores, cargar la laptop a 100 W y leer tarjetas y red por cable con un solo puerto USB-C suena a estación de trabajo cara. El UGREEN 13-in-1 Hub Triple Monitor ataca justo eso: dos salidas HDMI y una DisplayPort en 4K, 10 Gbps y carga PD de 100 W, en AliExpress a MX$1,406.90 en ficha. Y en checkout queda en MX$1,166.72, con descuento del vendedor y cupón de AliExpress. Ojo: hay que elegir la variante 13-in-1 2HDMI 1DP, que es la verificada.

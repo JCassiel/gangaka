@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ninja-pro-4-en-1-freidora-aire-5qt
-draft: true
 ---
 
 Cocinar en casa todos los días cansa: prender el horno tarda, calienta toda la cocina y luego hay que lavar la charola, la rejilla y media cocina. Y cuando por fin te sientas a comer, ya se te quitaron las ganas. La Ninja Pro 4 en 1 es el atajo para eso: una freidora de aire de 5 qt, modelo AF141LAA, para hacer la comida sin prender el horno y sin dejar la cocina hecha un desastre.

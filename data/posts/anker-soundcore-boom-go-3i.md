@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: anker-soundcore-boom-go-3i
-draft: true
 ---
 
 Escuchar música desde el teléfono en una carne asada o en el patio suena bajito y sin cuerpo: el sonido se pierde en cuanto hay más gente. Una bocina portátil cambia eso por completo: la pones en la mesa y la música llena el lugar. La Anker Soundcore Boom Go 3i está en Mercado Libre a $949 MXN, en la tienda oficial de Soundcore, con 44% OFF sobre su precio de lista.

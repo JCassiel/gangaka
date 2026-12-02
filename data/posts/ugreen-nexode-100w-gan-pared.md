@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-nexode-100w-gan-pared
-draft: true
 ---
 
 La laptop pide 100W, el teléfono carga lento con el cargador viejo y el enchufe de la pared ya no da abasto. El UGREEN Nexode 100W GaN Pared ataca justo eso: un solo cargador de pared que alimenta la laptop de verdad y todavía deja puertos para el resto, en AliExpress a MX$773.57 en ficha. Y en checkout queda en MX$615.48 con el código PJ1B7FVZ044J.

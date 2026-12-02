@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: soundpeats-clip1
-draft: true
 ---
 
 Los audífonos que van dentro del oído cansan después de horas, y los de diadema no siempre caben en el bolsillo. El SoundPEATS Clip1 ataca justo eso: se engancha en la oreja sin tapar el canal auditivo, con Bluetooth 5.4, Dolby Audio y LDAC, en AliExpress a MX$897.94 en ficha. Y en checkout queda en MX$641.53, con cupón de tienda, monedas y cupón de AliExpress. Ojo: el cupón de tienda DILIMCLIP6 es el que más descuenta, hay que aplicarlo.

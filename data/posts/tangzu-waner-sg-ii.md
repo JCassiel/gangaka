@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: tangzu-waner-sg-ii
-draft: true
 ---
 
 Audífonos genéricos que suenan planos, graves que se pierden y agudos que cansan a la media hora. El TANGZU Wan'er SG II ataca justo eso: un solo driver dinámico de 10 mm PET afinado para escuchar música de verdad, en AliExpress a MX$452.90 en ficha. Y en checkout queda en MX$485.79, porque el Tax empuja el total por encima de la ficha.

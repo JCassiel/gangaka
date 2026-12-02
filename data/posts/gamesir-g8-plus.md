@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: gamesir-g8-plus
-draft: true
 ---
 
 Jugar en el teléfono con los pulgares sobre la pantalla, tapando la mitad del juego, y un control barato que se desconecta a mitad de partida. El GameSir G8+ ataca justo eso: control Bluetooth con efecto Hall que se expande para agarrar tu teléfono o tablet, en AliExpress a MX$983.72 en ficha. Y en checkout queda en MX$794.03 con el código MXBF3.

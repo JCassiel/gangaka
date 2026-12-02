@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: baseus-cargador-coche-160w
-draft: true
 ---
 
 El cargador del coche siempre es el cuello de botella: cargas el teléfono lento, la tableta ni la conectas, y si vas con alguien más, uno de los dos se queda sin batería. Y el cargador barato que traía el coche, si es que traía, no da para cargar en serio. El Baseus de 160W es un cargador de coche magnético con USB-C, y en AliExpress está a MX$362.17 en la tienda oficial de Baseus, con envío gratis.

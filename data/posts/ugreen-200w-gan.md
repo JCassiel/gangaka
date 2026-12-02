@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-200w-gan
-draft: true
 ---
 
 Cargar la laptop, el teléfono y la tablet a la vez suele significar tres cargadores y tres enchufes. El UGREEN 200W GaN Travel Charger ataca justo eso: 200W en un solo cargador de viaje, con PD 3.1 de 140W para una laptop, en AliExpress a MX$1,323.81 en ficha. Y en checkout queda en MX$1,063.63 con el código MXBF4.

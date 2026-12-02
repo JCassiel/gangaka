@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: garmin-vivoactive-6
-draft: true
 ---
 
 Un smartwatch de Garmin para entrenar suele costar más de $6,000 MXN. El Garmin Vivoactive 6 ataca justo eso: la marca de referencia en relojes deportivos, con el respaldo de su tienda oficial, a $5,039 MXN con 20% OFF sobre su lista. Está en Mercado Libre en la tienda oficial de Garmin, con 4.9/5 y 81 opiniones.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: magcubic-hy320pro
-draft: true
 ---
 
 Quieres ver películas, series o partidos en pantalla grande, pero una tele grande cuesta un dineral y no en todos los cuartos cabe. Y luego está el otro dolor: los proyectores baratos se ven borrosos, sin apps, y terminas con otro aparato más conectado por cables. El Magcubic HY320PRO es un proyector Full HD con Android y Wi-Fi 6: pantalla grande sin comprar tele grande y sin pagar lo que cuesta una.

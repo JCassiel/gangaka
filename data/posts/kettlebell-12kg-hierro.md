@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: kettlebell-12kg-hierro
-draft: true
 ---
 
 Quieres entrenar en casa, pero las mancuernas te aburren y el gym te queda lejos o te cobra mensualidad. Una kettlebell cambia el juego: con una sola pieza haces swings, sentadillas, press, remos y trabajo de core. Esta kettlebell de hierro fundido de 12 kg cuesta MX$839 en Mercado Libre, un peso intermedio que sirve tanto para empezar como para subir de nivel.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-100w-gan-6-en-1
-draft: true
 ---
 
 El escritorio lleno de regletas y cargadores sueltos es el enemigo silencioso de cualquier setup. El UGREEN 100W GaN 6-en-1 Escritorio ataca justo eso: una sola estación que carga laptop, teléfono, tablet y más, con 100W GaN, en AliExpress a MX$727.82 en ficha. Y en checkout queda en MX$569.73 con el código PJ1B7FVZ044J.

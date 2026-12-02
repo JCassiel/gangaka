@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: xiaomi-smart-band-10-pro
-draft: true
 ---
 
 Te propones caminar más, entrenar seguido y dormir mejor, pero sin un registro claro todo queda en intención. Una banda te lo pone enfrente: pasos, entrenos y sueño, en la muñeca, todos los días. El problema es que las bandas con GPS y pantalla grande suelen costar más de $2,000 MXN. La Xiaomi Smart Band 10 Pro está en Mercado Libre a $1,260.03 MXN, en la tienda oficial de Xiaomi, con 36% OFF sobre su precio de lista.

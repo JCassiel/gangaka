@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: samsung-galaxy-buds-fe
-draft: true
 ---
 
 Unos audífonos con cable se enredan, se atoran y terminan olvidados en un cajón. Unos audífonos inalámbricos de Samsung te quitan ese problema de encima: te los pones, se conectan y suenan, sin cables de por medio. Los Galaxy Buds FE están en Mercado Libre a $1,879 MXN, en tienda oficial de Samsung, con 24% OFF sobre su precio de lista.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-nexode-165w-25000mah
-draft: true
 ---
 
 Sales de casa con el celular al 100% y a media tarde ya vas buscando un enchufe: el mapa, los mensajes, los videos y las fotos se comen la batería. Una power bank grande te quita esa preocupación: la llevas en la mochila y cargas cuando quieras, sin depender de que haya un contacto cerca. La UGREEN Nexode 165W de 25000mAh está en AliExpress a MX$1,497.64 en ficha, con envío gratis.

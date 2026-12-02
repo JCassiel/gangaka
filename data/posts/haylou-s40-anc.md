@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-s40-anc
-draft: true
 ---
 
 Trabajar con ruido alrededor, viajar en transporte o estudiar con la tele de fondo: la cancelación de ruido de unos buenos over-ear cambia el día. El problema es el precio: los over-ear con ANC serio suelen costar más de $1,500 MXN. Los HAYLOU S40 ANC están en AliExpress a MX$782.84 en la tienda oficial de Haylou, con 55% OFF sobre su precio de lista.

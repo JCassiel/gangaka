@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-nexode-65w-cd244
-draft: true
 ---
 
 Sales con el celular a media batería, el cargador viejo carga lento y en la mochila llevas dos o tres cargadores distintos para cada aparato. Un solo cargador rápido te quita ese desorden: lo enchufas y carga. El UGREEN Nexode 65W GaN CD244 está en AliExpress a MX$580.53 en ficha, con envío gratis.

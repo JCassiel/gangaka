@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: birdman-falcon-performance
-draft: true
 ---
 
 Entrenas, comes más o menos bien, pero entre el trabajo, el gym y la vida, llegar a tu proteína del día se vuelve un rompecabezas. Cocinar pollo a diario no siempre pasa, y los snacks de la calle no ayudan. Ahí es donde entra una proteína en polvo: un scoop, agua o leche, y listo. La Birdman Falcon Performance es proteína vegetal de 1.14 kg en sabor Choco Bronze, y en Mercado Libre está con 14% OFF sobre su precio de lista.

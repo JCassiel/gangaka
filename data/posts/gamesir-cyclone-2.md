@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: gamesir-cyclone-2
-draft: true
 ---
 
 ¿Cuánto hace que no terminas un juego porque el control ya no responde como antes? El stick se mueve solo, los botones ya no se sienten igual, y a la media hora ya te frustraste. El dolor del drift mata las ganas de jugar antes de empezar. El GameSir Cyclone 2 ataca justo eso: un control premium con base de carga incluida, en oferta de Cyber Monday, a precio de control de gama media. Es el control para reencontrarte con tus juegos sin pagar lo que cuesta uno de marca cara.

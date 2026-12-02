@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: 8bitdo-ultimate-2c-bluetooth
-draft: true
 ---
 
 ¿Cuánto hace que no terminas un juego en tu Switch? No es falta de tiempo: es que el control ya no responde como antes, el stick se mueve solo, y a la media hora ya te frustraste. El dolor del drift mata las ganas de jugar antes de empezar. El 8BitDo Ultimate 2C Bluetooth ataca justo eso: sticks con Hall Effect, la tecnología anti-drift, en un control inalámbrico para Switch a precio de oferta. Es el control para reencontrarte con tus juegos sin pagar lo que cuesta uno de marca cara.

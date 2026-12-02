@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-uno-hub-6-en-1
-draft: true
 ---
 
 Un hub USB-C con video 4K a 60 Hz y carga de 100 W suele costar más de $850 MXN. El UGREEN Uno USB C Hub 6-en-1 ataca justo eso: 4K a 60 Hz, carga PD de 100 W y 10 Gbps, en AliExpress a MX$463.17 en ficha. Y en checkout queda en MX$343.08, con descuento del vendedor, cupón y Perks. Ojo: hay que elegir la variante 6-en-1 10Gbps, porque la variante por defecto del anuncio es la 5-en-1 5Gbps, más barata.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-solar-lite-2
-draft: true
 ---
 
 Quieres un reloj que te avise de las llamadas, te cuente los pasos y se vea bien, pero los relojes de marca cuestan más de $1,000 MXN. El HAYLOU Solar Lite 2 ataca justo eso: pantalla AMOLED, llamadas por Bluetooth y batería para días, a precio de reloj barato. Está en AliExpress en ficha a MX$484.31, con 62% OFF sobre su lista, en la tienda insignia de Haylou.

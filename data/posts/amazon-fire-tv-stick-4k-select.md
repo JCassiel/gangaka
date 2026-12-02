@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: amazon-fire-tv-stick-4k-select
-draft: true
 ---
 
 Tienes una tele que no es smart, o una smart vieja que ya va lenta, y quieres ver tus series en 4K sin comprar otra tele. Un Fire TV Stick es la solución obvia… pero ojo, porque este modelo en concreto tiene una trampa que tienes que conocer antes de comprarlo. El Amazon Fire TV Stick 4K Select está a MX$517 en Mercado Libre, con envío gratis, y es el #2 en Media Streaming.

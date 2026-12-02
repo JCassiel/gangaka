@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: anbernic-rg35xx-pro
-draft: true
 ---
 
 Tienes ratos muertos todos los días — el transporte, la sala de espera, ese hueco antes de dormir — y el celular no es lo mismo para jugar a los clásicos: te distraen las notificaciones, se calienta y la batería no da. Una consola portátil retro te devuelve esos juegos en un aparato hecho solo para jugar: la agarras, juegas un rato y la guardas. El Anbernic RG35XX PRO está en AliExpress a MX$1,195.28 en ficha, con envío gratis.

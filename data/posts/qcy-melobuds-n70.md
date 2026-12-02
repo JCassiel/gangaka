@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: qcy-melobuds-n70
-draft: true
 ---
 
 El camión, el metro, la oficina abierta: el ruido entra por todos lados y los audífonos baratos no lo paran. Los QCY MeloBuds N70 atacan justo eso: cancelación de ruido adaptativa, audio LDAC y 50 horas de batería, en AliExpress a MX$930.90 en ficha. Y en checkout quedan en MX$760.90 con el código MXBF3.

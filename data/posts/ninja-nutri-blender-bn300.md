@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ninja-nutri-blender-bn300
-draft: true
 ---
 
 Hacer un smoothie en casa no debería ser un proyecto: sacar la licuadora grande, armarla, licuar, lavar el vaso, la tapa, las cuchillas y media cocina. Por eso la mayoría termina comprando el smoothie afuera. La Ninja Nutri-Blender BN300 es la versión personal de eso: una licuadora chica de 700 W con dos vasos de 20 oz para llevar, que tritura hielo y fruta congelada, y se lava en el lavavajillas.

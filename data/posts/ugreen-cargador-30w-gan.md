@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-cargador-30w-gan
-draft: true
 ---
 
 El cargador que trae el teléfono carga lento y los genéricos de la tienda se calientan y tardan una eternidad. Un cargador GaN de 30W carga el teléfono mucho más rápido y ocupa poco espacio, y este de UGREEN además trae el cable incluido. Está en AliExpress a MX$281.04 en la ficha, en la tienda oficial de UGREEN, con 51% OFF sobre su precio de lista.

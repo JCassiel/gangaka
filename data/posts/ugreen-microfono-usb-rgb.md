@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-microfono-usb-rgb
-draft: true
 ---
 
 Grabar un video, un podcast o una llamada con el micrófono de la laptop suele significar audio con eco, ruido de fondo y voz lejana. El micrófono UGREEN USB con RGB ataca justo eso: micrófono condensador USB con monitoreo en tiempo real, en AliExpress a MX$798.71 en ficha. Y en checkout queda en MX$680.71 con el código PJ1B7FVZ044J.

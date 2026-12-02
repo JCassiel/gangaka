@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ugreen-wifi-6-ax900
-draft: true
 ---
 
 Una laptop o PC de escritorio sin WiFi decente suele significar cable ethernet por en medio de la casa o una conexión lenta que se corta en videollamadas. El adaptador UGREEN WiFi 6 AX900 ataca justo eso: WiFi 6 por USB, plug & play, en AliExpress a MX$223.98 en ficha. Y en checkout queda en lo mismo, MX$223.98, porque ningún cupón alcanzó su umbral.

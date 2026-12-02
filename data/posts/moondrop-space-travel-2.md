@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: moondrop-space-travel-2
-draft: true
 ---
 
 Los audífonos inalámbricos baratos suenan planos y se escuchan huecos; los buenos cuestan más de $1,000 MXN. Los MOONDROP Space Travel 2 son el punto dulce: unos TWS con sonido cuidado, de una marca que los audiófilos conocen, a precio de oferta. Están en AliExpress a MX$526.90 en la ficha, en la tienda oficial de MOONDROP, con 15% OFF sobre su precio de lista.

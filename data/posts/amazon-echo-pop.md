@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: amazon-echo-pop
-draft: true
 ---
 
 Quieres probar Alexa en casa sin gastarte lo de una bocina grande. Poner música con la voz, preguntar la hora o el clima, poner un temporizador mientras cocinas, apagar las luces sin levantarte… pero no quieres pagar el precio de un Echo grande para algo que todavía no sabes si vas a usar todos los días. El Amazon Echo Pop con Alexa es la entrada barata a eso: la bocina pequeña de Amazon para empezar, a MX$949 en Mercado Libre, con envío gratis FULL y llegada el 3 de diciembre.

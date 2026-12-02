@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: qcy-melobuds-pro
-draft: true
 ---
 
 Los audífonos inalámbricos baratos suenan huecos y se escuchan planos; los buenos suelen costar más de $1,000 MXN. Los QCY MeloBuds Pro son el punto dulce: unos TWS con buena valoración de miles de compradores, de una marca que se dedica al audio, a precio de oferta. Están en AliExpress a MX$559.10 en la ficha, en la tienda oficial de QCY, con 65% OFF sobre su precio de lista.

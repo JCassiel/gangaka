@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: xiaomi-redmi-watch-6
-draft: true
 ---
 
 Quieres medir tus entrenos, tu sueño y tus pasos sin cargar el celular a todas partes, pero los relojes con buena pantalla y GPS suelen costar más de $2,000 MXN. El Xiaomi Redmi Watch 6 está en Mercado Libre a $1,512 MXN, en la tienda oficial de Xiaomi, con 24% OFF sobre su precio de lista.

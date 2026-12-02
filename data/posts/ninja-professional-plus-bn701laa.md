@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: ninja-professional-plus-bn701laa
-draft: true
 ---
 
 Licuar para toda la familia no es lo mismo que hacerte un smoothie individual: el vaso grande se queda corto de potencia, el hielo queda en trozos y la mezcla sale a medias. La Ninja Professional Plus BN701LAA es la licuadora grande de Ninja: 1400 W, jarra de 2.1 litros y Auto-iQ, y está en Mercado Libre a $1,562 MXN en la tienda oficial, con 37% OFF.

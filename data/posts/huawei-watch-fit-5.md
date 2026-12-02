@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: huawei-watch-fit-5
-draft: true
 ---
 
 Sales a correr sin saber tu ritmo, entrenas sin saber si estás mejorando y al final del día no tienes idea de cuánto te moviste. Un reloj deportivo no te hace más rápido por arte de magia, pero te da lo que más falta cuando entrenas: datos. El Huawei Watch Fit 5 está en MX$2,271.29 en Mercado Libre, con 29% OFF sobre su precio de lista de MX$3,199.

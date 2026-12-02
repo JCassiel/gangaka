@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: mario-kart-world-switch-2
-draft: true
 ---
 
 Tienes la Switch 2 y todavía no tienes su Mario Kart. Suena raro, ¿no? Es el juego que casi todos quieren estrenar con la consola, el que se juega en familia, con amigos, en la sala o en modo portátil… y el que en tienda suele estar a precio completo, sin rebaja. Mario Kart World (Switch 2) está en Mercado Libre a MX$1,499, con 29% OFF sobre su precio de lista de MX$2,120, envío gratis y la etiqueta de más vendido.

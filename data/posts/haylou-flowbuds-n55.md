@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-flowbuds-n55
-draft: true
 ---
 
 Unos in-ear baratos que cancelan ruido de verdad son difíciles de encontrar: la mayoría promete ANC y apenas baja el volumen del ambiente. Los HAYLOU Flowbuds N55 son unos in-ear con cancelación de ruido de 54 dB y audio LDAC, y en AliExpress están a MX$480.91 en la tienda oficial de Haylou, con envío gratis.

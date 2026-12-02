@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: creatina-hs-hero-sport-creapure
-draft: true
 ---
 
 La creatina es el suplemento más estudiado del mundo del gym, y también uno de los más falsificados y más caros cuando pagas la marca de moda. La pregunta no es si tomar creatina, es cuál comprar sin pagar de más ni arriesgarte con un producto dudoso. Esta Creatina HS Hero Sport es monohidratada Creapure de 330 g, vendida por tienda oficial, y cuesta MX$349 en Mercado Libre.

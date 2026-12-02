@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: huawei-freeclip
-draft: true
 ---
 
 ¿Te duelen los oídos con los audífonos de gomita? ¿O te da cosa no escuchar nada de lo que pasa a tu alrededor cuando caminas por la calle, vas en el transporte o estás en la oficina? Ese es el dolor que resuelven los audífonos open-ear: no se meten en el oído, no te aíslan del mundo, y los puedes traer horas sin esa presión incómoda. Los Huawei FreeClip (open-ear) están a MX$1,925 en Mercado Libre, con 35% OFF sobre MX$2,999 de lista, envío gratis y la etiqueta de MÁS VENDIDO.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: moondrop-chu-ii
-draft: true
 ---
 
 Los audífonos baratos suenan a lata y los buenos cuestan una fortuna: ese es el dilema de quien quiere escuchar bien su música sin gastar de más. El MOONDROP CHU II es el punto medio que sí suena: un audífono IEM de la marca audiófila MOONDROP, en oferta de Cyber Monday. Pero ojo: aquí hay una trampa que te tengo que contar tal cual, porque el impuesto se come el descuento y el total final queda por encima del precio de la ficha.

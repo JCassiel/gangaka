@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: huawei-freeclip-2
-draft: true
 ---
 
 Te gustó la idea de los open-ear, pero quieres la versión nueva: mejor Bluetooth, más batería y comprados directo en la tienda oficial. Ese es justo el salto del FreeClip 2 frente a la primera generación. Los Huawei FreeClip 2 (open-ear) están a MX$2,299 en Mercado Libre, con 42% OFF sobre MX$3,999 de lista, en la tienda oficial de Huawei, con envío gratis.

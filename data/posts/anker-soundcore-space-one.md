@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: anker-soundcore-space-one
-draft: true
 ---
 
 Trabajar con ruido alrededor, viajar en transporte o estudiar con la tele de fondo: la cancelación de ruido de unos buenos over-ear cambia el día. El problema es el precio: los over-ear con ANC serio suelen costar más de $2,000 MXN. Los Anker Soundcore Space One están en Mercado Libre a $969.04 MXN, en la tienda oficial de Soundcore, con 57% OFF sobre su precio de lista.

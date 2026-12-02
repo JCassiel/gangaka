@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: anker-soundcore-space-q45
-draft: true
 ---
 
 Trabajar con audífonos que no cancelan bien el ruido es como no traer audífonos: subes el volumen para tapar el ruido y terminas con dolor de cabeza. Unos audífonos con cancelación adaptativa que de verdad aísla cambian la jornada: te los pones y el ruido se va. El Anker Soundcore Space Q45 está en Mercado Libre a $1,557.69 MXN, en la tienda oficial de Soundcore, con 51% OFF sobre su precio de lista. Es el escalón serio de cancelación de ruido sin pagar precio de gama alta.

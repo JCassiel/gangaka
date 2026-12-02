@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: haylou-watch-3
-draft: true
 ---
 
 Un smartwatch con pantalla grande, llamadas y batería para días suele costar más de $1,000 MXN. El HAYLOU Watch 3 ataca justo eso: pantalla AMOLED de 1.85", llamadas por Bluetooth y la marca Haylou detrás, a precio de reloj barato. Está en AliExpress en ficha a MX$560.83, con 60% OFF sobre su lista, en la tienda insignia de Haylou.

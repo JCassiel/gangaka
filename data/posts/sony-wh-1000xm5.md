@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: sony-wh-1000xm5
-draft: true
 ---
 
 Trabajas con ruido alrededor, viajas en avión o en transporte, o simplemente quieres ponerte los audífonos y que el mundo se calle un rato. Y luego está el otro dolor: los audífonos buenos de cancelación de ruido cuestan un dineral, y los baratos cancelan poco y aprietan mucho. Los Sony WH-1000XM5 son el referente de los over-ear con cancelación de ruido, y en Mercado Libre están a MX$4,699 en la Tienda oficial de Sony, con envío gratis.

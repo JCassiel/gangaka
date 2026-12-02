@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: 8bitdo-ultimate-3c-plus
-draft: true
 ---
 
 Jugar en PC o en Android con un mando barato suele significar drift en los joysticks a los pocos meses. El 8BitDo Ultimate 3C+ ataca justo eso: joystick TMR de doble anillo de fuerza, en AliExpress a MX$673.90 en ficha. Y en checkout queda en MX$515.61 con el código PJ1B7FVZ044J.

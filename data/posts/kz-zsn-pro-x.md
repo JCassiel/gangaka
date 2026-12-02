@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: kz-zsn-pro-x
-draft: true
 ---
 
 Unos audífonos baratos suenan planos y se escuchan huecos; los de marca conocida suelen costar más de $500 MXN. Los KZ ZSN Pro X son el punto dulce: unos audífonos con cable de tecnología híbrida, con miles de reseñas que los respaldan, a precio de oferta. Están en AliExpress a MX$218.90 en la ficha, en la tienda oficial de KZ, con 50% OFF sobre su precio de lista.

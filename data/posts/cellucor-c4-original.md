@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: cellucor-c4-original
-draft: true
 ---
 
 Hay días en que llegas al gym cansado, sin ganas, y el entrenamiento se siente a la mitad. El pre-entreno existe para eso: tomarlo 20-30 minutos antes y llegar con energía a entrenar. El Cellucor C4 Original es uno de los pre-entrenos más vendidos del mundo, y en Mercado Libre está en MX$799, con 50 servicios por bote según la ficha.

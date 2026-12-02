@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: baseus-bowie-mh1
-draft: true
 ---
 
 Trabajas con ruido alrededor, viajas en transporte o simplemente quieres ponerte los audífonos y que el mundo se calle un rato. Y luego está el otro dolor: los over-ear buenos con cancelación de ruido cuestan un dineral, y los baratos cancelan poco y aprietan mucho. Los Baseus Bowie MH1 son unos over-ear con cancelación de ruido de 48 dB, y en AliExpress están a MX$1,263.75 en la tienda propia de la marca, con envío gratis.

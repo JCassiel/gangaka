@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: nothing-ear
-draft: true
 ---
 
 Unos audífonos con cancelación de ruido de verdad y audio Hi-Res suelen costar más de $3,000 MXN. Los Nothing Ear atacan justo eso: cancelación activa de 45 dB, driver de 11 mm y audio Hi-Res de 24 bits, en AliExpress a MX$2,790.90 en ficha. Y verificado en checkout bajan a MX$1,738.25 con el descuento del vendedor y el cupón.

@@ -4,7 +4,6 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: aiwa-awtwsgprob
-draft: true
 ---
 
 Salir a caminar, al gimnasio o al transporte con los audífonos de cable es un enredo: el cable se atora, se jala, se enreda en la mochila. Unos audífonos inalámbricos con estuche que se controla con pantalla táctil cambian eso: los sacas, los pones y ya estás escuchando. Los AIWA AWTWSGPROB están en Mercado Libre a $418 MXN, en la tienda oficial de AIWA, con 58% OFF sobre su precio de lista. Son unos TWS con cancelación de ruido por menos de lo que cuesta una salida al cine para dos.
