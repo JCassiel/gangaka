@@ -27,12 +27,25 @@ build a la raíz de la salida como `_worker.js`. Atiende `POST /api/clicks`
 **Por qué no `functions/`:** en Direct Upload, un directorio `functions/`
 NO se compila — se sirve como archivo estático (verificado el 2 dic 2026:
 `GET /functions/api/clicks.js` devolvía el código fuente y
-`POST /api/clicks` daba 405). Solo Wrangler compila `functions/`; el
-`_worker.js` en raíz sí lo acepta la API de despliegue directo.
+`POST /api/clicks` daba 405). Solo Wrangler compila `functions/`.
+
+**Estado del servidor (2 dic 2026, BLOQUEADO — verificado en vivo):**
+el `_worker.js` en la raíz de la salida TAMPOCO activa el Worker con
+nuestro despliegue actual: `POST /api/clicks` sigue dando 405 incluso
+en la URL del deployment. Causa: Wrangler, además del manifiesto,
+envía en la creación del deployment un campo multipart `_worker.bundle`
+con el Worker empaquetado (ver `wrangler/src/api/pages/deploy.ts`);
+nuestro `deploy_site.py` solo envía `manifest` + `branch` y no ese
+campo, así que la API ignora el `_worker.js`. El lado cliente
+(data-click-* + sendBeacon) ya está desplegado y falla en silencio
+(405) sin afectar la compra; el Worker se activará solo con un
+redeploy cuando el pipeline envíe `_worker.bundle` (extender el
+`deploy_site.py` compartido o desplegar con Wrangler).
 
 Hoy el Worker responde 204 y escribe el evento en los **logs del Worker**
 (Cloudflare dashboard → Workers & Pages → `gangaka` → Logs), en formato
-JSON con `event: "outgoing_click"`.
+JSON con `event: "outgoing_click"` — esto aplica cuando el Worker esté
+activo (ver bloqueo arriba).
 
 ## Pendiente (agregación)
 
