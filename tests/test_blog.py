@@ -505,6 +505,52 @@ def test_ficha_jsonld_con_imagen(published_site):
     assert '<meta property="og:type" content="product">' in ficha
 
 
+def test_breadcrumb_jsonld_en_ficha_post_categoria_nicho_pais(published_site):
+    # SEO 2 dic 2026: las migas visibles ya existían, pero sin
+    # BreadcrumbList; Google no las usaba en los resultados.
+    out, _ = published_site
+
+    def breadcrumb(html_text):
+        m = re.search(
+            r'<script type="application/ld\+json">\{"@context": '
+            r'"https://schema\.org", "@type": "BreadcrumbList", '
+            r'"itemListElement": (\[.*?\])\}</script>',
+            html_text, re.S)
+        assert m is not None, "falta BreadcrumbList"
+        return json.loads(m.group(1))
+
+    ficha = read(out, "producto", "nintendo-switch-2", "index.html")
+    items = breadcrumb(ficha)
+    assert [i["name"] for i in items] == [
+        "Inicio", "Tecnología", "Nintendo Switch 2"]
+    assert items[2]["item"] == (
+        "https://gangaka.com/producto/nintendo-switch-2/")
+    assert [i["position"] for i in items] == [1, 2, 3]
+
+    post = read(out, "blog", "aiwa-aws10bt", "index.html")
+    items = breadcrumb(post)
+    assert [i["name"] for i in items] == [
+        "Inicio", "Blog", "Aiwa AWS10BT hoy: $856.35 MXN (buen precio)"]
+    assert items[2]["item"] == "https://gangaka.com/blog/aiwa-aws10bt/"
+
+    categoria = read(out, "categoria", "audio", "index.html")
+    items = breadcrumb(categoria)
+    assert [i["name"] for i in items] == ["Inicio", "Tecnología", "Audio"]
+    assert items[2]["item"] == "https://gangaka.com/categoria/audio/"
+
+    nicho = read(out, "fitness", "index.html")
+    items = breadcrumb(nicho)
+    assert [i["name"] for i in items] == ["Inicio", "Deporte y fitness"]
+
+    pais = read(out, "mexico", "index.html")
+    items = breadcrumb(pais)
+    assert [i["name"] for i in items] == ["Inicio", "Países", "México"]
+
+    blog_index = read(out, "blog", "index.html")
+    items = breadcrumb(blog_index)
+    assert [i["name"] for i in items] == ["Inicio", "Blog"]
+
+
 def test_sitemap_lastmod_real_e_imagenes(published_site):
     out, _ = published_site
     sitemap = read(out, "sitemap.xml")

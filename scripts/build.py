@@ -1162,6 +1162,33 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
     )
 
 
+def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
+    """JSON-LD BreadcrumbList. items: (nombre, ruta relativa).
+
+    SEO 2 dic 2026: las migas visibles ya existían en las plantillas,
+    pero sin datos estructurados; Google no las usaba en los resultados.
+    """
+    elements = [
+        {
+            "@type": "ListItem",
+            "position": i,
+            "name": name,
+            "item": f"https://{domain}{path}",
+        }
+        for i, (name, path) in enumerate(items, start=1)
+    ]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": elements,
+    }
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(data, ensure_ascii=False)
+        + "</script>"
+    )
+
+
 # --- Blog (/blog/) ---
 
 
@@ -2097,7 +2124,11 @@ def build_site(out_dir: Path) -> dict:
             ),
         }
         pages[f"/{niche_id}/"] = render_page(
-            site, rates, render_template(niche_tpl, niche_ctx),
+            site, rates, render_template(niche_tpl, niche_ctx)
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), (meta["title"], f"/{niche_id}/")],
+                site["domain"],
+            ),
             f"{meta['title']} — {site['site_name']}", meta["description"],
             f"/{niche_id}/", niche_id, theme=niche_id,
             og_image=(None if OG_IMAGE_FILE.exists()
@@ -2130,7 +2161,13 @@ def build_site(out_dir: Path) -> dict:
             ),
         }
         pages[f"/categoria/{cat_id}/"] = render_page(
-            site, rates, render_template(category_tpl, category_ctx),
+            site, rates, render_template(category_tpl, category_ctx)
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"),
+                 (NICHES[cat_niche]["title"], f"/{cat_niche}/"),
+                 (CATEGORY_LABELS[cat_id], f"/categoria/{cat_id}/")],
+                site["domain"],
+            ),
             f"{CATEGORY_LABELS[cat_id]} — {site['site_name']}",
             CATEGORY_DESCRIPTIONS[cat_id],
             f"/categoria/{cat_id}/", cat_niche, theme=cat_niche,
@@ -2158,7 +2195,12 @@ def build_site(out_dir: Path) -> dict:
             ),
         }
         pages[f"/{country_id}/"] = render_page(
-            site, rates, render_template(country_tpl, country_ctx),
+            site, rates, render_template(country_tpl, country_ctx)
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Países", "/paises/"),
+                 (meta["name"], f"/{country_id}/")],
+                site["domain"],
+            ),
             f"Ofertas para {meta['name']} — {site['site_name']}",
             COUNTRY_DESCRIPTIONS[country_id],
             f"/{country_id}/", country_id, theme="tech",
@@ -2176,7 +2218,9 @@ def build_site(out_dir: Path) -> dict:
     pages["/paises/"] = render_page(
         site, rates, render_template(paises_tpl, {
             "country_items_html": paises_items,
-        }),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Países", "/paises/")], site["domain"]
+        ),
         f"Ofertas por país — {site['site_name']}",
         "Ofertas verificadas por país para Latinoamérica: México, Colombia, "
         "Argentina, Chile y Perú. Solo aparecen los productos que realmente "
@@ -2305,7 +2349,16 @@ def build_site(out_dir: Path) -> dict:
             "product_image_html": product_image_html(p),
             "related_html": related_products_html(p, publishable, rates, history),
         }
-        content = render_template(product_tpl, ctx) + product_jsonld(p, site, rates)
+        content = (
+            render_template(product_tpl, ctx)
+            + product_jsonld(p, site, rates)
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"),
+                 (NICHES[p["niche"]]["title"], f"/{p['niche']}/"),
+                 (p["name"], f"/producto/{p['id']}/")],
+                site["domain"],
+            )
+        )
         product_og = None
         if p.get("image"):
             product_og = (
@@ -2345,7 +2398,9 @@ def build_site(out_dir: Path) -> dict:
                 "conviene comprar."
             ),
             "blog_list_html": blog_index_html(posts),
-        }),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Blog", "/blog/")], site["domain"]
+        ),
         f"Blog — {site['site_name']}",
         "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
         "mínimo observado y veredicto.",
@@ -2441,6 +2496,10 @@ def build_site(out_dir: Path) -> dict:
         }) + blog_post_jsonld(
             post, site, display_title, description,
             image_url[0] if image_url else None,
+        ) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Blog", "/blog/"),
+             (display_title, f"/blog/{post['slug']}/")],
+            site["domain"],
         )
         pages[f"/blog/{post['slug']}/"] = render_page(
             site, rates, content,
