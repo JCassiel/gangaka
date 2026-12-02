@@ -69,5 +69,18 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   www.gangaka.com/tech/ → 301 a https://gangaka.com/tech/. Primera
   comprobación dio error 522 por propagación; dos minutos después ya
   redirigía bien.
+- 1 dic 2026 — V3 "El Radar" ENTREGADA por Gemini Neon (chat
+  https://gemini.google.com/app/b90693929fda0941; 10 archivos: base,
+  index, niche, product, header, footer, product_card, main.js,
+  main.css, favicon; sin tocar build.py/data/tests). Decisiones:
+  umbral "Buen precio" 5% sobre el mínimo; orden destacados por mayor
+  caída %; filtros sí (niche + main.js, hidden sin JS). Tokens nuevos
+  a implementar en build.py: card_badge, card_sparkline (220x48),
+  featured_* (slug, name, meta, price_html, sparkline 320x96, verdict,
+  verdict_tone), product_badge, product_sparkline (360x110).
+  Pendiente: archivos en Descargas del Mac (descarga en curso);
+  Cassiel los envía cuando esté en su Mac. Revisar antes de aplicar:
+  contraste lima sobre oscuro, sparklines con 1 observación, ruta de
+  main.js, y que cada bloque esté completo.
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
