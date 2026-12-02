@@ -778,7 +778,7 @@ def test_build_solo_publica_con_link(tmp_path):
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
     # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE.
-    assert summary["pages"] == 256
+    assert summary["pages"] == 257
     assert summary["products"] == 128
     assert summary["verified"] == 128
     assert summary["pending"] == 0
@@ -794,7 +794,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert len(product_pages) == 128
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 256
+    assert sitemap.count("<url>") == 257
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
@@ -835,7 +835,7 @@ def test_pagina_404_real(tmp_path):
     sitemap (fin del soft-404: la URL inexistente ya no devuelve la home)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 256
+    assert summary["pages"] == 257
     page = (out / "404.html").read_text(encoding="utf-8")
     assert "Esta página no existe" in page
     assert "Página no encontrada" in page
@@ -846,7 +846,7 @@ def test_pagina_404_real(tmp_path):
     assert "contacto@gangaka.com" in page
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 256
+    assert sitemap.count("<url>") == 257
 
 
 def test_medicion_clics_salientes(tmp_path):
@@ -923,6 +923,48 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert "normalizeQuery" in js
     assert "data-search" in js
     assert "renderPagination" in js
+
+
+def test_cupones_datos_y_vigencia():
+    """P0-8: 9 cupones/promos reales; los de Cyber Monday vencen el 3 dic
+    y desaparecen al día siguiente; los sin vigencia publicada siguen."""
+    coupons = load("coupons.json")
+    assert len(coupons) == 9
+    B.validate_coupons(coupons, {"aliexpress", "mercadolibre-mx", "amazon-mx"},
+                       {p["id"] for p in load("products.json")})
+    assert len(B.active_coupons(coupons, "2026-12-02")) == 9
+    activos_4dic = {c["id"] for c in B.active_coupons(coupons, "2026-12-04")}
+    assert activos_4dic == {"aeglmh11", "ml-150-1200", "ml-10-electronicos",
+                            "ml-5-electronicos", "meli-dolar"}
+    # En la calculadora solo entran los de descuento fijo o porcentual.
+    calc = {c["id"] for c in B.calculator_coupons(coupons)}
+    assert calc == {"mxbf18", "mxbf7", "mxbf2", "mxbf15", "ml-150-1200",
+                    "ml-10-electronicos", "ml-5-electronicos"}
+    assert "aeglmh11" not in calc  # sin monto registrado
+    assert "meli-dolar" not in calc  # cashback, no descuento en caja
+
+
+def test_pagina_cupones(tmp_path):
+    """P0-8: /cupones/ con los códigos verificados, la calculadora y las
+    promos bancarias; en el sitemap y en el menú."""
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 257
+    page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
+    assert "Cupones y promos bancarias" in page
+    assert "MXBF18" in page
+    assert "MX$1,700" in page
+    assert "MXBF2" in page
+    assert "Calculadora de precio efectivo" in page
+    assert "data-calculator" in page
+    assert 'id="calculator-coupons"' in page
+    assert '"id": "mxbf18"' in page
+    assert "24 meses sin intereses" in page
+    assert "$15 Meli Dólar" in page
+    assert 'href="/cupones/"' in (out / "index.html").read_text(encoding="utf-8")
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://gangaka.com/cupones/" in sitemap
+    assert sitemap.count("<url>") == 257
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---

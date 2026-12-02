@@ -287,10 +287,53 @@
     });
   }
 
+  function initCalculator() {
+    const root = document.querySelector("[data-calculator]");
+    if (!root) return;
+    const dataEl = document.getElementById("calculator-coupons");
+    let coupons = [];
+    try { coupons = JSON.parse(dataEl ? dataEl.textContent : "[]"); } catch (e) { return; }
+    const priceInput = root.querySelector("[data-calc-price]");
+    const select = root.querySelector("[data-calc-coupon]");
+    const resultEl = root.querySelector("[data-calc-result]");
+    if (!priceInput || !select || !resultEl) return;
+    function compute() {
+      const price = parseFloat(priceInput.value);
+      if (!price || price <= 0) {
+        resultEl.textContent = "Escribe el precio para calcular.";
+        return;
+      }
+      const coupon = coupons.find(c => c.id === select.value);
+      let discount = 0;
+      if (coupon) {
+        if (coupon.min_purchase && price < coupon.min_purchase) {
+          resultEl.textContent = "Este cupón exige una compra mínima de "
+            + formatMoney(coupon.min_purchase, "MXN") + ".";
+          return;
+        }
+        if (coupon.discount_amount) discount = coupon.discount_amount;
+        else if (coupon.discount_percent) {
+          discount = price * coupon.discount_percent / 100;
+          if (coupon.discount_cap) discount = Math.min(discount, coupon.discount_cap);
+        }
+      }
+      const effective = Math.max(0, price - discount);
+      resultEl.textContent = "Precio efectivo: " + formatMoney(effective, "MXN")
+        + (discount
+          ? " (descuento " + formatMoney(discount, "MXN") + " con " + (coupon.code || coupon.title) + ")"
+          : " (sin cupón)")
+        + ". En AliExpress el total final varía según tu cuenta.";
+    }
+    priceInput.addEventListener("input", compute);
+    select.addEventListener("change", compute);
+    compute();
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
     initClickTracking();
+    initCalculator();
   }
 
   if (document.readyState === "loading") {

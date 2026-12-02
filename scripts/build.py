@@ -300,6 +300,46 @@ def validate_price_history(history: list, product_ids: set) -> None:
             raise ValueError(f"historial con source desconocido: {obs.get('source')!r}")
 
 
+def validate_coupons(coupons: list, store_ids: set, product_ids: set) -> None:
+    """Cupones y promos (P0-8): tienda y productos de origen existen; el
+    descuento es fijo o porcentual (no ambos); la vigencia es fecha válida."""
+    if not isinstance(coupons, list):
+        raise ValueError("coupons.json debe ser una lista")
+    seen = set()
+    for c in coupons:
+        cid = c.get("id", "")
+        if not SLUG_RE.match(cid or ""):
+            raise ValueError(f"cupón con id inválido: {cid!r}")
+        if cid in seen:
+            raise ValueError(f"id de cupón duplicado: {cid}")
+        seen.add(cid)
+        if c.get("store") not in store_ids:
+            raise ValueError(f"{cid}: tienda inexistente: {c.get('store')!r}")
+        if c.get("kind") == "code" and not c.get("code"):
+            raise ValueError(f"{cid}: kind code sin código")
+        if (c.get("discount_amount") is not None
+                and c.get("discount_percent") is not None):
+            raise ValueError(f"{cid}: descuento fijo y porcentual a la vez")
+        if c.get("discount_percent") is not None and c.get("discount_cap") is None:
+            raise ValueError(f"{cid}: descuento porcentual sin tope")
+        if c.get("valid_until") is not None and not is_valid_date(c.get("valid_until")):
+            raise ValueError(f"{cid}: valid_until inválida: {c.get('valid_until')!r}")
+        if not is_valid_date(c.get("source_date")):
+            raise ValueError(f"{cid}: source_date inválida")
+        for pid in c.get("source_products") or []:
+            if pid not in product_ids:
+                raise ValueError(f"{cid}: producto de origen inexistente: {pid!r}")
+
+
+def active_coupons(coupons: list, today: str | None = None) -> list:
+    """Cupones vigentes (P0-8): sin fecha de vencimiento publicada, o con
+    vencimiento hoy o después. Los vencidos no se muestran ni entran en
+    la calculadora."""
+    today = today or date.today().isoformat()
+    return [c for c in coupons
+            if c.get("valid_until") is None or c["valid_until"] >= today]
+
+
 def validate_rates(rates: dict) -> None:
     if rates.get("base") != "USD":
         raise ValueError("rates.json: base debe ser USD")
@@ -316,15 +356,19 @@ def load_data() -> dict:
     stores = load_json(DATA_DIR / "stores.json")
     history = load_json(DATA_DIR / "price_history.json")
     rates = load_json(DATA_DIR / "rates.json")
+    coupons = load_json(DATA_DIR / "coupons.json")
     validate_with_schema(products, SCHEMAS_DIR / "products.schema.json", "products.json")
     validate_with_schema(stores, SCHEMAS_DIR / "stores.schema.json", "stores.json")
+    validate_with_schema(coupons, SCHEMAS_DIR / "coupons.schema.json", "coupons.json")
     validate_products(products)
     validate_product_images(products)
     validate_stores(stores)
+    validate_coupons(coupons, {s["id"] for s in stores},
+                     {p["id"] for p in products})
     validate_price_history(history, {p["id"] for p in products})
     validate_rates(rates)
     return {"site": site, "products": products, "stores": stores,
-            "history": history, "rates": rates}
+            "history": history, "rates": rates, "coupons": coupons}
 
 
 # --- Precios e historial ---
@@ -641,6 +685,90 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
     if not buttons:
         return ""
     return '<ul class="buy-list">' + "".join(buttons) + "</ul>"
+
+
+VERIFIED_IN_LABELS = {
+    "checkout": "Verificado en checkout",
+    "listing": "Visto en la ficha",
+    "cupones-page": "Visto en la página de Cupones",
+}
+
+
+def coupon_discount_text(coupon: dict) -> str:
+    """Texto del descuento: fijo, porcentual con tope, o sin monto registrado."""
+    cur = coupon.get("currency", "MXN")
+    if coupon.get("discount_amount") is not None:
+        text = format_money(coupon["discount_amount"], cur) + " OFF"
+        if coupon.get("min_purchase"):
+            text += f" en compras de {format_money(coupon['min_purchase'], cur)}+"
+        return text
+    if coupon.get("discount_percent") is not None:
+        text = f"{coupon['discount_percent']}% OFF"
+        if coupon.get("min_purchase"):
+            text += f" en compras de {format_money(coupon['min_purchase'], cur)}+"
+        if coupon.get("discount_cap"):
+            text += f" (tope {format_money(coupon['discount_cap'], cur)})"
+        return text
+    return "Ver ficha del producto"
+
+
+def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
+    """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
+    verificación y productos de origen."""
+    active = active_coupons(coupons)
+    if not active:
+        return ('<p class="empty-state"><strong>Sin cupones activos ahora mismo</strong>'
+                "No hay cupones verificados vigentes. Cuando se verifique uno "
+                "nuevo, aparece aquí.</p>")
+    items = []
+    for c in active:
+        store = stores_by_id.get(c["store"], {})
+        code_html = (
+            f'<code class="coupon-code">{html.escape(c["code"])}</code>'
+            if c.get("code")
+            else '<span class="coupon-code coupon-code--none">Sin código · se aplica en checkout</span>')
+        sources = "".join(
+            f'<a href="/producto/{pid}/">{html.escape(products_by_id[pid]["name"])}</a>'
+            for pid in c["source_products"] if pid in products_by_id)
+        items.append(
+            '<article class="coupon-card">'
+            f'<p class="eyebrow">{html.escape(store.get("name", c["store"]))} · '
+            f'{VERIFIED_IN_LABELS[c["verified_in"]]}</p>'
+            f"<h3>{html.escape(c['title'])}</h3>"
+            f"{code_html}"
+            f'<p class="coupon-discount">{html.escape(coupon_discount_text(c))}</p>'
+            f'<p class="coupon-valid">Vigencia: {html.escape(c.get("valid_note") or "sin fecha publicada")}</p>'
+            f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
+            f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
+            "</article>"
+        )
+    return '<div class="coupon-grid">' + "".join(items) + "</div>"
+
+
+def calculator_coupons(coupons: list) -> list:
+    """Cupones que entran en la calculadora: descuento fijo o porcentual."""
+    return [{
+        "id": c["id"],
+        "code": c.get("code"),
+        "title": c["title"],
+        "discount_amount": c.get("discount_amount"),
+        "discount_percent": c.get("discount_percent"),
+        "discount_cap": c.get("discount_cap"),
+        "min_purchase": c.get("min_purchase"),
+    } for c in active_coupons(coupons)
+        if c.get("discount_amount") is not None
+        or c.get("discount_percent") is not None]
+
+
+def calculator_options_html(coupons: list) -> str:
+    options = []
+    for c in calculator_coupons(coupons):
+        label = c.get("code") or c["title"]
+        label += f" — {coupon_discount_text(c)}"
+        options.append(
+            f'<option value="{html.escape(c["id"], quote=True)}">'
+            f"{html.escape(label)}</option>")
+    return "".join(options)
 
 
 def product_jsonld(product: dict, site: dict, rates: dict) -> str:
@@ -1134,7 +1262,7 @@ def file_hash(path: Path) -> str:
 def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     header_tpl = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     ctx = {"site_name": site["site_name"]}
-    for key in ("inicio", "tech", "fitness", "blog"):
+    for key in ("inicio", "tech", "fitness", "blog", "cupones"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == active else ""
     header_html = render_template(header_tpl, ctx)
@@ -1300,6 +1428,7 @@ def build_site(out_dir: Path) -> dict:
     data = load_data()
     site, products, stores = data["site"], data["products"], data["stores"]
     history, rates = data["history"], data["rates"]
+    coupons = data["coupons"]
     stores_by_id = {s["id"]: s for s in stores}
     products_by_id = {p["id"]: p for p in products}
     posts, post_errors, drafts = load_posts(POSTS_DIR, products_by_id)
@@ -1479,6 +1608,19 @@ def build_site(out_dir: Path) -> dict:
         "mínimo observado y veredicto.",
         "/blog/", "blog",
         og_image=blog_og,
+    )
+    # Página de cupones y promos bancarias (P0-8).
+    cupones_tpl = (TEMPLATES_DIR / "cupones.html").read_text(encoding="utf-8")
+    pages["/cupones/"] = render_page(
+        site, rates, render_template(cupones_tpl, {
+            "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
+            "calculator_json": json.dumps(calculator_coupons(coupons), ensure_ascii=False),
+            "calculator_options": calculator_options_html(coupons),
+        }),
+        f"Cupones y promos bancarias — {site['site_name']}",
+        "Cupones verificados en vivo de AliExpress y Mercado Libre, con "
+        "calculadora de precio efectivo. Nada inventado.",
+        "/cupones/", "cupones",
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:

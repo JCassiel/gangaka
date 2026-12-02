@@ -1,0 +1,66 @@
+<!-- src/templates/cupones.html — cupones y promos bancarias (P0-8).
+     Solo cupones y promos vistos en vivo y verificados: cada uno dice
+     dónde se verificó y hasta cuándo es válido. Nada inventado. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Cupones</p>
+    <p class="eyebrow">CUPONES Y PROMOS</p>
+    <h1>Cupones y promos bancarias</h1>
+    <p class="page-subtitle">Solo cupones y promos vistos en vivo y verificados. Cada uno dice dónde se verificó y hasta cuándo es válido. Los vencidos desaparecen solos.</p>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-cupones">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CUPONES ACTIVOS</p>
+      <h2 id="titulo-cupones">Cupones verificados</h2>
+      <p class="section-note">Códigos de AliExpress y promos de Mercado Libre. En AliExpress el total final varía según tu cuenta (cupones, Perks y bonificaciones).</p>
+    </div>
+  </div>
+  {{{ coupons_html }}}
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-calculadora">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CALCULADORA</p>
+      <h2 id="titulo-calculadora">Calculadora de precio efectivo</h2>
+      <p class="section-note">Escribe el precio de la ficha y elige el cupón: calcula el precio final con el descuento aplicado.</p>
+    </div>
+  </div>
+  <div class="calculator" data-calculator>
+    <div class="calculator-field">
+      <label for="calc-precio">Precio del producto (MXN)</label>
+      <input type="number" id="calc-precio" data-calc-price min="0" step="0.01" inputmode="decimal" placeholder="Ej. 10999">
+    </div>
+    <div class="calculator-field">
+      <label for="calc-cupon">Cupón</label>
+      <select id="calc-cupon" data-calc-coupon>
+        <option value="">Sin cupón</option>
+        {{{ calculator_options }}}
+      </select>
+    </div>
+    <p class="calculator-result" data-calc-result aria-live="polite">Escribe el precio para calcular.</p>
+    <script type="application/json" id="calculator-coupons">{{{ calculator_json }}}</script>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-bancos">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">PROMOS BANCARIAS Y MSI</p>
+      <h2 id="titulo-bancos">Promos bancarias</h2>
+    </div>
+  </div>
+  <p>No hay códigos de bancos generales verificados ahora mismo: los bancos publican sus promos por tienda y por tarjeta, y no publicamos un código que no hayamos visto en vivo.</p>
+  <p>Lo que sí está verificado, producto por producto, son los meses sin intereses reales que publica cada ficha con tarjeta Mercado Pago:</p>
+  <ul>
+    <li><a href="/producto/playstation-5-slim-digital-825gb/">PlayStation 5 Slim Digital 825 GB</a>: 24 meses sin intereses con tarjeta Mercado Pago.</li>
+    <li><a href="/producto/bose-soundlink-flex-ii/">Bose SoundLink Flex II</a>: 15 meses sin intereses.</li>
+    <li><a href="/producto/ninja-pro-4-en-1-freidora-aire-5qt/">Ninja Pro 4 en 1 Freidora de Aire 5 qt</a>: 4 meses sin intereses.</li>
+    <li><a href="/producto/magcubic-hy320pro/">Magcubic HY320PRO</a>: 4 meses sin intereses.</li>
+  </ul>
+  <p>Y el cashback en Meli Dólar con tarjeta Mercado Pago ($15 en los ejemplos verificados, como la <a href="/producto/nintendo-switch-2/">Nintendo Switch 2</a> y la <a href="/producto/ninja-nutri-blender-bn300/">Ninja Nutri-Blender BN300</a>) se acredita después de la compra: no baja el precio en caja.</p>
+  <p>Cuando una ficha muestra una promo bancaria, se anota ahí con sus condiciones.</p>
+</section>
