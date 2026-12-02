@@ -104,6 +104,13 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
   los impuestos se calculan hasta el final, en el carrito al
   momento de pagar — el total final se revisa en el checkout
   (sin comprar).
+- **Regla de rango en AliExpress (1 dic 2026, Cassiel):** en las
+  publicaciones de AliExpress dar solo un RANGO o un precio
+  PROMEDIO, porque el total varía según la cuenta de cada quien
+  (ventajas, bonificaciones, cupón especial). Texto a usar en
+  cada publicación: "En AliExpress el precio final varía según
+  tu cuenta (cupones, Perks y bonificaciones): el rango
+  verificado es de MX$X a MX$Y con envío incluido".
 - **Precio final manda (1 dic 2026, Cassiel):** se compara el
   precio TOTAL (producto + envío); si el final sigue siendo el
   más bajo, se recomienda el producto, aunque el envío se pague.
