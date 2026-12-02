@@ -7,9 +7,9 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 - Productos en products.json: 133
 - Publicables (con link no nulo): 129
 - No publicables (sin link): 4
-- OK: 56
+- OK: 57
 - Necesita navegador: 72
-- Roto: 1
+- Roto: 0
 - Falta: 0
 
 ## Método
@@ -61,7 +61,7 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 | realme-buds-air8 | aliexpress | https://s.click.aliexpress.com/e/_mOmpsl5 | OK | 302 al ítem 1005011696119649 (coincide con external_id) con parámetros de afiliado. Acción: — |
 | soundpeats-clip1 | aliexpress | https://s.click.aliexpress.com/e/_mLb1u8T | OK | 302 al ítem 1005010270567752 (coincide con external_id) con parámetros de afiliado. Acción: — |
 | soundpeats-cove-pro | aliexpress | https://s.click.aliexpress.com/e/_c4MNlqq1 | OK | 302 al ítem 1005010747991019 (coincide con external_id) con parámetros de afiliado. Acción: — |
-| soundpeats-h3 | aliexpress | https://s.click.aliexpress.com/e/_mM8CJTN | roto | El salto 302 apunta al ítem 1005011772965003, distinto del external_id 1005009684386541. Acción: Confirmar cuál es el listing correcto y regenerar el link si hace falta. |
+| soundpeats-h3 | aliexpress | https://s.click.aliexpress.com/e/_c2ucPO0N | OK | Regenerado 2 dic (SiteStripe, Env 1): 302 al ítem 1005009684386541 (coincide con external_id) con parámetros de afiliado. El link viejo apuntaba a un duplicado del mismo H3 (1005011772965003, MX$2,131.56, 58 reseñas). Acción: — |
 | tangzu-waner-sg-ii | aliexpress | https://s.click.aliexpress.com/e/_c4LDPFH7 | OK | 302 al ítem 1005008657385412 (coincide con external_id) con parámetros de afiliado. Acción: — |
 | ugreen-100w-gan-6-en-1 | aliexpress | https://s.click.aliexpress.com/e/_c3M87LAN | OK | 302 al ítem 1005004921468312 (coincide con external_id) con parámetros de afiliado. Acción: — |
 | ugreen-13-en-1-hub | aliexpress | https://s.click.aliexpress.com/e/_mL4Mbej | OK | 302 al ítem 1005006329616730 (coincide con external_id) con parámetros de afiliado. Acción: — |
@@ -166,6 +166,6 @@ Regla durable de Cassiel (2 dic ~14:05): todos los productos deben tener un cód
 
 - AliExpress: 55/56 OK desde la VM (salto 302 al ítem correcto con parámetros de afiliado). 2 links compartidos por variantes del mismo listing (AYN Thor Base/Max; UGREEN docks 6-en-1/9-en-1) — correcto.
 - Mercado Libre: 72/72 necesitan verificación en navegador (46 meli.la + 26 /p/MLM, menos el S26 FE ya verificado). Ninguno roto desde la VM.
-- ROTOS (1): soundpeats-h3: El salto 302 apunta al ítem 1005011772965003, distinto del external_id 1005009684386541.
+- ROTOS (0): ninguno — el único roto (soundpeats-h3) se corrigió el 2 dic regenerando el link en SiteStripe (ver fila).
 - Links /p/MLM con MLM distinto al external_id registrado (3): anker-soundcore-boom-go-3i, huawei-watch-fit-4, samsung-galaxy-buds-fe: confirmar en navegador que la /p/ es el mismo producto.
 - 1 link meli.la con verificación previa en navegador: samsung-galaxy-s26-fe (meli.la/2DpETcP, verificado end-to-end 2 dic ~10:08).

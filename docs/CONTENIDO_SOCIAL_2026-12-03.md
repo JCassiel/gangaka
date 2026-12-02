@@ -2087,7 +2087,7 @@ Coins −MX$38.57 + Perks −MX$20, sin Tax). Vendedor: SoundPEATS
 Official Store. 4.7/5 (538 reseñas verificadas), +2,000 vendidos.
 Audífonos híbridos 1DD+2BA, HiFi, ANC adaptativa 55 dB, LDAC.
 Color negro. Envío gratis (13–22 dic). Link de referido:
-https://s.click.aliexpress.com/e/_mM8CJTN
+https://s.click.aliexpress.com/e/_c2ucPO0N
 
 **Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
 **3 dic a las 19:59 CT**; los cupones DILIMH3 y MXBF4 vencieron.
@@ -2111,7 +2111,7 @@ Ojo: la pista de ~MX$1,368 no correspondía a este listado oficial.
 
 **X (texto exacto propuesto, ~150 caracteres + enlace):**
 
-> SoundPEATS H3: MX$1,924.44 en ficha, MX$1,421.40 en checkout (62% OFF). 3 drivers, ANC 55dB, LDAC. https://s.click.aliexpress.com/e/_mM8CJTN
+> SoundPEATS H3: MX$1,924.44 en ficha, MX$1,421.40 en checkout (62% OFF). 3 drivers, ANC 55dB, LDAC. https://s.click.aliexpress.com/e/_c2ucPO0N
 
 **Facebook (texto exacto propuesto):**
 
@@ -2119,7 +2119,7 @@ Ojo: la pista de ~MX$1,368 no correspondía a este listado oficial.
 >
 > Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y los cupones vencieron: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
 >
-> https://s.click.aliexpress.com/e/_mM8CJTN
+> https://s.click.aliexpress.com/e/_c2ucPO0N
 >
 > Verificado en gangaka.com el 2 dic 2026.
 

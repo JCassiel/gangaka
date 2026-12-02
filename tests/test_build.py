@@ -484,7 +484,7 @@ def test_links_de_referido_verificados():
     assert by_id["ugreen-max5c"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mNYWTMn"
     assert by_id["realme-buds-air8"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mOmpsl5"
     # Ronda 16 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
-    assert by_id["soundpeats-h3"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mM8CJTN"
+    assert by_id["soundpeats-h3"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c2ucPO0N"
     assert by_id["haylou-solar-ultra-gps"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mLR39rH"
     # Ronda 17 AE, verificación en vivo 2 dic 2026, noche (SiteStripe).
     assert by_id["haylou-watch-hyper"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mKa4eWX"
