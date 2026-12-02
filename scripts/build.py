@@ -65,6 +65,7 @@ CATEGORY_LABELS = {
     "audio": "Audio",
     "pc-hardware": "PC y hardware",
     "cocina": "Cocina",
+    "hogar-inteligente": "Hogar inteligente",
     "suplementos": "Suplementos",
     "equipo": "Equipo de entrenamiento",
     "wearables": "Wearables",
