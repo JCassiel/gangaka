@@ -126,7 +126,8 @@ def test_featured_order_y_veredicto():
     ordered = B.featured_order(verified, history)
     # Todos en ratio 1.0: desempata la fecha de verificación más reciente,
     # luego el nombre. Desde la ronda 4 el primero es el Baseus Bowie MH1
-    # (verificado 2 dic; "Baseus" < "Magcubic" < "Ninja" entre los de esa fecha).
+    # (verificado 2 dic; "Baseus Bowie" < "Baseus Cargador" < "Magcubic" <
+    # "Ninja" entre los 5 de esa fecha).
     assert ordered[0]["id"] == "baseus-bowie-mh1"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
@@ -162,8 +163,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 42
-    assert len(verified) == 41
+    assert len(products) == 44
+    assert len(verified) == 43
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -213,6 +214,9 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
     assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2011.3
     assert by_id["magcubic-hy320pro"]["price"]["amount"] == 1390.96
+    # Reservas ronda 4 (2 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["ninja-nutri-blender-bn300"]["price"]["amount"] == 1170
+    assert by_id["baseus-cargador-coche-160w"]["price"]["amount"] == 362.17
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 418.09
 
 
@@ -287,6 +291,9 @@ def test_links_de_referido_verificados():
     assert by_id["baseus-bowie-mh1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mrt6003"
     assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["links"]["mercadolibre-mx"] == "https://meli.la/1qg4aoy"
     assert by_id["magcubic-hy320pro"]["links"]["mercadolibre-mx"] == "https://meli.la/1s4YByF"
+    # Reservas ronda 4, verificación en vivo 2 dic 2026, noche.
+    assert by_id["ninja-nutri-blender-bn300"]["links"]["mercadolibre-mx"] == "https://meli.la/24k6f5H"
+    assert by_id["baseus-cargador-coche-160w"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c45nEchR"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -329,6 +336,8 @@ def test_links_de_referido_verificados():
                 ("baseus-bowie-mh1", "aliexpress"),
                 ("ninja-pro-4-en-1-freidora-aire-5qt", "mercadolibre-mx"),
                 ("magcubic-hy320pro", "mercadolibre-mx"),
+                ("ninja-nutri-blender-bn300", "mercadolibre-mx"),
+                ("baseus-cargador-coche-160w", "aliexpress"),
             }:
                 assert url is None
 
@@ -347,7 +356,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 41
+    assert len(history) == 43
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -421,33 +430,34 @@ def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
     # 18 tech publicados + 13 fitness publicados + 4 ronda 3 (Band, C200,
-    # TV Box, 8BitDo) + 3 ronda 4 (MH1, Ninja Pro, Magcubic); 16 posts
-    # publicados (12 + 4 de la ronda 3); 18 borradores (listicle fitness +
-    # 7 fitness + 7 tech, 2 dic 2026, + 3 ronda 4).
+    # TV Box, 8BitDo) + 5 ronda 4 (MH1, Ninja Pro, Magcubic, BN300,
+    # cargador coche Baseus); 16 posts publicados (12 + 4 de la ronda 3);
+    # 20 borradores (listicle fitness + 7 fitness + 7 tech, 2 dic 2026,
+    # + 5 ronda 4).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
-    # ronda 3 + 3 fichas ronda 4.
-    assert summary["pages"] == 58
-    assert summary["products"] == 38
-    assert summary["verified"] == 38
+    # ronda 3 + 5 fichas ronda 4.
+    assert summary["pages"] == 60
+    assert summary["products"] == 40
+    assert summary["verified"] == 40
     assert summary["pending"] == 0
     assert summary["posts"] == 16
-    assert summary["drafts"] == 18
+    assert summary["drafts"] == 20
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 38
+    assert len(product_pages) == 40
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 58
+    assert sitemap.count("<url>") == 60
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "38 con precio verificado" in home
+    assert "40 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -466,11 +476,11 @@ def test_build_home_radar_del_dia(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
     # Destacado: Baseus Bowie MH1 — ratio 1.0 con la verificación más
-    # reciente (2 dic); desempata el nombre entre los 3 de esa fecha.
+    # reciente (2 dic); desempata el nombre entre los 5 de esa fecha.
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 38
+    assert home.count("sparkline sparkline--card") == 40
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
