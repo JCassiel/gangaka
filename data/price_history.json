@@ -766,5 +766,29 @@
     "product_id": "gamesir-g8-plus",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 905.91,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-steam-deck-dock-6-en-1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1134.38,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-steam-deck-dock-9-en-1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 567.89,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-cargador-65w-gan",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
