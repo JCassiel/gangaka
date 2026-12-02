@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (57 de 66 fotos cargadas; quedan 9: 4 de ML viejas + Life Q30 + AWTWSGPROB + Space Q45 + Solar Lite 2 + Watch 3.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (59 de 66 fotos cargadas; quedan 7: 4 de ML viejas + Life Q30 + Solar Lite 2 + Watch 3.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -38,22 +38,6 @@
       "id": "anker-soundcore-life-q30",
       "item_id": "MLM4296024036",
       "listing_url": "https://www.mercadolibre.com.mx/p/MLM4296024036",
-      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Abrir el catálogo /p/MLM... en el navegador, tomar la primera foto de la galería (tamaño -F) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "aiwa-awtwsgprob",
-      "item_id": "MLM3564186434",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM42865017",
-      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Abrir el catálogo /p/MLM... en el navegador, tomar la primera foto de la galería (tamaño -F) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "anker-soundcore-space-q45",
-      "item_id": "MLM3732637030",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM26859930",
       "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
       "tienda": "mercadolibre-mx"
     },
