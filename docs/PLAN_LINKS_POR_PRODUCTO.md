@@ -153,6 +153,12 @@ FreeClip, Sony XM5 (9 productos).
 - Si la verificación en vivo falla, el link queda en `null` y se
   anota el motivo en el commit. Nunca se publica un botón de compra
   con un link sin verificar.
+- **Puerta de calidad (1 dic 2026, Cassiel):** al recoger el link
+  se comprueba también la regla de calidad de
+  `docs/PLAN_TRAFICO_ORGANICO.md` §1.2b — vendedor oficial (no
+  revendedor), envío gratis, buenas reviews y buen precio. Un
+  producto que la falle no recibe link y queda como rechazado
+  con motivo.
 - Cada lote de links cargados es **un commit** (`datos: carga links
   <tienda> (<n> productos)`), con push inmediato.
 - Mientras un producto no tenga ningún link activo, su ficha muestra

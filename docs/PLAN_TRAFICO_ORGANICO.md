@@ -76,6 +76,28 @@ no un dato.
    tienda con programa de afiliados activo queda registrado como
    rechazado con motivo (no se vuelve a evaluar sin un cambio).
 
+### 1.2b Regla de calidad para productos de referidos (1 dic 2026, Cassiel)
+
+Un producto solo entra (y solo se queda) si cumple todo esto:
+
+- **El link de referido funciona:** se verifica en vivo antes de
+  cargarse (ver plan de links).
+- **Buenas reviews:** el producto tiene buenas valoraciones en la
+  tienda (rating y número de reseñas razonables para su categoría).
+- **Buen precio:** competitivo frente a su propio historial — el
+  veredicto ("Mínimo histórico" / "Buen precio") lo refleja; un
+  precio alto sin descuento no es una oferta.
+- **Necesidad real o nicho específico:** algo que alguien realmente
+  necesita o busca dentro de tech o fitness, no relleno de catálogo.
+- **Vendedor oficial, no revendedor:** la tienda es la oficial de
+  la marca o el vendedor oficial en ML/AliExpress; se descartan
+  anuncios de revendedores.
+- **Envío gratis:** el anuncio ofrece envío gratis.
+
+Principio general: si una persona ve la página, el producto le
+tiene que interesar de verdad. Un producto que falle cualquiera
+de estos puntos se registra como rechazado con motivo.
+
 Para no perder candidatos se propone un archivo ligero
 `data/intake.json` (a crear cuando arranque el pipeline): una
 fila por candidato con `name`, `niche`, `store`, `url`,
