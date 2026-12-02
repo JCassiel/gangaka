@@ -160,8 +160,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 22
-    assert len(verified) == 21
+    assert len(products) == 35
+    assert len(verified) == 34
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -189,6 +189,20 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
     assert by_id["logitech-combo-mk250"]["price"]["amount"] == 459
     assert by_id["signa-hervidor-electrico-18l"]["price"]["amount"] == 169
+    # Fitness (13 productos, verificación en vivo 1 dic 2026, ML).
+    assert by_id["birdman-falcon-performance"]["price"]["amount"] == 969
+    assert by_id["creatina-hs-hero-sport-creapure"]["price"]["amount"] == 349
+    assert by_id["walking-pad-bluelander"]["price"]["amount"] == 2599
+    assert by_id["kettlebell-12kg-hierro"]["price"]["amount"] == 839
+    assert by_id["tapete-monzo-pvc"]["price"]["amount"] == 239
+    assert by_id["huawei-watch-gt-5"]["price"]["amount"] == 3699
+    assert by_id["huawei-watch-fit-5"]["price"]["amount"] == 2271.29
+    assert by_id["on-whey-gold-standard-5lb"]["price"]["amount"] == 1842.99
+    assert by_id["cellucor-c4-original"]["price"]["amount"] == 799
+    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2140.38
+    assert by_id["banco-ejercicio-bywell"]["price"]["amount"] == 987
+    assert by_id["shaker-joyee-acero-720ml"]["price"]["amount"] == 334.95
+    assert by_id["huawei-band-10"]["price"]["amount"] == 641
 
 
 def test_links_de_referido_verificados():
@@ -236,6 +250,20 @@ def test_links_de_referido_verificados():
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["links"]["mercadolibre-mx"] == "https://meli.la/2nej4dT"
     assert by_id["logitech-combo-mk250"]["links"]["mercadolibre-mx"] == "https://meli.la/1LLyvn1"
     assert by_id["signa-hervidor-electrico-18l"]["links"]["mercadolibre-mx"] == "https://meli.la/1ScLZEo"
+    # Links ML fitness, verificación en vivo 1 dic 2026.
+    assert by_id["birdman-falcon-performance"]["links"]["mercadolibre-mx"] == "https://meli.la/1fVtTtC"
+    assert by_id["creatina-hs-hero-sport-creapure"]["links"]["mercadolibre-mx"] == "https://meli.la/2vWuA7e"
+    assert by_id["walking-pad-bluelander"]["links"]["mercadolibre-mx"] == "https://meli.la/2AePSPL"
+    assert by_id["kettlebell-12kg-hierro"]["links"]["mercadolibre-mx"] == "https://meli.la/2HhB5up"
+    assert by_id["tapete-monzo-pvc"]["links"]["mercadolibre-mx"] == "https://meli.la/2HFj7Ki"
+    assert by_id["huawei-watch-gt-5"]["links"]["mercadolibre-mx"] == "https://meli.la/1Ad3AtZ"
+    assert by_id["huawei-watch-fit-5"]["links"]["mercadolibre-mx"] == "https://meli.la/2yTSf3D"
+    assert by_id["on-whey-gold-standard-5lb"]["links"]["mercadolibre-mx"] == "https://meli.la/18bVbjx"
+    assert by_id["cellucor-c4-original"]["links"]["mercadolibre-mx"] == "https://meli.la/147g3ev"
+    assert by_id["mancuerna-ajustable-lincky-24kg"]["links"]["mercadolibre-mx"] == "https://meli.la/2W2z712"
+    assert by_id["banco-ejercicio-bywell"]["links"]["mercadolibre-mx"] == "https://meli.la/2ZZoEdh"
+    assert by_id["shaker-joyee-acero-720ml"]["links"]["mercadolibre-mx"] == "https://meli.la/34aEGxq"
+    assert by_id["huawei-band-10"]["links"]["mercadolibre-mx"] == "https://meli.la/1UojkzU"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -258,6 +286,19 @@ def test_links_de_referido_verificados():
                 ("mountup-soporte-doble-brazo-mc8014b", "mercadolibre-mx"),
                 ("logitech-combo-mk250", "mercadolibre-mx"),
                 ("signa-hervidor-electrico-18l", "mercadolibre-mx"),
+                ("birdman-falcon-performance", "mercadolibre-mx"),
+                ("creatina-hs-hero-sport-creapure", "mercadolibre-mx"),
+                ("walking-pad-bluelander", "mercadolibre-mx"),
+                ("kettlebell-12kg-hierro", "mercadolibre-mx"),
+                ("tapete-monzo-pvc", "mercadolibre-mx"),
+                ("huawei-watch-gt-5", "mercadolibre-mx"),
+                ("huawei-watch-fit-5", "mercadolibre-mx"),
+                ("on-whey-gold-standard-5lb", "mercadolibre-mx"),
+                ("cellucor-c4-original", "mercadolibre-mx"),
+                ("mancuerna-ajustable-lincky-24kg", "mercadolibre-mx"),
+                ("banco-ejercicio-bywell", "mercadolibre-mx"),
+                ("shaker-joyee-acero-720ml", "mercadolibre-mx"),
+                ("huawei-band-10", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -266,7 +307,9 @@ def test_slugs_unicos_y_nichos_validos():
     products = load("products.json")
     ids = [p["id"] for p in products]
     assert len(ids) == len(set(ids))
-    assert {p["niche"] for p in products} == {"tech"}
+    assert {p["niche"] for p in products} == {"tech", "fitness"}
+    assert {p["category"] for p in products if p["niche"] == "fitness"} == {
+        "suplementos", "equipo", "wearables"}
     assert all(p["category"] in B.VALID_CATEGORIES for p in products)
 
 
@@ -274,7 +317,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 21
+    assert len(history) == 34
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -347,37 +390,39 @@ def test_check_no_escribe_y_pasa():
 def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    # 5 productos con link de ML verificado + 2 Thor + 3 UGREEN con link
-    # de AliExpress + 4 ML (Ninja, Echo Dot, Echo Pop, Fire TV Select)
-    # + 1 caja SSD UGREEN + 3 ML ronda 2 (Mountup, Logitech, SIGNA).
-    # 10 páginas base + /blog/ (índice; los 8 posts son borradores)
-    # + 11 fichas nuevas.
-    assert summary["pages"] == 22
-    assert summary["products"] == 18
-    assert summary["verified"] == 18
+    # 18 tech publicados + 13 fitness publicados; 12 posts publicados
+    # (8 de la tanda inicial + 4 de producto: cargador, Crispi, Echo
+    # Dot, dock 6-en-1); 0 borradores. 34 páginas base + 13 fichas
+    # fitness.
+    assert summary["pages"] == 47
+    assert summary["products"] == 31
+    assert summary["verified"] == 31
     assert summary["pending"] == 0
-    assert summary["posts"] == 0
-    assert summary["drafts"] == 8
+    assert summary["posts"] == 12
+    assert summary["drafts"] == 0
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
-                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
+                "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg",
+                "fitness-hero.webp"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 18
+    assert len(product_pages) == 31
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 22
+    assert sitemap.count("<url>") == 47
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "18 con precio verificado" in home
+    assert "31 con precio verificado" in home
     assert "TBD" not in home
+    assert "FITNESS · ACTIVO" in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
-    assert "link de referido" in fitness
+    assert "Birdman Falcon Performance" in fitness
+    assert "fitness-hero.webp" in fitness
 
     product = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(encoding="utf-8")
     assert "https://meli.la/2XVAr65" in product
@@ -393,4 +438,40 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "/producto/ayn-thor-base/" in home
     assert "AYN Thor Base" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 18
+    assert home.count("sparkline sparkline--card") == 31
+
+
+# --- Tema fitness (naranja) vs tech (lima) ---
+
+
+def test_tema_fitness_solo_en_paginas_fitness(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert 'html[data-theme="fitness"]' in css
+    assert "#FF6B1A" in css
+    assert "#14100B" in css
+    assert (out / "fitness-hero.webp").is_file()
+    fitness = (out / "fitness" / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme="fitness"' in fitness
+    assert '<meta name="theme-color" content="#14100B">' in fitness
+    ficha = (out / "producto" / "huawei-band-10" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'data-theme="fitness"' in ficha
+    assert '<meta name="theme-color" content="#14100B">' in ficha
+
+
+def test_tema_tech_sin_naranja(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme="fitness"' not in home
+    assert '<meta name="theme-color" content="#0E1513">' in home
+    tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme="fitness"' not in tech
+    ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'data-theme="fitness"' not in ficha
+    assert '<meta name="theme-color" content="#0E1513">' in ficha
+    blog = (out / "blog" / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme="fitness"' not in blog
