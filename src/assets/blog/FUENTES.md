@@ -32,3 +32,5 @@ cada post aunque la licencia no lo exija.
 - La foto del top 5 fitness era vertical (4000x6000) y se recortó a
   3:2 (1125x750) centrada para conservar la kettlebell sobre el fondo
   negro.
+
+- 2 dic 2026 (SEO Discover): las 7 fotos de 1125x750 se ampliaron a 1200 px de ancho (Lanczos, calidad 85, sin EXIF) para cumplir el mínimo de Google Discover (1200 px). La de la freidora ya medía 1260x708.
