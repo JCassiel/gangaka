@@ -7,13 +7,24 @@ product_id: ayn-thor-max
 draft: true
 ---
 
-La AYN Thor Max 16+512GB es la variante con más RAM y almacenamiento de la handheld con controles desmontables de AYN. En AliExpress, en la tienda oficial de AYN, la ficha marca MX$10,616.98 en Cyber Monday (antes MX$11,175.77). Pero ese no es el precio final: en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones), y el rango verificado en checkout el 1 de diciembre de 2026 es de MX$9,156.64 a MX$10,876.64 con envío incluido.
+Hay un tipo de jugador que no necesita que le vendan la consola: necesita que le devuelvan el hábito. Si tus juegos llevan meses esperando, si la biblioteca crece y las horas jugadas no, el problema no es el catálogo, es la fricción. La AYN Thor Max 16+512GB es la versión completa de la handheld con controles desmontables de AYN: la llevas a todos lados, caben tus juegos y tus emuladores, y con 16 GB de RAM y 512 GB de almacenamiento no estás borrando un juego para instalar otro a cada rato.
+
+## Por qué te puede ayudar en tu día a día
+
+- **La llevas a todos lados.** Es una portátil: sale de la mochila, se prende y ya estás jugando. En el camión, en la cama, en un viaje, en la sala o en ese rato muerto entre una cosa y otra. El juego te acompaña, no al revés.
+- **Varios juegos y emuladores en un solo aparato.** Aquí juntas lo que te gusta: tus juegos actuales y los clásicos que quieres volver a pasar. Es la consola para reencontrarte con los juegos que dejaste a medias, sin cargar con varias consolas.
+- **512 GB que se sienten en el día a día.** Más juegos instalados a la vez, menos tiempo borrando y descargando, más tiempo jugando. Con 16 GB de RAM, es la variante pensada para no quedarte corto.
+- **Se siente como consola, no como celular.** Los controles desmontables hacen que agarrarla se sienta a jugar en serio: diez minutos o dos horas, la guardas y sigues con tu día.
+
+## El precio, verificado
+
+En AliExpress, en la tienda oficial de AYN, la ficha marca MX$10,616.98 en Cyber Monday (antes MX$11,175.77). Pero ese no es el precio final: en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones), y el rango verificado en checkout el 1 de diciembre de 2026 es de MX$9,156.64 a MX$10,876.64 con envío incluido. El mínimo del rango se verificó en checkout con el código MXBF18 (−MX$1,700) + Perks (−MX$20). Su precio de lista oficial es $479 USD.
 
 ## Para quién sí
 
 - Para quien quiere la Thor con 16 GB de RAM y 512 GB de almacenamiento: es la variante Max, negra, con precio de lista oficial de $479 USD.
 - Para quien ya tiene cuenta de AliExpress con cupones o Perks: el mínimo del rango (MX$9,156.64) se verificó en checkout con el código MXBF18 (−MX$1,700) + Perks (−MX$20).
-- Para quien puede esperar la entrega: el envío estándar tarda del 12 al 22 de diciembre.
+- Para quien juega a diario y en cualquier lugar: la Max es la que compras una vez y no te quedas corto de espacio.
 
 ## Para quién no
 
