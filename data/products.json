@@ -12,7 +12,7 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista no publicado; $18,904 es el mejor precio efectivo visto. Umbral de Cassiel: $18,000 MXN.",
+      "note": "Precio de lista no publicado; $18,904 es el mejor precio efectivo visto. Umbral objetivo: $18,000 MXN.",
       "source": "Mejor precio efectivo visto (Amazon MX / tiendas mexicanas)",
       "source_date": "2026-12-01",
       "status": "verified"
@@ -20,24 +20,6 @@
     "stores": [
       "amazon-mx"
     ]
-  },
-  {
-    "category": "handhelds",
-    "id": "msi-claw-8-ai-plus-usada",
-    "links": {},
-    "name": "MSI Claw 8 AI+ (usada)",
-    "niche": "tech",
-    "price": {
-      "amount": 15000,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Usada, venta entre particulares en Facebook Marketplace; no hay programa de afiliados para este canal. Umbral de Cassiel: $15,000 MXN.",
-      "source": "Listado visto en Facebook Marketplace (CDMX)",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": []
   },
   {
     "category": "handhelds",
@@ -55,46 +37,6 @@
       "note": "Modelo 2026 (RC74XA, pantalla OLED Nebula HDR). No confundir con la ROG Xbox Ally X 2025.",
       "source": "ASUS.com (precio de lista)",
       "source_date": "2026-12-01",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx"
-    ]
-  },
-  {
-    "category": "handhelds",
-    "id": "rog-xbox-ally-x-2025",
-    "links": {},
-    "name": "ROG Xbox Ally X (2025, usada)",
-    "niche": "tech",
-    "price": {
-      "amount": null,
-      "currency": "MXN",
-      "max": 16000,
-      "min": 14500,
-      "note": "Modelo 2025, usada. Rango visto en listados de Facebook Marketplace; no hay programa de afiliados para este canal.",
-      "source": "Listados vistos en Facebook Marketplace (usada)",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": []
-  },
-  {
-    "category": "handhelds",
-    "id": "steam-deck-oled-1tb",
-    "links": {
-      "amazon-mx": null
-    },
-    "name": "Steam Deck OLED 1 TB",
-    "niche": "tech",
-    "price": {
-      "amount": 13500,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel (Marketplace)",
-      "source_date": "2026-11-30",
       "status": "verified"
     },
     "stores": [
@@ -171,102 +113,6 @@
   },
   {
     "category": "juegos",
-    "id": "zelda-ocarina-of-time-switch-2",
-    "links": {
-      "amazon-mx": null,
-      "mercadolibre-mx": null
-    },
-    "name": "Zelda: Ocarina of Time (Switch 2)",
-    "niche": "tech",
-    "price": {
-      "amount": 1299,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx",
-      "mercadolibre-mx"
-    ]
-  },
-  {
-    "category": "juegos",
-    "id": "pokemon-pokopia",
-    "links": {
-      "amazon-mx": null,
-      "mercadolibre-mx": null
-    },
-    "name": "Pokémon Pokopia",
-    "niche": "tech",
-    "price": {
-      "amount": 1099,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx",
-      "mercadolibre-mx"
-    ]
-  },
-  {
-    "category": "juegos",
-    "id": "super-mario-odyssey",
-    "links": {
-      "amazon-mx": null,
-      "mercadolibre-mx": null
-    },
-    "name": "Super Mario Odyssey",
-    "niche": "tech",
-    "price": {
-      "amount": 899,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx",
-      "mercadolibre-mx"
-    ]
-  },
-  {
-    "category": "juegos",
-    "id": "mario-party-superstars",
-    "links": {
-      "amazon-mx": null,
-      "mercadolibre-mx": null
-    },
-    "name": "Mario Party Superstars",
-    "niche": "tech",
-    "price": {
-      "amount": 600,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel",
-      "source_date": "2026-11-30",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx",
-      "mercadolibre-mx"
-    ]
-  },
-  {
-    "category": "juegos",
     "id": "mario-kart-world-switch-2",
     "links": {
       "amazon-mx": null,
@@ -282,30 +128,6 @@
       "note": "Precio de lista $2,120 MXN, 29% OFF. Precio efectivo $1,484 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Slang, Tienda oficial de Mercado Libre, 4.9/5 (883 opiniones), envío gratis, más vendido. Caveat: carátula japonés, región USA; no es la tienda oficial Nintendo. Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — Slang, Tienda oficial (MLM51929491)",
       "source_date": "2026-12-01",
-      "status": "verified"
-    },
-    "stores": [
-      "amazon-mx",
-      "mercadolibre-mx"
-    ]
-  },
-  {
-    "category": "audio",
-    "id": "huawei-freebuds-pro-1",
-    "links": {
-      "amazon-mx": null,
-      "mercadolibre-mx": null
-    },
-    "name": "Huawei FreeBuds Pro 1",
-    "niche": "tech",
-    "price": {
-      "amount": 399,
-      "currency": "MXN",
-      "max": null,
-      "min": null,
-      "note": "Precio de referencia: es el precio de venta del propio Cassiel; no es una oferta de tienda.",
-      "source": "Precio de venta de Cassiel",
-      "source_date": "2026-11-30",
       "status": "verified"
     },
     "stores": [
@@ -374,8 +196,8 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio pagado por Cassiel en su compra real del 27 nov 2026 en Amazon MX.",
-      "source": "Compra de Cassiel en Amazon MX",
+      "note": "Compra verificada en Amazon MX, 27 nov 2026.",
+      "source": "Compra verificada en Amazon MX",
       "source_date": "2026-11-27",
       "status": "verified"
     },

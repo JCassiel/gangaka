@@ -8,84 +8,12 @@
     "store": "amazon-mx"
   },
   {
-    "amount": 15000,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "msi-claw-8-ai-plus-usada",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
     "amount": 26999,
     "currency": "MXN",
     "date": "2026-12-01",
     "product_id": "rog-xbox-ally-x20-2026",
     "source": "verificacion-manual",
     "store": "amazon-mx"
-  },
-  {
-    "amount": 14500,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "rog-xbox-ally-x-2025",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 16000,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "rog-xbox-ally-x-2025",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 13500,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "steam-deck-oled-1tb",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 1299,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "zelda-ocarina-of-time-switch-2",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 1099,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "pokemon-pokopia",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 899,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "super-mario-odyssey",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 600,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "mario-party-superstars",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
-  },
-  {
-    "amount": 399,
-    "currency": "MXN",
-    "date": "2026-11-30",
-    "product_id": "huawei-freebuds-pro-1",
-    "source": "verificacion-manual",
-    "store": "facebook-marketplace"
   },
   {
     "amount": 4870.39,
