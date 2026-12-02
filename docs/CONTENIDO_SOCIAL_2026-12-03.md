@@ -2178,6 +2178,109 @@ oficial (HF009) tiene checkout verificado de MX$938.72.
 
 ---
 
+### A47. HAYLOU Watch Hyper — sáb 23 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,402.76,
+lista MX$2,659.88, 47% OFF; checkout verificado MX$1,126.11
+(código MXBF4 −MX$200 + Coins −MX$56.65 + Perks −MX$20, sin
+Tax). Vendedor: Haylou Official Store, 96.9% de reseñas
+positivas, 410.6K seguidores. 4.7/5 (54 reseñas verificadas),
+235 vendidos. Smartwatch AMOLED 1.97", GPS de doble banda,
+brújula, mapas offline, respuesta a mensajes, 5ATM. Envío
+gratis (12–23 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mKa4eWX
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF4 venció. Esta pieza va
+el 23 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. Ojo: solo
+54 reseñas y 235 vendidos, poco frente a otros Haylou.
+
+**Instagram — caption:**
+
+> GPS de doble banda y mapas offline por MX$1,126.11 en checkout verificado.
+>
+> El HAYLOU Watch Hyper está en MX$1,402.76 en ficha (47% OFF sobre MX$2,659.88), en la tienda oficial de HAYLOU en AliExpress. En checkout verificado queda en MX$1,126.11 con código. AMOLED de 1.97", GPS de doble banda, brújula, mapas offline y respuesta a mensajes.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿GPS de doble banda o con el teléfono: qué prefieres?
+
+**Hashtags IG:** #Gangaka #OfertasTech #HAYLOU #Smartwatch #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> HAYLOU Watch Hyper: MX$1,402.76 en ficha, MX$1,126.11 en checkout (47% OFF). AMOLED 1.97", GPS doble banda, mapas offline. https://s.click.aliexpress.com/e/_mKa4eWX
+
+**Facebook (texto exacto propuesto):**
+
+> Smartwatch con GPS de doble banda por MX$1,126.11 en checkout verificado: HAYLOU Watch Hyper en MX$1,402.76 (47% OFF sobre MX$2,659.88). Vendedor: Haylou Official Store, 96.9% de reseñas positivas, 410.6K seguidores. En checkout verificado queda en MX$1,126.11 (código MXBF4 −MX$200 + Coins + Perks, sin Tax). AMOLED de 1.97", GPS de doble banda, brújula, mapas offline, respuesta a mensajes y 5ATM. Envío gratis (12–23 dic).
+>
+> Ojo: solo 54 reseñas y 235 vendidos, poco frente a otros Haylou.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mKa4eWX
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** persona corriendo por un sendero con un smartwatch en la muñeca.
+
+---
+
+### A48. UGREEN 200W GaN Travel Charger — dom 24 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,323.81,
+lista MX$2,327.42, 43% OFF; checkout verificado MX$1,063.63
+(descuento vendedor −MX$40.18 + código MXBF4 −MX$200 + Perks
+−MX$20, sin Tax). Vendedor: Ugreen Official Store, 98.6% de
+reseñas positivas, 2.6M seguidores. 4.8/5 (713 reseñas
+verificadas), +4,000 vendidos. Cargador de viaje GaN 200W,
+PD 3.1 140W, QC4.0. Variante verificada: EU GaN 200W (mismo
+precio que US). Envío gratis (19–30 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mKr1ep5
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF4 venció. Esta pieza va
+el 24 ene: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones. La
+variante EU verificada cuesta lo mismo que la US y el envío a
+Cuernavaca funciona.
+
+**Instagram — caption:**
+
+> Un solo cargador de 200W para laptop, teléfono y tablet por MX$1,063.63 en checkout verificado.
+>
+> El UGREEN 200W GaN Travel Charger está en MX$1,323.81 en ficha (43% OFF sobre MX$2,327.42), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$1,063.63 con código. GaN 200W, PD 3.1 de 140W y QC4.0.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Un cargador para todo o uno por dispositivo: qué prefieres?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Cargador #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN 200W GaN: MX$1,323.81 en ficha, MX$1,063.63 en checkout (43% OFF). PD 3.1 140W para laptop y más. https://s.click.aliexpress.com/e/_mKr1ep5
+
+**Facebook (texto exacto propuesto):**
+
+> Un solo cargador de 200W para laptop, teléfono y tablet por MX$1,063.63 en checkout verificado: UGREEN 200W GaN Travel Charger en MX$1,323.81 (43% OFF sobre MX$2,327.42). Vendedor: Ugreen Official Store, 98.6% de reseñas positivas, 2.6M seguidores. En checkout verificado queda en MX$1,063.63 (descuento vendedor −MX$40.18 + código MXBF4 −MX$200 + Perks, sin Tax). GaN 200W, PD 3.1 de 140W y QC4.0. Variante verificada: EU GaN 200W, mismo precio que la US, con envío gratis a Cuernavaca (19–30 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_mKr1ep5
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** cargador y cables sobre una mesa junto a una laptop y un teléfono.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2197,10 +2300,11 @@ oficial (HF009) tiene checkout verificado de MX$938.72.
       3–7 ene 2027 para A27–A31, 8–9 ene para A32–A33, 10–12 ene
       para A34–A36, 13 ene para A37, 14 ene para A38, 15 ene para A39,
       16 ene para A40, 17 ene para A41, 18 ene para A42, 19 ene para
-      A43, 20 ene para A44, 21 ene para A45 y 22 ene para A46).
+      A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
+      para A47 y 24 ene para A48).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A46,
+      con un máximo de una por día; si prefiere otras fechas para A9–A48,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
