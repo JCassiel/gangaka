@@ -2069,5 +2069,61 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005008850261694"
+    },
+    "id": "haylou-watch-4s-gps",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mspEBXV"
+    },
+    "name": "HAYLOU Watch 4S GPS",
+    "niche": "fitness",
+    "price": {
+      "amount": 808.32,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Haylou Official Store, 96.9% positivas. 4.8/5 (1,557 reseñas), +5,000 vendidos. Lista MX$1,546.79. AMOLED 1.43\", GPS, monitor de salud. Envío gratis (12–23 dic). Checkout verificado MX$629.94 (cupón PJ1B7FVZ044J −MX$118 + Coins −MX$40.38 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 629.94,
+      "checkout_max": 808.32
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007398525395"
+    },
+    "id": "ugreen-uno-hub-6-en-1",
+    "image": null,
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_mOLoQF1"
+    },
+    "name": "UGREEN Uno USB C Hub 6-en-1",
+    "niche": "tech",
+    "price": {
+      "amount": 463.17,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas. 4.9/5 (1,272 reseñas), +5,000 vendidos. Lista MX$856.76. Variante verificada: 6-en-1 10Gbps (4K60Hz, PD100W) — la variante por defecto del anuncio es 5-en-1 5Gbps, más barata (MX$434.21); elegir 6-en-1 10Gbps. Envío gratis (18–29 dic). Checkout verificado MX$343.08 (descuento vendedor −MX$20.09 + MXBF15 −MX$80 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified",
+      "checkout_min": 343.08,
+      "checkout_max": 463.17
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

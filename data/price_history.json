@@ -606,5 +606,21 @@
     "product_id": "haylou-watch-faro",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 808.32,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-watch-4s-gps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 463.17,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-uno-hub-6-en-1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

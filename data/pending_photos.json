@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (69 de 73 fotos cargadas; quedan solo las 4 de ML viejas: creatina, kettlebell, Watch GT 5 y mancuerna Lincky.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (69 de 75 fotos cargadas; quedan 6: 4 de ML viejas + Watch 4S GPS + Uno Hub.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -32,6 +32,22 @@
       "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
       "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
       "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto y estandarizar con scripts/standardize_product_image.py.",
+      "id": "haylou-watch-4s-gps",
+      "item_id": "1005008850261694",
+      "listing_url": "https://es.aliexpress.com/item/1005008850261694.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
+    },
+    {
+      "como_conseguirla": "Abrir la ficha de AliExpress en el navegador, tomar la primera foto REAL del producto y estandarizar con scripts/standardize_product_image.py.",
+      "id": "ugreen-uno-hub-6-en-1",
+      "item_id": "1005007398525395",
+      "listing_url": "https://es.aliexpress.com/item/1005007398525395.html",
+      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
+      "tienda": "aliexpress"
     }
   ]
 }
