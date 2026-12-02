@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (31 de 38 fotos cargadas; quedan 7: 4 de ML + Baseus Bowie MH1 + Ninja Pro 4 en 1 + Magcubic HY320PRO.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (34 de 40 fotos cargadas; quedan 6: 4 de ML + Ninja Nutri-Blender BN300 + Baseus cargador coche 160W.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -34,28 +34,20 @@
       "tienda": "mercadolibre-mx"
     },
     {
-      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress 1005007015955340 (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "baseus-bowie-mh1",
-      "item_id": "1005007015955340",
-      "listing_url": "https://es.aliexpress.com/item/1005007015955340.html",
+      "como_conseguirla": "Tomar la foto principal de la ficha (catálogo /p/MLM44628454) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "ninja-nutri-blender-bn300",
+      "item_id": "MLM44628454",
+      "listing_url": "https://www.mercadolibre.com.mx/p/MLM44628454",
+      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
+      "tienda": "mercadolibre-mx"
+    },
+    {
+      "como_conseguirla": "Tomar la foto principal de la ficha de AliExpress 1005012155701410 (ae-pic-a1.aliexpress-media.com) y estandarizar con scripts/standardize_product_image.py.",
+      "id": "baseus-cargador-coche-160w",
+      "item_id": "1005012155701410",
+      "listing_url": "https://es.aliexpress.com/item/1005012155701410.html",
       "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
       "tienda": "aliexpress"
-    },
-    {
-      "como_conseguirla": "Tomar pictures[0].url (tamaño -F, 623x623) de la publicación y estandarizar con scripts/standardize_product_image.py.",
-      "id": "ninja-pro-4-en-1-freidora-aire-5qt",
-      "item_id": "MLM63227959",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM63227959",
-      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Tomar pictures[0].url (tamaño -F, 623x623) de la publicación y estandarizar con scripts/standardize_product_image.py.",
-      "id": "magcubic-hy320pro",
-      "item_id": "MLM75534307",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM75534307",
-      "motivo": "Producto cargado 2 dic 2026 sin foto: la verificación en vivo no extrajo la URL de la imagen principal. Pendiente de una extracción de foto.",
-      "tienda": "mercadolibre-mx"
     }
   ]
 }

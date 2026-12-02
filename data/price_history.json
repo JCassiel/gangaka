@@ -326,5 +326,21 @@
     "product_id": "magcubic-hy320pro",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1170,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-nutri-blender-bn300",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 362.17,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "baseus-cargador-coche-160w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
