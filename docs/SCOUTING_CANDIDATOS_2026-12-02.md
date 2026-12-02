@@ -4070,3 +4070,279 @@ JBL Vibe Beam 2 $669–844 (ML), HAYLOU Watch 4S GPS $746 (AE), realme Buds Air8
 10. **Total acumulado (reconciliado):** 415 (rondas 1–23) + 17 nuevos (ronda 24: 11 de la pasada cron + 6 de la pasada principal) = **432 candidatos scoutados**; descartados acumulados: 249 − 1 (Bip 6 promovido a candidato) + 15 (pasada cron) + 4 (pasada principal) = **267**.
 
     **⚠️ Nota de conteos — por qué 427/263 ≠ 421/253:** las dos pasadas corrieron en paralelo el 2 dic (~08:10–08:55 la del cron, ~08:20–08:45 la principal) y cada una contó solo sus propios candidatos nuevos: la pasada cron sumó 12 (7 en TOP 8 + 4 en segunda línea AE + el Bip 6 promovido) y llegó a 427/263; la pasada principal sumó 6 (5 en TOP 8 + Capsule3 Pro Plus en reservas) y llegó a 421/253. La unión real es **17 nuevos distintos** (11 + 6, sin solapamiento) → **432 candidatos / 267 descartados**. OJO: el 427 de la pasada cron contaba el Bip 6 dos veces — ya estaba en el acumulado 415 (scouteado y descartado en ronda 21); su promoción solo lo mueve de descartados a candidato, no suma un candidato nuevo — el 432 reconciliado corrige eso. Los ML pendientes reconciliados son **55** (49 + 4 de la pasada cron + 2 de la pasada principal).
+
+
+## Ronda 25 — scouting nuevo (2 dic 2026)
+
+> **Solo investigación web. Nada verificado en vivo, nada cargado al sitio.**
+> Precios pista = lo que publicó la fuente; la verificación en vivo decide.
+> Esta ronda aporta **14 candidatos NUEVOS** (8 en TOP 8 + 6 en segunda línea).
+> No toca el pool que ya está en verificación (A20i, Capsule3 Pro Plus, KZ Castor base,
+> Nexode 130W, Vention 100W, GameSir X5 Lite, Bip 6, Nest Hub 2) ni las 10 reservas
+> de la ronda 25 (OPPO Watch X3, JBL Live Beam 4, Sony WH-CH730N, JBL Endurance Race 2,
+> Huawei FreeBuds Neo, SoundPEATS PearlClip Pro, UGREEN Smart Tag, Sony DualSense blanco,
+> A20i, Capsule3 Pro Plus).
+
+### Método y cruce anti-duplicados
+
+- Un investigador, búsquedas web 2 dic 2026 ~10:30–11:15 CST. Cruce anti-duplicados
+  contra rondas 1–24, `data/products.json` (125 productos) y las reservas de las
+  rondas 6–25. Ninguno de los 14 nuevos está cargado; ninguno es un rechazado de
+  rondas 1–24 (incluidos los 19 descartes nuevos de la ronda 24 y los 6 AE
+  rechazados en la verificación de la ronda 23). Los EN HOLD (Skullcandy Smokin' Buds
+  360 Xt, OnePlus Watch 2, GameSir Nova Lite, Logitech G305) no se tocan — esperan
+  decisión de Cassiel. Sin Amazon (aparcado). Sin thermal pads (demasiado nicho).
+- **⚠️ AliExpress Cyber Monday termina 3 dic 19:59 CT.** Los códigos MXBF mueren
+  entonces. Los 7 AE de este TOP 8 dependen de él — **verificar los AE HOY (2 dic)
+  o mañana temprano**.
+- **⚠️ ML YA NO ESTÁ BLOQUEADO (corrección del coordinador, 2 dic ~11:40):** Cassiel
+  inició sesión en Mercado Libre en su Mac el 2 dic ~08:37 y hoy se verificaron 51
+  productos en 11 lotes + el S26 FE se re-verificó a las 10:07. Los ML de esta ronda
+  (Edge 70 + 2 Motorola en segunda línea) se verifican en esa sesión de la Mac C.
+  ML sin verificar a día de hoy: **8** (Bose Flex II — nunca verificado — + 4 dudas
+  bloqueadas: Live Beam 4, WH-CH730N, Endurance Race 2, FreeBuds Neo + 3 nuevos:
+  Edge 70, G67, Edge 60 Neo).
+- **⚠️ Composición del TOP 8: 7 AE + 1 ML; juegos/handhelds 5 de 8** (2 mandos +
+  3 consolas retro), cargadores/power banks 1, bocinas 1, celulares 1. **Cero audio
+  en el TOP 8** — no porque no se buscara: los TWS/IEM frescos de hoy (P40i, GoFree2,
+  Engine4, Air4 Lite, R50i NC) solo traen precios B2B/mayoreo, sin pista retail en
+  tienda oficial (ver descartados). La concentración gaming se anota sin bloquear la
+  ronda porque las alternativas no-gaming con pista fresca y tienda oficial no
+  existen hoy; la ronda 24 ya llevaba 6 de audio y la 21 cayó entera con 5 de audio.
+- **⚠️ Lección rondas 21–24: los modelos desaparecen de las tiendas oficiales**
+  (Air7, Air6, Solar 5, Bip 5, Watch 5 Active, RG35XX Plus, Adaman, Pro 3, C211).
+  Por eso esta ronda prioriza modelos con ficha VIVA observada recientemente: el G7 SE
+  tiene precio verificado ayer (DipScout, 1 dic 2026, GameSir Official Store); el
+  Brick tiene mínimo $54.09 al 1 dic (retroshelf); el CubeXX tiene fichas AE a
+  $60.51–62.27 (crawl ~6 días) y mínimo $62.08 al 1 dic (retroshelf); el PicoGo AM61
+  tiene tracking ChartBuy actualizado 23 nov 2026 (BASEUS Official Store); el
+  Tarantula Pro tiene ficha AE a $48.57 con 3,000+ vendidos (crawl 7 días); el
+  Micro 3 tiene precio AliDealsGo del 18 nov 2026 (TRIBIT Experience Store). Los
+  candidatos más débiles son el Edge 70 (pista de Buen Fin, 15 nov) y el Mini V4
+  (pistas de ene–abr 2026, sin observación reciente).
+- **⚠️ Lección rondas 12–24 AE: las pistas en EUR de España NO corresponden a
+  disponibilidad en México.** Los 7 AE del TOP 8 traen pista en USD (convertida a
+  MXN, sin verificar en ficha). El único EUR de la ronda (Bowie M2s, €22.92) va a
+  segunda línea, NUNCA al TOP 8, marcado como alto riesgo.
+- Conversión de referencia: 19.66 MXN/USD · 1 EUR ≈ 20.69 MXN (repo, 1 dic 2026).
+  Los precios AE en USD se muestran como observados y su equivalente en MXN va
+  marcado como *convertido, sin verificar en ficha*.
+- **⚠️ CORRECCIÓN Tax (lección ronda 10): el Tax NO sigue una regla por origen.**
+  Verificar checkout y publicar el rango ficha → total verificado, nunca asumir un
+  porcentaje. OJO ronda 13 y 22: en el Faro y en el Wan'er SG II el Tax subió el
+  total POR ENCIMA de la ficha.
+- **⚠️ Item ID de AliExpress:** en NINGUNO de los extractos de agregador apareció el
+  item ID numérico (salvo el PicoGo AM61: 1005012627701656, vía ChartBuy — confirmar
+  en ficha). El verificador debe extraer el ID de la URL de la ficha al abrirla.
+  No se inventa ninguno.
+
+## TOP 8 para verificación en vivo (mezcla AliExpress + Mercado Libre)
+
+### Juegos — AE
+
+#### 1. GameSir G7 SE (mando alámbrico con licencia Xbox, Hall effect) — $41.57–50.93 USD ≈ $817–1,001 MXN *convertido* (AliExpress)
+- **Precio pista:** **$41.57 USD** (AliDealsGo, **17 nov 2026**, 11.11, 4.9★, 925 reseñas, 4,000+ pedidos, **GameSir Official Store**) · **$50.93 USD** (DipScout, **precio verificado 1 dic 2026 18:17 UTC**, **GameSir Official Store, 2,953 vendidos**; GameSir Online Store $41.05).
+- **Fuente:** DipScout https://dipscout.com/product/gamesir-g7-se-xbox-gaming-controller-wired-gamepad-for-xbox-series-x-xbox-series-s-xbox-on-i3256805522136838 · AliDealsGo https://alidealsgo.com/en/guides/game-controllers
+- **Por qué podría pasar:** **el más fuerte de la ronda.** Mando con licencia Xbox (Series X|S, One, PC) con joysticks Y gatillos Hall effect, jack 3.5 mm, a precio de mando genérico — el G7 Pro alámbrico (C4, $684–768) es su hermano mayor con TMR; este es el cableado puro. Tienda oficial confirmada por DOS trackers independientes. Par con el Cyclone 2 cargado ($794.03, inalámbrico): alámbrico barato + inalámbrico.
+- **Verificación pendiente:** GameSir Official Store + variante exacta (**G7 SE**, no G7 base ni G7 Pro ni G7HE) + reseñas/volumen + envío + Tax en checkout. OJO: DipScout dice que $50.93 es precio habitual, no oferta — el ángulo es el precio absoluto, no el descuento; si la ficha está a $41.57 (Online Store), mejor aún.
+
+#### 2. TRIMUI Brick (consola retro vertical, 3.2" IPS 1024×768, Linux) — $46.10–66 USD ≈ $906–1,298 MXN *convertido* (AliExpress)
+- **Precio pista:** **$46.10 USD** (Slickdeals, **5 nov 2026**, cupón JJY08S, **TRIMUI (Brand+) Store**, envío gratis) · **$66 USD** (gamersextra, 11.11, código GBD1152, de $85.99) · **mínimo $54.09 al 1 dic 2026** (retroshelf; habitual $70.99).
+- **Fuente:** Slickdeals https://slickdeals.net/f/20260350-trimui-brick-3-2-inch-ips-1024x768-screen-1gb-lpddr3-linux-handheld-gaming-console-64g-w-12k-games-black-46-free-s-h-46-1 · gamersextra https://gamersextra.com/news/aliexpress-11-11-sale-cuts-prices-on-retro-handhelds-from-anbernic-retroid-ayn-and-more/ · retroshelf https://www.retroshelf.org/devices/compare/trimui-brick-hammer-pro-u/trimui-brick
+- **Por qué podría pasar:** **abre la marca TRIMUI en el sitio** (ninguna TrimUI cargada). Vertical con pantalla IPS 3.2" 1024×768, Linux (TrimUI UI / custom firmware), hasta Dreamcast, 159 g, panel trasero de metal, LED: la alternativa vertical al RG35XX PRO cargado ($983–1,140) y al Miyoo Mini Plus cargado (pendiente de stock). Distinto del **Brick Pro** ($71 con código, pantalla 3.95", A133 Plus) y del **Brick Hammer** ($83.39–99.99, aluminio CNC) — no confundir en verificación.
+- **Verificación pendiente:** TRIMUI (Brand+) Store + variante exacta (**Brick estándar**, no Pro ni Hammer; 64G) + reseñas/volumen + envío a México (el $46.10 es de almacén EEUU — verificar que envíe a México o cuál es el precio desde China) + Tax en checkout.
+
+#### 3. Anbernic RG CubeXX (consola retro, H700, pantalla cuadrada 3.95" 720×720, Linux) — $60.51–74.48 USD ≈ $1,190–1,465 MXN *convertido* (AliExpress)
+- **Precio pista:** **$60.51–62.27 USD** (fichas AE, crawl ~6 días, 108–114 vendidos, 5★) · **$74.48 USD** (onefindme, precios verificados **12 nov 2026**, 4.9★, 698 pedidos) · **$58.02 USD con código** (retroshelf; habitual $66.02, mínimo $62.08 **al 1 dic 2026**).
+- **Fuente:** onefindme https://onefindme.com/blog/best-retro-handhelds-aliexpress · retroshelf https://www.retroshelf.org/devices/compare/anbernic-rg-cube-xx/powkiddy-x35h · Slickdeals https://slickdeals.net/f/20292723-anbernic-rg-cubexx-retro-handheld-game-console-3-95-ips-720-720-screen-linux-64bit-3800mah-supports-5g-wifi-streaming-hd-tv-out?src=frontpage
+- **Por qué podría pasar:** pantalla cuadrada 720×720 (ideal Game Boy y arcade), H700, 1 GB, Linux, 3800 mAh, WiFi 5G/BT/HDMI: el formato cuadrado que ningún cargado cubre (el PRO es vertical 3.5", el SP es plegable, el DS es doble pantalla). Distinto del **RG Cube** original (otro modelo, ~$150) y del **RG40XX H / RG35XX H** (el listado combinado "CubeXX & RG40XX H & RG35XX H" a $59.20, 833 vendidos, es de trader — NO es la ficha oficial). El Slickdeals $49.39 (11 nov, Anbernic US Local Store, almacén EEUU) es outlier con envío EEUU.
+- **Verificación pendiente:** Anbernic Official Store (NO el listado combinado trader) + variante exacta (**CubeXX**, 64G) + reseñas/volumen + envío a México + Tax en checkout.
+
+#### 4. Baseus PicoGo 45W 10000mAh con carga magnética inalámbrica 5W (Qi2.2, AM61) — $39.28 USD ≈ $773 MXN *convertido* (AliExpress)
+- **Precio pista:** **$39.28 USD** (ChartBuy, datos actualizados **23 nov 2026**, lista $49.99, promedio 90 días $38.13, mínimo 90 días $37.36, **BASEUS Official Store 96.1%**).
+- **Fuente:** ChartBuy https://www.chartbuy.com/products/baseus-45w-10000mah-power-bank-with-5w-magnetic-wireless-cha-1005012627701656-12000058937050184 · notebookcheck https://www.notebookcheck.net/Baseus-debuts-new-10-000-mAh-power-bank-with-built-in-cable-and-45W-fast-charging.896004.0.html
+- **Por qué podría pasar:** 45W por cable + **carga magnética inalámbrica Qi2.2 25W para iPhone + carga para Apple Watch y AirPods** en una sola power bank de 10000 mAh: la PicoGo que carga el teléfono sin cable y el reloj a la vez. Distinta de la **Baseus Mini Powerbank 45W 10000mAh (TOP 8 ronda 24, $365 MXN)** — aquella es solo cable; esta añade el módulo magnético/inalámbrico (otro SKU: AM61). Precio en el mínimo de 90 días.
+- **Verificación pendiente:** BASEUS Official Store + variante exacta (**PicoGo magnética AM61 con carga inalámbrica 5W**, item 1005012627701656 según ChartBuy — no la AR11 de cable retráctil ni la Mini 45W de la ronda 24) + reseñas/volumen + envío + Tax en checkout.
+
+### Juegos — AE
+
+#### 5. GameSir Tarantula Pro / T3 Pro (mando inalámbrico TMR, Switch 2/PC/Android/iOS) — $48.57–53.73 USD ≈ $955–1,057 MXN *convertido* (AliExpress)
+- **Precio pista:** **$48.57 USD** (ficha AE, crawl 7 días, de $142.55, −65%, 4.8★, **3,000+ vendidos**) · **$53.73 USD** (ChartBuy, datos actualizados **18 nov 2026**, mínimo 90 días $53.73, promedio 90 días $53.86).
+- **Fuente:** ChartBuy https://www.chartbuy.com/products/gamesir-tarantula-pro-t3-pro-wireless-gaming-controller-with-1005010498479391-12000056444184452
+- **Por qué podría pasar:** sticks Mag-Res TMR + Hall, RGB, NFC, giroscopio 6 ejes, BT/2.4G/cable, compatible con Switch 2 (el mando nuevo de GameSir para la consola nueva): el escalón TMR por encima del Cyclone 2 cargado y por debajo del G7 Pro. Precio en el mínimo de 90 días según ChartBuy.
+- **Verificación pendiente:** **la tienda es el punto decisivo** — ChartBuy ubica su ficha en LevelMaxx Store (97.3%, trader); la ficha AE de $48.57 no nombra tienda en el extracto. Verificar que exista la ficha en **GameSir Official Store** (GameSir es Brand+ en AE); si solo hay traders, NO pasa. Variante exacta (**Tarantula Pro / T3 Pro**, no el alámbrico) + reseñas/volumen + envío + Tax en checkout.
+
+#### 6. Tribit StormBox Micro 3 (bocina portátil de bolsillo, 13W, IP68, 24 h) — $66.69 USD ≈ $1,311 MXN *convertido* (AliExpress)
+- **Precio pista:** **$66.69 USD** (AliDealsGo, ranking verificado **18 nov 2026**, último día del 11.11, 4.9★, **1,000+ pedidos**, **TRIBIT Experience Store**).
+- **Fuente:** AliDealsGo https://alidealsgo.com/en/guides/portable-bluetooth-speakers · speakerranking https://www.speakerranking.com/brands/tribit/
+- **Por qué podría pasar:** **abre la marca Tribit en el sitio** (ninguna Tribit cargada). 13W, 24 h, IP68, correa para bici/mochila: la bocina de bolsillo con mejor relación tamaño/sonido del ranking (RTINGS/TechRadar/What Hi-Fi la respaldan; "Best for bags and bikes"). Por encima de la JBL Grip ($893–949, rechazada en ronda 5 por oficial $1,999) y por debajo de la Flip 7 cargada ($1,557). OJO: en el mismo ranking el **Micro 2 está a $72.59** (500+ pedidos) — el Micro 3 es más barato Y más nuevo; no confundir.
+- **Verificación pendiente:** TRIBIT Experience Store (confirmar que es la tienda oficial de Tribit en AE) + que sea el **Micro 3** (no Micro 2) + reseñas/volumen + envío + Tax en checkout. OJO: speakerranking marca AE $35.39 para el Micro 2 (25 nov 2026), en conflicto con los $72.59 de AliDealsGo — no usar ese $35.39; la discrepancia sugiere listados distintos.
+
+### Handhelds — AE
+
+#### 7. Miyoo Mini V4 (consola retro de bolsillo, 2.8" IPS 640×480, Linux) — $37–45.25 USD ≈ $727–890 MXN *convertido* (AliExpress)
+- **Precio pista:** **$37 USD** (tynology, guía 11.11) · **$45.25 USD** (buttondown RGC #3) · **$40–50 USD** (pocketretrogaming; androidayuda: €40–50, **tienda oficial Miyoo**).
+- **Fuente:** tynology https://tynology.com/double112025/ · buttondown https://buttondown.com/retrogamecorps/archive/RGC-003/ · pocketretrogaming https://pocketretrogaming.com/en/anbernic/miyoo-mini-v4/
+- **Por qué podría pasar:** la mini retro de referencia (2.8", la más portable del catálogo potencial), Linux abierto (OnionOS), WiFi, hasta PS1: el hermano pequeño del Miyoo Mini Plus cargado (3.5", pendiente de stock en tienda oficial). Distinto del **Mini Plus** (otro tamaño, otro SKU) y del **Mini V2/V3** (versiones anteriores).
+- **Verificación pendiente:** MIYOO Official Store + **stock** (el Mini Plus no tenía stock en la oficial el 1 dic — verificar que el V4 sí lo tenga) + variante exacta (**V4**, 64G) + reseñas/volumen + envío + Tax en checkout. **⚠️ El candidato más débil del TOP 8: las pistas son de ene–abr 2026, sin observación reciente — verificar vigencia; si el precio subió de $50, bajar a segunda línea.**
+
+### Celulares — ML
+
+#### 8. Motorola Edge 70 (base, 12 GB RAM / 512 GB, gris) — $5,799 MXN (Mercado Libre)
+- **Precio pista:** **$5,799 MXN** (de $8,499, −32%), 12 MSI, envío Full.
+- **Fuente:** Debate, **15 nov 2026** (Buen Fin). https://www.debate.com.mx/tecnologia/4-celulares-motorola-con-descuento-de-buen-fin-y-hasta-15-msi-en-mercado-libre-g-y-edge-20261115-0068.html
+- **Por qué podría pasar:** gama media con 12 GB RAM y 512 GB por menos de $5,800; la categoría celulares ya está abierta en el sitio (S26 FE/Ultra y realme 15 cargados). Distinto del **Edge 70 Fusion** (D26 ronda 4, $6,882, + Moto Buds) y del **Edge 70 Pro** (gama superior, 4 cámaras 50 MP) — este es el Edge 70 base.
+- **Verificación pendiente (sesión ML de Cassiel):** vendedor oficial Motorola + MLA exacto + envío Full + confirmar que es el **Edge 70 base** (no Fusion ni Pro) + vigencia (precio de Buen Fin, hace 17 días — puede estar muerto).
+
+## Segunda línea (6)
+
+| # | Producto | Pista | Tienda | Fuente + fecha | Nota |
+|---|----------|-------|--------|----------------|------|
+| S1 | Baseus Bowie M2s (TWS ANC 48dB, audio espacial, 30 h) | **€22.92 ≈ $474 MXN** *convertido* (USD $25.67) | AliExpress | unite4buy, actualizado hace 5 días https://unite4buy.com/Baseus-Bowie-M2s-buy/ | **⚠️ Pista en EUR (tracker): alto riesgo, NO va al TOP 8 por regla.** BASEUS Co.,Ltd. Store. Distinto del M2s Pro (China ~€43, sin lanzamiento global claro) y del M2s Ultra (€59.99). Si el vivo MX confirma ~$25 USD en la oficial, es candidato principal |
+| S2 | Tribit StormBox 2 (bocina portátil, 34W, 24 h, IPX7) | **$58.12 USD ≈ $1,143 MXN** *convertido* | AliExpress | AliDealsGo, ranking verificado **18 nov 2026** https://alidealsgo.com/en/guides/portable-bluetooth-speakers | "Best overall" del ranking (4.9★, 488 pedidos, TRIBIT Experience Store). La bocina grande de Tribit; el Micro 3 (TOP 8 #6) es la de bolsillo. Solo una Tribit por ronda |
+| S3 | Baseus PicoGo AR11 10K 45W (cable retráctil) | **$37.99 USD ≈ $747 MXN** *convertido* (con cupón BF32; lista $79.99) | AliExpress | notebookcheck, hace ~28 días https://www.notebookcheck.net/Compact-Baseus-power-bank-launches-globally-with-long-retractable-cable-and-45W-fast-charging.1442028.0.html | Cable retráctil 2.3 ft + USB-C + USB-A, 45W. **⚠️ Posible solape con la Baseus Mini 45W 10000mAh (TOP 8 ronda 24, $365 MXN)** — verificar en vivo que la AR11 sea otro SKU; si es el mismo listado, no es nueva |
+| S4 | Motorola Moto G67 (4 GB RAM / 256 GB, verde) | **$4,399 MXN** (de $6,999, −37%), envío Full, 15 MSI | Mercado Libre | Debate, **15 nov 2026** (Buen Fin) https://www.debate.com.mx/tecnologia/4-celulares-motorola-con-descuento-de-buen-fin-y-hasta-15-msi-en-mercado-libre-g-y-edge-20261115-0068.html | El Motorola barato con 256 GB; por debajo del Edge 70 (TOP 8 #8). Verificar vendedor oficial Motorola + vigencia (Buen Fin) |
+| S5 | Motorola Edge 60 Neo (12 GB RAM / 256 GB, Grisaille) | **$4,399 MXN** (de $6,999, −37%), envío Full, 15 MSI | Mercado Libre | Debate, **15 nov 2026** (Buen Fin) https://www.debate.com.mx/tecnologia/4-celulares-motorola-con-descuento-de-buen-fin-y-hasta-15-msi-en-mercado-libre-g-y-edge-20261115-0068.html | Mismo precio que el G67 con 12 GB RAM (vs 4 GB): mejor compra si ambos siguen vivos. Distinto del Edge 70/70 Fusion/70 Pro. Verificar vendedor oficial + vigencia |
+| S6 | KZ AS10 Pro (IEM 5BA, cuerpo de metal) | **$23.19 USD ≈ $456 MXN** *convertido* (de $65.38, −64%), 4.9★ | AliExpress | Ficha AE, crawl ~7 días | 5BA puro (sin dinámico), escalón por encima del ZS12 Pro X (TOP 8 ronda 24, 1DD+5BA). **OJO: solo 92 vendidos y tienda sin identificar en el extracto** — verificar que sea tienda KZ; si es trader, descartar (patrón Castor Pro) |
+
+## Revisados y se mantienen fuera (sin cambio de conteo, salvo los 21 nuevos descartes)
+
+| Producto | Pista | Razón |
+|----------|-------|-------|
+| Anker Soundcore P40i (TWS ANC, 60 h, estuche con soporte) | ~$35–60 USD (aipick $35, 2 dic 2026; AE ¥9,281 vía SONICEDGE Store; soundcore.com EU €72.99) | **NUEVO DESCARTE (+1):** en AE solo aparece en tienda trader SONICEDGE (mister-gadget, 2 dic 2026); soundcore.com solo trae precio EUR; bestatbest lo marca $79 en tienda de marca y sin stock. Sin pista AE en tienda oficial. Descartados 267 → **268** |
+| SoundPEATS GoFree2 / GoFree2+ (open-ear deportivo, LDAC) | $21.50–24 USD B2B (accio, MOQ 100); $18 en soundpeats.com | **NUEVO DESCARTE (+1):** solo precios B2B/mayoreo; sin pista retail AE fechada con tienda. Descartados 268 → **269** |
+| SoundPEATS Engine4 (TWS doble driver, LDAC, Hi-Res) | $22–26 USD B2B (accio, MOQ 100); guía techodom $50–75 (may 2025) | **NUEVO DESCARTE (+1):** solo B2B + guía vieja; sin pista retail AE fechada. Descartados 269 → **270** |
+| SoundPEATS Air4 Lite (TWS semi-in-ear, LDAC, 30 h) | $18–19 USD B2B (accio, MOQ 100) | **NUEVO DESCARTE (+1):** solo B2B; sin pista retail AE. El Air4 Pro sigue en segunda línea T7 (ronda 6). Descartados 270 → **271** |
+| 8BitDo Ultimate Mobile Gaming Controller (mando móvil, Hall) | $28.50–29.50 USD B2B (accio, MOQ 10); "under €40" (entertainmentinspain, 237 días) | **NUEVO DESCARTE (+1):** solo B2B + EUR viejo; sin pista retail AE fechada en USD/MXN. Descartados 271 → **272** |
+| KZ ZSN Pro 2 (IEM 1BA+1DD, metal) | $12.58 USD (ChartBuy, 22 nov 2026); $8.59 (hifiguides, 8 días) | **NUEVO DESCARTE (+1):** el tracker lo ubica en Stone's Store (trader, 98.0%) — sin evidencia de ficha en KZ Flagship Store (patrón Castor Pro, ronda 21). El ZSN Pro X ya está cargado. Descartados 272 → **273** |
+| Retroid Pocket 4 Pro (handheld Android, Dimensity 1100, 4.7" IPS) | $131.43 USD con código (retroshelf, 30 nov 2026); lista $199 | **NUEVO DESCARTE (+1):** sin evidencia de tienda oficial Retroid en AE (solo traders: Shenzhen Maitre y otros); ticket alto. Descartados 273 → **274** |
+| TP-Link Tapo C410 / C410 KIT (cámara solar 2K, batería) | €54.99–62.95 (Euronics/Redmond, Black Friday); £44.99 (Boots) | **NUEVO DESCARTE (+1):** solo EUR/GBP; sin pista AE ni ML. La C402 KIT solar ya es S10 (ronda 3). Descartados 274 → **275** |
+| JBL Tune 520BT (diadema BT 5.3) | $729–899 MXN (Coppel/itic) | **NUEVO DESCARTE (+1):** sin pista ML ni AE — solo tiendas no permitidas. Descartados 275 → **276** |
+| JBL Wave Buds 2 (TWS ANC, 40 h) | €45.90–46.98 (FindTheDeal); $849–1,049 MXN "Discontinued" (cyberpuerta) | **NUEVO DESCARTE (+1):** solo EUR + tienda no permitida con stock descontinuado; sin pista ML. Descartados 276 → **277** |
+| Samsung Galaxy Buds2 Pro (TWS ANC, 360 Audio, IPX7) | $1,000–2,999 MXN (ocompra, sin fecha/tienda); Sanborns $4,179–5,946 | **NUEVO DESCARTE (+1):** sin pista ML fechada con tienda oficial; modelo 2022 con precios dispersos; Coppel solo lo tiene reacondicionado ($2,999). Los Buds4/4 Pro ya son C12/C13 (ronda 3). Descartados 277 → **278** |
+| Amazfit GTR 4 (smartwatch AMOLED, GPS, 14 días) | $3,999–5,499 MXN (mytips, 109 días); $4,299 (Debate, abr 2025, distribuidor autorizado) | **NUEVO DESCARTE (+1):** sin pista ML fresca fechada; "distribuidor autorizado" no es tienda oficial; Coppel $3,899 no permitida. Descartados 278 → **279** |
+| JBL Tune Buds 2 (TWS ANC, 48 h, IP54) | $1,609 MXN (Debate, **18 jul 2025**, tienda oficial JBL ML) | **NUEVO DESCARTE (+1):** pista ML de hace 17 meses, sin observación reciente. Coppel $1,199–1,619 y Liverpool $2,069 no son tiendas permitidas. Descartados 279 → **280** |
+| JBL Vibe Buds 2 (TWS ANC, Smart Ambient) | $729 MXN (Coppel); $1,169.10 MXN (Liverpool) | **NUEVO DESCARTE (+1):** sin pista ML ni AE — solo tiendas no permitidas. El Vibe Beam 2 ya falló verificación en el lote 7 de ML. Descartados 280 → **281** |
+| Roborock Q5 Pro (robot aspirador+mopa, LiDAR, 5500 Pa) | $3,999–4,999 MXN (Amazon MX, Debate 2025); $5,987 MXN (Coppel, venta internacional) | **NUEVO DESCARTE (+1):** solo Amazon MX (aparcado) + Coppel; sin pista ML. El Q7 L5 ya está cargado ($4,499). Descartados 281 → **282** |
+| EZVIZ C6N (cámara interior 360°, 1080p) | $581–699 MXN (rallynomics, 16 días, sin tienda) | **NUEVO DESCARTE (+1):** rango sin tienda ni variante exacta; la C6N existe en 2MP/4MP/5MP/8MP (4K) — confusión de modelo. Sin pista ML con tienda oficial. Descartados 282 → **283** |
+| Dymatize ISO100 5 lb (proteína aislada hidrolizada) | $1,999 MXN (The Supplement Store); $2,799 MXN (Rappi/GNC); $2,299–5,283 MXN (Liverpool) | **NUEVO DESCARTE (+1):** sin pista ML — solo tiendas no permitidas; la pista ML de catalogosofertas es de 2024. La ON Gold Standard 5 lb ya está cargada. Descartados 283 → **284** |
+| Soundcore R50i NC (TWS ANC, 30 h) | $24.10–25.40 USD B2B (accio, Zhengzhou Damulin) | **NUEVO DESCARTE (+1):** solo B2B/trader; sin pista retail AE en tienda oficial. El P30i/P31i ya están cargados. Descartados 284 → **285** |
+| CMF Watch Pro 2 (smartwatch AMOLED 1.32", GPS, llamadas BT) | $41–79.50 USD B2B (accio, MOQ 10–30) | **NUEVO DESCARTE (+1):** solo B2B; mismo patrón que el CMF Watch 3 Pro rechazado en ronda 21 (ninguna tienda Nothing lo lista). Descartados 285 → **286** |
+| Soundcore Motion 100 (bocina portátil 20W, LDAC, IPX7) | ~$47–50 USD (speakerranking, 25 nov 2026) | **NUEVO DESCARTE (+1):** **descontinuado** (speakerranking). La Boom Go 3i ya está cargada. Descartados 286 → **287** |
+| Xiaomi Redmi Buds 6 Lite (TWS ANC, 38 h) | $20 USD (mychooz, 31 días) | **NUEVO DESCARTE (+1):** peor valor que el Buds 6 Play ya cargado ($279 MXN) y que el KZ Carol ($18, según mychooz); el Buds 6 estándar ya es candidato ML (ronda 21). Descartados 287 → **288** |
+| KZ ZS10 Pro 2 (IEM 5BA+1DD, switches) | $15.33–18.83 USD (fichas AE, 2,000–5,000 vendidos) | Ya descartado (solo mayoreo/Amazon): ahora hay fichas AE pero **sin tienda identificada** y el ZS12 Pro X (mismo híbrido 1DD+5BA) ya está en verificación (ronda 24) — no se duplica la familia. Sin cambio de conteo |
+| EarFun Air Pro 4 / 4+ (TWS ANC, LDAC) | ~$65–75 USD ref. (Root-Nation) | Ya descartado: sin pista AE con fecha, solo referencias globales. Sin pista nueva. Sin cambio de conteo |
+| Baseus Bowie MA10 (TWS ANC) | $15–20 USD (11.11, astools.app) | Ya descartado en ronda 6: solo precios de Guatemala/Costa Rica/Europa, sin pista AE en MXN. La mención del 11.11 no trae ficha ni tienda. Sin cambio de conteo |
+| Soundcore Space A40 (TWS ANC) | Sanborns $1,499; Coppel $1,889; Amazon US $59.99 | Ya descartado: sin fuente ML/AE con precio MXN. Sin cambio de conteo |
+| Anker Soundcore Liberty 5 (TWS ANC, LDAC) | $2,999 MXN (lista Cyber Monday ML, 2 dic 2026) | Ya es **S8 (segunda línea)**: solo si el P31i cae — el P31i ya está cargado ($599.01). No es nuevo. Sin cambio de conteo |
+| OnePlus Nord Buds 4 Pro (TWS) | €32.64 ≈ $676 MXN (FRIKIdelTO, 2 dic 2026) | Ya es **S2 (ronda 8, segunda línea)**. Precio EUR ES. Sin cambio de conteo |
+| SoundPEATS Air4 Pro (TWS ANC, aptX Lossless) | $42.87 USD (ChapatuPromo, 18 mar 2026) | Sigue **T7 (ronda 6, segunda línea)**: precio de marzo 2026 (8.5 meses), sin pista nueva. Sin cambio de conteo |
+
+## Dudas (no se pudo verificar por fuente; no van a candidatos)
+
+| Producto | Pista | Duda |
+|----------|-------|------|
+| Huawei Watch Fit 3 (smartwatch AMOLED, 10 días) | $779.40 MXN (take.app, listado ML, sin fecha) https://take.app/mercadolibre/p/cm47tua2o0018tadi1to6j2p7 | Precio sospechosamente bajo vs Telcel $1,299 (de $2,499, tienda no permitida); sin vendedor ni fecha en la fuente. El Fit 4 y el Fit 5 ya están cargados. Verificar en la sesión ML si la ficha es de la tienda oficial Huawei; si no, descartar |
+| Anbernic RG DS Plus (doble pantalla 4.3", RK3568) | $86.85–95.24 USD (fichas AE, 183–186 vendidos) | Aparece en los resultados del CubeXX; es OTRO modelo que el RG DS (TOP 8 ronda 24, $94.99, 4"): pantalla 4.3" y "Plus". Sin pista fechada de agregador — buscar pista antes de considerar |
+
+## Reservas ronda 26 (sin verificar — se mantienen para la ronda 26)
+
+| Producto | Pista | Origen |
+|---|---|---|
+| Baseus Bowie M2s (TWS ANC 48dB) | €22.92 ≈ $474 MXN | S1 ronda 25 (AE) — pista en EUR; promover solo si el vivo MX confirma ~$25 USD en la oficial |
+| Tribit StormBox 2 (bocina 34W, 24 h, IPX7) | $58.12 USD ≈ $1,143 MXN | S2 ronda 25 (AE) — solo una Tribit por ronda; entra si el Micro 3 cae o se agota |
+| Baseus PicoGo AR11 10K 45W (cable retráctil) | $37.99 USD ≈ $747 MXN | S3 ronda 25 (AE) — verificar que sea otro SKU que la Mini 45W (ronda 24) |
+| Motorola Moto G67 (4/256 GB) | $4,399 MXN | S4 ronda 25 (ML) — verificar vendedor oficial + vigencia (Buen Fin) |
+| Motorola Edge 60 Neo (12/256 GB) | $4,399 MXN | S5 ronda 25 (ML) — verificar vendedor oficial + vigencia (Buen Fin) |
+| KZ AS10 Pro (IEM 5BA) | $23.19 USD ≈ $456 MXN | S6 ronda 25 (AE) — verificar tienda KZ; volumen bajo (92 vendidos) |
+
+**El pool sigue vivo pero delgado:** tras la ronda 25 quedan las 8 líneas en
+verificación + 10 reservas de la ronda 25 + estas 6 en segunda línea. Si el TOP 8
+se verifica y se carga, la ronda 26 necesitará scouting nuevo otra vez.
+
+## Qué falta verificar en vivo — Ronda 25 (para Manolo, antes de cargar)
+
+1. **Todos los candidatos:** precio actual en la ficha viva. **AliExpress Cyber Monday
+   termina 3 dic 19:59 CT** (códigos MXBF mueren entonces); los 7 AE de esta ronda
+   dependen de él — **verificar los AE HOY (2 dic) o mañana temprano**. El Cyber
+   Monday de ML fue el 30 nov y las pistas ML (Edge 70, G67, Edge 60 Neo: Buen Fin,
+   15 nov) pueden estar ya muertas. **Los 3 ML se verifican en la sesión de Cassiel
+   en la Mac C** (bloqueo rondas 11–24 RESUELTO el 2 dic) — ML sin verificar a día
+   de hoy: **8** (Bose Flex II + 4 dudas bloqueadas + 3 nuevos).
+2. **Vendedor oficial:** confirmar en la ficha que el vendedor es la tienda oficial
+   de la marca (AE: GameSir Official Store; TRIMUI Brand+ Store; Anbernic Official
+   Store; BASEUS Official Store; TRIBIT Experience Store; MIYOO Official Store. ML:
+   Motorola Official Store). **Los puntos decisivos de esta ronda son el Tarantula
+   Pro** (¿la ficha es de la tienda oficial GameSir o solo de LevelMaxx Store?) **y
+   el RG CubeXX** (¿la ficha es del Anbernic Official Store o del listado combinado
+   trader?) **y el Micro 3** (¿TRIBIT Experience Store es la tienda oficial?) **y el
+   Mini V4** (¿hay stock en la tienda oficial MIYOO?) **y el PicoGo AM61** (¿es otro
+   SKU que la Mini 45W de la ronda 24?).
+3. **Tax en checkout (CORRECCIÓN ronda 10):** el Tax NO sigue una regla por origen —
+   verificar el total de checkout de cada AE y publicar el rango ficha → checkout
+   verificado, sin asumir porcentaje por país de envío. OJO: en el Faro (ronda 13)
+   y en el Wan'er SG II (ronda 22) el Tax subió el total POR ENCIMA de la ficha.
+4. **Item ID (solo AE):** extraer el ID numérico de la URL de cada ficha AE al
+   abrirla (el PicoGo AM61 trae 1005012627701656 vía ChartBuy — confirmar en ficha).
+   No se inventa ninguno.
+5. **Variantes por producto (regla 1.2c):** G7 SE vs G7 base vs G7 Pro vs G7HE;
+   Brick vs Brick Pro vs Brick Hammer; CubeXX vs RG Cube vs RG40XX H / RG35XX H
+   (listado combinado) vs RG35XX PRO cargado vs RG35XXSP/DS (TOP 8 ronda 24);
+   PicoGo AM61 magnética vs PicoGo AR11 retráctil vs Baseus Mini 45W (ronda 24);
+   Tarantula Pro/T3 Pro vs Tarantula alámbrico vs Cyclone 2 cargado; Micro 3 vs
+   Micro 2 ($72.59, más caro) vs StormBox 2 (S2); Mini V4 vs Mini Plus cargado
+   (pendiente de stock) vs Mini V2/V3; Edge 70 base vs Edge 70 Fusion (D26) vs
+   Edge 70 Pro vs Edge 60 Neo (S5) vs Moto G67 (S4).
+6. **Envío:** gratis o, si es pagado, que no sea excesivo y que el total final siga
+   siendo bueno (ojo AE: el Brick $46.10 y el CubeXX $49.39 son de almacén EEUU —
+   verificar envío a México; ojo ML: confirmar envío Full en los 3).
+7. **Link de referido:** generar desde linkbuilder (ML) o SiteStripe (AliExpress) y
+   verificar que abre la publicación correcta. **OJO: si SiteStripe dice no elegible,
+   NO se carga aunque la ficha pase (patrón Air5 Pro, ronda 20).**
+8. **Ojo con los precios viejos:** Mini V4 (ene–abr 2026); Edge 70 / G67 / Edge 60
+   Neo (15 nov 2026, Buen Fin); Brick Slickdeals (5 nov); CubeXX onefindme
+   (12 nov); G7 SE AliDealsGo (17 nov — la de DipScout es del 1 dic); Micro 3 /
+   StormBox 2 (18 nov); PicoGo AM61 (23 nov); Tarantula Pro ChartBuy (18 nov).
+   Y ojo con las discrepancias: G7 SE $41.57 (AliDealsGo/GameSir Online Store) vs
+   $50.93 (DipScout/Official Store); Brick $46.10 (Slickdeals, almacén EEUU) vs $66
+   (gamersextra) vs $54.09 mínimo (retroshelf); CubeXX $58.02–74.48 (retroshelf /
+   onefindme) vs $49.39 (Slickdeals, almacén EEUU); PicoGo $39.28 (ChartBuy) vs
+   $46.84 (chollazoexpress, comunidad ES); Tarantula $48.57 (ficha AE) vs $53.73
+   (ChartBuy/LevelMaxx); Micro 2 $35.39 (speakerranking) vs $72.59 (AliDealsGo) —
+   no usar el $35.39.
+9. **Decisiones que solo Cassiel puede tomar:** (a) ¿se abre la categoría **robot
+   aspirador**? Quedan en espera: X20 Pro (bloqueado por sesión ML), X20 Max, N20e,
+   E20s Pro (TOP 8 ronda 13, ML bloqueado) + D9 Max, Q7 L5, D10 Plus, S40 (TOP 8
+   ronda 14) + D15 Plus (TOP 8 ronda 15) + D15 en reservas; (b) ¿se abren los
+   **celulares**? Edge 70 Fusion y S26 Ultra en TOP 8 ronda 15 (ML bloqueado);
+   realme 15 y Reno16 F en TOP 8 ronda 16; (c) ¿se abre la categoría
+   **localizadores**? UGREEN Smart Tag ($160, AE) en reservas; (d) ¿entra la **TV
+   premium**? (S19 ronda 9 LG StanbyME 2 $33,999; Aiwa QLED 65" $7,861 C5 ronda 8;
+   LG Nano 55" $5,990 S12 ronda 3); (e) ¿entran las **consolas de sobremesa**? PS5
+   en TOP 8 ronda 11 (bloqueada por sesión ML); (f) ¿se vigila el **Calendario de
+   Adviento ML** a diario en diciembre para pistas nuevas?; (g) **Ojo 12 dic: AE
+   12.12 + ML 12/12** — los precios pueden bajar ese día; (h) **Skullcandy Smokin'
+   Buds 360 Xt sigue HELD** (rondas 7–8: $310, 1 mención "piratas" sin verificar +
+   precio volátil) — recordatorio, no es candidato de esta ronda; (i) **OnePlus
+   Watch 2 sigue EN HOLD** (TechPulse MX Store, no oficial) — decisión pendiente de
+   Cassiel; (j) **el pool sigue vivo pero delgado** — quedan 8 en verificación + 10
+   reservas + 6 en segunda línea, así que la ronda 26 probablemente necesitará
+   scouting nuevo otra vez.
+10. **Total acumulado:** 432 (rondas 1–24) + 14 nuevos (ronda 25: 8 en TOP 8 + 6 en
+    segunda línea) = **446 candidatos scoutados**; descartados acumulados: 267 + 21
+    nuevos = **288**. ML sin verificar: **8** (Bose Flex II + 4 dudas bloqueadas +
+    3 nuevos: Edge 70, G67, Edge 60 Neo).
+
+> **⚠️ Estado de verificación ronda 25 (coordinador, 2 dic ~11:45):** la verificación
+> en vivo NO se pudo hacer con subagentes — los subagentes genéricos no tienen acceso
+> al navegador en vivo (`browser.browse`), y AliExpress/ML bloquean el fetch desde la
+> VM. Quedan sin verificar: los 6 AE de reservas/segunda línea (A20i, Capsule3 Pro
+> Plus, KZ Castor base, Nexode 130W, Vention 100W, X5 Lite) + los 3 ML (Bip 6, Nest
+> Hub 2, Bose Flex II) + el TOP 8 nuevo de esta sección. Re-delegar a un agente con
+> navegador: AE en nube Env 1 (sesión Jesus Cassiel), ML en Mac C (sesión iniciada).
+> Indicios dejados por los verificadores: A20i sin ficha AE localizada (probable FAIL);
+> Castor base item ID candidato 1005006967520248 (sin confirmar); Vention FKCH0 en
+> tienda oficial (97.6%, 5,735 pedidos); X5 Lite $26.59 en GameSir Global Store
+> (2 dic, al alza); Bip 6 pista $1,619 corroborada en JoDi (indicio MLA100005472319
+> sin confirmar); Bose Flex II pista $2,599 corroborada en Debate 9 nov; Nest Hub 2
+> pista $1,199 NO corroborada (histórico $1,610–1,939).
