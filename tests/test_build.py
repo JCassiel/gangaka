@@ -127,7 +127,7 @@ def test_featured_order_y_veredicto():
     # Todos en ratio 1.0: desempata la fecha de verificación más reciente,
     # luego el nombre. Desde la ronda 6 el primero es el 8BitDo Ultimate
     # 2C Bluetooth (verificado 2 dic; "8" < "A" < "B" < "H" < "M" < "N" <
-    # "Q" < "U" < "X" entre los 18 de esa fecha).
+    # "Q" < "U" < "X" entre los 24 de esa fecha).
     assert ordered[0]["id"] == "8bitdo-ultimate-2c-bluetooth"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
@@ -163,8 +163,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 57
-    assert len(verified) == 56
+    assert len(products) == 63
+    assert len(verified) == 62
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -233,6 +233,14 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 281.04
     assert by_id["magcubic-hy300-pro"]["price"]["amount"] == 669.9
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 418.09
+    # Reservas ronda 6 (3 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["aiwa-aws10bt"]["price"]["amount"] == 856.35
+    assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 561.9
+    assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 218.9
+    # Ronda 7 ML (3 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["huawei-watch-fit-4"]["price"]["amount"] == 1997.95
+    assert by_id["samsung-galaxy-buds-fe"]["price"]["amount"] == 1879
+    assert by_id["anker-soundcore-boom-go-3i"]["price"]["amount"] == 949
 
 
 def test_links_de_referido_verificados():
@@ -324,6 +332,16 @@ def test_links_de_referido_verificados():
     assert by_id["qcy-melobuds-pro"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mMymokL"
     assert by_id["ugreen-cargador-30w-gan"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mOsioIf"
     assert by_id["magcubic-hy300-pro"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mPXXIpd"
+    # Reservas ronda 6, verificación en vivo 2 dic 2026, noche (Aiwa del
+    # linkbuilder ML; MagFlow y KZ del banner SiteStripe).
+    assert by_id["aiwa-aws10bt"]["links"]["mercadolibre-mx"] == "https://meli.la/1xSUWwx"
+    assert by_id["ugreen-magflow-qi2-2-25w"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c2vF9fm5"
+    assert by_id["kz-zsn-pro-x"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3LNBbN3"
+    # Ronda 7 ML, verificación en vivo 2 dic 2026, noche (links del
+    # catálogo /p/ con tag cassielrom, verificados en vivo).
+    assert by_id["huawei-watch-fit-4"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM50749204?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["samsung-galaxy-buds-fe"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM29107883?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["anker-soundcore-boom-go-3i"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM73067939?matt_tool=20380413&matt_word=cassielrom"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -381,6 +399,12 @@ def test_links_de_referido_verificados():
                 ("qcy-melobuds-pro", "aliexpress"),
                 ("ugreen-cargador-30w-gan", "aliexpress"),
                 ("magcubic-hy300-pro", "aliexpress"),
+                ("aiwa-aws10bt", "mercadolibre-mx"),
+                ("ugreen-magflow-qi2-2-25w", "aliexpress"),
+                ("kz-zsn-pro-x", "aliexpress"),
+                ("huawei-watch-fit-4", "mercadolibre-mx"),
+                ("samsung-galaxy-buds-fe", "mercadolibre-mx"),
+                ("anker-soundcore-boom-go-3i", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -399,7 +423,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 56
+    assert len(history) == 62
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -476,34 +500,37 @@ def test_build_solo_publica_con_link(tmp_path):
     # TV Box, 8BitDo) + 5 ronda 4 (MH1, Ninja Pro, Magcubic, BN300,
     # cargador coche Baseus) + 5 ronda 5 (Space One, BN701LAA, EP10 Pro,
     # N55, S40) + 8 ronda 6/reservas (Redmi Watch 6, Band 10 Pro, Robot
-    # Vacuum E5, MOONDROP, 8BitDo BT, QCY, UGREEN 30W, HY300 Pro);
+    # Vacuum E5, MOONDROP, 8BitDo BT, QCY, UGREEN 30W, HY300 Pro) + 3
+    # fichas ronda 7 ML (Watch Fit 4, Buds FE, Boom Go 3i);
     # 16 posts publicados (12 + 4 de la ronda 3);
-    # 33 borradores (listicle fitness + 7 fitness + 7 tech, 2 dic 2026,
-    # + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6).
+    # 39 borradores (listicle fitness + 7 fitness + 7 tech, 2 dic 2026,
+    # + 5 ronda 4 + 5 ronda 5 + 4 ronda 6 + 3 reservas + 1 Redmi Watch 6
+    # + 3 reservas ronda 6 + 3 ronda 7 ML).
     # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
-    # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas.
-    assert summary["pages"] == 73
-    assert summary["products"] == 53
-    assert summary["verified"] == 53
+    # ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas
+    # + 3 fichas ronda 7 ML.
+    assert summary["pages"] == 79
+    assert summary["products"] == 59
+    assert summary["verified"] == 59
     assert summary["pending"] == 0
     assert summary["posts"] == 16
-    assert summary["drafts"] == 33
+    assert summary["drafts"] == 39
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 53
+    assert len(product_pages) == 59
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 73
+    assert sitemap.count("<url>") == 79
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "53 con precio verificado" in home
+    assert "59 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -522,12 +549,12 @@ def test_build_home_radar_del_dia(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
     # Destacado: 8BitDo Ultimate 2C Bluetooth — ratio 1.0 con la
-    # verificación más reciente (2 dic); desempata el nombre entre los 18
+    # verificación más reciente (2 dic); desempata el nombre entre los 24
     # de esa fecha.
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 53
+    assert home.count("sparkline sparkline--card") == 59
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---

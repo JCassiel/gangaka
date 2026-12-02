@@ -17,13 +17,13 @@ Documentos base: `docs/PLAN_PROYECCION.md` (fases y metas),
 
 ## 0. Estado de partida (1 dic 2026, verificado en los datos)
 
-- **57 productos** (41 tech + 16 fitness): 56 con precio verificado, 1 pendiente.
-- **53 productos publicados con link de referido verificado** (4 en datos
+- **63 productos** (47 tech + 16 fitness): 62 con precio verificado, 1 pendiente.
+- **59 productos publicados con link de referido verificado** (4 en datos
   sin publicar: Miyoo pendiente + 3 de Amazon sin link, aparcados).
-- **56 observaciones de precio** en `data/price_history.json`,
+- **62 observaciones de precio** en `data/price_history.json`,
   todas `verificacion-manual`, fechas 27 nov–2 dic 2026:
-  36 de Mercado Libre, 17 de AliExpress, 3 de Amazon MX.
-  56 productos tienen historial; **los 56 tienen exactamente 1
+  40 de Mercado Libre, 19 de AliExpress, 3 de Amazon MX.
+  62 productos tienen historial; **los 62 tienen exactamente 1
   observación**. No hay historial real todavía.
 - **Fitness:** 13 productos cargados 1 dic 2026, verificados en vivo
   en Mercado Libre (suplementos, equipo, wearables); el nicho tiene
