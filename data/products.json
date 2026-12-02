@@ -3935,5 +3935,83 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "equipo",
+    "external_ids": {
+      "mercadolibre-mx": "MLM67543928"
+    },
+    "id": "altera-vortex",
+    "image": "altera-vortex.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM67543928?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Bicicleta Estática Spinning Altera Vortex",
+    "niche": "fitness",
+    "price": {
+      "amount": 1999,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Altera. 4.8/5 (220 opiniones), +1,000 vendidos, +50 disponibles, MÁS VENDIDO en su categoría. Lista $3,089 (35% OFF). El precio subió $221 frente a la pista ($1,778, −42% de may 2026), pero el descuento sigue siendo bueno. Estructura de acero, resistencia magnética, volante 6 kg, soporta 120 kg. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Altera",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "equipo",
+    "external_ids": {
+      "mercadolibre-mx": "MLM-1588651419"
+    },
+    "id": "altera-mancuernas-40kg",
+    "image": "altera-mancuernas-40kg.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1nvMKiM"
+    },
+    "name": "Set Mancuernas Ajustables Altera 40 kg",
+    "niche": "fitness",
+    "price": {
+      "amount": 1319,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Altera (operada por Onof). 4.7/5 (371 opiniones), +1,000 vendidos, +10 disponibles. Lista $1,599 (17% OFF). Más barato en absoluto que la pista de $1,600, pero el −52% de la pista (de $3,399) no es real: la lista real es $1,599. Kit 2 en 1 convertible en barra. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Altera",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "suplementos",
+    "external_ids": {
+      "mercadolibre-mx": "MLMU3924435580"
+    },
+    "id": "optimum-nutrition-creatine-300g",
+    "image": "optimum-nutrition-creatine-300g.jpg",
+    "links": {
+      "mercadolibre-mx": "https://meli.la/2rQAx2J"
+    },
+    "name": "Optimum Nutrition Micronized Creatine 300 g",
+    "niche": "fitness",
+    "price": {
+      "amount": 459,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "SMX, Tienda oficial. 5.0/5 (solo 3 opiniones en esa publicación — base delgada; la familia del producto tiene 4.8★ y 18,689 opiniones en la publicación más vendida). 300 g, 60 porciones de 5 g: $7.65 por porción, mejor que los $8.39 de la pista, pero ~56% más cara por porción que Birdman ($4.90). NO es la creatina más barata por porción. La opción más vendida está a $396 (Eugen World Tienda oficial, 4.8★, +10,000 vendidos) pero con envío de $129. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial SMX",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]

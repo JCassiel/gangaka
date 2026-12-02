@@ -1302,5 +1302,29 @@
     "product_id": "soundpeats-pearlclip-pro",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1999,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "altera-vortex",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1319,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "altera-mancuernas-40kg",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 459,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "optimum-nutrition-creatine-300g",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
