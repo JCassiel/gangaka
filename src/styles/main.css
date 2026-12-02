@@ -280,6 +280,25 @@ h3 {
   white-space: nowrap;
 }
 
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--acento);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.section-link:hover {
+  border-color: var(--acento);
+}
+
 /* --- Hero + Radar del día --- */
 
 .hero {

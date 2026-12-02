@@ -604,6 +604,84 @@ def current_amount(product: dict) -> float | None:
     return amount if amount is not None else price.get("min")
 
 
+LIST_DISCOUNT_RE = re.compile(r"Lista \$?([\d,]+(?:\.\d+)?)\s*\((\d+)% OFF\)")
+FLASH_MIN_PCT = 40
+FLASH_WINDOW_DAYS = 3
+
+
+def list_discount(product: dict) -> tuple[float, int] | None:
+    """Descuento vs precio de lista de un producto verificado.
+
+    Devuelve (lista, pct) con el % CALCULADO del precio actual y la
+    lista, no copiado de la nota: si el % de la nota difiere más de 2
+    puntos del calculado, la nota es inconsistente y no se usa (nunca
+    publicar un descuento dudoso). None sin lista parseable o sin
+    precio verificado.
+    """
+    price = product["price"]
+    if price["status"] != "verified":
+        return None
+    amount = current_amount(product)
+    if amount is None:
+        return None
+    m = LIST_DISCOUNT_RE.search(price.get("note") or "")
+    if not m:
+        return None
+    lista = float(m.group(1).replace(",", ""))
+    if lista <= 0 or amount >= lista:
+        return None
+    pct = round((lista - amount) / lista * 100)
+    if abs(int(m.group(2)) - pct) > 2:
+        return None
+    return (lista, pct)
+
+
+def flash_deals(publishable: list) -> list:
+    """Ofertas relámpago (P1-17): productos verificados con ≥40% OFF vs
+    lista y verificación reciente (≤3 días desde la verificación más
+    reciente del catálogo — determinista, no depende de la fecha de la
+    corrida). Ordenados por % OFF descendente. Devuelve
+    [(producto, lista, pct)]."""
+    dates = [p["price"].get("source_date") for p in publishable
+             if is_valid_date(p["price"].get("source_date"))]
+    if not dates:
+        return []
+    ref = date.fromisoformat(max(dates))
+    deals = []
+    for p in publishable:
+        disc = list_discount(p)
+        if disc is None or disc[1] < FLASH_MIN_PCT:
+            continue
+        sd = p["price"].get("source_date")
+        if not is_valid_date(sd):
+            continue
+        if (ref - date.fromisoformat(sd)).days > FLASH_WINDOW_DAYS:
+            continue
+        deals.append((p, disc[0], disc[1]))
+    deals.sort(key=lambda t: (-t[2], t[0]["name"]))
+    return deals
+
+
+def flash_teaser_html(deals: list, rates: dict, history: list) -> str:
+    """Teaser de ofertas relámpago para la home (P1-17): vacío si no hay
+    ofertas vigentes — la home nunca promete lo que no hay."""
+    if not deals:
+        return ""
+    cards = "".join(product_card(p, rates, history)
+                    for p, _, _ in deals[:4])
+    return (
+        '<section class="section-block container" aria-labelledby="titulo-relampago">'
+        '<div class="section-head"><div>'
+        '<p class="eyebrow">OFERTAS RELÁMPAGO</p>'
+        '<h2 id="titulo-relampago">Errores de precio</h2>'
+        '<p class="section-note">Descuentos de 40% o más contra el precio '
+        'de lista, verificados en vivo.</p></div>'
+        '<a class="section-link" href="/errores-de-precio/">Ver todas →</a>'
+        '</div>'
+        f'<div class="product-grid">{cards}</div></section>'
+    )
+
+
 def sparkline_svg(observations: list, width: int, height: int, variant: str) -> str:
     """Sparkline SVG del historial: línea + punto del mínimo + punto actual.
 
@@ -1813,6 +1891,7 @@ def build_site(out_dir: Path) -> dict:
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
         "radar_panel_html": radar_panel_html(featured, history, rates),
         "verified_cards": verified_cards,
+        "flash_html": flash_teaser_html(flash_deals(publishable), rates, history),
         "recent_posts_html": recent_posts_html(posts),
     }
     pages["/"] = render_page(
@@ -1939,6 +2018,39 @@ def build_site(out_dir: Path) -> dict:
         "Argentina, Chile y Perú. Solo aparecen los productos que realmente "
         "llegan a cada país.",
         "/paises/", "paises",
+    )
+
+    # Errores de precio / ofertas relámpago (P1-17).
+    deals = flash_deals(publishable)
+    errores_tpl = (TEMPLATES_DIR / "errores.html").read_text(encoding="utf-8")
+    ref_date = max((p["price"].get("source_date") for p in publishable
+                    if is_valid_date(p["price"].get("source_date"))),
+                   default=date.today().isoformat())
+    empty_state = ""
+    if not deals:
+        empty_state = (
+            '<div class="empty-state"><p><strong>Hoy no hay errores de '
+            'precio verificados.</strong> Un error de precio real dura '
+            'minutos: cuando aparece uno verificado, se publica aquí; '
+            'cuando el precio vuelve a subir, sale de la lista. Nada se '
+            'inventa: esta página nunca muestra una oferta sin verificar.'
+            '</p></div>'
+        )
+    errores_ctx = {
+        "flash_count": len(deals),
+        "flash_ref_date": ref_date,
+        "empty_state": empty_state,
+        "product_cards": "".join(
+            product_card(p, rates, history) for p, _, _ in deals
+        ),
+    }
+    pages["/errores-de-precio/"] = render_page(
+        site, rates, render_template(errores_tpl, errores_ctx),
+        f"Errores de precio y ofertas relámpago — {site['site_name']}",
+        "Descuentos de 40% o más contra el precio de lista, verificados "
+        "en vivo y con su fecha de verificación. Si el precio ya subió, "
+        "la oferta sale de la lista.",
+        "/errores-de-precio/", "errores",
     )
 
     # Fichas de producto (solo publicables: con link de referido)
@@ -2170,6 +2282,11 @@ def build_site(out_dir: Path) -> dict:
                      if is_valid_date(p["price"].get("source_date"))]
             lastmod[f"/{country_id}/"] = max(dates) if dates else today
         lastmod["/paises/"] = today
+        # Errores de precio (P1-17): cambia con las ofertas vigentes.
+        lastmod["/errores-de-precio/"] = max(
+            (p["price"].get("source_date") for p in publishable
+             if is_valid_date(p["price"].get("source_date"))),
+            default=today)
         for p in publishable:
             source_date = p["price"].get("source_date")
             lastmod[f"/producto/{p['id']}/"] = (
