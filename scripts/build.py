@@ -94,6 +94,24 @@ CATEGORY_LABELS = {
     "consolas": "Consolas",
 }
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
+# Países con página propia (P1-19): solo los verificables. México recibe
+# todo el catálogo (ML + AliExpress + Amazon MX); Colombia, Argentina,
+# Chile y Perú solo los productos de AliExpress, porque Mercado Libre
+# México y Amazon México solo envían dentro de México.
+COUNTRIES = {
+    "mexico": {"name": "México", "currency": "MXN", "hreflang": "es-MX"},
+    "colombia": {"name": "Colombia", "currency": "COP", "hreflang": "es-CO"},
+    "argentina": {"name": "Argentina", "currency": "ARS", "hreflang": "es-AR"},
+    "chile": {"name": "Chile", "currency": "CLP", "hreflang": "es-CL"},
+    "peru": {"name": "Perú", "currency": "PEN", "hreflang": "es-PE"},
+}
+COUNTRY_DESCRIPTIONS = {
+    "mexico": "Todos los productos verificados de Gangaka llegan a México: Mercado Libre, AliExpress y Amazon México. Precios en pesos mexicanos.",
+    "colombia": "Estos productos llegan a Colombia vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
+    "argentina": "Estos productos llegan a Argentina vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
+    "chile": "Estos productos llegan a Chile vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
+    "peru": "Estos productos llegan a Perú vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
+}
 # Descripción corta por categoría (P1-15): subtítulo y meta description de
 # la página /categoria/<slug>/. Sin cifras inventadas: solo la promesa
 # del sitio (precio verificado + seguimiento).
@@ -1518,7 +1536,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
                 og_image: tuple[str, int, int] | None = None,
                 og_type: str = "website",
                 og_extra: str = "",
-                noindex: bool = False) -> str:
+                noindex: bool = False,
+                hreflang: tuple[tuple[str, str], ...] | None = None) -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
@@ -1531,6 +1550,9 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
     con og_extra (article:published_time / article:modified_time).
 
     noindex: la página no debe indexarse (p. ej. la 404).
+
+    hreflang: alternativas regionales (P1-19) como pares (lang, url);
+    el conjunto debe ser recíproco entre todas las páginas que lo usan.
     """
     base = (TEMPLATES_DIR / "base.html").read_text(encoding="utf-8")
     header_html, footer_html = render_header_footer(site, active)
@@ -1564,6 +1586,9 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "robots_meta": ("noindex, max-image-preview:large" if noindex
                         else "max-image-preview:large"),
         "canonical_url": f"https://{site['domain']}{path}",
+        "hreflang_tags": ("\n  ".join(
+            f'<link rel="alternate" hreflang="{lang}" href="{url}">'
+            for lang, url in hreflang) if hreflang else ""),
         "favicon_html": favicon_html,
         "og_type": og_type,
         "og_extra": og_extra,
@@ -1697,6 +1722,38 @@ def category_links_html(niche_id: str, publishable: list) -> str:
     return f'<nav class="category-chips" aria-label="Categorías">{links}</nav>'
 
 
+def country_links_html(current: str) -> str:
+    """Navegación entre países (P1-19): enlaza a las 5 páginas por país."""
+    links = ""
+    for c in COUNTRIES:
+        cls = "meta-chip meta-chip--accent" if c == current else "meta-chip"
+        aria = ' aria-current="page"' if c == current else ""
+        links += (f'<a class="{cls}" href="/{c}/"{aria}>'
+                  f"{html.escape(COUNTRIES[c]['name'])}</a>")
+    return f'<nav class="category-chips" aria-label="Países">{links}</nav>'
+
+
+def hreflang_alternates(site: dict) -> tuple[tuple[str, str], ...]:
+    """Alternativas regionales (P1-19): la home es x-default y cada país
+    su hreflang es-XX. El conjunto es recíproco: todas las páginas del
+    conjunto listan todas las alternativas."""
+    domain = site["domain"]
+    return (
+        ("x-default", f"https://{domain}/"),
+        *[(COUNTRIES[c]["hreflang"], f"https://{domain}/{c}/")
+          for c in COUNTRIES],
+    )
+
+
+def country_products(country_id: str, publishable: list) -> list:
+    """Productos que llegan a un país (P1-19): México recibe todo el
+    catálogo; los demás solo los de AliExpress (ML MX y Amazon MX solo
+    envían dentro de México)."""
+    if country_id == "mexico":
+        return list(publishable)
+    return [p for p in publishable if (p.get("links") or {}).get("aliexpress")]
+
+
 def build_site(out_dir: Path) -> dict:
     """Genera el sitio completo en out_dir. Devuelve el resumen del build."""
     data = load_data()
@@ -1766,6 +1823,8 @@ def build_site(out_dir: Path) -> dict:
         # una home sin og:image no se comparte ni aparece en Discover.
         og_image=(None if OG_IMAGE_FILE.exists()
                   else first_product_og_image(verified_sorted, site)),
+        # La home es la x-default del conjunto regional (P1-19).
+        hreflang=hreflang_alternates(site),
     )
 
     # Páginas por nicho
@@ -1835,6 +1894,52 @@ def build_site(out_dir: Path) -> dict:
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(cat_products, site)),
         )
+
+    # Páginas por país (P1-19) + índice /paises/.
+    country_tpl = (TEMPLATES_DIR / "country.html").read_text(encoding="utf-8")
+    alternates = hreflang_alternates(site)
+    for country_id, meta in COUNTRIES.items():
+        country_list = sorted(
+            country_products(country_id, publishable),
+            key=lambda p: p["name"],
+        )
+        country_ctx = {
+            "country_name": meta["name"],
+            "country_description": COUNTRY_DESCRIPTIONS[country_id],
+            "country_currency": meta["currency"],
+            "country_count": len(country_list),
+            "country_links_html": country_links_html(country_id),
+            "empty_state": "",
+            "product_cards": "".join(
+                product_card(p, rates, history) for p in country_list
+            ),
+        }
+        pages[f"/{country_id}/"] = render_page(
+            site, rates, render_template(country_tpl, country_ctx),
+            f"Ofertas para {meta['name']} — {site['site_name']}",
+            COUNTRY_DESCRIPTIONS[country_id],
+            f"/{country_id}/", country_id, theme="tech",
+            og_image=(None if OG_IMAGE_FILE.exists()
+                      else first_product_og_image(country_list, site)),
+            hreflang=alternates,
+        )
+    paises_tpl = (TEMPLATES_DIR / "paises.html").read_text(encoding="utf-8")
+    paises_items = "".join(
+        f'<li><a href="/{c}/">{html.escape(COUNTRIES[c]["name"])}</a> '
+        f'<span class="recent-post-date">'
+        f"{len(country_products(c, publishable))} productos que llegan</span></li>"
+        for c in COUNTRIES
+    )
+    pages["/paises/"] = render_page(
+        site, rates, render_template(paises_tpl, {
+            "country_items_html": paises_items,
+        }),
+        f"Ofertas por país — {site['site_name']}",
+        "Ofertas verificadas por país para Latinoamérica: México, Colombia, "
+        "Argentina, Chile y Perú. Solo aparecen los productos que realmente "
+        "llegan a cada país.",
+        "/paises/", "paises",
+    )
 
     # Fichas de producto (solo publicables: con link de referido)
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
@@ -2058,6 +2163,13 @@ def build_site(out_dir: Path) -> dict:
                      if p["category"] == cat_id
                      and is_valid_date(p["price"].get("source_date"))]
             lastmod[f"/categoria/{cat_id}/"] = max(dates) if dates else today
+        # Países (P1-19): la fecha más reciente de los productos que llegan.
+        for country_id in COUNTRIES:
+            dates = [p["price"].get("source_date")
+                     for p in country_products(country_id, publishable)
+                     if is_valid_date(p["price"].get("source_date"))]
+            lastmod[f"/{country_id}/"] = max(dates) if dates else today
+        lastmod["/paises/"] = today
         for p in publishable:
             source_date = p["price"].get("source_date")
             lastmod[f"/producto/{p['id']}/"] = (
