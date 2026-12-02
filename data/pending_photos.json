@@ -1,5 +1,5 @@
 {
-  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (62 de 68 fotos cargadas; quedan 6: 4 de ML viejas + Charge 6 + Select 4 Go.)",
+  "nota": "Fotos de producto PENDIENTES (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Cuando el registro quede vacío, la regla es total: todo producto publicado tiene foto. (64 de 68 fotos cargadas; quedan 4: creatina, kettlebell, Watch GT 5 y mancuerna Lincky — publicaciones terminadas, sin página de catálogo.)",
   "pendientes": [
     {
       "como_conseguirla": "Re-verificar en otro momento: si la publicación vuelve a estar activa o aparece página de catálogo, tomar pictures[0].url (tamaño -F, 623x623) y estandarizar con scripts/standardize_product_image.py.",
@@ -31,22 +31,6 @@
       "item_id": "MLMU716057383",
       "listing_url": "https://api.mercadolibre.com/items/MLMU716057383",
       "motivo": "La publicación original terminó y no existe página de catálogo /p/ para ese ID (404); la API está bloqueada (403) y la ficha redirige a otro producto. No hay foto verificable de esa publicación exacta.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Abrir el catálogo /p/MLM... en el navegador, tomar la primera foto de la galería (tamaño -F) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "jbl-charge-6",
-      "item_id": "MLM3702558528",
-      "listing_url": "https://articulo.mercadolibre.com.mx/MLM-3702558528-jbl-charge-6-bocina-portatil-bluetooth-resistente-al-agua-_JM",
-      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
-      "tienda": "mercadolibre-mx"
-    },
-    {
-      "como_conseguirla": "Abrir el catálogo /p/MLM... en el navegador, tomar la primera foto de la galería (tamaño -F) y estandarizar con scripts/standardize_product_image.py.",
-      "id": "anker-soundcore-select-4-go",
-      "item_id": "MLM4199174238",
-      "listing_url": "https://www.mercadolibre.com.mx/p/MLM4199174238",
-      "motivo": "Foto pendiente: producto cargado 2 dic 2026, sin foto todavía.",
       "tienda": "mercadolibre-mx"
     }
   ]
