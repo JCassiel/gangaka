@@ -1442,6 +1442,100 @@ unidades de la variante Black: re-verifica el stock.
 
 ---
 
+### A32. JBL Charge 6 — vie 8 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $3,519.20 MXN,
+lista $4,399, 20% OFF. Vendedor: JBL, tienda oficial,
+MercadoLíder Platinum, +28.3 mil seguidores, 5.0/5 con solo 19
+opiniones (todas 5.0 — prueba social modesta), +100 vendidos.
+IP68, 28 h de autonomía, modelo JBLCHARGE6BLKAM. Envío gratis
+(llega entre viernes y domingo; sin distintivo FULL en la ficha).
+$15 cashback en Meli Dólar con tarjeta Mercado Pago. Link de
+referido: https://meli.la/1Z2uWqZ
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 8 ene: hay que re-verificar
+el precio ANTES de publicar. Además, en la verificación del 2 dic la
+ficha tenía solo 19 opiniones (todas de 5.0): re-verifica también si
+ya hay más opiniones.
+
+**Instagram — caption:**
+
+> La bocina portátil más vendida de JBL por $3,519.20.
+>
+> La JBL Charge 6 está en $3,519.20 (20% OFF sobre $4,399), en la tienda oficial de JBL en Mercado Libre. Resistencia IP68, 28 h de batería. Envío gratis.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y sé honesto: en la verificación del 2 dic la ficha tenía solo 19 opiniones, todas de 5.0.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Bocina para la alberca o para el cuarto?
+
+**Hashtags IG:** #Gangaka #OfertasTech #JBL #Bocina #MercadoLibre
+
+**X (texto exacto propuesto, ~145 caracteres + enlace):**
+
+> JBL Charge 6, 20% OFF: $3,519.20 (antes $4,399), tienda oficial JBL en ML, IP68, 28 h de batería, 5.0/5. Ojo: solo 19 opiniones. https://meli.la/1Z2uWqZ
+
+**Facebook (texto exacto propuesto):**
+
+> La bocina portátil más vendida de JBL por $3,519.20: JBL Charge 6 en $3,519.20 (20% OFF sobre $4,399). Vendedor: JBL, tienda oficial, MercadoLíder Platinum, +28.3 mil seguidores, 5.0/5. IP68, 28 h de autonomía, modelo JBLCHARGE6BLKAM. Envío gratis (llega entre viernes y domingo; sin distintivo FULL en la ficha).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT): re-verifica el precio antes de publicar. Ojo con la prueba social: en la verificación del 2 dic la ficha tenía solo 19 opiniones, todas de 5.0.
+>
+> https://meli.la/1Z2uWqZ
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** bocina portátil negra junto a una alberca.
+
+---
+
+### A33. Anker Soundcore Select 4 Go — sáb 9 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** $359.79 MXN,
+lista $599, 39% OFF. Vendedor: Soundcore, tienda oficial,
+MercadoLíder Platinum, +250 mil ventas, 4.9/5 (78 opiniones),
++10,000 vendidos en catálogo. IPX7, 20 h de batería, 5W. Envío
+gratis FULL (llega mañana). $7.20 cashback en Meli Dólar con
+tarjeta Mercado Pago. Link de referido: https://meli.la/1X7uyAR
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 9 ene: hay que re-verificar
+el precio ANTES de publicar.
+
+**Instagram — caption:**
+
+> Bocina portátil de marca por menos de $400.
+>
+> La Anker Soundcore Select 4 Go está en $359.79 (39% OFF sobre $599), en la tienda oficial de Soundcore en Mercado Libre (4.9/5). Resistencia IPX7, 20 h de batería, 5W. Envío gratis FULL.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿La llevas a la alberca o al parque?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Soundcore #Bocina #MercadoLibre
+
+**X (texto exacto propuesto, ~130 caracteres + enlace):**
+
+> Anker Soundcore Select 4 Go, 39% OFF: $359.79 (antes $599), tienda oficial Soundcore en ML, IPX7, 20 h, 5W, 4.9/5. https://meli.la/1X7uyAR
+
+**Facebook (texto exacto propuesto):**
+
+> Bocina portátil de marca por menos de $400: Anker Soundcore Select 4 Go en $359.79 (39% OFF sobre $599). Vendedor: Soundcore, tienda oficial, MercadoLíder Platinum, +250 mil ventas, 4.9/5 con 78 opiniones, +10,000 vendidos en catálogo. IPX7, 20 h de batería, 5W. Envío gratis FULL (llega mañana).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT): re-verifica el precio antes de publicar.
+>
+> https://meli.la/1X7uyAR
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** bocina portátil pequeña sobre una mesa al aire libre.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -1457,11 +1551,11 @@ unidades de la variante Black: re-verifica el stock.
 
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
-      para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26
-      y 3–7 ene 2027 para A27–A31).
+      para A11–A13, 21–25 dic para A14–A18, 26 dic–2 ene para A19–A26,
+      3–7 ene 2027 para A27–A31 y 8–9 ene para A32–A33).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A31,
+      con un máximo de una por día; si prefiere otras fechas para A9–A33,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
