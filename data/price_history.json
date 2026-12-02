@@ -142,5 +142,13 @@
     "product_id": "huawei-freeclip-2",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 7372.9,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ayn-thor-base",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

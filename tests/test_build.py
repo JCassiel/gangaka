@@ -111,7 +111,7 @@ def test_featured_order_y_veredicto():
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
     # Todos en ratio 1.0 con la misma fecha de verificación: desempata el nombre.
-    assert ordered[0]["id"] == "ayn-thor-max"
+    assert ordered[0]["id"] == "ayn-thor-base"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
     assert tone == "min"
@@ -146,8 +146,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 18
-    assert len(verified) == 17
+    assert len(products) == 19
+    assert len(verified) == 18
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -197,7 +197,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 18
+    assert len(history) == 19
 
 
 # --- Build completo ---
@@ -207,28 +207,28 @@ def test_check_no_escribe_y_pasa():
     assert B.main(["--check"]) == 0
 
 
-def test_build_genera_21_paginas_y_sitemap(tmp_path):
+def test_build_genera_22_paginas_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 21
-    assert summary["products"] == 18
-    assert summary["verified"] == 17
+    assert summary["pages"] == 22
+    assert summary["products"] == 19
+    assert summary["verified"] == 18
     assert summary["pending"] == 1
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 18
+    assert len(product_pages) == 19
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 21
+    assert sitemap.count("<url>") == 22
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "MSI Claw 8 AI+" in home
-    assert "17 con precio verificado" in home
+    assert "18 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
@@ -250,5 +250,5 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "TECH · HANDHELDS" in home
     assert "Está en su mínimo histórico" in home
     assert "/producto/msi-claw-8-ai-plus-nueva/" in home
-    assert home.count("sparkline sparkline--card") == 17
+    assert home.count("sparkline sparkline--card") == 18
     assert "radar-badge--min" in home

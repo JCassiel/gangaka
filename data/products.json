@@ -404,5 +404,27 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "handhelds",
+    "id": "ayn-thor-base",
+    "links": {
+      "aliexpress": null
+    },
+    "name": "AYN Thor Base 8+128",
+    "niche": "tech",
+    "price": {
+      "amount": 7372.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "source": "AliExpress — AYN Official Store (1005010724920508)",
+      "source_date": "2026-12-01",
+      "status": "verified",
+      "note": "Cyber Monday: MX$7,372.90 (antes MX$7,760.95, 5% OFF). Envío estándar MX$259.66 (entrega 12–22 dic) → total final confirmado MX$7,632.56. Promo por umbral MX$1,410 off en MX$7,060 vista en la ficha → final posible MX$6,222.56, NO confirmado (promo \"select items only\", solo se confirma en checkout). Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), +10,000 vendidos, 545 disponibles. Variante Base 8+128GB negra; MX$3,244.08 más barata que el Max 16+512. Cyber Monday termina 3 dic 19:59 CT. Verificado en vivo 1 dic 2026."
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
