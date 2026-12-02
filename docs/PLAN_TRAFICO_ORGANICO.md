@@ -92,6 +92,11 @@ Un producto solo entra (y solo se queda) si cumple todo esto:
   (Buen Fin, Black Friday, Cyber Monday, MSI, bonificaciones).
   Si hay cupón o promo vigente, se anota y el veredicto se
   calcula sobre el precio efectivo.
+- **Precio final manda (1 dic 2026, Cassiel):** se compara el
+  precio TOTAL (producto + envío); si el final sigue siendo el
+  más bajo, se recomienda el producto, aunque el envío se pague.
+  La búsqueda empieza por la página del vendedor oficial, que
+  normalmente ofrece los precios más bajos.
 - **Necesidad real o nicho específico:** algo que alguien realmente
   necesita o busca dentro de tech o fitness, no relleno de catálogo.
 - **Vendedor oficial, no revendedor:** la tienda es la oficial de
