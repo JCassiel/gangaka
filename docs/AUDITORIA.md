@@ -56,5 +56,12 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   que aún no existe) + reglas .brand-name/.hero-copy que faltaban en el
   CSS. Test actualizado a la copia v2 ("11 con precio verificado").
   16 tests en verde, build 21 páginas, sin tokens sin resolver.
+- 1 dic 2026 — DESPLEGADO (deploy 59904324): Cloudflare Pages proyecto
+  gangaka, 21 páginas; dominio gangaka.com asociado en Pages + CNAME
+  ápice → gangaka.pages.dev (proxied) en la zona. Verificado en vivo:
+  https://gangaka.com/ 200 con diseño v2 (hero, nichos, 11 ofertas
+  verificadas) y sitemap 200. Nota: las primeras cargas del despliegue
+  fallaron con ERR_SSL_VERSION_OR_CIPHER_MISMATCH y luego cargaron al
+  recargar (transitorio). www pendiente (CNAME + regla 301 en curso).
 - Pendiente: verificar v2 token por token, aplicar, desplegar en
   Cloudflare Pages + verificación de Amazon US.
