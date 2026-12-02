@@ -118,5 +118,13 @@
     "product_id": "sony-wh-1000xm5",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 10616.98,
+    "currency": "MXN",
+    "date": "2026-12-01",
+    "product_id": "ayn-thor-max",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

@@ -110,7 +110,8 @@ def test_featured_order_y_veredicto():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
-    assert ordered[0]["id"] == "msi-claw-8-ai-plus-nueva"
+    # Todos en ratio 1.0 con la misma fecha de verificación: desempata el nombre.
+    assert ordered[0]["id"] == "ayn-thor-max"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
     assert tone == "min"
@@ -146,8 +147,8 @@ def test_seed_solo_precios_verificados():
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
     assert len(products) == 17
-    assert len(verified) == 14
-    assert len(pending) == 3
+    assert len(verified) == 15
+    assert len(pending) == 2
     for p in pending:
         assert p["price"]["amount"] is None
         assert p["price"]["min"] is None
@@ -196,7 +197,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 15
+    assert len(history) == 16
 
 
 # --- Build completo ---
@@ -211,8 +212,8 @@ def test_build_genera_20_paginas_y_sitemap(tmp_path):
     summary = B.build_site(out)
     assert summary["pages"] == 20
     assert summary["products"] == 17
-    assert summary["verified"] == 14
-    assert summary["pending"] == 3
+    assert summary["verified"] == 15
+    assert summary["pending"] == 2
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
@@ -227,7 +228,7 @@ def test_build_genera_20_paginas_y_sitemap(tmp_path):
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "MSI Claw 8 AI+" in home
-    assert "14 con precio verificado" in home
+    assert "15 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
@@ -249,5 +250,5 @@ def test_build_home_radar_del_dia(tmp_path):
     assert "TECH · HANDHELDS" in home
     assert "Está en su mínimo histórico" in home
     assert "/producto/msi-claw-8-ai-plus-nueva/" in home
-    assert home.count("sparkline sparkline--card") == 14
+    assert home.count("sparkline sparkline--card") == 15
     assert "radar-badge--min" in home

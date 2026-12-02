@@ -134,14 +134,14 @@
     "name": "AYN Thor Max",
     "niche": "tech",
     "price": {
-      "amount": null,
-      "currency": "USD",
+      "amount": 10616.98,
+      "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Verificado 1 dic 2026 en AliExpress (AYN Official Store): MX$10,616.98 (Cyber Monday), promo MX$1,700 off en MX$10,000 → efectivo MX$8,916.98; envío MX$259.66, sin envío gratis — NO cargado, falla la regla de envío gratis. Variante base 8+128 vista en $362.48 USD en la misma ficha (pista sin verificar). Pendiente decisión de Cassiel sobre el envío.",
-      "source": null,
-      "source_date": null,
-      "status": "pending"
+      "note": "Cyber Monday: MX$10,616.98 (antes MX$11,175.77). Promo MX$1,700 off en MX$10,000 → efectivo MX$8,916.98; envío estándar MX$259.66 (entrega 12–22 dic) → total efectivo MX$9,176.64. Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), +10,000 vendidos. Variante Max 16+512GB negra (lista oficial $479 USD). Envío pagado aceptado por Cassiel 1 dic: oferta realmente buena y envío no excesivo. Verificado en vivo 1 dic 2026.",
+      "source": "AliExpress — AYN Official Store (3256810538605756)",
+      "source_date": "2026-12-01",
+      "status": "verified"
     },
     "stores": [
       "aliexpress"
