@@ -306,21 +306,26 @@ def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
     # 5 productos con link de ML verificado + 2 Thor con link de AliExpress.
-    assert summary["pages"] == 10
+    # 10 páginas base + /blog/ (índice; los 4 posts son borradores).
+    assert summary["pages"] == 11
     assert summary["products"] == 7
     assert summary["verified"] == 7
     assert summary["pending"] == 0
+    assert summary["posts"] == 0
+    assert summary["drafts"] == 4
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
+                "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
     assert len(product_pages) == 7
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 10
+    assert sitemap.count("<url>") == 11
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
+    assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "7 con precio verificado" in home

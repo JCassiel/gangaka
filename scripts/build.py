@@ -7,7 +7,10 @@ y las reglas de calidad de datos (nunca inventar precios, links ni
 comisiones), renderiza las plantillas de src/templates/ y escribe el sitio
 en site/ de forma atómica.
 
-Usa únicamente la biblioteca estándar de Python 3.11+.
+Usa únicamente la biblioteca estándar de Python 3.11+, salvo el
+paquete `markdown` para convertir a HTML el cuerpo de los posts del
+blog (escribir un renderizador propio sería reinventar la rueda y
+rompería las tablas; mismo criterio que TrabajaIA).
 Uso:
   python3 scripts/build.py            # genera site/
   python3 scripts/build.py --check    # solo valida, no escribe nada
@@ -28,6 +31,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+POSTS_DIR = DATA_DIR / "posts"
 SCHEMAS_DIR = DATA_DIR / "schemas"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
@@ -63,6 +67,15 @@ CATEGORY_LABELS = {
 VALID_CATEGORIES = tuple(CATEGORY_LABELS)
 # Monedas que rates.json debe traer siempre (además de la base USD).
 REQUIRED_CURRENCIES = ("MXN", "BRL", "COP", "ARS", "CLP", "PEN", "EUR")
+# Etiquetas legibles de las fuentes de price_history.json.
+HISTORY_SOURCE_LABELS = {
+    "verificacion-manual": "Verificación manual",
+    "polling-ml-api": "Sondeo diario · API de Mercado Libre",
+    "polling-aliexpress-api": "Sondeo diario · API de AliExpress",
+    "polling-amazon-paapi": "Sondeo diario · Amazon PA-API",
+}
+# Texto del veredicto para el título SEO del post (plan §3.2).
+VERDICT_LABELS = {"min": "mínimo histórico", "good": "buen precio", "wait": "espera"}
 
 
 # --- Utilidades puras ---
@@ -196,6 +209,11 @@ def validate_products(products: list) -> None:
                 raise ValueError(f"{pid}: status pending con precio (nunca inventar precios)")
         else:
             raise ValueError(f"{pid}: status de precio inválido: {status!r}")
+        cmin, cmax = price.get("checkout_min"), price.get("checkout_max")
+        if (cmin is None) != (cmax is None):
+            raise ValueError(f"{pid}: checkout_min y checkout_max van juntos")
+        if cmin is not None and cmax is not None and cmin > cmax:
+            raise ValueError(f"{pid}: rango de checkout invertido ({cmin} > {cmax})")
         for store_id, url in (p.get("links") or {}).items():
             if url is not None and not str(url).startswith("https://"):
                 raise ValueError(f"{pid}: link no https para {store_id}: {url!r}")
@@ -510,6 +528,316 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
     )
 
 
+# --- Blog (/blog/) ---
+
+
+def parse_post_file(path: Path) -> tuple[dict, str]:
+    """Devuelve (frontmatter, cuerpo Markdown) de un post de data/posts/.
+
+    El frontmatter es YAML mínimo: una clave por línea (`clave: valor`),
+    con valores entre comillas, `null` o listas JSON (`tags: ["a", "b"]`).
+    Mismo formato que TrabajaIA.
+    """
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise ValueError("el archivo no empieza con frontmatter '---'")
+    end = text.find("\n---", 4)
+    if end == -1:
+        raise ValueError("frontmatter sin cierre '---'")
+    raw = text[4:end]
+    body = text[end + 4:].lstrip("\n")
+    frontmatter: dict = {}
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        if ":" not in line:
+            raise ValueError(f"línea de frontmatter sin ':': {line!r}")
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+        if key in frontmatter:
+            raise ValueError(f"clave de frontmatter duplicada: {key}")
+        if value in ("null", "~"):
+            frontmatter[key] = None
+        elif value.startswith("[") and value.endswith("]"):
+            try:
+                frontmatter[key] = json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"lista inválida en {key}: {value!r}") from exc
+        elif len(value) >= 2 and value[0] == value[-1] and value[0] in ("\"", "'"):
+            frontmatter[key] = value[1:-1]
+        else:
+            frontmatter[key] = value
+    return frontmatter, body
+
+
+def render_post_markdown(md_text: str) -> str:
+    """Convierte el cuerpo Markdown de un post a HTML (tablas incluidas)."""
+    try:
+        import markdown
+    except ImportError as exc:
+        raise ValueError(
+            "falta el paquete 'markdown' (pip install markdown) para generar el blog"
+        ) from exc
+    return markdown.markdown(md_text, extensions=["tables"])
+
+
+def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
+    """Carga y valida los posts de data/posts/*.md.
+
+    Devuelve (posts ordenados por fecha descendente, errores, borradores).
+    Un post con `draft: true` en el frontmatter es un borrador: se excluye
+    del build sin validarlo (sirve para escribir la siguiente tanda sin
+    bloquear los despliegues). Un post con puntos por revisar
+    (<!-- REVISAR: -->) es un error: no se publica contenido con
+    preguntas abiertas.
+    """
+    errors: list[str] = []
+    posts: list[dict] = []
+    drafts = 0
+    if not posts_dir.is_dir():
+        return posts, errors, drafts
+    seen_slugs: set[str] = set()
+    for path in sorted(posts_dir.glob("*.md")):
+        label = f"posts/{path.name}"
+        try:
+            frontmatter, body = parse_post_file(path)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        if str(frontmatter.get("draft", "")).strip().lower() == "true":
+            drafts += 1
+            continue
+        file_errors: list[str] = []
+        slug = frontmatter.get("slug")
+        if not isinstance(slug, str) or not SLUG_RE.match(slug):
+            file_errors.append("slug inválido o ausente")
+        elif slug != path.stem:
+            file_errors.append(f"el slug '{slug}' no coincide con el nombre del archivo")
+        elif slug in seen_slugs:
+            file_errors.append(f"slug duplicado '{slug}'")
+        else:
+            seen_slugs.add(slug)
+        for field in ("date", "updated"):
+            if not is_valid_date(frontmatter.get(field)):
+                file_errors.append(f"campo '{field}' inválido o ausente (usa AAAA-MM-DD)")
+        post_type = frontmatter.get("type")
+        if post_type not in ("product", "listicle"):
+            file_errors.append("campo 'type' inválido (product | listicle)")
+        product = None
+        if post_type == "product":
+            pid = frontmatter.get("product_id")
+            if not isinstance(pid, str) or pid not in products_by_id:
+                file_errors.append(f"product_id desconocido: {pid!r}")
+            else:
+                product = products_by_id[pid]
+                if product["price"]["status"] != "verified":
+                    file_errors.append(f"el producto {pid} no tiene precio verificado")
+                elif not is_publishable(product):
+                    file_errors.append(
+                        f"el producto {pid} no tiene link de referido (no se publica)")
+        elif post_type == "listicle":
+            for field in ("title", "description"):
+                value = frontmatter.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    file_errors.append(f"campo '{field}' vacío o ausente")
+            if (isinstance(frontmatter.get("description"), str)
+                    and len(frontmatter["description"]) > 160):
+                file_errors.append("description mayor de 160 caracteres")
+        if not body.strip():
+            file_errors.append("cuerpo vacío")
+        if "<!-- REVISAR:" in body:
+            file_errors.append("tiene puntos por revisar (<!-- REVISAR: -->)")
+        if file_errors:
+            errors.extend(f"{label}: {msg}" for msg in file_errors)
+            continue
+        posts.append({**frontmatter, "body_html": render_post_markdown(body),
+                      "product": product})
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts, errors, drafts
+
+
+def checkout_range(product: dict) -> tuple[float, float] | None:
+    """Rango de checkout verificado (AliExpress) o None."""
+    price = product["price"]
+    lo, hi = price.get("checkout_min"), price.get("checkout_max")
+    if lo is None or hi is None:
+        return None
+    return (lo, hi)
+
+
+def format_range(lo: float, hi: float, currency: str) -> str:
+    """MX$6,612.56–7,632.56 (rango de checkout en MXN)."""
+    if currency == "MXN":
+        return f"MX${lo:,.2f}–{hi:,.2f}"
+    return f"{format_money(lo, currency)}–{format_money(hi, currency)}"
+
+
+def post_price_display(product: dict) -> str:
+    """Precio a mostrar en el post: rango de checkout si existe, si no
+    el precio de ficha (único o rango)."""
+    rng = checkout_range(product)
+    if rng:
+        return format_range(rng[0], rng[1], product["price"]["currency"])
+    price = product["price"]
+    if price["amount"] is not None:
+        return format_money(price["amount"], price["currency"])
+    return (f"{format_money(price['min'], price['currency'])}–"
+            f"{format_money(price['max'], price['currency'])}")
+
+
+def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
+    """Meta description del post de producto (plan §3.2): precio, mínimo,
+    observaciones y fecha de verificación, en 160 caracteres."""
+    stats = price_history_stats(product["id"], history, product["price"]["currency"])
+    cur = product["price"]["currency"]
+    n = stats["count"]
+    obs_word = "observación" if n == 1 else "observaciones"
+    text = (
+        f"{product['name']}: {post_price_display(product)} ({verdict_label}). "
+        f"Mínimo {format_money(stats['min'], cur)} · {n} {obs_word} · "
+        f"verificado el {product['price']['source_date']}."
+    )
+    return text[:160]
+
+
+def observations_table_html(product: dict, history: list, stores_by_id: dict) -> str:
+    """Tabla de observaciones del historial (fecha, tienda, precio, fuente).
+
+    Los números los genera el build desde data/price_history.json, nunca
+    se escriben a mano (plan §3.2).
+    """
+    obs = price_observations(product["id"], history, product["price"]["currency"])
+    if not obs:
+        return ""
+    rows = []
+    for o in obs:
+        store = stores_by_id.get(o["store"], {})
+        rows.append(
+            "<tr>"
+            f"<td>{html.escape(o['date'])}</td>"
+            f"<td>{html.escape(store.get('name', o['store']))}</td>"
+            f"<td>{format_money(o['amount'], o['currency'])}</td>"
+            f"<td>{html.escape(HISTORY_SOURCE_LABELS.get(o['source'], o['source']))}</td>"
+            "</tr>"
+        )
+    return (
+        '<div class="table-scroll"><table class="blog-history-table">'
+        "<thead><tr><th>Fecha</th><th>Tienda</th><th>Precio</th><th>Fuente</th></tr></thead>"
+        "<tbody>" + "".join(rows) + "</tbody></table></div>"
+    )
+
+
+def verdict_box_html(product: dict, history: list) -> str:
+    """Veredicto arriba del post (plan §3.2): badge + diferencia vs. mínimo
+    + confianza del mínimo + fecha de la última observación."""
+    badge = price_badge(product, history)
+    verdict, _tone = featured_verdict(product, history)
+    stats = price_history_stats(product["id"], history, product["price"]["currency"])
+    cur = product["price"]["currency"]
+    n = stats["count"]
+    obs_word = "observación" if n == 1 else "observaciones"
+    if n >= 7:
+        confidence = (f"Confianza del mínimo: alta — {n} {obs_word} "
+                      f"desde {stats['first_date']}.")
+    else:
+        confidence = (f"Confianza del mínimo: baja — el historial tiene solo "
+                      f"{n} {obs_word}; el sondeo diario irá confirmando el mínimo.")
+    range_html = ""
+    rng = checkout_range(product)
+    if rng:
+        range_html = (
+            '<p class="blog-range">Precio final aproximado con envío: '
+            f"<strong>{format_range(rng[0], rng[1], cur)}</strong> — en AliExpress "
+            "el total varía según tu cuenta (cupones, Perks y bonificaciones).</p>"
+        )
+    return (
+        '<div class="blog-verdict" role="note">'
+        "<p class=\"eyebrow\">VEREDICTO · PRECIOS VERIFICADOS EL "
+        f"{html.escape(product['price']['source_date'])}</p>"
+        f"{badge}"
+        f'<p class="blog-verdict-text">{html.escape(verdict)}</p>'
+        f"{range_html}"
+        f'<p class="blog-confidence">{html.escape(confidence)}</p>'
+        "</div>"
+    )
+
+
+def blog_post_jsonld(post: dict, site: dict, title: str, description: str) -> str:
+    """JSON-LD Article en el post (plan §3.2)."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": title,
+        "description": description,
+        "datePublished": post["date"],
+        "dateModified": post["updated"],
+        "author": {"@type": "Organization", "name": site["site_name"],
+                   "url": f"https://{site['domain']}/"},
+        "mainEntityOfPage": f"https://{site['domain']}/blog/{post['slug']}/",
+    }
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(data, ensure_ascii=False)
+        + "</script>"
+    )
+
+
+def blog_index_html(posts: list) -> str:
+    """Lista de posts publicados en /blog/, o un estado honesto si aún no
+    hay ninguno publicado (los borradores no se listan)."""
+    if not posts:
+        return (
+            '<div class="empty-state"><p><strong>Próximamente.</strong> '
+            "Los primeros posts del blog están en revisión: cada análisis "
+            "se publica solo cuando su texto y sus precios están verificados. "
+            "Mientras tanto, las ofertas verificadas están en la "
+            '<a href="/">página principal</a>.</p></div>'
+        )
+    items = []
+    for p in posts:
+        items.append(
+            '<article class="blog-card">'
+            f'<p class="eyebrow">BLOG · {html.escape(p["date"])}</p>'
+            f'<h2><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a></h2>'
+            f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
+            "</article>"
+        )
+    return '<div class="blog-list">' + "".join(items) + "</div>"
+
+
+def recent_posts_html(posts: list) -> str:
+    """Sección "Del blog" de la home: los 3 posts más recientes, o un
+    enlace al blog si aún no hay ninguno publicado."""
+    if not posts:
+        return (
+            '<p class="section-note">Los primeros análisis están en revisión. '
+            '<a href="/blog/">Ver el blog →</a></p>'
+        )
+    items = "".join(
+        f'<li><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a> '
+        f'<span class="recent-post-date">{html.escape(p["date"])}</span></li>'
+        for p in posts[:3]
+    )
+    return (f'<ul class="recent-posts">{items}</ul>'
+            '<p><a href="/blog/">Ver todo el blog →</a></p>')
+
+
+INTERNAL_LINK_RE = re.compile(r'href="(/[^"#]*)')
+
+
+def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
+    """El build falla si un enlace interno apunta a una página que no
+    existe (plan §3.5). Solo se revisan enlaces internos (href="/...")."""
+    for m in INTERNAL_LINK_RE.finditer(html_text):
+        target = m.group(1).split("?")[0]
+        if target in pages or target in ("/main.css", "/main.js",
+                                         "/favicon.svg", "/sitemap.xml",
+                                         "/robots.txt"):
+            continue
+        raise ValueError(f"{label}: enlace interno roto: {target}")
+
+
 # --- Render ---
 
 
@@ -520,7 +848,7 @@ def file_hash(path: Path) -> str:
 def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     header_tpl = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     ctx = {"site_name": site["site_name"]}
-    for key in ("inicio", "tech", "fitness"):
+    for key in ("inicio", "tech", "fitness", "blog"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == active else ""
     header_html = render_template(header_tpl, ctx)
@@ -644,6 +972,11 @@ def build_site(out_dir: Path) -> dict:
     site, products, stores = data["site"], data["products"], data["stores"]
     history, rates = data["history"], data["rates"]
     stores_by_id = {s["id"]: s for s in stores}
+    products_by_id = {p["id"]: p for p in products}
+    posts, post_errors, drafts = load_posts(POSTS_DIR, products_by_id)
+    if post_errors:
+        raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
+    post_by_product = {p["product_id"]: p for p in posts if p["type"] == "product"}
     # Regla del dueño (1 dic 2026): solo se publica lo que tiene link
     # de referido efectivo. Los productos sin link quedan en datos,
     # pendientes de que su link se recoja y se verifique.
@@ -676,6 +1009,7 @@ def build_site(out_dir: Path) -> dict:
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
         "radar_panel_html": radar_panel_html(featured, history, rates),
         "verified_cards": verified_cards,
+        "recent_posts_html": recent_posts_html(posts),
     }
     pages["/"] = render_page(
         site, rates, render_template(index_tpl, index_ctx),
@@ -740,6 +1074,10 @@ def build_site(out_dir: Path) -> dict:
                 360, 110, "detail",
             ),
             "buy_html": buy_html(p, stores_by_id),
+            "blog_post_link_html": (
+                f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
+                "Leer el análisis completo en el blog →</a></p>"
+            ) if p["id"] in post_by_product else "",
             "price_note": note,
             "price_source": source,
             "price_source_date": source_date,
@@ -752,6 +1090,80 @@ def build_site(out_dir: Path) -> dict:
             f"{note}"[:160],
             f"/producto/{p['id']}/", p["niche"],
         )
+
+    # Blog: índice + un post por publicación (los borradores no se generan).
+    blog_index_tpl = (TEMPLATES_DIR / "blog_index.html").read_text(encoding="utf-8")
+    pages["/blog/"] = render_page(
+        site, rates, render_template(blog_index_tpl, {
+            "blog_description": (
+                "Análisis de ofertas con precio y veredicto verificados: "
+                "cuánto cuesta hoy, cuál es su mínimo histórico y si "
+                "conviene comprar."
+            ),
+            "blog_list_html": blog_index_html(posts),
+        }),
+        f"Blog — {site['site_name']}",
+        "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
+        "mínimo histórico y veredicto.",
+        "/blog/", "blog",
+    )
+    blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
+    for post in posts:
+        if post["type"] == "product":
+            product = post["product"]
+            _verdict, tone = featured_verdict(product, history)
+            label = VERDICT_LABELS[tone]
+            display_title = (
+                f"{product['name']} hoy: {post_price_display(product)} ({label})"
+            )
+            description = blog_meta_description(product, history, label)
+            intro = (
+                verdict_box_html(product, history)
+                + '<div class="blog-price-block">'
+                + price_html(product, rates)
+                + '<div class="product-detail-sparkline">'
+                + sparkline_svg(
+                    price_observations(
+                        product["id"], history, product["price"]["currency"]),
+                    360, 110, "detail",
+                )
+                + "</div>"
+                + history_html(product, history)
+                + "</div>"
+                + '<div class="blog-buy"><p class="eyebrow">COMPRA</p>'
+                + buy_html(product, stores_by_id)
+                + "</div>"
+                + observations_table_html(product, history, stores_by_id)
+            )
+            updated_line = (
+                f"Precios verificados el {product['price']['source_date']} · "
+                f"Post actualizado el {post['updated']}"
+            )
+        else:
+            display_title = post["title"]
+            description = post["description"]
+            intro = ""
+            updated_line = f"Post actualizado el {post['updated']}"
+        post["display_title"] = display_title
+        post["description"] = description
+        content = render_template(blog_post_tpl, {
+            "post_date": post["date"],
+            "display_title": display_title,
+            "intro_html": intro,
+            "body_html": post["body_html"],
+            "updated_line": updated_line,
+        }) + blog_post_jsonld(post, site, display_title, description)
+        pages[f"/blog/{post['slug']}/"] = render_page(
+            site, rates, content,
+            f"{display_title} | {site['site_name']}",
+            description,
+            f"/blog/{post['slug']}/", "blog",
+        )
+
+    # Enlaces internos: el build falla si alguno apunta a una página
+    # que no existe (plan §3.5).
+    for path, html_text in pages.items():
+        validate_internal_links(pages, html_text, path)
 
     # Escritura atómica: se construye en temporal y se mueve a out_dir.
     tmp = Path(tempfile.mkdtemp(prefix="gangaka-build-", dir=ROOT_DIR))
@@ -800,6 +1212,8 @@ def build_site(out_dir: Path) -> dict:
         "products": len(publishable),
         "verified": len([p for p in publishable if p["price"]["status"] == "verified"]),
         "pending": len([p for p in publishable if p["price"]["status"] == "pending"]),
+        "posts": len(posts),
+        "drafts": drafts,
         "stores": len(stores),
         "out_dir": str(out_dir),
     }
@@ -815,19 +1229,25 @@ def main(argv: list | None = None) -> int:
 
     if args.check:
         data = load_data()
+        posts, post_errors, drafts = load_posts(
+            POSTS_DIR, {p["id"]: p for p in data["products"]})
+        if post_errors:
+            raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
         n = len(data["products"])
         v = sum(1 for p in data["products"] if p["price"]["status"] == "verified")
         print(f"Validación correcta: {n} productos ({v} con precio verificado), "
               f"{len(data['stores'])} tiendas, "
               f"tasas del {data['rates']['date']} "
               f"({len(data['rates']['rates'])} monedas), "
-              f"{len(data['history'])} observaciones de precio.")
+              f"{len(data['history'])} observaciones de precio, "
+              f"{len(posts)} posts publicados ({drafts} borradores).")
         return 0
 
     summary = build_site(ROOT_DIR / args.out)
     print(f"Sitio generado en {summary['out_dir']} "
           f"({summary['pages']} páginas, {summary['products']} productos: "
           f"{summary['verified']} verificados, {summary['pending']} pendientes, "
+          f"{summary['posts']} posts publicados ({summary['drafts']} borradores), "
           f"{summary['stores']} tiendas).")
     return 0
 
