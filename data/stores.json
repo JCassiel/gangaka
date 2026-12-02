@@ -9,9 +9,9 @@
     "id": "amazon-mx",
     "name": "Amazon México",
     "program_url": "https://afiliados.amazon.com.mx/",
-    "referral_url": null,
+    "referral_url": "https://www.amazon.com.mx/?tag=recomendalia-20",
     "requirements": "3 ventas calificadas en los primeros 180 días o la cuenta se cierra",
-    "status": "pending-link"
+    "status": "active"
   },
   {
     "commission": "PC y componentes 2.5%; consolas y videojuegos físicos 1%; videojuegos digitales 2%; TV 2%; deportes 3%; audífonos 3%; resto 4%",
@@ -19,7 +19,7 @@
     "countries": [
       "LATAM"
     ],
-    "how_to_collect": "Abrir cuenta Amazon Associates US (acepta afiliados internacionales, formulario W-8BEN) desde el navegador de Cassiel y recoger el link. Sin inventar.",
+    "how_to_collect": "Abrir cuenta Amazon Associates US (acepta afiliados internacionales, formulario W-8BEN) desde el navegador de Cassiel y recoger el link. Sin inventar. Verificación 1 dic 2026: sin confirmar desde el navegador (la página US pide inicio de sesión y bloqueó al agente); Cassiel lo revisa él mismo.",
     "id": "amazon-us",
     "name": "Amazon US (Associates)",
     "program_url": "https://affiliate-program.amazon.com/",
@@ -37,9 +37,9 @@
     "id": "mercadolibre-mx",
     "name": "Mercado Libre Afiliados (México)",
     "program_url": "https://www.mercadolibre.com.mx/afiliados",
-    "referral_url": null,
+    "referral_url": "https://www.mercadolibre.com.mx/social/cassiel?matt_word=cassielrom&matt_tool=20380413&forceInApp=tr",
     "requirements": "Cuenta Mercado Libre MX + RFC y constancia de situación fiscal; pago mínimo $100 MXN",
-    "status": "pending-link"
+    "status": "active"
   },
   {
     "commission": "Electrónica 3-5%; teléfonos 3%; moda hasta 9% (tarifa por producto, se consulta en el panel)",
@@ -51,8 +51,8 @@
     "id": "aliexpress",
     "name": "AliExpress Portals",
     "program_url": "https://portals.aliexpress.com/",
-    "referral_url": null,
+    "referral_url": "https://s.click.aliexpress.com/e/_c3Z6j9mH",
     "requirements": "Cuenta Portals; pago mínimo ~$16 USD reportado",
-    "status": "pending-link"
+    "status": "active"
   }
 ]

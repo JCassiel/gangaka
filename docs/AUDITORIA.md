@@ -28,5 +28,15 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   aplicados.
 - 1 dic 2026 — Verificación: pytest 16 en verde, build --check + build
   OK (21 páginas, 18 productos: 11 verificados, 7 pendientes, 4 tiendas).
-- Pendiente: despliegue en Cloudflare Pages + recoger los 4 links de
-  referidos del navegador de Cassiel.
+- 1 dic 2026 — Links de referidos CARGADOS (3 de 4) desde el navegador
+  de Cassiel: Amazon MX (tag recomendalia-20, verificado con el
+  comprobador de Amazon), AliExpress
+  (s.click.aliexpress.com/e/_c3Z6j9mH), Mercado Libre MX (perfil social
+  cassielrom; ML no tiene link general de home, los links son por
+  producto). Amazon US sin verificar (la página bloqueó al agente; lo
+  revisa Cassiel). Test de links actualizado a los valores verificados;
+  pytest 16 en verde, build OK. ⚠️ Amazon MX tiene la información
+  fiscal incompleta y los pagos bloqueados; ML pide documentos fiscales
+  en el Facturador.
+- Pendiente: despliegue en Cloudflare Pages + verificación de Amazon US
+  + v2 visual de Gemini Neon (tarea en curso).

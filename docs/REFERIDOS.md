@@ -7,7 +7,7 @@ botón de compra apunta a él. Nunca inventar un link.
 Comisiones verificadas el 1 dic 2026 contra las fuentes oficiales de
 cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 
-## 1. Amazon México — ⏳ PENDIENTE
+## 1. Amazon México — ✅ CARGADO (1 dic 2026)
 
 - **Comisión verificada:** Cómputo/Videojuegos **5% con tope de $800 MXN
   por compra**; Celulares/Audio 7%; resto 8–10%.
@@ -15,8 +15,12 @@ cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 - **Requisito:** 3 ventas calificadas en los primeros 180 días o la
   cuenta se cierra.
 - **Cubre:** México.
-- **Link:** `null` — recoger del navegador de Cassiel (cuenta Amazon
-  Associates MX).
+- **Link:** https://www.amazon.com.mx/?tag=recomendalia-20
+  (tag `recomendalia-20`, verificado con el comprobador de enlaces de
+  Amazon: "Éxito: El enlace corresponde a tu ID de afiliado").
+- **⚠️ Pendiente de Cassiel:** la cuenta muestra un aviso de información
+  fiscal incompleta y los pagos están bloqueados hasta completarla.
+- **Actividad:** 0 clics, 0 pedidos, 0 comisiones en los últimos 30 días.
 - **Fuente:** tabla oficial afiliados.amazon.com.mx.
 
 ## 2. Amazon US (Associates) — ⏳ PENDIENTE
@@ -28,11 +32,13 @@ cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 - **Requisito:** cuenta Associates US + formulario W-8BEN (afiliado
   internacional).
 - **Cubre:** resto de Latinoamérica que compra en amazon.com.
-- **Link:** `null` — abrir la cuenta desde el navegador de Cassiel y
-  recoger el link.
+- **Link:** `null` — verificación 1 dic 2026 sin confirmar desde el
+  navegador (la página US pide inicio de sesión y bloqueó al agente);
+  Cassiel lo revisa él mismo en su navegador. Si no tiene cuenta,
+  crearla + W-8BEN es paso suyo.
 - **Fuente:** Amazon US Standard Commission Income Statement (nov 2026).
 
-## 3. Mercado Libre Afiliados (México) — ⏳ PENDIENTE
+## 3. Mercado Libre Afiliados (México) — ✅ CARGADO (1 dic 2026)
 
 - **Comisión verificada:** electrónica, celulares y computación **7%
   directa / 3.5% indirecta**. Otras fuentes reportan hasta 10–14% en
@@ -43,11 +49,19 @@ cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 - **Cubre:** México. El programa es **por país** (MX, Brasil, Argentina,
   Chile; Colombia parcial) y exige cuenta + situación fiscal local:
   como residente mexicano, Cassiel solo puede cobrar ML en México.
-- **Link:** `null` — recoger del navegador de Cassiel (cuenta ML
-  Afiliados MX).
+- **Link:** https://www.mercadolibre.com.mx/social/cassiel?matt_word=cassielrom&matt_tool=20380413&forceInApp=tr
+  (perfil de afiliado, etiqueta `cassielrom`). ML **no tiene link
+  general de home**: el generador rechaza URLs que no son de producto;
+  los links de compra se generan por producto y apuntan al perfil del
+  afiliado. Perfil público verificado:
+  https://www.mercadolibre.com.mx/social/cassiel/lists (lista "Mis
+  recomendaciones").
+- **⚠️ Pendiente de Cassiel:** el Facturador pide documentos fiscales
+  para cobrar las comisiones.
+- **Actividad:** 0 clics y 0 pedidos en los últimos 30 días.
 - **Fuente:** tabla Hotmart nov 2026 + prensa del programa.
 
-## 4. AliExpress Portals — ⏳ PENDIENTE
+## 4. AliExpress Portals — ✅ CARGADO (1 dic 2026)
 
 - **Comisión verificada:** electrónica **3–5%**; teléfonos 3%; moda
   hasta 9%. Tarifa por producto (se consulta en el panel, no hay tabla
@@ -56,18 +70,20 @@ cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 - **Requisito:** cuenta Portals; pago mínimo ~$16 USD reportado.
 - **Cubre:** todo Latinoamérica desde el día 1 (un solo programa global).
   Es la columna vertebral fuera de México.
-- **Link:** `null` — recoger del navegador de Cassiel (cuenta Portals) +
-  clave API para el seguimiento de precios.
+- **Link:** https://s.click.aliexpress.com/e/_c3Z6j9mH
+  (generado en el Link Generator: Tracking ID default, Ship to México).
+- **Actividad:** 0 pedidos, 0 comisión estimada y 0 clics en los últimos
+  7 días.
 - **Fuente:** panel de AliExpress Portals (tarifas por producto).
 
 ## Resumen
 
 | Programa | Comisión tech | Cubre | Estado |
 |---|---|---|---|
-| Amazon MX | 5% (tope $800) | México | ⏳ PENDIENTE |
+| Amazon MX | 5% (tope $800) | México | ✅ CARGADO |
 | Amazon US | 1–2.5% en tech | Resto LATAM | ⏳ PENDIENTE |
-| Mercado Libre MX | 7% directa | México | ⏳ PENDIENTE |
-| AliExpress | 3–5% | Toda LATAM | ⏳ PENDIENTE |
+| Mercado Libre MX | 7% directa | México | ✅ CARGADO |
+| AliExpress | 3–5% | Toda LATAM | ✅ CARGADO |
 
 **Mecánica del sitio por país del visitante:** MX → Amazon MX + ML MX +
 AliExpress; resto de LATAM → Amazon US + AliExpress. Detección por zona

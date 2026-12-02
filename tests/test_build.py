@@ -112,11 +112,19 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["rog-xbox-ally-x-2025"]["price"]["max"] == 16000
 
 
-def test_ningun_link_de_referido_inventado():
-    stores = load("stores.json")
+def test_links_de_referido_verificados():
+    stores = {s["id"]: s for s in load("stores.json")}
     assert len(stores) == 4
-    assert all(s["referral_url"] is None for s in stores)
-    assert all(s["status"] == "pending-link" for s in stores)
+    # Links copiados del navegador de Cassiel el 1 dic 2026 y verificados en vivo.
+    assert stores["amazon-mx"]["referral_url"] == "https://www.amazon.com.mx/?tag=recomendalia-20"
+    assert stores["amazon-mx"]["status"] == "active"
+    assert stores["aliexpress"]["referral_url"] == "https://s.click.aliexpress.com/e/_c3Z6j9mH"
+    assert stores["aliexpress"]["status"] == "active"
+    assert stores["mercadolibre-mx"]["referral_url"] == "https://www.mercadolibre.com.mx/social/cassiel?matt_word=cassielrom&matt_tool=20380413&forceInApp=tr"
+    assert stores["mercadolibre-mx"]["status"] == "active"
+    # Amazon US sigue sin verificar: sin link y sin inventar.
+    assert stores["amazon-us"]["referral_url"] is None
+    assert stores["amazon-us"]["status"] == "pending-link"
     for p in load("products.json"):
         assert all(url is None for url in p["links"].values())
 
