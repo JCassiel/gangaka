@@ -49,6 +49,8 @@ PRODUCT_IMAGE_HEIGHT = 900
 # src/assets/blog/, se copian a /blog-img/. Para Google Discover la
 # imagen debe medir al menos 1200 px de ancho.
 BLOG_IMAGES_DIR = ASSETS_DIR / "blog"
+# Pages Functions (P0-3): el colector de clics salientes /api/clicks.
+FUNCTIONS_DIR = ROOT_DIR / "functions"
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -616,8 +618,12 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
         url = (product.get("links") or {}).get(store_id)
         if url:
             store = stores_by_id.get(store_id, {})
+            # data-click-* (P0-3): main.js envía un beacon a /api/clicks
+            # con el producto y la tienda, sin bloquear la navegación.
             buttons.append(
-                f'<li><a href="{html.escape(url, quote=True)}" rel="sponsored nofollow">'
+                f'<li><a href="{html.escape(url, quote=True)}" rel="sponsored nofollow"'
+                f' data-click-product="{html.escape(product["id"], quote=True)}"'
+                f' data-click-store="{html.escape(store_id, quote=True)}">'
                 f'Comprar en {html.escape(store.get("name", store_id))}</a></li>'
             )
     if not buttons:
@@ -1613,6 +1619,11 @@ def build_site(out_dir: Path) -> dict:
         # Activos estáticos
         shutil.copyfile(STYLES_FILE, tmp / "main.css")
         shutil.copyfile(JS_FILE, tmp / "main.js")
+        # Pages Functions (P0-3): el colector /api/clicks vive en
+        # functions/ y se copia tal cual a la salida del build.
+        if FUNCTIONS_DIR.is_dir():
+            shutil.copytree(FUNCTIONS_DIR, tmp / "functions",
+                            dirs_exist_ok=True)
         if FAVICON_FILE.exists():
             shutil.copyfile(FAVICON_FILE, tmp / "favicon.svg")
         if OG_IMAGE_FILE.exists():

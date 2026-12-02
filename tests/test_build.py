@@ -849,6 +849,28 @@ def test_pagina_404_real(tmp_path):
     assert sitemap.count("<url>") == 256
 
 
+def test_medicion_clics_salientes(tmp_path):
+    """P0-3: los botones de compra llevan data-click-*; main.js envía el
+    beacon a /api/clicks; la Function se copia a la salida del build."""
+    by_id = {p["id"]: p for p in load("products.json")}
+    stores_by_id = {s["id"]: s for s in load("stores.json")}
+    html_buy = B.buy_html(by_id["nintendo-switch-2"], stores_by_id)
+    assert 'data-click-product="nintendo-switch-2"' in html_buy
+    assert 'data-click-store="mercadolibre-mx"' in html_buy
+    assert 'rel="sponsored nofollow"' in html_buy
+    out = tmp_path / "site"
+    B.build_site(out)
+    fn = out / "functions" / "api" / "clicks.js"
+    assert fn.is_file()
+    assert "onRequestPost" in fn.read_text(encoding="utf-8")
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "/api/clicks" in js
+    assert "sendBeacon" in js
+    ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'data-click-product="nintendo-switch-2"' in ficha
+
+
 # --- Tema fitness (naranja) vs tech (lima) ---
 
 

@@ -3,6 +3,9 @@
 //    sin IP, sin backend, sin cookies).
 // 2) Filtros progresivos por categoría y estado de precio en páginas de nicho
 //    (los controles empiezan hidden y solo se muestran cuando hay tarjetas).
+// 3) Medición de clics salientes: cada clic en un botón de compra envía un
+//    beacon POST a /api/clicks (Pages Function), sin bloquear la navegación
+//    ni usar cookies.
 (() => {
   "use strict";
 
@@ -162,9 +165,33 @@
     applyFilters();
   }
 
+  function initClickTracking() {
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a[data-click-product]");
+      if (!link) return;
+      const payload = JSON.stringify({
+        product_id: link.getAttribute("data-click-product"),
+        store: link.getAttribute("data-click-store") || "",
+        page: location.pathname
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/clicks",
+            new Blob([payload], { type: "application/json" }));
+        } else {
+          fetch("/api/clicks", {
+            method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json" }, body: payload
+          }).catch(() => {});
+        }
+      } catch (e) { /* la medición nunca debe romper la compra */ }
+    });
+  }
+
   function main() {
     initLocalPrices();
     initNicheFilters();
+    initClickTracking();
   }
 
   if (document.readyState === "loading") {
