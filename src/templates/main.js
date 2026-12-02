@@ -13,6 +13,10 @@
 //    PerformanceObserver nativo (sin librerías ni cookies); un solo beacon
 //    POST a /api/vitals al salir de la página. Los valores quedan en los
 //    logs del Worker (sin KV no hay agregación; ver docs/RENDIMIENTO.md).
+// 5) Seguimiento local de precios (P0-6 parcial): el botón "Seguir este
+//    precio" de cada ficha guarda {id, precio, fecha} en localStorage y
+//    /seguimientos/ lo compara con el precio actual de /buscar.json.
+//    Sin cuenta, sin correo y SIN avisos: no hay canal (ver docs/ALERTAS.md).
 (() => {
   "use strict";
 
@@ -462,6 +466,108 @@
     });
   }
 
+  // Seguimiento local de precios (P0-6 parcial): sin backend, sin
+  // cuenta y sin avisos. La clave es fija y solo vive en este navegador.
+  const FOLLOW_KEY = "gangaka-seguimientos";
+
+  function loadFollowed() {
+    try {
+      const raw = window.localStorage.getItem(FOLLOW_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(
+        item => item && typeof item.id === "string"
+          && typeof item.price === "number") : [];
+    } catch (e) { return []; }
+  }
+
+  function saveFollowed(list) {
+    try { window.localStorage.setItem(FOLLOW_KEY, JSON.stringify(list)); }
+    catch (e) { /* almacenamiento no disponible: el botón no hace nada */ }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>\"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+
+  function initFollowButtons() {
+    const buttons = document.querySelectorAll("[data-follow-button]");
+    if (!buttons.length) return;
+    const followed = loadFollowed();
+    buttons.forEach(btn => {
+      const id = btn.getAttribute("data-product-id");
+      const isFollowing = followed.some(item => item.id === id);
+      btn.setAttribute("aria-pressed", isFollowing ? "true" : "false");
+      btn.textContent = isFollowing ? "Siguiendo ✓" : "Seguir este precio";
+      btn.addEventListener("click", () => {
+        const list = loadFollowed();
+        const idx = list.findIndex(item => item.id === id);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = "Seguir este precio";
+        } else {
+          list.push({
+            id,
+            price: parseFloat(btn.getAttribute("data-product-price")),
+            date: new Date().toISOString().slice(0, 10),
+          });
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "Siguiendo ✓";
+        }
+        saveFollowed(list);
+      });
+    });
+  }
+
+  function initSeguimientos() {
+    const listEl = document.querySelector("[data-followed-list]");
+    if (!listEl) return;
+    const followed = loadFollowed();
+    if (!followed.length) return;
+    fetch("/buscar.json").then(response => {
+      if (!response.ok) throw new Error("buscar.json " + response.status);
+      return response.json();
+    }).then(catalog => {
+      const byId = {};
+      catalog.forEach(item => { byId[item.id] = item; });
+      const rows = followed.map(item => {
+        const current = byId[item.id];
+        if (!current) return null;
+        const now = current.price && current.price.amount != null
+          ? current.price.amount : current.min;
+        if (now == null) return null;
+        const diff = Math.round((now - item.price) / item.price * 100);
+        const verdict = diff < 0
+          ? "Bajó " + Math.abs(diff) + "% desde que lo guardaste"
+          : diff > 0
+            ? "Subió " + diff + "% desde que lo guardaste"
+            : "Igual que cuando lo guardaste";
+        return "<article class=\"followed-card\">"
+          + "<h2><a href=\"" + esc(current.url) + "\">" + esc(current.name) + "</a></h2>"
+          + "<p>Guardado: <strong>" + formatMoney(item.price, current.price.currency || "MXN") + "</strong>"
+          + " el " + esc(item.date) + "</p>"
+          + "<p>Hoy: <strong>" + formatMoney(now, current.price.currency || "MXN") + "</strong>"
+          + " (" + esc(verdict) + ", verificado " + esc(current.source_date || "—") + ")</p>"
+          + "<p><button type=\"button\" data-unfollow=\"" + esc(item.id) + "\">Dejar de seguir</button></p>"
+          + "</article>";
+      }).filter(Boolean);
+      if (!rows.length) return;
+      listEl.innerHTML = rows.join("");
+      listEl.querySelectorAll("[data-unfollow]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          saveFollowed(loadFollowed().filter(
+            item => item.id !== btn.getAttribute("data-unfollow")));
+          window.location.reload();
+        });
+      });
+    }).catch(() => {
+      listEl.innerHTML = "<p>No se pudo cargar el catálogo para comparar "
+        + "los precios. Inténtalo de nuevo más tarde.</p>";
+    });
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
@@ -469,6 +575,8 @@
     initCalculator();
     initWebVitals();
     initRecommender();
+    initFollowButtons();
+    initSeguimientos();
   }
 
   if (document.readyState === "loading") {

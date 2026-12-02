@@ -1212,6 +1212,71 @@ h3 {
 
 /* --- Comparador multi-tienda (P0-9) --- */
 
+/* --- Seguimiento local de precios (P0-6 parcial) --- */
+
+.follow-box {
+  margin-top: var(--sp-5);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+}
+
+.follow-box p {
+  margin-bottom: var(--sp-2);
+}
+
+.follow-honest {
+  color: var(--tinta-2);
+  font-size: 0.9rem;
+}
+
+.follow-button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.follow-button[aria-pressed="true"] {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-tinta);
+}
+
+.followed-card {
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.followed-card h2 {
+  font-size: 1.1rem;
+  margin-bottom: var(--sp-1);
+}
+
+.followed-card p {
+  margin-bottom: var(--sp-1);
+}
+
+.followed-card button {
+  padding: var(--sp-1) 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
 .product-comparator {
   margin-top: var(--sp-5);
 }

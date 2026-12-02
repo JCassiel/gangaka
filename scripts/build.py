@@ -1055,6 +1055,33 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
     )
 
 
+def follow_html(product: dict) -> str:
+    """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
+    localStorage del navegador y lo muestra en /seguimientos/.
+
+    NUNCA promete avisos por correo, WhatsApp ni Telegram: no existe
+    ningún canal de avisos (WhatsApp lo crea Cassiel; Telegram pendiente
+    de su setup). El texto lo dice en la propia ficha, ver docs/ALERTAS.md.
+    """
+    amount = current_amount(product)
+    if amount is None:
+        return ""
+    return (
+        '<div class="follow-box" data-follow-box>'
+        '<p class="eyebrow">SEGUIR ESTE PRECIO</p>'
+        "<p>¿Esperas a que baje? Guarda este precio en tu navegador y "
+        "compáralo cuando vuelvas: en "
+        '<a href="/seguimientos/">Mis seguimientos</a> ves el precio '
+        "actual contra el que guardaste.</p>"
+        '<p class="follow-honest">Sin cuenta y sin correo. No te vamos a '
+        "avisar por ningún canal: todavía no hay canal de avisos.</p>"
+        '<button type="button" class="follow-button" data-follow-button '
+        f'data-product-id="{html.escape(product["id"], quote=True)}" '
+        f'data-product-price="{amount}">Seguir este precio</button>'
+        "</div>"
+    )
+
+
 def parse_rating(note: str | None) -> tuple[float | None, int | None]:
     """Extrae (ratingValue, reviewCount) de la nota verificada.
 
@@ -2053,6 +2080,19 @@ def build_site(out_dir: Path) -> dict:
         "/errores-de-precio/", "errores",
     )
 
+    # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
+    # sin backend y sin promesa de avisos. La lista se renderiza en el
+    # cliente desde /buscar.json (main.js: initSeguimientos).
+    seguimientos_tpl = (TEMPLATES_DIR / "seguimientos.html").read_text(
+        encoding="utf-8")
+    pages["/seguimientos/"] = render_page(
+        site, rates, render_template(seguimientos_tpl, {}),
+        f"Mis seguimientos — {site['site_name']}",
+        "Los precios que guardaste en este navegador, con el precio actual "
+        "verificado al lado. Sin cuenta, sin correo y sin avisos.",
+        "/seguimientos/", "seguimientos",
+    )
+
     # Fichas de producto (solo publicables: con link de referido)
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
     for p in sorted(publishable, key=lambda p: p["id"]):
@@ -2082,6 +2122,7 @@ def build_site(out_dir: Path) -> dict:
             ),
             "buy_html": buy_html(p, stores_by_id),
             "comparator_html": comparator_html(p, stores_by_id),
+            "follow_html": follow_html(p),
             "blog_post_link_html": (
                 f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
                 "Leer el análisis completo en el blog →</a></p>"
