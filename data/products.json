@@ -1879,5 +1879,57 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM3702558528"
+    },
+    "id": "jbl-charge-6",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1Z2uWqZ"
+    },
+    "name": "JBL Charge 6",
+    "niche": "tech",
+    "price": {
+      "amount": 3519.2,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "JBL tienda oficial, MercadoLíder Platinum, +28.3 mil seguidores, 5.0/5 (solo 19 opiniones, todas 5.0 — prueba social modesta), +100 vendidos. Lista $4,399 (20% OFF). Envío gratis (llega entre viernes y domingo; sin distintivo FULL en la ficha). IP68, 28 h de autonomía, modelo JBLCHARGE6BLKAM. $15 cashback en Meli Dólar con tarjeta Mercado Pago. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial JBL",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM4199174238"
+    },
+    "id": "anker-soundcore-select-4-go",
+    "image": null,
+    "links": {
+      "mercadolibre-mx": "https://meli.la/1X7uyAR"
+    },
+    "name": "Anker Soundcore Select 4 Go",
+    "niche": "tech",
+    "price": {
+      "amount": 359.79,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Soundcore tienda oficial, MercadoLíder Platinum, +250 mil ventas, 4.9/5 (78 opiniones), +10,000 vendidos en catálogo. Lista $599 (39% OFF). Envío gratis FULL (llega mañana). IPX7, 20 h, 5 W. $7.20 cashback en Meli Dólar con tarjeta Mercado Pago. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
   }
 ]
