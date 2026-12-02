@@ -45,6 +45,9 @@
   },
   {
     "category": "handhelds",
+    "external_ids": {
+      "mercadolibre-mx": "MLM48921521"
+    },
     "id": "nintendo-switch-2",
     "links": {
       "amazon-mx": null,
@@ -69,6 +72,9 @@
   },
   {
     "category": "handhelds",
+    "external_ids": {
+      "aliexpress": "1005010724920508"
+    },
     "id": "ayn-thor-max",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c3cUz5xX"
@@ -91,6 +97,9 @@
   },
   {
     "category": "handhelds",
+    "external_ids": {
+      "aliexpress": "1005005215387485"
+    },
     "id": "miyoo-mini-plus",
     "links": {
       "aliexpress": null
@@ -113,6 +122,9 @@
   },
   {
     "category": "juegos",
+    "external_ids": {
+      "mercadolibre-mx": "MLM51929491"
+    },
     "id": "mario-kart-world-switch-2",
     "links": {
       "amazon-mx": null,
@@ -137,6 +149,9 @@
   },
   {
     "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM29351013"
+    },
     "id": "huawei-freeclip",
     "links": {
       "aliexpress": null,
@@ -163,6 +178,9 @@
   },
   {
     "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM19176887"
+    },
     "id": "sony-wh-1000xm5",
     "links": {
       "amazon-mx": null,
@@ -209,6 +227,9 @@
   },
   {
     "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM64237212"
+    },
     "id": "huawei-freeclip-2",
     "links": {
       "mercadolibre-mx": "https://meli.la/2nmik8A"
@@ -220,10 +241,10 @@
       "currency": "MXN",
       "max": null,
       "min": null,
+      "note": "Precio de lista $3,999 MXN, 42% OFF (color blanco; negro $2,499, azul $2,399). Precio efectivo $2,284 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Huawei, Tienda oficial, Mercado Líder Platinum, 4.9/5 (1,674 opiniones), envío gratis. Bluetooth 6, batería 38 h. Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — Huawei, Tienda oficial (MLM64237212)",
       "source_date": "2026-12-01",
-      "status": "verified",
-      "note": "Precio de lista $3,999 MXN, 42% OFF (color blanco; negro $2,499, azul $2,399). Precio efectivo $2,284 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Huawei, Tienda oficial, Mercado Líder Platinum, 4.9/5 (1,674 opiniones), envío gratis. Bluetooth 6, batería 38 h. Verificado en vivo 1 dic 2026."
+      "status": "verified"
     },
     "stores": [
       "mercadolibre-mx"
@@ -231,6 +252,9 @@
   },
   {
     "category": "handhelds",
+    "external_ids": {
+      "aliexpress": "1005010724920508"
+    },
     "id": "ayn-thor-base",
     "links": {
       "aliexpress": "https://s.click.aliexpress.com/e/_c3cUz5xX"
@@ -242,10 +266,10 @@
       "currency": "MXN",
       "max": null,
       "min": null,
+      "note": "Cyber Monday: MX$7,372.90 (antes MX$7,760.95, 5% OFF). Precio final aproximado (con envío estándar MX$259.66, entrega 12–22 dic): entre MX$6,612.56 y MX$7,632.56 — en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones); el mínimo del rango es el total verificado en checkout 1 dic con el código MXBF7 (−MX$1,000) + Perks (−MX$20), el máximo es sin cupón. Sin impuestos en el resumen del pedido. La leyenda de la ficha que prometía MX$1,410 off (final MX$6,222.56) no se aplicó en el checkout. Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), +10,000 vendidos, 545 disponibles. Variante Base 8+128GB negra; MX$3,244.08 más barata que el Max 16+512. Cyber Monday termina 3 dic 19:59 CT. Verificado en vivo 1 dic 2026.",
       "source": "AliExpress — AYN Official Store (1005010724920508)",
       "source_date": "2026-12-01",
-      "status": "verified",
-      "note": "Cyber Monday: MX$7,372.90 (antes MX$7,760.95, 5% OFF). Precio final aproximado (con envío estándar MX$259.66, entrega 12–22 dic): entre MX$6,612.56 y MX$7,632.56 — en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones); el mínimo del rango es el total verificado en checkout 1 dic con el código MXBF7 (−MX$1,000) + Perks (−MX$20), el máximo es sin cupón. Sin impuestos en el resumen del pedido. La leyenda de la ficha que prometía MX$1,410 off (final MX$6,222.56) no se aplicó en el checkout. Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), +10,000 vendidos, 545 disponibles. Variante Base 8+128GB negra; MX$3,244.08 más barata que el Max 16+512. Cyber Monday termina 3 dic 19:59 CT. Verificado en vivo 1 dic 2026."
+      "status": "verified"
     },
     "stores": [
       "aliexpress"
