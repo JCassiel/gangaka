@@ -79,9 +79,12 @@
         "enum": [
           "audio",
           "cocina",
+          "equipo",
           "handhelds",
           "juegos",
-          "pc-hardware"
+          "pc-hardware",
+          "suplementos",
+          "wearables"
         ],
         "type": "string"
       },
