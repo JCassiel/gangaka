@@ -524,7 +524,7 @@ def test_links_de_referido_verificados():
     assert by_id["realme-15"]["links"]["mercadolibre-mx"] == "https://meli.la/1asXH49"
     assert by_id["soundcore-q20i"]["links"]["mercadolibre-mx"] == "https://meli.la/24jiZRt"
     assert by_id["sony-wh-ch520"]["links"]["mercadolibre-mx"] == "https://meli.la/1q4T5TK"
-    assert by_id["soundcore-space-one-pro"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM3732662854?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["soundcore-space-one-pro"]["links"]["mercadolibre-mx"] == "https://meli.la/2yrZB9F"
     assert by_id["soundcore-p30i"]["links"]["mercadolibre-mx"] == "https://meli.la/13GyxPn"
     assert by_id["soundcore-p31i"]["links"]["mercadolibre-mx"] == "https://meli.la/2uPFbj9"
     assert by_id["birdman-creatina-450g"]["links"]["mercadolibre-mx"] == "https://meli.la/2v2qrs5"
@@ -534,7 +534,7 @@ def test_links_de_referido_verificados():
     assert by_id["redmi-buds-6-play"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM39962085?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["ninja-creami-nc301laa"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM53899552?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["tp-link-tapo-c210"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM19663400?matt_tool=20380413&matt_word=cassielrom"
-    assert by_id["soundcore-space-2"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM5241333914?matt_tool=20380413&matt_word=cassielrom"
+    assert by_id["soundcore-space-2"]["links"]["mercadolibre-mx"] == "https://meli.la/2L36m2c"
     # Ronda 25, verificación en vivo 2 dic 2026 (G7 SE del banner SiteStripe,
     # comisión 7%; Bip 6 y Flex II del linkbuilder ML; Tarantula Pro
     # del banner SiteStripe, comisión 7%; Nexode 130W y Vention 100W
