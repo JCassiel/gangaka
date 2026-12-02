@@ -116,7 +116,7 @@ def test_links_de_referido_verificados():
     stores = {s["id"]: s for s in load("stores.json")}
     assert len(stores) == 4
     # Links copiados del navegador de Cassiel el 1 dic 2026 y verificados en vivo.
-    assert stores["amazon-mx"]["referral_url"] == "https://www.amazon.com.mx/?tag=recomendalia-20"
+    assert stores["amazon-mx"]["referral_url"] == "https://www.amazon.com.mx/?tag=gangaka-20"
     assert stores["amazon-mx"]["status"] == "active"
     assert stores["aliexpress"]["referral_url"] == "https://s.click.aliexpress.com/e/_c3Z6j9mH"
     assert stores["aliexpress"]["status"] == "active"

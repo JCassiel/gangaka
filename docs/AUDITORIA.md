@@ -38,5 +38,8 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   pytest 16 en verde, build OK. ⚠️ Amazon MX tiene la información
   fiscal incompleta y los pagos bloqueados; ML pide documentos fiscales
   en el Facturador.
+- 1 dic 2026 — Tag Amazon MX cambiado a gangaka-20 (creado en Associates
+  y verificado con el comprobador de Amazon; gangaka.com registrado como
+  sitio web en la cuenta). El tag recomendalia-20 queda sin uso.
 - Pendiente: despliegue en Cloudflare Pages + verificación de Amazon US
   + v2 visual de Gemini Neon (tarea en curso).

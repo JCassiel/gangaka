@@ -15,9 +15,11 @@ cada programa (ver `docs/ARCHITECTURE.md` §6 para las reglas).
 - **Requisito:** 3 ventas calificadas en los primeros 180 días o la
   cuenta se cierra.
 - **Cubre:** México.
-- **Link:** https://www.amazon.com.mx/?tag=recomendalia-20
-  (tag `recomendalia-20`, verificado con el comprobador de enlaces de
-  Amazon: "Éxito: El enlace corresponde a tu ID de afiliado").
+- **Link:** https://www.amazon.com.mx/?tag=gangaka-20
+  (tag `gangaka-20`, creado 1 dic 2026 para Gangaka y verificado con el
+  comprobador de enlaces de Amazon: "Éxito: El enlace corresponde a tu
+  ID de afiliado". gangaka.com registrado como sitio web en la cuenta.
+  El tag viejo `recomendalia-20` queda guardado sin uso.)
 - **⚠️ Pendiente de Cassiel:** la cuenta muestra un aviso de información
   fiscal incompleta y los pagos están bloqueados hasta completarla.
 - **Actividad:** 0 clics, 0 pedidos, 0 comisiones en los últimos 30 días.
