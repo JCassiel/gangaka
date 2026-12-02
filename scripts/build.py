@@ -829,6 +829,37 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
     )
 
 
+def parse_rating(note: str | None) -> tuple[float | None, int | None]:
+    """Extrae (ratingValue, reviewCount) de la nota verificada.
+
+    La nota trae el rating del listing verificado, p. ej. "4.9/5
+    (3,980 opiniones" o "5.0/5 (solo 14 opiniones — base delgada)".
+    Solo se devuelve el par cuando AMBOS datos están presentes y son
+    válidos (1 ≤ rating ≤ 5, conteo > 0); si falta el conteo, se devuelve
+    (None, None) y el JSON-LD no lleva aggregateRating. Nunca se inventa
+    un conteo ni un rating.
+    """
+    if not note:
+        return None, None
+    value = re.search(r"(\d[.,]\d)\s*/\s*5", note)
+    if not value:
+        return None, None
+    rating = float(value.group(1).replace(",", "."))
+    if not 1 <= rating <= 5:
+        return None, None
+    count = re.search(
+        r"(?:solo\s+)?([\d.,]+)\s*(?:reseñas|opiniones|valoraciones|reviews)",
+        note[value.end():],
+        re.IGNORECASE,
+    )
+    if not count:
+        return None, None
+    review_count = int(count.group(1).replace(",", "").replace(".", ""))
+    if review_count <= 0:
+        return None, None
+    return rating, review_count
+
+
 def product_jsonld(product: dict, site: dict, rates: dict) -> str:
     """JSON-LD Product solo cuando el precio está verificado."""
     price = product["price"]
@@ -856,6 +887,15 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
     note = (price.get("note") or "").strip()
     if note:
         data["description"] = note[:300]
+    rating_value, review_count = parse_rating(note)
+    if rating_value is not None and review_count is not None:
+        # P1-16: aggregateRating con datos reales de la nota verificada.
+        data["aggregateRating"] = {
+            "@type": "AggregateRating",
+            "ratingValue": rating_value,
+            "reviewCount": review_count,
+            "bestRating": 5,
+        }
     if usd:
         data["offers"]["priceCurrency"] = price["currency"]
     return (

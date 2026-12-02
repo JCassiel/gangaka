@@ -876,6 +876,70 @@ def test_medicion_clics_salientes(tmp_path):
     assert 'data-click-product="nintendo-switch-2"' in ficha
 
 
+def test_parse_rating():
+    """P1-16: parse_rating extrae (rating, conteo) de la nota verificada;
+    sin conteo no inventa nada."""
+    assert B.parse_rating("4.9/5 (3,980 opiniones") == (4.9, 3980)
+    assert B.parse_rating("5.0/5 (solo 14 opiniones — base delgada)") == (5.0, 14)
+    assert B.parse_rating("4.9/5 con 1,208 reseñas verificadas") == (4.9, 1208)
+    assert B.parse_rating("4,9/5 (1.208 reseñas)") == (4.9, 1208)
+    assert B.parse_rating("4.5/5 sin conteo") == (None, None)
+    assert B.parse_rating("Sin rating en la nota") == (None, None)
+    assert B.parse_rating("6.0/5 (100 opiniones)") == (None, None)
+    assert B.parse_rating("") == (None, None)
+    assert B.parse_rating(None) == (None, None)
+
+
+def test_jsonld_aggregate_rating(tmp_path):
+    """P1-16: JSON-LD Product lleva aggregateRating solo con rating +
+    conteo reales de la nota verificada; sin conteo no se inventa."""
+    site = load("site.json")
+    rates = load("rates.json")
+    by_id = {p["id"]: p for p in load("products.json")}
+
+    def _ld(product):
+        raw = B.product_jsonld(product, site, rates)
+        assert raw.startswith('<script type="application/ld+json">')
+        return json.loads(
+            raw[len('<script type="application/ld+json">'):-len("</script>")]
+        )
+
+    switch = _ld(by_id["nintendo-switch-2"])
+    assert switch["aggregateRating"] == {
+        "@type": "AggregateRating",
+        "ratingValue": 4.9,
+        "reviewCount": 3980,
+        "bestRating": 5,
+    }
+    # Sin rating en la nota: sin aggregateRating.
+    assert "aggregateRating" not in _ld(by_id["huawei-watch-gt-5"])
+    # Sin conteo: no se inventa (nota sintética).
+    prod = {
+        "id": "test-x",
+        "name": "Test X",
+        "price": {
+            "status": "verified",
+            "amount": 1000,
+            "currency": "MXN",
+            "note": "Tienda oficial, 4.5/5.",
+        },
+    }
+    assert "aggregateRating" not in _ld(prod)
+    # En el build: 127 de 128 fichas publicadas llevan aggregateRating
+    # (la única sin rating en su nota es huawei-watch-gt-5).
+    out = tmp_path / "site"
+    B.build_site(out)
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    con_rating = sum(
+        1 for f in fichas if '"aggregateRating"' in f.read_text(encoding="utf-8")
+    )
+    assert con_rating == 127
+    gt5 = (out / "producto" / "huawei-watch-gt-5" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert '"aggregateRating"' not in gt5
+
+
 def test_buscar_json_indice_estatico(tmp_path):
     """P0-7: /buscar.json con el catálogo publicable (id, nombre, nicho,
     categoría, precio, mínimo, fecha, URL)."""
