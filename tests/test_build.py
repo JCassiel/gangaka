@@ -124,9 +124,10 @@ def test_featured_order_y_veredicto():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
-    # Todos en ratio 1.0 con la misma fecha de verificación: desempata el
-    # nombre. Desde la ronda 3 el primero es el 8BitDo ("8" < "a").
-    assert ordered[0]["id"] == "8bitdo-ultimate-2c"
+    # Todos en ratio 1.0: desempata la fecha de verificación más reciente,
+    # luego el nombre. Desde la ronda 4 el primero es el Baseus Bowie MH1
+    # (verificado 2 dic; "Baseus" < "Magcubic" < "Ninja" entre los de esa fecha).
+    assert ordered[0]["id"] == "baseus-bowie-mh1"
     verdict, tone = B.featured_verdict(ordered[0], history)
     assert verdict == "Está en su mínimo histórico"
     assert tone == "min"
@@ -161,8 +162,8 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 39
-    assert len(verified) == 38
+    assert len(products) == 42
+    assert len(verified) == 41
     assert len(pending) == 1
     for p in pending:
         assert p["price"]["amount"] is None
@@ -208,6 +209,10 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["xiaomi-smart-band-9-active"]["price"]["amount"] == 599
     assert by_id["tapo-c200"]["price"]["amount"] == 499
     assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1689
+    # Ronda 4 (3 productos, verificación en vivo 2 dic 2026, noche).
+    assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
+    assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2011.3
+    assert by_id["magcubic-hy320pro"]["price"]["amount"] == 1390.96
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 418.09
 
 
@@ -277,6 +282,11 @@ def test_links_de_referido_verificados():
     assert by_id["tapo-c200"]["links"]["mercadolibre-mx"] == "https://meli.la/27vEFE8"
     assert by_id["xiaomi-tv-box-s-3rd-gen"]["links"]["mercadolibre-mx"] == "https://meli.la/1yzhnQQ"
     assert by_id["8bitdo-ultimate-2c"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3HzVBbP"
+    # Ronda 4, verificación en vivo 2 dic 2026, noche (MH1 del banner
+    # SiteStripe, comisión estimada 7%; Ninja y Magcubic del linkbuilder ML).
+    assert by_id["baseus-bowie-mh1"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_mrt6003"
+    assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["links"]["mercadolibre-mx"] == "https://meli.la/1qg4aoy"
+    assert by_id["magcubic-hy320pro"]["links"]["mercadolibre-mx"] == "https://meli.la/1s4YByF"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -316,6 +326,9 @@ def test_links_de_referido_verificados():
                 ("tapo-c200", "mercadolibre-mx"),
                 ("xiaomi-tv-box-s-3rd-gen", "mercadolibre-mx"),
                 ("8bitdo-ultimate-2c", "aliexpress"),
+                ("baseus-bowie-mh1", "aliexpress"),
+                ("ninja-pro-4-en-1-freidora-aire-5qt", "mercadolibre-mx"),
+                ("magcubic-hy320pro", "mercadolibre-mx"),
             }:
                 assert url is None
 
@@ -334,7 +347,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 38
+    assert len(history) == 41
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -408,31 +421,33 @@ def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
     # 18 tech publicados + 13 fitness publicados + 4 ronda 3 (Band, C200,
-    # TV Box, 8BitDo); 16 posts publicados (12 + 4 de la ronda 3); 15 borradores
-    # (listicle fitness + 7 fitness + 7 tech, 2 dic 2026).
-    # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts ronda 3.
-    assert summary["pages"] == 55
-    assert summary["products"] == 35
-    assert summary["verified"] == 35
+    # TV Box, 8BitDo) + 3 ronda 4 (MH1, Ninja Pro, Magcubic); 16 posts
+    # publicados (12 + 4 de la ronda 3); 18 borradores (listicle fitness +
+    # 7 fitness + 7 tech, 2 dic 2026, + 3 ronda 4).
+    # 34 páginas base + 13 fichas fitness + 4 fichas ronda 3 + 4 posts
+    # ronda 3 + 3 fichas ronda 4.
+    assert summary["pages"] == 58
+    assert summary["products"] == 38
+    assert summary["verified"] == 38
     assert summary["pending"] == 0
     assert summary["posts"] == 16
-    assert summary["drafts"] == 15
+    assert summary["drafts"] == 18
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 35
+    assert len(product_pages) == 38
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 55
+    assert sitemap.count("<url>") == 58
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "35 con precio verificado" in home
+    assert "38 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -450,11 +465,12 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    # Destacado: Thor Base, primero por nombre entre los 18 en su mínimo (ratio 1.0).
-    assert "/producto/ayn-thor-base/" in home
-    assert "AYN Thor Base" in home
+    # Destacado: Baseus Bowie MH1 — ratio 1.0 con la verificación más
+    # reciente (2 dic); desempata el nombre entre los 3 de esa fecha.
+    assert "/producto/baseus-bowie-mh1/" in home
+    assert "Baseus Bowie MH1" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 35
+    assert home.count("sparkline sparkline--card") == 38
 
 
 # --- Tema fitness (naranja) vs tech (lima) ---
