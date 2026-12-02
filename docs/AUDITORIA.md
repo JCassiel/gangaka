@@ -12,3 +12,21 @@ Registro de cambios, verificaciones y decisiones. Solo hechos con fecha.
   REFERIDOS, RUNBOOK). Dominio gangaka.com en compra (no desplegado).
   Links de referido: los 4 en null, pendientes de recoger del navegador
   de Cassiel.
+
+- 1 dic 2026 — Dominio gangaka.com COMPRADO por Cassiel en Cloudflare
+  Registrar ($11.17, 1 año, expira 1 dic 2027; auto-renovación y WHOIS
+  ON). La compra por navegador de Manolo falló antes por interferencia
+  de otra extensión en su Chrome (sin cobro; carrito $11.17 verificado);
+  Cassiel lo compró él mismo.
+- 1 dic 2026 — Repo publicado en GitHub: https://github.com/JCassiel/gangaka
+  (público, master, commit 7c2bb62 verificado con git ls-remote).
+  CI sigue sin trackear (misma regla del scope workflow que TrabajaIA).
+- 1 dic 2026 — Brief Gemini v2 listo: docs/BRIEF_GEMINI_GANGAKA_V2.md
+  (408 líneas). Brief para que Gemini Neon en Alto produzca la v2
+  visual/UX (templates + CSS) sobre el andamiaje v1; el resultado vuelve
+  a Manolo para verificación antes de aplicarse. Sin cambios de diseño
+  aplicados.
+- 1 dic 2026 — Verificación: pytest 16 en verde, build --check + build
+  OK (21 páginas, 18 productos: 11 verificados, 7 pendientes, 4 tiendas).
+- Pendiente: despliegue en Cloudflare Pages + recoger los 4 links de
+  referidos del navegador de Cassiel.
