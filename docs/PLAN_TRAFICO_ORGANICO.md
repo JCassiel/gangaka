@@ -17,14 +17,14 @@ Documentos base: `docs/PLAN_PROYECCION.md` (fases y metas),
 
 ## 0. Estado de partida (1 dic 2026, verificado en los datos)
 
-- **18 productos**, todos tech: 11 con precio verificado, 7 pendientes.
+- **18 productos**, todos tech: 17 con precio verificado, 1 pendiente.
 - **0 productos con link por producto cargado** (los 25 links están
   pendientes de recoger; los 3 links generales de tienda sí están).
-- **12 observaciones de precio** en `data/price_history.json`,
+- **17 observaciones de precio** en `data/price_history.json`,
   todas `verificacion-manual`, fechas 27 nov–1 dic 2026:
-  9 de Facebook Marketplace (usados), 3 de Amazon MX.
-  11 productos tienen historial; **10 tienen exactamente 1
-  observación y 1 tiene 2**. No hay historial real todavía.
+  9 de Mercado Libre, 5 de AliExpress, 3 de Amazon MX.
+  17 productos tienen historial; **los 17 tienen exactamente 1
+  observación**. No hay historial real todavía.
 - **Fitness:** 16 productos semilla (9 verificados, 7 por verificar),
   aún fuera de `data/products.json`.
 - **Blog: andamiaje construido 1 dic 2026 (noche)** — sección /blog/
@@ -237,8 +237,8 @@ un mes antes que la meta de `PLAN_PROYECCION.md`. La meta de
 
 ### 2.1 El problema de hoy: el mínimo es el precio de ayer
 
-Con 10 de 11 productos con 1 sola observación, el mínimo
-histórico es igual al precio actual: hoy los 11 verificados
+Con 17 de 18 productos con 1 sola observación, el mínimo
+histórico es igual al precio actual: hoy los 17 verificados
 muestran "Mínimo histórico" porque no hay con qué compararlos.
 El badge es honesto (el cálculo es correcto) pero **débil**:
 no dice si la oferta es buena, solo que no hay datos mejores.
