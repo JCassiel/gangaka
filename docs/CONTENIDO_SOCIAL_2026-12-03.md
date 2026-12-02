@@ -2803,6 +2803,150 @@ precio final en AliExpress varía por cuenta y cupones.
 
 ---
 
+### A59. Anbernic RG35XX PRO — jue 4 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,195.28;
+checkout verificado MX$985.28 (código MXBF16 −MX$190
++ Perks −MX$20). Vendedor: Anbernic Official Store (96.1%,
+152.4K seguidores). 4.7/5 (144 reseñas), 1,000+ vendidos.
+Handheld retro. Variante verificada: Transparent Teal / Standard
+(0 Games). Envío gratis (19–30 dic). Link de referido:
+https://s.click.aliexpress.com/e/_c4peISF3
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF16 venció. Esta pieza va
+el 4 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Handheld retro Anbernic RG35XX PRO por MX$985.28 en checkout verificado.
+>
+> El Anbernic RG35XX PRO está en MX$1,195.28 en ficha, en la tienda oficial de Anbernic en AliExpress. En checkout verificado queda en MX$985.28 con código. Handheld retro para jugar a los clásicos en cualquier lado, variante Transparent Teal.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: la verificada es Transparent Teal / Standard (0 Games).
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Cuál fue tu primer juego retro?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Anbernic #RetroGaming #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> Anbernic RG35XX PRO: MX$1,195.28 en ficha, MX$985.28 en checkout. Handheld retro, variante Transparent Teal. https://s.click.aliexpress.com/e/_c4peISF3
+
+**Facebook (texto exacto propuesto):**
+
+> Handheld retro Anbernic RG35XX PRO por MX$985.28 en checkout verificado: Anbernic RG35XX PRO en MX$1,195.28. Vendedor: Anbernic Official Store (96.1%, 152.4K seguidores). En checkout verificado queda en MX$985.28 (código MXBF16 −MX$190 + Perks −MX$20). Handheld retro, variante Transparent Teal / Standard (0 Games). Envío gratis (19–30 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c4peISF3
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** consola portátil retro sobre una mesa junto a un control clásico.
+
+---
+
+### A60. UGREEN Nexode 65W CD244 — vie 5 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$580.53;
+checkout verificado MX$480.53 (código MXBF15 −MX$80
++ Perks −MX$20). Vendedor: UGREEN Flagship Store (98.8%,
+248.3K seguidores, tienda de marca). 4.9/5 (903 reseñas),
+5,000+ vendidos. Cargador GaN de 65W. Variante verificada:
+GaN 65W US Plug. Envío gratis (19–30 dic). OJO: la página
+recarga en UK Plug por defecto — hay que elegir US Plug
+explícitamente. Link de referido:
+https://s.click.aliexpress.com/e/_c3csi8R3
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF15 venció. Esta pieza va
+el 5 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Cargador UGREEN Nexode 65W por MX$480.53 en checkout verificado.
+>
+> El UGREEN Nexode 65W CD244 está en MX$580.53 en ficha, en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$480.53 con código. Cargador GaN de 65W, un solo cargador para el día a día.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: la página recarga en UK Plug por defecto, elige US Plug explícitamente.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Un cargador para todo o uno por dispositivo?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Cargador #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Nexode 65W CD244: MX$580.53 en ficha, MX$480.53 en checkout. GaN 65W, variante US Plug. https://s.click.aliexpress.com/e/_c3csi8R3
+
+**Facebook (texto exacto propuesto):**
+
+> Cargador UGREEN Nexode 65W CD244 por MX$480.53 en checkout verificado: UGREEN Nexode 65W CD244 en MX$580.53. Vendedor: UGREEN Flagship Store (98.8%, 248.3K seguidores, tienda de marca). En checkout verificado queda en MX$480.53 (código MXBF15 −MX$80 + Perks −MX$20). Cargador GaN de 65W, variante GaN 65W US Plug. Envío gratis (19–30 dic).
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones. Ojo: la página recarga en UK Plug por defecto — hay que elegir US Plug explícitamente.
+>
+> https://s.click.aliexpress.com/e/_c3csi8R3
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** cargador junto a un teléfono y una laptop sobre un escritorio.
+
+---
+
+### A61. UGREEN Nexode 165W 25000mAh — sáb 6 feb 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$1,497.64;
+checkout verificado MX$1,237.46 (descuento vendedor −MX$40.18
++ código MXBF4 −MX$200 + Perks −MX$20). Vendedor: Ugreen
+Official Store (98.6%, 2.6M seguidores). 4.8/5 (687 reseñas),
+2,000+ vendidos. Power bank de 25000mAh y 165W. Variante
+verificada: 165W (NO 100W/140W 20000mAh). Envío gratis.
+Link de referido:
+https://s.click.aliexpress.com/e/_c3r9DOVP
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**; el código MXBF4 venció. Esta pieza va
+el 6 feb: hay que re-verificar el precio ANTES de publicar. El
+precio final en AliExpress varía por cuenta y cupones.
+
+**Instagram — caption:**
+
+> Power bank UGREEN Nexode 165W por MX$1,237.46 en checkout verificado.
+>
+> La UGREEN Nexode 165W de 25000mAh está en MX$1,497.64 en ficha, en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$1,237.46 con código. 25000mAh y 165W, para pasar el día fuera sin buscar un enchufe.
+>
+> Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar. Y ojo con la variante: la verificada es la de 165W, no la de 100W/140W de 20000mAh.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Power bank o cargador de pared?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #PowerBank #AliExpress
+
+**X (texto exacto propuesto, ~150 caracteres + enlace):**
+
+> UGREEN Nexode 165W 25000mAh: MX$1,497.64 en ficha, MX$1,237.46 en checkout. 25000mAh, 165W. https://s.click.aliexpress.com/e/_c3r9DOVP
+
+**Facebook (texto exacto propuesto):**
+
+> Power bank UGREEN Nexode 165W 25000mAh por MX$1,237.46 en checkout verificado: UGREEN Nexode 165W 25000mAh en MX$1,497.64. Vendedor: Ugreen Official Store (98.6%, 2.6M seguidores). En checkout verificado queda en MX$1,237.46 (descuento vendedor −MX$40.18 + código MXBF4 −MX$200 + Perks −MX$20). Power bank de 25000mAh y 165W, variante 165W (no 100W/140W 20000mAh). Envío gratis.
+>
+> Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el código venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
+>
+> https://s.click.aliexpress.com/e/_c3r9DOVP
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** power bank cargando un teléfono sobre una mesa de café.
+
+---
+
 ## Checklist antes de publicar (cada pieza)
 
 1. [ ] Cassiel aprueba el texto exacto de la pieza.
@@ -2825,11 +2969,11 @@ precio final en AliExpress varía por cuenta y cupones.
       A43, 20 ene para A44, 21 ene para A45, 22 ene para A46, 23 ene
       para A47, 24 ene para A48, 25 ene para A49, 26 ene para A50,
       27 ene para A51 y 28 ene para A52, 29 ene para A53, 30 ene para
-      A54, 31 ene para A55, 1 feb para A56, 2 feb para A57 y 3 feb
-      para A58).
+      A54, 31 ene para A55, 1 feb para A56, 2 feb para A57, 3 feb
+      para A58, 4 feb para A59, 5 feb para A60 y 6 feb para A61).
       Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A58,
+      con un máximo de una por día; si prefiere otras fechas para A9–A61,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
