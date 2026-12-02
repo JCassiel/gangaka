@@ -1,4 +1,4 @@
-# Contenido social — tanda 3 dic 2026 (Gangaka: 18 spotlights)
+# Contenido social — tanda 3 dic 2026 (Gangaka: 26 spotlights)
 
 **Borrador, 2 dic 2026. NADA de esto está publicado ni programado.**
 Todo texto aquí requiere la aprobación de Cassiel al texto exacto antes de
@@ -57,6 +57,12 @@ para los 5 productos nuevos de la ronda 5, el lun 21, mar 22, mié 23, jue
 con las piezas de Gangaka hasta el 20 dic ni con las alertas de TrabajaIA
 (10, 13 y 15 dic).
 
+**Añadido 2 dic (ronda 4 del turno nocturno):** 8 spotlights más (A19–A26)
+para los 8 productos nuevos de la ronda 6 + reservas, el sáb 26, dom 27,
+lun 28, mar 29, mié 30, jue 31 dic, vie 1 y sáb 2 ene, los primeros días
+libres después del 25 dic. No chocan con las piezas de Gangaka hasta el
+25 dic ni con las alertas de TrabajaIA (10, 13 y 15 dic).
+
 | Día | Marca | Red | Pieza |
 |-----|-------|-----|-------|
 | Jue 3 dic | Gangaka | IG / X / FB | Spotlight 1: dock UGREEN 9-en-1 |
@@ -77,6 +83,14 @@ con las piezas de Gangaka hasta el 20 dic ni con las alertas de TrabajaIA
 | Mié 23 dic | Gangaka | IG / X / FB | Spotlight 16: Baseus EP10 Pro ANC |
 | Jue 24 dic | Gangaka | IG / X / FB | Spotlight 17: HAYLOU Flowbuds N55 |
 | Vie 25 dic | Gangaka | IG / X / FB | Spotlight 18: HAYLOU S40 ANC |
+| Sáb 26 dic | Gangaka | IG / X / FB | Spotlight 19: Xiaomi Redmi Watch 6 |
+| Dom 27 dic | Gangaka | IG / X / FB | Spotlight 20: Xiaomi Smart Band 10 Pro |
+| Lun 28 dic | Gangaka | IG / X / FB | Spotlight 21: Xiaomi Robot Vacuum E5 |
+| Mar 29 dic | Gangaka | IG / X / FB | Spotlight 22: MOONDROP Space Travel 2 |
+| Mié 30 dic | Gangaka | IG / X / FB | Spotlight 23: 8BitDo Ultimate 2C Bluetooth |
+| Jue 31 dic | Gangaka | IG / X / FB | Spotlight 24: QCY MeloBuds Pro |
+| Vie 1 ene | Gangaka | IG / X / FB | Spotlight 25: UGREEN Cargador 30W GaN |
+| Sáb 2 ene | Gangaka | IG / X / FB | Spotlight 26: Magcubic HY300 Pro |
 
 ---
 
@@ -813,6 +827,366 @@ puede haber cambiado tras Cyber Monday.
 **Imagen sugerida (Pexels):** audífonos over-ear sobre un escritorio
 junto a una laptop.
 
+### A19. Xiaomi Redmi Watch 6 — sáb 26 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $1,512, lista
+$1,999, 24% OFF. Precio efectivo $1,497 con $15 de cashback en Meli
+Dólar con tarjeta de crédito Mercado Pago. Vendedor: Xiaomi, Tienda
+oficial, Mercado Líder Platinum, 4.9/5 (1,471 opiniones), +1,000
+vendidos, MÁS VENDIDO. Envío gratis (FULL). Variante Negro; también
+hay Glacier Blue $1,699 y Obsidian Black $1,689 en la tienda oficial.
+Link de referido: https://meli.la/2Abbjps
+
+**Instagram — caption:**
+
+> Reloj inteligente sin pagar precio de gama alta.
+>
+> El Xiaomi Redmi Watch 6 está en $1,512, 24% OFF sobre $1,999, en la tienda oficial de Xiaomi en Mercado Libre (4.9/5, 1,471 opiniones, +1,000 vendidos, MÁS VENDIDO). Envío gratis (FULL). Variante Negro.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Pasos, sueño o entrenamientos?
+
+**Hashtags IG:** #Gangaka #Fitness #Xiaomi #Smartwatch #MercadoLibre
+
+**X (texto exacto propuesto, ~149 caracteres + enlace):**
+
+> Xiaomi Redmi Watch 6: $1,512 (24% OFF, antes $1,999), tienda oficial Xiaomi en Mercado Libre, 4.9/5, +1,000 vendidos, MÁS VENDIDO, envío gratis FULL. https://meli.la/2Abbjps
+
+**Facebook (texto exacto propuesto):**
+
+> Reloj inteligente por menos de lo que crees: Xiaomi Redmi Watch 6 en $1,512 (24% OFF sobre $1,999). Vendedor: Xiaomi, Tienda oficial en Mercado Libre, 4.9/5 con 1,471 opiniones y +1,000 vendidos, MÁS VENDIDO. Envío gratis (FULL). Variante Negro; también hay Glacier Blue $1,699 y Obsidian Black $1,689 en la tienda oficial. Con tarjeta Mercado Pago queda en $1,497 con $15 Meli Dólar.
+>
+> https://meli.la/2Abbjps
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** smartwatch negro en la muñeca durante
+ejercicio al aire libre.
+
+### A20. Xiaomi Smart Band 10 Pro — dom 27 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $1,260.03, lista
+$1,999, 36% OFF. Vendedor: Xiaomi, Tienda oficial, Mercado Líder
+Platinum, 4.9/5 (1,506 opiniones), +500 vendidos, MÁS VENDIDO. Envío
+gratis (FULL). Variante Glacier Silver, con GPS. El cupón de $150
+sugerido no existe en vivo. Link de referido:
+https://meli.la/1LMVwZH
+
+**Instagram — caption:**
+
+> La banda tope de Xiaomi, con GPS.
+>
+> La Xiaomi Smart Band 10 Pro (Glacier Silver, con GPS) está en $1,260.03, 36% OFF sobre $1,999, en la tienda oficial de Xiaomi en Mercado Libre (4.9/5, 1,506 opiniones, +500 vendidos, MÁS VENDIDO). Envío gratis (FULL).
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Correr, nadar o medir tu sueño?
+
+**Hashtags IG:** #Gangaka #Fitness #Xiaomi #Smartband #MercadoLibre
+
+**X (texto exacto propuesto, ~163 caracteres + enlace):**
+
+> Xiaomi Smart Band 10 Pro, con GPS: $1,260.03 (36% OFF, antes $1,999), tienda oficial Xiaomi en Mercado Libre, 4.9/5, +500 vendidos, MÁS VENDIDO, envío gratis FULL. https://meli.la/1LMVwZH
+
+**Facebook (texto exacto propuesto):**
+
+> Para medir todo sin llevar el teléfono: Xiaomi Smart Band 10 Pro, con GPS, en $1,260.03 (36% OFF sobre $1,999). Vendedor: Xiaomi, Tienda oficial en Mercado Libre, 4.9/5 con 1,506 opiniones y +500 vendidos, MÁS VENDIDO. Envío gratis (FULL). Variante Glacier Silver.
+>
+> https://meli.la/1LMVwZH
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** banda inteligente en la muñeca de una
+persona corriendo.
+
+### A21. Xiaomi Robot Vacuum E5 — lun 28 dic
+
+**Datos (products.json, verificado 2 dic 2026):** $1,999, lista
+$2,299, 13% OFF. Vendedor: Xiaomi, Tienda oficial, Mercado Líder
+Platinum, 4.6/5 (4,496 opiniones), +1,000 vendidos. Envío gratis
+(FULL). Aspiradora y trapeador 2 en 1, succión de 2,000 Pa, color
+blanco. El precio sugerido de $1,899 y el cupón de $150 no existen en
+vivo. Link de referido: https://meli.la/2BRECJR
+
+**Instagram — caption:**
+
+> Que el robot limpie por ti.
+>
+> La Xiaomi Robot Vacuum E5 (aspiradora y trapeador 2 en 1, succión de 2,000 Pa) está en $1,999, 13% OFF sobre $2,299, en la tienda oficial de Xiaomi en Mercado Libre (4.6/5, 4,496 opiniones, +1,000 vendidos). Envío gratis (FULL). Color blanco.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Aspira, trapea o las dos?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Xiaomi #RobotAspirador #MercadoLibre
+
+**X (texto exacto propuesto, ~180 caracteres + enlace):**
+
+> Xiaomi Robot Vacuum E5, aspiradora y trapeador 2 en 1 (2,000 Pa): $1,999 (13% OFF, antes $2,299), tienda oficial Xiaomi en Mercado Libre, 4.6/5, +1,000 vendidos, envío gratis FULL. https://meli.la/2BRECJR
+
+**Facebook (texto exacto propuesto):**
+
+> El robot que aspira y trapea por ti: Xiaomi Robot Vacuum E5 en $1,999 (13% OFF sobre $2,299). Vendedor: Xiaomi, Tienda oficial en Mercado Libre, 4.6/5 con 4,496 opiniones y +1,000 vendidos. Envío gratis (FULL). Succión de 2,000 Pa, color blanco.
+>
+> https://meli.la/2BRECJR
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** robot aspirador limpiando el piso de una
+sala ordenada.
+
+### A22. MOONDROP Space Travel 2 — mar 29 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$526.90,
+lista MX$619.88, 15% OFF (precio sin impuestos). Precio final
+aproximado MX$569.93–669.93: MX$569.93 con el cupón automático (−MX$80
+en pedidos de MX$400+) y Perks (−MX$20), verificado en checkout e
+incluyendo impuestos (MX$143.03). El código OTD1103 NO aplica (probado
+en checkout). Vendedor: MOONDROP Official Store, 98.4% positivas,
+4.9/5 (1,812 reseñas), +10,000 vendidos. Variante blanca/negra al
+mismo precio. Envío gratis (entrega 9–16 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mMLfO3Z
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 29 dic: hay que re-verificar
+el precio antes de publicar y quitar toda mención al cupón si ya no
+aplica. El precio de ficha puede haber cambiado tras Cyber Monday, y el
+total en checkout incluye impuestos (MX$143.03 en la verificación del
+2 dic).
+
+**Instagram — caption:**
+
+> Audio de audiófilo en unos TWS.
+>
+> Los MOONDROP Space Travel 2 están en ficha MX$526.90, 15% OFF sobre MX$619.88, en la tienda oficial de MOONDROP en AliExpress (4.9/5, 1,812 reseñas, +10,000 vendidos). Envío gratis. Variante blanca o negra, al mismo precio.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen, y el checkout suma impuestos (MX$143.03 en la verificación del 2 dic). Con el cupón automático (−MX$80) y Perks el total quedó en MX$569.93. El código OTD1103 no aplica.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Para escuchar música en serio o para el día a día?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Moondrop #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~195 caracteres + enlace):**
+
+> MOONDROP Space Travel 2, TWS de audiófilo: ficha MX$526.90 (15% OFF, antes MX$619.88), tienda oficial MOONDROP en AliExpress, 4.9/5, +10,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_mMLfO3Z
+
+**Facebook (texto exacto propuesto):**
+
+> Audífonos TWS para escuchar música en serio: MOONDROP Space Travel 2 en ficha MX$526.90 (15% OFF sobre MX$619.88). Vendedor: MOONDROP Official Store en AliExpress, 4.9/5 con 1,812 reseñas y +10,000 vendidos. Envío gratis. Variante blanca o negra, al mismo precio.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen, y el checkout suma impuestos (MX$143.03 en la verificación del 2 dic). Con el cupón automático (−MX$80) y Perks el total quedó en MX$569.93. El código OTD1103 no aplica.
+>
+> https://s.click.aliexpress.com/e/_mMLfO3Z
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos in-ear blancos y negros sobre
+fondo claro.
+
+### A23. 8BitDo Ultimate 2C Bluetooth — mié 30 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$412.49,
+lista MX$602.45, 31% OFF. Precio final aproximado MX$300.04–412.49:
+MX$300.04 con el cupón automático (−MX$80), Perks (−MX$20) y monedas
+(−MX$12.45), verificado en checkout. El precio sugerido de $177 con
+monedas es falso. Vendedor: 8Bitdo Official Store, 99.2% positivas,
+4.9/5 (2,549 reseñas), +10,000 vendidos. Variante Bluetooth 5.0 para
+Switch/Switch 2/Lite/OLED, joysticks Hall Effect, sin dongle 2.4G — es
+distinta del Ultimate 2C 2.4G para PC. Envío gratis (entrega 10–19
+dic). Link de referido:
+https://s.click.aliexpress.com/e/_mtj1vB5
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 30 dic: hay que re-verificar
+el precio antes de publicar y quitar toda mención al cupón si ya no
+aplica. El precio de ficha puede haber cambiado tras Cyber Monday.
+
+**Instagram — caption:**
+
+> El control de Switch que sí cabe en el bolsillo.
+>
+> El 8BitDo Ultimate 2C Bluetooth (Bluetooth 5.0 para Switch/Switch 2/Lite/OLED, joysticks Hall Effect) está en ficha MX$412.49, 31% OFF sobre MX$602.45, en la tienda oficial de 8Bitdo en AliExpress (4.9/5, 2,549 reseñas, +10,000 vendidos). Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón automático, Perks y monedas quedó en MX$300.04 en la verificación del 2 dic. Es la variante Bluetooth, distinta del Ultimate 2C 2.4G para PC.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Para la Switch en casa o de viaje?
+
+**Hashtags IG:** #Gangaka #OfertasTech #8BitDo #NintendoSwitch #AliExpress
+
+**X (texto exacto propuesto, ~206 caracteres + enlace):**
+
+> 8BitDo Ultimate 2C Bluetooth para Switch (Hall Effect): ficha MX$412.49 (31% OFF, antes MX$602.45), tienda oficial 8Bitdo en AliExpress, 4.9/5, +10,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_mtj1vB5
+
+**Facebook (texto exacto propuesto):**
+
+> Control Bluetooth para Switch por menos de lo que crees: 8BitDo Ultimate 2C Bluetooth, con joysticks Hall Effect, en ficha MX$412.49 (31% OFF sobre MX$602.45). Vendedor: 8Bitdo Official Store en AliExpress, 4.9/5 con 2,549 reseñas y +10,000 vendidos. Envío gratis.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón automático (−MX$80), Perks y monedas quedó en MX$300.04 en la verificación del 2 dic. El precio sugerido de $177 con monedas es falso. Es la variante Bluetooth 5.0 para Switch/Switch 2/Lite/OLED, sin dongle 2.4G — distinta del Ultimate 2C 2.4G para PC.
+>
+> https://s.click.aliexpress.com/e/_mtj1vB5
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** control de videojuegos junto a una
+consola Switch.
+
+### A24. QCY MeloBuds Pro — jue 31 dic
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$559.10,
+lista MX$1,590.99, 65% OFF. Precio final aproximado MX$459.10–559.10:
+MX$459.10 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+, vigente
+hasta 3 dic 19:59 CT) y Perks (−MX$20), verificado en checkout (sin
+impuesto en este pedido). Vendedor: QCY Official Store, 97.5%
+positivas, 2.1M seguidores, 4.8/5 (4,280 reseñas), +10,000 vendidos.
+Variante Black. Envío gratis (entrega 10–19 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mMymokL
+
+**Aviso de fecha:** el precio es de Cyber Monday y el cupón MXBF15
+vence el **3 dic a las 19:59 CT**. Esta pieza va el 31 dic: hay que
+re-verificar el precio antes de publicar y quitar toda mención al cupón
+si ya no aplica. El precio de ficha puede haber cambiado tras Cyber
+Monday.
+
+**Instagram — caption:**
+
+> ANC por menos de MX$500.
+>
+> Los QCY MeloBuds Pro están en ficha MX$559.10, 65% OFF sobre MX$1,590.99, en la tienda oficial de QCY en AliExpress (4.8/5, 4,280 reseñas, +10,000 vendidos). Envío gratis. Variante Black.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$459.10, pero ese cupón vence el 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿In-ear con ANC para el día a día?
+
+**Hashtags IG:** #Gangaka #OfertasTech #QCY #Audifonos #AliExpress
+
+**X (texto exacto propuesto, ~183 caracteres + enlace):**
+
+> QCY MeloBuds Pro, in-ear con ANC: ficha MX$559.10 (65% OFF, antes MX$1,590.99), tienda oficial QCY en AliExpress, 4.8/5, +10,000 vendidos, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_mMymokL
+
+**Facebook (texto exacto propuesto):**
+
+> In-ear con ANC por menos de MX$500: QCY MeloBuds Pro en ficha MX$559.10 (65% OFF sobre MX$1,590.99). Vendedor: QCY Official Store en AliExpress, 4.8/5 con 4,280 reseñas y +10,000 vendidos. Envío gratis. Variante Black.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$459.10, pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica.
+>
+> https://s.click.aliexpress.com/e/_mMymokL
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** audífonos in-ear negros sobre fondo
+claro.
+
+### A25. UGREEN Cargador 30W GaN — vie 1 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$281.04,
+lista MX$577.54, 51% OFF (precio sin impuestos). Precio final
+aproximado MX$278.14–350.95: MX$278.14 con el cupón MXBF1 (−MX$50),
+Perks (−MX$20) y monedas (−MX$2.81), verificado en checkout e
+incluyendo impuestos (MX$69.91). Vendedor: Ugreen Official Store,
+98.4% positivas, 4.9/5 (97 reseñas), 600+ vendidos. Variante US GaN
+30W Cable Set, con cable de 1 m 100W incluido. Envío gratis (entrega
+9–14 dic). Link de referido:
+https://s.click.aliexpress.com/e/_mOsioIf
+
+**Aviso de fecha:** el precio es de Cyber Monday y el cupón MXBF1 vence
+el **3 dic a las 19:59 CT**. Esta pieza va el 1 ene: hay que
+re-verificar el precio antes de publicar y quitar toda mención al cupón
+si ya no aplica. El precio de ficha puede haber cambiado tras Cyber
+Monday, y el total en checkout incluye impuestos (MX$69.91 en la
+verificación del 2 dic).
+
+**Instagram — caption:**
+
+> Carga rápida de 30W, con cable incluido.
+>
+> El cargador UGREEN 30W GaN (set con cable de 1 m 100W incluido) está en ficha MX$281.04, 51% OFF sobre MX$577.54, en la tienda oficial de UGREEN en AliExpress (4.9/5, 97 reseñas, 600+ vendidos). Envío gratis.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen, y el checkout suma impuestos (MX$69.91 en la verificación del 2 dic). Con el cupón MXBF1, Perks y monedas quedó en MX$278.14, pero ese cupón vence el 3 dic a las 19:59 CT.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Un cargador para el teléfono y otro para la laptop?
+
+**Hashtags IG:** #Gangaka #OfertasTech #UGREEN #Cargador #AliExpress
+
+**X (texto exacto propuesto, ~179 caracteres + enlace):**
+
+> UGREEN Cargador 30W GaN con cable 100W de 1 m: ficha MX$281.04 (51% OFF, antes MX$577.54), tienda oficial UGREEN en AliExpress, 4.9/5, envío gratis. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_mOsioIf
+
+**Facebook (texto exacto propuesto):**
+
+> Cargador GaN de 30W con su cable incluido: UGREEN 30W GaN, set con cable de 1 m 100W, en ficha MX$281.04 (51% OFF sobre MX$577.54). Vendedor: Ugreen Official Store en AliExpress, 4.9/5 con 97 reseñas y 600+ vendidos. Envío gratis.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen, y el checkout suma impuestos (MX$69.91 en la verificación del 2 dic). Con el cupón MXBF1 (−MX$50), Perks y monedas quedó en MX$278.14, pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica.
+>
+> https://s.click.aliexpress.com/e/_mOsioIf
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** cargador GaN compacto junto a un
+teléfono cargando.
+
+### A26. Magcubic HY300 Pro — sáb 2 ene 2027
+
+**Datos (products.json, verificado 2 dic 2026):** ficha MX$669.90,
+lista MX$2,252.80, 70% OFF (precio sin impuestos). Precio final
+aproximado MX$712.09–850.09: MX$712.09 con un cupón de un solo uso de
+la cuenta (−MX$118) y Perks (−MX$20), verificado en checkout e
+incluyendo impuestos (MX$180.19); con el cupón de la ficha (MX$113 en
+MX$640) el total sería ~MX$737.09, no verificado en checkout.
+Vendedor: Magcubic Projectors Store (Brand+), 4.9/5 (1,727 reseñas) —
+la ficha aclara que las reseñas y ventas son agregadas de artículos
+similares de varios vendedores; este vendedor registra 71 ventas. Solo
+quedan 3 unidades. Envío gratis desde México (entrega 3–9 dic).
+Variante HY300Pro-White, US Plug. Link de referido:
+https://s.click.aliexpress.com/e/_mPXXIpd
+
+**Aviso de fecha:** el precio es de Cyber Monday y la promo terminó el
+**3 dic a las 19:59 CT**. Esta pieza va el 2 ene: hay que re-verificar
+el precio ANTES de publicar y quitar toda mención a los cupones si ya
+no aplican. El precio de ficha puede haber cambiado tras Cyber Monday,
+y el total en checkout incluye impuestos (MX$180.19 en la verificación
+del 2 dic). Además, en la verificación del 2 dic solo quedaban 3
+unidades: re-verifica el stock.
+
+**Instagram — caption:**
+
+> Cine en casa por menos de MX$700 en ficha.
+>
+> El proyector Magcubic HY300 Pro está en ficha MX$669.90, 70% OFF sobre MX$2,252.80, en la tienda Magcubic Projectors Store (Brand+) en AliExpress (4.9/5). Envío gratis desde México. Variante blanca, US Plug.
+>
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen, y el checkout suma impuestos (MX$180.19 en la verificación del 2 dic). Con un cupón de un solo uso y Perks quedó en MX$712.09. Solo quedaban 3 unidades el 2 dic: re-verifica stock y precio antes de publicar.
+>
+> El enlace está en la bio: gangaka.com
+>
+> ¿Qué película vas a ver primero?
+
+**Hashtags IG:** #Gangaka #OfertasTech #Proyector #CineEnCasa #AliExpress
+
+**X (texto exacto propuesto, ~178 caracteres + enlace):**
+
+> Magcubic HY300 Pro, proyector 70% OFF: ficha MX$669.90 (antes MX$2,252.80), tienda Magcubic Brand+ en AliExpress, 4.9/5, envío gratis desde México. Precio aprox. de Cyber Monday. https://s.click.aliexpress.com/e/_mPXXIpd
+
+**Facebook (texto exacto propuesto):**
+
+> Cine en casa por menos de MX$700 en ficha: proyector Magcubic HY300 Pro en MX$669.90 (70% OFF sobre MX$2,252.80). Vendedor: Magcubic Projectors Store (Brand+) en AliExpress, 4.9/5. Envío gratis desde México (entrega 3–9 dic). Variante blanca, US Plug.
+>
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen, y el checkout suma impuestos (MX$180.19 en la verificación del 2 dic). Con un cupón de un solo uso de la cuenta (−MX$118) y Perks quedó en MX$712.09; con el cupón de la ficha (MX$113 en MX$640) sería ~MX$737.09, sin verificar en checkout. Las reseñas de la ficha son agregadas de artículos similares de varios vendedores; este vendedor registra 71 ventas. Solo quedaban 3 unidades el 2 dic: re-verifica stock y precio antes de publicar.
+>
+> https://s.click.aliexpress.com/e/_mPXXIpd
+>
+> Verificado en gangaka.com el 2 dic 2026.
+
+**Imagen sugerida (Pexels):** proyector blanco encendido en una sala
+oscura, con la imagen proyectada en la pared.
+
 ---
 
 ## Checklist antes de publicar (cada pieza)
@@ -830,9 +1204,10 @@ junto a una laptop.
 
 - [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Confirmar las fechas propuestas (3–10, 16 y 17 dic, más 18–20 dic
-      para A11–A13 y 21–25 dic para A14–A18). Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
+      para A11–A13, 21–25 dic para A14–A18 y 26 dic–2 ene para A19–A26).
+      Los spotlights A9 y A10 (16 y 17 dic) quedan fuera
       del rango 3–10 dic porque ese rango tiene 8 días para 10 piezas
-      con un máximo de una por día; si prefiere otras fechas para A9–A18,
+      con un máximo de una por día; si prefiere otras fechas para A9–A26,
       se mueven.
 - [ ] Confirmar que el jue 10 dic puede llevar el spotlight A8 (Echo
       Pop) aunque ese día sale la Alerta 1 de TrabajaIA (distinta marca
@@ -850,6 +1225,7 @@ junto a una laptop.
   ninguno de sus 3 spotlights Gangaka: caja SSD UGREEN 2 dic, Mountup
   MC8014B 11 dic, hervidor SIGNA 14 dic).
 - `~/workspace/gangaka/data/products.json` (precios, descuentos, tiendas,
-  reseñas y enlaces de referido de los 18 productos; los 10 primeros
-  verificados en vivo 1 dic 2026 y los 3 nuevos de la ronda 4 y los 5
-  nuevos de la ronda 5 el 2 dic 2026).
+  reseñas y enlaces de referido de los 26 productos; los 10 primeros
+  verificados en vivo 1 dic 2026, los 3 nuevos de la ronda 4 y los 5
+  nuevos de la ronda 5 el 2 dic 2026, y los 8 nuevos de la ronda 6 +
+  reservas el 2 dic 2026).
