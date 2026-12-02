@@ -187,6 +187,10 @@ def test_links_de_referido_verificados():
     assert by_id["sony-wh-1000xm5"]["links"]["mercadolibre-mx"] == "https://meli.la/2wqgiDn"
     assert by_id["huawei-freeclip"]["links"]["mercadolibre-mx"] == "https://meli.la/1zPmnL7"
     assert by_id["huawei-freeclip-2"]["links"]["mercadolibre-mx"] == "https://meli.la/2nmik8A"
+    # Link de AliExpress del banner SiteStripe, verificado en vivo 1 dic 2026
+    # (un solo link sirve a las dos variantes Thor; comisión estimada 7%).
+    assert by_id["ayn-thor-base"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3cUz5xX"
+    assert by_id["ayn-thor-max"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3cUz5xX"
     # Todo lo demás sigue sin link: nunca inventar uno.
     for p in load("products.json"):
         for store_id, url in p["links"].items():
@@ -196,6 +200,8 @@ def test_links_de_referido_verificados():
                 ("sony-wh-1000xm5", "mercadolibre-mx"),
                 ("huawei-freeclip", "mercadolibre-mx"),
                 ("huawei-freeclip-2", "mercadolibre-mx"),
+                ("ayn-thor-base", "aliexpress"),
+                ("ayn-thor-max", "aliexpress"),
             }:
                 assert url is None
 
@@ -285,25 +291,25 @@ def test_check_no_escribe_y_pasa():
 def test_build_solo_publica_con_link(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    # 5 productos con link de ML verificado; el resto sigue sin link.
-    assert summary["pages"] == 8
-    assert summary["products"] == 5
-    assert summary["verified"] == 5
+    # 5 productos con link de ML verificado + 2 Thor con link de AliExpress.
+    assert summary["pages"] == 10
+    assert summary["products"] == 7
+    assert summary["verified"] == 7
     assert summary["pending"] == 0
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "sitemap.xml", "robots.txt", "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 5
+    assert len(product_pages) == 7
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 8
+    assert sitemap.count("<url>") == 10
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "5 con precio verificado" in home
+    assert "7 con precio verificado" in home
     assert "TBD" not in home
 
     fitness = (out / "fitness/index.html").read_text(encoding="utf-8")
@@ -319,8 +325,8 @@ def test_build_home_radar_del_dia(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "RADAR DEL DÍA" in home
-    # Destacado: FreeClip, primero por nombre entre los 5 en su mínimo (ratio 1.0).
-    assert "/producto/huawei-freeclip/" in home
-    assert "Huawei FreeClip" in home
+    # Destacado: Thor Base, primero por nombre entre los 7 en su mínimo (ratio 1.0).
+    assert "/producto/ayn-thor-base/" in home
+    assert "AYN Thor Base" in home
     assert "radar-badge--min" in home
-    assert home.count("sparkline sparkline--card") == 5
+    assert home.count("sparkline sparkline--card") == 7
