@@ -1654,6 +1654,55 @@ def test_fichas_con_enlace_reportar(tmp_path):
         )
 
 
+def test_fichas_con_reporte_estructurado(tmp_path):
+    """G-REPORT: cada ficha lleva el formulario de reporte estructurado
+    (hidden sin JS) con los 5 tipos de problema, el producto ya
+    rellenado y la nota honesta de que es un correo, no un sistema de
+    tickets; el enlace mailto de siempre queda como respaldo."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for pid in ("nintendo-switch-2", "birdman-creatina-450g",
+                "1more-open-ear-s21"):
+        ficha = (out / "producto" / pid / "index.html").read_text(
+            encoding="utf-8")
+        assert re.search(r'data-report-box[^>]*hidden', ficha)
+        assert f'data-product-id="{pid}"' in ficha
+        assert 'data-contact-email="contacto@gangaka.com"' in ficha
+        for value in ("agotado", "precio", "enlace", "producto", "otro"):
+            assert f'value="{value}"' in ficha
+        assert "No es un sistema de tickets" in ficha
+        assert "data-report-send" in ficha
+        assert "data-report-comment" in ficha
+        # El enlace mailto de siempre queda como respaldo.
+        assert "Reportar un problema con esta oferta" in ficha
+        assert (
+            "mailto:contacto@gangaka.com?subject="
+            f"Problema%20con%20la%20oferta%3A%20{pid}" in ficha
+        )
+
+
+def test_reporte_estructurado_nodo(tmp_path):
+    """La lógica pura del reporte (main.js real del build): el mailto
+    lleva asunto, tipo, precio, comentario y página; sin tipo, correo
+    o id devuelve null."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "report.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Reporte OK" in run.stdout
+
+
 def test_birdman_sin_ventas_de_catalogo(tmp_path):
     """P0-14 (auditorías 2 dic 2026): "+750,000 vendidos (catálogo)"
     fuera de la nota y del post de Birdman (son ventas del catálogo,
