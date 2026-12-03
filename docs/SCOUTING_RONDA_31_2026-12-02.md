@@ -160,3 +160,20 @@ Baseus 10000mAh Magnetic PD 27W ($38.91 USD); Baseus 3-en-1 Magnetic Qi2.2 25W (
 - **FAIL:** AJAZZ AK820 Pro (checkout MX$870.63 vs pista ~$747, +16.5%; solo 2 reseñas, 23 vendidos); FIFINE A6V (checkout MX$732.98 vs pista ~$637; la pista correspondía al Ampligame A6, no al A6V).
 
 **Carga ronda 31 (tope 6/día por la cadencia nueva del 2 dic):** Cubot ES 3, Watch9, P20i, AK820, Uno Robot, SUNDARA. LG OLED en espera (ver arriba).
+
+## I. Carga — COMPLETADA 2 dic ~19:00 (commit 2509179, deploy 325b3b19)
+
+**6/6 cargados y en vivo, con foto real verificada del modelo exacto (1200×900), blog post y observación de precio. 119 tests en verde.**
+
+- **Cubot KingKong ES 3 — $3,586.91** (celulares). Foto frente+espalda del modelo exacto (Walmart). Nota menciona la publicación oficial MLM-4295145590 a $3,521.47.
+- **Samsung Galaxy Watch9 — $6,129.70** (wearables). Foto de la variante exacta Plata con correa Verde (LDLC, 705×705). Nota advierte que la negra $6,089.16 es de Universo Electronico (no oficial, envío desde USA).
+- **Soundcore P20i — $329.01** (audio). Foto negra con estuche abierto y cordón (criticreviewer.com). Nota distingue P30i/P31i y la segunda publicación oficial a $338.01.
+- **AJAZZ AK820 — MX$453.90 → checkout MX$460.37** (pc-hardware, estrena teclados). Foto recortada al teclado (sin logo ni iconos del material de Shopee). Nota: el listado MX$449.90 (Sketch-Gear) no es oficial.
+- **UGREEN Uno 100W Robot — MX$1,005.90 → checkout MX$795.72** (pc-hardware). Foto render oficial UGREEN (fondo verde oscuro). Nota advierte entrega 19–30 dic (plazo largo).
+- **HIFIMAN SUNDARA — MX$2,797.48 → checkout MX$2,270.83** (audio). Foto oficial headphonezone.in. Nota: el Closed-Back es otro modelo.
+
+**Estado tras la carga:** 167 productos, 163 publicados/verificados, 357 páginas, 165 posts, 186 observaciones, 15 categorías. Home: «163 con precio verificado». Verificado en vivo con curl (6 fichas + 6 posts, todos 200; precios y títulos correctos).
+
+**NO cargados:** LG OLED55C6PSA (en espera — efectivo $13,917 con Santander sin verificar; queda en cola: cargar a base $18,199.48 o re-verificar cupones), JBL Grip, kit Tapo C500, JBL Vibe Beam 2, AK820 Pro, FIFINE A6V. Sin cambio: Nintendo Switch 2 $10,999.
+
+**RONDA 31 CERRADA: 6 cargados de 20 explorados (tope diario alcanzado).**
