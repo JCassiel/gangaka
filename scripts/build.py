@@ -30,6 +30,7 @@ import unicodedata
 import urllib.parse
 from collections import Counter
 from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -803,18 +804,25 @@ FLASH_MIN_PCT = 40
 FLASH_WINDOW_DAYS = 3
 
 
-def list_discount(product: dict) -> tuple[float, int] | None:
-    """Descuento vs precio de lista de un producto verificado.
+def discount_pct_raw(lista: float, amount: float) -> float:
+    """% de descuento sin redondear (para ordenar y filtrar, G04)."""
+    return (lista - amount) / lista * 100
 
-    Devuelve (lista, pct) con el % CALCULADO del precio actual y la
-    lista, no copiado de la nota: si el % de la nota difiere más de 2
-    puntos del calculado, la nota es inconsistente y no se usa (nunca
-    publicar un descuento dudoso). None sin lista parseable o sin
-    precio verificado. Las notas usan varias redacciones ("Lista $X
-    (N% OFF)", "Precio de lista $X MXN, N% OFF", "(lista MX$X, N%
-    OFF)", "Lista $X (−N%)"); todas declaran el % y pasan la misma
-    validación.
-    """
+
+def discount_pct(lista: float, amount: float) -> int:
+    """% de descuento con ROUND_HALF_UP (G04, auditoría ChatGPT 3 dic
+    2026): UNA sola función para tarjetas, fichas, blog y rankings —
+    nunca round() de Python (redondeo bancario: 62.5% daba 62)."""
+    raw = Decimal(str(lista - amount)) / Decimal(str(lista)) * 100
+    return int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def _list_discount_parsed(product: dict):
+    """(lista, pct_redondeado, pct_sin_redondear, pct_declarado) o None.
+
+    Núcleo compartido de list_discount y list_discount_raw: el % de la
+    nota debe estar a ≤2 puntos del calculado, si no la nota es
+    inconsistente y no hay descuento fiable."""
     price = product["price"]
     if price["status"] != "verified":
         return None
@@ -831,10 +839,37 @@ def list_discount(product: dict) -> tuple[float, int] | None:
     lista = float(m.group(1).replace(",", ""))
     if lista <= 0 or amount >= lista:
         return None
-    pct = round((lista - amount) / lista * 100)
+    raw = discount_pct_raw(lista, amount)
+    pct = discount_pct(lista, amount)
     if abs(int(m.group(2)) - pct) > 2:
         return None
-    return (lista, pct)
+    return (lista, pct, raw, int(m.group(2)))
+
+
+def list_discount(product: dict) -> tuple[float, int] | None:
+    """Descuento vs precio de lista de un producto verificado.
+
+    Devuelve (lista, pct) con el % CALCULADO del precio actual y la
+    lista, no copiado de la nota: si el % de la nota difiere más de 2
+    puntos del calculado, la nota es inconsistente y no se usa (nunca
+    publicar un descuento dudoso). None sin lista parseable o sin
+    precio verificado. Las notas usan varias redacciones ("Lista $X
+    (N% OFF)", "Precio de lista $X MXN, N% OFF", "(lista MX$X, N%
+    OFF)", "Lista $X (−N%)"); todas declaran el % y pasan la misma
+    validación. El % sale de discount_pct (ROUND_HALF_UP, G04)."""
+    parsed = _list_discount_parsed(product)
+    if parsed is None:
+        return None
+    return (parsed[0], parsed[1])
+
+
+def list_discount_raw(product: dict) -> tuple[float, float] | None:
+    """(lista, % sin redondear) para ordenar y filtrar (G04): el ranking
+    y el umbral de 40% usan el % real, no el redondeado."""
+    parsed = _list_discount_parsed(product)
+    if parsed is None:
+        return None
+    return (parsed[0], parsed[2])
 
 
 def flash_deals(publishable: list) -> list:
@@ -842,7 +877,7 @@ def flash_deals(publishable: list) -> list:
     lista y verificación reciente (≤3 días desde la verificación más
     reciente del catálogo — determinista, no depende de la fecha de la
     corrida). Ordenados por % OFF descendente. Devuelve
-    [(producto, lista, pct)]."""
+    [(producto, lista, pct_sin_redondear)] (G04)."""
     dates = [p["price"].get("source_date") for p in publishable
              if is_valid_date(p["price"].get("source_date"))]
     if not dates:
@@ -850,7 +885,7 @@ def flash_deals(publishable: list) -> list:
     ref = date.fromisoformat(max(dates))
     deals = []
     for p in publishable:
-        disc = list_discount(p)
+        disc = list_discount_raw(p)
         if disc is None or disc[1] < FLASH_MIN_PCT:
             continue
         sd = p["price"].get("source_date")
@@ -859,6 +894,8 @@ def flash_deals(publishable: list) -> list:
         if (ref - date.fromisoformat(sd)).days > FLASH_WINDOW_DAYS:
             continue
         deals.append((p, disc[0], disc[1]))
+    # G04: el orden usa el % sin redondear (un 70.26% va antes que un
+    # 69.29%, aunque ambos se muestren como 70% y 69%).
     deals.sort(key=lambda t: (-t[2], t[0]["name"]))
     return deals
 
@@ -2324,8 +2361,8 @@ def product_card(product: dict, rates: dict, history: list,
         "data_store": (product.get("stores") or [""])[0],
         "data_brand": brand_key(product["name"]),
         "data_discount": (
-            "" if list_discount(product) is None
-            else str(list_discount(product)[1])
+            "" if list_discount_raw(product) is None
+            else f"{list_discount_raw(product)[1]:.2f}"
         ),
         "data_verified": (
             "1" if product["price"]["status"] == "verified" else "0"

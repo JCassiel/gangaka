@@ -1687,6 +1687,12 @@ def test_list_discount():
     assert B.list_discount(prod(100, "Lista $999 (58% OFF).",
                                 status="pending")) is None
     assert B.list_discount(prod(1000, "Lista $999 (58% OFF).")) is None
+    # G04: ROUND_HALF_UP, no redondeo bancario — 62.5% es 63, no 62.
+    assert B.discount_pct(1000, 375) == 63
+    assert B.list_discount(prod(375, "Lista $1,000 (62% OFF).")) == (1000.0, 63)
+    # El % sin redondear es el que ordena y filtra (G04).
+    assert B.list_discount_raw(prod(375, "Lista $1,000 (62% OFF).")) == (
+        1000.0, 62.5)
 
 
 def _flash_product(pid, amount, lista, note_pct, date, status="verified"):
@@ -1707,6 +1713,7 @@ def test_flash_deals():
         _flash_product("e", 400, 1000, 60, "2026-12-02",
                        status="pending"),                    # no verificado
         _flash_product("f", 500, 1000, 90, "2026-12-02"),   # nota inconsistente
+        _flash_product("g", 604, 1000, 40, "2026-12-02"),   # 39.6% real: fuera
     ]
     deals = B.flash_deals(publishable)
     assert [p["id"] for p, _, _ in deals] == ["a", "b"]
@@ -1715,8 +1722,10 @@ def test_flash_deals():
 
 
 def test_pagina_errores_de_precio(tmp_path):
-    """P1-17: /errores-de-precio/ con las ofertas vigentes (11 a 2 dic);
-    en el sitemap; teaser en la home y enlace en el pie; total 280.
+    """P1-17: /errores-de-precio/ con las ofertas vigentes (55 a 3 dic:
+    el 56º, Select 4 Go, tiene 39.93% real — con el % sin redondear
+    de G04 ya no llega al 40%); en el sitemap; teaser en la home y
+    enlace en el pie; total 280.
     Título visible "Grandes descuentos y ofertas relámpago" (la URL se
     queda); el badge duplicado que señalaba la auditoría no existe
     (1 badge por tarjeta, verificado 3 dic 2026)."""
@@ -1726,9 +1735,11 @@ def test_pagina_errores_de_precio(tmp_path):
     page = (out / "errores-de-precio" / "index.html").read_text(encoding="utf-8")
     assert "Grandes descuentos y ofertas relámpago" in page
     assert "aiwa-awtwsgprob" in page
-    assert "anker-soundcore-select-4-go" in page
+    assert "magcubic-hy300-pro" in page
     # Un producto con poco descuento no entra en la página.
     assert "bose-soundlink-flex-ii" not in page
+    # Con el umbral sin redondear (G04), el 39.93% no entra.
+    assert "anker-soundcore-select-4-go" not in page
     # Un badge por tarjeta, sin duplicar.
     assert page.count('<span class="radar-badge') == page.count(
         '<article class="product-card"')
@@ -1930,10 +1941,11 @@ def test_filtros_comerciales(tmp_path):
                    "minDiscount", "onlyVerified", "unit-asc"):
         assert marker in js
     # Birdman (suplemento, ML, 21% OFF, $441/450 g → $98.00/100 g).
+    # G04: data-discount lleva el % sin redondear (21.11), no el 21.
     assert re.search(
         r'<article class="product-card"[^>]*'
         r'data-store="mercadolibre-mx" data-brand="birdman" '
-        r'data-discount="21" data-verified="1" data-unit="98.0"',
+        r'data-discount="21.11" data-verified="1" data-unit="98.0"',
         home,
     )
     products = {p["id"]: p for p in load("products.json")}
