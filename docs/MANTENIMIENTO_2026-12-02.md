@@ -262,3 +262,39 @@ Verificación en vivo en Mercado Libre México (Mac C, sesión firmada). Los 12 
 
 - **(a) Kettlebell 12 kg:** el vendedor actual es TRANSFORMADORADEMETALESGLEZ, Mercado Líder Gold (+1,000 ventas), NO Tienda oficial — esto YA estaba registrado en la ficha desde su carga (producto genérico, vendedor anotado con su historial). Sin acción.
 - **(b) Banco Bywell:** el $912 que se muestra en la ficha es con cupón, no es el precio base ($987). Precio sin cambio; no se tocó.
+
+## Lote 8 — Cocina / hogar-inteligente / suplementos ML (12 productos), 2 dic ~20:25–20:27
+
+Verificación en vivo en Mercado Libre México (Mac C, sesión firmada). Los 12 links de referido funcionan y las 12 publicaciones existen con stock. Ninguna compra.
+
+- **Verificados:** 12
+- **Sin cambio:** 10
+- **Bajaron:** 1
+- **Subieron:** 1
+- **Rotos:** 0
+
+| Producto | Precio cargado → vivo | Veredicto |
+|---|---|---|
+| Tapo C200 | $558.16 | Sin cambio |
+| Xiaomi TV Box S 3rd Gen | $1,689 | Sin cambio |
+| Ninja Pro 4-en-1 | $2,077.96 | Sin cambio |
+| Magcubic HY320PRO | $1,390.96 | Sin cambio |
+| Ninja BN300 | $1,178.78 | Sin cambio |
+| Xiaomi Robot Vacuum E5 | $1,899 | Sin cambio |
+| Birdman Creatine For Women | $479 | Sin cambio |
+| Ninja Creami NC301LAA | $3,857.72 | Sin cambio |
+| Tapo C210 | $593.42 | Sin cambio |
+| Ninja Crispi Pro 6-en-1 | $4,403.56 | Sin cambio |
+| Ninja Professional Plus BN701LAA | $1,573.72 → **$1,585.52** | **Subió $11.80** |
+| Birdman Creatina Monohidratada 450 g | $519 → **$441** | **Bajó $78** |
+
+### Actualizaciones aplicadas
+
+- **Ninja Professional Plus BN701LAA — $1,573.72 → $1,585.52 MXN** (subió $11.80; Tienda oficial Ninja). Lista $2,499 (antes $2,499.99): 36% OFF (antes 37%). Nota, post y tests actualizados; price_history +1 observación. El $1,546.38 de la ficha sigue siendo precio mayorista por 2 o más unidades, no un cupón. Título del post: «Ninja Professional Plus BN701LAA hoy: $1,585.52 MXN (buen precio)» — $11.80 sobre su mínimo ($1,573.72) está dentro del 5%.
+- **Birdman Creatina Monohidratada 450 g — $519 → $441 MXN** (bajó $78; Tienda oficial Birdman). Lista sigue en $559: 21% OFF (antes 7%). Nota, post y tests actualizados; price_history +1 observación. Título del post: «Birdman Creatina Monohidratada 450 g hoy: $441 MXN (buen precio)» — volvió a su mínimo histórico registrado, pero con solo 3 observaciones está por debajo del umbral de 7 para la etiqueta «mínimo histórico» en el título; la narrativa del post sí dice que volvió a su mínimo. Precio por porción: $4.90 (antes $5.77); precio por gramo: ≈ $98 MXN por cada 100 g (antes ≈ $115.33).
+- **Referencias cruzadas:** el post de ON Creatine 300 g comparaba por porción con Birdman a $5.77 y «~33% más cara» — actualizado a $4.90 por porción y «~56% más cara» (4 menciones).
+- price_history.json: 198 → 200 observaciones. Tests: 119 en verde.
+
+### Matices registrados
+
+- Ninguno: los 10 sin cambio no mostraron matices nuevos.
