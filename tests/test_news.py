@@ -188,7 +188,7 @@ def test_offer_box_from_manual():
         "offer_note": "Preventa: envíos en diciembre.",
     }
     html_text = B.offer_box_from_manual(post)
-    assert "MX$5,140.90" in html_text
+    assert "$5,140.90 MXN" in html_text  # format_money, como las fichas
     assert "total en checkout" in html_text
     assert "Precio de ficha MX$6,155.90" in html_text
     assert "Cupón X −MX$995" in html_text
