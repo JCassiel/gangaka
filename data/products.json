@@ -130,24 +130,24 @@
   {
     "category": "juegos",
     "external_ids": {
-      "mercadolibre-mx": "MLM51929491"
+      "mercadolibre-mx": "MLM48926357"
     },
     "id": "mario-kart-world-switch-2",
     "image": "mario-kart-world-switch-2.jpg",
     "links": {
       "amazon-mx": null,
-      "mercadolibre-mx": "https://meli.la/1YZGKcT"
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/mario-kart-world/p/MLM48926357?matt_tool=20380413&matt_word=cassielrom"
     },
     "name": "Mario Kart World (Switch 2)",
     "niche": "tech",
     "price": {
-      "amount": 1499,
+      "amount": 1364.75,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $2,120 MXN, 29% OFF. Precio efectivo $1,484 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Slang, Tienda oficial de Mercado Libre, 4.9/5 (883 opiniones), envío gratis, más vendido. Caveat: carátula japonés, región USA; no es la tienda oficial Nintendo. Verificado en vivo 1 dic 2026.",
-      "source": "Mercado Libre MX — Slang, Tienda oficial (MLM51929491)",
-      "source_date": "2026-12-01",
+      "note": "Tienda oficial Nintendo, MercadoLíder Platinum. 4.9/5 (1,497 opiniones), +5,000 vendidos. Lista $1,999 (31% OFF). Formato físico, Switch 2, 2025. Stock +5, límite de 1 unidad por compra. Envío gratis FULL. Publicación #3659137886. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Nintendo",
+      "source_date": "2026-12-02",
       "status": "verified"
     },
     "stores": [
@@ -4200,6 +4200,58 @@
     },
     "stores": [
       "aliexpress"
+    ]
+  },
+  {
+    "category": "celulares",
+    "external_ids": {
+      "mercadolibre-mx": "MLM48958768"
+    },
+    "id": "xiaomi-poco-c71",
+    "image": "xiaomi-poco-c71.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/celular-xiaomi-poco-c71-dual-sim-64-gb-negro-3-gb-ram/p/MLM48958768?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Xiaomi POCO C71 64GB/3GB RAM",
+    "niche": "tech",
+    "price": {
+      "amount": 2359,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial POCO, MercadoLíder Platinum, +1,000,000 ventas. 4.8/5 (28,051 opiniones), +10,000 vendidos. Lista $3,449 (31% OFF). Variante publicada: negro 64 GB/3 GB RAM. Otras variantes en la misma tienda oficial: azul 64 GB/3 GB $2,639; 4 GB/64 GB $2,799; 128 GB/4 GB $2,999. Unisoc T7250, 6.88\" 120 Hz, 5,200 mAh, 32 MP. Stock +50. Envío gratis FULL. Publicación #3718013749. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial POCO",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "tv",
+    "external_ids": {
+      "mercadolibre-mx": "MLM51184789"
+    },
+    "id": "tcl-qm6k-55",
+    "image": "tcl-qm6k-55.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/televisor-qm6k-qd-mini-led-55-tcl/p/MLM51184789?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "TCL QM6K 55\" QD-Mini LED 4K",
+    "niche": "tech",
+    "price": {
+      "amount": 7900,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial TCL, MercadoLíder Platinum, +1,000,000 ventas. 4.8/5 (661 opiniones), +1,000 vendidos. Lista $12,299 (35% OFF). Precio mínimo actual entre los 8 vendedores (todos desde $7,900); la pista histórica era $7,770. Modelo 55QM6K, QD-Mini LED, 144 Hz, Google TV. Stock +50. Envío gratis FULL. Publicación #3748583044. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial TCL",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
     ]
   }
 ]

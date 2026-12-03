@@ -1,9 +1,9 @@
 ---
 slug: top-5-mayor-descuento-diciembre-2026
 title: "Top 5 ofertas con mayor descuento (diciembre 2026)"
-description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados el 1 de diciembre de 2026 y link de compra activo."
+description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados en vivo y link de compra activo."
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 type: listicle
 ---
 
@@ -27,11 +27,11 @@ $1,925 MXN (lista $2,999 MXN). Precio efectivo $1,910 MXN con $15 de Meli Dólar
 
 [Ficha y compra](/producto/huawei-freeclip/)
 
-## 3. Mario Kart World (Switch 2) — 29% OFF
+## 3. Mario Kart World (Switch 2) — 31% OFF
 
 El juego que convierte cualquier reunión en plan: Mario Kart es el que prendes y todos juegan, sepan o no. Si ya tienes la Switch 2 o la vas a comprar, este es el juego que hace que la consola se use en familia y con amigos, no solo en solitario.
 
-$1,499 MXN (lista $2,120 MXN). Precio efectivo $1,484 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Slang, Tienda oficial de Mercado Libre, 4.9/5 (883 opiniones), envío gratis, más vendido. Ojo: carátula en japonés, región USA; no es la tienda oficial Nintendo.
+$1,364.75 MXN (lista $1,999 MXN). Precio efectivo $1,349.75 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Nintendo, Tienda oficial, MercadoLíder Platinum, 4.9/5 (1,497 opiniones), +5,000 vendidos, envío gratis FULL, más vendido. Precio actualizado el 2 de diciembre de 2026: bajó de MX$1,499.
 
 [Ficha y compra](/producto/mario-kart-world-switch-2/)
 

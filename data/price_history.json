@@ -1390,5 +1390,29 @@
     "product_id": "colmi-r12",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 2359,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-poco-c71",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 7900,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "tcl-qm6k-55",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1364.75,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "mario-kart-world-switch-2",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
