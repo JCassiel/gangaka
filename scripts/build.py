@@ -2685,6 +2685,28 @@ def build_site(out_dir: Path) -> dict:
         "/seguimientos/", "seguimientos",
     )
 
+    # Páginas institucionales (P0-19, auditorías 2 dic 2026): solo
+    # hechos verdaderos — verificación manual en vivo, sin APIs —,
+    # sin autores inventados ni pruebas físicas inventadas.
+    for slug, title, description in (
+        ("como-verificamos", "Cómo verificamos los precios",
+         "Cada precio se comprobó en vivo, en la tienda, antes de "
+         "publicarse: qué se verifica, cómo y con qué limitaciones."),
+        ("metodologia-radar", "Metodología del Radar",
+         "Cómo se calcula el puntaje de valor de cada ficha y qué "
+         "significa el mínimo que ves en las tarjetas."),
+        ("aviso-legal", "Aviso legal",
+         "Enlaces de afiliados, que Gangaka no vende, precios y "
+         "PROFECO."),
+    ):
+        static_tpl = (TEMPLATES_DIR / f"{slug}.html").read_text(
+            encoding="utf-8")
+        pages[f"/{slug}/"] = render_page(
+            site, rates, render_template(static_tpl, {}),
+            f"{title} — {site['site_name']}", description,
+            f"/{slug}/", slug,
+        )
+
     # Juegos digitales: sección + fichas SOLO si hay juegos publicables
     # (puerta is_game_publishable). Sin juegos publicables no se construye
     # nada: ni página, ni menú, ni entradas en el sitemap.

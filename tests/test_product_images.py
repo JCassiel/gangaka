@@ -89,7 +89,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 357
+    assert summary["pages"] == 360
     assert summary["posts"] == 165
     assert summary["drafts"] == 12  # 12 borradores: 3 guías P1-18 + 3 comparativas P1-21 + 6 juegos digitales (2 dic)
     assert summary["products"] == 163
