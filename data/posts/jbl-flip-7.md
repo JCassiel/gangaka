@@ -6,7 +6,7 @@ type: product
 product_id: jbl-flip-7
 ---
 
-El celular suena bajito en la cocina, en la regadera o en una carne asada, y la música se pierde entre la plática. Una bocina portátil cambia eso: la pones donde sea y la música acompaña. La JBL Flip 7 blanca está en Mercado Libre a MX$2,639.20, en la tienda oficial de JBL, con 20% OFF.
+El celular suena bajito en la cocina, en la regadera o en una carne asada, y la música se pierde entre la plática. Una bocina portátil cambia eso: la pones donde sea y la música acompaña. La JBL Flip 7 blanca está en Mercado Libre a MX$2,144.35, en la tienda oficial de JBL, con 35% OFF.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,7 +17,7 @@ El celular suena bajito en la cocina, en la regadera o en una carne asada, y la 
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de JBL, la ficha marca MX$2,639.20 (precio de lista MX$3,299, 20% OFF), con envío gratis por FULL. La tienda es JBL, Tienda oficial, con 4.9/5 y 19,962 opiniones, más de 100 vendidos.
+En Mercado Libre, en la tienda oficial de JBL, la ficha marca MX$2,144.35 (precio de lista MX$3,299, 35% OFF), con envío gratis por FULL. Bajó $494.85 desde los MX$2,639.20 registrados. La tienda es JBL, Tienda oficial, con 4.9/5 y 19,962 opiniones, más de 100 vendidos.
 
 ## Para quién sí
 
@@ -37,7 +37,7 @@ En Mercado Libre, en la tienda oficial de JBL, la ficha marca MX$2,639.20 (preci
 - Vendedor: JBL, Tienda oficial, 4.9/5 con 19,962 opiniones, más de 100 vendidos. Compra solo en la tienda oficial.
 - Modelo: JBL Flip 7, color blanco, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, según la ficha.
-- Precio: MX$2,639.20 frente a un precio de lista de MX$3,299 (20% OFF), verificado en vivo el 2 de diciembre.
+- Precio: MX$2,144.35 frente a un precio de lista de MX$3,299 (35% OFF), verificado en vivo el 2 de diciembre.
 
 ## Preguntas frecuentes
 
@@ -47,7 +47,7 @@ Sí: la ficha es de JBL, Tienda oficial, con 4.9/5 y 19,962 opiniones.
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-MX$2,639.20, con precio de lista de MX$3,299: 20% OFF, verificado en vivo el 2 de diciembre.
+MX$2,144.35, con precio de lista de MX$3,299: 35% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿En qué color está verificada?
 

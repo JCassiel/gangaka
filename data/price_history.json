@@ -1502,5 +1502,13 @@
     "product_id": "amazon-echo-pop",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2144.35,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "jbl-flip-7",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

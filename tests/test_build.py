@@ -347,7 +347,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-nexode-165w-25000mah"]["price"]["amount"] == 1497.64
     assert by_id["playstation-5-slim-digital-825gb"]["price"]["amount"] == 12499.55
     assert by_id["dreame-d15"]["price"]["amount"] == 3958.12
-    assert by_id["jbl-flip-7"]["price"]["amount"] == 2639.2
+    assert by_id["jbl-flip-7"]["price"]["amount"] == 2144.35
     assert by_id["marshall-emberton-iii"]["price"]["amount"] == 3749
     assert by_id["samsung-galaxy-s26-fe"]["price"]["amount"] == 14159.18
     assert by_id["roborock-q7-l5"]["price"]["amount"] == 4499
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 188
+    assert len(history) == 189
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
