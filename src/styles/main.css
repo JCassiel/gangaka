@@ -814,29 +814,6 @@ h3 {
   font-weight: 700;
 }
 
-/* Pie de tarjeta: píldora de tienda + frescura + acción (el layout
- * flex lo pone la regla .product-card-foot existente más abajo). */
-.card-store {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--linea);
-  color: var(--tinta-2);
-}
-
-.card-freshness {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--tinta-2);
-  /* Una sola línea ("Verificado hace 1 día" se partía en dos en la
-   * tarjeta); si no cabe, el pie envuelve antes que cortar el texto. */
-  white-space: nowrap;
-}
-
 .product-card-foot .product-card-action {
   margin-left: auto;
 }
@@ -861,24 +838,6 @@ h3 {
 
 .product-card[data-status="pending"] {
   border-style: dashed;
-}
-
-.product-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-}
-
-.product-card-category {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
 }
 
 .radar-badge {
@@ -981,6 +940,41 @@ h3 {
   color: var(--acento);
 }
 
+/* --- Tarjeta simplificada (mobile-first, 3 dic 2026): solo 3 datos ---
+ * Precio actual grande, mínimo compacto y chip de valor. El chip no
+ * se estira a todo el ancho (la tarjeta es flex en columna). */
+.card-price {
+  margin: var(--sp-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.card-price--pending {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.card-minimum {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+.card-minimum .badge-min {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.product-card > .value-chip,
+.product-card > .value-confidence {
+  align-self: flex-start;
+}
+
 /* --- Precios e historial --- */
 
 .product-price {
@@ -1029,14 +1023,6 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--tinta-2);
-}
-
-.product-card-sparkline {
-  margin-top: var(--sp-1);
-}
-
-.product-card-sparkline:empty {
-  display: none;
 }
 
 .product-history {

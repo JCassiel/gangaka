@@ -134,6 +134,37 @@ def test_price_badge_minimo_y_buen_precio():
     assert "Recopilando historial" in B.price_badge(prod7, hist7[:6])
 
 
+def test_card_price_html_solo_monto():
+    """Mobile-first (3 dic 2026): el precio de la tarjeta es solo el
+    monto — sin equivalente USD ni atributos de conversión local."""
+    p = {"id": "x", "price": {"status": "verified", "currency": "MXN",
+                              "amount": 647.84}}
+    out = B.card_price_html(p)
+    assert out == '<p class="card-price">$647.84 MXN</p>'
+    assert "USD" not in out
+    assert "data-price-amount" not in out
+    pending = {"id": "x", "price": {"status": "pending", "currency": "MXN"}}
+    assert "Precio por verificar" in B.card_price_html(pending)
+
+
+def test_card_minimum_html_etiqueta_honesta():
+    """Mobile-first (3 dic 2026): el mínimo de la tarjeta es una línea
+    con la etiqueta honesta. 1 obs: 1ª verificación (sin presumir
+    mínimo); 7 días: 'Mínimo de 7 días'; sin historial: vacío."""
+    p = {"id": "x", "price": {"status": "verified", "currency": "MXN",
+                              "amount": 1000}}
+    assert B.card_minimum_html(p, []) == ""
+    one = [{"product_id": "x", "date": "2026-12-03", "amount": 900,
+            "currency": "MXN"}]
+    out = B.card_minimum_html(p, one)
+    assert "1ª verificación" in out and "$900 MXN" in out
+    assert "Mínimo" not in out
+    hist7 = [{"product_id": "x", "date": f"2026-11-{24 + i:02d}",
+              "amount": 900, "currency": "MXN"} for i in range(7)]
+    assert "Mínimo de 7 días" in B.card_minimum_html(p, hist7)
+    assert "$900 MXN" in B.card_minimum_html(p, hist7)
+
+
 def test_featured_order_y_veredicto():
     history = load("price_history.json")
     products = load("products.json")
@@ -1588,8 +1619,10 @@ def test_fichas_con_banner_de_advertencia(tmp_path):
 
 def test_paginas_por_categoria(tmp_path):
     """P1-15: /categoria/<slug>/ por cada categoría con productos
-    publicables (12); en el sitemap; enlazadas desde nichos, fichas y
-    tarjetas; total de páginas 269."""
+    publicables (12); en el sitemap; enlazadas desde nichos y fichas;
+    total de páginas 269. Las tarjetas simplificadas (mobile-first, 3 dic
+    2026) ya no enlazan la categoría: el nombre enlaza la ficha, y la
+    ficha enlaza su categoría."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     assert summary["pages"] == 370
@@ -1610,7 +1643,7 @@ def test_paginas_por_categoria(tmp_path):
         encoding="utf-8")
     assert 'href="/fitness/"' in wear
     assert wear.count('<article class="product-card"') == 25
-    # Enlaces internos: nicho -> categoría, ficha -> categoría, tarjeta.
+    # Enlaces internos: nicho -> categoría, ficha -> categoría.
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     assert 'href="/categoria/audio/"' in tech
     assert 'href="/categoria/handhelds/"' in tech
@@ -1622,7 +1655,8 @@ def test_paginas_por_categoria(tmp_path):
         encoding="utf-8")
     assert 'href="/categoria/handhelds/"' in switch
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert 'href="/categoria/audio/"' in home
+    assert 'href="/tech/"' in home
+    assert 'href="/fitness/"' in home
 
 
 def test_parse_weight_grams():
@@ -1643,7 +1677,9 @@ def test_parse_weight_grams():
 
 def test_precio_por_gramo_suplementos(tmp_path):
     """P1-20: los 7 suplementos muestran su precio por cada 100 g en
-    ficha y tarjeta; ningún otro producto lo muestra."""
+    ficha; ningún otro producto lo muestra. En las tarjetas
+    simplificadas (mobile-first, 3 dic 2026) el costo por 100 g ya no
+    aparece: vive solo en la ficha."""
     by_id = {p["id"]: p for p in load("products.json")}
     esperados = {
         "birdman-falcon-performance": "≈ $85.88 MXN por cada 100 g",
@@ -1667,9 +1703,14 @@ def test_precio_por_gramo_suplementos(tmp_path):
     con_linea = {f.parent.name for f in fichas
                  if "por cada 100 g" in f.read_text(encoding="utf-8")}
     assert con_linea == set(esperados)
+    # La página de categoría lista los 7 suplementos como tarjetas
+    # simplificadas, sin el costo por 100 g.
     sups = (out / "categoria" / "suplementos" / "index.html").read_text(
         encoding="utf-8")
-    assert sups.count("por cada 100 g") == 7
+    assert sups.count('<article class="product-card"') == 7
+    for pid in esperados:
+        assert pid in sups
+    assert "por cada 100 g" not in sups
 
 
 def test_recomendador_datos():
@@ -1823,11 +1864,10 @@ def test_pagina_errores_de_precio(tmp_path):
     de G04 ya no llega al 40%); en el sitemap; teaser en la home y
     enlace en el pie; total 280.
     Título visible "Grandes descuentos y ofertas relámpago" (la URL se
-    queda); el badge duplicado que señalaba la auditoría no existe
-    (como máximo 1 badge por tarjeta, verificado 3 dic 2026; una
-    tarjeta puede no llevar badge si su precio está más de 5% por
-    encima de su propio mínimo — el Q45 volvió a llevar badge el 3 dic
-    al bajar a $1,599.01, 2.6% sobre su mínimo)."""
+    queda). Las tarjetas simplificadas (mobile-first, 3 dic 2026) ya no
+    llevan badge: el "buen precio vs su propio mínimo" vive en el chip
+    Valor de la tarjeta y en la ficha; como máximo 1 badge por tarjeta
+    sigue valiendo como invariante (0 badges)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     assert summary["pages"] == 370
@@ -1839,23 +1879,22 @@ def test_pagina_errores_de_precio(tmp_path):
     assert "bose-soundlink-flex-ii" not in page
     # Con el umbral sin redondear (G04), el 39.93% no entra.
     assert "anker-soundcore-select-4-go" not in page
-    # Como máximo un badge por tarjeta, sin duplicar. El badge marca
-    # "buen precio vs su propio mínimo", no "descuento vs lista": una
-    # oferta relámpago puede no llevar badge si su precio está más de
-    # 5% por encima de su mínimo observado (el Q45 lo perdió el 3 dic
-    # a $1,899.01, 22% sobre su mínimo, y lo recuperó el mismo día al
-    # bajar a $1,599.01, 2.6% sobre su mínimo de $1,557.69).
+    # Como máximo un badge por tarjeta, sin duplicar (las tarjetas
+    # simplificadas ya no llevan badge: 0 en la página).
     parts = page.split('<article class="product-card"')
     assert '<span class="radar-badge' not in parts[0]
     cards = parts[1:]
     badges = page.count('<span class="radar-badge')
     assert badges <= len(cards)
     assert all(c.count('<span class="radar-badge') <= 1 for c in cards)
-    # El Q45 sigue en la página (50% OFF) y vuelve a llevar badge
-    # ("Buen precio": $1,599.01, 2.6% sobre su mínimo de $1,557.69).
+    # El Q45 sigue en la página (50% OFF) y su tarjeta simplificada
+    # muestra precio, mínimo y Valor (sin badge).
     assert "anker-soundcore-space-q45" in page
     q45 = [c for c in cards if "anker-soundcore-space-q45" in c]
-    assert len(q45) == 1 and "Buen precio" in q45[0]
+    assert len(q45) == 1
+    assert "$1,599.01 MXN" in q45[0]
+    assert "card-minimum" in q45[0]
+    assert "Valor" in q45[0]
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 370
     assert "https://gangaka.com/errores-de-precio/" in sitemap
@@ -2055,10 +2094,13 @@ def test_filtros_comerciales(tmp_path):
         assert marker in js
     # Birdman (suplemento, ML, 21% OFF, $441/450 g → $98.00/100 g).
     # G04: data-discount lleva el % sin redondear (21.11), no el 21.
+    # La tarjeta simplificada (3 dic 2026) ya no muestra el % OFF ni
+    # la tienda como texto visible, pero data-* se conserva para el JS.
     assert re.search(
         r'<article class="product-card"[^>]*'
-        r'data-store="mercadolibre-mx" data-brand="birdman" '
-        r'data-brand-label="Birdman" data-discount="21.11" '
+        r'data-store="mercadolibre-mx" data-store-label="Mercado Libre" '
+        r'data-brand="birdman" data-brand-label="Birdman" '
+        r'data-discount="21.11" '
         r'data-verified="1" data-unit="98.0"',
         home,
     )
@@ -2071,9 +2113,11 @@ def test_filtros_comerciales(tmp_path):
     assert 'value="unit-asc"' in fitness
 
 
-def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):
-    """P0-5 (auditorías 2 dic 2026): la tarjeta lleva la foto real de la
-    ficha, % OFF + lista tachada, píldora de tienda y frescura."""
+def test_tarjetas_simplificadas_solo_tres_datos(tmp_path):
+    """Mobile-first (3 dic 2026): la tarjeta muestra SOLO tres datos —
+    precio actual, mínimo y valor. Foto real + nombre + esos tres. Nada
+    de % OFF, lista tachada, píldora de tienda, frescura, sparkline ni
+    costo por 100 g: eso vive en la ficha."""
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
@@ -2082,17 +2126,23 @@ def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):
     # fotos viejas tras un re-encuadre).
     assert 'class="product-card-image" src="/productos/1more-open-ear-s21.jpg?v=' in home
     assert 'loading="lazy"' in home
-    # % OFF + lista tachada (S21: lista $1,448.16, 55% OFF).
-    assert '<span class="card-list-price">$1,448.16 MXN</span>' in home
-    assert '<span class="card-off">55% OFF</span>' in home
-    # Píldora de tienda con el nombre público (sin "Portals").
-    assert '<span class="card-store">AliExpress</span>' in home
+    # Tarjeta del S21: los tres datos y nada más.
+    pos = home.index('/producto/1more-open-ear-s21/')
+    start = home.rfind('<article class="product-card"', 0, pos)
+    card = home[start:home.index('</article>', pos)]
+    assert '<p class="card-price">$647.84 MXN</p>' in card
+    assert '1ª verificación: <span class="badge-min">$647.84 MXN</span>' in card
+    assert 'class="value-chip value-chip--bueno">Valor 79</span>' in card
+    assert 'card-store' not in card
+    assert 'card-freshness' not in card
+    assert 'card-list-price' not in card
+    assert 'card-off' not in card
+    assert 'product-history' not in card
+    assert 'sparkline' not in card
+    assert 'card-discount' not in card
+    assert 'price-per-unit' not in card
     assert "AliExpress Portals" not in home
     assert "Mercado Libre Afiliados" not in home
-    # Frescura: fecha de verificación visible en la tarjeta.
-    assert 'class="card-freshness">Verificado' in home
-    # Chip de valor sigue (el orden por defecto depende de él).
-    assert 'class="value-chip value-chip--excelente">Valor 88</span>' in home
 
 
 def test_verified_freshness():
@@ -2325,15 +2375,19 @@ def test_radar_del_dia_muestra_descuento_y_lista(tmp_path):
     assert B.format_money(lista, featured["price"]["currency"]) in radar
 
 
-def test_tarjeta_frescura_una_sola_linea(tmp_path):
-    """Defecto visual 3 (3 dic 2026): 'Verificado hace 1 día' se partía
-    en dos líneas en el pie de la tarjeta. Con nowrap queda en una sola
-    línea y el pie envuelve si no cabe."""
+def test_tarjeta_simplificada_estilos(tmp_path):
+    """Mobile-first (3 dic 2026): la tarjeta simplificada tiene sus
+    propias reglas — precio grande, mínimo en mono y chip sin
+    estirarse. Las reglas viejas de tienda/frescura/sparkline ya no
+    existen; el pie sigue envolviendo."""
     out = tmp_path / "site"
     B.build_site(out)
     css = (out / "main.css").read_text(encoding="utf-8")
-    rule = css.split(".card-freshness {", 1)[1].split("}", 1)[0]
-    assert "white-space: nowrap" in rule
+    assert ".card-price {" in css
+    assert ".card-minimum {" in css
+    assert ".card-store {" not in css
+    assert ".card-freshness {" not in css
+    assert ".product-card-sparkline {" not in css
     foot = css.split(".product-card-foot {", 1)[1].split("}", 1)[0]
     assert "flex-wrap: wrap" in foot
 
@@ -2640,9 +2694,10 @@ def test_tiendas_activas_desde_monitoreo(tmp_path):
 
 
 def test_tarjeta_tienda_del_link_real(tmp_path):
-    """G09: la tarjeta muestra la tienda del precio/link real, nunca una
-    tienda con link null. XM5: stores dice amazon-mx primero, pero su
-    link es null y el precio ($4,699) es de Mercado Libre."""
+    """G09: la tarjeta lleva la tienda del precio/link real en
+    data-store-label (el JS arma el filtro de tienda desde ahí), nunca
+    una tienda con link null. XM5: stores dice amazon-mx primero, pero
+    su link es null y el precio ($4,699) es de Mercado Libre."""
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
@@ -2650,7 +2705,7 @@ def test_tarjeta_tienda_del_link_real(tmp_path):
     start = home.rfind('<article class="product-card"', 0, pos)
     card = home[start:home.index('</article>', pos)]
     assert 'data-store="mercadolibre-mx"' in card
-    assert '<span class="card-store">Mercado Libre</span>' in card
+    assert 'data-store-label="Mercado Libre"' in card
     assert 'data-store="amazon-mx"' not in card
     # first_linked_store: primera tienda CON link, o la primera si no
     # hay ninguna con link.

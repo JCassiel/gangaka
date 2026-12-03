@@ -88,9 +88,12 @@ def test_dq05_cupon_vencido_no_aplicable():
 
 
 def test_dq06_descuento_consistente_en_todas_las_superficies(tmp_path):
-    """DQ-06 (G04): el % de descuento coincide en tarjetas, fichas y
-    artículos — una única función (list_discount, ROUND_HALF_UP) y el
-    % sin redondear solo para ordenar/filtrar."""
+    """DQ-06 (G04): el % de descuento coincide en fichas y artículos —
+    una única función (list_discount, ROUND_HALF_UP) y el % sin
+    redondear solo para ordenar/filtrar. En la tarjeta simplificada
+    (mobile-first, 3 dic 2026) el % OFF ya no se muestra como texto:
+    vive en data-discount (crudo, redondea al mismo entero) y en la
+    ficha."""
     out = tmp_path / "site"
     B.build_site(out)
     rates = load("rates.json")
@@ -100,10 +103,10 @@ def test_dq06_descuento_consistente_en_todas_las_superficies(tmp_path):
         if disc is None:
             continue
         lista, pct = disc
-        # Tarjeta: badge "N% OFF" + data-discount crudo que al redondear
-        # (half-up) da el mismo entero.
+        # Tarjeta: data-discount crudo que al redondear (half-up) da
+        # el mismo entero; sin badge "% OFF" visible.
         card = B.product_card(p, rates, history)
-        assert f">{pct}% OFF<" in card, p["id"]
+        assert f">{pct}% OFF<" not in card, p["id"]
         raw = re.search(r'data-discount="([\d.]+)"', card)
         assert raw is not None, p["id"]
         assert int(Decimal(raw.group(1)).quantize(

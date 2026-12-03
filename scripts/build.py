@@ -497,6 +497,22 @@ def price_html(product: dict, rates: dict) -> str:
     )
 
 
+def card_price_html(product: dict) -> str:
+    """Precio actual en la tarjeta simplificada (mobile-first, 3 dic
+    2026): solo el monto. Sin equivalente USD ni atributos de
+    conversión local: la tarjeta muestra solo 3 datos (precio actual,
+    mínimo y valor). La ficha y los posts siguen usando price_html."""
+    price = product["price"]
+    if price["status"] == "pending":
+        return '<p class="card-price card-price--pending">Precio por verificar</p>'
+    cur = price["currency"]
+    if price["amount"] is not None:
+        main = format_money(price["amount"], cur)
+    else:
+        main = f"{format_money(price['min'], cur)}–{format_money(price['max'], cur)}"
+    return f'<p class="card-price">{main}</p>'
+
+
 def _to_grams(value: str, unit: str) -> float | None:
     amount = float(value.replace(",", "."))
     unit = unit.lower()
@@ -764,6 +780,29 @@ def history_html(product: dict, history: list) -> str:
             f'{m} {_observacion_word(m)} desde {co_stats["first_date"]}</p>'
         )
     return out
+
+
+def card_minimum_html(product: dict, history: list) -> str:
+    """Mínimo compacto para la tarjeta simplificada (mobile-first, 3 dic
+    2026): una sola línea con la etiqueta honesta de antigüedad y el
+    monto. Con 1 observación no hay mínimo que presumir: se muestra la
+    1ª verificación. Sin historial: vacío. El mínimo en checkout y el
+    resto del historial viven en la ficha."""
+    stats = price_history_stats(product["id"], history,
+                                product["price"]["currency"])
+    if not stats["min"]:
+        return ""
+    amount = format_money(stats["min"], product["price"]["currency"])
+    if stats["count"] <= 1:
+        return (
+            '<p class="card-minimum">1ª verificación: '
+            f'<span class="badge-min">{amount}</span></p>'
+        )
+    label, _ = history_label(stats)
+    return (
+        f'<p class="card-minimum">{label}: '
+        f'<span class="badge-min">{amount}</span></p>'
+    )
 
 
 def price_observations(product_id: str, history: list, currency: str,
@@ -2884,24 +2923,19 @@ def product_card(product: dict, rates: dict, history: list,
             "" if price_per_100g(product) is None
             else str(price_per_100g(product))
         ),
-        "card_badge": price_badge(product, history),
         "card_value": value_chip_html(product, history),
         "card_image": card_image_html(product),
-        "card_discount": card_discount_html(product),
-        "card_store": (
+        # La tienda del precio/link real (G09) como atributo de datos:
+        # el JS arma las opciones del filtro de tienda desde aquí (la
+        # píldora visible se quitó de la tarjeta simplificada).
+        "data_store_label": (
             html.escape((stores_by_id or {}).get(
                 first_linked_store(product) or "", {}).get(
                 "name", first_linked_store(product) or ""))
             if product.get("stores") else ""
         ),
-        "card_freshness": verified_freshness(product),
-        # Sin sparkline en la tarjeta con <5 obs o <7 días (regla P0-4,
-        # compartida con ficha, posts y Radar del día).
-        "card_sparkline": history_sparkline_html(
-            product, history, 220, 48, "card"),
-        "price_html": price_html(product, rates),
-        "price_per_unit_html": price_per_unit_html(product),
-        "history_html": history_html(product, history),
+        "card_price": card_price_html(product),
+        "card_minimum": card_minimum_html(product, history),
     }
     return render_template(tpl, ctx)
 

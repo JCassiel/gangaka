@@ -208,8 +208,9 @@
         const stores = new Map();
         filteredCards("store").forEach(card => {
           const id = card.getAttribute("data-store");
-          const pill = card.querySelector(".card-store");
-          const label = pill ? pill.textContent.trim() : id;
+          // La etiqueta pública sale del atributo data-store-label (la
+          // píldora visible se quitó de la tarjeta simplificada).
+          const label = card.getAttribute("data-store-label") || id;
           if (id && !stores.has(id)) stores.set(id, label);
         });
         if (activeStore !== "all" && !stores.has(activeStore)) {

@@ -1,20 +1,11 @@
 <!-- src/templates/partials/product_card.html -->
-<article class="product-card" data-category="{{ category }}" data-category-label="{{ category_label }}" data-status="{{ price_status }}" data-name="{{ data_name }}" data-price="{{ data_price }}" data-ratio="{{ data_ratio }}" data-date="{{ data_date }}" data-value="{{ data_value }}" data-store="{{ data_store }}" data-brand="{{ data_brand }}" data-brand-label="{{ data_brand_label }}" data-discount="{{ data_discount }}" data-verified="{{ data_verified }}" data-unit="{{ data_unit }}">
+<article class="product-card" data-category="{{ category }}" data-category-label="{{ category_label }}" data-status="{{ price_status }}" data-name="{{ data_name }}" data-price="{{ data_price }}" data-ratio="{{ data_ratio }}" data-date="{{ data_date }}" data-value="{{ data_value }}" data-store="{{ data_store }}" data-store-label="{{ data_store_label }}" data-brand="{{ data_brand }}" data-brand-label="{{ data_brand_label }}" data-discount="{{ data_discount }}" data-verified="{{ data_verified }}" data-unit="{{ data_unit }}">
   {{{ card_image }}}
-  <div class="product-card-top">
-    <p class="product-card-category">{{ niche_code }} · <a href="/categoria/{{ category }}/">{{ category_label }}</a></p>
-    {{{ card_badge }}}
-    {{{ card_value }}}
-  </div>
   <h3 class="product-card-name"><a href="/producto/{{ slug }}/">{{ name }}</a></h3>
-  {{{ price_html }}}
-  {{{ card_discount }}}
-  {{{ price_per_unit_html }}}
-  <div class="product-card-sparkline">{{{ card_sparkline }}}</div>
-  {{{ history_html }}}
+  {{{ card_price }}}
+  {{{ card_minimum }}}
+  {{{ card_value }}}
   <div class="product-card-foot">
-    <span class="card-store">{{ card_store }}</span>
-    <span class="card-freshness">{{ card_freshness }}</span>
     <span class="product-card-action" aria-hidden="true">Ver oferta →</span>
   </div>
 </article>
