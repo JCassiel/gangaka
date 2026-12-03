@@ -492,9 +492,10 @@ def test_blog_seo_discover_og_image_y_jsonld(published_site):
     assert ('"publisher": {"@type": "Organization", "name": "Gangaka", '
             '"url": "https://gangaka.com/"}' in html_text)
     assert '"inLanguage": "es-MX"' in html_text
-    # La foto también es visible en el post, no solo en los metadatos.
+    # La foto también es visible en el post, no solo en los metadatos
+    # (con cache-buster ?v=<hash>, 3 dic 2026).
     assert '<figure class="product-media">' in html_text
-    assert 'src="/productos/ayn-thor-base.jpg"' in html_text
+    assert 'src="/productos/ayn-thor-base.jpg?v=' in html_text
     # Enlace interno post -> ficha y posts relacionados.
     assert 'href="/producto/ayn-thor-base/"' in html_text
     assert "También te puede interesar" in html_text

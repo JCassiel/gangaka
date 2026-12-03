@@ -1598,7 +1598,10 @@ def test_recomendador_datos():
         assert c["ratio"] is not None and c["ratio"] >= 1
         # Tarjeta de resultado: foto real y puntaje Valor (P0-11).
         assert isinstance(c["value"], int) and 0 <= c["value"] <= 100
-        assert c["image"] is None or c["image"].endswith(".jpg")
+        # La imagen lleva el cache-buster ?v=<hash> (3 dic 2026).
+        assert c["image"] is None or c["image"].split("?")[0].endswith(".jpg")
+        if c["image"] is not None:
+            assert "?v=" in c["image"] and len(c["image"].split("?v=")[1]) == 8
 
 
 def test_pagina_recomendador(tmp_path):
@@ -1621,6 +1624,10 @@ def test_pagina_recomendador(tmp_path):
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "quiz-result-card" in js
     assert "Por qué te conviene" in js
+    assert "Por qué considerarlo" in js
+    # La foto del resultado carga eager (3 dic 2026: con lazy no se
+    # disparaba al inyectarse por JS; Switch 2 quedaba en oscuro).
+    assert 'loading=\\"eager\\" fetchpriority=\\"high\\"' in js
     assert "ALTERNATIVAS" in js
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 360
@@ -1931,8 +1938,10 @@ def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
-    # Foto: la misma de la ficha, con lazy loading.
-    assert 'class="product-card-image" src="/productos/1more-open-ear-s21.jpg"' in home
+    # Foto: la misma de la ficha, con lazy loading y cache-buster
+    # ?v=<hash del contenido> (3 dic 2026: sin versión, la nube servía
+    # fotos viejas tras un re-encuadre).
+    assert 'class="product-card-image" src="/productos/1more-open-ear-s21.jpg?v=' in home
     assert 'loading="lazy"' in home
     # % OFF + lista tachada (S21: lista $1,448.16, 55% OFF).
     assert '<span class="card-list-price">$1,448.16 MXN</span>' in home

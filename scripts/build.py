@@ -605,7 +605,10 @@ def recommender_data(publishable: list, history: list) -> dict:
             "reviews": reviews,
             "ratio": ratio,
             # Para la tarjeta de resultado: foto real y puntaje Valor.
-            "image": p.get("image"),
+            # La imagen lleva ?v=<hash> (cache-buster); main.js la usa
+            # como "/productos/" + image.
+            "image": (product_image_version(p["image"])
+                      if p.get("image") else None),
             "value": value_score(p, history)["total"],
         }
         if extra:
@@ -1199,7 +1202,7 @@ def product_image_html(product: dict) -> str:
     if image:
         return (
             '<figure class="product-media">'
-            f'<img class="product-image" src="/productos/{html.escape(image, quote=True)}" '
+            f'<img class="product-image" src="{html.escape(product_image_url(image), quote=True)}" '
             f'alt="{html.escape(product["name"], quote=True)}" '
             f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" '
             f'loading="eager" fetchpriority="high" decoding="async">'
@@ -1969,6 +1972,22 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
+def product_image_version(image: str) -> str:
+    """Nombre de archivo de foto con ?v=<hash del contenido> (cache-buster):
+    si la foto cambia (re-encuadre, nueva versión), la URL cambia y ningún
+    caché —navegador o CDN— sirve la foto vieja. Sin archivo (datos
+    ficticios en tests), el nombre va sin versión para no romper."""
+    path = PRODUCT_IMAGES_DIR / image
+    if path.is_file():
+        return f"{image}?v={file_hash(path)}"
+    return image
+
+
+def product_image_url(image: str) -> str:
+    """URL de la foto de producto con cache-buster (?v=<hash>)."""
+    return f"/productos/{product_image_version(image)}"
+
+
 def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     header_tpl = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     ctx = {"site_name": site["site_name"]}
@@ -2136,7 +2155,7 @@ def card_image_html(product: dict) -> str:
     if not image:
         return ""
     return (
-        f'<img class="product-card-image" src="/productos/{html.escape(image, quote=True)}" '
+        f'<img class="product-card-image" src="{html.escape(product_image_url(image), quote=True)}" '
         f'alt="{html.escape(product["name"], quote=True)}" '
         f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" '
         'loading="lazy" decoding="async">'
