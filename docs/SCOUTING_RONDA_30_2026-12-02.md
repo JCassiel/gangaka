@@ -105,3 +105,15 @@ Baseus 10000mAh Magnetic PD 27W ($38.91 USD); Baseus 3-en-1 Magnetic Qi2.2 25W (
 3. **Segunda línea ML después:** DJI Mic Mini, MX Master 3S, WATCH D3, Xbox Series X, Nebula Capsule 3, Metroid Prime 4, Wonder, Hisense QD5SR. MAONO PD100X va por AE.
 4. **Pendientes de la sección C después de los nuevos** (backlog + r29 segunda línea).
 5. **Aparte (re-verificación de precios, sección E):** Charge 6, Q7 L5, Switch 2, Mario Kart World — si el precio nuevo se confirma en vivo, actualizar ficha + post + price_history.
+
+## H. Verificación en vivo — resultados (2 dic)
+
+**ML (Mac C, 18:13–18:16): 2 PASS / 2 FAIL; re-chequeos: 1 BAJÓ, 3 SIN CAMBIO.**
+- **POCO C71 — PASS:** $2,359 negro 64GB/3GB (lista $3,449, 31% OFF; mejor que la pista $2,499). Tienda oficial POCO, Platinum, +1M ventas, 4.8 (28,051 opiniones), +10 mil vendidos, FULL, +50 stock. Variantes: azul $2,639; 4GB/64GB $2,799; 128GB/4GB $2,999. Link /p/MLM48958768 (pub #3718013749).
+- **TCL QM6K 55" Mini LED — PASS (con matiz):** $7,900 (lista $12,299, 35% OFF; $130 sobre la pista $7,770, pero mínimo actual entre 8 vendedores). Tienda oficial TCL, Platinum, +1M ventas, 4.8 (661 opiniones), +1,000 vendidos, FULL, +50 stock. Modelo 55QM6K, QD-Mini LED, 144 Hz, Google TV. Link /p/MLM51184789 (pub #3748583044).
+- **S26 256GB — FAIL por precio:** oficial Samsung $19,792 (lista $22,499, 12% OFF; pista $16,579 muerta; otros vendedores desde $16,999 no son oficiales).
+- **A16 5G — FAIL por vendedor:** Samsung oficial NO lo vende en ML (búsqueda en la tienda: "No encontramos"); GC Móvil (revendedor) $2,983 no cuenta.
+- **Mario Kart World — BAJÓ $1,499 → $1,364.75** (lista $1,999, 31% OFF; pista $1,352). Nintendo oficial, Platinum, 4.9 (1,497 opiniones), +5 mil vendidos, FULL, +5 stock. Link /p/MLM48926357 (pub #3659137886). **Actualizar precio.**
+- **SIN CAMBIO:** JBL Charge 6 $3,519.20 (el $2,325 existe solo en Nuvitu, revendedor — no cuenta); Roborock Q7 L5 $4,499 (el $3,419 no volvió); Nintendo Switch 2 $10,999.
+
+**AE (Env 1): en verificación.**
