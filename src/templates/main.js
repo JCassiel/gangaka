@@ -1140,6 +1140,17 @@
     });
   }
 
+  // Reporte estructurado de problemas (G-REPORT, 3 dic 2026): la
+  // constante va ANTES del bloque de hooks (si no, el const cae en la
+  // zona muerta temporal y el eval del harness Node revienta al cargar).
+  const REPORT_TYPE_LABELS = {
+    agotado: "Agotado",
+    precio: "El precio cambió",
+    enlace: "Enlace roto",
+    producto: "Producto equivocado",
+    otro: "Otro",
+  };
+
   // Gancho solo para tests (node): expone la lógica pura del embudo
   // sin tocar el DOM. En el navegador no se usa.
   if (typeof window !== "undefined") {
@@ -1159,14 +1170,6 @@
   // HTML del build; initReport lo muestra) y queda el enlace mailto de
   // siempre como respaldo. La construcción del mailto es lógica pura
   // (window.__gangakaReport) para testearla sin DOM.
-  const REPORT_TYPE_LABELS = {
-    agotado: "Agotado",
-    precio: "El precio cambió",
-    enlace: "Enlace roto",
-    producto: "Producto equivocado",
-    otro: "Otro",
-  };
-
   function reportMailto(data) {
     // data: {email, id, name, type, comment, price}. Devuelve el
     // mailto listo o null si falta el correo, el id o el tipo.
