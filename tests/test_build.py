@@ -1342,6 +1342,23 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "puede recibir una comisión sin costo extra para ti" in switch
 
 
+def test_birdman_sin_ventas_de_catalogo(tmp_path):
+    """P0-14 (auditorías 2 dic 2026): "+750,000 vendidos (catálogo)"
+    fuera de la nota y del post de Birdman (son ventas del catálogo,
+    no del SKU). La valoración de la tienda se mantiene."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    ficha = (out / "producto" / "birdman-creatina-450g" / "index.html").read_text(
+        encoding="utf-8")
+    assert "750,000" not in ficha
+    assert "83,253 opiniones" in ficha
+    assert "4.9/5" in ficha
+    post = (out / "blog" / "birdman-creatina-450g" / "index.html").read_text(
+        encoding="utf-8")
+    assert "750,000" not in post
+    assert "83,253 opiniones" in post
+
+
 def test_fichas_con_banner_de_advertencia(tmp_path):
     """P0-7 (auditorías 2 dic 2026): los 6 productos con advertencia
     muestran un banner ámbar junto al precio, en español claro y sin
