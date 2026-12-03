@@ -1151,6 +1151,15 @@
     otro: "Otro",
   };
 
+  // Envío de ofertas por usuarios (G-USER, 3 dic 2026): la constante
+  // va ANTES del bloque de hooks, como REPORT_TYPE_LABELS (si no, el
+  // const cae en la zona muerta temporal y el eval del harness Node
+  // revienta al cargar).
+  const SUBMIT_STORES = {
+    aliexpress: "AliExpress",
+    "mercadolibre-mx": "Mercado Libre",
+  };
+
   // Gancho solo para tests (node): expone la lógica pura del embudo
   // sin tocar el DOM. En el navegador no se usa.
   if (typeof window !== "undefined") {
@@ -1160,6 +1169,7 @@
     window.__gangakaVotes = { voteNextState, applyVoteDelta, voteScore };
     window.__gangakaCategories = { categoriesNextState };
     window.__gangakaReport = { reportMailto, REPORT_TYPE_LABELS };
+    window.__gangakaSubmitOffer = { submitOfferMailto, SUBMIT_STORES };
   }
 
   // Reporte estructurado de problemas (G-REPORT, 3 dic 2026): tipo de
@@ -1212,6 +1222,72 @@
           name: box.getAttribute("data-product-name") || "",
           price: box.getAttribute("data-product-price") || "",
           type: checked ? checked.value : "",
+          comment: commentEl ? commentEl.value : "",
+        });
+        if (!href) {
+          if (hint) hint.hidden = false;
+          return;
+        }
+        if (hint) hint.hidden = true;
+        window.location.href = href;
+      });
+    });
+  }
+
+  // Envío de ofertas por usuarios (G-USER, 3 dic 2026): nombre,
+  // enlace, precio visto y tienda. Al enviar se abre el correo del
+  // visitante con el mensaje ya escrito (mailto a contacto@gangaka.com).
+  // Sin backend y sin publicación automática: la propia página lo dice.
+  // Sin JS el formulario no aparece (hidden en el HTML del build;
+  // initSubmitOffer lo muestra) y queda el enlace mailto de la página.
+  // La construcción del mailto es lógica pura
+  // (window.__gangakaSubmitOffer) para testearla sin DOM.
+  function submitOfferMailto(data) {
+    // data: {email, name, link, price, store, comment}. Devuelve el
+    // mailto listo o null si falta algo obligatorio, el enlace no es
+    // una URL http(s) o la tienda no es de las dos vivas.
+    const email = (data && data.email) || "";
+    const name = ((data && data.name) || "").trim();
+    const link = ((data && data.link) || "").trim();
+    const price = ((data && data.price) || "").trim();
+    const store = (data && data.store) || "";
+    if (!email || !name || !price) return null;
+    if (!SUBMIT_STORES[store]) return null;
+    if (!/^https?:\/\/.+/.test(link)) return null;
+    const comment = ((data && data.comment) || "").trim();
+    const subject = "Propuesta de oferta: " + name;
+    const body = [
+      "Producto: " + name,
+      "Tienda: " + SUBMIT_STORES[store],
+      "Enlace: " + link,
+      "Precio visto: " + price,
+      "Comentario: " + (comment || "—"),
+    ].join("\n");
+    return "mailto:" + email
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+  }
+
+  function initSubmitOffer() {
+    const boxes = Array.from(document.querySelectorAll("[data-submit-box]"));
+    if (!boxes.length) return;
+    boxes.forEach(box => {
+      const send = box.querySelector("[data-submit-send]");
+      const hint = box.querySelector("[data-submit-hint]");
+      const nameEl = box.querySelector("[data-submit-name]");
+      const linkEl = box.querySelector("[data-submit-link]");
+      const priceEl = box.querySelector("[data-submit-price]");
+      const storeEl = box.querySelector("[data-submit-store]");
+      const commentEl = box.querySelector("[data-submit-comment]");
+      if (!send) return;
+      box.hidden = false;
+      send.addEventListener("click", () => {
+        const href = submitOfferMailto({
+          email: box.getAttribute("data-contact-email") || "",
+          name: nameEl ? nameEl.value : "",
+          link: linkEl ? linkEl.value : "",
+          price: priceEl ? priceEl.value : "",
+          store: storeEl ? storeEl.value : "",
           comment: commentEl ? commentEl.value : "",
         });
         if (!href) {
@@ -1395,6 +1471,7 @@
     initCatalog();
     initVotes();
     initReport();
+    initSubmitOffer();
     initClickTracking();
     initCalculator();
     initCouponCopy();

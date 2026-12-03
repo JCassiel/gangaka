@@ -1,0 +1,46 @@
+<!-- src/templates/enviar-oferta.html — envío de ofertas por usuarios (G-USER).
+     Sin backend: el formulario abre el correo del visitante con el mensaje
+     ya escrito (mailto a contacto@gangaka.com). Nada se auto-publica:
+     cada propuesta pasa por revisión editorial con las reglas del sitio. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Enviar una oferta</p>
+    <p class="eyebrow">COMUNIDAD</p>
+    <h1>Enviar una oferta</h1>
+    <p class="page-subtitle">¿Viste una buena oferta en AliExpress o Mercado Libre? Propónla aquí. Si pasa la verificación del equipo, se publica en Gangaka.</p>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-como-funciona">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CÓMO FUNCIONA</p>
+      <h2 id="titulo-como-funciona">De tu propuesta a la página</h2>
+    </div>
+  </div>
+  <ol class="steps-list">
+    <li><strong>Tú propones.</strong> Rellena el formulario con el nombre del producto, el enlace de la tienda, el precio que viste y la tienda.</li>
+    <li><strong>El equipo revisa.</strong> Se verifica en vivo contra la tienda: vendedor oficial, precio real y enlace de referido funcionando.</li>
+    <li><strong>Solo si pasa, se publica.</strong> Nada se publica automáticamente. Si la oferta no cumple las reglas, no sale en la página.</li>
+  </ol>
+  {{{ submit_form_html }}}
+  <p>¿Sin JavaScript? Escríbenos directamente a <a href="mailto:{{{ contact_email }}}?subject=Propuesta%20de%20oferta%20para%20Gangaka">{{{ contact_email }}}</a> con el nombre del producto, el enlace de la tienda, el precio que viste y la tienda.</p>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-reglas">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">REGLAS DEL SITIO</p>
+      <h2 id="titulo-reglas">Qué se publica y qué no</h2>
+    </div>
+  </div>
+  <p>Una propuesta se publica solo si cumple todo esto:</p>
+  <ul>
+    <li><strong>Vendedor oficial.</strong> La tienda lleva el nombre de la marca (o es la tienda oficial de la propia tienda). Nada de revendedores.</li>
+    <li><strong>Precio verificado en vivo.</strong> El equipo lo comprueba en la tienda antes de publicar; no se copia de otra página.</li>
+    <li><strong>Enlace de referido funcionando.</strong> Cada oferta publicada lleva el enlace de afiliado de Gangaka.</li>
+    <li><strong>Entrega a México.</strong> Basta con que el producto entregue a México; en AliExpress, aún más amplio.</li>
+  </ul>
+  <p>No se publican ofertas de revendedores, precios sin verificar, enlaces rotos o de tiendas sin programa de afiliado, ni productos fuera del nicho de tecnología y deporte/fitness.</p>
+  <p>Cómo verificamos cada oferta, paso a paso, está en <a href="/como-verificamos/">Cómo verificamos</a>.</p>
+</section>
