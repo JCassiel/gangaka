@@ -19,7 +19,7 @@ Entrenas seguido y quieres un suplemento básico que sí tenga respaldo, pero en
 
 En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$441 (precio de lista MX$559, 21% OFF), con envío gratis FULL Súper y más de 50 disponibles. La tienda es Birdman, Tienda oficial, con 4.9/5 y 83,253 opiniones.
 
-Ojo con el precio: volvió a su mínimo histórico de MX$441 — había subido a MX$519 y hoy bajó MX$78. En mínimo histórico, el veredicto es comprar si ya la usas: es el mejor precio registrado.
+Ojo con el precio: volvió a su precio más bajo registrado de MX$441 — había subido a MX$519 y hoy bajó MX$78. En su precio más bajo registrado, el veredicto es comprar si ya la usas: es el mejor precio que hemos registrado.
 
 ## Para quién sí
 
@@ -30,7 +30,7 @@ Ojo con el precio: volvió a su mínimo histórico de MX$441 — había subido a
 
 ## Para quién no
 
-- Para quien esperaba un precio menor: MX$441 ya es su mínimo histórico registrado, no ha estado más barata.
+- Para quien esperaba un precio menor: MX$441 ya es su precio más bajo registrado, no ha estado más barata en nuestro seguimiento.
 - Para quien busca la creatina más barata por porción a toda costa: a MX$441 sale a MX$4.90 por porción; la opción más barata del catálogo está a $405, pero de vendedores terceros.
 - Para quien no entrena con pesas o fuerza: la creatina es un suplemento para entreno, no un producto general.
 
@@ -39,7 +39,7 @@ Ojo con el precio: volvió a su mínimo histórico de MX$441 — había subido a
 - Vendedor: Birdman, Tienda oficial, 4.9/5 con 83,253 opiniones. Compra solo en la tienda oficial.
 - Producto: Birdman creatina monohidratada, 450 g, según la ficha de la tienda oficial.
 - Envío: gratis FULL Súper, según la ficha.
-- Precio: MX$441 frente a un precio de lista de MX$559 (21% OFF), verificado en vivo el 2 de diciembre; en su mínimo histórico de MX$441.
+- Precio: MX$441 frente a un precio de lista de MX$559 (21% OFF), verificado en vivo el 2 de diciembre; en su precio más bajo registrado de MX$441.
 
 ## Preguntas frecuentes
 
