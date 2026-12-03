@@ -1928,7 +1928,8 @@ def report_form_html(product: dict, site: dict) -> str:
     )
 
 
-def follow_html(product: dict) -> str:    """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
+def follow_html(product: dict) -> str:
+    """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
     localStorage del navegador y lo muestra en /seguimientos/.
 
     NUNCA promete avisos por correo, WhatsApp ni Telegram: no existe
