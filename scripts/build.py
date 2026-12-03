@@ -589,6 +589,9 @@ def recommender_data(publishable: list, history: list) -> dict:
             "rating": rating,
             "reviews": reviews,
             "ratio": ratio,
+            # Para la tarjeta de resultado: foto real y puntaje Valor.
+            "image": p.get("image"),
+            "value": value_score(p, history)["total"],
         }
         if extra:
             data.update(extra)
@@ -2804,8 +2807,8 @@ def build_site(out_dir: Path) -> dict:
                 recommender_data(publishable, history), ensure_ascii=False),
         }),
         f"Recomendador — {site['site_name']}",
-        "¿Qué handheld o qué suplemento te conviene? Responde 3 preguntas "
-        "y te recomendamos desde el catálogo verificado de Gangaka.",
+        "¿Qué handheld o qué suplemento te conviene? Responde unas "
+        "preguntas y te recomendamos desde el catálogo verificado de Gangaka.",
         "/recomendador/", "recomendador",
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")

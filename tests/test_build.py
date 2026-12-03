@@ -1479,6 +1479,9 @@ def test_recomendador_datos():
     for c in data["handhelds"] + data["suplementos"]:
         assert c["url"] == f"/producto/{c['id']}/"
         assert c["ratio"] is not None and c["ratio"] >= 1
+        # Tarjeta de resultado: foto real y puntaje Valor (P0-11).
+        assert isinstance(c["value"], int) and 0 <= c["value"] <= 100
+        assert c["image"] is None or c["image"].endswith(".jpg")
 
 
 def test_pagina_recomendador(tmp_path):
@@ -1490,10 +1493,18 @@ def test_pagina_recomendador(tmp_path):
     page = (out / "recomendador" / "index.html").read_text(encoding="utf-8")
     assert "¿Qué handheld te conviene?" in page
     assert "¿Qué suplemento te conviene?" in page
+    # El conteo "3 preguntas" era falso (handhelds tiene 2 grupos).
+    assert "Responde 3 preguntas" not in page
+    assert "Responde unas preguntas" in page
     assert 'id="recommender-data"' in page
     assert '"handhelds"' in page
     assert '"suplementos"' in page
     assert "anbernic-rg35xx-pro" in page
+    # El resultado es una tarjeta completa (foto, Valor, motivo, CTA).
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "quiz-result-card" in js
+    assert "Por qué te conviene" in js
+    assert "ALTERNATIVAS" in js
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 357
     assert "https://gangaka.com/recomendador/" in sitemap

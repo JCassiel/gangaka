@@ -401,6 +401,7 @@
     }
 
     function reason(item, priority) {
+      if (priority === "price") return "El precio más bajo en tu presupuesto";
       if (priority === "per100g" && item.per100g != null) {
         return formatMoney(item.per100g, item.currency) + " por cada 100 g";
       }
@@ -443,6 +444,33 @@
       return { top: sorted.slice(0, 3), priority, fallback };
     }
 
+    // Tarjeta de resultado: foto, precio, chip Valor, "Por qué te
+    // conviene" y CTA a la ficha. El primer resultado es la
+    // recomendación principal; los otros dos, alternativas.
+    function valueTone(total) {
+      if (total >= 80) return "excelente";
+      if (total >= 60) return "bueno";
+      if (total >= 40) return "regular";
+      return "espera";
+    }
+
+    function resultCard(item, priority, main) {
+      const r = reason(item, priority);
+      const img = item.image
+        ? "<img class=\"quiz-result-image\" src=\"/productos/" + esc(item.image) + "\" alt=\"\" loading=\"lazy\">"
+        : "";
+      const value = (item.value != null)
+        ? " <span class=\"value-chip value-chip--" + valueTone(item.value) + "\">Valor " + item.value + "</span>"
+        : "";
+      return "<article class=\"quiz-result-card" + (main ? " quiz-result-card--main" : "") + "\">"
+        + img
+        + "<h3><a href=\"" + item.url + "\">" + esc(item.name) + "</a></h3>"
+        + "<p><strong>" + formatMoney(item.price, item.currency) + "</strong>" + value + "</p>"
+        + (r ? "<p><strong>Por qué te conviene:</strong> " + esc(r) + "</p>" : "")
+        + "<p><a class=\"button\" href=\"" + item.url + "\">Ver ficha →</a></p>"
+        + "</article>";
+    }
+
     document.querySelectorAll("form[data-quiz]").forEach(form => {
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -453,16 +481,13 @@
         if (!top.length) {
           out.innerHTML = "<p><strong>Sin resultados.</strong> No hay productos de este tipo en el catálogo por ahora.</p>";
         } else {
-          const items = top.map(item => {
-            const r = reason(item, priority);
-            return "<li><a href=\"" + item.url + "\">" + esc(item.name) + "</a> — "
-              + "<strong>" + formatMoney(item.price, item.currency) + "</strong>"
-              + (r ? " <span class=\"quiz-reason\">(" + esc(r) + ")</span>" : "") + "</li>";
-          }).join("");
+          const main = resultCard(top[0], priority, true);
+          const alts = top.slice(1).map(item => resultCard(item, priority, false)).join("");
           out.innerHTML = (fallback
             ? "<p><strong>Ninguno en ese presupuesto:</strong> el más cercano es este.</p>"
             : "")
-            + "<ol class=\"quiz-result-list\">" + items + "</ol>"
+            + main
+            + (alts ? "<p class=\"eyebrow\">ALTERNATIVAS</p><div class=\"quiz-result-alts\">" + alts + "</div>" : "")
             + "<p>Precios verificados; revisa la ficha para el historial completo.</p>";
         }
         out.hidden = false;

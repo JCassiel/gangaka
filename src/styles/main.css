@@ -697,6 +697,46 @@ h3 {
   font-size: 0.9rem;
 }
 
+/* Tarjeta de resultado del recomendador: foto, precio, chip Valor,
+ * "Por qué te conviene" y CTA a la ficha; la principal destaca y las
+ * dos alternativas van en cuadrícula. */
+.quiz-result-card {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  margin: var(--sp-3) 0;
+}
+
+.quiz-result-card--main {
+  border-top: 2px solid var(--acento);
+}
+
+.quiz-result-image {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--superficie-2);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--sp-3);
+}
+
+.quiz-result-card h3 {
+  margin: 0 0 var(--sp-2);
+}
+
+.quiz-result-alts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--sp-3);
+}
+
+.quiz-result-alts .quiz-result-card {
+  margin: 0;
+}
+
 .product-card {
   position: relative;
   display: flex;
