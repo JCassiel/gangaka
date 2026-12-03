@@ -2549,6 +2549,108 @@ def test_menu_movil_nodo(tmp_path):
     assert "Menú OK" in run.stdout
 
 
+def test_nicho_categorias_colapsables(tmp_path):
+    """Categorías colapsables en nicho (3 dic 2026, captura de Cassiel
+    15:41): en /tech/ el hero + 13 chips + 3 píldoras ocupaban 523 px
+    a 390 px y la primera tarjeta empezaba a 660 px. Ahora las chips
+    viven detrás de un botón «Categorías» (con contador y chevron) en
+    móvil; en escritorio siguen visibles como fila y el botón se
+    esconde. El hero se compacta en móvil (nicho y categoría): menos
+    padding, título más chico, descripción a 2 líneas y las píldoras
+    de confianza no esenciales escondidas (el conteo se mantiene)."""
+    niche = (REPO / "src" / "templates" / "niche.html").read_text(encoding="utf-8")
+    assert 'class="niche-hero niche-hero--catalog"' in niche
+    assert 'id="categories-toggle"' in niche
+    assert 'aria-expanded="false"' in niche
+    assert 'aria-controls="categorias-nicho"' in niche
+    assert 'aria-label="Mostrar categorías"' in niche
+    assert 'id="categories-count"' in niche
+    assert ">Categorías<" in niche
+    assert "meta-chip--trust" in niche
+    category = (REPO / "src" / "templates" / "category.html").read_text(encoding="utf-8")
+    assert 'class="niche-hero niche-hero--catalog"' in category
+    assert "meta-chip--trust" in category
+    # Las páginas de categoría no tienen chips: no llevan el botón.
+    assert "categories-toggle" not in category
+    # El nav lo genera build.py con id y envoltorio interno para la
+    # animación grid-template-rows 0fr→1fr.
+    build = (REPO / "scripts" / "build.py").read_text(encoding="utf-8")
+    assert 'id="categorias-nicho"' in build
+    assert "categories-panel-inner" in build
+    # Lógica en main.js: máquina de estados + cierre por enlace,
+    # Escape y clic fuera; el badge cuenta las chips del panel.
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "categoriesNextState" in js
+    assert "initCategories()" in js
+    assert "__gangakaCategories" in js
+    assert '"Escape"' in js
+    assert 'closest("#categorias-nicho")' in js
+    assert 'closest("#categories-toggle")' in js
+    assert "Ocultar categorías" in js
+    assert 'matchMedia("(max-width: 767px)")' in js
+    # CSS: botón con badge y chevron, panel animado con entrada
+    # escalonada, sin-JS visible, botón escondido en escritorio,
+    # hero compacto solo en móvil y solo en nicho/categoría.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".categories-toggle" in css
+    assert ".categories-count" in css
+    assert 'categories-toggle[aria-expanded="true"]' in css
+    assert ".categories-panel" in css
+    assert "categories--open" in css
+    assert ".categories-panel-inner" in css
+    assert "grid-template-rows: 0fr" in css
+    assert "html:not(.js) .categories-panel" in css
+    assert "@media (min-width: 768px)" in css
+    assert ".niche-hero--catalog h1" in css
+    assert "font-size: 1.45rem" in css
+    assert "-webkit-line-clamp: 2" in css
+    assert ".niche-hero--catalog .meta-chip--trust" in css
+    # En el sitio construido: botón + panel con las chips en los dos
+    # nichos; cada chip enlaza a una página de categoría que existe.
+    out = tmp_path / "site"
+    B.build_site(out)
+    for niche_path in (out / "tech" / "index.html", out / "fitness" / "index.html"):
+        page = niche_path.read_text(encoding="utf-8")
+        assert 'id="categories-toggle"' in page, niche_path
+        assert 'id="categorias-nicho"' in page, niche_path
+        assert 'class="categories-panel-inner"' in page, niche_path
+        start = page.index('id="categorias-nicho"')
+        end = page.index("</nav>", start)
+        panel = page[start:end]
+        chips = re.findall(r'href="(/categoria/[^"]+/)"', panel)
+        assert len(chips) >= 1, niche_path
+        for href in chips:
+            assert (out / href.strip("/")).is_dir(), (niche_path, href)
+        assert "meta-chip--trust" in page, niche_path
+    # Páginas de categoría: hero compacto, sin botón de categorías.
+    cat_page = (out / "categoria" / "audio" / "index.html").read_text(encoding="utf-8")
+    assert 'class="niche-hero niche-hero--catalog"' in cat_page
+    assert "categories-toggle" not in cat_page
+    assert "meta-chip--trust" in cat_page
+
+
+def test_categories_toggle_nodo(tmp_path):
+    """La máquina de estados del panel de categorías (main.js real
+    del build): toggle invierte; Escape, clic fuera y tocar una chip
+    cierran; un evento desconocido no cambia nada."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "categories_toggle.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Categorías OK" in run.stdout
+
+
 # --- Corrección visual 3 dic 2026 (post-auditorías) ---
 
 
