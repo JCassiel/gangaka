@@ -21,7 +21,12 @@ global.document = {
     style: {}, setAttribute() {}, appendChild() {}, addEventListener() {},
   }),
   body: { appendChild() {}, removeChild() {} },
-  documentElement: { lang: "es" },
+  documentElement: {
+    lang: "es",
+    getAttribute: () => null,
+    setAttribute() {},
+    removeAttribute() {},
+  },
 };
 global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 

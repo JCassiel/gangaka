@@ -2363,6 +2363,98 @@ def test_tema_tech_sin_naranja(tmp_path):
     assert 'data-theme="fitness"' not in blog
 
 
+# --- Tema claro y oscuro (3 dic 2026) ---
+
+
+def _theme_tokens(css, selector):
+    block = css.split(selector, 1)[1].split("}", 1)[0]
+    return dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", block))
+
+
+def _luminance(hex_color):
+    rgb = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(fg, bg):
+    lo, hi = sorted((_luminance(fg), _luminance(bg)))
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_tema_claro_y_oscuro_contraste_aa():
+    """Tema claro/oscuro 3 dic 2026: ningún texto principal por debajo
+    de WCAG AA (4.5:1) en ningún tema, sobre fondo ni sobre superficie.
+    data-theme ya es el acento fitness, así que el claro/oscuro usa
+    data-color="light" (oscuro = sin atributo); el fitness en claro
+    combina ambos selectores."""
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    dark = _theme_tokens(css, ":root {")
+    dark_fitness = {**dark, **_theme_tokens(css, 'html[data-theme="fitness"] {')}
+    # El claro hereda de :root lo que no redefine.
+    light = {**dark, **_theme_tokens(css, 'html[data-color="light"] {')}
+    light_fitness = {
+        **dark_fitness,
+        **_theme_tokens(css, 'html[data-color="light"][data-theme="fitness"] {'),
+    }
+    # Misma identidad: la lima y el coral de marca no cambian; solo se
+    # invierte el contraste (el fondo claro ES la crema del oscuro).
+    assert dark["acento"] == light["acento"] == "#C8F542"
+    assert dark["alerta"] == light["alerta"] == "#FF5C38"
+    assert dark_fitness["acento"] == light_fitness["acento"] == "#FF6B1A"
+    assert dark_fitness["alerta"] == light_fitness["alerta"] == "#FF4D5E"
+    assert light["fondo"] == dark["tinta"] == "#F2EFE6"
+    assert light["tinta"] == dark["fondo"] == "#0E1513"
+    assert light_fitness["fondo"] == dark_fitness["tinta"] == "#F5F0E6"
+    assert light_fitness["tinta"] == dark_fitness["fondo"] == "#14100B"
+    combos = (("oscuro", dark), ("claro", light),
+              ("oscuro fitness", dark_fitness), ("claro fitness", light_fitness))
+    for name, tokens in combos:
+        for fg_key in ("tinta", "tinta-2", "acento-texto", "alerta-texto"):
+            for bg_key in ("fondo", "superficie"):
+                ratio = _contrast(tokens[fg_key], tokens[bg_key])
+                assert ratio >= 4.5, f"{name}: {fg_key} sobre {bg_key} = {ratio:.2f}"
+        # Texto sobre el acento (marca, botones primarios, chips activos).
+        assert _contrast(tokens["acento-tinta"], tokens["acento"]) >= 4.5, name
+        assert _contrast(tokens["acento-tinta"], tokens["acento-hover"]) >= 4.5, name
+
+
+def test_tema_toggle_y_persistencia(tmp_path):
+    """Toggle «Tema» en el header de todas las páginas, script inline
+    anti-FOUC en base.html (elección guardada > hora del día,
+    ?tema= solo previsualiza) y persistencia en localStorage desde
+    main.js. El claro usa data-color="light" (data-theme es fitness)."""
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert 'localStorage.getItem("gangaka:tema")' in base
+    assert 'data-color", "light"' in base
+    assert '?tema' in base or 'get("tema")' in base
+    assert "(h >= 7 && h < 19)" in base
+    # El script va ANTES de la hoja de estilos (sin flash del otro tema).
+    assert base.index("<script>") < base.index('rel="stylesheet"')
+    header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(
+        encoding="utf-8")
+    assert 'id="theme-toggle"' in header
+    assert 'aria-label="Cambiar tema"' in header
+    assert 'class="button theme-toggle"' in header
+    assert 'class="theme-toggle-icon"' in header
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "initTheme()" in js
+    assert '"gangaka:tema"' in js
+    assert "Cambiar a tema claro" in js
+    assert "Cambiar a tema oscuro" in js
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert 'html[data-color="light"] {' in css
+    assert 'html[data-color="light"][data-theme="fitness"] {' in css
+    assert "color-scheme: light" in css
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'id="theme-toggle"' in home
+    fitness = (out / "fitness" / "index.html").read_text(encoding="utf-8")
+    assert 'id="theme-toggle"' in fitness
+    assert 'data-theme="fitness"' in fitness
+
+
 # --- Corrección visual 3 dic 2026 (post-auditorías) ---
 
 

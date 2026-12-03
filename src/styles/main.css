@@ -17,6 +17,11 @@
   --acento-suave: rgba(200, 245, 66, 0.12);
   --alerta: #FF5C38;
   --alerta-suave: rgba(255, 92, 56, 0.14);
+  /* Texto en lima/coral: en oscuro son la lima y el coral de marca; en
+     claro, versiones oscurecidas con contraste AA (ver tests). Los
+     rellenos y bordes decorativos siguen usando --acento/--alerta. */
+  --acento-texto: #C8F542;
+  --alerta-texto: #FF5C38;
   --acento-borde: rgba(200, 245, 66, 0.35);
   --acento-hover: #d4f865;
   --alerta-borde: rgba(255, 92, 56, 0.4);
@@ -57,7 +62,60 @@ html[data-theme="fitness"] {
   --alerta: #FF4D5E;
   --alerta-suave: rgba(255, 77, 94, 0.13);
   --alerta-borde: rgba(255, 77, 94, 0.4);
+  --acento-texto: #FF6B1A;
+  --alerta-texto: #FF4D5E;
   --header-bg: rgba(20, 16, 11, 0.94);
+}
+
+/* Tema claro (3 dic 2026): misma identidad y mismos colores de marca,
+   solo se invierte el contraste. Un solo sistema de tokens: el oscuro
+   de :root sigue siendo el tema por defecto; el claro vive aquí.
+   NOTA: data-theme ya está usado por el acento fitness, así que el
+   claro/oscuro usa data-color="light" (oscuro = sin atributo) para
+   no pisarse. Las páginas fitness en claro combinan ambos:
+   html[data-color="light"][data-theme="fitness"]. */
+html[data-color="light"] {
+  --fondo: #F2EFE6;
+  --superficie: #FFFDF6;
+  --superficie-2: #ECE7D8;
+  --tinta: #0E1513;
+  --tinta-2: #3A4741;
+  --linea: rgba(14, 21, 19, 0.16);
+  --linea-fuerte: rgba(14, 21, 19, 0.32);
+  --acento: #C8F542;
+  --acento-tinta: #0E1513;
+  --acento-suave: rgba(74, 104, 0, 0.12);
+  --alerta: #FF5C38;
+  --alerta-suave: rgba(179, 39, 30, 0.10);
+  --acento-borde: rgba(74, 104, 0, 0.35);
+  --acento-hover: #AED61F;
+  --alerta-borde: rgba(179, 39, 30, 0.4);
+  --acento-texto: #4A6800;
+  --alerta-texto: #B3271E;
+  --header-bg: rgba(242, 239, 230, 0.94);
+  color-scheme: light;
+}
+
+html[data-color="light"][data-theme="fitness"] {
+  --fondo: #F5F0E6;
+  --superficie: #FFFDF6;
+  --superficie-2: #EFE7D6;
+  --tinta: #14100B;
+  --tinta-2: #4A3F31;
+  --linea: rgba(20, 16, 11, 0.16);
+  --linea-fuerte: rgba(20, 16, 11, 0.32);
+  --acento: #FF6B1A;
+  --acento-tinta: #241100;
+  --acento-suave: rgba(154, 61, 0, 0.12);
+  --alerta: #FF4D5E;
+  --alerta-suave: rgba(179, 18, 46, 0.10);
+  --acento-borde: rgba(154, 61, 0, 0.4);
+  --acento-hover: #E85A10;
+  --alerta-borde: rgba(179, 18, 46, 0.4);
+  --acento-texto: #9A3D00;
+  --alerta-texto: #B3122E;
+  --header-bg: rgba(245, 240, 230, 0.94);
+  color-scheme: light;
 }
 
 *,
@@ -83,7 +141,7 @@ body {
 }
 
 a {
-  color: var(--acento);
+  color: var(--acento-texto);
   text-underline-offset: 0.2em;
 }
 
@@ -92,7 +150,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--acento);
+  outline: 2px solid var(--acento-texto);
   outline-offset: 2px;
 }
 
@@ -228,9 +286,24 @@ h3 {
 }
 
 .site-nav a.nav-active {
-  color: var(--acento);
+  color: var(--acento-texto);
   background: var(--superficie);
   border-color: var(--linea-fuerte);
+}
+
+/* Toggle de tema claro/oscuro (3 dic 2026): pequeño, en el header,
+   a la derecha de la marca (el nav ocupa su propia fila en móvil). */
+.theme-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 /* --- Estructura --- */
@@ -276,7 +349,7 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--acento);
+  color: var(--acento-texto);
   white-space: nowrap;
 }
 
@@ -290,13 +363,13 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--acento);
+  color: var(--acento-texto);
   white-space: nowrap;
   text-decoration: none;
 }
 
 .section-link:hover {
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
 }
 
 /* --- Hero + Radar del día --- */
@@ -359,7 +432,7 @@ h3 {
 
 .button--primary {
   background: var(--acento);
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
   color: var(--acento-tinta);
 }
 
@@ -394,7 +467,7 @@ h3 {
 }
 
 .hero-stat--accent dd {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .hero-stat dt {
@@ -425,7 +498,7 @@ h3 {
 
 .radar-panel-head .eyebrow {
   margin: 0;
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .radar-meta {
@@ -447,7 +520,7 @@ h3 {
 }
 
 .radar-title a:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .radar-chart {
@@ -476,13 +549,13 @@ h3 {
 .radar-verdict--good {
   border-color: var(--acento-borde);
   background: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .radar-verdict--wait {
   border-color: var(--alerta-borde);
   background: var(--alerta-suave);
-  color: var(--alerta);
+  color: var(--alerta-texto);
 }
 
 .radar-link {
@@ -494,7 +567,7 @@ h3 {
 }
 
 .radar-link:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 /* --- Sparklines SVG (pieza central) --- */
@@ -524,7 +597,7 @@ h3 {
 }
 
 .sparkline-min {
-  fill: var(--acento);
+  fill: var(--acento-texto);
   stroke: var(--fondo);
   stroke-width: 1.5;
 }
@@ -536,11 +609,11 @@ h3 {
 }
 
 .sparkline-last--min {
-  fill: var(--acento);
+  fill: var(--acento-texto);
 }
 
 .sparkline-last--wait {
-  fill: var(--alerta);
+  fill: var(--alerta-texto);
 }
 
 @keyframes sparkline-draw {
@@ -570,7 +643,7 @@ h3 {
 }
 
 .niche-card:hover {
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
   transform: translateY(-2px);
 }
 
@@ -587,7 +660,7 @@ h3 {
 }
 
 .niche-card--tech .niche-card-top .eyebrow {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .niche-count {
@@ -624,7 +697,7 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 /* --- Rejilla y tarjetas de producto --- */
@@ -810,7 +883,7 @@ h3 {
 }
 
 .card-off {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 700;
 }
 
@@ -866,7 +939,7 @@ h3 {
 
 .radar-badge--good {
   background: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
   border: 1px solid var(--acento-borde);
 }
 
@@ -907,7 +980,7 @@ h3 {
 .value-chip--espera {
   background: var(--alerta-suave);
   border-color: var(--alerta-borde);
-  color: var(--alerta);
+  color: var(--alerta-texto);
 }
 
 /* G05 etapa 1: confianza separada del score — marca discreta junto al
@@ -937,7 +1010,7 @@ h3 {
 }
 
 .product-card-name a:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 /* --- Tarjeta simplificada (mobile-first, 3 dic 2026): solo 3 datos ---
@@ -966,7 +1039,7 @@ h3 {
 }
 
 .card-minimum .badge-min {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
@@ -1009,7 +1082,7 @@ h3 {
   display: block;
   font-size: 0.8rem;
   font-weight: 400;
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .product-price-pending {
@@ -1034,7 +1107,7 @@ h3 {
 }
 
 .product-history .badge-min {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
@@ -1111,7 +1184,7 @@ h3 {
 .value-meter--espera .value-meter-label {
   background: var(--alerta-suave);
   border-color: var(--alerta-borde);
-  color: var(--alerta);
+  color: var(--alerta-texto);
 }
 
 .value-meter-track {
@@ -1243,7 +1316,7 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--acento);
+  color: var(--acento-texto);
   white-space: nowrap;
 }
 
@@ -1268,7 +1341,7 @@ h3 {
 }
 
 .breadcrumb a:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .niche-hero h1,
@@ -1307,7 +1380,7 @@ h3 {
 
 .meta-chip--accent {
   border-color: var(--acento-borde);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 /* --- Chips de categorías en páginas de nicho (P1-15) --- */
@@ -1326,7 +1399,7 @@ h3 {
 
 .category-chips a:hover {
   border-color: var(--acento-borde);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .niche-catalog {
@@ -1426,7 +1499,7 @@ h3 {
 }
 
 .filter-check input {
-  accent-color: var(--acento);
+  accent-color: var(--acento-texto);
 }
 
 .filter-group .eyebrow {
@@ -1454,7 +1527,7 @@ h3 {
 
 .filter-btn.is-active {
   background: var(--acento);
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
   color: var(--acento-tinta);
 }
 
@@ -1485,7 +1558,7 @@ h3 {
 
 .filter-search:focus,
 .filter-sort:focus {
-  outline: 2px solid var(--acento);
+  outline: 2px solid var(--acento-texto);
   outline-offset: 1px;
 }
 
@@ -1531,7 +1604,7 @@ h3 {
 
 .page-btn.is-active {
   background: var(--acento);
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
   color: var(--acento-tinta);
 }
 
@@ -1566,7 +1639,7 @@ h3 {
   border-radius: var(--radius-sm);
   background: var(--acento-suave);
   border: 1px dashed var(--acento-borde);
-  color: var(--acento);
+  color: var(--acento-texto);
   font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 600;
@@ -1586,7 +1659,7 @@ h3 {
   border-radius: var(--radius-sm);
   border: 1px solid var(--acento-borde);
   background: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1648,7 +1721,7 @@ h3 {
 
 .calculator-field input:focus,
 .calculator-field select:focus {
-  outline: 2px solid var(--acento);
+  outline: 2px solid var(--acento-texto);
   outline-offset: 1px;
 }
 
@@ -1693,7 +1766,7 @@ h3 {
 
 .follow-button[aria-pressed="true"] {
   background: var(--acento);
-  border-color: var(--acento);
+  border-color: var(--acento-texto);
   color: var(--acento-tinta);
 }
 
@@ -1922,7 +1995,7 @@ h3 {
 
 .checkout-total strong {
   font-family: var(--font-mono);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .checkout-total span {
@@ -2139,8 +2212,8 @@ h3 {
 }
 
 .back-link:hover {
-  border-color: var(--acento);
-  color: var(--acento);
+  border-color: var(--acento-texto);
+  color: var(--acento-texto);
 }
 
 /* --- Banda de confianza y Footer --- */
@@ -2208,7 +2281,7 @@ h3 {
 }
 
 .footer-nav a:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .footer-monetization,
@@ -2476,7 +2549,7 @@ h3 {
 }
 
 .recent-posts a:hover {
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .recent-post-date {

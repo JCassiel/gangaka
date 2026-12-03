@@ -90,6 +90,50 @@
     }
   }
 
+  // Tema claro/oscuro (3 dic 2026): el script inline de base.html ya
+  // fijó data-color antes de pintar (guardado > hora del día, con
+  // ?tema=claro|oscuro solo para esa carga). Aquí solo se cablea el
+  // toggle del header y se persiste la elección manual, que manda
+  // siempre sobre la hora del día. data-theme ya es el acento fitness:
+  // el claro/oscuro usa data-color="light" (oscuro = sin atributo).
+  const THEME_KEY = "gangaka:tema";
+  function themeMeta(theme) {
+    const fitness = document.documentElement.getAttribute("data-theme") === "fitness";
+    if (theme === "claro") return fitness ? "#F5F0E6" : "#F2EFE6";
+    return fitness ? "#14100B" : "#0E1513";
+  }
+  function initTheme() {
+    const toggle = document.querySelector("#theme-toggle");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-color") === "light" ? "claro" : "oscuro";
+    }
+    function applyTheme(theme, save) {
+      if (theme === "claro") document.documentElement.setAttribute("data-color", "light");
+      else document.documentElement.removeAttribute("data-color");
+      if (meta) meta.setAttribute("content", themeMeta(theme));
+      if (toggle) {
+        const toLight = theme === "oscuro";
+        toggle.setAttribute("aria-label", toLight ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+        const icon = toggle.querySelector(".theme-toggle-icon");
+        if (icon) icon.textContent = toLight ? "☀" : "☾";
+      }
+      if (save) {
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (_) {
+          // Almacenamiento no disponible: el tema solo dura esta carga.
+        }
+      }
+    }
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        applyTheme(currentTheme() === "claro" ? "oscuro" : "claro", true);
+      });
+    }
+    applyTheme(currentTheme(), false);
+  }
+
   function initLocalPrices() {
     const ratesEl = document.getElementById("rates-data");
     if (!ratesEl) return;
@@ -1028,6 +1072,7 @@
   }
 
   function main() {
+    initTheme();
     initLocalPrices();
     initCatalog();
     initClickTracking();

@@ -21,7 +21,12 @@ global.document = {
     style: {}, setAttribute() {}, appendChild() {}, addEventListener() {},
   }),
   body: { appendChild() {}, removeChild() {} },
-  documentElement: { lang: "es" },
+  documentElement: {
+    lang: "es",
+    getAttribute: () => null,
+    setAttribute() {},
+    removeAttribute() {},
+  },
 };
 // (navigator no se toca: en Node 24 es solo-lectura y main.js solo lo
 // usa en rutas que no se ejecutan sin elementos en la página.)
