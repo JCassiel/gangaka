@@ -608,11 +608,37 @@
     });
   }
 
+  // Botón Copiar en /cupones/: copia el código al portapapeles y
+  // confirma con "Copiado ✓" 2 s. Sin Clipboard API usa el fallback
+  // clásico (textarea + execCommand).
+  function initCouponCopy() {
+    document.querySelectorAll("[data-copy-code]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const code = btn.getAttribute("data-copy-code") || "";
+        const done = () => {
+          btn.textContent = "Copiado ✓";
+          setTimeout(() => { btn.textContent = "Copiar"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(() => {});
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* sin portapapeles */ }
+        document.body.removeChild(ta);
+      });
+    });
+  }
+
   function main() {
     initLocalPrices();
     initCatalog();
     initClickTracking();
     initCalculator();
+    initCouponCopy();
     initWebVitals();
     initRecommender();
     initFollowButtons();

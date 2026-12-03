@@ -1799,6 +1799,22 @@ def test_cupones_datos_y_vigencia():
     assert "meli-dolar" not in calc  # cashback, no descuento en caja
 
 
+def test_cupones_boton_copiar(tmp_path):
+    """P0-9 (auditorías 2 dic 2026): cada código de /cupones/ lleva su
+    botón Copiar visible, con el JS que lo copia al portapapeles."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
+    assert 'data-copy-code="MXBF18"' in page
+    assert 'data-copy-code="MXBF2"' in page
+    assert page.count('class="coupon-copy-btn"') == 4  # los 4 códigos AE
+    assert "Copiar</button>" in page
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "initCouponCopy" in js
+    assert "data-copy-code" in js
+    assert "Copiado ✓" in js
+
+
 def test_pagina_cupones(tmp_path):
     """P0-8: /cupones/ con los códigos verificados, la calculadora y las
     promos bancarias; en el sitemap y en el menú."""

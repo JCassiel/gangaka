@@ -1241,6 +1241,8 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
         store = stores_by_id.get(c["store"], {})
         code_html = (
             f'<code class="coupon-code">{html.escape(c["code"])}</code>'
+            f' <button type="button" class="coupon-copy-btn" '
+            f'data-copy-code="{html.escape(c["code"], quote=True)}">Copiar</button>'
             if c.get("code")
             else '<span class="coupon-code coupon-code--none">Sin código · se aplica en checkout</span>')
         sources = "".join(

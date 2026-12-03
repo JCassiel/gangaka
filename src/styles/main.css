@@ -1444,6 +1444,26 @@ h3 {
   font-size: 0.8rem;
 }
 
+/* Botón Copiar junto al código (P0-9): copia al portapapeles con JS. */
+.coupon-copy-btn {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--acento-borde);
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coupon-copy-btn:hover {
+  background: var(--acento);
+  color: var(--acento-tinta);
+}
+
 .coupon-discount {
   font-family: var(--font-mono);
   font-size: 1.05rem;
