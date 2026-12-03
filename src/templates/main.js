@@ -3,10 +3,11 @@
 //    sin IP, sin backend, sin cookies).
 // 2) Catálogo en home y nichos (P0-7): búsqueda por nombre, ordenación
 //    (valor calidad/precio de mayor a menor por defecto; también precio,
-//    mayor caída vs. mínimo, más recientes) y paginación de 24
-//    tarjetas por página. Todas las tarjetas están en el DOM (SEO y
-//    degradado sin JS: lista completa); con JS se filtran, reordenan y
-//    paginan. La página vive en ?page=N para poder compartirla.
+//    mayor caída vs. mínimo, más recientes y más votadas — G-VOTO) y
+//    paginación de 24 tarjetas por página. Todas las tarjetas están en
+//    el DOM (SEO y degradado sin JS: lista completa); con JS se filtran,
+//    reordenan y paginan. La página vive en ?page=N para poder
+//    compartirla.
 // 3) Medición de clics salientes: cada clic en un botón de compra envía un
 //    beacon POST a /api/clicks (Pages Function), sin bloquear la navegación
 //    ni usar cookies.
@@ -471,11 +472,16 @@
         const v = parseFloat(card.getAttribute("data-unit") || "");
         return Number.isNaN(v) ? Infinity : v;
       };
+      const votes = card => {
+        const v = parseFloat(card.getAttribute("data-votes") || "");
+        return Number.isNaN(v) ? 0 : v;
+      };
       const sorted = list.slice();
       // "value": de mayor a menor; en empate, mayor % real de descuento
       // primero (G04/G05: un 70% no vale lo mismo que un 40% aunque el
       // Valor empate), luego más cerca de su mínimo y luego el más barato.
       if (sort === "value") sorted.sort((a, b) => value(b) - value(a) || disc(b) - disc(a) || ratio(a) - ratio(b) || num(a) - num(b));
+      else if (sort === "votes") sorted.sort((a, b) => votes(b) - votes(a) || value(b) - value(a) || disc(b) - disc(a) || ratio(a) - ratio(b) || num(a) - num(b));
       else if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
       else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
       else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));
@@ -623,6 +629,148 @@
     if (bar) bar.hidden = false;
     if (filtersToggle) filtersToggle.hidden = false;
     apply();
+  }
+
+  // Voto comunitario por oferta (G-VOTO, 3 dic 2026): "Vale la pena" /
+  // "No tanto", anónimo, un voto por producto por navegador
+  // (localStorage gangaka:voto:<id>), conteos en KV vía /api/votes.
+  // El voto COMPLEMENTA el medidor de Valor editorial, que no se toca.
+  // Sin JS los botones no aparecen (hidden en el HTML del build;
+  // initVotes los muestra). El cambio de voto, la retirada y el
+  // rebote si el POST falla son lógica pura (window.__gangakaVotes).
+  const VOTE_KEY_PREFIX = "gangaka:voto:";
+
+  function voteNextState(current, clicked) {
+    // current/clicked: "up" | "down" | "none". Tocar el mismo voto lo
+    // retira; tocar el otro lo cambia; sin clic válido no cambia nada.
+    const cur = current === "up" || current === "down" ? current : "none";
+    const clk = clicked === "up" || clicked === "down" ? clicked : "none";
+    if (clk === "none") return { vote: cur, previous: cur };
+    if (clk === cur) return { vote: "none", previous: cur };
+    return { vote: clk, previous: cur };
+  }
+
+  function applyVoteDelta(counts, previous, vote) {
+    let up = Math.max(0, (counts && counts.up) || 0);
+    let down = Math.max(0, (counts && counts.down) || 0);
+    if (previous === "up") up = Math.max(0, up - 1);
+    if (previous === "down") down = Math.max(0, down - 1);
+    if (vote === "up") up += 1;
+    if (vote === "down") down += 1;
+    return { up, down, score: up - down };
+  }
+
+  function voteScore(up, down) { return (up || 0) - (down || 0); }
+
+  function initVotes() {
+    const boxes = Array.from(document.querySelectorAll("[data-vote-box]"));
+    if (!boxes.length) return;
+    function readCounts(box) {
+      const upEl = box.querySelector('[data-vote-count="up"]');
+      const downEl = box.querySelector('[data-vote-count="down"]');
+      return {
+        up: parseInt(upEl ? upEl.textContent : "0", 10) || 0,
+        down: parseInt(downEl ? downEl.textContent : "0", 10) || 0,
+      };
+    }
+    function paint(box, counts, own) {
+      const upEl = box.querySelector('[data-vote-count="up"]');
+      const downEl = box.querySelector('[data-vote-count="down"]');
+      if (upEl) upEl.textContent = String(counts.up);
+      if (downEl) downEl.textContent = String(counts.down);
+      box.querySelectorAll("[data-vote]").forEach(btn => {
+        const active = own === btn.getAttribute("data-vote");
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+      });
+      const card = box.closest ? box.closest(".product-card") : null;
+      if (card) {
+        card.setAttribute("data-votes",
+          String(voteScore(counts.up, counts.down)));
+      }
+    }
+    function ownVote(id) {
+      try {
+        return localStorage.getItem(VOTE_KEY_PREFIX + id) || "none";
+      } catch (e) { return "none"; }
+    }
+    function saveOwnVote(id, vote) {
+      try {
+        if (vote === "none") localStorage.removeItem(VOTE_KEY_PREFIX + id);
+        else localStorage.setItem(VOTE_KEY_PREFIX + id, vote);
+      } catch (e) { /* sin almacenamiento: el voto solo dura esta carga */ }
+    }
+    // Si el usuario ya ordenó por "Más votadas", re-aplicar el orden
+    // cuando lleguen los conteos (el select ya tiene su listener del
+    // catálogo; el change dispara apply()).
+    function refreshVotesSort() {
+      const sortSelect = document.querySelector("[data-sort]");
+      if (sortSelect && sortSelect.value === "votes") {
+        sortSelect.dispatchEvent(new Event("change"));
+      }
+    }
+    boxes.forEach(box => {
+      const id = box.getAttribute("data-product-id") || "";
+      if (!id) return;
+      box.hidden = false;
+      paint(box, readCounts(box), ownVote(id));
+      box.querySelectorAll("[data-vote]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const clicked = btn.getAttribute("data-vote");
+          const previous = ownVote(id);
+          const next = voteNextState(previous, clicked);
+          if (next.vote === previous) return;
+          const before = readCounts(box);
+          const optimistic = applyVoteDelta(before, next.previous, next.vote);
+          saveOwnVote(id, next.vote);
+          paint(box, optimistic, next.vote);
+          fetch("/api/votes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              product_id: id, vote: next.vote, previous: next.previous,
+            }),
+          }).then(response => {
+            if (!response.ok) throw new Error("voto " + response.status);
+            return response.json();
+          }).then(data => {
+            paint(box, { up: data.up || 0, down: data.down || 0 },
+              ownVote(id));
+            refreshVotesSort();
+          }).catch(() => {
+            // El voto no llegó: la UI vuelve a como estaba.
+            saveOwnVote(id, previous);
+            paint(box, before, previous);
+          });
+        });
+      });
+    });
+    // Conteos en vivo: un solo GET por lote (máx. 50 ids por petición).
+    const ids = boxes.map(box => box.getAttribute("data-product-id"))
+      .filter(Boolean);
+    for (let i = 0; i < ids.length; i += 50) {
+      const chunk = ids.slice(i, i + 50);
+      fetch("/api/votes?products="
+        + chunk.map(encodeURIComponent).join(","))
+        .then(response => {
+          if (!response.ok) throw new Error("votos " + response.status);
+          return response.json();
+        })
+        .then(data => {
+          const votes = data.votes || {};
+          boxes.forEach(box => {
+            const v = votes[box.getAttribute("data-product-id")];
+            if (v) {
+              paint(box, { up: v.up || 0, down: v.down || 0 },
+                ownVote(box.getAttribute("data-product-id")));
+            }
+          });
+          refreshVotesSort();
+        })
+        .catch(() => {
+          // Sin conteos: los ceros del build siguen valiendo.
+        });
+    }
   }
 
   function initClickTracking() {
@@ -998,6 +1146,7 @@
     window.__gangakaRecommender = { recommendFromData, reasonFor };
     window.__gangakaFilters = { countActiveFiltersFrom, filtersStartCollapsed };
     window.__gangakaMenu = { menuNextState };
+    window.__gangakaVotes = { voteNextState, applyVoteDelta, voteScore };
     window.__gangakaCategories = { categoriesNextState };
   }
 
@@ -1170,6 +1319,7 @@
     initCategories();
     initLocalPrices();
     initCatalog();
+    initVotes();
     initClickTracking();
     initCalculator();
     initCouponCopy();
