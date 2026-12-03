@@ -1264,8 +1264,9 @@ def test_jsonld_aggregate_rating(tmp_path):
 
 
 def test_related_products_html():
-    """P1-14: relacionados = misma categoría, luego mismo nicho, luego el
-    resto; sin el propio producto; siempre 4 y publicables."""
+    """P1-14 + P0-12: relacionados = misma categoría con precio ±25% y
+    marca distinta primero; luego misma categoría, luego mismo nicho,
+    luego el resto; sin el propio producto; siempre 4 y publicables."""
     publishable = [p for p in load("products.json") if B.is_publishable(p)]
     rates = load("rates.json")
     history = load("price_history.json")
@@ -1277,19 +1278,27 @@ def test_related_products_html():
     links = re.findall(r"/producto/([a-z0-9-]+)/", html)
     assert len(set(links)) == 4
     assert switch["id"] not in links
-    # La primera es de la misma categoría (handhelds), ordenada por nombre.
-    same_cat = sorted(
-        (p for p in publishable
-         if p["category"] == switch["category"] and p["id"] != switch["id"]),
-        key=lambda p: p["name"],
-    )
-    assert links[0] == same_cat[0]["id"]
+    # Switch 2 ($10,999, Nintendo): el primer relacionado es de la misma
+    # categoría, en ±25% y de otra marca (AYN Thor Max, $10,616.98),
+    # no otro Nintendo ni el más barato de la categoría.
+    assert links[0] == "ayn-thor-max"
+    assert by_id[links[0]]["category"] == switch["category"]
+    assert B.brand_key(by_id[links[0]]["name"]) != B.brand_key(switch["name"])
     # Categoría con un solo publicable: cae al mismo nicho y al resto.
     solo = next(p for p in publishable if p["category"] == "consolas")
     html_solo = B.related_products_html(solo, publishable, rates, history)
     links_solo = re.findall(r"/producto/([a-z0-9-]+)/", html_solo)
     assert len(set(links_solo)) == 4
     assert solo["id"] not in links_solo
+
+
+def test_brand_key():
+    """P0-12: marca aproximada por primera palabra; Soundcore = Anker."""
+    assert B.brand_key("1MORE Open Ear S21") == "1more"
+    assert B.brand_key("Soundcore Life Q30") == "anker"
+    assert B.brand_key("Anker Soundcore Space One") == "anker"
+    assert B.brand_key("Nintendo Switch 2") == "nintendo"
+    assert B.brand_key("") == ""
 
 
 def test_fichas_con_relacionados(tmp_path):

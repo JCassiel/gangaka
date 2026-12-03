@@ -2156,12 +2156,29 @@ def product_card(product: dict, rates: dict, history: list,
     return render_template(tpl, ctx)
 
 
+def brand_key(name: str) -> str:
+    """Marca aproximada: primera palabra del nombre, normalizada.
+
+    Solo sirve para variar los relacionados (no es una taxonomía
+    oficial): Soundcore es marca de Anker, así que ambas cuentan como
+    la misma. Casos como "ON" vs "Optimum Nutrition" quedan como
+    marcas distintas: el objetivo es variedad, no perfección."""
+    tokens = (name or "").strip().split()
+    if not tokens:
+        return ""
+    first = tokens[0].lower()
+    if first == "soundcore":
+        return "anker"
+    return first
+
+
 def related_products_html(product: dict, publishable: list, rates: dict,
                           history: list, limit: int = 4,
                           stores_by_id: dict | None = None) -> str:
-    """Productos relacionados en la ficha (P1-14): misma categoría, luego
-    mismo nicho, luego el resto; siempre publicables y sin el propio
-    producto. Reutiliza product_card (misma tarjeta que el catálogo)."""
+    """Productos relacionados en la ficha (P1-14): primero misma
+    categoría con precio ±25% y marca distinta (alternativa real, no
+    más de lo mismo); luego misma categoría, luego mismo nicho, luego
+    el resto. Siempre publicables y sin el propio producto."""
     out: list[dict] = []
     seen = {product["id"]}
 
@@ -2174,6 +2191,17 @@ def related_products_html(product: dict, publishable: list, rates: dict,
                 out.append(p)
 
     by_name = sorted(publishable, key=lambda p: p["name"])
+    cur = current_amount(product)
+    brand = brand_key(product["name"])
+
+    def in_range(p: dict) -> bool:
+        pc = current_amount(p)
+        return (cur is not None and pc is not None
+                and abs(pc - cur) <= cur * 0.25)
+
+    add([p for p in by_name
+         if p["category"] == product["category"]
+         and brand_key(p["name"]) != brand and in_range(p)])
     add([p for p in by_name if p["category"] == product["category"]])
     add([p for p in by_name if p["niche"] == product["niche"]])
     add(by_name)
