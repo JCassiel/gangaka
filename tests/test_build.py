@@ -2148,3 +2148,14 @@ def test_tarjeta_frescura_una_sola_linea(tmp_path):
     assert "white-space: nowrap" in rule
     foot = css.split(".product-card-foot {", 1)[1].split("}", 1)[0]
     assert "flex-wrap: wrap" in foot
+
+
+def test_banner_advertencia_ambar(tmp_path):
+    """Defecto visual 4 (3 dic 2026): el banner de advertencia se veía
+    marrón rojizo con borde rojo-naranja. Debe ser ámbar/amarillo."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    rule = css.split(".product-warning {", 1)[1].split("}", 1)[0]
+    assert "#F5B041" in rule
+    assert "var(--alerta" not in rule

@@ -1870,9 +1870,12 @@ h3 {
 .product-warning {
   margin: var(--sp-3) 0 0;
   padding: var(--sp-2) var(--sp-3);
-  background: var(--alerta-suave);
-  border: 1px solid var(--alerta-borde);
-  border-left: 3px solid var(--alerta);
+  /* Ámbar/amarillo, no rojo: es una advertencia, no un error. Los
+   * --alerta* son coral/rojo en ambos temas y el banner se veía marrón
+   * rojizo con borde rojo-naranja (defecto visual 3 dic 2026). */
+  background: rgba(245, 176, 65, 0.13);
+  border: 1px solid rgba(245, 176, 65, 0.45);
+  border-left: 3px solid #F5B041;
   border-radius: var(--radius-sm);
   font-size: 0.88rem;
   line-height: 1.5;
