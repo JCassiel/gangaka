@@ -2501,7 +2501,9 @@ def product_card(product: dict, rates: dict, history: list,
         "data_value": str(value_score(product, history)["total"]),
         # Filtros comerciales (P1): tienda, marca, descuento, estado
         # de verificación y costo por 100 g (solo suplementos).
-        "data_store": (product.get("stores") or [""])[0],
+        # G09: la tienda es la del precio/link real (first_linked_store),
+        # nunca una tienda con link null (caso XM5: Amazon sin link).
+        "data_store": first_linked_store(product) or "",
         "data_brand": brand_key(product["name"]),
         "data_brand_label": brand_label(brand_key(product["name"])),
         "data_discount": (
@@ -2521,8 +2523,8 @@ def product_card(product: dict, rates: dict, history: list,
         "card_discount": card_discount_html(product),
         "card_store": (
             html.escape((stores_by_id or {}).get(
-                (product.get("stores") or [""])[0], {}).get(
-                "name", (product.get("stores") or [""])[0]))
+                first_linked_store(product) or "", {}).get(
+                "name", first_linked_store(product) or ""))
             if product.get("stores") else ""
         ),
         "card_freshness": verified_freshness(product),

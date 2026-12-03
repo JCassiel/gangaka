@@ -2548,3 +2548,37 @@ def test_tiendas_activas_desde_monitoreo(tmp_path):
             "producto con link activo ahora mismo" in aviso)
     assert ("Eneba está pendiente de aprobación del programa de afiliados"
             in aviso)
+
+
+def test_tarjeta_tienda_del_link_real(tmp_path):
+    """G09: la tarjeta muestra la tienda del precio/link real, nunca una
+    tienda con link null. XM5: stores dice amazon-mx primero, pero su
+    link es null y el precio ($4,699) es de Mercado Libre."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    pos = home.index('/producto/sony-wh-1000xm5/')
+    card = home[home.rfind('<article class="product-card"', 0, pos):pos]
+    assert 'data-store="mercadolibre-mx"' in card
+    assert '<span class="card-store">Mercado Libre</span>' in card
+    assert 'data-store="amazon-mx"' not in card
+    # first_linked_store: primera tienda CON link, o la primera si no
+    # hay ninguna con link.
+    xm5 = next(p for p in load("products.json") if p["id"] == "sony-wh-1000xm5")
+    assert B.first_linked_store(xm5) == "mercadolibre-mx"
+
+
+def test_top5_desde_datos_vivos():
+    """G09 + DQ: el Top 5 del post es exactamente el top 5 de
+    flash_deals (misma fuente que /errores-de-precio/, % sin redondear).
+    El sexto puesto se menciona aparte."""
+    products = load("products.json")
+    publishable = [p for p in products if B.is_publishable(p)]
+    top5 = [p["id"] for p, _, _ in B.flash_deals(publishable)[:5]]
+    post = (REPO / "data" / "posts"
+            / "top-5-mayor-descuento-diciembre-2026.md").read_text(
+                encoding="utf-8")
+    links = re.findall(r"/producto/([a-z0-9-]+)/", post)
+    assert links[:5] == top5
+    assert links[5] == "baseus-cargador-coche-160w"
+    assert "2026-12-03" in post

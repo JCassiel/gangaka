@@ -2,59 +2,57 @@
 slug: top-5-mayor-descuento-diciembre-2026
 title: "Top 5 ofertas con mayor descuento (diciembre 2026)"
 description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados en vivo y link de compra activo."
-date: 2026-12-01
-updated: 2026-12-02
+date: 2026-12-03
+updated: 2026-12-03
 type: listicle
 ---
 
-Este top no es solo "lo más barato": son los 5 productos donde tu dinero rinde más hoy, con el descuento real sobre el precio de lista y el precio verificado en vivo el 1 de diciembre de 2026. Cada uno ataca un dolor distinto: audífonos que lastiman, la consola que no has comprado, el juego que quieres estrenar con familia, la portátil para volver a jugar. Solo entran productos con link de compra activo: sin link, no hay puesto.
+Este top no es solo "lo más barato": son los 5 productos donde tu dinero rinde más hoy, con el descuento real sobre el precio de lista y el precio verificado en vivo el 2 de diciembre de 2026. Solo entran productos con link de compra activo: sin link, no hay puesto. El orden sale de los datos vivos del sitio (la misma fuente que /errores-de-precio/), con el % sin redondear: un 70.26% va antes que un 69.29%.
 
-Criterio: los 5 productos con mayor descuento sobre el precio de lista publicado en la tienda. Precios verificados en vivo el 1 de diciembre de 2026. Solo entran productos con link de compra activo: sin link, no hay puesto. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
+Criterio: los 5 productos con mayor descuento sobre el precio de lista publicado en la tienda, verificados en vivo el 2 de diciembre de 2026 y con verificación reciente (máximo 3 días). Solo entran productos con link de compra activo: sin link, no hay puesto. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
 
-## 1. Huawei FreeClip 2 — 42% OFF
+## 1. Magcubic HY300 Pro — 70% OFF
 
-¿Tus audífonos te lastiman después de un rato? Los FreeClip 2 son open-ear: no van dentro del oído, no presionan y sigues escuchando lo que pasa a tu alrededor. Para trabajar, caminar, entrenar o jugar sin aislarte del mundo, y sin ese dolor sordo al final del día.
+El proyector para quien quiere cine en casa sin pagar cine en casa: a $669.90 MXN frente a una lista de $2,252.80 MXN, es el mayor descuento del catálogo. Ojo con dos cosas: la ficha aclara que sus 4.9/5 (1,727 reseñas) son ventas y reseñas agregadas de artículos similares de varios vendedores — este vendedor registra 71 ventas — y solo quedan 3 unidades. El total en checkout queda por encima de la ficha por impuestos: MX$712.09–850.09, con MX$712.09 verificado con un cupón de un solo uso de la cuenta (−MX$118) y Perks (−MX$20).
 
-$2,299 MXN (lista $3,999 MXN, color blanco; negro $2,499 MXN, azul $2,399 MXN). Precio efectivo $2,284 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Huawei, Tienda oficial, Mercado Líder Platinum, 4.9/5 (1,674 opiniones), envío gratis. Bluetooth 6, batería de 38 h.
+$669.90 MXN (lista $2,252.80 MXN). Precio final aproximado MX$712.09–850.09. Envío gratis desde México (entrega 3–9 dic). Vendedor: Magcubic Projectors Store (Brand+). Variante HY300Pro-White, US Plug. Verificado en vivo 2 dic 2026.
 
-[Ficha y compra](/producto/huawei-freeclip-2/)
+[Ficha y compra](/producto/magcubic-hy300-pro/)
 
-## 2. Huawei FreeClip (1ª gen) — 35% OFF
+## 2. COLMI R02 Smart Ring — 69% OFF
 
-La misma idea que el 2, más barata: audífonos open-ear que no se meten en el oído y no te dejan sordo a tu alrededor. Si pasas horas con audífonos puestos — trabajo, llamadas, música, juegos — y los de siempre te molestan, este es el cambio que se siente desde el primer día.
+El anillo para quien quiere medir sueño y actividad sin llevar un reloj: $431.65 MXN frente a una lista de $1,405.78 MXN. Ojo: la variante verificada es Black, talla 9 — las tallas 8, 10, 11 y 12 están agotadas en negro — y el total en checkout es mayor que la ficha por impuestos (MX$463.90, con MX$116.56 de impuesto).
 
-$1,925 MXN (lista $2,999 MXN). Precio efectivo $1,910 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), más de 5,000 vendidos, MÁS VENDIDO, envío gratis. Modelo T0017, Bluetooth 5.3, IP54. Ojo: no es la tienda oficial Huawei (la 1ª gen no aparece en la tienda Huawei; ahí solo están FreeClip 2 y 2S).
+$431.65 MXN (lista $1,405.78 MXN). Checkout verificado MX$463.90. Envío gratis, entrega 10–15 dic. Vendedor: ColMi official store, 96.6% positivas, 4.6/5 (88 reseñas), 900+ vendidos. Anillo inteligente con pantalla, monitoreo de salud y modos deporte. Verificado en vivo 2 dic 2026.
 
-[Ficha y compra](/producto/huawei-freeclip/)
+[Ficha y compra](/producto/colmi-r02/)
 
-## 3. Mario Kart World (Switch 2) — 31% OFF
+## 3. 1MORE SonoFlow MINI HQ20 — 69% OFF
 
-El juego que convierte cualquier reunión en plan: Mario Kart es el que prendes y todos juegan, sepan o no. Si ya tienes la Switch 2 o la vas a comprar, este es el juego que hace que la consola se use en familia y con amigos, no solo en solitario.
+Audífonos on-ear para quien quiere cancelación de ruido sin pagar lo de los grandes: $373.64 MXN frente a una lista de $1,215.34 MXN, con 65 h de batería. Ojo: solo queda el color Oat-white a este precio (light-blue, negro y rosa a MX$400.90 están agotados) y la base de opiniones es corta: 4.7/5 con 33 reseñas.
 
-$1,364.75 MXN (lista $1,999 MXN). Precio efectivo $1,349.75 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Nintendo, Tienda oficial, MercadoLíder Platinum, 4.9/5 (1,497 opiniones), +5,000 vendidos, envío gratis FULL, más vendido. Precio actualizado el 2 de diciembre de 2026: bajó de MX$1,499.
+$373.64 MXN (lista $1,215.34 MXN). Checkout verificado MX$316.21 (cupones −MX$50, Coins −MX$7.43). Envío gratis, entrega 12–21 dic. Vendedor: 1MORE Flagship Store, 94.8% positivas, 201 vendidos. Verificado en vivo 2 dic 2026.
 
-[Ficha y compra](/producto/mario-kart-world-switch-2/)
+[Ficha y compra](/producto/1more-sonoflow-mini-hq20/)
 
-## 4. Nintendo Switch 2 — 21% OFF
+## 4. QCY MeloBuds Pro — 65% OFF
 
-La consola que quieres pero que el precio te frenaba. La Switch 2 va contigo a todos lados en modo portátil y en casa se conecta a la tele: una consola, dos formas de jugar, y el catálogo de Nintendo para reencontrarte con Zelda, Mario y los juegos que se juegan en familia.
+Audífonos con cancelación de ruido para el día a día: $559.10 MXN frente a una lista de $1,590.99 MXN, con una base de opiniones sólida (4.8/5, 4,280 reseñas, 10,000+ vendidos). El total en checkout baja a MX$459.10 con el cupón MXBF15 (−MX$80 en pedidos de MX$400+) y Perks (−MX$20) — ese cupón vence el 3 de diciembre a las 19:59 CT, así que el total puede subir después.
 
-$10,999 MXN (lista $13,999 MXN). Precio efectivo $10,984 MXN con $15 de Meli Dólar (tarjeta Mercado Pago). Vendedor: Tienda oficial Nintendo, Mercado Líder Platinum, 4.9/5 (3,980 opiniones), envío gratis. Ojo: la ficha indica región de comercialización japonesa.
+$559.10 MXN (lista $1,590.99 MXN). Precio final aproximado MX$459.10–559.10. Envío gratis (entrega 10–19 dic). Vendedor: QCY Official Store, 97.5% positivas, 2.1M seguidores. Variante Black. Verificado en vivo 2 dic 2026.
 
-[Ficha y compra](/producto/nintendo-switch-2/)
+[Ficha y compra](/producto/qcy-melobuds-pro/)
 
-## 5. AYN Thor Max — 5% OFF en ficha
+## 5. SoundPEATS PearlClip Pro — 64% OFF
 
-Para quien dejó de jugar por falta de tiempo, no de ganas: la Thor Max es una portátil que te llevas a todos lados, con tus juegos y tus emuladores en un solo aparato. Diez minutos en el camión, una hora en la cama, un viaje entero: el juego vuelve a caber en tu día. Y con 16 GB de RAM y 512 GB, no vives borrando juegos para instalar otros.
+Audífonos open-ear de clip para quien no soporta nada dentro del oído: $743.66 MXN frente a una lista de $2,068.68 MXN. El checkout verificado baja a MX$590.79 (cupones AE MX$118.00 + Perks MX$20.00 + monedas MX$14.87). Ojo: la entrega tarda (14–23 dic) y el botón de ChapatuPromo enlaza a otro listado no oficial — el link de Gangaka lleva a la tienda oficial SoundPEATS.
 
-MX$10,616.98 (antes MX$11,175.77). Precio final aproximado con envío: entre MX$9,156.64 y MX$10,876.64 — en AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones); el mínimo del rango es el total verificado en checkout el 1 de diciembre con el código MXBF18 (−MX$1,700) + Perks (−MX$20), el máximo es sin cupón. Vendedor: AYN Official Store, 98.2% positivas, 4.9/5 (1,727 reseñas), más de 10,000 vendidos. Variante Max 16+512GB negra (lista oficial $479 USD).
+$743.66 MXN (lista $2,068.68 MXN). Checkout verificado MX$590.79. Envío gratis, entrega 14–23 dic. Vendedor: SoundPEATS Official Store, 97.7% positivas, 4.8/5 (454 reseñas), +1,000 vendidos. Colores Black/Beige/White/Purple. Open-ear clip con BT 5.4, AI ENC, multipoint, IPX5. Verificado en vivo 2 dic 2026.
 
-[Ficha y compra](/producto/ayn-thor-max/)
+[Ficha y compra](/producto/soundpeats-pearlclip-pro/)
 
-## Mención: AYN Thor Base 8+128 — 5% OFF en ficha
+## Se quedó fuera por centésimas: Baseus Cargador de Coche 160W — 64% OFF
 
-La misma idea que la Max, más barata: la portátil para volver a jugar, llevarla a todos lados y juntar tus juegos y emuladores en un solo aparato, por MX$3,244.08 menos en ficha.
+El sexto lugar es el cargador de coche Baseus de 160W: $362.17 MXN frente a una lista de $1,005.01 MXN, un 63.96% real — a cuatro centésimas del quinto puesto. Su checkout verificado es MX$292.17.
 
-MX$7,372.90 (antes MX$7,760.95). Precio final aproximado con envío: entre MX$6,612.56 y MX$7,632.56. Empata en descuento con el Max, pero queda fuera del top 5 porque su ahorro absoluto es menor (MX$388.05 frente a MX$558.79 del Max).
-
-[Ficha y compra](/producto/ayn-thor-base/)
+[Ficha y compra](/producto/baseus-cargador-coche-160w/)
