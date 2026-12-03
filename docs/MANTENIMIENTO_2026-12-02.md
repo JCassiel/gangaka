@@ -151,3 +151,42 @@ Verificación en vivo en Mercado Libre (Mac C). Los 11 links de referido funcion
 - **(a) Huawei Watch GT 5:** vendedor CompuDeal Tienda oficial — ya registrado en la nota.
 - **(b) Huawei Watch Fit 5:** vendedor Kritech Tienda oficial; Huawei directo aparece en «Otras opciones» a $2,495.17 — no es la oferta registrada.
 - **(c) Samsung Galaxy Watch9:** Tienda oficial Samsung, variante Verde, pub #6083668710; hay opciones desde $6,089.16 de otros vendedores — no son la oferta registrada.
+
+## Lote 5 — Wearables AE (11 productos), 2 dic ~19:57–19:59
+
+Verificación en vivo en AliExpress (nube Env 1, sesión firmada). Los 11 links de referido funcionan y resuelven a la publicación correcta; en los 11 el vendedor sigue siendo la tienda oficial de la marca. Ninguna compra: en cada producto se llegó solo hasta «Please Confirm Your Order». Envío gratis en los 11.
+
+- **Verificados:** 11
+- **Sin cambio:** 7
+- **Bajó:** 4 (HAYLOU Solar Lite 2, HAYLOU Watch 3, HAYLOU Watch Faro, COLMI R12)
+- **Subió:** 0
+- **Rotos:** 0
+
+| Producto | Ficha cargada → viva | Checkout verificado | Veredicto |
+|---|---|---|---|
+| HAYLOU Solar Lite 2 | MX$484.31 → **MX$481.83** | **MX$503.34** (antes MX$506.60) | Bajó |
+| HAYLOU Watch 3 | MX$560.83 → **MX$557.95** | **MX$604.11** (antes MX$607.74) | Bajó |
+| HAYLOU Watch Faro | MX$374.67 → **MX$374.51** | **MX$401.72** (antes MX$401.88) | Bajó |
+| COLMI R12 Smart Ring | MX$657.27 → **MX$657.12** | **MX$708.45** (antes MX$708.60) | Bajó |
+| HONOR Watch X5i | MX$795.90 | MX$657.90 | Sin cambio |
+| COLMI R09 Smart Ring | MX$505.69 | MX$420.63 | Sin cambio (stock bajo: 3) |
+| HAYLOU Watch 4S GPS | MX$808.32 | MX$629.94 | Sin cambio |
+| HAYLOU Solar Ultra GPS | MX$1,266.97 | MX$1,000.32 | Sin cambio |
+| HAYLOU Watch Hyper | MX$1,402.76 | MX$1,126.11 | Sin cambio |
+| HAYLOU Solar Neo 2 | MX$604.33 | MX$454.20 | Sin cambio |
+| COLMI R02 Smart Ring | MX$431.65 | MX$463.90 | Sin cambio |
+
+### Actualizaciones aplicadas (commit 32ad8fd)
+
+- **HAYLOU Solar Lite 2 — ficha MX$484.31 → MX$481.83; checkout MX$506.60 → MX$503.34.** Rango nuevo MX$481.83–503.34.
+- **HAYLOU Watch 3 — ficha MX$560.83 → MX$557.95; checkout MX$607.74 → MX$604.11.** Rango nuevo MX$557.95–604.11. Stock bajo: quedan 2 unidades de la variante Black.
+- **HAYLOU Watch Faro — ficha MX$374.67 → MX$374.51; checkout MX$401.88 → MX$401.72.** Rango nuevo MX$374.51–401.72. El desglose de cupones se mantiene exacto (374.51 − 50 − 3.74 − 20 + Tax 100.95 = 401.72); el total sin descuentos pasa a MX$475.46. Referencia cruzada actualizada en el post del Watch Hyper.
+- **COLMI R12 — ficha MX$657.27 → MX$657.12; checkout MX$708.60 → MX$708.45.** Rango nuevo MX$657.12–708.45. Stock bajo: queda 1 unidad de la variante Rose Gold talla 9 (sin cambio).
+- **COLMI R09 — sin cambio** (ficha MX$505.69, checkout MX$420.63). Stock bajo añadido a la nota: quedan 3 unidades de la variante verificada (negra, talla 8).
+- price_history.json: +4 observaciones (192 → 196; solo los 4 con cambio de ficha). Tests: 119 en verde.
+
+### Matices registrados (NO despublicar)
+
+- **(a) Corrección de convención de rango:** Lite 2 y Watch 3 tenían el rango guardado como checkout-con-cupón → checkout-sin-cupón (MX$506.60–611.45 y MX$607.74–713.35). Se corrigió a la convención ficha → checkout (la misma de Bowie MH1, KZ, Max5c, Tangzu, Faro y R12) y se reescribieron nota y post sin el total sin descuentos, porque con la ficha nueva ese total ya no es verificable (el desglose de Tax/monedas de la verificación anterior no cuadra con el checkout nuevo: 503.34 y 604.11). En Faro el desglose sí cuadra exacto y se conservó.
+- **(b) Cyber Monday:** los checkouts de este lote dependen de cupones que **vencen el 3 dic 19:59 CT**; tras esa fecha los totales de checkout pueden subir. El matiz quedó en la nota de los 4 productos que bajaron y del R12 (los demás ya lo decían).
+- **(c) Stock bajo:** Watch 3 (2 unidades, Black), R09 (3, negra talla 8), R12 (1, Rose Gold talla 9) — registrado en nota/post, no es motivo de despublicar.
