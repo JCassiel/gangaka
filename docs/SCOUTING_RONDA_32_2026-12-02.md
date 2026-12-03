@@ -111,6 +111,15 @@ Baseus 10000mAh Magnetic PD 27W ($38.91 USD); Baseus 3-en-1 Magnetic Qi2.2 25W (
 
 ## G. Qué verificar en vivo (flujo normal)
 
+## Verificación 3 dic 2026 (ronda diaria)
+
+**ML — BLOQUEADA 3 dic 08:12–08:16 (navegador nube):** sin sesión firmada de Mercado Libre México y sin credencial guardada para mercadolibre.com.mx en el servicio de credenciales; ML redirige todas las publicaciones a verificación de cuenta. Sin links meli.la generados. Queda pendiente verificar en la Mac de Cassiel (sesión ML) o que conecte sus credenciales. Resultados parciales:
+- **Switch OLED bundle (#1): SIN VERIFICAR** — la página de Debate devolvió 403 en blanco; no se extrajo el enlace a ML ni se localizó la publicación.
+- **Infinix Note 50 Pro (#2): SIN VERIFICAR** — enlace ML localizado: https://www.mercadolibre.com.mx/celular-infinix-note-50-pro-ai-phone-morado-encantado-bio-active-halo-ai-90w-carga-superrapida-amoled-144hz-30w-inalambrica-678-256gb-rom-8gb-ram/p/MLM48939714 (variación MLM3680229240); bloqueado por el redirect a login. `browser.open` de ese enlace también bloqueado por política de dominio.
+- **ASUS Vivobook Go 15 R5 (#3): PISTA MUERTA** — la oferta de Promodescuentos está vencida (publicada 25 feb 2026, venció 21 mar); la pista $10,299 ya no se sostiene. Vista previa parcial de la publicación MLM34348752: $16,499 MXN, 4.9, +1,000 vendidos, 12 MSI, envío gratis, "¡Última disponible!" — NO verificado en la publicación completa (vendedor, tachado, opiniones, stock exacto pendientes). No cargar a $10,299.
+
+**AE — EN CURSO 3 dic 08:06 (navegador nube, Env 1):** OpenRun Pro 2, OpenFit Air, ANANDA NANO (Cyber Monday vence hoy 19:59 CT). Resultado pendiente de handoff.
+
 1. **AE (Env 1, sesión firmada) — URGENTE, mañana 3 dic por la mañana (Cyber Monday termina 19:59 CT):** SHOKZ OpenRun Pro 2 (#4), SHOKZ OpenFit Air (#5), HIFIMAN ANANDA NANO (#6), COLMI V76 (#7), HE-R9 (#9), RE2000 Pro (#10), TOPPING DX3 PRO+ (#11), TOPPING E30II (#12), OneOdio Monitor 60 (#13), COLMI i28 (#14), Mibro T1 (#15), FIFINE Headset 7.1 (#16); si se rescata, MOONDROP Blessing3. Checkout total manda; confirmar tienda oficial y elegibilidad (SiteStripe o Link Generator — ver lección r29: si el banner no renderiza, Link Generator es la prueba; si SiteStripe está en Disable, reactivarlo en Portals → Tools → Site Stripe → Enable). Si un producto no aparece en el buscador, probar el enlace directo de su página de ChapatuPromo antes de descartarlo.
 2. **ML (Mac C) — sólidos primero:** Switch OLED bundle, Infinix Note 50 Pro, ASUS Vivobook Go 15 R5, Tapo P110 (desglosar los dos precios: $259 vs $496.11). Confirmar tienda oficial, precio actual, stock y envío gratis.
 3. **Segunda línea ML después:** Aiwa 32", ASUS Vivobook 15 Ci5, Switch 2 Pro Controller (solo si el precio oficial ≤ $1,619), Ghia 40".
