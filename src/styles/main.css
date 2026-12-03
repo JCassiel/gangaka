@@ -867,6 +867,189 @@ h3 {
   font-weight: 600;
 }
 
+/* --- Medidor de valor (calidad/precio) en la ficha --- */
+/* Métrica central de la ficha: el visitante evalúa en segundos si
+ * vale la pena comprar hoy. Puntaje calculado en el build (no en el
+ * cliente). Degradado semántico fijo rojo → ámbar → verde; el resto
+ * usa las variables de tema, así que se lee igual en tech (lima) y
+ * en fitness (naranja). */
+.value-meter {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linea);
+}
+
+.value-meter-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.value-meter-head .eyebrow {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.value-meter-score {
+  margin: 0;
+  font-family: var(--font-mono);
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.value-meter-score strong {
+  font-size: 2.2rem;
+  font-weight: 600;
+}
+
+.value-meter-score span {
+  font-size: 1rem;
+  color: var(--tinta-2);
+}
+
+.value-meter-label {
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+}
+
+.value-meter--excelente .value-meter-label {
+  background: rgba(48, 164, 108, 0.18);
+  border-color: rgba(48, 164, 108, 0.55);
+  color: #7ddba8;
+}
+
+.value-meter--bueno .value-meter-label {
+  background: rgba(48, 164, 108, 0.1);
+  border-color: rgba(48, 164, 108, 0.4);
+  color: #7ddba8;
+}
+
+.value-meter--regular .value-meter-label {
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.45);
+  color: #f8c25e;
+}
+
+.value-meter--espera .value-meter-label {
+  background: var(--alerta-suave);
+  border-color: var(--alerta-borde);
+  color: var(--alerta);
+}
+
+.value-meter-track {
+  position: relative;
+  height: 12px;
+  margin-top: var(--sp-3);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #e5484d 0%,
+    #e5484d 39%,
+    #f5a524 40%,
+    #f5a524 59%,
+    #8fce62 60%,
+    #30a46c 80%,
+    #30a46c 100%
+  );
+}
+
+.value-meter-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--fondo);
+  opacity: 0.85;
+}
+
+.value-meter-marker {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tinta);
+  box-shadow: 0 0 0 2px var(--fondo), 0 0 0 3px var(--tinta);
+}
+
+.value-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.3;
+  color: var(--tinta-2);
+}
+
+.value-meter-scale span {
+  flex: 1;
+}
+
+.value-meter-scale span:nth-child(2),
+.value-meter-scale span:nth-child(3) {
+  text-align: center;
+}
+
+.value-meter-scale span:last-child {
+  text-align: right;
+}
+
+.value-meter-breakdown {
+  margin: var(--sp-3) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.value-meter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: 0.85rem;
+}
+
+.value-meter-row dt {
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
+.value-meter-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.value-meter-row dd strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.value-meter-row dd span {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--tinta-2);
+}
+
+.value-meter-cap {
+  margin: var(--sp-3) 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
 .product-card-foot {
   margin-top: auto;
   padding-top: var(--sp-3);

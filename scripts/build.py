@@ -805,6 +805,194 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
     return f"Está {diff} sobre su mínimo: espera", "wait"
 
 
+VALUE_MAX_PRICE = 50
+VALUE_MAX_DISCOUNT = 25
+VALUE_MAX_QUALITY = 25
+VALUE_MAX_TOTAL = VALUE_MAX_PRICE + VALUE_MAX_DISCOUNT + VALUE_MAX_QUALITY
+
+
+def value_label(total: int) -> str:
+    """Etiqueta del puntaje total del medidor de valor."""
+    if total >= 80:
+        return "Excelente valor"
+    if total >= 60:
+        return "Buen valor"
+    if total >= 40:
+        return "Valor regular"
+    return "Mejor esperar"
+
+
+def value_score(product: dict, history: list) -> dict:
+    """Medidor de valor (calidad/precio) de una ficha, 0–100.
+
+    Tres componentes, todos desde datos ya verificados, sin inventar
+    nada: precio vs mínimo observado (50), descuento vs precio de
+    lista (25) y calidad verificada por rating/reseñas (25). Cada
+    componente lleva su nota honesta; sin dato, 0 puntos y la nota
+    lo dice explícitamente.
+
+    REGLA DE COHERENCIA: si el tono de featured_verdict es "wait"
+    (el precio está más de 5% sobre su mínimo), el total se topa en
+    59. Un producto sobre su mínimo no puede ser "Excelente valor"
+    ni "Buen valor" hoy, por muy buen descuento o rating que tenga.
+    El tope queda marcado en "capped" y el medidor lo explica.
+    """
+    price = product["price"]
+    cur = current_amount(product)
+    stats = price_history_stats(
+        product["id"], history, price.get("currency") or "MXN")
+
+    # 1) Precio vs mínimo — 50 pts.
+    if price["status"] != "verified" or cur is None:
+        price_pts, price_note = 0, "sin precio verificado"
+    elif not stats["min"]:
+        price_pts, price_note = 0, "sin historial todavía"
+    else:
+        ratio = cur / stats["min"]
+        if ratio <= 1.00:
+            price_pts, price_note = 50, "En su mínimo observado"
+        elif ratio <= 1.05:
+            price_pts, price_note = 42, "A menos de 5% de su mínimo"
+        elif ratio <= 1.10:
+            price_pts, price_note = 34, "A menos de 10% de su mínimo"
+        elif ratio <= 1.20:
+            price_pts = 22
+            price_note = (f"{round((ratio - 1) * 100)}% sobre su mínimo "
+                          "observado")
+        elif ratio <= 1.35:
+            price_pts = 10
+            price_note = (f"{round((ratio - 1) * 100)}% sobre su mínimo "
+                          "observado")
+        else:
+            price_pts = 0
+            price_note = (f"{round((ratio - 1) * 100)}% sobre su mínimo "
+                          "observado")
+        if stats["count"] < MIN_OBSERVATIONS_HISTORICO:
+            n = stats["count"]
+            price_pts = min(price_pts, 34)
+            price_note += (f" · historial corto "
+                           f"({n} {_observacion_word(n)})")
+
+    # 2) Descuento vs lista — 25 pts.
+    disc = list_discount(product)
+    if disc is None:
+        discount_pts = 0
+        discount_note = "sin precio de lista publicado"
+    else:
+        pct = disc[1]
+        if pct >= 40:
+            discount_pts = 25
+        elif pct >= 30:
+            discount_pts = 20
+        elif pct >= 20:
+            discount_pts = 14
+        elif pct >= 10:
+            discount_pts = 8
+        else:
+            discount_pts = 4
+        discount_note = f"{pct}% OFF vs precio de lista"
+
+    # 3) Calidad verificada — 25 pts.
+    rating, reviews = parse_rating(price.get("note"))
+    if rating is None or reviews is None:
+        quality_pts = 0
+        quality_note = "sin rating verificado"
+    else:
+        if rating >= 4.8 and reviews >= 100:
+            quality_pts = 25
+        elif rating >= 4.5 and reviews >= 100:
+            quality_pts = 20
+        elif rating >= 4.5:
+            quality_pts = 16
+        elif rating >= 4.0:
+            quality_pts = 12
+        elif rating >= 3.5:
+            quality_pts = 6
+        else:
+            quality_pts = 0
+        quality_note = f"{rating}/5 con {reviews:,} opiniones"
+        if reviews < 20:
+            quality_note += f" (base pequeña: {reviews} reseñas)"
+
+    total = price_pts + discount_pts + quality_pts
+    capped = False
+    _, verdict_tone = featured_verdict(product, history)
+    if verdict_tone == "wait" and total > 59:
+        total = 59
+        capped = True
+    label = value_label(total)
+    tone = {"Excelente valor": "excelente", "Buen valor": "bueno",
+            "Valor regular": "regular",
+            "Mejor esperar": "espera"}[label]
+    return {
+        "total": total,
+        "label": label,
+        "tone": tone,
+        "capped": capped,
+        "price": {"points": price_pts, "max": VALUE_MAX_PRICE,
+                  "note": price_note},
+        "discount": {"points": discount_pts, "max": VALUE_MAX_DISCOUNT,
+                     "note": discount_note},
+        "quality": {"points": quality_pts, "max": VALUE_MAX_QUALITY,
+                    "note": quality_note},
+    }
+
+
+def value_meter_html(product: dict, history: list) -> str:
+    """Bloque del medidor de valor para la ficha. Vacío si el precio
+    está pendiente (sin precio no hay valor que medir). El puntaje se
+    calcula en el build, no en el cliente."""
+    if product["price"]["status"] != "verified":
+        return ""
+    score = value_score(product, history)
+    total = score["total"]
+
+    def row(title, comp):
+        return (
+            '<div class="value-meter-row">'
+            f"<dt>{html.escape(title)}</dt>"
+            "<dd>"
+            f'<strong>{comp["points"]}/{comp["max"]}</strong>'
+            f'<span>{html.escape(comp["note"])}</span>'
+            "</dd></div>"
+        )
+
+    capped_note = ""
+    if score["capped"]:
+        capped_note = (
+            '<p class="value-meter-cap">Tope aplicado: el precio está '
+            "sobre su mínimo, así que hoy no puede ser buen valor "
+            "aunque el descuento o el rating sean altos.</p>"
+        )
+    return (
+        f'<div class="value-meter value-meter--{score["tone"]}">'
+        '<div class="value-meter-head">'
+        '<p class="eyebrow">VALOR POR TU DINERO</p>'
+        f'<p class="value-meter-score"><strong>{total}</strong>'
+        "<span>/100</span></p>"
+        f'<p class="value-meter-label">{html.escape(score["label"])}</p>'
+        "</div>"
+        f'<div class="value-meter-track" role="img" aria-label="Valor '
+        f'{total} de 100: {html.escape(score["label"], quote=True)}">'
+        '<span class="value-meter-tick" style="left: 40%"></span>'
+        '<span class="value-meter-tick" style="left: 60%"></span>'
+        '<span class="value-meter-tick" style="left: 80%"></span>'
+        f'<span class="value-meter-marker" style="left: {total}%"></span>'
+        "</div>"
+        '<div class="value-meter-scale" aria-hidden="true">'
+        "<span>Mejor esperar</span><span>Valor regular</span>"
+        "<span>Buen valor</span><span>Excelente valor</span>"
+        "</div>"
+        '<dl class="value-meter-breakdown">'
+        + row("Precio vs mínimo", score["price"])
+        + row("Descuento vs lista", score["discount"])
+        + row("Calidad verificada", score["quality"])
+        + "</dl>"
+        + capped_note
+        + "</div>"
+    )
+
+
 def is_publishable(product: dict) -> bool:
     """Solo se publica un producto con link de referido efectivo.
 
@@ -2331,6 +2519,7 @@ def build_site(out_dir: Path) -> dict:
             "price_html": price_html(p, rates),
             "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
+            "value_meter_html": value_meter_html(p, history),
             "product_badge": price_badge(p, history),
             "product_sparkline": sparkline_svg(
                 price_observations(p["id"], history, p["price"]["currency"]),

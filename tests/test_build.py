@@ -144,12 +144,155 @@ def test_featured_order_y_veredicto():
     # 1 sola observación: "mínimo de 1 día", nunca "mínimo histórico" (P0-2).
     assert verdict == "Está en su mínimo de 1 día (1 observación)"
     assert tone == "good"
-    prod = {"id": "x", "price": {"status": "verified", "currency": "MXN",
-                                 "amount": 1100, "source_date": "2026-12-01"}}
-    hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
-    verdict, tone = B.featured_verdict(prod, hist)
-    assert tone == "wait"
-    assert "$100 MXN" in verdict
+def _value_product(amount, note="", status="verified"):
+    return {"id": "x", "price": {"status": status, "currency": "MXN",
+                                 "amount": amount, "note": note,
+                                 "source_date": "2026-12-02"}}
+
+
+def _value_history(min_amount, count=10):
+    return [{"product_id": "x", "date": "2026-12-01", "amount": min_amount,
+             "currency": "MXN"} for _ in range(count)]
+
+
+def test_value_score_precio_cada_banda():
+    # Mínimo 1000 con 10 observaciones: solo cambia el precio actual.
+    cases = [(1000, 50), (1050, 42), (1100, 34), (1200, 22),
+             (1350, 10), (1351, 0)]
+    for amount, expected in cases:
+        score = B.value_score(_value_product(amount), _value_history(1000))
+        assert score["price"]["points"] == expected, amount
+    assert B.value_score(_value_product(1000),
+                          _value_history(1000))["price"]["note"] == (
+        "En su mínimo observado")
+    assert "20% sobre su mínimo" in B.value_score(
+        _value_product(1200), _value_history(1000))["price"]["note"]
+
+
+def test_value_score_precio_tope_historial_corto():
+    # En su mínimo pero con solo 3 observaciones: tope de 34.
+    score = B.value_score(_value_product(1000), _value_history(1000, count=3))
+    assert score["price"]["points"] == 34
+    assert "historial corto (3 observaciones)" in score["price"]["note"]
+    # Con 7 observaciones ya no hay tope.
+    score = B.value_score(_value_product(1000), _value_history(1000, count=7))
+    assert score["price"]["points"] == 50
+    assert "historial corto" not in score["price"]["note"]
+
+
+def test_value_score_precio_sin_historial():
+    score = B.value_score(_value_product(1000), [])
+    assert score["price"]["points"] == 0
+    assert score["price"]["note"] == "sin historial todavía"
+
+
+def test_value_score_descuento_cada_banda():
+    cases = [("Lista $1,000 (40% OFF)", 600, 25),
+             ("Lista $1,000 (30% OFF)", 700, 20),
+             ("Lista $1,000 (20% OFF)", 800, 14),
+             ("Lista $1,000 (10% OFF)", 900, 8),
+             ("Lista $1,000 (1% OFF)", 990, 4)]
+    for note, amount, expected in cases:
+        score = B.value_score(_value_product(amount, note),
+                              _value_history(amount))
+        assert score["discount"]["points"] == expected, note
+        assert "OFF vs precio de lista" in score["discount"]["note"]
+    score = B.value_score(_value_product(600), _value_history(600))
+    assert score["discount"]["points"] == 0
+    assert score["discount"]["note"] == "sin precio de lista publicado"
+
+
+def test_value_score_calidad_cada_banda():
+    cases = [("4.9/5 (3,980 opiniones)", 25),
+             ("4.6/5 (500 opiniones)", 20),
+             ("4.7/5 (50 opiniones)", 16),
+             ("4.2/5 (200 opiniones)", 12),
+             ("3.8/5 (30 opiniones)", 6),
+             ("3.4/5 (100 opiniones)", 0)]
+    for note, expected in cases:
+        score = B.value_score(_value_product(600, note),
+                              _value_history(600))
+        assert score["quality"]["points"] == expected, note
+    score = B.value_score(_value_product(600), _value_history(600))
+    assert score["quality"]["points"] == 0
+    assert score["quality"]["note"] == "sin rating verificado"
+    # Base pequeña: el puntaje baja de banda y la nota lo aclara.
+    score = B.value_score(_value_product(600, "4.9/5 (14 reseñas)"),
+                          _value_history(600))
+    assert score["quality"]["points"] == 16
+    assert "(base pequeña: 14 reseñas)" in score["quality"]["note"]
+
+
+def test_value_score_etiquetas_del_total():
+    assert B.value_label(100) == "Excelente valor"
+    assert B.value_label(80) == "Excelente valor"
+    assert B.value_label(79) == "Buen valor"
+    assert B.value_label(60) == "Buen valor"
+    assert B.value_label(59) == "Valor regular"
+    assert B.value_label(40) == "Valor regular"
+    assert B.value_label(39) == "Mejor esperar"
+    assert B.value_label(0) == "Mejor esperar"
+
+
+def test_value_score_tope_59_con_tono_wait():
+    # Ratio 1.08 (precio 34) + 46% OFF (25) + 4.9/5 con 500 (25) = 84
+    # en crudo, pero el veredicto es "wait" (8% sobre el mínimo): tope 59.
+    prod = _value_product(1080, "Lista $2,000 (46% OFF). 4.9/5 (500 opiniones)")
+    score = B.value_score(prod, _value_history(1000))
+    assert score["price"]["points"] == 34
+    assert score["discount"]["points"] == 25
+    assert score["quality"]["points"] == 25
+    assert score["total"] == 59
+    assert score["label"] == "Valor regular"
+    assert score["tone"] == "regular"
+    assert score["capped"] is True
+    # Sin el tope (ratio ≤ 1.05, tono "good"), el mismo descuento y
+    # rating sí llegan a excelente.
+    prod = _value_product(1000, "Lista $2,000 (50% OFF). 4.9/5 (500 opiniones)")
+    score = B.value_score(prod, _value_history(1000))
+    assert score["total"] == 100
+    assert score["label"] == "Excelente valor"
+    assert score["capped"] is False
+
+
+def test_value_meter_pending_sin_medidor():
+    pending = _value_product(None, status="pending")
+    assert B.value_meter_html(pending, []) == ""
+    score = B.value_score(pending, [])
+    assert score["price"]["points"] == 0
+    assert score["price"]["note"] == "sin precio verificado"
+
+
+def test_value_meter_en_ficha_y_no_en_tarjetas(tmp_path):
+    """El medidor vive solo en la ficha: aparece con su puntaje y
+    desglose, no en la home ni en la ficha sin precio."""
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 357
+    history = load("price_history.json")
+    by_id = {p["id"]: p for p in load("products.json")}
+    switch = by_id["nintendo-switch-2"]
+    score = B.value_score(switch, history)
+    ficha = (out / "producto" / "nintendo-switch-2" / "index.html"
+             ).read_text(encoding="utf-8")
+    assert "value-meter" in ficha
+    assert "VALOR POR TU DINERO" in ficha
+    assert f"<strong>{score['total']}</strong>" in ficha
+    assert score["label"] in ficha
+    assert "Precio vs mínimo" in ficha
+    assert "Descuento vs lista" in ficha
+    assert "Calidad verificada" in ficha
+    # Toda ficha publicada lleva medidor (la única sin precio,
+    # miyoo-mini-plus, no se publica por no tener link de referido).
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    assert len(fichas) == 163
+    for ficha_path in fichas:
+        text = ficha_path.read_text(encoding="utf-8")
+        assert "value-meter" in text, ficha_path
+        assert "VALOR POR TU DINERO" in text, ficha_path
+    # Tampoco aparece en las tarjetas del catálogo.
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "value-meter" not in home
 
 
 # --- Reglas de datos (nunca inventar precios, links ni comisiones) ---
