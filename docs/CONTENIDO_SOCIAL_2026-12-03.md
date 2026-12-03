@@ -476,10 +476,9 @@ una caminata.
 ### A11. Baseus Bowie MH1 — vie 18 dic
 
 **Datos (products.json, verificado 2 dic 2026):** ficha MX$1,263.75,
-lista MX$3,413.59, 63% OFF. Precio final aproximado MX$545.92–1,053.75
-(mínimo verificado en checkout con el código AEGLMH11; sin cupón,
-MX$1,053.75; el código ALIMX13 mostró error y su total de MX$511.37 no
-está garantizado). Vendedor: BASEUS Co.,Ltd. Store (tienda propia de la
+lista MX$3,413.59, 63% OFF. Precio final aproximado MX$511.37–1,263.75
+(mínimo verificado en checkout con cupón de tienda + cupones AliExpress + Perks; sin cupón,
+MX$1,263.75; el código ALIMX13 mostró error en una verificación anterior y no es el que genera ese total de MX$511.37). Vendedor: BASEUS Co.,Ltd. Store (tienda propia de la
 marca; su nombre visible no es "BASEUS Official Store"), 97.3%
 positivas, 849.9K seguidores, 4.8/5 (863 reseñas), +2,000 vendidos.
 Envío gratis (entrega 18–29 dic), devoluciones gratis 90 días. Over-ear
@@ -497,7 +496,7 @@ antes de publicar y quitar toda mención al cupón si ya no aplica.
 >
 > Los Baseus Bowie MH1 (over-ear, ANC 48dB) están en ficha MX$1,263.75, 63% OFF sobre MX$3,413.59, en la tienda propia de Baseus en AliExpress (4.8/5, 863 reseñas, +2,000 vendidos). Envío gratis.
 >
-> Ojo: es precio aproximado — en AliExpress el total varía por cuenta y por los cupones que te apliquen. En la verificación del 2 dic, con el código AEGLMH11 el total quedó en MX$545.92; sin cupón, MX$1,053.75.
+> Ojo: es precio aproximado — en AliExpress el total varía por cuenta y por los cupones que te apliquen. En la verificación del 2 dic, el total verificado quedó en MX$511.37 (cupón de tienda + cupones AliExpress + Perks); sin cupón, MX$1,263.75.
 >
 > El enlace está en la bio: gangaka.com
 >
@@ -507,13 +506,13 @@ antes de publicar y quitar toda mención al cupón si ya no aplica.
 
 **X (texto exacto propuesto, ~175 caracteres + enlace):**
 
-> Baseus Bowie MH1 (over-ear, ANC 48dB): ficha MX$1,263.75 (63% OFF, antes MX$3,413.59); final aprox. MX$545.92–1,053.75 con cupón AEGLMH11, tienda propia Baseus, envío gratis. https://s.click.aliexpress.com/e/_mrt6003
+> Baseus Bowie MH1 (over-ear, ANC 48dB): ficha MX$1,263.75 (63% OFF, antes MX$3,413.59); final aprox. MX$511.37–1,263.75 con cupones verificados, tienda propia Baseus, envío gratis. https://s.click.aliexpress.com/e/_mrt6003
 
 **Facebook (texto exacto propuesto):**
 
 > Audífonos over-ear con cancelación de ruido sin pagar precio de flagship: Baseus Bowie MH1 en ficha MX$1,263.75 (63% OFF sobre MX$3,413.59). Vendedor: BASEUS Co.,Ltd. Store, tienda propia de la marca en AliExpress, 4.8/5 con 863 reseñas y +2,000 vendidos. Envío gratis (entrega 18–29 dic), devoluciones gratis 90 días.
 >
-> Es precio aproximado: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. En la verificación del 2 dic, con el código AEGLMH11 el total quedó en MX$545.92; sin cupón, MX$1,053.75. El código ALIMX13 mostró error, así que su total de MX$511.37 no está garantizado.
+> Es precio aproximado: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. En la verificación del 2 dic, el total verificado quedó en MX$511.37 (cupón de tienda + cupones AliExpress + Perks); sin cupón, MX$1,263.75. El código ALIMX13 mostró error en una verificación anterior y no es el que genera ese total.
 >
 > https://s.click.aliexpress.com/e/_mrt6003
 >
@@ -733,9 +732,9 @@ claro.
 ### A17. HAYLOU Flowbuds N55 — jue 24 dic
 
 **Datos (products.json, verificado 2 dic 2026):** ficha MX$480.91,
-lista MX$1,034.54, 53% OFF. Precio final aproximado MX$380.91–480.91:
-MX$380.91 con el cupón MXBF15 (−MX$80) y Perks (−MX$20), verificado
-en checkout; con monedas de AliExpress puede bajar a MX$356.80. Los
+lista MX$1,034.54, 53% OFF. Precio final aproximado MX$356.80–480.91:
+MX$356.80 con el cupón MXBF15 (−MX$80), Perks (−MX$20) y monedas de AliExpress, verificado
+en checkout. Los
 cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). Vendedor:
 Haylou Official Store, 96.9% positivas, 4.7/5 (1,323 reseñas), +5,000
 vendidos. ANC 54 dB, LDAC. Envío gratis (entrega 10–19 dic). Link de
@@ -753,7 +752,7 @@ Monday.
 >
 > Los HAYLOU Flowbuds N55 están en MX$480.91, 53% OFF sobre MX$1,034.54, en la tienda oficial de Haylou en AliExpress (4.7/5, 1,323 reseñas, +5,000 vendidos). Envío gratis. ANC de 54 dB y LDAC.
 >
-> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$380.91, pero ese cupón vence el 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con el cupón MXBF15 (−MX$80), Perks y monedas quedaba en MX$356.80, pero ese cupón vence el 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
 >
 > El enlace está en la bio: gangaka.com
 >
@@ -769,7 +768,7 @@ Monday.
 
 > In-ear con ANC de 54 dB y LDAC por menos de MX$500: HAYLOU Flowbuds N55 en MX$480.91 (53% OFF sobre MX$1,034.54). Vendedor: Haylou Official Store en AliExpress, 4.7/5 con 1,323 reseñas y +5,000 vendidos. Envío gratis.
 >
-> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón MXBF15 (−MX$80) y Perks quedaba en MX$380.91 (con monedas, MX$356.80), pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con el cupón MXBF15 (−MX$80), Perks y monedas quedaba en MX$356.80, pero ese cupón vence el 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
 >
 > https://s.click.aliexpress.com/e/_c4c1Mb25
 >
@@ -781,9 +780,9 @@ sobre una mesa.
 ### A18. HAYLOU S40 ANC — vie 25 dic
 
 **Datos (products.json, verificado 2 dic 2026):** ficha MX$782.84,
-lista MX$1,769.77, 55% OFF. Precio final aproximado MX$644.84–782.84:
-MX$644.84 con cupones (−MX$118) y Perks (−MX$20), verificado en
-checkout; con monedas de AliExpress puede bajar a MX$605.67. Los
+lista MX$1,769.77, 55% OFF. Precio final aproximado MX$605.67–782.84:
+MX$605.67 con cupones (−MX$118), Perks (−MX$20) y monedas de AliExpress, verificado en
+checkout. Los
 cupones PORKY4 y KEIKO4 NO aplican (probados en checkout). Vendedor:
 Haylou Official Store, 96.9% positivas, 4.8/5 (233 reseñas), +1,000
 vendidos. 90 h de batería (ANC apagado), LDAC, ANC 50 dB. El micrófono
@@ -802,7 +801,7 @@ puede haber cambiado tras Cyber Monday.
 >
 > Los HAYLOU S40 ANC (90 h con ANC apagado, LDAC, ANC de 50 dB) están en MX$782.84, 55% OFF sobre MX$1,769.77, en la tienda oficial de Haylou en AliExpress (4.8/5, 233 reseñas, +1,000 vendidos). Envío gratis.
 >
-> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con cupones y Perks quedaba en MX$644.84, pero esos cupones vencen con la promo del 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
+> Ojo: es precio aproximado de Cyber Monday — en AliExpress el total varía por cuenta y por los cupones que te apliquen. Con cupones, Perks y monedas quedaba en MX$605.67, pero esos cupones vencen con la promo del 3 dic a las 19:59 CT: si publicas después, re-verifica el precio y quita la mención al cupón.
 >
 > El enlace está en la bio: gangaka.com
 >
@@ -818,7 +817,7 @@ puede haber cambiado tras Cyber Monday.
 
 > Over-ear con 90 horas de batería por menos de MX$800: HAYLOU S40 ANC, LDAC y ANC de 50 dB, en MX$782.84 (55% OFF sobre MX$1,769.77). Vendedor: Haylou Official Store en AliExpress, 4.8/5 con 233 reseñas y +1,000 vendidos. Envío gratis.
 >
-> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con cupones (−MX$118) y Perks quedaba en MX$644.84 (con monedas, MX$605.67), pero esos cupones vencen con la promo del 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
+> Es precio aproximado de Cyber Monday: en AliExpress el total varía según tu cuenta y los cupones que te apliquen. Con cupones (−MX$118), Perks y monedas quedaba en MX$605.67, pero esos cupones vencen con la promo del 3 dic a las 19:59 CT — re-verifica el precio antes de publicar y quita la mención al cupón si ya no aplica. Los cupones PORKY4 y KEIKO4 no aplican.
 >
 > https://s.click.aliexpress.com/e/_c3M9rFwl
 >
@@ -1982,8 +1981,8 @@ precio final en AliExpress varía por cuenta y cupones.
 ### A43. UGREEN Max5c — mar 19 ene 2027
 
 **Datos (products.json, verificado 2 dic 2026):** ficha MX$701.90,
-lista MX$1,210.17, 42% OFF; checkout verificado MX$527.45
-(cupón de tienda 8876CU −MX$56.45 + cupón de AliExpress −MX$118,
+lista MX$1,210.17, 42% OFF; checkout verificado MX$503.64
+(cupones de tienda y de AliExpress, ahorro total −MX$198.26,
 sin Tax). Vendedor: Ugreen Official Store, 98.6% positivas.
 4.9/5 (1,140 reseñas verificadas), +5,000 vendidos. Audífonos
 over-ear, ANC 43 dB, LDAC, Hi-Res, 75 h, audio espacial. Color
@@ -1999,7 +1998,7 @@ final en AliExpress varía por cuenta y cupones.
 
 > Cancelación de ruido y 75 horas de batería por menos de $530 en checkout verificado.
 >
-> El UGREEN Max5c está en MX$701.90 en ficha (42% OFF sobre MX$1,210.17), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$527.45 con cupón de tienda y cupón. ANC de 43 dB, LDAC, Hi-Res y 75 horas por carga.
+> El UGREEN Max5c está en MX$701.90 en ficha (42% OFF sobre MX$1,210.17), en la tienda oficial de UGREEN en AliExpress. En checkout verificado queda en MX$503.64 con cupones de tienda y de AliExpress. ANC de 43 dB, LDAC, Hi-Res y 75 horas por carga.
 >
 > Ojo: es precio de Cyber Monday (terminó el 3 dic) — re-verifica el precio antes de publicar.
 >
@@ -2011,11 +2010,11 @@ final en AliExpress varía por cuenta y cupones.
 
 **X (texto exacto propuesto, ~150 caracteres + enlace):**
 
-> UGREEN Max5c: MX$701.90 en ficha, MX$527.45 en checkout verificado (42% OFF). ANC 43dB, LDAC, 75 h. https://s.click.aliexpress.com/e/_mNYWTMn
+> UGREEN Max5c: MX$701.90 en ficha, MX$503.64 en checkout verificado (42% OFF). ANC 43dB, LDAC, 75 h. https://s.click.aliexpress.com/e/_mNYWTMn
 
 **Facebook (texto exacto propuesto):**
 
-> Audífonos over-ear con ANC por menos de $530 en checkout verificado: UGREEN Max5c en MX$701.90 (42% OFF sobre MX$1,210.17). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 con 1,140 reseñas verificadas, +5,000 vendidos. En checkout verificado queda en MX$527.45 (cupón de tienda 8876CU + cupón de AliExpress, sin Tax). ANC de 43 dB, LDAC, Hi-Res, 75 horas y audio espacial. Color azul. Envío gratis (18–29 dic).
+> Audífonos over-ear con ANC por menos de $530 en checkout verificado: UGREEN Max5c en MX$701.90 (42% OFF sobre MX$1,210.17). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 con 1,140 reseñas verificadas, +5,000 vendidos. En checkout verificado queda en MX$503.64 (cupones de tienda y de AliExpress, sin Tax). ANC de 43 dB, LDAC, Hi-Res, 75 horas y audio espacial. Color azul. Envío gratis (18–29 dic).
 >
 > Es precio de Cyber Monday (terminó el 3 dic a las 19:59 CT) y el cupón venció: re-verifica el precio antes de publicar. En AliExpress el total varía por cuenta y cupones.
 >
