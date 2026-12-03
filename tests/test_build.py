@@ -2558,7 +2558,8 @@ def test_tarjeta_tienda_del_link_real(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     pos = home.index('/producto/sony-wh-1000xm5/')
-    card = home[home.rfind('<article class="product-card"', 0, pos):pos]
+    start = home.rfind('<article class="product-card"', 0, pos)
+    card = home[start:home.index('</article>', pos)]
     assert 'data-store="mercadolibre-mx"' in card
     assert '<span class="card-store">Mercado Libre</span>' in card
     assert 'data-store="amazon-mx"' not in card
