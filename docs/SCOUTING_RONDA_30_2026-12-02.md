@@ -124,3 +124,7 @@ Baseus 10000mAh Magnetic PD 27W ($38.91 USD); Baseus 3-en-1 Magnetic Qi2.2 25W (
 **Carga AE en cola** (se lanza al terminar la carga ML ronda 30; dos loaders no editan el repo a la vez).
 
 **CARGA ML HECHA 2 dic ~18:20 (commit 64b3fd2, deploy db6331b2):** POCO C71 $2,359, TCL QM6K 55" $7,900. **Mario Kart World actualizado $1,499 → $1,364.75** (ahora en tienda oficial Nintendo, /p/MLM48926357; el listado anterior era Slang, no oficial). El top-5 de diciembre se actualizó con el nuevo precio (31% OFF; sigue en el puesto 3). Estado: 158 productos (154 publicados), 338 páginas, 156 posts, 177 observaciones.
+
+**CARGA AE HECHA 2 dic ~18:35 (commit cd89662, deploy 32b9bd88, 119 tests en verde, verificado en vivo):** UGREEN Smart Tag MX$195.90–265.90 (estrena categoría localizadores), COLMI R02 MX$431.65–463.90 (checkout mayor por impuestos), 1MORE Penta Driver P50 MX$1,695.32–1,934.09 (base pequeña documentada: 11 reseñas). Fotos reales del modelo exacto verificadas visualmente (Smart Tag de Sofmap, R02 de colmi.info, P50 de eu.1more.com), 1200×900. Estado: **161 productos (157 publicados), 345 páginas, 159 posts, 180 observaciones, 15 categorías.**
+
+**RONDA 30 BALANCE: 5 cargados de 20 scouted (2 ML + 3 AE).** Sin cargar: S26 $19,792 (pista muerta), A16 5G (sin tienda oficial Samsung), P4 Lite (vendedor no oficial), Router AX900 (no existe), Cheetah 2 Pro (no existe en AE), Velo (no existe en AE), Slim Mouse (checkout +26.7% sobre la pista).
