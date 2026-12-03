@@ -2288,27 +2288,29 @@ def test_verified_freshness():
 
 
 def test_cupones_datos_y_vigencia():
-    """P0-8: 8 cupones/promos reales; los de Cyber Monday vencen el 3 dic
+    """P0-8: 9 cupones/promos reales; los de Cyber Monday vencen el 3 dic
     y desaparecen al día siguiente; los sin vigencia publicada siguen.
     AEGLMH11 se quitó (2 dic 2026): sin monto de descuento registrado."""
     coupons = load("coupons.json")
-    assert len(coupons) == 8
+    assert len(coupons) == 9
     B.validate_coupons(coupons, {"aliexpress", "mercadolibre-mx", "amazon-mx"},
                        {p["id"] for p in load("products.json")})
-    assert len(B.active_coupons(coupons, "2026-12-02")) == 8
+    assert len(B.active_coupons(coupons, "2026-12-02")) == 9
     activos_4dic = {c["id"] for c in B.active_coupons(coupons, "2026-12-04")}
     assert activos_4dic == {"ml-150-1200", "ml-10-electronicos",
                             "ml-5-electronicos", "meli-dolar"}
     # G01 (auditoría ChatGPT 3 dic 2026): en la calculadora solo entran
-    # los de descuento fijo o porcentual CON mínimo confirmado. MXBF18
-    # ($1,700 OFF) y MXBF7 ($1,000 OFF) no tienen mínimo publicado: la
-    # calculadora los aplicaba a cualquier precio y llegaba a dar $0.00.
+    # los de descuento fijo o porcentual CON mínimo confirmado. Antes
+    # MXBF18 ($1,700 OFF) y MXBF7 ($1,000 OFF) no tenían mínimo
+    # publicado; sus mínimos se confirmaron en checkout el 3 dic 2026
+    # (lote 10, G-SELL): $10,000 y $6,200, así que ya entran.
     calc = {c["id"] for c in B.calculator_coupons(coupons)}
-    assert calc == {"mxbf2", "mxbf15", "ml-150-1200",
+    assert calc == {"mxbf18", "mxbf7", "mxbf2", "mxbf15",
+                    "pj1b7fvz044j", "ml-150-1200",
                     "ml-10-electronicos", "ml-5-electronicos"}
     assert "meli-dolar" not in calc  # cashback, no descuento en caja
-    assert "mxbf18" not in calc  # G01: sin mínimo confirmado
-    assert "mxbf7" not in calc  # G01: sin mínimo confirmado
+    assert "mxbf18" in calc  # G-SELL: mínimo $10,000 confirmado
+    assert "mxbf7" in calc  # G-SELL: mínimo $6,200 confirmado
     # Un cupón sintético con descuento pero sin mínimo tampoco entra.
     assert B.calculator_coupons([{
         "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
@@ -2331,7 +2333,8 @@ def test_cupones_boton_copiar(tmp_path):
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
     assert 'data-copy-code="MXBF18"' in page
     assert 'data-copy-code="MXBF2"' in page
-    assert page.count('class="coupon-copy-btn"') == 4  # los 4 códigos AE
+    assert 'data-copy-code="PJ1B7FVZ044J"' in page
+    assert page.count('class="coupon-copy-btn"') == 5  # los 5 códigos AE
     assert "Copiar</button>" in page
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "initCouponCopy" in js
@@ -2353,17 +2356,101 @@ def test_pagina_cupones(tmp_path):
     assert "Calculadora de precio efectivo" in page
     assert "data-calculator" in page
     assert 'id="calculator-coupons"' in page
-    # G01: MXBF18 sigue en la lista (código real verificado) pero NO en
-    # la calculadora (sin mínimo confirmado); MXBF2 sí entra.
+    # G-SELL: MXBF18 entra en la calculadora desde que su mínimo se
+    # confirmó en checkout el 3 dic 2026 (lote 10); MXBF2 también.
     assert '"id": "mxbf2"' in page
-    assert '"id": "mxbf18"' not in page
-    assert "Este código no entra en la calculadora" in page
+    assert '"id": "mxbf18"' in page
+    assert '"id": "pj1b7fvz044j"' in page
+    # G-SELL: el aviso "no entra en la calculadora" ya no aparece en
+    # /cupones/: todos los cupones con descuento tienen mínimo
+    # confirmado desde el lote 10. El aviso en sí se prueba a nivel
+    # unitario en test_cupon_sin_minimo_avisa_en_cupones.
     assert "24 meses sin intereses" in page
     assert "$15 Meli Dólar" in page
     assert 'href="/cupones/"' in (out / "index.html").read_text(encoding="utf-8")
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://gangaka.com/cupones/" in sitemap
     assert sitemap.count("<url>") == 370
+
+
+def test_cupon_verificado_en_checkout_exige_evidencia():
+    """G-SELL: marcar un cupón 'verificado en checkout' sin evidencia
+    rompe el build. La verificación en checkout siempre establece la
+    compra mínima (G01) y la nota debe narrar la verificación."""
+    base = {
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "X", "discount_amount": 100, "discount_percent": None,
+        "discount_cap": None, "min_purchase": 600,
+        "valid_until": None, "verified_in": "checkout",
+        "source_products": ["nintendo-switch-2"],
+        "source_date": "2026-12-03",
+        "note": "Verificado en checkout el 3 dic 2026.",
+    }
+    stores = {"aliexpress", "mercadolibre-mx", "amazon-mx"}
+    products = {p["id"] for p in load("products.json")}
+    B.validate_coupons([base], stores, products)  # bien formado: pasa
+    sin_minimo = dict(base, min_purchase=None)
+    with pytest.raises(ValueError, match="sin mínimo confirmado"):
+        B.validate_coupons([sin_minimo], stores, products)
+    sin_nota = dict(base, note="Visto en la ficha del producto.")
+    with pytest.raises(ValueError, match="sin evidencia en la nota"):
+        B.validate_coupons([sin_nota], stores, products)
+    # Un cupón no verificado en checkout no necesita mínimo ni nota.
+    B.validate_coupons([dict(base, verified_in="listing",
+                             min_purchase=None,
+                             note="Visto en la ficha.")],
+                       stores, products)
+
+
+def test_cupon_sin_minimo_avisa_en_cupones():
+    """G01: el aviso 'no entra en la calculadora' se muestra para un
+    cupón sin mínimo confirmado y no aparece con mínimo confirmado."""
+    stores = {"aliexpress": {"name": "AliExpress"}}
+    products = {"nintendo-switch-2": {"name": "Nintendo Switch 2"}}
+    base = {
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "X", "discount_amount": 500, "discount_percent": None,
+        "discount_cap": None, "min_purchase": None,
+        "valid_until": None, "verified_in": "listing",
+        "source_products": ["nintendo-switch-2"],
+        "source_date": "2026-12-03", "note": "Visto en la ficha.",
+    }
+    sin_minimo = B.coupons_list_html([base], stores, products)
+    assert "Este código no entra en la calculadora" in sin_minimo
+    con_minimo = B.coupons_list_html(
+        [dict(base, min_purchase=600)], stores, products)
+    assert "Este código no entra en la calculadora" not in con_minimo
+
+
+def test_sello_cupon_verificado_en_checkout(tmp_path):
+    """G-SELL: el sello aparece en la ficha de un producto con cupón
+    verificado en checkout y en las tarjetas de /cupones/ de esos
+    cupones; no aparece donde no hay verificación en checkout.
+
+    Anclado al 3 dic 2026 como el resto de la suite: los 5 cupones
+    verificados vencen ese día y al día siguiente desaparecen (y con
+    ellos el sello), como ya pasa con el resto de /cupones/.
+    """
+    assert B.format_date_es("2026-12-03") == "3 dic 2026"
+    out = tmp_path / "site"
+    B.build_site(out)
+    ficha = (out / "producto" / "ayn-thor-max" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'class="coupon-seal"' in ficha
+    assert "MXBF18" in ficha
+    assert "verificado el 3 dic 2026" in ficha
+    # Magcubic: su checkout se verificó con PJ1B7FVZ044J.
+    ficha_m = (out / "producto" / "magcubic-hy300-pro" / "index.html").read_text(
+        encoding="utf-8")
+    assert "PJ1B7FVZ044J" in ficha_m
+    # Sin cupón verificado en checkout: sin sello (el Q45 no es origen
+    # de ningún cupón).
+    ficha_q45 = (out / "producto" / "anker-soundcore-space-q45"
+                 / "index.html").read_text(encoding="utf-8")
+    assert 'class="coupon-seal"' not in ficha_q45
+    page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
+    # 5 sellos: MXBF18, MXBF7, MXBF2, MXBF15 y PJ1B7FVZ044J.
+    assert page.count('class="coupon-seal coupon-seal--card"') == 5
 
 
 def test_comparador_multi_tienda(tmp_path):
@@ -3033,21 +3120,22 @@ def test_maintenance_queue_priorizacion():
 
 
 def test_maintenance_queue_real():
-    """G06: con los datos reales del 3 dic, los 4 productos de los
-    cupones MXBF (vencen hoy 19:59 CT) van en tier 1. El destacado es
-    el QCY MeloBuds Pro (el Magcubic se verificó hoy y sale del tier 2)."""
+    """G06: con los datos reales del 3 dic, los 6 productos de cupones
+    que vencen hoy (4 MXBF + Magcubic y Ultimate 2 con PJ1B7FVZ044J)
+    van en tier 1. El destacado es el QCY MeloBuds Pro."""
     products = load("products.json")
     coupons = load("coupons.json")
     history = load("price_history.json")
     queue = B.maintenance_queue(products, coupons, history,
                                 today="2026-12-03",
                                 featured_id="qcy-melobuds-pro")
-    top4 = [pid for pid, tier, _ in queue[:4]]
-    assert all(t == "promo-por-vencer" for _, t, _ in queue[:4])
-    assert set(top4) == {"ayn-thor-max", "ayn-thor-base",
-                         "ugreen-caja-ssd-m2-20gbps", "8bitdo-ultimate-2c"}
-    assert queue[4][1] == "radar-del-dia"
-    assert queue[4][0] == "qcy-melobuds-pro"
+    top6 = [pid for pid, tier, _ in queue[:6]]
+    assert all(t == "promo-por-vencer" for _, t, _ in queue[:6])
+    assert set(top6) == {"ayn-thor-max", "ayn-thor-base",
+                         "ugreen-caja-ssd-m2-20gbps", "8bitdo-ultimate-2c",
+                         "magcubic-hy300-pro", "8bitdo-ultimate-2"}
+    assert queue[6][1] == "radar-del-dia"
+    assert queue[6][0] == "qcy-melobuds-pro"
     assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
 
 

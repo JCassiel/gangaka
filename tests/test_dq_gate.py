@@ -68,12 +68,23 @@ def test_dq04_cupon_sin_minimo_fuera_de_calculadora():
     coupons = load("coupons.json")
     calc = B.calculator_coupons(coupons)
     assert all(c.get("min_purchase") is not None for c in calc)
+    # G-SELL: los mínimos de MXBF18/MXBF7 se confirmaron en checkout el
+    # 3 dic 2026 (lote 10) y PJ1B7FVZ044J nació con mínimo confirmado.
     assert {c["id"] for c in calc} == {
-        "mxbf2", "mxbf15", "ml-150-1200", "ml-10-electronicos",
+        "mxbf18", "mxbf7", "mxbf2", "mxbf15", "pj1b7fvz044j",
+        "ml-150-1200", "ml-10-electronicos",
         "ml-5-electronicos"}
     for c in calc:
         if c.get("discount_amount"):
             assert c["discount_amount"] > 0
+    # El gate sigue vivo a nivel unitario: un cupón sin mínimo no entra.
+    assert B.calculator_coupons([{
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "X", "discount_amount": 500, "discount_percent": None,
+        "discount_cap": None, "min_purchase": None,
+        "valid_until": None, "verified_in": "listing",
+        "source_products": ["nintendo-switch-2"],
+        "source_date": "2026-12-03"}]) == []
 
 
 def test_dq05_cupon_vencido_no_aplicable():
