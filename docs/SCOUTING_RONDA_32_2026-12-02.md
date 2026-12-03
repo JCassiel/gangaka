@@ -124,6 +124,28 @@ Baseus 10000mAh Magnetic PD 27W ($38.91 USD); Baseus 3-en-1 Magnetic Qi2.2 25W (
 - **SHOKZ OpenFit Air (#5): FALLA** — ficha 1005008623425735 a MX$1,879.90, tienda MR_Global Store (90.5%), NO oficial; solo 9 vendidos y 4 unidades; checkout MX$2,217.79. Otro listado MR_Global a MX$1,555.96 tampoco es oficial. NO cargar.
 - No se compró nada (solo hasta confirmación de pedido). Ningún cupón MXBF aplicó en los checkouts (campo vacío; descuentos automáticos de AE).
 
+## Verificación segunda línea AE 3 dic 2026 (09:48–09:56, Env 1)
+
+**3 PASA — CARGADOS (completan la cadencia 6/día: ANANDA NANO + Cubot GT 5 + C28 + estos 3).**
+- **COLMI V76 GPS (#7): PASA — CARGADO.** Item 1005008687480810. Ficha MX$623.75, checkout MX$517.50 (descuento MX$106.25). ColMi official store (96.5%, 7,388 seguidores), 4.8/5 (210 reseñas), 900+ vendidos. Envío gratis, entrega 9–16 dic. Solo queda 1 unidad. Link https://s.click.aliexpress.com/e/_c4OpV8eH
+- **MOONDROP Blessing3 (#16 r31): PASA — CARGADO.** Item 1005005439865352. Ficha MX$6,278.90, checkout MX$5,278.90 (descuento MX$1,000). MOONDROP Official Store (98.4%, 69.5K seguidores), 4.8/5 (20 reseñas), 116 vendidos. Envío gratis, entrega 16–28 dic. 151 disponibles. SiteStripe 7.0%. Link https://s.click.aliexpress.com/e/_c3jRFKkv
+- **OneOdio Monitor 60 (#13): PASA — CARGADO.** Item 1005003137017893. Ficha MX$1,427.48, checkout MX$1,227.48 (descuento MX$200). OneOdio Official Store (97.7%, 170.7K seguidores), 5.0/5 (14 reseñas), 75 vendidos. Envío gratis, entrega 16–28 dic. Solo quedan 3 unidades. SiteStripe directa 8.0% / indirecta 7.0%. Link https://s.click.aliexpress.com/e/_c3m14Zhn
+
+**NO ENCONTRADO / FALLAN — no se cargan.**
+- **COLMI i28 Ultra (#14): NO ENCONTRADO.** El enlace de ChapatuPromo lleva al item 1005006801157912, que devuelve 404 ("This page is no longer available"). La búsqueda exacta solo muestra correas/accesorios, ningún reloj. Sin precio, tienda ni checkout que verificar.
+- **Mibro Watch T1 (#15): FALLA (precio + prueba social débil).** Item 1005004708656658. Ficha MX$1,050.79 (pista ~$838, +25%), checkout MX$1,127.68 (con impuesto MX$283.06). Mibro Official Store (94.3%, 56.2K seguidores), no descatalogado (quedan 5), pero solo 4.5/5 (2 reseñas), 8 vendidos. Entrega 17–30 dic. Link solo para registro: https://s.click.aliexpress.com/e/_c3ZqMHuz
+- **TOPPING DX3 PRO+ (#11): FALLA (tienda no oficial).** Item 1005003340618941. Ficha MX$2,858.90, checkout MX$2,408.90. Tienda "Shenzhenaudio Store" (97.8%): revendedor, NO es tienda oficial TOPPING. 4.0/5 (9 reseñas), 55 vendidos. Link solo para registro: https://s.click.aliexpress.com/e/_c4ShnEcD
+- **TOPPING E30II (#12): FALLA (tienda no oficial).** Item 4000828223220. Ficha MX$2,598.90, checkout MX$2,148.90. Misma tienda Shenzhenaudio, NO oficial TOPPING. 5.0/5 (12 reseñas), 44 vendidos. Link solo para registro: https://s.click.aliexpress.com/e/_c3kCL72p
+
+**VERIFICADOS, PENDIENTES DE CARGAR — re-verificar mañana antes de cargar (Cyber Monday vence hoy 19:59 CT).**
+- **HIFIMAN HE-R9 (#9):** Hifiman Official Store (97.1%, 18.2K seguidores), 5.0/5 (3 reseñas), 20 vendidos, envío gratis, entrega 11–23 dic. Inalámbrico + BlueMini R2R DAC, item 1005011880287289: ficha MX$2,724.90, checkout MX$2,218.73, solo quedan 2. Con cable, item 1005004645730360: ficha MX$1,331.06, checkout MX$1,054.89. Links: inalámbrico https://s.click.aliexpress.com/e/_c4mkACl7 ; cable https://s.click.aliexpress.com/e/_c4FZBIvT
+- **HIFIMAN RE2000 Pro (#10):** Hifiman Official Store (97.1%), 4.8/5 (20 reseñas), 59 vendidos, envío gratis, entrega 11–23 dic, 15 disponibles. Item 1005007442441912. Ficha MX$4,514.90 (pista ~$3,779, +19%), checkout MX$3,858.73 (en rango de la pista). Link https://s.click.aliexpress.com/e/_c3gey2iN
+
+**PENDIENTE DE DECISIÓN DE CASSIEL.**
+- **FIFINE Headset 7.1 H9 (#16):** Item 1005005557220339. Ficha MX$607.87 (pista ~$942, −35%), checkout MX$670.00 (con impuesto MX$168.20). 4.7/5 (308 reseñas), 1,000+ vendidos — la mejor prueba social de la lista. Envío gratis, entrega 9–14 dic. Pero la tienda es "FIFINE Choice Store" (98.3%, 5,312 seguidores): lleva la marca FIFINE pero NO se llama "Official Store" — la regla de vendedor oficial es ambigua aquí. Link https://s.click.aliexpress.com/e/_c4T2Up0z
+
+Notas: solo los checkouts de Mibro y FIFINE mostraron línea de impuesto; en los otros 7 el total fue ficha menos descuento. SiteStripe activo (interruptor en Enable); elegibilidad de afiliado de los 9 listings probada con Link Generator. No se compró nada. El carrito ya traía un artículo previo (un gamepad, MX$585.58) que no se tocó.
+
 1. **AE (Env 1, sesión firmada) — URGENTE, mañana 3 dic por la mañana (Cyber Monday termina 19:59 CT):** SHOKZ OpenRun Pro 2 (#4), SHOKZ OpenFit Air (#5), HIFIMAN ANANDA NANO (#6), COLMI V76 (#7), HE-R9 (#9), RE2000 Pro (#10), TOPPING DX3 PRO+ (#11), TOPPING E30II (#12), OneOdio Monitor 60 (#13), COLMI i28 (#14), Mibro T1 (#15), FIFINE Headset 7.1 (#16); si se rescata, MOONDROP Blessing3. Checkout total manda; confirmar tienda oficial y elegibilidad (SiteStripe o Link Generator — ver lección r29: si el banner no renderiza, Link Generator es la prueba; si SiteStripe está en Disable, reactivarlo en Portals → Tools → Site Stripe → Enable). Si un producto no aparece en el buscador, probar el enlace directo de su página de ChapatuPromo antes de descartarlo.
 2. **ML (Mac C) — sólidos primero:** Switch OLED bundle, Infinix Note 50 Pro, ASUS Vivobook Go 15 R5, Tapo P110 (desglosar los dos precios: $259 vs $496.11). Confirmar tienda oficial, precio actual, stock y envío gratis.
 3. **Segunda línea ML después:** Aiwa 32", ASUS Vivobook 15 Ci5, Switch 2 Pro Controller (solo si el precio oficial ≤ $1,619), Ghia 40".
