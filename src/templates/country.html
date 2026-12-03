@@ -23,18 +23,13 @@
     <div class="filter-group">
       <label class="eyebrow" for="orden-pais">ORDENAR</label>
       <select id="orden-pais" class="filter-sort" data-sort>
+        <option value="value" selected>Valor (calidad/precio)</option>
         <option value="radar">Radar (relevancia)</option>
         <option value="price-asc">Precio: menor a mayor</option>
         <option value="price-desc">Precio: mayor a menor</option>
         <option value="drop">Mayor caída vs. mínimo</option>
         <option value="recent">Más recientes</option>
       </select>
-    </div>
-    <div class="filter-group" role="group" aria-label="Filtrar por estado de precio">
-      <span class="eyebrow">ESTADO</span>
-      <button type="button" class="filter-btn is-active" data-filter-status="all">Todos</button>
-      <button type="button" class="filter-btn" data-filter-status="verified">Verificados</button>
-      <button type="button" class="filter-btn" data-filter-status="pending">Por verificar</button>
     </div>
     <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
       <span class="eyebrow">CATEGORÍA</span>

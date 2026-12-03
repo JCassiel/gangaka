@@ -64,7 +64,7 @@
     <div>
       <p class="eyebrow">OFERTAS DESTACADAS</p>
       <h2 id="titulo-ofertas">Ofertas con precio verificado</h2>
-      <p class="section-note">Ordenadas por caída frente a su mínimo observado y, sin historial suficiente, por fecha de verificación más reciente.</p>
+      <p class="section-note">Ordenadas por valor (calidad/precio), de mayor a menor.</p>
     </div>
     <span class="section-counter">{{ products_verified }} con precio verificado</span>
   </div>
@@ -76,6 +76,7 @@
     <div class="filter-group">
       <label class="eyebrow" for="orden-home">ORDENAR</label>
       <select id="orden-home" class="filter-sort" data-sort>
+        <option value="value" selected>Valor (calidad/precio)</option>
         <option value="radar">Radar (relevancia)</option>
         <option value="price-asc">Precio: menor a mayor</option>
         <option value="price-desc">Precio: mayor a menor</option>

@@ -2002,6 +2002,7 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         "data_price": "" if cur is None else str(cur),
         "data_ratio": ratio,
         "data_date": product["price"].get("source_date") or "",
+        "data_value": str(value_score(product, history)["total"]),
         "card_badge": price_badge(product, history),
         "card_sparkline": sparkline_svg(
             price_observations(product["id"], history, product["price"]["currency"]),

@@ -1648,15 +1648,26 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert 'data-price="10999"' in home
     assert 'data-ratio="1.0000"' in home
     assert 'data-date="2026-12-01"' in home
+    # Orden por defecto: valor (calidad/precio) de mayor a menor; cada
+    # tarjeta lleva su puntaje del medidor en data-value (P20i: 88).
+    assert '<option value="value" selected>Valor (calidad/precio)</option>' in home
+    assert 'data-value="88"' in home
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     for marker in ('data-product-grid', 'data-filter-bar', 'data-search',
-                   'data-sort', 'data-pagination', 'data-filter-status'):
+                   'data-sort', 'data-pagination'):
         assert marker in tech, f"/tech/ sin {marker}"
+    # Sin filtro de estado (quitado 2 dic): ni el grupo ni sus botones.
+    assert "Por verificar" not in tech
+    assert "data-filter-status" not in tech
+    assert "Por verificar" not in home
+    assert '<option value="value" selected>Valor (calidad/precio)</option>' in tech
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "PAGE_SIZE = 24" in js
     assert "normalizeQuery" in js
     assert "data-search" in js
     assert "renderPagination" in js
+    assert 'let sort = "value"' in js
+    assert "data-filter-status" not in js
 
 
 def test_cupones_datos_y_vigencia():

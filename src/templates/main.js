@@ -2,7 +2,8 @@
 // 1) Equivalente en moneda local junto a cada precio (zona horaria + idioma,
 //    sin IP, sin backend, sin cookies).
 // 2) Catálogo en home y nichos (P0-7): búsqueda por nombre, ordenación
-//    (precio, mayor caída vs. mínimo, más recientes) y paginación de 24
+//    (valor calidad/precio de mayor a menor por defecto; también precio,
+//    mayor caída vs. mínimo, más recientes) y paginación de 24
 //    tarjetas por página. Todas las tarjetas están en el DOM (SEO y
 //    degradado sin JS: lista completa); con JS se filtran, reordenan y
 //    paginan. La página vive en ?page=N para poder compartirla.
@@ -154,10 +155,9 @@
       });
     }
 
-    let activeStatus = "all";
     let activeCategory = "all";
     let query = "";
-    let sort = "radar";
+    let sort = "value";
     let page = 1;
     try {
       const p = parseInt(new URLSearchParams(location.search).get("page") || "1", 10);
@@ -166,7 +166,6 @@
 
     function filteredCards() {
       return cards.filter(card => {
-        if (activeStatus !== "all" && card.getAttribute("data-status") !== activeStatus) return false;
         if (activeCategory !== "all" && card.getAttribute("data-category") !== activeCategory) return false;
         if (query && !(card.getAttribute("data-name") || "").includes(query)) return false;
         return true;
@@ -182,9 +181,14 @@
         const v = parseFloat(card.getAttribute("data-ratio") || "");
         return Number.isNaN(v) ? Infinity : v;
       };
+      const value = card => {
+        const v = parseFloat(card.getAttribute("data-value") || "");
+        return Number.isNaN(v) ? -1 : v;
+      };
       const dateVal = card => card.getAttribute("data-date") || "";
       const sorted = list.slice();
-      if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
+      if (sort === "value") sorted.sort((a, b) => value(b) - value(a));
+      else if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
       else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
       else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));
       else if (sort === "recent") sorted.sort((a, b) => dateVal(b).localeCompare(dateVal(a)));
@@ -242,10 +246,7 @@
       bar.addEventListener("click", event => {
         const btn = event.target.closest(".filter-btn");
         if (!btn) return;
-        if (btn.hasAttribute("data-filter-status")) {
-          activeStatus = btn.getAttribute("data-filter-status");
-          bar.querySelectorAll("[data-filter-status]").forEach(b => b.classList.toggle("is-active", b === btn));
-        } else if (btn.hasAttribute("data-filter-category")) {
+        if (btn.hasAttribute("data-filter-category")) {
           activeCategory = btn.getAttribute("data-filter-category");
           bar.querySelectorAll("[data-filter-category]").forEach(b => b.classList.toggle("is-active", b === btn));
         }
