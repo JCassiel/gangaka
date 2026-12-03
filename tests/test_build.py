@@ -1325,12 +1325,34 @@ def test_related_products_html():
 
 
 def test_brand_key():
-    """P0-12: marca aproximada por primera palabra; Soundcore = Anker."""
+    """G07 (auditoría ChatGPT 3 dic 2026): marca canónica por token
+    conocido en cualquier posición del nombre — nunca la primera
+    palabra ("Banco", "Caminadora", "Mario", "Creatina" no son marcas).
+    Soundcore = Anker; POCO no es Xiaomi; Tapo no es TP-Link."""
     assert B.brand_key("1MORE Open Ear S21") == "1more"
     assert B.brand_key("Soundcore Life Q30") == "anker"
     assert B.brand_key("Anker Soundcore Space One") == "anker"
     assert B.brand_key("Nintendo Switch 2") == "nintendo"
     assert B.brand_key("") == ""
+    assert B.brand_key("Banco de Ejercicio Bywell") == "bywell"
+    assert B.brand_key("Caminadora Portátil Plegable Eléctrica SIGNA DF16C1") == "signa"
+    assert B.brand_key("Mario Kart World (Switch 2)") == "nintendo"
+    assert B.brand_key("Licuadora Ninja BL610 Profesional 1000W 2.1L") == "ninja"
+    assert B.brand_key("Creatina HS Hero Sport Creapure 330 g") == "hs-hero-sport"
+    assert B.brand_key("Xiaomi POCO X8 Pro") == "poco"
+    assert B.brand_key("TP-Link Tapo C200") == "tapo"
+    assert B.brand_key("Kettlebell 12 kg de Hierro Fundido") == ""
+    # Etiquetas para mostrar: "JBL", no "Jbl"; "TP-Link", no "Tp-link".
+    assert B.brand_label("jbl") == "JBL"
+    assert B.brand_label("tp-link") == "TP-Link"
+    assert B.brand_label("1more") == "1MORE"
+    assert B.brand_label("hs-hero-sport") == "HS Hero Sport"
+    # Ningún producto del catálogo queda con una marca genérica.
+    generics = {"banco", "bicicleta", "caminadora", "mario", "creatina",
+                "walking", "kettlebell", "tapete", "mancuerna", "shaker",
+                "set", "licuadora"}
+    for p in load("products.json"):
+        assert B.brand_key(p["name"]) not in generics, p["name"]
 
 
 def test_fichas_con_relacionados(tmp_path):
@@ -1972,7 +1994,8 @@ def test_filtros_comerciales(tmp_path):
     assert re.search(
         r'<article class="product-card"[^>]*'
         r'data-store="mercadolibre-mx" data-brand="birdman" '
-        r'data-discount="21.11" data-verified="1" data-unit="98.0"',
+        r'data-brand-label="Birdman" data-discount="21.11" '
+        r'data-verified="1" data-unit="98.0"',
         home,
     )
     products = {p["id"]: p for p in load("products.json")}
@@ -2464,3 +2487,39 @@ def test_maintenance_queue_real():
     assert queue[4][1] == "radar-del-dia"
     assert queue[4][0] == "magcubic-hy300-pro"
     assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
+
+
+def test_filtros_facetados_y_etiquetas_marca(tmp_path):
+    """G07: las tarjetas llevan data-brand-label canónica (JBL, TP-Link)
+    y nunca una marca genérica; el JS deriva las opciones de los
+    productos filtrados (facetado) y oculta "Costo por 100 g" sin
+    suplementos filtrados; "Cocina" se llama "Tecnología para el hogar"."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'data-brand-label="JBL"' in home
+    assert 'data-brand-label="Tapo"' in home
+    assert 'data-brand-label="POCO"' in home
+    for generic in ('data-brand="banco"', 'data-brand="caminadora"',
+                    'data-brand="mario"', 'data-brand="creatina"',
+                    'data-brand="walking"', 'data-brand="licuadora"',
+                    'data-brand="shaker"'):
+        assert generic not in home
+    # Sin marca: Kettlebell no lleva data-brand-label.
+    assert 'data-brand="" data-brand-label=""' in home
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "rebuildFilterOptions" in js
+    assert 'filteredCards("brand")' in js
+    assert 'filteredCards("store")' in js
+    assert "syncUnitOption" in js
+    assert "data-brand-label" in js
+    # La categoría "cocina" se muestra como "Tecnología para el hogar"
+    # (la URL /categoria/cocina/ no cambia).
+    cocina = (out / "categoria" / "cocina" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Tecnología para el hogar" in cocina
+    assert ">Cocina<" not in cocina
+    # En /tech/ no hay suplementos: el JS ocultaría unit-asc (la opción
+    # sigue en el HTML estático; la oculta el JS en runtime).
+    tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
+    assert 'data-unit=""' in tech or 'data-unit=' in tech

@@ -138,56 +138,8 @@
     const sortSelect = bar ? bar.querySelector("[data-sort]") : null;
 
     const catContainer = bar ? bar.querySelector("[data-filter-categories]") : null;
-    const seen = new Map();
-    cards.forEach(card => {
-      const slug = card.getAttribute("data-category");
-      const label = card.getAttribute("data-category-label") || slug;
-      if (slug && !seen.has(slug)) seen.set(slug, label);
-    });
-    if (catContainer) {
-      seen.forEach((label, slug) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn";
-        btn.setAttribute("data-filter-category", slug);
-        btn.textContent = label;
-        catContainer.appendChild(btn);
-      });
-    }
-
-    // Filtros comerciales (P1): tienda y marca se pueblan desde las
-    // tarjetas (data-store / data-brand); la etiqueta de tienda sale
-    // de la píldora de la tarjeta.
     const storeSelect = bar ? bar.querySelector("[data-filter-store]") : null;
     const brandSelect = bar ? bar.querySelector("[data-filter-brand]") : null;
-    if (storeSelect) {
-      const stores = new Map();
-      cards.forEach(card => {
-        const id = card.getAttribute("data-store");
-        const pill = card.querySelector(".card-store");
-        const label = pill ? pill.textContent.trim() : id;
-        if (id && !stores.has(id)) stores.set(id, label);
-      });
-      stores.forEach((label, id) => {
-        const opt = document.createElement("option");
-        opt.value = id;
-        opt.textContent = label;
-        storeSelect.appendChild(opt);
-      });
-    }
-    if (brandSelect) {
-      const brands = new Set();
-      cards.forEach(card => {
-        const b = card.getAttribute("data-brand");
-        if (b) brands.add(b);
-      });
-      Array.from(brands).sort().forEach(b => {
-        const opt = document.createElement("option");
-        opt.value = b;
-        opt.textContent = b.charAt(0).toUpperCase() + b.slice(1);
-        brandSelect.appendChild(opt);
-      });
-    }
 
     let activeCategory = "all";
     let query = "";
@@ -203,16 +155,22 @@
       if (p > 0) page = p;
     } catch (e) { /* página 1 */ }
 
-    function filteredCards() {
+    // G07: las opciones de cada filtro salen SOLO de los productos
+    // filtrados por los demás filtros (facetado): si buscas "audífonos",
+    // la lista de marcas muestra solo marcas de audífonos. Cada filtro
+    // se deriva sin aplicarse a sí mismo, o la opción elegida
+    // desaparecería al elegirla. Si la selección activa deja de
+    // existir, se resetea a "all" y apply() vuelve a calcular.
+    function filteredCards(except) {
       return cards.filter(card => {
-        if (activeCategory !== "all" && card.getAttribute("data-category") !== activeCategory) return false;
+        if (except !== "category" && activeCategory !== "all" && card.getAttribute("data-category") !== activeCategory) return false;
         if (query && !(card.getAttribute("data-name") || "").includes(query)) return false;
         if (maxBudget !== null) {
           const price = parseFloat(card.getAttribute("data-price") || "");
           if (Number.isNaN(price) || price > maxBudget) return false;
         }
-        if (activeStore !== "all" && card.getAttribute("data-store") !== activeStore) return false;
-        if (activeBrand !== "all" && card.getAttribute("data-brand") !== activeBrand) return false;
+        if (except !== "store" && activeStore !== "all" && card.getAttribute("data-store") !== activeStore) return false;
+        if (except !== "brand" && activeBrand !== "all" && card.getAttribute("data-brand") !== activeBrand) return false;
         if (minDiscount > 0) {
           const disc = parseFloat(card.getAttribute("data-discount") || "");
           if (Number.isNaN(disc) || disc < minDiscount) return false;
@@ -220,6 +178,91 @@
         if (onlyVerified && card.getAttribute("data-verified") !== "1") return false;
         return true;
       });
+    }
+
+    function rebuildFilterOptions() {
+      let reset = false;
+      if (catContainer) {
+        const seen = new Map();
+        filteredCards("category").forEach(card => {
+          const slug = card.getAttribute("data-category");
+          const label = card.getAttribute("data-category-label") || slug;
+          if (slug && !seen.has(slug)) seen.set(slug, label);
+        });
+        if (activeCategory !== "all" && !seen.has(activeCategory)) {
+          activeCategory = "all";
+          reset = true;
+        }
+        catContainer.querySelectorAll("[data-filter-category]:not([data-filter-category='all'])").forEach(b => b.remove());
+        seen.forEach((label, slug) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-btn" + (slug === activeCategory ? " is-active" : "");
+          btn.setAttribute("data-filter-category", slug);
+          btn.textContent = label;
+          catContainer.appendChild(btn);
+        });
+        catContainer.querySelectorAll("[data-filter-category='all']").forEach(b => b.classList.toggle("is-active", activeCategory === "all"));
+      }
+      if (storeSelect) {
+        const stores = new Map();
+        filteredCards("store").forEach(card => {
+          const id = card.getAttribute("data-store");
+          const pill = card.querySelector(".card-store");
+          const label = pill ? pill.textContent.trim() : id;
+          if (id && !stores.has(id)) stores.set(id, label);
+        });
+        if (activeStore !== "all" && !stores.has(activeStore)) {
+          activeStore = "all";
+          reset = true;
+        }
+        storeSelect.querySelectorAll("option:not([value='all'])").forEach(o => o.remove());
+        stores.forEach((label, id) => {
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = label;
+          storeSelect.appendChild(opt);
+        });
+        storeSelect.value = activeStore;
+      }
+      if (brandSelect) {
+        const brands = new Map();
+        filteredCards("brand").forEach(card => {
+          const b = card.getAttribute("data-brand");
+          const label = card.getAttribute("data-brand-label") || b;
+          if (b && !brands.has(b)) brands.set(b, label);
+        });
+        if (activeBrand !== "all" && !brands.has(activeBrand)) {
+          activeBrand = "all";
+          reset = true;
+        }
+        brandSelect.querySelectorAll("option:not([value='all'])").forEach(o => o.remove());
+        Array.from(brands.entries()).sort((a, b) => a[1].localeCompare(b[1])).forEach(([b, label]) => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = label;
+          brandSelect.appendChild(opt);
+        });
+        brandSelect.value = activeBrand;
+      }
+      return reset;
+    }
+
+    // G07: "Costo por 100 g" solo existe si algún producto filtrado lo
+    // tiene (suplementos). Sin él, la opción se oculta y el orden
+    // vuelve a "value".
+    function syncUnitOption() {
+      if (!sortSelect) return false;
+      const unitOpt = sortSelect.querySelector('option[value="unit-asc"]');
+      if (!unitOpt) return false;
+      const hasUnit = filteredCards().some(card => card.getAttribute("data-unit"));
+      unitOpt.hidden = !hasUnit;
+      if (!hasUnit && sort === "unit-asc") {
+        sort = "value";
+        sortSelect.value = "value";
+        return true;
+      }
+      return false;
     }
 
     function sortCards(list) {
@@ -283,7 +326,9 @@
     }
 
     function apply() {
-      const list = sortCards(filteredCards());
+      let list = sortCards(filteredCards());
+      if (rebuildFilterOptions()) list = sortCards(filteredCards());
+      if (syncUnitOption()) list = sortCards(filteredCards());
       const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
       if (page > totalPages) page = totalPages;
       if (page < 1) page = 1;

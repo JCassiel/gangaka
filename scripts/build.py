@@ -81,7 +81,7 @@ CATEGORY_LABELS = {
     "juegos-digitales": "Juegos digitales",
     "audio": "Audio",
     "pc-hardware": "PC y hardware",
-    "cocina": "Cocina",
+    "cocina": "Tecnología para el hogar",
     "hogar-inteligente": "Hogar inteligente",
     "suplementos": "Suplementos",
     "equipo": "Equipo de entrenamiento",
@@ -2456,6 +2456,7 @@ def product_card(product: dict, rates: dict, history: list,
         # de verificación y costo por 100 g (solo suplementos).
         "data_store": (product.get("stores") or [""])[0],
         "data_brand": brand_key(product["name"]),
+        "data_brand_label": brand_label(brand_key(product["name"])),
         "data_discount": (
             "" if list_discount_raw(product) is None
             else f"{list_discount_raw(product)[1]:.2f}"
@@ -2489,20 +2490,116 @@ def product_card(product: dict, rates: dict, history: list,
     return render_template(tpl, ctx)
 
 
-def brand_key(name: str) -> str:
-    """Marca aproximada: primera palabra del nombre, normalizada.
+# Catálogo normalizado de marcas (G07, auditoría ChatGPT 3 dic 2026):
+# token (minúsculas, sin acentos) -> (clave, etiqueta para mostrar).
+# La primera palabra del nombre NO es la marca ("Banco de Ejercicio
+# Bywell" no es marca "Banco", ni "Caminadora" es marca SIGNA): se
+# busca un token conocido en cualquier posición del nombre. Sin token
+# conocido: sin marca (""). Soundcore es marca de Anker; POCO es marca
+# propia (no Xiaomi); Tapo es la línea de hogar de TP-Link; "Mario" es
+# Nintendo; "HS Hero Sport" necesita los dos tokens.
+BRAND_TOKENS = {
+    "ugreen": ("ugreen", "UGREEN"),
+    "anker": ("anker", "Anker"),
+    "soundcore": ("anker", "Anker"),
+    "xiaomi": ("xiaomi", "Xiaomi"),
+    "poco": ("poco", "POCO"),
+    "haylou": ("haylou", "HAYLOU"),
+    "huawei": ("huawei", "Huawei"),
+    "ninja": ("ninja", "Ninja"),
+    "samsung": ("samsung", "Samsung"),
+    "gamesir": ("gamesir", "GameSir"),
+    "8bitdo": ("8bitdo", "8BitDo"),
+    "baseus": ("baseus", "Baseus"),
+    "soundpeats": ("soundpeats", "SoundPEATS"),
+    "1more": ("1more", "1MORE"),
+    "amazon": ("amazon", "Amazon"),
+    "birdman": ("birdman", "Birdman"),
+    "qcy": ("qcy", "QCY"),
+    "colmi": ("colmi", "COLMI"),
+    "realme": ("realme", "realme"),
+    "ayn": ("ayn", "AYN"),
+    "sony": ("sony", "Sony"),
+    "optimum": ("optimum", "Optimum Nutrition"),
+    "tp-link": ("tp-link", "TP-Link"),
+    "tapo": ("tapo", "Tapo"),
+    "magcubic": ("magcubic", "Magcubic"),
+    "moondrop": ("moondrop", "MOONDROP"),
+    "aiwa": ("aiwa", "AIWA"),
+    "jbl": ("jbl", "JBL"),
+    "dreame": ("dreame", "Dreame"),
+    "redmi": ("redmi", "Redmi"),
+    "cubot": ("cubot", "Cubot"),
+    "msi": ("msi", "MSI"),
+    "rog": ("rog", "ROG"),
+    "nintendo": ("nintendo", "Nintendo"),
+    "mario": ("nintendo", "Nintendo"),
+    "miyoo": ("miyoo", "Miyoo"),
+    "xreal": ("xreal", "XREAL"),
+    "mountup": ("mountup", "MOUNTUP"),
+    "logitech": ("logitech", "Logitech"),
+    "signa": ("signa", "SIGNA"),
+    "cellucor": ("cellucor", "Cellucor"),
+    "kz": ("kz", "KZ"),
+    "garmin": ("garmin", "Garmin"),
+    "honor": ("honor", "Honor"),
+    "nothing": ("nothing", "Nothing"),
+    "tangzu": ("tangzu", "TANGZU"),
+    "anbernic": ("anbernic", "Anbernic"),
+    "playstation": ("playstation", "PlayStation"),
+    "marshall": ("marshall", "Marshall"),
+    "roborock": ("roborock", "Roborock"),
+    "amazfit": ("amazfit", "Amazfit"),
+    "bose": ("bose", "Bose"),
+    "vention": ("vention", "Vention"),
+    "skullcandy": ("skullcandy", "Skullcandy"),
+    "infinix": ("infinix", "Infinix"),
+    "hisense": ("hisense", "Hisense"),
+    "tcl": ("tcl", "TCL"),
+    "ajazz": ("ajazz", "AJAZZ"),
+    "hifiman": ("hifiman", "HIFIMAN"),
+    "bluelander": ("bluelander", "Bluelander"),
+    "altera": ("altera", "Altera"),
+    "bywell": ("bywell", "Bywell"),
+    "lincky": ("lincky", "Lincky"),
+    "joyee": ("joyee", "Joyee"),
+    "monzo": ("monzo", "MONZO"),
+}
+BRAND_LABELS = {key: label for key, label in BRAND_TOKENS.values()}
+BRAND_LABELS["hs-hero-sport"] = "HS Hero Sport"
 
-    Solo sirve para variar los relacionados (no es una taxonomía
-    oficial): Soundcore es marca de Anker, así que ambas cuentan como
-    la misma. Casos como "ON" vs "Optimum Nutrition" quedan como
-    marcas distintas: el objetivo es variedad, no perfección."""
-    tokens = (name or "").strip().split()
+
+def _brand_tokens(name: str) -> list:
+    """Tokens del nombre para buscar la marca: minúsculas, sin acentos,
+    guiones internos conservados (tp-link, 8bitdo, 1more)."""
+    text = normalize_search_text(name or "")
+    return [t for t in re.split(r"[^a-z0-9-]+", text) if t]
+
+
+def brand_key(name: str) -> str:
+    """Marca canónica del nombre (G07): se busca un token conocido en
+    cualquier posición, con prioridad para los casos con dos marcas en
+    el nombre (POCO antes que Xiaomi, Tapo antes que TP-Link, Soundcore
+    = Anker, Mario = Nintendo, "Hero Sport" = HS Hero Sport). Sin token
+    conocido: "" (el producto no entra en el filtro de marcas)."""
+    tokens = _brand_tokens(name)
     if not tokens:
         return ""
-    first = tokens[0].lower()
-    if first == "soundcore":
-        return "anker"
-    return first
+    if "hero" in tokens and "sport" in tokens:
+        return "hs-hero-sport"
+    for special in ("mario", "poco", "soundcore", "tapo"):
+        if special in tokens:
+            return BRAND_TOKENS[special][0]
+    for tok in tokens:
+        if tok in BRAND_TOKENS:
+            return BRAND_TOKENS[tok][0]
+    return ""
+
+
+def brand_label(key: str) -> str:
+    """Etiqueta para mostrar de una clave de marca (G07): "JBL", no
+    "Jbl"; "TP-Link", no "Tp-link"."""
+    return BRAND_LABELS.get(key or "", "")
 
 
 def related_products_html(product: dict, publishable: list, rates: dict,
