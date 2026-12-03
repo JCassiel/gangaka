@@ -1883,6 +1883,28 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* G02: en la ficha, el precio de ficha es solo referencia cuando hay
+ * total de checkout; en Mercado Libre se etiqueta lo verificado. */
+.checkout-listing {
+  margin: var(--sp-1) 0 0;
+  font-size: 0.85rem;
+  color: var(--tinta-2);
+}
+
+.price-label {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.meli-dolar-note {
+  margin: var(--sp-1) 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
 /* Banner ámbar de advertencia junto al precio (región, variante,
  * vendedor): solo hechos verificados, en español claro. */
 .product-warning {

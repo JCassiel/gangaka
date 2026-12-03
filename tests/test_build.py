@@ -1335,6 +1335,11 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "Total observado en checkout" in s21
     assert "MX$647.84–713.97" in s21
     assert "El total final varía según tu cuenta" in s21
+    # G02: el total de checkout es el precio principal; el de ficha
+    # queda como referencia secundaria, antes del historial.
+    assert "Precio de ficha: $647.84 MXN" in s21
+    assert s21.index("MX$647.84–713.97") < s21.index("En monitoreo desde")
+    assert "Precio de publicación verificado" not in s21
     # La compra va antes que el historial: el botón sale primero en el HTML.
     # Con 1 observación no hay gráfica de detalle (regla P0-4 extendida,
     # 3 dic 2026): un solo punto no es un historial.
@@ -1347,6 +1352,13 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
         encoding="utf-8")
     assert "Total observado en checkout" not in switch
     assert "puede recibir una comisión sin costo extra para ti" in switch
+    # G02: en Mercado Libre se etiqueta el precio de publicación.
+    assert "Precio de publicación verificado" in switch
+    # G02: el Meli Dólar se explica como crédito, no como descuento.
+    kettlebell = (out / "producto" / "kettlebell-12kg-hierro" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Precio de publicación verificado" in kettlebell
+    assert "El Meli Dólar es crédito" in kettlebell
 
 
 def test_ficha_h1_y_titulo_seo(tmp_path):

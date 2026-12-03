@@ -554,20 +554,75 @@ def warning_html(product: dict) -> str:
     )
 
 
-def checkout_html(product: dict) -> str:
-    """Total observado en checkout (AliExpress): el precio de la ficha
-    no es lo que se paga — cupones, Perks e impuestos mueven el total.
-    Solo muestra el rango verificado; nunca inventa el desglose ni
-    mezcla el checkout en el historial o en el medidor (esos siguen
-    con el precio de ficha). Vacío sin checkout verificado."""
+def first_linked_store(product: dict) -> str | None:
+    """Primera tienda del producto con link de referido efectivo (G09).
+
+    La tarjeta y la ficha atribuyen el precio a ESTA tienda, nunca a
+    una con link null (caso XM5: stores decía amazon-mx pero el link
+    era null y el precio real era de Mercado Libre). None sin tiendas.
+    """
+    stores = product.get("stores") or []
+    links = product.get("links") or {}
+    for store in stores:
+        if links.get(store) is not None:
+            return store
+    return stores[0] if stores else None
+
+
+def ficha_price_html(product: dict, rates: dict) -> str:
+    """Precio principal de la ficha (G02, auditoría ChatGPT 3 dic 2026).
+
+    En AliExpress el precio de ficha NO es lo que se paga: cuando hay
+    total de checkout verificado, ese rango es el precio principal y el
+    precio de ficha queda como referencia secundaria. En Mercado Libre
+    (sin checkout) el precio principal sigue siendo el de publicación.
+    """
     rng = checkout_range(product)
     if rng is None:
-        return ""
+        return price_html(product, rates)
+    price = product["price"]
+    cur = price["currency"]
+    main = format_range(rng[0], rng[1], cur)
+    usd = to_usd(rng[0], cur, rates)
+    usd_html = f'<span class="product-price-usd">≈ {format_money(usd, "USD")}</span>' if usd else ""
+    if price["amount"] is not None:
+        listing = format_money(price["amount"], cur)
+    else:
+        listing = format_range(price["min"], price["max"], cur)
     return (
-        '<p class="checkout-total">Total observado en checkout: '
-        f'<strong>{format_range(rng[0], rng[1], product["price"]["currency"])}</strong> '
-        '<span>El total final varía según tu cuenta, cupones e impuestos.</span></p>'
+        f'<p class="product-price">'
+        f'<span data-price-amount="{rng[0]}" data-price-currency="{cur}">{main}</span>'
+        f" {usd_html}</p>"
+        '<p class="checkout-listing">Total observado en checkout. '
+        f"Precio de ficha: {listing}.</p>"
+        '<p class="checkout-total"><span>El total final varía según tu '
+        "cuenta, cupones e impuestos.</span></p>"
     )
+
+
+def checkout_html(product: dict) -> str:
+    """Bloque junto al precio de la ficha (G02).
+
+    AliExpress con checkout: vacío — el total ya es el precio principal
+    de ficha_price_html. Mercado Libre: etiqueta honesta de que lo
+    verificado es el precio de publicación (no hay total de checkout) y,
+    si la nota menciona Meli Dólar, se aclara que es crédito, no un
+    descuento sobre el importe pagado. Vacío sin checkout verificado
+    y sin etiqueta aplicable."""
+    rng = checkout_range(product)
+    if rng is not None:
+        return ""
+    store = first_linked_store(product)
+    if store != "mercadolibre-mx":
+        return ""
+    out = ('<p class="price-label">Precio de publicación verificado '
+           "en Mercado Libre</p>")
+    note = product["price"].get("note") or ""
+    if "Meli Dólar" in note:
+        out += ('<p class="meli-dolar-note">El Meli Dólar es crédito de '
+                "Mercado Libre para otra compra: no baja el precio que "
+                "pagas por este producto.</p>")
+    return out
 
 
 def supplement_type(product: dict) -> str | None:
@@ -2853,7 +2908,7 @@ def build_site(out_dir: Path) -> dict:
             "name": p["name"],
             "category": p["category"],
             "category_label": CATEGORY_LABELS[p["category"]],
-            "price_html": price_html(p, rates),
+            "price_html": ficha_price_html(p, rates),
             "checkout_html": checkout_html(p),
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
