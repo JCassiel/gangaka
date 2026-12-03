@@ -2239,6 +2239,83 @@ h3 {
   margin-bottom: var(--sp-1);
 }
 
+/* --- Voto comunitario por oferta (G-VOTO, 3 dic 2026) --- */
+/* El voto COMPLEMENTA el medidor de Valor editorial, que no se toca:
+ * misma caja que el seguimiento local, mismos tokens, legible en
+ * claro y oscuro y en los dos acentos (tech y fitness). */
+
+.vote-box {
+  margin-top: var(--sp-5);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+}
+
+.vote-box p {
+  margin-bottom: var(--sp-2);
+}
+
+.vote-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sp-1) 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.vote-btn:hover {
+  border-color: var(--tinta);
+}
+
+.vote-btn--up.is-active {
+  background: var(--acento);
+  border-color: var(--acento-texto);
+  color: var(--acento-tinta);
+}
+
+.vote-btn--down.is-active {
+  background: var(--alerta-suave);
+  border-color: var(--alerta-borde);
+  color: var(--alerta-texto);
+}
+
+.vote-count {
+  font-weight: 700;
+}
+
+.vote-note {
+  color: var(--tinta-2);
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+
+/* Variante compacta en la tarjeta de listado: sin caja, solo la fila
+ * de botones bajo el chip de Valor. */
+.vote-box--card {
+  margin-top: var(--sp-2);
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.vote-box--card .vote-btn {
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
 .followed-card button {
   padding: var(--sp-1) 10px;
   border-radius: var(--radius-sm);
