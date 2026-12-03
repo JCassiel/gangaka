@@ -187,7 +187,10 @@
       };
       const dateVal = card => card.getAttribute("data-date") || "";
       const sorted = list.slice();
-      if (sort === "value") sorted.sort((a, b) => value(b) - value(a));
+      // "value": de mayor a menor; en empate, más cerca de su mínimo
+      // primero y luego el más barato (sin el desempate, 34 productos
+      // a 88 se veían en orden alfabético y el orden parecía no obrar).
+      if (sort === "value") sorted.sort((a, b) => value(b) - value(a) || ratio(a) - ratio(b) || num(a) - num(b));
       else if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
       else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
       else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));

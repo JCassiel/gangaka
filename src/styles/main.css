@@ -785,6 +785,46 @@ h3 {
   border: 1px solid var(--acento-borde);
 }
 
+/* Chip de valor en la tarjeta: mismo código de color que la etiqueta
+ * del medidor en la ficha, para que el orden por defecto se lea. */
+.value-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+}
+
+.value-chip--excelente {
+  background: rgba(48, 164, 108, 0.18);
+  border-color: rgba(48, 164, 108, 0.55);
+  color: #7ddba8;
+}
+
+.value-chip--bueno {
+  background: rgba(48, 164, 108, 0.1);
+  border-color: rgba(48, 164, 108, 0.4);
+  color: #7ddba8;
+}
+
+.value-chip--regular {
+  background: rgba(245, 165, 36, 0.12);
+  border-color: rgba(245, 165, 36, 0.45);
+  color: #f8c25e;
+}
+
+.value-chip--espera {
+  background: var(--alerta-suave);
+  border-color: var(--alerta-borde);
+  color: var(--alerta);
+}
+
 .product-card-name {
   font-size: 1.08rem;
   line-height: 1.25;

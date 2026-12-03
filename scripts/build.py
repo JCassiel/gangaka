@@ -1982,6 +1982,21 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
     return render_template(base, ctx)
 
 
+def value_chip_html(product: dict, history: list) -> str:
+    """Chip de valor en la tarjeta: "Valor 88" con el tono del medidor.
+
+    Hace legible el orden por defecto (valor de mayor a menor): sin el
+    chip, los 34 productos empatados a 88 se veían en orden alfabético
+    dentro del empate y el orden parecía no funcionar. Vacío si el
+    precio está pendiente.
+    """
+    if product["price"]["status"] != "verified":
+        return ""
+    score = value_score(product, history)
+    return (f'<span class="value-chip value-chip--{score["tone"]}">'
+            f'Valor {score["total"]}</span>')
+
+
 def product_card(product: dict, rates: dict, history: list) -> str:
     tpl = (PARTIALS_DIR / "product_card.html").read_text(encoding="utf-8")
     # Atributos de datos para búsqueda / ordenación / paginación (P0-7).
@@ -2004,6 +2019,7 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         "data_date": product["price"].get("source_date") or "",
         "data_value": str(value_score(product, history)["total"]),
         "card_badge": price_badge(product, history),
+        "card_value": value_chip_html(product, history),
         "card_sparkline": sparkline_svg(
             price_observations(product["id"], history, product["price"]["currency"]),
             220, 48, "card",

@@ -263,6 +263,16 @@ def test_value_score_tope_59_con_tono_wait():
     assert score["capped"] is False
 
 
+def test_value_chip_html():
+    # Chip "Valor N" con el tono del medidor; vacío si pendiente.
+    prod = _value_product(1000, "Lista $2,000 (50% OFF). 4.9/5 (500 opiniones)")
+    chip = B.value_chip_html(prod, _value_history(1000))
+    assert chip == ('<span class="value-chip value-chip--excelente">'
+                    'Valor 100</span>')
+    pending = _value_product(None, status="pending")
+    assert B.value_chip_html(pending, []) == ""
+
+
 def test_value_meter_pending_sin_medidor():
     pending = _value_product(None, status="pending")
     assert B.value_meter_html(pending, []) == ""
@@ -1649,9 +1659,11 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert 'data-ratio="1.0000"' in home
     assert 'data-date="2026-12-01"' in home
     # Orden por defecto: valor (calidad/precio) de mayor a menor; cada
-    # tarjeta lleva su puntaje del medidor en data-value (P20i: 88).
+    # tarjeta lleva su puntaje del medidor en data-value (P20i: 88) y
+    # el chip visible "Valor 88" con su tono.
     assert '<option value="value" selected>Valor (calidad/precio)</option>' in home
     assert 'data-value="88"' in home
+    assert 'class="value-chip value-chip--excelente">Valor 88</span>' in home
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     for marker in ('data-product-grid', 'data-filter-bar', 'data-search',
                    'data-sort', 'data-pagination'):
