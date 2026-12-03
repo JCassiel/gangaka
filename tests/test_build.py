@@ -2159,3 +2159,18 @@ def test_banner_advertencia_ambar(tmp_path):
     rule = css.split(".product-warning {", 1)[1].split("}", 1)[0]
     assert "#F5B041" in rule
     assert "var(--alerta" not in rule
+
+
+def test_tarjeta_resultado_recomendador_sin_espacio_vacio(tmp_path):
+    """Defecto visual 5 (3 dic 2026): la tarjeta de resultado del
+    recomendador se estiraba a lo ancho con mucho espacio oscuro vacío
+    a la derecha de la foto y el texto. En escritorio, foto a la
+    izquierda y texto a la derecha."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert ".quiz-result-card--main {" in css
+    assert "grid-template-columns: minmax(0, 22rem) minmax(0, 1fr)" in css
+    img_rule = css.split(".quiz-result-image {", 1)[1].split("}", 1)[0]
+    assert "height: auto" in img_rule
+    assert "aspect-ratio: 4 / 3" in img_rule

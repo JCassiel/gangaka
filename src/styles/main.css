@@ -715,6 +715,7 @@ h3 {
 .quiz-result-image {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 22rem;
   aspect-ratio: 4 / 3;
   object-fit: contain;
@@ -735,6 +736,23 @@ h3 {
 
 .quiz-result-alts .quiz-result-card {
   margin: 0;
+}
+
+/* En escritorio la tarjeta principal no se estira a lo ancho: foto a
+ * la izquierda y texto a la derecha, sin espacio oscuro vacío a la
+ * derecha (defecto visual 3 dic 2026). En móvil sigue apilada. */
+@media (min-width: 640px) {
+  .quiz-result-card--main {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    column-gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .quiz-result-card--main .quiz-result-image {
+    grid-row: 1 / span 4;
+    margin-bottom: 0;
+  }
 }
 
 .product-card {
