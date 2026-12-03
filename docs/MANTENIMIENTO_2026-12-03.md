@@ -58,3 +58,19 @@ a las cifras de hoy ($670.90, lista $2,233.74, checkout $711.58–849.58).
 
 price_history.json: 270 → 280 observaciones (208 de precio publicado + 72 de
 checkout).
+
+---
+
+## Lote 11 — G7 SE, Ultimate 2, Miyoo (verificado en vivo 3 dic 10:17–10:19, AE Env 1)
+
+Precios de Cyber Monday (vencen hoy 19:59 CT).
+
+- **GameSir G7 SE** (GameSir Official Store, item del catálogo **1005005708451590**): ficha MX$858.56 → **MX$768.52**; checkout MX$703.49 → **MX$615.18** (descuento MX$153.34; variante White; entrega 16–28 dic en checkout). 4.9/5 (959 reseñas), +4,000 vendidos. La nota ya NO cita precio de lista: el verificador no reportó la lista vigente de este listing y no se inventa.
+- **8BitDo Ultimate 2** (8Bitdo Official Store, 1005004698856770, 2.4G con base): ficha MX$812.85 → **MX$806.04**; checkout MX$674.85 → **MX$668.04** (PJ1B7FVZ044J −MX$118 + Perks −MX$20). Lista inflada hoy MX$9,940.13 (antes $10,024.01). 4.9/5 (1,214 reseñas), +5,000 vendidos. Entrega 11–22 dic.
+- **Miyoo Mini Plus** (MIYOO Official Store, 1005005215387485): **sigue sin stock** (mismo mensaje que 1 dic). Rango mostrado MX$1,201.91–1,295.90. El link de referido existe (_c3xrcZTj) pero no sirve sin stock. Sigue pendiente.
+
+### Corrección: el verificador confundió el listing del G7 SE
+
+El reporte decía que el listing del catálogo era el item 1005005973354168 (ficha $852.98, checkout $697.85, 28 reseñas, 156 vendidos). **Falso:** el catálogo apunta al 1005005708451590 — lo prueba la resolución del link `_mMnKWqr` (redirige a ese item) y la nota (952 reseñas, +4,000 vendidos, variante White, que coinciden con ese listing: 959 reseñas hoy). Las cifras $852.98/$697.85 son de un SEGUNDO listing oficial del mismo producto, **más caro** que el del catálogo ($768.52/$615.18). No hay cambio de listing; el catálogo ya tenía el mejor. El segundo listing queda anotado, no se carga como producto aparte (duplicado).
+
+price_history.json: 293 → 297 observaciones (217 de precio publicado + 80 de checkout).
