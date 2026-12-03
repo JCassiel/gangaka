@@ -145,6 +145,8 @@ HISTORY_SOURCE_LABELS = {
     "polling-ml-api": "Sondeo diario · API de Mercado Libre",
     "polling-aliexpress-api": "Sondeo diario · API de AliExpress",
     "polling-amazon-paapi": "Sondeo diario · Amazon PA-API",
+    # G03: el total visto en checkout es su propia serie histórica.
+    "checkout": "Total en checkout",
 }
 # Texto del veredicto para el título SEO del post (plan §3.2).
 VERDICT_LABELS = {"min": "mínimo histórico", "good": "buen precio", "wait": "espera"}
@@ -327,7 +329,14 @@ KNOWN_HISTORY_SOURCES = (
     "polling-ml-api",
     "polling-aliexpress-api",
     "polling-amazon-paapi",
+    # G03: fuente de las observaciones de la serie "checkout".
+    "checkout",
 )
+
+# Series históricas (G03, auditoría ChatGPT 3 dic 2026): el precio
+# publicado y el total en checkout son series distintas — nunca se
+# mezclan en un mismo mínimo. "listing" es la serie por defecto.
+HISTORY_SERIES = ("listing", "checkout")
 
 
 def validate_price_history(history: list, product_ids: set) -> None:
@@ -345,6 +354,11 @@ def validate_price_history(history: list, product_ids: set) -> None:
             raise ValueError(f"historial con moneda inválida: {obs}")
         if obs.get("source") not in KNOWN_HISTORY_SOURCES:
             raise ValueError(f"historial con source desconocido: {obs.get('source')!r}")
+        series = obs.get("series", "listing")
+        if series not in HISTORY_SERIES:
+            raise ValueError(f"historial con serie desconocida: {series!r}")
+        if series == "checkout" and obs.get("source") != "checkout":
+            raise ValueError(f"observación checkout sin source checkout: {obs}")
 
 
 def validate_coupons(coupons: list, store_ids: set, product_ids: set) -> None:
@@ -424,11 +438,15 @@ def load_data() -> dict:
 # --- Precios e historial ---
 
 
-def price_history_stats(product_id: str, history: list, currency: str) -> dict:
+def price_history_stats(product_id: str, history: list, currency: str,
+                        series: str = "listing") -> dict:
     """Mínimo observado, conteo de observaciones, días distintos con
-    observación y primera fecha, en la moneda del producto."""
+    observación y primera fecha, en la moneda del producto y en UNA
+    serie (G03): el mínimo de la serie "listing" y el de "checkout"
+    nunca se mezclan."""
     obs = [o for o in history
-           if o["product_id"] == product_id and o["currency"] == currency]
+           if o["product_id"] == product_id and o["currency"] == currency
+           and o.get("series", "listing") == series]
     if not obs:
         return {"min": None, "count": 0, "days": 0, "first_date": None}
     return {"min": min(o["amount"] for o in obs),
@@ -706,30 +724,52 @@ def history_html(product: dict, history: list) -> str:
     """Línea de mínimo por antigüedad: con 1 observación no hay mínimo
     que presumir ("En monitoreo desde… · 1ª verificación: $X"); con
     menos de 7 días, "Recopilando historial"; con 7/30/90 días,
-    "Mínimo de 7/30/90 días"."""
+    "Mínimo de 7/30/90 días".
+
+    G03: el mínimo es SIEMPRE de la serie comparable. La línea
+    principal es el mínimo publicado; si existe serie de checkout, se
+    añade su propio mínimo en línea aparte — nunca se presenta el
+    extremo superior de un rango como "el mínimo" del producto."""
     stats = price_history_stats(product["id"], history, product["price"]["currency"])
     if not stats["min"]:
         return ""
     cur = product["price"]["currency"]
     n = stats["count"]
     if n <= 1:
-        return (
+        out = (
             f'<p class="product-history">En monitoreo desde {stats["first_date"]} · '
             f'1ª verificación: <span class="badge-min">'
             f'{format_money(stats["min"], cur)}</span></p>'
         )
-    label, _ = history_label(stats)
-    return (
-        f'<p class="product-history">{label}: '
-        f'<span class="badge-min">{format_money(stats["min"], cur)}</span> · '
-        f'{n} {_observacion_word(n)} desde {stats["first_date"]}</p>'
-    )
+    else:
+        label, _ = history_label(stats)
+        out = (
+            f'<p class="product-history">{label}: '
+            f'<span class="badge-min">{format_money(stats["min"], cur)}</span> · '
+            f'{n} {_observacion_word(n)} desde {stats["first_date"]}</p>'
+        )
+    co_stats = price_history_stats(
+        product["id"], history, cur, series="checkout")
+    if co_stats["min"]:
+        m = co_stats["count"]
+        out += (
+            '<p class="product-history product-history--checkout">'
+            "Mínimo en checkout: "
+            f'<span class="badge-min">{format_money(co_stats["min"], cur)}</span> · '
+            f'{m} {_observacion_word(m)} desde {co_stats["first_date"]}</p>'
+        )
+    return out
 
 
-def price_observations(product_id: str, history: list, currency: str) -> list:
-    """Observaciones de un producto en su moneda, ordenadas por fecha."""
+def price_observations(product_id: str, history: list, currency: str,
+                       series: str | None = None) -> list:
+    """Observaciones de un producto en su moneda, ordenadas por fecha.
+
+    Sin serie: todas (la tabla del post muestra ambas, con su fuente).
+    Con serie: solo esa serie (la gráfica usa solo "listing")."""
     obs = [o for o in history
-           if o["product_id"] == product_id and o["currency"] == currency]
+           if o["product_id"] == product_id and o["currency"] == currency
+           and (series is None or o.get("series", "listing") == series)]
     return sorted(obs, key=lambda o: o["date"])
 
 
@@ -898,14 +938,16 @@ def history_sparkline_html(product: dict, history: list,
     un historial y el rectángulo vacío con un solo punto parece roto.
     La línea 'En monitoreo desde…' de history_html ya está visible
     junto a la gráfica, así que ocultar el SVG basta. La misma regla
-    vale para tarjetas, ficha, posts y Radar del día."""
+    vale para tarjetas, ficha, posts y Radar del día. La gráfica es
+    solo de la serie "listing" (G03): el total en checkout no se
+    mezcla en la línea del precio publicado."""
     stats = price_history_stats(product["id"], history,
-                                product["price"]["currency"])
+                                product["price"]["currency"], series="listing")
     if stats["count"] < 5 or stats["days"] < 7:
         return ""
     return sparkline_svg(
         price_observations(product["id"], history,
-                           product["price"]["currency"]),
+                           product["price"]["currency"], series="listing"),
         width, height, variant,
     )
 
@@ -1776,9 +1818,18 @@ def post_price_display(product: dict) -> str:
 
 def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
     """Meta description del post de producto (plan §3.2): precio, mínimo,
-    observaciones y fecha de verificación, en 160 caracteres."""
-    stats = price_history_stats(product["id"], history, product["price"]["currency"])
+    observaciones y fecha de verificación, en 160 caracteres.
+
+    G03: el mínimo es el de la serie que muestra el precio — si el post
+    muestra el rango de checkout (post_price_display), el mínimo es el
+    de la serie "checkout", nunca el extremo superior del rango."""
     cur = product["price"]["currency"]
+    co_stats = price_history_stats(product["id"], history, cur,
+                                   series="checkout")
+    if co_stats["min"]:
+        stats = co_stats
+    else:
+        stats = price_history_stats(product["id"], history, cur)
     n = stats["count"]
     obs_word = "observación" if n == 1 else "observaciones"
     text = (

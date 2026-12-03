@@ -975,7 +975,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 202
+    # 202 de precio publicado + 67 de total en checkout (G03, 3 dic 2026).
+    assert len(history) == 269
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -2266,3 +2267,85 @@ def test_recomendador_embudo_nodo(tmp_path):
     )
     assert run.returncode == 0, run.stdout + run.stderr
     assert "Embudo OK" in run.stdout
+
+
+# --- Series históricas: precio publicado vs. total en checkout (G03, 3 dic 2026) ---
+
+
+def test_series_checkout_validacion():
+    """G03: la serie "checkout" es válida con source checkout; una serie
+    desconocida o un checkout sin source checkout rompe el build."""
+    ok = [{"product_id": "nintendo-switch-2", "currency": "MXN",
+           "date": "2026-12-02", "amount": 100, "source": "checkout",
+           "series": "checkout", "store": "aliexpress"}]
+    B.validate_price_history(ok, {"nintendo-switch-2"})
+    with pytest.raises(ValueError):
+        B.validate_price_history([{**ok[0], "series": "otra"}],
+                                 {"nintendo-switch-2"})
+    with pytest.raises(ValueError):
+        B.validate_price_history(
+            [{**ok[0], "source": "verificacion-manual"}],
+            {"nintendo-switch-2"})
+
+
+def test_series_checkout_minimos():
+    """G03: POCO X8 Pro — el mínimo publicado es $8,379.90 (1 obs) y el
+    mínimo en checkout es $6,869.90 (1 obs): dos series, dos mínimos."""
+    history = load("price_history.json")
+    pid = "xiaomi-poco-x8-pro"
+    listing = B.price_history_stats(pid, history, "MXN")
+    assert listing["min"] == 8379.9
+    assert listing["count"] == 1
+    checkout = B.price_history_stats(pid, history, "MXN", series="checkout")
+    assert checkout["min"] == 6869.9
+    assert checkout["count"] == 1
+    # 67 productos con total de checkout verificado tienen su serie.
+    assert len({o["product_id"] for o in history
+                if o.get("series") == "checkout"}) == 67
+
+
+def test_ficha_muestra_ambos_minimos(tmp_path):
+    """G03: la ficha muestra el mínimo publicado y, si existe, el
+    mínimo en checkout en línea aparte — nunca solo el extremo
+    superior del rango."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    poco = (out / "producto" / "xiaomi-poco-x8-pro" / "index.html").read_text(
+        encoding="utf-8")
+    assert "1ª verificación:" in poco
+    assert "$8,379.90 MXN" in poco
+    assert "Mínimo en checkout:" in poco
+    assert "$6,869.90 MXN" in poco
+    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Mínimo en checkout:" in s21
+    assert "$713.97 MXN" in s21
+    # Sin checkout (Switch 2): su propio historial no tiene línea de
+    # checkout (una tarjeta relacionada sí puede tenerla: es su mínimo).
+    switch = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    own_history = switch.split("product-history-box", 1)[1][:1200]
+    assert "Mínimo en checkout" not in own_history
+
+
+def test_meta_minimo_serie_comparable(tmp_path):
+    """G03 + DQ: auditoría de mínimos de los 163 productos — el
+    "Mínimo" de la meta description del post es el mínimo real de la
+    serie que muestra el precio (checkout si existe, si no listing)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    products = {p["id"]: p for p in load("products.json")}
+    history = load("price_history.json")
+    for pid, product in products.items():
+        if not B.is_publishable(product):
+            continue
+        post = (out / "blog" / pid / "index.html").read_text(encoding="utf-8")
+        meta = re.search(r'<meta name="description" content="([^"]+)"', post)
+        assert meta, pid
+        m = re.search(r"Mínimo \$([\d,]+(?:\.\d{2})?) MXN", meta.group(1))
+        assert m, (pid, meta.group(1))
+        stated = float(m.group(1).replace(",", ""))
+        co = B.price_history_stats(pid, history, "MXN", series="checkout")
+        expected = (co["min"] if co["min"]
+                    else B.price_history_stats(pid, history, "MXN")["min"])
+        assert stated == expected, (pid, stated, expected)
