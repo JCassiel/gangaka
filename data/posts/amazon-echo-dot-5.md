@@ -1,7 +1,7 @@
 ---
 slug: amazon-echo-dot-5
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 type: product
 product_id: amazon-echo-dot-5
 image: "amazon-echo-dot-5.jpg"
@@ -20,7 +20,7 @@ Estás cocinando con las manos ocupadas y quieres música. O estás en la cama y
 
 ## El precio, verificado
 
-En Mercado Libre, la ficha marca $1,079 MXN (precio de lista $1,570 MXN, 31% OFF), con envío gratis por FULL y llegada el 4 de diciembre. El vendedor es Nuvitu Electronics, Tienda oficial, Mercado Líder Platinum, con 4.8/5 y 197,508 opiniones, más de 250,000 vendidos, #1 en Asistentes Virtuales.
+En Mercado Libre, la ficha marca $949 MXN, con envío gratis por FULL. Además, en la ficha se anuncia un cupón que lo dejaría en $901.55 MXN. El vendedor es Nuvitu Electronics, Tienda oficial, Mercado Líder Platinum, con 4.8/5 y 197,508 opiniones, más de 250,000 vendidos, #1 en Asistentes Virtuales. El precio bajó $130 desde los $1,079 verificados el 1 de diciembre.
 
 Ojo con esto: en Mercado Libre no existe tienda oficial de Amazon. Los dispositivos de Amazon los venden revendedores autorizados con tienda oficial, y este lo vende Nuvitu Electronics, Tienda oficial.
 
@@ -41,8 +41,8 @@ Ojo con esto: en Mercado Libre no existe tienda oficial de Amazon. Los dispositi
 
 - Vendedor: Nuvitu Electronics, Tienda oficial (revendedor autorizado; no existe tienda oficial de Amazon en Mercado Libre), Mercado Líder Platinum, 4.8/5 con 197,508 opiniones, más de 250,000 vendidos.
 - Categoría: #1 en Asistentes Virtuales en Mercado Libre, según la ficha.
-- Envío: gratis por FULL, llega el 4 de diciembre, según la ficha.
-- Precio: $1,079 MXN frente a un precio de lista de $1,570 MXN (31% OFF), verificado en vivo el 1 de diciembre.
+- Envío: gratis por FULL, según la ficha.
+- Precio: $949 MXN, verificado en vivo el 2 de diciembre de 2026. Con el cupón anunciado en la ficha quedaría en $901.55 MXN.
 
 ## Preguntas frecuentes
 
@@ -52,8 +52,8 @@ No: en Mercado Libre no existe tienda oficial de Amazon. Este lo vende Nuvitu El
 
 ### ¿Cuánto cuesta?
 
-$1,079 MXN, con precio de lista de $1,570 MXN: 31% OFF, verificado en vivo el 1 de diciembre.
+$949 MXN, verificado en vivo el 2 de diciembre de 2026. Con el cupón anunciado en la ficha quedaría en $901.55 MXN.
 
 ### ¿Cuándo llega?
 
-El envío es gratis por FULL y la ficha marca llegada el 4 de diciembre.
+El envío es gratis por FULL.

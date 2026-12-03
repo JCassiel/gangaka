@@ -233,8 +233,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-steam-deck-dock-9-en-1"]["price"]["amount"] == 1134.38
     assert by_id["ugreen-cargador-65w-gan"]["price"]["amount"] == 567.89
     assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3146
-    assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 1079
-    assert by_id["amazon-echo-pop"]["price"]["amount"] == 949
+    assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 949
+    assert by_id["amazon-echo-pop"]["price"]["amount"] == 929
     assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
     assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 623.9
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 186
+    assert len(history) == 188
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
