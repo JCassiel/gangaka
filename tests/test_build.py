@@ -2069,3 +2069,22 @@ def test_tema_tech_sin_naranja(tmp_path):
     assert '<meta name="theme-color" content="#0E1513">' in ficha
     blog = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert 'data-theme="fitness"' not in blog
+
+
+# --- Corrección visual 3 dic 2026 (post-auditorías) ---
+
+
+def test_tarjeta_foto_altura_auto(tmp_path):
+    """Defecto visual 1 (3 dic 2026): el atributo height="900" del <img>
+    mandaba sobre aspect-ratio y el contenedor de la foto quedaba de
+    900 px de alto en móvil. Con height:auto en la regla, la altura
+    sale del ancho + aspect-ratio 4/3."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    rule = css.split(".product-card-image {", 1)[1].split("}", 1)[0]
+    assert "height: auto" in rule
+    assert "aspect-ratio: 4 / 3" in rule
+    tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
+    assert 'class="product-card-image"' in tech
+    assert 'loading="lazy"' in tech

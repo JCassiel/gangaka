@@ -762,10 +762,14 @@ h3 {
 }
 
 /* Foto de la tarjeta: la misma foto real de la ficha (1200x900, 4:3),
- * en contain sobre la superficie para no recortar el producto. */
+ * en contain sobre la superficie para no recortar el producto.
+ * height:auto es obligatorio: sin él, el atributo height="900" del
+ * <img> manda sobre aspect-ratio y el contenedor queda de 900 px de
+ * alto en móvil (defecto visual 3 dic 2026). */
 .product-card-image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
   background: var(--superficie-2);
