@@ -1400,6 +1400,76 @@ def test_errores_con_filtro_categoria(tmp_path):
     assert "data-no-results" in page
 
 
+def test_filtros_colapsables_en_las_5_plantillas(tmp_path):
+    """Mobile-first 3 dic 2026: botón «Filtros» con badge de activos
+    y panel desplegable en las 5 plantillas con catálogo (home,
+    nicho, categoría, país y ofertas relámpago). En móvil el panel
+    arranca colapsado para que lo primero que se vea sean los
+    productos; en escritorio sigue visible. El botón arranca hidden
+    y lo muestra el JS junto con la barra (sin JS no hay ni botón
+    ni barra)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    pages = {
+        out / "index.html": "filtros-home",
+        out / "tech" / "index.html": "filtros-nicho",
+        out / "categoria" / "audio" / "index.html": "filtros-categoria",
+        out / "mexico" / "index.html": "filtros-pais",
+        out / "errores-de-precio" / "index.html": "filtros-ofertas",
+    }
+    for path, bar_id in pages.items():
+        page = path.read_text(encoding="utf-8")
+        assert 'id="filters-toggle"' in page, path
+        assert f'aria-controls="{bar_id}"' in page, path
+        assert 'aria-expanded=' in page, path
+        assert 'id="filters-count"' in page, path
+        assert ">Filtros<" in page, path
+        assert f'id="{bar_id}" data-filter-bar' in page, path
+    # El CSS solo colapsa el panel en móvil (<768 px): en escritorio
+    # sigue visible aunque lleve la clase. El botón y el badge usan
+    # display propio, así que [hidden] necesita su regla explícita.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".filter-bar.filters--collapsed" in css
+    assert "@media (max-width: 767px)" in css
+    assert ".filters-toggle[hidden]" in css
+    assert ".filters-count[hidden]" in css
+    assert ".filters-toggle[aria-expanded=\"true\"] .filters-toggle-chevron" in css
+    # El badge es par tinta/fondo: se invierte junto con el tema y
+    # sigue legible en claro y en oscuro.
+    block = css.split(".filters-count {", 1)[1].split("}", 1)[0]
+    assert "background: var(--tinta)" in block
+    assert "color: var(--fondo)" in block
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "filters--collapsed" in js
+    assert "filters-count" in js
+    assert "countActiveFiltersFrom" in js
+    assert "filtersStartCollapsed" in js
+    assert "__gangakaFilters" in js
+    assert 'matchMedia("(max-width: 767px)")' in js
+
+
+def test_filtros_colapsables_nodo(tmp_path):
+    """La lógica pura del colapso (main.js real del build): el conteo
+    de filtros activos y el estado inicial del panel (colapsado solo
+    en móvil y sin filtros activos)."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "filters_toggle.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Filtros OK" in run.stdout
+
+
 def test_brand_key():
     """G07 (auditoría ChatGPT 3 dic 2026): marca canónica por token
     conocido en cualquier posición del nombre — nunca la primera

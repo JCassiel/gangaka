@@ -15,7 +15,12 @@
 
 <section class="container niche-catalog" aria-label="Ofertas relámpago">
   {{{ empty_state }}}
-  <div class="filter-bar" data-filter-bar hidden>
+  <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-ofertas" hidden>
+    <span class="filters-toggle-label">Filtros</span>
+    <span class="filters-count" id="filters-count" hidden>0</span>
+    <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+  </button>
+  <div class="filter-bar" id="filtros-ofertas" data-filter-bar hidden>
     <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
       <span class="eyebrow">CATEGORÍA</span>
       <button type="button" class="filter-btn is-active" data-filter-category="all">Todas</button>

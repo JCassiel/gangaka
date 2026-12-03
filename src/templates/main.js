@@ -124,6 +124,27 @@
     return (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
+  // Lógica pura de filtros colapsables (mobile-first, 3 dic 2026):
+  // cuántos filtros están activos dado un estado plano, y si el panel
+  // arranca colapsado (solo en móvil y sin filtros activos). La usa
+  // initCatalog y el harness Node (window.__gangakaFilters).
+  function countActiveFiltersFrom(state) {
+    let count = 0;
+    if (state.query) count++;
+    if (state.sort && state.sort !== "value") count++;
+    if (state.maxBudget !== null && state.maxBudget !== undefined) count++;
+    if (state.store && state.store !== "all") count++;
+    if (state.brand && state.brand !== "all") count++;
+    if (state.minDiscount > 0) count++;
+    if (state.onlyVerified) count++;
+    if (state.category && state.category !== "all") count++;
+    return count;
+  }
+
+  function filtersStartCollapsed(isMobile, activeCount) {
+    return Boolean(isMobile) && activeCount === 0;
+  }
+
   function initCatalog() {
     const grid = document.querySelector("[data-product-grid]");
     if (!grid) return;
@@ -140,6 +161,33 @@
     const catContainer = bar ? bar.querySelector("[data-filter-categories]") : null;
     const storeSelect = bar ? bar.querySelector("[data-filter-store]") : null;
     const brandSelect = bar ? bar.querySelector("[data-filter-brand]") : null;
+
+    // Filtros colapsables (mobile-first, 3 dic 2026): el botón vive
+    // fuera de la barra para seguir visible con el panel plegado.
+    const filtersToggle = document.querySelector("#filters-toggle");
+    const filtersCount = document.querySelector("#filters-count");
+    let filtersInitDone = false;
+
+    function countActiveFilters() {
+      return countActiveFiltersFrom({
+        query, sort, maxBudget,
+        store: activeStore, brand: activeBrand,
+        minDiscount, onlyVerified, category: activeCategory,
+      });
+    }
+
+    function updateFilterCount() {
+      if (!filtersCount) return;
+      const count = countActiveFilters();
+      filtersCount.textContent = String(count);
+      filtersCount.hidden = count === 0;
+    }
+
+    function setFiltersCollapsed(collapsed) {
+      if (!bar) return;
+      bar.classList.toggle("filters--collapsed", collapsed);
+      if (filtersToggle) filtersToggle.setAttribute("aria-expanded", String(!collapsed));
+    }
 
     let activeCategory = "all";
     let query = "";
@@ -349,6 +397,7 @@
           : "Sin resultados";
       }
       if (noResultsEl) noResultsEl.hidden = list.length !== 0;
+      updateFilterCount();
       renderPagination(totalPages);
       try {
         const url = new URL(location.href);
@@ -424,7 +473,20 @@
       });
     }
 
+    // Estado inicial del panel: colapsado en móvil (<768 px) salvo que
+    // ya haya filtros activos (entonces se muestra para que se vean);
+    // abierto en escritorio. Solo se fija una vez: después manda el
+    // botón, no cada apply().
+    if (filtersToggle && !filtersInitDone) {
+      filtersInitDone = true;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      setFiltersCollapsed(filtersStartCollapsed(isMobile, countActiveFilters()));
+      filtersToggle.addEventListener("click", () => {
+        setFiltersCollapsed(!(bar && bar.classList.contains("filters--collapsed")));
+      });
+    }
     if (bar) bar.hidden = false;
+    if (filtersToggle) filtersToggle.hidden = false;
     apply();
   }
 
@@ -799,6 +861,7 @@
   // sin tocar el DOM. En el navegador no se usa.
   if (typeof window !== "undefined") {
     window.__gangakaRecommender = { recommendFromData, reasonFor };
+    window.__gangakaFilters = { countActiveFiltersFrom, filtersStartCollapsed };
   }
 
   // Seguimiento local de precios (P0-6 parcial): sin backend, sin

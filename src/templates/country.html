@@ -15,7 +15,12 @@
 </section>
 
 <section class="container niche-catalog" aria-label="Catálogo de {{ country_name }}">
-  <div class="filter-bar" data-filter-bar hidden>
+  <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-pais" hidden>
+    <span class="filters-toggle-label">Filtros</span>
+    <span class="filters-count" id="filters-count" hidden>0</span>
+    <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+  </button>
+  <div class="filter-bar" id="filtros-pais" data-filter-bar hidden>
     <div class="filter-group" role="search">
       <label class="eyebrow" for="buscar-pais">BUSCAR</label>
       <input type="search" id="buscar-pais" class="filter-search" data-search placeholder="Buscar producto…" autocomplete="off">

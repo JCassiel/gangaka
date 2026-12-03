@@ -1350,6 +1350,57 @@ h3 {
   display: none;
 }
 
+/* Botón «Filtros» (mobile-first, 3 dic 2026): en móvil el panel arranca
+   colapsado para que lo primero que se vea sean los productos; en
+   escritorio el panel está siempre visible y el botón solo lo pliega
+   a voluntad. El badge cuenta los filtros activos (par tinta/fondo:
+   se invierte junto con el tema y sigue legible); el chevron gira
+   con el estado. El botón arranca hidden y lo muestra el JS junto
+   con la barra (sin JS no hay ni botón ni barra). */
+.filters-toggle {
+  gap: 0.5rem;
+  margin-bottom: var(--sp-3);
+}
+
+.filters-toggle[hidden] {
+  display: none;
+}
+
+.filters-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--tinta);
+  color: var(--fondo);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.filters-count[hidden] {
+  display: none;
+}
+
+.filters-toggle-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.filters-toggle[aria-expanded="true"] .filters-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 767px) {
+  .filter-bar.filters--collapsed {
+    display: none;
+  }
+}
+
 .filter-group {
   display: flex;
   flex-wrap: wrap;
