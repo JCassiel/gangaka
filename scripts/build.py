@@ -851,8 +851,18 @@ def value_score(product: dict, history: list) -> dict:
     Tres componentes, todos desde datos ya verificados, sin inventar
     nada: precio vs mínimo observado (50), descuento vs precio de
     lista (25) y calidad verificada por rating/reseñas (25). Cada
-    componente lleva su nota honesta; sin dato, 0 puntos y la nota
-    lo dice explícitamente.
+    componente lleva su nota honesta; sin dato, el componente vale
+    8/25 (valor neutro: no es un suspenso, es que no hay dato) y la
+    nota lo dice explícitamente.
+
+    OPTIMISMO DELIBERADO (3 dic 2026, a petición de Cassiel): si el
+    precio es el mejor de nuestro registro (en su mínimo), eso cuenta
+    como positivo aunque el historial sea corto: 38/50 en vez del
+    tope de 34. No son 50/50 porque con 1 sola observación "mínimo"
+    es trivialmente cierto; la nota sigue diciendo "historial corto".
+    Por encima del mínimo con historial corto el tope de 34 se
+    mantiene. Medido: con 50/50, 135 de 163 productos saldrían
+    "Excelente valor" y el medidor dejaría de discriminar.
 
     REGLA DE COHERENCIA: si el tono de featured_verdict es "wait"
     (el precio está más de 5% sobre su mínimo), el total se topa en
@@ -892,15 +902,21 @@ def value_score(product: dict, history: list) -> dict:
                           "observado")
         if stats["count"] < MIN_OBSERVATIONS_HISTORICO:
             n = stats["count"]
-            price_pts = min(price_pts, 34)
+            if ratio <= 1.00:
+                # Mejor precio en nuestro registro: positivo aunque el
+                # historial sea corto (38/50, no 50/50: con 1 obs el
+                # mínimo es trivialmente cierto; la nota lo aclara).
+                price_pts = 38
+            else:
+                price_pts = min(price_pts, 34)
             price_note += (f" · historial corto "
                            f"({n} {_observacion_word(n)})")
 
     # 2) Descuento vs lista — 25 pts.
     disc = list_discount(product)
     if disc is None:
-        discount_pts = 0
-        discount_note = "sin precio de lista publicado"
+        discount_pts = 8
+        discount_note = "sin precio de lista publicado (valor neutro)"
     else:
         pct = disc[1]
         if pct >= 40:
@@ -918,8 +934,8 @@ def value_score(product: dict, history: list) -> dict:
     # 3) Calidad verificada — 25 pts.
     rating, reviews = parse_rating(price.get("note"))
     if rating is None or reviews is None:
-        quality_pts = 0
-        quality_note = "sin rating verificado"
+        quality_pts = 8
+        quality_note = "sin rating verificado (valor neutro)"
     else:
         if rating >= 4.8 and reviews >= 100:
             quality_pts = 25

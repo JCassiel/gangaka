@@ -170,8 +170,14 @@ def test_value_score_precio_cada_banda():
 
 
 def test_value_score_precio_tope_historial_corto():
-    # En su mínimo pero con solo 3 observaciones: tope de 34.
+    # En su mínimo pero con solo 3 observaciones: 38/50 (positivo
+    # aunque el historial sea corto, sin afirmar mínimo histórico).
     score = B.value_score(_value_product(1000), _value_history(1000, count=3))
+    assert score["price"]["points"] == 38
+    assert "historial corto (3 observaciones)" in score["price"]["note"]
+    # Por encima del mínimo con historial corto el tope de 34 sigue:
+    # la banda de 1050 sería 42, pero con 3 observaciones queda en 34.
+    score = B.value_score(_value_product(1050), _value_history(1000, count=3))
     assert score["price"]["points"] == 34
     assert "historial corto (3 observaciones)" in score["price"]["note"]
     # Con 7 observaciones ya no hay tope.
@@ -198,8 +204,9 @@ def test_value_score_descuento_cada_banda():
         assert score["discount"]["points"] == expected, note
         assert "OFF vs precio de lista" in score["discount"]["note"]
     score = B.value_score(_value_product(600), _value_history(600))
-    assert score["discount"]["points"] == 0
-    assert score["discount"]["note"] == "sin precio de lista publicado"
+    assert score["discount"]["points"] == 8
+    assert "sin precio de lista publicado" in score["discount"]["note"]
+    assert "(valor neutro)" in score["discount"]["note"]
 
 
 def test_value_score_calidad_cada_banda():
@@ -214,8 +221,9 @@ def test_value_score_calidad_cada_banda():
                               _value_history(600))
         assert score["quality"]["points"] == expected, note
     score = B.value_score(_value_product(600), _value_history(600))
-    assert score["quality"]["points"] == 0
-    assert score["quality"]["note"] == "sin rating verificado"
+    assert score["quality"]["points"] == 8
+    assert "sin rating verificado" in score["quality"]["note"]
+    assert "(valor neutro)" in score["quality"]["note"]
     # Base pequeña: el puntaje baja de banda y la nota lo aclara.
     score = B.value_score(_value_product(600, "4.9/5 (14 reseñas)"),
                           _value_history(600))
