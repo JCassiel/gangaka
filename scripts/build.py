@@ -608,7 +608,23 @@ def current_amount(product: dict) -> float | None:
     return amount if amount is not None else price.get("min")
 
 
-LIST_DISCOUNT_RE = re.compile(r"Lista \$?([\d,]+(?:\.\d+)?)\s*\((\d+)% OFF\)")
+LIST_DISCOUNT_RES = [
+    # Canónico: "Lista $3,999 (47% OFF)" (con texto extra tras OFF,
+    # p. ej. "(47% OFF, Cyber Monday...)"). Acepta "MX$" y "MXN"
+    # ("Lista MX$1,075.54 (26% OFF...)", "Lista $441 MXN (36% OFF)").
+    re.compile(r"Lista (?:MX)?\$?([\d,]+(?:\.\d+)?)\s*(?:MXN)?\s*\((\d+)% OFF[^)]*\)",
+               re.IGNORECASE),
+    # ML: "Precio de lista $6,999 MXN, 47% OFF" (sin paréntesis).
+    re.compile(r"Precio de lista \$?([\d,]+(?:\.\d+)?)\s*MXN?,?\s*(\d+)% OFF",
+               re.IGNORECASE),
+    # AliExpress: "ficha MX$1,263.75 (lista MX$3,413.59, 63% OFF)".
+    # Con texto extra tras OFF ("; precio sin impuestos...").
+    re.compile(r"\(lista (?:MX)?\$([\d,]+(?:\.\d+)?),\s*(\d+)% OFF[^)]*\)",
+               re.IGNORECASE),
+    # "Lista $1,319 (−47%)" (guion menos Unicode, sin OFF).
+    re.compile(r"Lista (?:MX)?\$?([\d,]+(?:\.\d+)?)\s*(?:MXN)?\s*\(−(\d+)%\)",
+               re.IGNORECASE),
+]
 FLASH_MIN_PCT = 40
 FLASH_WINDOW_DAYS = 3
 
@@ -620,7 +636,10 @@ def list_discount(product: dict) -> tuple[float, int] | None:
     lista, no copiado de la nota: si el % de la nota difiere más de 2
     puntos del calculado, la nota es inconsistente y no se usa (nunca
     publicar un descuento dudoso). None sin lista parseable o sin
-    precio verificado.
+    precio verificado. Las notas usan varias redacciones ("Lista $X
+    (N% OFF)", "Precio de lista $X MXN, N% OFF", "(lista MX$X, N%
+    OFF)", "Lista $X (−N%)"); todas declaran el % y pasan la misma
+    validación.
     """
     price = product["price"]
     if price["status"] != "verified":
@@ -628,7 +647,11 @@ def list_discount(product: dict) -> tuple[float, int] | None:
     amount = current_amount(product)
     if amount is None:
         return None
-    m = LIST_DISCOUNT_RE.search(price.get("note") or "")
+    m = None
+    for pattern in LIST_DISCOUNT_RES:
+        m = pattern.search(price.get("note") or "")
+        if m:
+            break
     if not m:
         return None
     lista = float(m.group(1).replace(",", ""))

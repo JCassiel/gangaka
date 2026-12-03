@@ -1437,6 +1437,28 @@ def test_list_discount():
     assert B.list_discount(prod(969.04, "Lista $2,299 (57% OFF).")) == (2299.0, 58)
     # 50% calculado vs 90% en la nota: inconsistente, fuera.
     assert B.list_discount(prod(500, "Lista $1,000 (90% OFF).")) is None
+    # Canónico con texto extra dentro del paréntesis.
+    assert B.list_discount(
+        prod(550, "Lista $1,000 (45% OFF, Cyber Monday).")) == (1000.0, 45)
+    # Formato ML: "Precio de lista $6,999 MXN, 47% OFF" (GT 5 real).
+    assert B.list_discount(
+        prod(3699, "Precio de lista $6,999 MXN, 47% OFF. Precio efectivo.")) == (6999.0, 47)
+    # Mismo formato, % inconsistente con el calculado: fuera.
+    assert B.list_discount(
+        prod(3699, "Precio de lista $6,999 MXN, 30% OFF.")) is None
+    # Formato AE: "ficha MX$1,263.75 (lista MX$3,413.59, 63% OFF)".
+    assert B.list_discount(
+        prod(1263.75, "Cyber Monday: ficha MX$1,263.75 (lista MX$3,413.59, 63% OFF).")) == (3413.59, 63)
+    # Formato AE con texto extra tras OFF dentro del paréntesis.
+    assert B.list_discount(
+        prod(526.90, "ficha MX$526.90 (lista MX$619.88, 15% OFF; precio sin impuestos).")) == (619.88, 15)
+    # Formato con guion menos: "Lista $1,319 (−47%)".
+    assert B.list_discount(prod(699, "Lista $1,319 (−47%).")) == (1319.0, 47)
+    # "Lista MX$..." y "Lista $441 MXN (...)": MX/MXN opcionales.
+    assert B.list_discount(
+        prod(799, "Lista MX$1,075.54 (26% OFF, Cyber Monday).")) == (1075.54, 26)
+    assert B.list_discount(
+        prod(279, "Lista $441 MXN (36% OFF). Color Negro.")) == (441.0, 37)
     assert B.list_discount(prod(100, "Envío gratis.")) is None
     assert B.list_discount(prod(100, "Lista $999 (58% OFF).",
                                 status="pending")) is None
