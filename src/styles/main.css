@@ -721,6 +721,61 @@ h3 {
   display: none;
 }
 
+/* Foto de la tarjeta: la misma foto real de la ficha (1200x900, 4:3),
+ * en contain sobre la superficie para no recortar el producto. */
+.product-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--superficie-2);
+  border-radius: var(--radius-sm);
+}
+
+/* % OFF + precio de lista tachado en la tarjeta. */
+.card-discount {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.card-list-price {
+  color: var(--tinta-2);
+  text-decoration: line-through;
+}
+
+.card-off {
+  color: var(--acento);
+  font-weight: 700;
+}
+
+/* Pie de tarjeta: píldora de tienda + frescura + acción (el layout
+ * flex lo pone la regla .product-card-foot existente más abajo). */
+.card-store {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--linea);
+  color: var(--tinta-2);
+}
+
+.card-freshness {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--tinta-2);
+}
+
+.product-card-foot .product-card-action {
+  margin-left: auto;
+}
+
 .product-card:nth-child(2) { animation-delay: 0.04s; }
 .product-card:nth-child(3) { animation-delay: 0.08s; }
 .product-card:nth-child(4) { animation-delay: 0.12s; }

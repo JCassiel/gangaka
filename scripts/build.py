@@ -718,12 +718,13 @@ def flash_deals(publishable: list) -> list:
     return deals
 
 
-def flash_teaser_html(deals: list, rates: dict, history: list) -> str:
+def flash_teaser_html(deals: list, rates: dict, history: list,
+                      stores_by_id: dict | None = None) -> str:
     """Teaser de ofertas relámpago para la home (P1-17): vacío si no hay
     ofertas vigentes — la home nunca promete lo que no hay."""
     if not deals:
         return ""
-    cards = "".join(product_card(p, rates, history)
+    cards = "".join(product_card(p, rates, history, stores_by_id)
                     for p, _, _ in deals[:4])
     return (
         '<section class="section-block container" aria-labelledby="titulo-relampago">'
@@ -2026,7 +2027,53 @@ def value_chip_html(product: dict, history: list) -> str:
             f'Valor {score["total"]}</span>')
 
 
-def product_card(product: dict, rates: dict, history: list) -> str:
+def verified_freshness(product: dict, today: str | None = None) -> str:
+    """Frescura visible: "Verificado hoy" / "Verificado hace N días".
+
+    Solo hay fechas (source_date), no horas: con fecha no se pueden
+    prometer horas. `today` existe para que los tests sean
+    deterministas; en el build se usa la fecha real."""
+    sd = product["price"].get("source_date")
+    if not is_valid_date(sd):
+        return ""
+    ref = date.fromisoformat(today) if today else date.today()
+    delta = (ref - date.fromisoformat(sd)).days
+    if delta <= 0:
+        return "Verificado hoy"
+    if delta == 1:
+        return "Verificado hace 1 día"
+    return f"Verificado hace {delta} días"
+
+
+def card_discount_html(product: dict) -> str:
+    """% OFF + precio de lista tachado (solo con descuento verificado)."""
+    disc = list_discount(product)
+    if disc is None:
+        return ""
+    lista, pct = disc
+    return (
+        '<p class="card-discount">'
+        f'<span class="card-list-price">{format_money(lista, product["price"]["currency"])}</span> '
+        f'<span class="card-off">{pct}% OFF</span></p>'
+    )
+
+
+def card_image_html(product: dict) -> str:
+    """Foto de la tarjeta: la misma foto real de la ficha
+    (/productos/<image>). Sin <img> si la foto está pendiente."""
+    image = product.get("image")
+    if not image:
+        return ""
+    return (
+        f'<img class="product-card-image" src="/productos/{html.escape(image, quote=True)}" '
+        f'alt="{html.escape(product["name"], quote=True)}" '
+        f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" '
+        'loading="lazy" decoding="async">'
+    )
+
+
+def product_card(product: dict, rates: dict, history: list,
+                 stores_by_id: dict | None = None) -> str:
     tpl = (PARTIALS_DIR / "product_card.html").read_text(encoding="utf-8")
     # Atributos de datos para búsqueda / ordenación / paginación (P0-7).
     cur = current_amount(product)
@@ -2049,6 +2096,15 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         "data_value": str(value_score(product, history)["total"]),
         "card_badge": price_badge(product, history),
         "card_value": value_chip_html(product, history),
+        "card_image": card_image_html(product),
+        "card_discount": card_discount_html(product),
+        "card_store": (
+            html.escape((stores_by_id or {}).get(
+                (product.get("stores") or [""])[0], {}).get(
+                "name", (product.get("stores") or [""])[0]))
+            if product.get("stores") else ""
+        ),
+        "card_freshness": verified_freshness(product),
         # Sin sparkline en la tarjeta con <5 obs o <7 días: un punto
         # (o dos) no es un historial y solo ocupa espacio. En la ficha
         # el sparkline de detalle se queda cuando hay datos.
@@ -2067,7 +2123,8 @@ def product_card(product: dict, rates: dict, history: list) -> str:
 
 
 def related_products_html(product: dict, publishable: list, rates: dict,
-                          history: list, limit: int = 4) -> str:
+                          history: list, limit: int = 4,
+                          stores_by_id: dict | None = None) -> str:
     """Productos relacionados en la ficha (P1-14): misma categoría, luego
     mismo nicho, luego el resto; siempre publicables y sin el propio
     producto. Reutiliza product_card (misma tarjeta que el catálogo)."""
@@ -2088,7 +2145,8 @@ def related_products_html(product: dict, publishable: list, rates: dict,
     add(by_name)
     if not out:
         return ""
-    cards = "".join(product_card(p, rates, history) for p in out)
+    cards = "".join(product_card(p, rates, history, stores_by_id)
+                    for p in out)
     return (
         '<section class="related-products" aria-label="Productos relacionados">'
         "<h2>También te puede interesar</h2>"
@@ -2342,7 +2400,7 @@ def build_site(out_dir: Path) -> dict:
     verified_sorted = featured_order(verified, history)
     featured = verified_sorted[0] if verified_sorted else None
     verified_cards = "".join(
-        product_card(p, rates, history) for p in verified_sorted
+        product_card(p, rates, history, stores_by_id) for p in verified_sorted
     )
     if not verified_cards:
         verified_cards = (
@@ -2361,7 +2419,8 @@ def build_site(out_dir: Path) -> dict:
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
         "radar_panel_html": radar_panel_html(featured, history, rates),
         "verified_cards": verified_cards,
-        "flash_html": flash_teaser_html(flash_deals(publishable), rates, history),
+        "flash_html": flash_teaser_html(flash_deals(publishable), rates, history,
+                                      stores_by_id),
         "recent_posts_html": recent_posts_html(posts),
     }
     pages["/"] = render_page(
@@ -2399,7 +2458,8 @@ def build_site(out_dir: Path) -> dict:
             "empty_state": empty_state,
             "category_links_html": category_links_html(niche_id, publishable),
             "product_cards": "".join(
-                product_card(p, rates, history) for p in niche_products
+                product_card(p, rates, history, stores_by_id)
+                for p in niche_products
             ),
         }
         pages[f"/{niche_id}/"] = render_page(
@@ -2436,7 +2496,8 @@ def build_site(out_dir: Path) -> dict:
             "category_count": len(cat_products),
             "empty_state": "",
             "product_cards": "".join(
-                product_card(p, rates, history) for p in cat_products
+                product_card(p, rates, history, stores_by_id)
+                for p in cat_products
             ),
         }
         pages[f"/categoria/{cat_id}/"] = render_page(
@@ -2470,7 +2531,8 @@ def build_site(out_dir: Path) -> dict:
             "country_links_html": country_links_html(country_id),
             "empty_state": "",
             "product_cards": "".join(
-                product_card(p, rates, history) for p in country_list
+                product_card(p, rates, history, stores_by_id)
+                for p in country_list
             ),
         }
         pages[f"/{country_id}/"] = render_page(
@@ -2528,7 +2590,7 @@ def build_site(out_dir: Path) -> dict:
         "flash_ref_date": ref_date,
         "empty_state": empty_state,
         "product_cards": "".join(
-            product_card(p, rates, history) for p, _, _ in deals
+            product_card(p, rates, history, stores_by_id) for p, _, _ in deals
         ),
     }
     pages["/errores-de-precio/"] = render_page(
@@ -2627,7 +2689,8 @@ def build_site(out_dir: Path) -> dict:
             "price_source": source,
             "price_source_date": source_date,
             "product_image_html": product_image_html(p),
-            "related_html": related_products_html(p, publishable, rates, history),
+            "related_html": related_products_html(
+                p, publishable, rates, history, stores_by_id=stores_by_id),
         }
         content = (
             render_template(product_tpl, ctx)

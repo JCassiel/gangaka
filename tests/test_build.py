@@ -1691,6 +1691,39 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert "data-filter-status" not in js
 
 
+def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):
+    """P0-5 (auditorías 2 dic 2026): la tarjeta lleva la foto real de la
+    ficha, % OFF + lista tachada, píldora de tienda y frescura."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    # Foto: la misma de la ficha, con lazy loading.
+    assert 'class="product-card-image" src="/productos/1more-open-ear-s21.jpg"' in home
+    assert 'loading="lazy"' in home
+    # % OFF + lista tachada (S21: lista $1,448.16, 55% OFF).
+    assert '<span class="card-list-price">$1,448.16 MXN</span>' in home
+    assert '<span class="card-off">55% OFF</span>' in home
+    # Píldora de tienda con el nombre público (sin "Portals").
+    assert '<span class="card-store">AliExpress</span>' in home
+    assert "AliExpress Portals" not in home
+    assert "Mercado Libre Afiliados" not in home
+    # Frescura: fecha de verificación visible en la tarjeta.
+    assert 'class="card-freshness">Verificado' in home
+    # Chip de valor sigue (el orden por defecto depende de él).
+    assert 'class="value-chip value-chip--excelente">Valor 88</span>' in home
+
+
+def test_verified_freshness():
+    """P0-5: frescura por fecha (solo hay fechas, no horas: nunca se
+    prometen horas)."""
+    prod = {"price": {"source_date": "2026-12-02"}}
+    assert B.verified_freshness(prod, today="2026-12-02") == "Verificado hoy"
+    assert B.verified_freshness(prod, today="2026-12-03") == "Verificado hace 1 día"
+    assert B.verified_freshness(prod, today="2026-12-05") == "Verificado hace 3 días"
+    assert B.verified_freshness({"price": {"source_date": None}}) == ""
+    assert B.verified_freshness({"price": {}}) == ""
+
+
 def test_cupones_datos_y_vigencia():
     """P0-8: 8 cupones/promos reales; los de Cyber Monday vencen el 3 dic
     y desaparecen al día siguiente; los sin vigencia publicada siguen.
