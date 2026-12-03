@@ -197,14 +197,14 @@ def format_money(amount: float, currency: str) -> str:
     return f"{num} {currency}"
 
 
-MESES_ES = ("ene", "feb", "mar", "abr", "may", "jun",
-            "jul", "ago", "sep", "oct", "nov", "dic")
+MESES_ES_CORTOS = ("ene", "feb", "mar", "abr", "may", "jun",
+                   "jul", "ago", "sep", "oct", "nov", "dic")
 
 
 def format_date_es(iso_date: str) -> str:
     """'2026-12-03' -> '3 dic 2026' (fecha corta en español)."""
     y, m, d = iso_date.split("-")
-    return f"{int(d)} {MESES_ES[int(m) - 1]} {y}"
+    return f"{int(d)} {MESES_ES_CORTOS[int(m) - 1]} {y}"
 
 
 def to_usd(amount: float, currency: str, rates: dict) -> float | None:
