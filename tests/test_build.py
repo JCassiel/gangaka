@@ -139,16 +139,43 @@ def test_featured_order_y_veredicto():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
-    # Todos en ratio 1.0: desempata la fecha de verificación más reciente,
-    # luego el nombre. Desde la ronda 28 (2 dic) el primero es el 1MORE
-    # Open Ear S21 (verificado 2 dic; "1MORE Open" ordena antes que
-    # "1MORE SonoFlow").
-    assert ordered[0]["id"] == "1more-open-ear-s21"
+    # G05 etapa 1 (3 dic 2026): el orden es Valor desc y, en empate,
+    # % real de descuento desc — el primero es el Magcubic HY300 Pro
+    # (Valor 88, 70.26% OFF), no el más barato ni el más reciente.
+    assert ordered[0]["id"] == "magcubic-hy300-pro"
     verdict, tone = B.featured_verdict(ordered[0], history)
     # 1 sola observación: "Nuevo en el Radar", nunca "mínimo histórico"
     # ni "mínimo de 1 día" (escalera por antigüedad, auditorías 2 dic 2026).
     assert verdict == "Nuevo en el Radar: primera verificación"
     assert tone == "good"
+
+
+def test_chip_valor_confianza_separada():
+    """G05 etapa 1: la confianza va separada del score — con historial
+    corto (<7 obs) el chip lleva la marca "historial corto"; con
+    historial maduro (≥7 obs) no."""
+    corto = B.value_chip_html(_value_product(1000),
+                              _value_history(1000, count=1))
+    assert "Valor " in corto
+    assert "historial corto" in corto
+    maduro = B.value_chip_html(_value_product(1000),
+                               _value_history(1000, count=10))
+    assert "Valor " in maduro
+    assert "historial corto" not in maduro
+
+
+def test_orden_home_valor_y_descuento(tmp_path):
+    """G05 etapa 1: la home (orden del build) empieza por el mayor Valor
+    y, en empate, por el mayor % real — el JS ordena igual (mismo
+    comparador en main.js)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    grid = home.split('data-product-grid', 1)[1]
+    first = re.search(r'/producto/([a-z0-9-]+)/', grid).group(1)
+    assert first == "magcubic-hy300-pro"
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "disc(b) - disc(a)" in js
 def _value_product(amount, note="", status="verified"):
     return {"id": "x", "price": {"status": status, "currency": "MXN",
                                  "amount": amount, "note": note,

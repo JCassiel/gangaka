@@ -1016,18 +1016,21 @@ def _date_num(value: str | None) -> int:
 
 
 def featured_order(verified: list, history: list) -> list:
-    """Verificados ordenados por mejor oferta: ratio precio/mínimo ascendente.
-
-    Sin historial van al final. Desempate: fecha de verificación más
-    reciente, luego nombre.
-    """
+    """Verificados ordenados por valor (G05 etapa 1, auditoría ChatGPT
+    3 dic 2026): mismo orden que el sort "value" del JS — Valor desc,
+    luego % real de descuento desc (un 70% no vale lo mismo que un 40%
+    aunque el Valor empate), luego ratio precio/mínimo asc, luego precio
+    asc y nombre. Sin historial van al final de su banda de valor."""
     def key(p):
         cur = current_amount(p)
         stats = price_history_stats(p["id"], history, p["price"]["currency"])
-        if stats["min"] and cur is not None:
-            return (0, cur / stats["min"],
-                    -_date_num(p["price"].get("source_date")), p["name"])
-        return (1, 0.0, -_date_num(p["price"].get("source_date")), p["name"])
+        value = value_score(p, history)["total"]
+        raw = list_discount_raw(p)
+        raw_pct = raw[1] if raw else -1
+        ratio = (cur / stats["min"]
+                 if stats["min"] and cur is not None else float("inf"))
+        price = cur if cur is not None else float("inf")
+        return (-value, -raw_pct, ratio, price, p["name"])
 
     return sorted(verified, key=key)
 
@@ -2281,12 +2284,24 @@ def value_chip_html(product: dict, history: list) -> str:
     chip, los 34 productos empatados a 88 se veían en orden alfabético
     dentro del empate y el orden parecía no funcionar. Vacío si el
     precio está pendiente.
-    """
+
+    G05 etapa 1: la confianza va SEPARADA del score — con historial
+    corto (<7 observaciones) el chip lleva la marca "historial corto":
+    el 88 de un producto con 1 observación no pesa lo mismo que el 88
+    de uno con 30. La fórmula del medidor no cambia (Cassiel)."""
     if product["price"]["status"] != "verified":
         return ""
     score = value_score(product, history)
-    return (f'<span class="value-chip value-chip--{score["tone"]}">'
+    stats = price_history_stats(product["id"], history,
+                                product["price"]["currency"])
+    chip = (f'<span class="value-chip value-chip--{score["tone"]}">'
             f'Valor {score["total"]}</span>')
+    if stats["count"] < MIN_OBSERVATIONS_HISTORICO:
+        chip += ('<span class="value-confidence" title="El puntaje sale de '
+                 f'{stats["count"]} '
+                 f'{_observacion_word(stats["count"])}: el mínimo aún no '
+                 'está confirmado.">historial corto</span>')
+    return chip
 
 
 def verified_freshness(product: dict, today: str | None = None) -> str:

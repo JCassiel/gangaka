@@ -951,6 +951,16 @@ h3 {
   color: var(--alerta);
 }
 
+/* G05 etapa 1: confianza separada del score — marca discreta junto al
+ * chip cuando el historial es corto (<7 observaciones). */
+.value-confidence {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
 .product-card-name {
   font-size: 1.08rem;
   line-height: 1.25;

@@ -235,16 +235,20 @@
         const v = parseFloat(card.getAttribute("data-value") || "");
         return Number.isNaN(v) ? -1 : v;
       };
+      const disc = card => {
+        const v = parseFloat(card.getAttribute("data-discount") || "");
+        return Number.isNaN(v) ? -1 : v;
+      };
       const dateVal = card => card.getAttribute("data-date") || "";
       const unit = card => {
         const v = parseFloat(card.getAttribute("data-unit") || "");
         return Number.isNaN(v) ? Infinity : v;
       };
       const sorted = list.slice();
-      // "value": de mayor a menor; en empate, más cerca de su mínimo
-      // primero y luego el más barato (sin el desempate, 34 productos
-      // a 88 se veían en orden alfabético y el orden parecía no obrar).
-      if (sort === "value") sorted.sort((a, b) => value(b) - value(a) || ratio(a) - ratio(b) || num(a) - num(b));
+      // "value": de mayor a menor; en empate, mayor % real de descuento
+      // primero (G04/G05: un 70% no vale lo mismo que un 40% aunque el
+      // Valor empate), luego más cerca de su mínimo y luego el más barato.
+      if (sort === "value") sorted.sort((a, b) => value(b) - value(a) || disc(b) - disc(a) || ratio(a) - ratio(b) || num(a) - num(b));
       else if (sort === "price-asc") sorted.sort((a, b) => num(a) - num(b));
       else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
       else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));
