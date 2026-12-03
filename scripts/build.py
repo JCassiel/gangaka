@@ -74,7 +74,7 @@ NICHES = {
     },
 }
 CATEGORY_LABELS = {
-    "handhelds": "Handhelds y consolas",
+    "handhelds": "Handhelds",
     "juegos": "Juegos",
     "juegos-digitales": "Juegos digitales",
     "audio": "Audio",
