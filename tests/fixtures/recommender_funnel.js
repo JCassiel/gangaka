@@ -1,0 +1,124 @@
+// Harness node para el embudo del recomendador (3 dic 2026).
+// Carga el main.js real del build con un DOM mínimo y ejercita la
+// lógica pura del embudo (window.__gangakaRecommender) con datos de
+// prueba. Uso: node recommender_funnel.js <ruta-a-main.js>
+// Sale 0 si todo pasa, 1 con el detalle si algo falla.
+"use strict";
+const fs = require("fs");
+
+const mainJs = process.argv[2];
+if (!mainJs) { console.error("falta la ruta a main.js"); process.exit(2); }
+
+// DOM mínimo: todos los init hacen no-op (sin elementos en la página).
+global.window = { addEventListener: () => {} };
+global.document = {
+  readyState: "complete",
+  addEventListener: () => {},
+  querySelectorAll: () => [],
+  querySelector: () => null,
+  getElementById: () => null,
+  createElement: () => ({
+    style: {}, setAttribute() {}, appendChild() {}, addEventListener() {},
+  }),
+  body: { appendChild() {}, removeChild() {} },
+  documentElement: { lang: "es" },
+};
+// (navigator no se toca: en Node 24 es solo-lectura y main.js solo lo
+// usa en rutas que no se ejecutan sin elementos en la página.)
+global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+const src = fs.readFileSync(mainJs, "utf-8");
+eval(src); // eslint-disable-line no-eval
+
+const R = global.window.__gangakaRecommender;
+if (!R) { console.error("main.js no expone __gangakaRecommender"); process.exit(2); }
+
+const failures = [];
+function check(name, cond, detail) {
+  if (cond) { console.log("ok - " + name); }
+  else { failures.push(name + (detail ? " (" + detail + ")" : "")); console.log("FAIL - " + name); }
+}
+function eq(a, b) { return a === b; }
+
+const H = (id, price, rating, reviews, value) => ({
+  id, name: id, url: "/producto/" + id + "/", price, currency: "MXN",
+  rating, reviews, ratio: 1.1, value, image: id + ".jpg",
+});
+const data = {
+  handhelds: [
+    H("barato", 900, 4.2, 50, 70),
+    H("valor", 1400, 4.5, 200, 88),
+    H("premium", 2900, 4.9, 1500, 82),
+    H("caro", 7500, null, null, 60),
+  ],
+  suplementos: [
+    { ...H("crea-barata", 520, 4.1, 80, 75), type: "creatina", per100g: 140 },
+    { ...H("crea-premium", 950, 4.8, 400, 80), type: "creatina", per100g: 210 },
+    { ...H("crea-cara", 2600, 4.9, 900, 85), type: "creatina", per100g: 300 },
+    { ...H("whey", 900, 4.8, 121, 84), type: "proteína", per100g: 81.26 },
+  ],
+};
+
+// 1) Mejor precio: el más barato en banda.
+let r = R.recommendFromData(data, "handhelds", { budget: "1500", priority: "price" });
+check("precio: el más barato en banda", eq(r.top[0].id, "barato"), r.top.map(c => c.id).join(","));
+check("precio: sin fallback en banda", r.fallback === false);
+check("precio: hasta 3 con alternativas", r.top.length === 2 && eq(r.top[1].id, "valor"));
+
+// 2) Mejor valor: el mayor Valor en banda.
+r = R.recommendFromData(data, "handhelds", { budget: "1500", priority: "value" });
+check("valor: el mayor Valor en banda", eq(r.top[0].id, "valor"), r.top.map(c => c.id).join(","));
+
+// 3) Premium en banda: la mejor calidad (rating), no el más caro.
+r = R.recommendFromData(data, "handhelds", { budget: "1500", priority: "premium" });
+check("premium en banda: mejor rating", eq(r.top[0].id, "valor"), r.top.map(c => c.id).join(","));
+
+// 4) Premium en banda alta: rating 4.9 gana; sin rating va al final.
+r = R.recommendFromData(data, "handhelds", { budget: "8000", priority: "premium" });
+check("premium banda alta: mejor rating", eq(r.top[0].id, "premium"), r.top.map(c => c.id).join(","));
+check("premium banda alta: sin rating al final", r.top[r.top.length - 1].id === "caro");
+
+// 5) Premium sin nada en banda: dentro de 2x del tope, mejor calidad;
+//    el motivo avisa que supera el presupuesto.
+r = R.recommendFromData(data, "suplementos", { type: "creatina", budget: "500", priority: "premium" });
+check("premium fuera de banda: mejor calidad dentro de 2x", eq(r.top[0].id, "crea-premium"), r.top.map(c => c.id).join(","));
+check("premium fuera de banda: fallback", r.fallback === true);
+check("premium fuera de banda: no salta a 2.6x", !r.top.some(c => c.id === "crea-cara"));
+const motivo5 = R.reasonFor(r.top[0], "premium", r.bandTop);
+check("premium fuera de banda: motivo avisa el sobreprecio", motivo5.includes("Supera tu presupuesto") && motivo5.includes("950"), motivo5);
+
+// 6) Premium sin nada dentro de 2x: el más barato por encima, avisando.
+const soloCara = { suplementos: [data.suplementos[2]], handhelds: [] };
+r = R.recommendFromData(soloCara, "suplementos", { type: "creatina", budget: "500", priority: "premium" });
+check("premium sin 2x: el más cercano", eq(r.top[0].id, "crea-cara") && r.top.length === 1);
+check("premium sin 2x: motivo avisa", R.reasonFor(r.top[0], "premium", r.bandTop).includes("Supera tu presupuesto"));
+
+// 7) Premium sin rating en ningún candidato: manda el Valor y lo dice.
+const sinRating = { handhelds: [H("a", 1000, null, null, 60), H("b", 1200, null, null, 75)], suplementos: [] };
+r = R.recommendFromData(sinRating, "handhelds", { budget: "any", priority: "premium" });
+check("premium sin rating: manda el Valor", eq(r.top[0].id, "b"));
+check("premium sin rating: motivo lo dice", R.reasonFor(r.top[0], "premium", r.bandTop).includes("Sin rating verificado"));
+
+// 8) Valor sin nada en banda: el más cercano por encima, avisando.
+const soloCaros = { handhelds: [data.handhelds[2], data.handhelds[3]], suplementos: [] };
+r = R.recommendFromData(soloCaros, "handhelds", { budget: "1500", priority: "value" });
+check("valor fuera de banda: el más cercano", eq(r.top[0].id, "premium") && r.fallback === true);
+check("valor fuera de banda: motivo avisa", R.reasonFor(r.top[0], "value", r.bandTop).includes("Supera tu presupuesto"));
+
+// 9) Motivo de precio en suplementos incluye el precio por 100 g.
+const motivo9 = R.reasonFor(data.suplementos[3], "price", 1000);
+check("precio suplemento: motivo con precio por 100 g", motivo9.includes("por cada 100 g") && motivo9.includes("81.26"), motivo9);
+
+// 10) El filtro por tipo de suplemento se respeta.
+r = R.recommendFromData(data, "suplementos", { type: "proteína", budget: "any", priority: "price" });
+check("suplementos: filtro por tipo", r.top.length === 1 && eq(r.top[0].id, "whey"));
+
+// 11) Motivo de valor con cifras reales.
+const motivo11 = R.reasonFor(data.handhelds[1], "value", 1500);
+check("valor: motivo con Valor y precio", motivo11.includes("Valor 88") && motivo11.includes("1,400"), motivo11);
+
+if (failures.length) {
+  console.error("\n" + failures.length + " fallo(s):\n- " + failures.join("\n- "));
+  process.exit(1);
+}
+console.log("\nEmbudo OK: " + 11 + " grupos de aserciones en verde.");

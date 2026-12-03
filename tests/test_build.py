@@ -2174,3 +2174,53 @@ def test_tarjeta_resultado_recomendador_sin_espacio_vacio(tmp_path):
     img_rule = css.split(".quiz-result-image {", 1)[1].split("}", 1)[0]
     assert "height: auto" in img_rule
     assert "aspect-ratio: 4 / 3" in img_rule
+
+
+# --- Embudo del recomendador (3 dic 2026) ---
+
+
+def test_recomendador_embudo_opciones(tmp_path):
+    """Embudo de 3 opciones (auditorías ChatGPT/Gemini): ambos quizzes
+    ofrecen Mejor precio / Mejor valor / Premium; las prioridades viejas
+    (mínimo, reseñas, por 100 g) ya no existen como opción."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "recomendador" / "index.html").read_text(encoding="utf-8")
+    for name in ("h-priority", "s-priority"):
+        assert f'name="{name}" value="price"' in page
+        assert f'name="{name}" value="value"' in page
+        assert f'name="{name}" value="premium"' in page
+    assert "Mejor precio" in page
+    assert "Mejor valor" in page
+    assert "Premium" in page
+    assert 'value="discount"' not in page
+    assert 'value="reviews"' not in page
+    assert 'value="per100g"' not in page
+    # El motivo avisa cuando la recomendación supera el presupuesto.
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "Supera tu presupuesto" in js
+    assert "Sin rating verificado" in js
+    assert "Tu prioridad:" in js
+    assert "__gangakaRecommender" in js
+
+
+def test_recomendador_embudo_nodo(tmp_path):
+    """El embudo real (main.js del build) con datos de prueba: las 3
+    prioridades devuelven el producto correcto, el Premium no salta a
+    más del doble del presupuesto sin avisar y el motivo es honesto."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "recommender_funnel.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Embudo OK" in run.stdout
