@@ -2124,6 +2124,40 @@ h3 {
   color: var(--acento-tinta);
 }
 
+/* Sello "Cupón verificado en checkout" (G-SELL, 3 dic 2026): insignia
+   con el acento del tema (lima en tech, naranja en fitness); el texto
+   del detalle usa tinta secundaria. Solo aparece en cupones con
+   verified_in == 'checkout' (la puerta de evidencia está en
+   validate_coupons). */
+.coupon-seal {
+  margin: var(--sp-2) 0;
+  font-size: 0.88rem;
+  color: var(--tinta-2);
+}
+
+.coupon-seal--card {
+  margin: var(--sp-2) 0 0;
+}
+
+.coupon-seal__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.coupon-seal__code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
 .coupon-discount {
   font-family: var(--font-mono);
   font-size: 1.05rem;
