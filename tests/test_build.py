@@ -284,7 +284,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Reservas ronda 6 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["aiwa-aws10bt"]["price"]["amount"] == 856.35
     assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 561.9
-    assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 218.9
+    assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 288.9
     # Ronda 7 ML (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["huawei-watch-fit-4"]["price"]["amount"] == 1997.95
     assert by_id["samsung-galaxy-buds-fe"]["price"]["amount"] == 1879
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 189
+    assert len(history) == 190
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

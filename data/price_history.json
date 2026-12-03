@@ -1510,5 +1510,13 @@
     "product_id": "jbl-flip-7",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 288.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "kz-zsn-pro-x",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

@@ -35,7 +35,7 @@ Sobre la pista: la pista de ~MX$240–277 quedó muy por debajo del precio vivo 
 
 - Para quien necesita micrófono para llamadas: esta variante verificada es BLACK NO MIC, sin micrófono. Busca otra variante del SG II si el micrófono es obligatorio.
 - Para quien quiere audífonos inalámbricos: estos son con cable de 3.5 mm. El SoundPEATS Clip1 tiene ficha de MX$897.94 (checkout verificado MX$641.53).
-- Para quien busca lo más barato de la familia: el KZ ZSN Pro X tiene ficha de MX$218.90 (checkout verificado MX$265.67).
+- Para quien busca lo más barato de la familia: el KZ ZSN Pro X tiene ficha de MX$288.90 (checkout verificado MX$359.06).
 - Para quien no quiere pagar Tax: en este checkout el Tax (MX$121.96) dejó el total en MX$485.79, por encima de la ficha de MX$452.90. Sin el código MXBF15 el total sería MX$565.79.
 
 ## Qué mirar antes de comprar

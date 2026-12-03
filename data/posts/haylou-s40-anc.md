@@ -17,7 +17,7 @@ Trabajar con ruido alrededor, viajar en transporte o estudiar con la tele de fon
 
 ## El precio, verificado
 
-En AliExpress, Haylou Official Store marca los HAYLOU S40 ANC a MX$782.84 (precio de lista MX$1,769.77, 55% OFF), con envío gratis y entrega entre el 10 y el 19 de diciembre. El precio final es aproximado: entre MX$644.84 y MX$782.84. El mínimo es el total verificado en checkout el 2 de diciembre de 2026 con cupones (−MX$118) y Perks (−MX$20); con monedas de AliExpress puede bajar a MX$605.67. En AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
+En AliExpress, Haylou Official Store marca los HAYLOU S40 ANC a MX$782.84 (precio de lista MX$1,769.77, 55% OFF), con envío gratis y entrega entre el 10 y el 19 de diciembre. El precio final es aproximado: entre MX$605.67 y MX$782.84. El mínimo es el total verificado en checkout el 2 de diciembre de 2026 con cupones (−MX$118), Perks (−MX$20) y monedas de AliExpress. En AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
 
 Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, así que no los tomes como descuento. El Cyber Monday termina el 3 de diciembre a las 19:59 CT, así que el descuento de la ficha es por tiempo limitado.
 
@@ -30,14 +30,14 @@ Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, a
 
 ## Para quién no
 
-- Para quien quiere un precio cerrado y exacto: en AliExpress el total final depende de tu cuenta y de los cupones que te aparezcan, así que el rango MX$644.84–782.84 es aproximado.
+- Para quien quiere un precio cerrado y exacto: en AliExpress el total final depende de tu cuenta y de los cupones que te aparezcan, así que el rango MX$605.67–782.84 es aproximado.
 - Para quien hace ejercicio intenso con audífonos: unos over-ear grandes no son el formato ideal para entrenar; unos open-ear o in-ear deportivos encajan mejor.
 - Para quien decide solo por el número de reseñas: la ficha muestra 233 reseñas con 4.8/5, menos que otros modelos de la marca; la calificación es buena, pero el volumen de opiniones es menor.
 
 ## Qué mirar antes de comprar
 
 - Vendedor: Haylou Official Store, tienda oficial de la marca, 96.9% de opiniones positivas, 410.6K seguidores, 4.8/5 con 233 reseñas, más de 1,000 vendidos.
-- Precio: ficha MX$782.84 frente a lista de MX$1,769.77 (55% OFF); final aproximado entre MX$644.84 y MX$782.84 según tu cuenta y cupones. El mínimo se verificó en checkout con cupones y Perks; con monedas puede bajar a MX$605.67.
+- Precio: ficha MX$782.84 frente a lista de MX$1,769.77 (55% OFF); final aproximado entre MX$605.67 y MX$782.84 según tu cuenta y cupones. El mínimo se verificó en checkout con cupones, Perks y monedas.
 - Códigos que no funcionan: PORKY4 y KEIKO4 se probaron en checkout y no aplican.
 - Batería: 90 horas con el ANC apagado, según la ficha.
 - Envío: gratis, entrega entre el 10 y el 19 de diciembre.
@@ -47,7 +47,7 @@ Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, a
 
 ### ¿Cuánto cuestan los HAYLOU S40 ANC?
 
-La ficha marca MX$782.84 (lista MX$1,769.77, 55% OFF). El precio final es aproximado, entre MX$644.84 y MX$782.84, porque en AliExpress el total varía según tu cuenta y cupones; el mínimo se verificó en checkout con cupones y Perks. Con monedas puede bajar a MX$605.67.
+La ficha marca MX$782.84 (lista MX$1,769.77, 55% OFF). El precio final es aproximado, entre MX$605.67 y MX$782.84, porque en AliExpress el total varía según tu cuenta y cupones; el mínimo se verificó en checkout con cupones, Perks y monedas.
 
 ### ¿Quién los vende?
 

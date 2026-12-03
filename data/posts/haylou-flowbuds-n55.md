@@ -17,7 +17,7 @@ Unos in-ear baratos que cancelan ruido de verdad son difíciles de encontrar: la
 
 ## El precio, verificado
 
-En AliExpress, Haylou Official Store marca los HAYLOU Flowbuds N55 a MX$480.91 (precio de lista MX$1,034.54, 53% OFF), con envío gratis y entrega entre el 10 y el 19 de diciembre. El precio final es aproximado: entre MX$380.91 y MX$480.91. El mínimo es el total verificado en checkout el 2 de diciembre de 2026 con el código MXBF15 (−MX$80) y Perks (−MX$20); con monedas de AliExpress puede bajar a MX$356.80. En AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
+En AliExpress, Haylou Official Store marca los HAYLOU Flowbuds N55 a MX$480.91 (precio de lista MX$1,034.54, 53% OFF), con envío gratis y entrega entre el 10 y el 19 de diciembre. El precio final es aproximado: entre MX$356.80 y MX$480.91. El mínimo es el total verificado en checkout el 2 de diciembre de 2026 con el código MXBF15 (−MX$80), Perks (−MX$20) y monedas de AliExpress. En AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
 
 Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, así que no los tomes como descuento. El Cyber Monday termina el 3 de diciembre a las 19:59 CT, así que el descuento de la ficha es por tiempo limitado.
 
@@ -30,14 +30,14 @@ Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, a
 
 ## Para quién no
 
-- Para quien quiere un precio cerrado y exacto: en AliExpress el total final depende de tu cuenta y de los cupones que te aparezcan, así que el rango MX$380.91–480.91 es aproximado.
+- Para quien quiere un precio cerrado y exacto: en AliExpress el total final depende de tu cuenta y de los cupones que te aparezcan, así que el rango MX$356.80–480.91 es aproximado.
 - Para quien prefiere over-ear para sesiones largas en casa: unos in-ear no aíslan igual que una diadema grande.
 - Para quien hace ejercicio intenso con sudor: unos in-ear con ANC no son el formato más cómodo para entrenar fuerte.
 
 ## Qué mirar antes de comprar
 
 - Vendedor: Haylou Official Store, tienda oficial de la marca, 96.9% de opiniones positivas, 410.6K seguidores, 4.7/5 con 1,323 reseñas, más de 5,000 vendidos.
-- Precio: ficha MX$480.91 frente a lista de MX$1,034.54 (53% OFF); final aproximado entre MX$380.91 y MX$480.91 según tu cuenta y cupones. El mínimo se verificó en checkout con MXBF15 y Perks; con monedas puede bajar a MX$356.80.
+- Precio: ficha MX$480.91 frente a lista de MX$1,034.54 (53% OFF); final aproximado entre MX$356.80 y MX$480.91 según tu cuenta y cupones. El mínimo se verificó en checkout con MXBF15, Perks y monedas.
 - Códigos que no funcionan: PORKY4 y KEIKO4 se probaron en checkout y no aplican.
 - Envío: gratis, entrega entre el 10 y el 19 de diciembre.
 - Fecha límite: el Cyber Monday termina el 3 de diciembre a las 19:59 CT.
@@ -46,7 +46,7 @@ Ojo con dos códigos: PORKY4 y KEIKO4 se probaron en el checkout y NO aplican, a
 
 ### ¿Cuánto cuestan los HAYLOU Flowbuds N55?
 
-La ficha marca MX$480.91 (lista MX$1,034.54, 53% OFF). El precio final es aproximado, entre MX$380.91 y MX$480.91, porque en AliExpress el total varía según tu cuenta y cupones; el mínimo se verificó en checkout con el código MXBF15 y Perks. Con monedas puede bajar a MX$356.80.
+La ficha marca MX$480.91 (lista MX$1,034.54, 53% OFF). El precio final es aproximado, entre MX$356.80 y MX$480.91, porque en AliExpress el total varía según tu cuenta y cupones; el mínimo se verificó en checkout con el código MXBF15, Perks y monedas.
 
 ### ¿Quién los vende?
 
