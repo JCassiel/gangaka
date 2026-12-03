@@ -2610,6 +2610,11 @@ def build_site(out_dir: Path) -> dict:
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(country_list, site)),
             hreflang=alternates,
+            # Solo México tiene precios locales verificados: los otros
+            # países muestran el catálogo de AliExpress en MXN sin
+            # verificación local (auditorías 2 dic 2026). No se borran
+            # las páginas, solo no se indexan.
+            noindex=(country_id != "mexico"),
         )
     paises_tpl = (TEMPLATES_DIR / "paises.html").read_text(encoding="utf-8")
     paises_items = "".join(

@@ -1675,6 +1675,14 @@ def test_paginas_por_pais(tmp_path):
     assert "creatina-hs-hero-sport-creapure" in mexico
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Ofertas para Colombia" in colombia
+    # Noindex en los 4 países sin precios locales verificados
+    # (auditorías 2 dic 2026); México sigue indexado. Las páginas
+    # existen y siguen en el sitemap: no se borran.
+    assert 'content="noindex, max-image-preview:large"' in colombia
+    for country in ("argentina", "chile", "peru"):
+        page = (out / country / "index.html").read_text(encoding="utf-8")
+        assert 'content="noindex, max-image-preview:large"' in page
+    assert 'content="noindex' not in mexico
     # El Switch 2 es solo de Mercado Libre México: no llega a Colombia.
     assert "nintendo-switch-2" not in colombia
     assert "gamesir-g7-se" in colombia
