@@ -267,7 +267,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["baseus-cargador-coche-160w"]["price"]["amount"] == 362.17
     # Ronda 5 (5 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-space-one"]["price"]["amount"] == 969.04
-    assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1573.72
+    assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1585.52
     assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 455.92
     assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 480.91
     assert by_id["haylou-s40-anc"]["price"]["amount"] == 782.84
@@ -361,7 +361,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["soundcore-space-one-pro"]["price"]["amount"] == 1999.01
     assert by_id["soundcore-p30i"]["price"]["amount"] == 519
     assert by_id["soundcore-p31i"]["price"]["amount"] == 599.01
-    assert by_id["birdman-creatina-450g"]["price"]["amount"] == 519
+    assert by_id["birdman-creatina-450g"]["price"]["amount"] == 441
     assert by_id["soundcore-q11i"]["price"]["amount"] == 426
     assert by_id["soundcore-c50i"]["price"]["amount"] == 649.01
     assert by_id["birdman-creatine-for-women"]["price"]["amount"] == 479
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 198
+    assert len(history) == 200
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1205,7 +1205,7 @@ def test_precio_por_gramo_suplementos(tmp_path):
         "creatina-hs-hero-sport-creapure": "≈ $105.76 MXN por cada 100 g",
         "on-whey-gold-standard-5lb": "≈ $81.26 MXN por cada 100 g",
         "cellucor-c4-original": "≈ $170 MXN por cada 100 g",
-        "birdman-creatina-450g": "≈ $115.33 MXN por cada 100 g",
+        "birdman-creatina-450g": "≈ $98 MXN por cada 100 g",
         "birdman-creatine-for-women": "≈ $137.64 MXN por cada 100 g",
         "optimum-nutrition-creatine-300g": "≈ $153 MXN por cada 100 g",
     }

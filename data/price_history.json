@@ -1582,5 +1582,21 @@
     "product_id": "mancuerna-ajustable-lincky-24kg",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1585.52,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-professional-plus-bn701laa",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 441,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "birdman-creatina-450g",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

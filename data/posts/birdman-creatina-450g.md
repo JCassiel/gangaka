@@ -6,7 +6,7 @@ type: product
 product_id: birdman-creatina-450g
 ---
 
-Entrenas seguido y quieres un suplemento básico que sí tenga respaldo, pero entre tantas marcas y precios no sabes cuál vale la pena. La creatina monohidratada de Birdman de 450 g está en Mercado Libre a MX$519, en la tienda oficial de Birdman, con 7% OFF y más de 750,000 vendidos en el catálogo.
+Entrenas seguido y quieres un suplemento básico que sí tenga respaldo, pero entre tantas marcas y precios no sabes cuál vale la pena. La creatina monohidratada de Birdman de 450 g está en Mercado Libre a MX$441, en la tienda oficial de Birdman, con 21% OFF y más de 750,000 vendidos en el catálogo.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,9 +17,9 @@ Entrenas seguido y quieres un suplemento básico que sí tenga respaldo, pero en
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$519 (precio de lista MX$559, 7% OFF), con envío gratis FULL Súper y más de 50 disponibles. La tienda es Birdman, Tienda oficial, con 4.9/5 y 83,253 opiniones, más de 750,000 vendidos en el catálogo.
+En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$441 (precio de lista MX$559, 21% OFF), con envío gratis FULL Súper y más de 50 disponibles. La tienda es Birdman, Tienda oficial, con 4.9/5 y 83,253 opiniones, más de 750,000 vendidos en el catálogo.
 
-Ojo con el precio: subió MX$78 desde los MX$441 que tenía antes, que era su mínimo histórico. Ahora está MX$78 sobre ese mínimo, así que el veredicto es esperar: si no tienes prisa, vale la pena vigilar si vuelve a bajar.
+Ojo con el precio: volvió a su mínimo histórico de MX$441 — había subido a MX$519 y hoy bajó MX$78. En mínimo histórico, el veredicto es comprar si ya la usas: es el mejor precio registrado.
 
 ## Para quién sí
 
@@ -30,8 +30,8 @@ Ojo con el precio: subió MX$78 desde los MX$441 que tenía antes, que era su m�
 
 ## Para quién no
 
-- Para quien esperaba el precio de MX$441: subió MX$78 y ahora está sobre su mínimo histórico.
-- Para quien busca la creatina más barata por porción a toda costa: a MX$519 sale a MX$5.77 por porción; la opción más barata del catálogo está a $405, pero de vendedores terceros.
+- Para quien esperaba un precio menor: MX$441 ya es su mínimo histórico registrado, no ha estado más barata.
+- Para quien busca la creatina más barata por porción a toda costa: a MX$441 sale a MX$4.90 por porción; la opción más barata del catálogo está a $405, pero de vendedores terceros.
 - Para quien no entrena con pesas o fuerza: la creatina es un suplemento para entreno, no un producto general.
 
 ## Qué mirar antes de comprar
@@ -39,7 +39,7 @@ Ojo con el precio: subió MX$78 desde los MX$441 que tenía antes, que era su m�
 - Vendedor: Birdman, Tienda oficial, 4.9/5 con 83,253 opiniones, más de 750,000 vendidos en el catálogo. Compra solo en la tienda oficial.
 - Producto: Birdman creatina monohidratada, 450 g, según la ficha de la tienda oficial.
 - Envío: gratis FULL Súper, según la ficha.
-- Precio: MX$519 frente a un precio de lista de MX$559 (7% OFF), verificado en vivo el 2 de diciembre; MX$78 sobre su mínimo histórico de MX$441.
+- Precio: MX$441 frente a un precio de lista de MX$559 (21% OFF), verificado en vivo el 2 de diciembre; en su mínimo histórico de MX$441.
 
 ## Preguntas frecuentes
 
@@ -49,7 +49,7 @@ Sí: la ficha es de Birdman, Tienda oficial, con 4.9/5 y 83,253 opiniones.
 
 ### ¿Cuánto cuesta y cuánto es el descuento?
 
-MX$519, con precio de lista de MX$559: 7% OFF, verificado en vivo el 2 de diciembre.
+MX$441, con precio de lista de MX$559: 21% OFF, verificado en vivo el 2 de diciembre.
 
 ### ¿El envío es gratis?
 

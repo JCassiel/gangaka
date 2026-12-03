@@ -18,7 +18,7 @@ La creatina es el suplemento con más evidencia detrás para fuerza y potencia, 
 
 ## El precio, verificado
 
-En Mercado Libre, en SMX Tienda oficial, la creatina marca $459, con envío gratis FULL y más de 10 disponibles. La cuenta por porción: $459 entre 60 porciones son $7.65 por porción. Es mejor que los $8.39 de la pista, pero ~33% más cara por porción que Birdman ($5.77 por porción). La opción más vendida del mismo producto está a $396 en Eugen World Tienda oficial, pero con envío de $129, así que el total queda en $525: más cara que los $459 con envío gratis de SMX.
+En Mercado Libre, en SMX Tienda oficial, la creatina marca $459, con envío gratis FULL y más de 10 disponibles. La cuenta por porción: $459 entre 60 porciones son $7.65 por porción. Es mejor que los $8.39 de la pista, pero ~56% más cara por porción que Birdman ($4.90 por porción). La opción más vendida del mismo producto está a $396 en Eugen World Tienda oficial, pero con envío de $129, así que el total queda en $525: más cara que los $459 con envío gratis de SMX.
 
 Verificado en vivo el 2 de diciembre de 2026.
 
@@ -30,7 +30,7 @@ Verificado en vivo el 2 de diciembre de 2026.
 
 ## Para quién no
 
-- Para quien busca la creatina más barata por porción: Birdman sale a $5.77 por porción frente a $7.65 de esta.
+- Para quien busca la creatina más barata por porción: Birdman sale a $4.90 por porción frente a $7.65 de esta.
 - Para quien quiere sabor: esta es sin sabor (unflavored).
 - Para quien se guía solo por el número de opiniones de la publicación: esta publicación tiene solo 3 opiniones; el respaldo está en la familia del producto (4.8★, 18,689 opiniones).
 
@@ -38,7 +38,7 @@ Verificado en vivo el 2 de diciembre de 2026.
 
 - Vendedor: SMX, Tienda oficial. Compra solo en tienda oficial.
 - Presentación: 300 g, 60 porciones de 5 g, sin sabor. No confundir con otras presentaciones de Optimum Nutrition.
-- Precio por porción: $7.65, frente a $5.77 de Birdman. Si lo que manda es el precio por porción, Birdman es más barata.
+- Precio por porción: $7.65, frente a $4.90 de Birdman. Si lo que manda es el precio por porción, Birdman es más barata.
 - Envío: gratis FULL en SMX; la opción de $396 tiene envío de $129, así que sale más cara en total.
 - Precio: $459, verificado en vivo el 2 de diciembre.
 
@@ -46,7 +46,7 @@ Verificado en vivo el 2 de diciembre de 2026.
 
 ### ¿Es la creatina más barata por porción?
 
-No: sale a $7.65 por porción, ~33% más cara que Birdman ($5.77 por porción). Lo que sí es: una marca top con envío gratis incluido.
+No: sale a $7.65 por porción, ~56% más cara que Birdman ($4.90 por porción). Lo que sí es: una marca top con envío gratis incluido.
 
 ### ¿Por qué la publicación tiene solo 3 opiniones?
 
