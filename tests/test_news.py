@@ -26,11 +26,11 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 370  # 369 + 1 noticia RG DDS (3 dic)
+    assert summary["pages"] == 371  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic)
     assert summary["posts"] == 167
     assert summary["drafts"] == 11
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")

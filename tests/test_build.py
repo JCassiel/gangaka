@@ -351,7 +351,7 @@ def test_value_meter_en_ficha_y_no_en_tarjetas(tmp_path):
     desglose, no en la home ni en la ficha sin precio."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     history = load("price_history.json")
     by_id = {p["id"]: p for p in load("products.json")}
     switch = by_id["nintendo-switch-2"]
@@ -1146,7 +1146,7 @@ def test_build_solo_publica_con_link(tmp_path):
     # + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 12 páginas por categoría
     # (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33
     # AE (Cubot GT 5 y C28, 3 dic).
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     assert summary["products"] == 170
     assert summary["verified"] == 170
     assert summary["pending"] == 0
@@ -1162,7 +1162,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert len(product_pages) == 170
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     assert "https://gangaka.com/" in sitemap
     assert "https://gangaka.com/fitness/" in sitemap
     assert "https://gangaka.com/blog/" in sitemap
@@ -1207,7 +1207,7 @@ def test_pagina_404_real(tmp_path):
     sitemap (fin del soft-404: la URL inexistente ya no devuelve la home)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     page = (out / "404.html").read_text(encoding="utf-8")
     assert "Esta página no existe" in page
     assert "Página no encontrada" in page
@@ -1218,7 +1218,7 @@ def test_pagina_404_real(tmp_path):
     assert "contacto@gangaka.com" in page
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
 
 
 def test_medicion_clics_salientes(tmp_path):
@@ -1695,9 +1695,9 @@ def test_paginas_institucionales(tmp_path):
     APIs oficiales (la verificación es manual en vivo)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     for slug in ("como-verificamos", "metodologia-radar", "aviso-legal"):
         assert f"https://gangaka.com/{slug}/" in sitemap
         page = (out / slug / "index.html").read_text(encoding="utf-8")
@@ -1756,12 +1756,12 @@ def test_paginas_por_categoria(tmp_path):
     ficha enlaza su categoría."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     publishable = [p for p in load("products.json") if B.is_publishable(p)]
     cats = sorted({p["category"] for p in publishable})
     assert len(cats) == 15
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     for cat in cats:
         page = (out / "categoria" / cat / "index.html").read_text(encoding="utf-8")
         assert f"https://gangaka.com/categoria/{cat}/" in sitemap
@@ -1890,7 +1890,7 @@ def test_pagina_recomendador(tmp_path):
     en el sitemap y en el menú; total de páginas 280."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     page = (out / "recomendador" / "index.html").read_text(encoding="utf-8")
     assert "¿Qué handheld te conviene?" in page
     assert "¿Qué suplemento te conviene?" in page
@@ -1911,7 +1911,7 @@ def test_pagina_recomendador(tmp_path):
     assert 'loading=\\"eager\\" fetchpriority=\\"high\\"' in js
     assert "ALTERNATIVAS" in js
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     assert "https://gangaka.com/recomendador/" in sitemap
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/recomendador/"' in home
@@ -2001,7 +2001,7 @@ def test_pagina_errores_de_precio(tmp_path):
     sigue valiendo como invariante (0 badges)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     page = (out / "errores-de-precio" / "index.html").read_text(encoding="utf-8")
     assert "Grandes descuentos y ofertas relámpago" in page
     assert "aiwa-awtwsgprob" in page
@@ -2027,7 +2027,7 @@ def test_pagina_errores_de_precio(tmp_path):
     assert "card-minimum" in q45[0]
     assert "Valor" in q45[0]
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     assert "https://gangaka.com/errores-de-precio/" in sitemap
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Grandes descuentos" in home
@@ -2039,7 +2039,7 @@ def test_seguimiento_local(tmp_path):
     sin promesa de avisos en ningún texto del sitio construido."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     assert "data-follow-button" in ficha
@@ -2053,7 +2053,7 @@ def test_seguimiento_local(tmp_path):
     assert page.count('class="section-link"') == 2
     assert "Ver ofertas de tecnología →</a> · <a" not in page
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     assert "https://gangaka.com/seguimientos/" in sitemap
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/seguimientos/"' in home
@@ -2073,7 +2073,7 @@ def test_formulario_boletin_oculto(tmp_path):
     que no tenerlo. Vuelve cuando exista un canal real."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "data-newsletter-form" not in home
     assert "todavía no está activo" not in home
@@ -2088,9 +2088,9 @@ def test_paginas_por_pais(tmp_path):
     los demás solo AliExpress; hreflang recíproco en home y países."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
     for country in ("mexico", "colombia", "argentina", "chile", "peru"):
         assert f"https://gangaka.com/{country}/" in sitemap
     assert "https://gangaka.com/paises/" in sitemap
@@ -2347,7 +2347,7 @@ def test_pagina_cupones(tmp_path):
     promos bancarias; en el sitemap y en el menú."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 370
+    assert summary["pages"] == 371
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
     assert "Cupones y promos bancarias" in page
     assert "MXBF18" in page
@@ -2370,7 +2370,7 @@ def test_pagina_cupones(tmp_path):
     assert 'href="/cupones/"' in (out / "index.html").read_text(encoding="utf-8")
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://gangaka.com/cupones/" in sitemap
-    assert sitemap.count("<url>") == 370
+    assert sitemap.count("<url>") == 371
 
 
 def test_cupon_verificado_en_checkout_exige_evidencia():
@@ -2451,6 +2451,82 @@ def test_sello_cupon_verificado_en_checkout(tmp_path):
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
     # 5 sellos: MXBF18, MXBF7, MXBF2, MXBF15 y PJ1B7FVZ044J.
     assert page.count('class="coupon-seal coupon-seal--card"') == 5
+
+
+def test_pagina_eventos(tmp_path):
+    """G-EVENT: /eventos/ con el calendario de diciembre y la tabla MSI
+    por banco; en el sitemap, en el menú y enlazada desde /cupones/.
+
+    Anclado al 3 dic 2026 como el resto de la suite: el Cyber Monday
+    termina ese día y al día siguiente desaparece de "en curso".
+    """
+    out = tmp_path / "site"
+    summary = B.build_site(out)
+    assert summary["pages"] == 371
+    page = (out / "eventos" / "index.html").read_text(encoding="utf-8")
+    assert "Eventos y meses sin intereses" in page
+    assert "Navidad de AliExpress" in page
+    assert "12/12" in page
+    assert "Calendario de Adviento" in page
+    assert "Brand Day" in page
+    assert "Termina hoy" in page  # Cyber Monday termina el 3 dic 2026
+    assert "Por confirmar" in page  # Payday, fechas regionales
+    assert "BBVA" in page
+    assert "Hasta 18 MSI" in page
+    assert "Hasta 24 MSI" in page
+    assert "Sin MSI" in page  # AliExpress no ofrece MSI
+    assert "Mercado Crédito" in page
+    assert "alidatos.com" in page
+    assert "solo las Premium" in page
+    # En el menú (hamburguesa), en el pie y desde /cupones/.
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/eventos/"' in home
+    cupones = (out / "cupones" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/eventos/"' in cupones
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://gangaka.com/eventos/" in sitemap
+    assert sitemap.count("<url>") == 371
+
+
+def test_evento_sin_fuente_rompe_el_build():
+    """G-EVENT: un evento sin fuente documentada rompe el build — sin
+    fuente no se publica, para no inventar fechas."""
+    msi_ok = [{"banco": "B", "tarjeta": "T", "plazo": "P",
+               "nota": "N", "fuente": "F"}]
+    base = {
+        "id": "x", "nombre": "X", "tienda": "aliexpress",
+        "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-13",
+        "descripcion": "X", "fuente": "Calendario (alidatos.com)",
+    }
+    B.validate_events({"events": [base], "msi": msi_ok})
+    sin_fuente = dict(base, fuente="  ")
+    with pytest.raises(ValueError, match="sin fuente documentada"):
+        B.validate_events({"events": [sin_fuente], "msi": msi_ok})
+    fin_antes = dict(base, fecha_fin="2026-12-01")
+    with pytest.raises(ValueError, match="anterior a fecha_inicio"):
+        B.validate_events({"events": [fin_antes], "msi": msi_ok})
+
+
+def test_evento_estado_segun_fechas():
+    """G-EVENT: el estado sale de las fechas (hoy = 3 dic 2026)."""
+    base = {
+        "id": "x", "nombre": "X", "tienda": "aliexpress",
+        "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-13",
+        "descripcion": "X", "fuente": "F",
+    }
+    assert B.event_status(dict(base, fecha_inicio="2026-11-30",
+                               fecha_fin="2026-12-03"),
+                          "2026-12-03") == "termina hoy"
+    assert B.event_status(base, "2026-12-03") == "próximo"
+    assert B.event_status(dict(base, fecha_inicio="2026-12-01",
+                               fecha_fin=None), "2026-12-03") == "en curso"
+    assert B.event_status(dict(base, por_confirmar=True),
+                          "2026-12-03") == "por confirmar"
+    assert B.event_status(dict(base, fecha_inicio="2026-11-30",
+                               fecha_fin="2026-12-02"),
+                          "2026-12-03") == "terminado"
+    assert B.event_dates_text(dict(base, fecha_inicio="2026-12-07",
+                                   fecha_fin="2026-12-13")) == "7–13 dic 2026"
 
 
 def test_comparador_multi_tienda(tmp_path):
