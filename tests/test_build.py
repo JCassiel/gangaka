@@ -1568,21 +1568,27 @@ def test_flash_deals():
 
 def test_pagina_errores_de_precio(tmp_path):
     """P1-17: /errores-de-precio/ con las ofertas vigentes (11 a 2 dic);
-    en el sitemap; teaser en la home y enlace en el pie; total 280."""
+    en el sitemap; teaser en la home y enlace en el pie; total 280.
+    Título visible "Grandes descuentos y ofertas relámpago" (la URL se
+    queda); el badge duplicado que señalaba la auditoría no existe
+    (1 badge por tarjeta, verificado 3 dic 2026)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     assert summary["pages"] == 357
     page = (out / "errores-de-precio" / "index.html").read_text(encoding="utf-8")
-    assert "Errores de precio" in page
+    assert "Grandes descuentos y ofertas relámpago" in page
     assert "aiwa-awtwsgprob" in page
     assert "anker-soundcore-select-4-go" in page
     # Un producto con poco descuento no entra en la página.
     assert "bose-soundlink-flex-ii" not in page
+    # Un badge por tarjeta, sin duplicar.
+    assert page.count('<span class="radar-badge') == page.count(
+        '<article class="product-card"')
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 357
     assert "https://gangaka.com/errores-de-precio/" in sitemap
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Errores de precio" in home
+    assert "Grandes descuentos" in home
     assert 'href="/errores-de-precio/"' in home
 
 

@@ -759,7 +759,7 @@ def flash_teaser_html(deals: list, rates: dict, history: list,
         '<section class="section-block container" aria-labelledby="titulo-relampago">'
         '<div class="section-head"><div>'
         '<p class="eyebrow">OFERTAS RELÁMPAGO</p>'
-        '<h2 id="titulo-relampago">Errores de precio</h2>'
+        '<h2 id="titulo-relampago">Grandes descuentos</h2>'
         '<p class="section-note">Descuentos de 40% o más contra el precio '
         'de lista, verificados en vivo.</p></div>'
         '<a class="section-link" href="/errores-de-precio/">Ver todas →</a>'
@@ -2624,7 +2624,7 @@ def build_site(out_dir: Path) -> dict:
     }
     pages["/errores-de-precio/"] = render_page(
         site, rates, render_template(errores_tpl, errores_ctx),
-        f"Errores de precio y ofertas relámpago — {site['site_name']}",
+        f"Grandes descuentos y ofertas relámpago — {site['site_name']}",
         "Descuentos de 40% o más contra el precio de lista, verificados "
         "en vivo y con su fecha de verificación. Si el precio ya subió, "
         "la oferta sale de la lista.",
