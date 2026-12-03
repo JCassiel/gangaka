@@ -2135,3 +2135,16 @@ def test_sparkline_detalle_y_radar_ocultos_sin_historial(tmp_path):
         encoding="utf-8")
     assert "sparkline--detail" not in post
     assert "En monitoreo desde" in post
+
+
+def test_tarjeta_frescura_una_sola_linea(tmp_path):
+    """Defecto visual 3 (3 dic 2026): 'Verificado hace 1 día' se partía
+    en dos líneas en el pie de la tarjeta. Con nowrap queda en una sola
+    línea y el pie envuelve si no cabe."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    rule = css.split(".card-freshness {", 1)[1].split("}", 1)[0]
+    assert "white-space: nowrap" in rule
+    foot = css.split(".product-card-foot {", 1)[1].split("}", 1)[0]
+    assert "flex-wrap: wrap" in foot

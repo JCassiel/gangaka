@@ -814,6 +814,9 @@ h3 {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--tinta-2);
+  /* Una sola línea ("Verificado hace 1 día" se partía en dos en la
+   * tarjeta); si no cabe, el pie envuelve antes que cortar el texto. */
+  white-space: nowrap;
 }
 
 .product-card-foot .product-card-action {
@@ -1209,6 +1212,7 @@ h3 {
   padding-top: var(--sp-3);
   border-top: 1px solid var(--linea);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
