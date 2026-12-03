@@ -456,9 +456,12 @@ def load_data() -> dict:
     validate_rates(rates)
     games = load_json(DATA_DIR / "games.json")
     validate_games(games)
+    events = load_json(DATA_DIR / "events.json")
+    validate_with_schema(events, SCHEMAS_DIR / "events.schema.json", "events.json")
+    validate_events(events)
     return {"site": site, "products": products, "stores": stores,
             "history": history, "rates": rates, "coupons": coupons,
-            "games": games}
+            "games": games, "events": events}
 
 
 # --- Precios e historial ---
@@ -1612,6 +1615,128 @@ def product_coupon_seal_html(product: dict, coupons: list) -> str:
     return "".join(seals)
 
 
+def validate_events(data: dict) -> None:
+    """Eventos y MSI (G-EVENT): cada evento tiene id único, fechas válidas
+    (fin >= inicio cuando hay fin) y fuente documentada — sin fuente no
+    se publica, para no inventar fechas. Cada fila MSI tiene fuente."""
+    if not isinstance(data, dict):
+        raise ValueError("events.json debe ser un objeto")
+    events = data.get("events")
+    if not isinstance(events, list):
+        raise ValueError("events.json: events debe ser una lista")
+    seen = set()
+    for e in events:
+        eid = e.get("id", "")
+        if not SLUG_RE.match(eid or ""):
+            raise ValueError(f"evento con id inválido: {eid!r}")
+        if eid in seen:
+            raise ValueError(f"id de evento duplicado: {eid}")
+        seen.add(eid)
+        if e.get("tienda") not in ("aliexpress", "mercadolibre-mx", "amazon-mx"):
+            raise ValueError(f"{eid}: tienda inexistente: {e.get('tienda')!r}")
+        if not is_valid_date(e.get("fecha_inicio")):
+            raise ValueError(f"{eid}: fecha_inicio inválida")
+        fin = e.get("fecha_fin")
+        if fin is not None:
+            if not is_valid_date(fin):
+                raise ValueError(f"{eid}: fecha_fin inválida")
+            if fin < e["fecha_inicio"]:
+                raise ValueError(f"{eid}: fecha_fin anterior a fecha_inicio")
+        if not (e.get("fuente") or "").strip():
+            raise ValueError(f"{eid}: evento sin fuente documentada")
+    msi = data.get("msi")
+    if not isinstance(msi, list) or not msi:
+        raise ValueError("events.json: msi debe ser una lista no vacía")
+    for m in msi:
+        for field in ("banco", "tarjeta", "plazo", "nota", "fuente"):
+            if not (m.get(field) or "").strip():
+                raise ValueError(f"MSI sin {field}: {m.get('banco')!r}")
+
+
+EVENT_STATUS_LABELS = {
+    "por confirmar": "Por confirmar",
+    "próximo": "Próximo",
+    "en curso": "En curso",
+    "termina hoy": "Termina hoy",
+    "terminado": "Terminado",
+}
+
+
+def event_status(event: dict, today: str | None = None) -> str:
+    """Estado de un evento según las fechas: por confirmar, próximo,
+    en curso, termina hoy o terminado."""
+    today = today or date.today().isoformat()
+    if event.get("por_confirmar"):
+        return "por confirmar"
+    inicio = event["fecha_inicio"]
+    fin = event.get("fecha_fin")
+    if fin is not None and fin < today:
+        return "terminado"
+    if fin == today:
+        return "termina hoy"
+    if inicio <= today and (fin is None or fin >= today):
+        return "en curso"
+    return "próximo"
+
+
+def event_dates_text(event: dict) -> str:
+    """'2026-12-07'–'2026-12-13' -> '7–13 dic 2026'; sin fin, abierto."""
+    y1, m1, d1 = event["fecha_inicio"].split("-")
+    fin = event.get("fecha_fin")
+    if fin is None:
+        return (f"Desde el {format_date_es(event['fecha_inicio'])} "
+                "(todo diciembre)")
+    y2, m2, d2 = fin.split("-")
+    if event["fecha_inicio"] == fin:
+        return format_date_es(fin)
+    if y1 == y2 and m1 == m2:
+        return f"{int(d1)}–{int(d2)} {MESES_ES_CORTOS[int(m1) - 1]} {y1}"
+    return f"{format_date_es(event['fecha_inicio'])} – {format_date_es(fin)}"
+
+
+def events_list_html(events: list, stores_by_id: dict,
+                     today: str | None = None) -> str:
+    """Calendario de eventos (G-EVENT): ordenados por fecha de inicio,
+    con estado, tienda, fechas y fuente. Sin evento no hay tarjeta."""
+    today = today or date.today().isoformat()
+    ordered = sorted(events, key=lambda e: e["fecha_inicio"])
+    items = []
+    for e in ordered:
+        store = stores_by_id.get(e["tienda"], {})
+        status = event_status(e, today)
+        items.append(
+            '<article class="coupon-card">'
+            f'<p class="eyebrow">{html.escape(store.get("name", e["tienda"]))} · '
+            f'{html.escape(EVENT_STATUS_LABELS[status])}</p>'
+            f"<h3>{html.escape(e['nombre'])}</h3>"
+            f'<p class="event-dates">{html.escape(event_dates_text(e))}</p>'
+            f'<p class="event-desc">{html.escape(e["descripcion"])}</p>'
+            f'<p class="coupon-source">Fuente: {html.escape(e["fuente"])}</p>'
+            "</article>"
+        )
+    return '<div class="coupon-grid">' + "".join(items) + "</div>"
+
+
+def msi_table_html(msi: list) -> str:
+    """Tabla de meses sin intereses por banco (G-EVENT): solo filas con
+    fuente documentada; AliExpress no ofrece MSI."""
+    rows = "".join(
+        "<tr>"
+        f"<td>{html.escape(m['banco'])}</td>"
+        f"<td>{html.escape(m['tarjeta'])}</td>"
+        f"<td>{html.escape(m['plazo'])}</td>"
+        f"<td>{html.escape(m['nota'])}</td>"
+        "</tr>"
+        for m in msi
+    )
+    return (
+        '<div class="table-scroll"><table class="blog-history-table">'
+        "<thead><tr><th>Banco</th><th>Tarjeta</th><th>Plazo</th>"
+        "<th>Nota</th></tr></thead>"
+        f"<tbody>{rows}</tbody></table></div>"
+    )
+
+
 def calculator_coupons(coupons: list) -> list:
     """Cupones que entran en la calculadora: descuento fijo o porcentual
     CON compra mínima confirmada.
@@ -2721,7 +2846,7 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # G12: las páginas de país activan el enlace "Países" del menú.
     nav_active = "paises" if active in COUNTRIES else active
     for key in ("tech", "fitness", "noticias", "blog",
-                "cupones", "recomendador", "paises"):
+                "cupones", "eventos", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
@@ -3428,6 +3553,7 @@ def build_site(out_dir: Path) -> dict:
     site, products, stores = data["site"], data["products"], data["stores"]
     history, rates = data["history"], data["rates"]
     coupons = data["coupons"]
+    events = data["events"]
     games = data["games"]
     itad_cache = load_itad_cache()
     publishable_games = [g for g in games if is_game_publishable(g)]
@@ -3907,6 +4033,20 @@ def build_site(out_dir: Path) -> dict:
         "calculadora de precio efectivo. Nada inventado.",
         "/cupones/", "cupones",
     )
+    # Calendario de eventos y MSI por banco (G-EVENT, 3 dic 2026).
+    eventos_tpl = (TEMPLATES_DIR / "eventos.html").read_text(encoding="utf-8")
+    pages["/eventos/"] = render_page(
+        site, rates, render_template(eventos_tpl, {
+            "events_html": events_list_html(events["events"], stores_by_id),
+            "msi_html": msi_table_html(events["msi"]),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Eventos", "/eventos/")], site["domain"]
+        ),
+        f"Eventos y meses sin intereses — {site['site_name']}",
+        "Calendario de eventos de AliExpress y Mercado Libre en diciembre "
+        "de 2026 y meses sin intereses por banco. Solo fechas documentadas.",
+        "/eventos/", "eventos",
+    )
     # Recomendador (P1-23): quiz estático con datos reales del catálogo.
     recommender_tpl = (TEMPLATES_DIR / "recommender.html").read_text(encoding="utf-8")
     pages["/recomendador/"] = render_page(
@@ -4084,6 +4224,7 @@ def build_site(out_dir: Path) -> dict:
                      if is_valid_date(p["price"].get("source_date"))]
             lastmod[f"/{country_id}/"] = max(dates) if dates else today
         lastmod["/paises/"] = today
+        lastmod["/eventos/"] = today
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
         lastmod["/errores-de-precio/"] = max(
             (p["price"].get("source_date") for p in publishable
