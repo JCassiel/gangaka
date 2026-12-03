@@ -190,3 +190,39 @@ Verificación en vivo en AliExpress (nube Env 1, sesión firmada). Los 11 links 
 - **(a) Corrección de convención de rango:** Lite 2 y Watch 3 tenían el rango guardado como checkout-con-cupón → checkout-sin-cupón (MX$506.60–611.45 y MX$607.74–713.35). Se corrigió a la convención ficha → checkout (la misma de Bowie MH1, KZ, Max5c, Tangzu, Faro y R12) y se reescribieron nota y post sin el total sin descuentos, porque con la ficha nueva ese total ya no es verificable (el desglose de Tax/monedas de la verificación anterior no cuadra con el checkout nuevo: 503.34 y 604.11). En Faro el desglose sí cuadra exacto y se conservó.
 - **(b) Cyber Monday:** los checkouts de este lote dependen de cupones que **vencen el 3 dic 19:59 CT**; tras esa fecha los totales de checkout pueden subir. El matiz quedó en la nota de los 4 productos que bajaron y del R12 (los demás ya lo decían).
 - **(c) Stock bajo:** Watch 3 (2 unidades, Black), R09 (3, negra talla 8), R12 (1, Rose Gold talla 9) — registrado en nota/post, no es motivo de despublicar.
+
+## Lote 6 — PC-hardware AE (12 productos), 2 dic ~20:06–20:08
+
+Verificación en vivo en AliExpress (nube Env 1, sesión firmada). Los 12 links de referido funcionan; en los 12 el vendedor sigue siendo la tienda oficial de la marca. Ninguna compra: en cada producto se llegó solo hasta «Please Confirm Your Order». Envío gratis en los 12.
+
+- **Verificados:** 12
+- **Sin cambio:** 12
+- **Bajaron:** 0
+- **Subieron:** 0
+- **Rotos:** 0
+
+| Producto | Ficha cargada → viva | Checkout verificado | Veredicto |
+|---|---|---|---|
+| UGREEN Steam Deck Dock 6-en-1 | MX$905.91 | MX$695.73 | Sin cambio |
+| UGREEN Steam Deck Dock 9-en-1 | MX$1,134.38 | MX$884.20 | Sin cambio |
+| UGREEN Cargador 65W GaN | MX$567.89 | MX$467.89 | Sin cambio |
+| UGREEN Caja SSD M.2 20Gbps | MX$623.90 | **MX$483.81** (registrado por 1ª vez) | Sin cambio (checkout nuevo) |
+| Baseus Cargador de Coche 160W | MX$362.17 | **MX$292.17** (registrado por 1ª vez) | Sin cambio (checkout nuevo) |
+| UGREEN Cargador 30W GaN | MX$281.04 | MX$278.14 | Sin cambio |
+| UGREEN MagFlow Qi2.2 25W | MX$561.90 | MX$441.81 | Sin cambio |
+| UGREEN Uno USB C Hub 6-en-1 | MX$463.17 | MX$343.08 | Sin cambio |
+| UGREEN 13-in-1 Hub Triple Monitor | MX$1,406.90 | MX$1,166.72 | Sin cambio |
+| UGREEN 200W GaN Travel Charger | MX$1,323.81 | MX$1,063.63 | Sin cambio |
+| UGREEN Adaptador WiFi 6 AX900 | MX$223.98 | MX$223.98 | Sin cambio |
+| UGREEN Micrófono USB con RGB | MX$798.71 | MX$680.71 | Sin cambio |
+
+### Actualizaciones aplicadas
+
+- **UGREEN Caja SSD M.2 20Gbps — ficha MX$623.90 sin cambio; checkout verificado MX$483.81** (subtotal MX$623.90, ahorro −MX$140.09, envío gratis), registrado por primera vez. Rango nuevo MX$483.81–623.90. La estimación del cupón MXBF2 de la ficha (MX$523.90) quedó superada por el checkout verificado — nota y post actualizados (ya no dicen «no verificado en checkout»). Título del post: «UGREEN Caja SSD M.2 20Gbps hoy: MX$483.81–623.90 (buen precio)».
+- **Baseus Cargador de Coche 160W — ficha MX$362.17 sin cambio; checkout verificado MX$292.17** (subtotal MX$362.17, ahorro −MX$70.00, envío gratis), registrado por primera vez. Rango nuevo MX$292.17–362.17. La estimación del cupón MXBF1 de la ficha (MX$312.17) quedó superada por el checkout verificado — nota y post actualizados. Título del post: «Baseus Cargador de Coche 160W hoy: MX$292.17–362.17 (buen precio)».
+- price_history.json: sin cambios (ninguna ficha cambió; el historial registra la ficha). Tests: 119 en verde (ningún assert cubría estos 2 rangos; no se inventaron asserts nuevos).
+
+### Matices registrados (NO despublicar)
+
+- **(a) Cyber Monday:** los checkouts de este lote dependen de cupones que **vencen el 3 dic 19:59 CT**; tras esa fecha los totales de checkout pueden subir. El matiz quedó en la nota de ambos productos.
+- **(b) Los 10 restantes** no se tocaron: ficha y checkout idénticos a lo cargado.
