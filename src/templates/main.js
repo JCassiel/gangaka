@@ -665,7 +665,7 @@
     function resultCard(item, priority, bandTop, bandLo, main) {
       const r = reasonFor(item, priority, bandTop, bandLo, !main);
       const img = item.image
-        ? "<img class=\"quiz-result-image\" src=\"/productos/" + esc(item.image) + "\" alt=\"\" loading=\"lazy\">"
+        ? "<img class=\"quiz-result-image\" src=\"/productos/" + esc(item.image) + "\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">"
         : "";
       const value = (item.value != null)
         ? " <span class=\"value-chip value-chip--" + valueTone(item.value) + "\">Valor " + item.value + "</span>"
