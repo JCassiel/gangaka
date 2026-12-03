@@ -530,7 +530,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 20 AE (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["ugreen-nexode-100w-gan-pared"]["price"]["amount"] == 773.57
     assert by_id["qcy-melobuds-n70"]["price"]["amount"] == 930.9
-    assert by_id["8bitdo-ultimate-2"]["price"]["amount"] == 812.85
+    assert by_id["8bitdo-ultimate-2"]["price"]["amount"] == 806.04
     # Ronda 22 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["tangzu-waner-sg-ii"]["price"]["amount"] == 452.9
     assert by_id["gamesir-g8-plus"]["price"]["amount"] == 983.72
@@ -565,7 +565,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["tp-link-tapo-c210"]["price"]["amount"] == 593.42
     assert by_id["soundcore-space-2"]["price"]["amount"] == 1999
     # Ronda 25 (7 productos, verificación en vivo 2 dic 2026).
-    assert by_id["gamesir-g7-se"]["price"]["amount"] == 858.56
+    assert by_id["gamesir-g7-se"]["price"]["amount"] == 768.52
     assert by_id["amazfit-bip-6"]["price"]["amount"] == 1619
     assert by_id["bose-soundlink-flex-ii"]["price"]["amount"] == 2762
     assert by_id["gamesir-tarantula-pro"]["price"]["amount"] == 1075.32
@@ -1023,8 +1023,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    # 215 de precio publicado + 78 de total en checkout (G03, 3 dic 2026).
-    assert len(history) == 293
+    # 217 de precio publicado + 80 de total en checkout (G03, 3 dic 2026).
+    assert len(history) == 297
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
