@@ -1,0 +1,44 @@
+<!-- src/templates/eventos.html — calendario de eventos y MSI por banco (G-EVENT).
+     Solo eventos con fecha y fuente documentadas. Nada inventado. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Eventos</p>
+    <p class="eyebrow">CALENDARIO</p>
+    <h1>Eventos y meses sin intereses</h1>
+    <p class="page-subtitle">Cuándo son las próximas campañas de AliExpress y Mercado Libre, y qué meses sin intereses ofrece cada banco. Solo fechas y condiciones documentadas.</p>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-eventos">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">DICIEMBRE 2026</p>
+      <h2 id="titulo-eventos">Próximos eventos</h2>
+      <p class="section-note">Las fechas de AliExpress están en horario del Pacífico (PT); para México pueden moverse unas horas. Los cupones de cada campaña se publican en <a href="/cupones/">Cupones</a> cuando se verifican en vivo.</p>
+    </div>
+  </div>
+  {{{ events_html }}}
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-msi">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">MESES SIN INTERESES</p>
+      <h2 id="titulo-msi">MSI por banco</h2>
+      <p class="section-note">En Mercado Libre los MSI dependen de la publicación (solo las Premium los ofrecen) y de la tarjeta; el plazo exacto lo muestra cada ficha. AliExpress no ofrece meses sin intereses.</p>
+    </div>
+  </div>
+  {{{ msi_html }}}
+  <p>Los ejemplos verificados, producto por producto, están en la página de <a href="/cupones/">Cupones</a> (PlayStation 5 Slim Digital: 24 MSI con tarjeta Mercado Pago).</p>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-fuentes">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">FUENTES</p>
+      <h2 id="titulo-fuentes">De dónde salen las fechas</h2>
+    </div>
+  </div>
+  <p>Calendario de AliExpress de diciembre de 2026 (alidatos.com); Calendario de Adviento de Mercado Libre (Mercado Libre, vía Milenio, 2 dic 2026); meses sin intereses: Centro de Ayuda de Mercado Pago y lista oficial de bancos participantes, más las fichas verificadas en vivo por Gangaka.</p>
+  <p>Si una fecha cambia, se actualiza aquí. Nada de lo que ves en esta página es un rumor: cada evento cita su fuente en su tarjeta.</p>
+</section>

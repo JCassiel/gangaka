@@ -2165,6 +2165,18 @@ h3 {
   margin: var(--sp-3) 0 var(--sp-1);
 }
 
+/* G-EVENT: fechas del evento en la tarjeta del calendario. */
+.event-dates {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+
+.event-desc {
+  margin: var(--sp-1) 0;
+}
+
 .coupon-valid,
 .coupon-note,
 .coupon-source {
