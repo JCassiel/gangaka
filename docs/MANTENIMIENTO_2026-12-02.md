@@ -114,3 +114,40 @@ Verificación en vivo en AliExpress (nube, Env 1, sesión firmada; checkouts has
 - **(a) Cyber Monday:** todos los checkouts de este lote dependen de cupones que **vencen el 3 dic 19:59 CT**; tras esa fecha los totales de checkout pueden subir. El matiz quedó en la nota de cada uno de los 12 productos (los 5 que ya lo decían — EP10, MeloBuds, Nothing Ear, Clip1, Air8 — no se tocaron).
 - **(b) Nothing Ear:** el vendedor es «Nothing Online Store» (Trader, 98.3% positivas) — es la tienda de la marca en la ficha, la misma ya cargada; no es un despublicar. Registrado en la nota.
 - **(c) Tax en AE:** en Space Travel 2, CHU II, KZ y Buds Air8 el Tax empuja el checkout por encima de la ficha; el rango se guarda ficha → checkout (convención 1MORE/ColMi), salvo ST2/CHU II, que ya usaban checkout-con-cupón → checkout-sin-cupón ($569.93–669.93 y $405.75–505.75) y se dejaron así porque coinciden con lo verificado hoy.
+
+## Lote 4 — Wearables ML (11 productos), 2 dic ~19:50–19:53
+
+Verificación en vivo en Mercado Libre (Mac C). Los 11 links de referido funcionan y las 11 publicaciones existen.
+
+- **Verificados:** 11
+- **Sin cambio:** 8
+- **Bajó:** 1 (Huawei Watch Fit 4)
+- **Subió:** 1 (Garmin Vivoactive 6, +$0.20 — redondeo del cargado)
+- **Rotos:** 0
+
+| Producto | Precio cargado | Precio vivo | Veredicto |
+|---|---|---|---|
+| Huawei Watch Fit 4 | $1,997.95 | **$1,979** | Bajó $18.95 |
+| Garmin Vivoactive 6 | $5,039 | **$5,039.20** | Subió $0.20 (precio exacto) |
+| Huawei Watch GT 5 | $3,699 | $3,699 | Sin cambio |
+| Huawei Watch Fit 5 | $2,271.29 | $2,271.29 | Sin cambio |
+| Huawei Band 10 | $641 | $641 | Sin cambio |
+| Xiaomi Smart Band 9 Active | $599 | $599 | Sin cambio |
+| Xiaomi Redmi Watch 6 | $1,512 | $1,512 | Sin cambio |
+| Amazfit Bip 6 | $1,619 | $1,619 | Sin cambio |
+| Infinix Xwatch H4 | $370.89 | $370.89 | Sin cambio |
+| Samsung Galaxy Watch9 | $6,129.70 | $6,129.70 | Sin cambio |
+| Xiaomi Smart Band 10 Pro | $1,260.03 | $1,260.03 | Sin cambio (cupón $1,197.03) |
+
+### Actualizaciones aplicadas (commit c319f76)
+
+- **Huawei Watch Fit 4 — $1,997.95 → $1,979.** Vendedor: Huawei Tienda oficial, variante Gris/Morado, publicación #2336547359, sin cupón. Lista $3,499 (43% OFF). Título del post: «Huawei Watch Fit 4 hoy: $1,979 MXN (buen precio)» (2 observaciones, aún no «mínimo histórico»). El post y la nota se reescribieron para contar la corrección: en el lote 1 se había registrado $1,979 como falsa alarma (pista con un cupón de $150 que no aparecía); ahora la publicación oficial misma está en $1,979 sin cupón — cambio real, no la misma situación.
+- **Garmin Vivoactive 6 — $5,039 → $5,039.20.** El precio exacto en la publicación es $5,039.20; el cargado estaba redondeado. Título del post: «Garmin Vivoactive 6 hoy: $5,039.20 MXN (buen precio)».
+- **Xiaomi Smart Band 10 Pro — $1,260.03 sin cambio.** La ficha ofrece un cupón opcional que lo dejaría en **$1,197.03** — mencionado en la nota del producto y en el post (se corrigieron las 3 menciones viejas de que el cupón de $150 «no existe»). Precio y tests de precio sin cambio.
+- price_history.json: +2 observaciones (190 → 192). Tests: 119 en verde.
+
+### Matices registrados (NO despublicar)
+
+- **(a) Huawei Watch GT 5:** vendedor CompuDeal Tienda oficial — ya registrado en la nota.
+- **(b) Huawei Watch Fit 5:** vendedor Kritech Tienda oficial; Huawei directo aparece en «Otras opciones» a $2,495.17 — no es la oferta registrada.
+- **(c) Samsung Galaxy Watch9:** Tienda oficial Samsung, variante Verde, pub #6083668710; hay opciones desde $6,089.16 de otros vendedores — no son la oferta registrada.
