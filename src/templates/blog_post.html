@@ -1,18 +1,19 @@
 <!-- src/templates/blog_post.html -->
 <section class="blog-post">
   <div class="container blog-post-inner">
-    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/blog/">Blog</a></p>
-    <p class="eyebrow">BLOG · {{ post_date }}</p>
+    {{{ breadcrumb_html }}}
+    <p class="eyebrow">{{ eyebrow }}</p>
     <h1>{{ display_title }}</h1>
+    {{{ byline_html }}}
     {{{ image_html }}}
+    {{{ video_html }}}
     {{{ intro_html }}}
     <div class="blog-body">
       {{{ body_html }}}
     </div>
+    {{{ offer_html }}}
     <p class="blog-updated">{{ updated_line }}</p>
     {{{ related_html }}}
-    <p class="product-back">
-      <a class="back-link" href="/blog/">← Volver al blog</a>
-    </p>
+    {{{ back_html }}}
   </div>
 </section>

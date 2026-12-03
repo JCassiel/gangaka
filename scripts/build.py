@@ -1788,6 +1788,58 @@ def render_post_markdown(md_text: str) -> str:
     return markdown.markdown(md_text, extensions=["tables"])
 
 
+YOUTUBE_RE = re.compile(
+    r"^https://(?:www\.youtube\.com/watch\?v=|youtu\.be/)"
+    r"([A-Za-z0-9_-]{11})(?:[?&#].*)?$")
+
+MESES_ES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
+            "julio", "agosto", "septiembre", "octubre", "noviembre",
+            "diciembre")
+
+
+def format_date_long(value: str) -> str:
+    """2026-12-03 -> "3 de diciembre de 2026" (fecha larga en español)."""
+    try:
+        year, month, day = (int(part) for part in value.split("-"))
+        return f"{day} de {MESES_ES[month - 1]} de {year}"
+    except (ValueError, IndexError):
+        return value
+
+
+def post_url(post: dict) -> str:
+    """URL canónica de un post: las noticias viven en /noticias/<slug>/,
+    el resto del blog en /blog/<slug>/ (sección permanente, 3 dic 2026)."""
+    section = "noticias" if post["type"] == "news" else "blog"
+    return f"/{section}/{post['slug']}/"
+
+
+def post_image_location(post: dict) -> tuple[str, str] | None:
+    """Dónde vive la imagen de un post: ("blog", nombre) o
+    ("productos", nombre). Solo las noticias pueden usar una foto de
+    src/assets/productos/ (foto de producto 1200x900 ya verificada)."""
+    image = post.get("image")
+    if not isinstance(image, str) or not image:
+        return None
+    if post["type"] == "product":
+        return None
+    if (BLOG_IMAGES_DIR / image).is_file():
+        return ("blog", image)
+    if post["type"] == "news" and (PRODUCT_IMAGES_DIR / image).is_file():
+        return ("productos", image)
+    return None
+
+
+def video_embed_html(video_id: str) -> str:
+    """Video oficial del fabricante incrustado (YouTube, sin cookies)."""
+    return (
+        '<div class="video-embed">'
+        f'<iframe src="https://www.youtube-nocookie.com/embed/{video_id}" '
+        'title="Video oficial del fabricante" loading="lazy" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+        'gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+    )
+
+
 def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
     """Carga y valida los posts de data/posts/*.md.
 
@@ -1828,9 +1880,30 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
             if not is_valid_date(frontmatter.get(field)):
                 file_errors.append(f"campo '{field}' inválido o ausente (usa AAAA-MM-DD)")
         post_type = frontmatter.get("type")
-        if post_type not in ("product", "listicle"):
-            file_errors.append("campo 'type' inválido (product | listicle)")
+        if post_type not in ("product", "listicle", "news"):
+            file_errors.append(
+                "campo 'type' inválido (product | listicle | news)")
         product = None
+        offer_products: list[dict] = []
+
+        def _check_offer_product(pid, errors):
+            """Producto del catálogo válido para una caja «Dónde comprar»:
+            existe, tiene precio verificado y link de referido."""
+            if not isinstance(pid, str) or pid not in products_by_id:
+                errors.append(f"producto de oferta desconocido: {pid!r}")
+                return None
+            prod = products_by_id[pid]
+            if prod["price"]["status"] != "verified":
+                errors.append(
+                    f"el producto {pid} no tiene precio verificado")
+                return None
+            if not is_publishable(prod):
+                errors.append(
+                    f"el producto {pid} no tiene link de referido "
+                    "(no se publica)")
+                return None
+            return prod
+
         if post_type == "product":
             pid = frontmatter.get("product_id")
             if not isinstance(pid, str) or pid not in products_by_id:
@@ -1842,7 +1915,7 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
                 elif not is_publishable(product):
                     file_errors.append(
                         f"el producto {pid} no tiene link de referido (no se publica)")
-        elif post_type == "listicle":
+        elif post_type in ("listicle", "news"):
             for field in ("title", "description"):
                 value = frontmatter.get(field)
                 if not isinstance(value, str) or not value.strip():
@@ -1850,18 +1923,124 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
             if (isinstance(frontmatter.get("description"), str)
                     and len(frontmatter["description"]) > 160):
                 file_errors.append("description mayor de 160 caracteres")
-            # Imagen opcional del listicle (og:image + schema): el archivo
-            # debe existir en src/assets/blog/; para Google Discover debe
-            # medir al menos 1200 px de ancho.
+            # Imagen opcional (og:image + schema): en src/assets/blog/
+            # (ancho >= 1200 px, para Google Discover) o, solo para
+            # noticias, en src/assets/productos/ (foto de producto
+            # 1200x900 ya verificada, p. ej. la portada del RG DDS).
             image = frontmatter.get("image")
             if image is not None:
                 if not isinstance(image, str) or not image.strip():
                     file_errors.append("campo 'image' vacío")
-                elif not (BLOG_IMAGES_DIR / image).is_file():
-                    file_errors.append(f"image no existe en src/assets/blog/: {image!r}")
-                elif (jpeg_dimensions(BLOG_IMAGES_DIR / image) or (0, 0))[0] < 1200:
+                elif (BLOG_IMAGES_DIR / image).is_file():
+                    if (jpeg_dimensions(BLOG_IMAGES_DIR / image)
+                            or (0, 0))[0] < 1200:
+                        file_errors.append(
+                            "image menor de 1200 px de ancho (Discover): "
+                            f"{image!r}")
+                elif (post_type == "news"
+                        and (PRODUCT_IMAGES_DIR / image).is_file()):
+                    if jpeg_dimensions(PRODUCT_IMAGES_DIR / image) != (
+                            PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT):
+                        file_errors.append(
+                            "image en src/assets/productos/ debe medir "
+                            f"1200x900: {image!r}")
+                else:
                     file_errors.append(
-                        f"image menor de 1200 px de ancho (Discover): {image!r}")
+                        "image no existe en src/assets/blog/ (ni en "
+                        f"src/assets/productos/ para news): {image!r}")
+            for field in ("image_alt", "image_credit"):
+                value = frontmatter.get(field)
+                if value is not None and (not isinstance(value, str)
+                                          or not value.strip()):
+                    file_errors.append(f"campo '{field}' vacío")
+            if post_type == "news":
+                # Video oficial del fabricante (YouTube) para incrustar.
+                video = frontmatter.get("video")
+                if video is not None:
+                    match = (YOUTUBE_RE.match(video)
+                             if isinstance(video, str) else None)
+                    if not match:
+                        file_errors.append(
+                            "campo 'video' inválido (URL de YouTube)")
+                    else:
+                        frontmatter["video_id"] = match.group(1)
+                # Caja «Dónde comprar»: un producto del catálogo o una
+                # oferta manual con cifras verificadas, nunca ambas.
+                buy_product = frontmatter.get("buy_product")
+                if buy_product is not None:
+                    prod = _check_offer_product(buy_product, file_errors)
+                    if prod is not None:
+                        offer_products.append(prod)
+                offer_keys = [k for k in frontmatter
+                              if k.startswith("offer_")]
+                if offer_keys and buy_product is not None:
+                    file_errors.append(
+                        "usa 'buy_product' o la oferta manual (offer_*), "
+                        "no ambas")
+                if offer_keys:
+                    amount = frontmatter.get("offer_amount")
+                    try:
+                        amount_f = (float(amount)
+                                    if amount is not None else None)
+                    except (TypeError, ValueError):
+                        amount_f = None
+                    if amount_f is None or amount_f <= 0:
+                        file_errors.append(
+                            "campo 'offer_amount' inválido (número > 0)")
+                    else:
+                        frontmatter["offer_amount_f"] = amount_f
+                    list_amount = frontmatter.get("offer_list_amount")
+                    if list_amount is not None:
+                        try:
+                            list_f = float(list_amount)
+                        except (TypeError, ValueError):
+                            list_f = None
+                        if list_f is None or list_f <= 0:
+                            file_errors.append(
+                                "campo 'offer_list_amount' inválido "
+                                "(número > 0)")
+                        else:
+                            frontmatter["offer_list_amount_f"] = list_f
+                    for field in ("offer_title", "offer_store",
+                                  "offer_link"):
+                        value = frontmatter.get(field)
+                        if (not isinstance(value, str)
+                                or not value.strip()):
+                            file_errors.append(
+                                f"campo '{field}' vacío o ausente")
+                    if not is_valid_date(frontmatter.get("offer_verified")):
+                        file_errors.append(
+                            "campo 'offer_verified' inválido o ausente "
+                            "(usa AAAA-MM-DD)")
+                    link = frontmatter.get("offer_link")
+                    if (isinstance(link, str)
+                            and not link.startswith("https://")):
+                        file_errors.append(
+                            "campo 'offer_link' inválido (URL https)")
+                    currency = frontmatter.get("offer_currency")
+                    if currency is not None and (
+                            not isinstance(currency, str)
+                            or not currency.strip()):
+                        file_errors.append("campo 'offer_currency' vacío")
+                    for field in ("offer_price_label", "offer_list_text",
+                                  "offer_coupon", "offer_note"):
+                        value = frontmatter.get(field)
+                        if value is not None and (
+                                not isinstance(value, str)
+                                or not value.strip()):
+                            file_errors.append(f"campo '{field}' vacío")
+            else:
+                # Guías: una caja «Dónde comprar» por modelo del catálogo.
+                buy_products = frontmatter.get("buy_products")
+                if buy_products is not None:
+                    if not isinstance(buy_products, list):
+                        file_errors.append(
+                            "campo 'buy_products' inválido (lista de ids)")
+                    else:
+                        for pid in buy_products:
+                            prod = _check_offer_product(pid, file_errors)
+                            if prod is not None:
+                                offer_products.append(prod)
         if not body.strip():
             file_errors.append("cuerpo vacío")
         if "<!-- REVISAR:" in body:
@@ -1869,8 +2048,10 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
         if file_errors:
             errors.extend(f"{label}: {msg}" for msg in file_errors)
             continue
+        words = len(re.findall(r"\S+", body))
         posts.append({**frontmatter, "body_html": render_post_markdown(body),
-                      "product": product})
+                      "product": product, "offer_products": offer_products,
+                      "reading_minutes": max(1, round(words / 200))})
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts, errors, drafts
 
@@ -1905,6 +2086,120 @@ def post_price_display(product: dict) -> str:
         return format_money(price["amount"], price["currency"])
     return (f"{format_money(price['min'], price['currency'])}–"
             f"{format_money(price['max'], price['currency'])}")
+
+
+def offer_box_html(*, title, price, store_name, verified_date,
+                   buttons_html, price_label=None, list_text=None,
+                   coupon_text=None, note=None, ficha_url=None):
+    """Caja «Dónde comprar» (RetroHandhelds, 3 dic 2026): mejor precio en
+    MXN, tienda, fecha de verificación, cupón si aplica, botones con los
+    links de referido existentes y enlace a la ficha completa."""
+    parts = ['<aside class="offer-box">',
+             '<p class="eyebrow">DÓNDE COMPRAR</p>',
+             f'<p class="offer-title">{html.escape(title)}</p>']
+    price_html = f'<p class="offer-price">{html.escape(price)}'
+    if price_label:
+        price_html += (
+            f' <span class="offer-price-label">'
+            f'{html.escape(price_label)}</span>')
+    price_html += '</p>'
+    parts.append(price_html)
+    if list_text:
+        parts.append(
+            f'<p class="offer-list-text">{html.escape(list_text)}</p>')
+    parts.append(
+        f'<p class="offer-meta">En {html.escape(store_name)} · '
+        f'Precio verificado el {html.escape(verified_date)}</p>')
+    if coupon_text:
+        parts.append(
+            f'<p class="offer-coupon">{html.escape(coupon_text)}</p>')
+    if buttons_html:
+        parts.append(buttons_html)
+    if ficha_url:
+        parts.append(
+            f'<p class="offer-ficha"><a href="'
+            f'{html.escape(ficha_url, quote=True)}">'
+            "Ver la ficha completa con historial de precios →</a></p>")
+    if note:
+        parts.append(f'<p class="offer-note">{html.escape(note)}</p>')
+    parts.append(
+        '<p class="offer-disclosure">Enlace de afiliado: si compras desde '
+        'aquí, Gangaka puede recibir una comisión sin costo extra para ti.</p>')
+    parts.append('</aside>')
+    return "".join(parts)
+
+
+def offer_box_from_product(product: dict, stores_by_id: dict,
+                           coupons: list) -> str:
+    """Caja «Dónde comprar» desde un producto del catálogo."""
+    store_id = first_linked_store(product)
+    store = stores_by_id.get(store_id or "", {})
+    store_name = store.get("name", store_id or "")
+    cur = product["price"]["currency"]
+    rng = checkout_range(product)
+    amount = product["price"].get("amount")
+    list_text = None
+    if rng is not None and amount is not None:
+        list_text = f"Precio de ficha: {format_money(amount, cur)}"
+    coupon_text = None
+    for coupon in active_coupons(coupons):
+        if product["id"] in (coupon.get("source_products") or []):
+            text = coupon_discount_text(coupon)
+            code = coupon.get("code")
+            coupon_text = f"Cupón {code}: {text}" if code else text
+            break
+    return offer_box_html(
+        title=product["name"],
+        price=post_price_display(product),
+        price_label="total en checkout" if rng is not None else None,
+        list_text=list_text,
+        store_name=store_name,
+        verified_date=product["price"]["source_date"],
+        buttons_html=buy_html(product, stores_by_id),
+        coupon_text=coupon_text,
+        ficha_url=f"/producto/{product['id']}/",
+    )
+
+
+def offer_box_from_manual(post: dict) -> str:
+    """Caja «Dónde comprar» desde una oferta manual verificada (news):
+    las cifras vienen del frontmatter, ya verificadas en vivo."""
+    currency = post.get("offer_currency") or "MXN"
+    price = format_money(post["offer_amount_f"], currency)
+    store = post["offer_store"]
+    store_id = ("aliexpress" if "aliexpress" in store.lower() else
+                "mercadolibre-mx" if "mercado libre" in store.lower()
+                else "")
+    buttons = (
+        '<ul class="buy-list"><li>'
+        f'<a href="{html.escape(post["offer_link"], quote=True)}" '
+        'rel="sponsored nofollow" '
+        f'data-click-product="{html.escape(post["slug"], quote=True)}" '
+        f'data-click-store="{html.escape(store_id, quote=True)}">'
+        f'Comprar en {html.escape(store)}</a></li></ul>'
+    )
+    return offer_box_html(
+        title=post["offer_title"],
+        price=price,
+        price_label=post.get("offer_price_label"),
+        list_text=post.get("offer_list_text"),
+        store_name=store,
+        verified_date=post["offer_verified"],
+        buttons_html=buttons,
+        coupon_text=post.get("offer_coupon"),
+        note=post.get("offer_note"),
+    )
+
+
+def offer_boxes_html(post: dict, stores_by_id: dict, coupons: list) -> str:
+    """Cajas «Dónde comprar» de un post: la oferta manual de una noticia,
+    el producto del catálogo de una noticia, o un modelo por guía."""
+    if post.get("offer_amount_f") is not None:
+        return offer_box_from_manual(post)
+    return "".join(
+        offer_box_from_product(p, stores_by_id, coupons)
+        for p in post.get("offer_products") or []
+    )
 
 
 def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
@@ -1994,7 +2289,8 @@ def verdict_box_html(product: dict, history: list) -> str:
 
 
 def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
-                     image_url: str | None = None) -> str:
+                     image_url: str | None = None,
+                     doc_type: str = "Article") -> str:
     """JSON-LD Article en el post (plan §3.2).
 
     La imagen grande (1200 px de ancho) es obligatoria para Google
@@ -2003,7 +2299,7 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
     """
     data = {
         "@context": "https://schema.org",
-        "@type": "Article",
+        "@type": doc_type,
         "headline": title,
         "description": description,
         "datePublished": post["date"],
@@ -2013,7 +2309,7 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
                    "url": f"https://{site['domain']}/"},
         "publisher": {"@type": "Organization", "name": site["site_name"],
                       "url": f"https://{site['domain']}/"},
-        "mainEntityOfPage": f"https://{site['domain']}/blog/{post['slug']}/",
+        "mainEntityOfPage": f"https://{site['domain']}{post_url(post)}",
     }
     if image_url:
         data["image"] = image_url
@@ -2038,9 +2334,13 @@ def post_image(post: dict, site: dict) -> tuple[str, int, int] | None:
             return (f"https://{site['domain']}/productos/{image}",
                     PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT)
         return None
-    image = post.get("image")
-    if not isinstance(image, str) or not image:
+    loc = post_image_location(post)
+    if loc is None:
         return None
+    kind, image = loc
+    if kind == "productos":
+        return (f"https://{site['domain']}/productos/{image}",
+                PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT)
     dims = jpeg_dimensions(BLOG_IMAGES_DIR / image)
     if dims is None:
         return None
@@ -2072,7 +2372,9 @@ def related_posts_html(post: dict, posts: list, limit: int = 3) -> str:
                 seen.add(p["slug"])
                 out.append(p)
 
-    if post["type"] == "product":
+    if post["type"] == "news":
+        add([p for p in posts if p["type"] == "news"])
+    elif post["type"] == "product":
         product = post["product"]
         add([p for p in posts if p["type"] == "product"
              and p["product"]["category"] == product["category"]])
@@ -2082,7 +2384,7 @@ def related_posts_html(post: dict, posts: list, limit: int = 3) -> str:
     if not out:
         return ""
     items = "".join(
-        f'<li><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a> '
+        f'<li><a href="{post_url(p)}">{html.escape(p["display_title"])}</a> '
         f'<span class="recent-post-date">{html.escape(p["date"])}</span></li>'
         for p in out
     )
@@ -2113,8 +2415,8 @@ def rss_feed_xml(posts: list, site: dict) -> str:
         items.append(
             "<item>"
             f"<title>{html.escape(post['display_title'])}</title>"
-            f"<link>https://{site['domain']}/blog/{post['slug']}/</link>"
-            f"<guid isPermaLink=\"true\">https://{site['domain']}/blog/{post['slug']}/</guid>"
+            f"<link>https://{site['domain']}{post_url(post)}</link>"
+            f"<guid isPermaLink=\"true\">https://{site['domain']}{post_url(post)}</guid>"
             f"<pubDate>{pubdate(post['date'])}</pubDate>"
             f"<description><![CDATA[{post['description']}]]></description>"
             + media +
@@ -2138,7 +2440,10 @@ def rss_feed_xml(posts: list, site: dict) -> str:
 
 def blog_index_html(posts: list) -> str:
     """Lista de posts publicados en /blog/, o un estado honesto si aún no
-    hay ninguno publicado (los borradores no se listan)."""
+    hay ninguno publicado (los borradores no se listan).
+
+    /blog/ es guías y comparativas: las noticias viven en /noticias/."""
+    posts = [p for p in posts if p["type"] != "news"]
     if not posts:
         return (
             '<div class="empty-state"><p><strong>Próximamente.</strong> '
@@ -2159,9 +2464,64 @@ def blog_index_html(posts: list) -> str:
     return '<div class="blog-list">' + "".join(items) + "</div>"
 
 
+def news_index_html(posts: list) -> str:
+    """Lista de noticias publicadas en /noticias/, de la más reciente a
+    la más antigua, o un estado honesto si aún no hay ninguna."""
+    news = [p for p in posts if p["type"] == "news"]
+    if not news:
+        return (
+            '<div class="empty-state"><p><strong>Próximamente.</strong> '
+            "Las primeras noticias están en verificación: cada cifra se "
+            "publica solo cuando está verificada en vivo contra la tienda. "
+            "Mientras tanto, las ofertas verificadas están en la "
+            '<a href="/">página principal</a>.</p></div>'
+        )
+    items = []
+    for p in news:
+        items.append(
+            '<article class="blog-card">'
+            f'<p class="eyebrow">NOTICIA · {html.escape(p["date"])}</p>'
+            f'<h2><a href="{post_url(p)}">{html.escape(p["display_title"])}</a></h2>'
+            f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
+            "</article>"
+        )
+    return '<div class="blog-list">' + "".join(items) + "</div>"
+
+
+def latest_news_html(posts: list) -> str:
+    """Bloque «Últimas noticias» de la home: las 4 noticias más
+    recientes con fecha. Sección permanente; sin noticias publicadas
+    no se muestra nada (nunca un bloque vacío)."""
+    news = [p for p in posts if p["type"] == "news"][:4]
+    if not news:
+        return ""
+    items = "".join(
+        f'<li><a href="{post_url(p)}">{html.escape(p["display_title"])}</a> '
+        f'<span class="recent-post-date">{html.escape(p["date"])}</span></li>'
+        for p in news
+    )
+    return (
+        '<section class="section-block container" '
+        'aria-labelledby="titulo-noticias">'
+        '<div class="section-head"><div>'
+        '<p class="eyebrow">NOTICIAS</p>'
+        '<h2 id="titulo-noticias">Últimas noticias</h2>'
+        '<p class="section-note">Lanzamientos, preventas y bajadas de '
+        'precio verificadas en vivo.</p>'
+        '</div></div>'
+        f'<ul class="recent-posts">{items}</ul>'
+        '<p><a href="/noticias/">Ver todas las noticias →</a></p>'
+        '</section>'
+    )
+
+
 def recent_posts_html(posts: list) -> str:
     """Sección "Del blog" de la home: los 3 posts más recientes, o un
-    enlace al blog si aún no hay ninguno publicado."""
+    enlace al blog si aún no hay ninguno publicado.
+
+    Las noticias no van aquí: tienen su propio bloque
+    («Últimas noticias»)."""
+    posts = [p for p in posts if p["type"] != "news"]
     if not posts:
         return (
             '<p class="section-note">Los primeros análisis están en revisión. '
@@ -2219,8 +2579,8 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     ctx = {"site_name": site["site_name"]}
     # G12: las páginas de país activan el enlace "Países" del menú.
     nav_active = "paises" if active in COUNTRIES else active
-    for key in ("inicio", "tech", "fitness", "blog", "cupones",
-                "recomendador", "paises"):
+    for key in ("inicio", "tech", "fitness", "noticias", "blog",
+                "cupones", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
@@ -2979,6 +3339,7 @@ def build_site(out_dir: Path) -> dict:
         "flash_html": flash_teaser_html(flash_deals(publishable), rates, history,
                                       stores_by_id),
         "recent_posts_html": recent_posts_html(posts),
+        "latest_news_html": latest_news_html(posts),
     }
     pages["/"] = render_page(
         site, rates, render_template(index_tpl, index_ctx),
@@ -3332,6 +3693,8 @@ def build_site(out_dir: Path) -> dict:
     blog_og = None
     if not OG_IMAGE_FILE.exists():
         for post in posts:
+            if post["type"] == "news":
+                continue
             blog_og = post_image(post, site)
             if blog_og:
                 break
@@ -3351,6 +3714,33 @@ def build_site(out_dir: Path) -> dict:
         "mínimo observado y veredicto.",
         "/blog/", "blog",
         og_image=blog_og,
+    )
+    # Noticias: índice propio /noticias/ (sección permanente, 3 dic 2026).
+    news_tpl = (TEMPLATES_DIR / "news_index.html").read_text(encoding="utf-8")
+    news_og = None
+    if not OG_IMAGE_FILE.exists():
+        for post in posts:
+            if post["type"] != "news":
+                continue
+            news_og = post_image(post, site)
+            if news_og:
+                break
+    pages["/noticias/"] = render_page(
+        site, rates, render_template(news_tpl, {
+            "news_description": (
+                "Lanzamientos, preventas, bajadas de precio verificadas y "
+                "cupones nuevos: primero handhelds, controles y audio; "
+                "después tecnología en general y fitness."
+            ),
+            "news_list_html": news_index_html(posts),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Noticias", "/noticias/")], site["domain"]
+        ),
+        f"Noticias — {site['site_name']}",
+        "Noticias de tecnología y fitness verificadas en vivo por Gangaka: "
+        "lanzamientos, preventas y ofertas.",
+        "/noticias/", "noticias",
+        og_image=news_og,
     )
     # Página de cupones y promos bancarias (P0-8).
     cupones_tpl = (TEMPLATES_DIR / "cupones.html").read_text(encoding="utf-8")
@@ -3379,6 +3769,17 @@ def build_site(out_dir: Path) -> dict:
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
+        eyebrow = f"BLOG · {post['date']}"
+        byline_html = ""
+        video_html = ""
+        offer_html = ""
+        doc_type = "Article"
+        breadcrumb_html = (
+            '<p class="breadcrumb"><a href="/">Inicio</a> / '
+            '<a href="/blog/">Blog</a></p>')
+        back_html = (
+            '<p class="product-back">'
+            '<a class="back-link" href="/blog/">← Volver al blog</a></p>')
         if post["type"] == "product":
             product = post["product"]
             display_title = post["display_title"]
@@ -3415,38 +3816,70 @@ def build_site(out_dir: Path) -> dict:
             intro = ""
             updated_line = f"Post actualizado el {post['updated']}"
             image_html = ""
+            if post["type"] == "news":
+                eyebrow = (f"NOTICIA · {post['date']} · LECTURA DE "
+                           f"{post['reading_minutes']} MIN")
+                byline_html = (
+                    f'<p class="blog-byline">Por {site["site_name"]} · '
+                    f"{format_date_long(post['date'])} · Lectura de "
+                    f"{post['reading_minutes']} min</p>")
+                breadcrumb_html = (
+                    '<p class="breadcrumb"><a href="/">Inicio</a> / '
+                    '<a href="/noticias/">Noticias</a></p>')
+                back_html = (
+                    '<p class="product-back">'
+                    '<a class="back-link" href="/noticias/">'
+                    "← Volver a las noticias</a></p>")
+                doc_type = "NewsArticle"
+            video_html = (video_embed_html(post["video_id"])
+                          if post.get("video_id") else "")
+            offer_html = offer_boxes_html(post, stores_by_id, coupons)
         image_url = post_image(post, site)
-        if image_url and post["type"] == "listicle":
+        if image_url and post["type"] in ("listicle", "news"):
             rel = image_url[0].replace(f"https://{site['domain']}", "")
+            caption = ""
+            if post.get("image_credit"):
+                caption = (
+                    '<figcaption class="product-media-caption">'
+                    f'{html.escape(post["image_credit"])}</figcaption>')
             image_html = (
                 '<figure class="product-media">'
                 f'<img class="product-image" src="{html.escape(rel, quote=True)}" '
-                f'alt="{html.escape(display_title, quote=True)}" '
+                f'alt="{html.escape(post.get("image_alt") or display_title, quote=True)}" '
                 f'width="{image_url[1]}" height="{image_url[2]}" '
                 f'loading="eager" fetchpriority="high" decoding="async">'
-                "</figure>"
+                f"{caption}</figure>"
             )
         content = render_template(blog_post_tpl, {
-            "post_date": post["date"],
+            "eyebrow": eyebrow,
+            "breadcrumb_html": breadcrumb_html,
             "display_title": display_title,
+            "byline_html": byline_html,
             "image_html": image_html,
+            "video_html": video_html,
             "intro_html": intro,
             "body_html": post["body_html"],
+            "offer_html": offer_html,
             "updated_line": updated_line,
             "related_html": related_posts_html(post, posts),
+            "back_html": back_html,
         }) + blog_post_jsonld(
             post, site, display_title, description,
             image_url[0] if image_url else None,
+            doc_type=doc_type,
         ) + build_breadcrumb_jsonld(
-            [("Inicio", "/"), ("Blog", "/blog/"),
-             (display_title, f"/blog/{post['slug']}/")],
+            ([("Inicio", "/"), ("Noticias", "/noticias/")]
+             if post["type"] == "news" else
+             [("Inicio", "/"), ("Blog", "/blog/")])
+            + [(display_title, post_url(post))],
             site["domain"],
         )
-        pages[f"/blog/{post['slug']}/"] = render_page(
+        pages[post_url(post)] = render_page(
             site, rates, content,
             f"{display_title} | {site['site_name']}",
             description,
-            f"/blog/{post['slug']}/", "blog",
+            post_url(post),
+            "noticias" if post["type"] == "news" else "blog",
             og_image=image_url,
             og_type="article",
             og_extra=(
@@ -3476,8 +3909,12 @@ def build_site(out_dir: Path) -> dict:
         # reciente que listan.
         today = date.today().isoformat()
         lastmod: dict[str, str] = {"/": today}
-        lastmod["/blog/"] = max((p["updated"] for p in posts),
-                                default=today)
+        lastmod["/blog/"] = max(
+            (p["updated"] for p in posts if p["type"] != "news"),
+            default=today)
+        lastmod["/noticias/"] = max(
+            (p["updated"] for p in posts if p["type"] == "news"),
+            default=today)
         for niche_id in NICHES:
             dates = [p["price"].get("source_date") for p in publishable
                      if p["niche"] == niche_id
@@ -3505,7 +3942,7 @@ def build_site(out_dir: Path) -> dict:
             lastmod[f"/producto/{p['id']}/"] = (
                 source_date if is_valid_date(source_date) else today)
         for post in posts:
-            lastmod[f"/blog/{post['slug']}/"] = post["updated"]
+            lastmod[post_url(post)] = post["updated"]
         image_loc: dict[str, str] = {}
         for p in publishable:
             if p.get("image"):
@@ -3514,7 +3951,7 @@ def build_site(out_dir: Path) -> dict:
         for post in posts:
             image = post_image(post, site)
             if image:
-                image_loc[f"/blog/{post['slug']}/"] = image[0]
+                image_loc[post_url(post)] = image[0]
         urls = ""
         for path in sorted(pages):
             entry = (
@@ -3599,7 +4036,8 @@ def build_site(out_dir: Path) -> dict:
             for img in sorted(PRODUCT_IMAGES_DIR.glob("*.jpg")):
                 shutil.copyfile(img, dest_dir / img.name)
         blog_images = {p["image"] for p in posts
-                       if p["type"] == "listicle" and p.get("image")}
+                       if p["type"] in ("listicle", "news") and p.get("image")
+                       and (BLOG_IMAGES_DIR / p["image"]).is_file()}
         if blog_images:
             dest_dir = tmp / "blog-img"
             dest_dir.mkdir(exist_ok=True)
