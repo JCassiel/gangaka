@@ -1631,7 +1631,10 @@ def checkout_range(product: dict) -> tuple[float, float] | None:
 
 
 def format_range(lo: float, hi: float, currency: str) -> str:
-    """MX$6,612.56–7,632.56 (rango de checkout en MXN)."""
+    """MX$6,612.56–7,632.56 (rango de checkout en MXN). Un solo precio
+    cuando los extremos coinciden: nunca "MX$223.98–223.98"."""
+    if lo == hi:
+        return format_money(lo, currency)
     if currency == "MXN":
         return f"MX${lo:,.2f}–{hi:,.2f}"
     return f"{format_money(lo, currency)}–{format_money(hi, currency)}"

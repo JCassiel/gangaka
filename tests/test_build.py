@@ -1359,6 +1359,23 @@ def test_birdman_sin_ventas_de_catalogo(tmp_path):
     assert "83,253 opiniones" in post
 
 
+def test_rango_degenerado_un_solo_precio(tmp_path):
+    """P0-15 (auditorías 2 dic 2026): checkout_min == checkout_max ==
+    amount (UGREEN WiFi 6 AX900, $223.98) se muestra como un solo
+    precio, nunca "MX$223.98–223.98"."""
+    assert B.format_range(223.98, 223.98, "MXN") == "$223.98 MXN"
+    assert B.format_range(100.0, 200.0, "MXN") == "MX$100.00–200.00"
+    out = tmp_path / "site"
+    B.build_site(out)
+    ficha = (out / "producto" / "ugreen-wifi-6-ax900" / "index.html").read_text(
+        encoding="utf-8")
+    assert "223.98–223.98" not in ficha
+    assert "Total observado en checkout" in ficha
+    post = (out / "blog" / "ugreen-wifi-6-ax900" / "index.html").read_text(
+        encoding="utf-8")
+    assert "223.98–223.98" not in post
+
+
 def test_fichas_con_banner_de_advertencia(tmp_path):
     """P0-7 (auditorías 2 dic 2026): los 6 productos con advertencia
     muestran un banner ámbar junto al precio, en español claro y sin
