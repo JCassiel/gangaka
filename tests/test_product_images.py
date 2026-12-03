@@ -122,3 +122,28 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     assert "product-media-slot" in ficha3
     assert "Imagen oficial pendiente" in ficha3
     assert "/productos/kettlebell-12kg-hierro.jpg" not in ficha3
+
+
+def test_fotos_reencuadradas_con_margen():
+    """Pulido 3 dic 2026: Q20i y N70 sangraban fuera del marco (el CSS
+    muestra el archivo completo con contain 4:3, así que el recorte
+    venía del archivo). Tras el re-encuadre con margen blanco, el
+    producto ya no toca los bordes superior ni laterales."""
+    from PIL import Image
+
+    for name in ("soundcore-q20i.jpg", "qcy-melobuds-n70.jpg"):
+        path = REPO / "src" / "assets" / "productos" / name
+        im = Image.open(path).convert("RGB")
+        assert im.size == (1200, 900)
+        px = im.load()
+
+        def dark(x, y):
+            r, g, b = px[x, y]
+            return r < 200 or g < 200 or b < 200
+
+        top = sum(1 for x in range(1200) if dark(x, 0)) / 1200
+        left = sum(1 for y in range(900) if dark(0, y)) / 900
+        right = sum(1 for y in range(900) if dark(1199, y)) / 900
+        assert top == 0, f"{name}: el producto toca el borde superior"
+        assert left == 0, f"{name}: el producto toca el borde izquierdo"
+        assert right == 0, f"{name}: el producto toca el borde derecho"
