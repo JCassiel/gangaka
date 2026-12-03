@@ -1870,8 +1870,65 @@ def vote_html(product: dict, variant: str = "detail") -> str:
     )
 
 
-def follow_html(product: dict) -> str:
-    """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
+REPORT_TYPES = (
+    ("agotado", "Agotado"),
+    ("precio", "El precio cambió"),
+    ("enlace", "Enlace roto"),
+    ("producto", "Producto equivocado"),
+    ("otro", "Otro"),
+)
+
+
+def report_form_html(product: dict, site: dict) -> str:
+    """Reporte estructurado de problemas (G-REPORT, 3 dic 2026).
+
+    Sustituye el mailto genérico por un formulario: tipo de problema,
+    producto ya rellenado y comentario opcional. Al enviar, main.js
+    (initReport) abre el correo del visitante con el mensaje ya
+    escrito (mailto a contacto@gangaka.com). Sin backend y sin
+    sistema de tickets: la propia ficha lo dice. Sin JS el formulario
+    no aparece (hidden; initReport lo muestra) y queda el enlace
+    mailto de siempre como respaldo.
+    """
+    pid = html.escape(product["id"], quote=True)
+    name = html.escape(product["name"], quote=True)
+    email = html.escape(site["contact_email"], quote=True)
+    amount = current_amount(product)
+    price = (
+        format_money(amount, product["price"]["currency"])
+        if amount is not None
+        else "sin precio publicado"
+    )
+    radios = "".join(
+        '<label class="report-type">'
+        f'<input type="radio" name="report-type-{pid}" value="{value}"> '
+        f"{label}</label>"
+        for value, label in REPORT_TYPES
+    )
+    return (
+        f'<div class="report-box" data-report-box data-product-id="{pid}" '
+        f'data-product-name="{name}" data-product-price="{price}" '
+        f'data-contact-email="{email}" hidden>'
+        "<p class=\"eyebrow\">REPORTAR UN PROBLEMA</p>"
+        "<p>¿La oferta ya no existe, cambió el precio o algo está mal? "
+        "Elige qué pasó y se abre tu correo con el mensaje ya escrito.</p>"
+        '<fieldset class="report-types"><legend>¿Qué pasó?</legend>'
+        f"{radios}</fieldset>"
+        '<label class="report-comment-label">Comentario (opcional)'
+        '<textarea data-report-comment rows="2" '
+        'placeholder="Ej.: en la tienda ya cuesta $2,499"></textarea></label>'
+        '<button type="button" class="button button--primary" '
+        "data-report-send>Enviar por correo</button>"
+        '<p class="report-hint" data-report-hint hidden>'
+        "Elige qué pasó antes de enviar.</p>"
+        '<p class="report-note">Esto abre tu correo con el mensaje listo. '
+        "No es un sistema de tickets: el aviso llega por correo a Gangaka "
+        "y prioriza la re-verificación de la oferta.</p>"
+        "</div>"
+    )
+
+
+def follow_html(product: dict) -> str:    """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
     localStorage del navegador y lo muestra en /seguimientos/.
 
     NUNCA promete avisos por correo, WhatsApp ni Telegram: no existe
@@ -3917,6 +3974,7 @@ def build_site(out_dir: Path) -> dict:
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
             "vote_html": vote_html(p),
+            "report_form_html": report_form_html(p, site),
             "report_href": (
                 "mailto:" + site["contact_email"] + "?subject="
                 + urllib.parse.quote(
