@@ -1776,6 +1776,19 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* Banner ámbar de advertencia junto al precio (región, variante,
+ * vendedor): solo hechos verificados, en español claro. */
+.product-warning {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--alerta-suave);
+  border: 1px solid var(--alerta-borde);
+  border-left: 3px solid var(--alerta);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 /* Aviso de afiliación bajo el bloque de compra (misma redacción del
  * pie de la home). */
 .affiliate-note {

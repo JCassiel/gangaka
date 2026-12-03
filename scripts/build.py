@@ -526,6 +526,19 @@ def price_per_unit_html(product: dict) -> str:
     )
 
 
+def warning_html(product: dict) -> str:
+    """Banner ámbar junto al precio (P0-7): advertencias verificadas
+    (región japonesa, variante, vendedor no oficial…). Vacío sin
+    `warning` en el producto."""
+    warning = (product.get("warning") or "").strip()
+    if not warning:
+        return ""
+    return (
+        '<p class="product-warning" role="alert">'
+        f"{html.escape(warning)}</p>"
+    )
+
+
 def checkout_html(product: dict) -> str:
     """Total observado en checkout (AliExpress): el precio de la ficha
     no es lo que se paga — cupones, Perks e impuestos mueven el total.
@@ -2687,6 +2700,7 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": price_html(p, rates),
             "checkout_html": checkout_html(p),
+            "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),

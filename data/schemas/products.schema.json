@@ -147,6 +147,13 @@
           "type": "string"
         },
         "type": "array"
+      },
+      "warning": {
+        "description": "Advertencia visible junto al precio (región, variante, vendedor): solo hechos verificados en la ficha, en español claro.",
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [

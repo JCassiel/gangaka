@@ -63,7 +63,7 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $13,999 MXN, 21% OFF. Precio efectivo $10,984 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Tienda oficial Nintendo, Mercado Líder Platinum, 4.9/5 (3,980 opiniones), envío gratis. Caveat: la ficha indica región de comercialización japonesa. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $13,999 MXN, 21% OFF. Precio efectivo $10,984 MXN con $15 Meli Dólar (crédito que se acredita después de la compra, no un descuento directo; tarjeta Mercado Pago). Vendedor: Tienda oficial Nintendo, Mercado Líder Platinum, 4.9/5 (3,980 opiniones), envío gratis. Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — Tienda oficial Nintendo (MLM48921521)",
       "source_date": "2026-12-01",
       "status": "verified"
@@ -71,7 +71,8 @@
     "stores": [
       "amazon-mx",
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: la ficha indica región de comercialización japonesa. Confirma la versión exacta, los idiomas disponibles y la garantía antes de pagar."
   },
   {
     "category": "handhelds",
@@ -174,7 +175,7 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $2,999 MXN, 35% OFF. Precio efectivo $1,910 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), +5,000 vendidos, MÁS VENDIDO, envío gratis. Caveat: no es la tienda oficial Huawei (la 1ª gen no aparece en la tienda Huawei; ahí solo está FreeClip 2/2S). Modelo T0017, Bluetooth 5.3, IP54. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $2,999 MXN, 35% OFF. Precio efectivo $1,910 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), +5,000 vendidos, MÁS VENDIDO, envío gratis. Modelo T0017, Bluetooth 5.3, IP54. Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — CompuDeal, Tienda oficial (MLM29351013)",
       "source_date": "2026-12-01",
       "status": "verified"
@@ -183,7 +184,8 @@
       "aliexpress",
       "amazon-mx",
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: el vendedor es CompuDeal (Tienda oficial), no la tienda oficial de Huawei: la 1ª gen no aparece en la tienda Huawei; ahí solo están FreeClip 2/2S."
   },
   {
     "category": "audio",
@@ -659,14 +661,15 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $4,999 MXN, 48% OFF. Precio efectivo $2,584 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Bluelander, Tienda oficial, Mercado Líder Platinum, 4.8/5 (913 opiniones), envío gratis (FULL). Caveat: la ficha indica marca ENDORFIT y 'Es plegable: No', pese al título; entrega 28 dic–4 ene. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $4,999 MXN, 48% OFF. Precio efectivo $2,584 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Bluelander, Tienda oficial, Mercado Líder Platinum, 4.8/5 (913 opiniones), envío gratis (FULL). Entrega 28 dic–4 ene. Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — Bluelander, Tienda oficial (MLM55874347)",
       "source_date": "2026-12-01",
       "status": "verified"
     },
     "stores": [
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: la ficha indica marca ENDORFIT y 'Es plegable: No', pese al título del producto."
   },
   {
     "category": "equipo",
@@ -687,14 +690,15 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio efectivo $824 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: TRANSFORMADORADEMETALESGLEZ, Mercado Líder Gold, +1,000 ventas, 4.8/5 (12 opiniones). Caveat: NO es tienda oficial; se carga por ser un vendedor establecido con historial, no un revendedor de marca. Kettlebell de hierro fundido, 12 kg. Verificado en vivo 2 dic 2026 (Mac, sesión firmada; mismo precio que el 1 dic).",
+      "note": "Precio efectivo $824 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: TRANSFORMADORADEMETALESGLEZ, Mercado Líder Gold, +1,000 ventas, 4.8/5 (12 opiniones). Kettlebell de hierro fundido, 12 kg. Verificado en vivo 2 dic 2026 (Mac, sesión firmada; mismo precio que el 1 dic).",
       "source": "Mercado Libre MX — TRANSFORMADORADEMETALESGLEZ (MLMU3115619613)",
       "source_date": "2026-12-02",
       "status": "verified"
     },
     "stores": [
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: el vendedor no es tienda oficial; se carga por ser un vendedor establecido con historial, no un revendedor de marca."
   },
   {
     "category": "equipo",
@@ -715,14 +719,15 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $298 MXN, 16% OFF. Precio efectivo $244.02 MXN con cashback en Meli Dólar (tarjeta Mercado Pago). Vendedor: M MOMA, Tienda oficial, Mercado Líder Platinum, 4.7/5 (14 opiniones), envío gratis. Caveat: el verificado es el tapete de PVC de 183×61 cm; el de NBR 185×65 cm cuesta $1,255. Verificado en vivo 2 dic 2026.",
+      "note": "Precio de lista $298 MXN, 16% OFF. Precio efectivo $244.02 MXN con cashback en Meli Dólar (tarjeta Mercado Pago). Vendedor: M MOMA, Tienda oficial, Mercado Líder Platinum, 4.7/5 (14 opiniones), envío gratis. Verificado en vivo 2 dic 2026.",
       "source": "Mercado Libre MX — M MOMA, Tienda oficial (MLM-2207606419)",
       "source_date": "2026-12-02",
       "status": "verified"
     },
     "stores": [
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: el precio verificado es el tapete de PVC de 183×61 cm; el de NBR de 185×65 cm cuesta $1,255."
   },
   {
     "category": "wearables",
@@ -827,14 +832,15 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio efectivo $784 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: FIT STORE, Tienda oficial, Mercado Líder Platinum, 4.7/5 (103 opiniones), envío gratis. Caveat: una reseña duda de la autenticidad del producto. Pre-entreno, 50 servicios (la ficha indica 470 g). Verificado en vivo 1 dic 2026.",
+      "note": "Precio efectivo $784 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: FIT STORE, Tienda oficial, Mercado Líder Platinum, 4.7/5 (103 opiniones), envío gratis. Pre-entreno, 50 servicios (la ficha indica 470 g). Verificado en vivo 1 dic 2026.",
       "source": "Mercado Libre MX — FIT STORE, Tienda oficial (MLM70644806)",
       "source_date": "2026-12-01",
       "status": "verified"
     },
     "stores": [
       "mercadolibre-mx"
-    ]
+    ],
+    "warning": "Atención: una reseña duda de la autenticidad del producto."
   },
   {
     "category": "equipo",

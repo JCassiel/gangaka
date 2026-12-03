@@ -1333,6 +1333,33 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "puede recibir una comisión sin costo extra para ti" in switch
 
 
+def test_fichas_con_banner_de_advertencia(tmp_path):
+    """P0-7 (auditorías 2 dic 2026): los 6 productos con advertencia
+    muestran un banner ámbar junto al precio, en español claro y sin
+    la palabra inglesa "Caveat" en ninguna ficha."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    expected = {
+        "nintendo-switch-2": "región de comercialización japonesa",
+        "huawei-freeclip": "no la tienda oficial de Huawei",
+        "walking-pad-bluelander": "marca ENDORFIT",
+        "kettlebell-12kg-hierro": "no es tienda oficial",
+        "tapete-monzo-pvc": "tapete de PVC de 183×61 cm",
+        "cellucor-c4-original": "duda de la autenticidad",
+    }
+    for pid, fragment in expected.items():
+        text = (out / "producto" / pid / "index.html").read_text(encoding="utf-8")
+        assert 'class="product-warning"' in text, pid
+        assert fragment in text, pid
+    # Ninguna ficha muestra "Caveat".
+    for ficha in (out / "producto").glob("*/index.html"):
+        assert "Caveat" not in ficha.read_text(encoding="utf-8"), ficha
+    # Switch 2: los $15 de Meli Dólar son crédito, no descuento directo.
+    switch = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert "no un descuento directo" in switch
+
+
 def test_paginas_por_categoria(tmp_path):
     """P1-15: /categoria/<slug>/ por cada categoría con productos
     publicables (12); en el sitemap; enlazadas desde nichos, fichas y
