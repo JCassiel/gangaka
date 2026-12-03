@@ -712,6 +712,15 @@ h3 {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
+/* El display:flex de arriba le gana a la regla [hidden] del navegador,
+ * así que el filtro de categorías del JS escondía las tarjetas sin que
+ * se notaran (el contador sí cambiaba). Sin esta regla, hidden no
+ * oculta nada. Mismo truco que .filter-bar[hidden] y
+ * .pagination[hidden] más abajo. */
+.product-card[hidden] {
+  display: none;
+}
+
 .product-card:nth-child(2) { animation-delay: 0.04s; }
 .product-card:nth-child(3) { animation-delay: 0.08s; }
 .product-card:nth-child(4) { animation-delay: 0.12s; }
