@@ -779,6 +779,12 @@ h3 {
   color: var(--acento-tinta);
 }
 
+.radar-badge--new {
+  background: transparent;
+  color: var(--texto-suave);
+  border: 1px solid var(--linea);
+}
+
 .radar-badge--good {
   background: var(--acento-suave);
   color: var(--acento);

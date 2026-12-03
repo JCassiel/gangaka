@@ -196,7 +196,8 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     html_text = read(out, "blog", "ayn-thor-base", "index.html")
     assert "AYN Thor Base 8+128 hoy: MX$6,612.56–7,632.56 (buen precio)" in html_text
     assert "VEREDICTO" in html_text
-    assert "Mínimo de 1 día" in html_text
+    assert "En monitoreo desde" in html_text
+    assert "Mínimo de 1 día" not in html_text
     assert "Mínimo histórico" not in html_text
     assert "Confianza del mínimo: baja" in html_text
     assert "1 observación" in html_text

@@ -148,9 +148,12 @@ HISTORY_SOURCE_LABELS = {
 # Texto del veredicto para el título SEO del post (plan §3.2).
 VERDICT_LABELS = {"min": "mínimo histórico", "good": "buen precio", "wait": "espera"}
 
-# "Mínimo histórico" solo con historial suficiente (P0-2): con menos
-# observaciones el mínimo es solo "de N días (M observaciones)". El mismo
-# umbral que la confianza "alta" del veredicto del post.
+# Escalera de mínimo por antigüedad (auditorías 2 dic 2026): con 1
+# observación no hay mínimo que presumir ("Nuevo en el Radar"); con
+# menos de 7 días distintos, "Recopilando historial"; con 7/30/90 días
+# distintos, "Mínimo de 7/30/90 días". MIN_OBSERVATIONS_HISTORICO
+# sigue siendo el umbral del medidor de valor (38/50 con historial
+# corto) y de la confianza "alta" del veredicto del post.
 MIN_OBSERVATIONS_HISTORICO = 7
 
 
@@ -575,16 +578,42 @@ def recommender_data(publishable: list, history: list) -> dict:
     return {"handhelds": handhelds, "suplementos": sups}
 
 
+def history_label(stats: dict) -> tuple[str, str]:
+    """(etiqueta, clase CSS) del mínimo según la antigüedad del historial.
+
+    1 observación: "Nuevo en el Radar" (sin pretender un mínimo);
+    <7 días distintos: "Recopilando historial"; 7/30/90 días distintos:
+    "Mínimo de 7/30/90 días". Nunca "Mínimo histórico" con 1 dato."""
+    n = stats["count"]
+    days = stats["days"]
+    if n <= 1:
+        return "Nuevo en el Radar", "radar-badge--new"
+    if days >= 90:
+        return "Mínimo de 90 días", "radar-badge--min"
+    if days >= 30:
+        return "Mínimo de 30 días", "radar-badge--min"
+    if days >= 7:
+        return "Mínimo de 7 días", "radar-badge--min"
+    return "Recopilando historial", "radar-badge--good"
+
+
 def history_html(product: dict, history: list) -> str:
-    """Línea de mínimo: "Mínimo histórico" solo con ≥7 observaciones;
-    con menos, "Mínimo de N días" (nunca "histórico" con 1 dato)."""
+    """Línea de mínimo por antigüedad: con 1 observación no hay mínimo
+    que presumir ("En monitoreo desde… · 1ª verificación: $X"); con
+    menos de 7 días, "Recopilando historial"; con 7/30/90 días,
+    "Mínimo de 7/30/90 días"."""
     stats = price_history_stats(product["id"], history, product["price"]["currency"])
     if not stats["min"]:
         return ""
     cur = product["price"]["currency"]
     n = stats["count"]
-    label = ("Mínimo histórico" if n >= MIN_OBSERVATIONS_HISTORICO
-             else f"Mínimo de {stats['days']} {_dia_word(stats['days'])}")
+    if n <= 1:
+        return (
+            f'<p class="product-history">En monitoreo desde {stats["first_date"]} · '
+            f'1ª verificación: <span class="badge-min">'
+            f'{format_money(stats["min"], cur)}</span></p>'
+        )
+    label, _ = history_label(stats)
     return (
         f'<p class="product-history">{label}: '
         f'<span class="badge-min">{format_money(stats["min"], cur)}</span> · '
@@ -757,8 +786,9 @@ def sparkline_svg(observations: list, width: int, height: int, variant: str) -> 
 
 
 def price_badge(product: dict, history: list) -> str:
-    """Badge de radar: Mínimo histórico (≥7 obs) | Mínimo de N días |
-    Buen precio | '' (sin historial)."""
+    """Badge de radar por antigüedad: "Nuevo en el Radar" (1 obs) |
+    "Recopilando historial" (<7 días) | "Mínimo de 7/30/90 días" |
+    "Buen precio" (≤5% sobre el mínimo) | '' (sin historial)."""
     cur = current_amount(product)
     if cur is None:
         return ""
@@ -767,11 +797,8 @@ def price_badge(product: dict, history: list) -> str:
         return ""
     lo = stats["min"]
     if cur <= lo:
-        if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
-            return '<span class="radar-badge radar-badge--min">Mínimo histórico</span>'
-        days = stats["days"]
-        return (f'<span class="radar-badge radar-badge--good">'
-                f"Mínimo de {days} {_dia_word(days)}</span>")
+        label, cls = history_label(stats)
+        return f'<span class="radar-badge {cls}">{label}</span>'
     if cur <= lo * 1.05:
         return '<span class="radar-badge radar-badge--good">Buen precio</span>'
     return ""
@@ -814,14 +841,16 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
     if cur <= lo:
         if cur < lo:
             diff = format_money(lo - cur, cur_money)
-            if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
-                return f"Hoy está {diff} bajo su mínimo histórico", "min"
+            if stats["days"] >= 7:
+                return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "min"
             return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "good"
-        if stats["count"] >= MIN_OBSERVATIONS_HISTORICO:
-            return "Está en su mínimo histórico", "min"
+        if stats["count"] <= 1:
+            return "Nuevo en el Radar: primera verificación", "good"
+        if stats["days"] >= 7:
+            return f"Está en su mínimo de {days} {_dia_word(days)}", "min"
         n = stats["count"]
-        return (f"Está en su mínimo de {days} {_dia_word(days)} "
-                f"({n} {_observacion_word(n)})", "good")
+        return (f"Recopilando historial: en su mínimo de {days} "
+                f"{_dia_word(days)} ({n} {_observacion_word(n)})", "good")
     diff = format_money(cur - lo, cur_money)
     if cur <= lo * 1.05:
         return f"Está {diff} sobre su mínimo: buen precio", "good"
@@ -2020,9 +2049,15 @@ def product_card(product: dict, rates: dict, history: list) -> str:
         "data_value": str(value_score(product, history)["total"]),
         "card_badge": price_badge(product, history),
         "card_value": value_chip_html(product, history),
-        "card_sparkline": sparkline_svg(
-            price_observations(product["id"], history, product["price"]["currency"]),
-            220, 48, "card",
+        # Sin sparkline en la tarjeta con <5 obs o <7 días: un punto
+        # (o dos) no es un historial y solo ocupa espacio. En la ficha
+        # el sparkline de detalle se queda cuando hay datos.
+        "card_sparkline": (
+            sparkline_svg(
+                price_observations(product["id"], history,
+                                   product["price"]["currency"]),
+                220, 48, "card",
+            ) if stats["count"] >= 5 and stats["days"] >= 7 else ""
         ),
         "price_html": price_html(product, rates),
         "price_per_unit_html": price_per_unit_html(product),

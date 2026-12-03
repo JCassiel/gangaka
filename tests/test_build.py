@@ -110,10 +110,12 @@ def test_sparkline_dos_observaciones_linea_y_minimo():
 def test_price_badge_minimo_y_buen_precio():
     history = load("price_history.json")
     by_id = {p["id"]: p for p in load("products.json")}
-    # La Claw nueva tiene 1 sola observación: nunca "Mínimo histórico",
-    # solo "Mínimo de 1 día" (P0-2).
-    assert "Mínimo de 1 día" in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
+    # La Claw nueva tiene 1 sola observación: nunca "Mínimo histórico"
+    # ni "Mínimo de 1 día": es "Nuevo en el Radar" (escalera por
+    # antigüedad, auditorías 2 dic 2026).
+    assert "Nuevo en el Radar" in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
     assert "Mínimo histórico" not in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
+    assert "Mínimo de 1 día" not in B.price_badge(by_id["msi-claw-8-ai-plus-nueva"], history)
     prod = {"id": "x", "price": {"status": "verified", "currency": "MXN", "amount": 1030}}
     hist = [{"product_id": "x", "date": "2026-12-01", "amount": 1000, "currency": "MXN"}]
     assert "Buen precio" in B.price_badge(prod, hist)
@@ -121,13 +123,15 @@ def test_price_badge_minimo_y_buen_precio():
     assert B.price_badge(prod, hist) == ""
     pending = {"id": "x", "price": {"status": "pending", "currency": "MXN"}}
     assert B.price_badge(pending, hist) == ""
-    # Con 7 observaciones en 7 días sí es "Mínimo histórico"; con 6, no.
+    # Con 7 observaciones en 7 días sí es "Mínimo de 7 días"; con 6 días,
+    # "Recopilando historial" (nunca "Mínimo histórico" en el badge).
     prod7 = {"id": "y", "price": {"status": "verified", "currency": "MXN", "amount": 1000}}
     hist7 = [{"product_id": "y", "date": f"2026-11-{24 + i:02d}",
               "amount": 1000, "currency": "MXN"} for i in range(7)]
-    assert "Mínimo histórico" in B.price_badge(prod7, hist7)
-    assert "Mínimo histórico" not in B.price_badge(prod7, hist7[:6])
-    assert "Mínimo de 6 días" in B.price_badge(prod7, hist7[:6])
+    assert "Mínimo de 7 días" in B.price_badge(prod7, hist7)
+    assert "Mínimo histórico" not in B.price_badge(prod7, hist7)
+    assert "Mínimo de 7 días" not in B.price_badge(prod7, hist7[:6])
+    assert "Recopilando historial" in B.price_badge(prod7, hist7[:6])
 
 
 def test_featured_order_y_veredicto():
@@ -141,8 +145,9 @@ def test_featured_order_y_veredicto():
     # "1MORE SonoFlow").
     assert ordered[0]["id"] == "1more-open-ear-s21"
     verdict, tone = B.featured_verdict(ordered[0], history)
-    # 1 sola observación: "mínimo de 1 día", nunca "mínimo histórico" (P0-2).
-    assert verdict == "Está en su mínimo de 1 día (1 observación)"
+    # 1 sola observación: "Nuevo en el Radar", nunca "mínimo histórico"
+    # ni "mínimo de 1 día" (escalera por antigüedad, auditorías 2 dic 2026).
+    assert verdict == "Nuevo en el Radar: primera verificación"
     assert tone == "good"
 def _value_product(amount, note="", status="verified"):
     return {"id": "x", "price": {"status": status, "currency": "MXN",
@@ -1103,12 +1108,15 @@ def test_build_home_radar_del_dia(tmp_path):
     # de esa fecha.
     assert "/producto/baseus-bowie-mh1/" in home
     assert "Baseus Bowie MH1" in home
-    # Ningún producto tiene ≥7 observaciones: no hay badge de
-    # "Mínimo histórico" en la home; los badges dicen "Mínimo de 1 día".
+    # Ningún producto tiene ≥7 días de historial: no hay badge de
+    # "Mínimo de 7 días" en la home; los de 1 obs dicen "Nuevo en el
+    # Radar" y los de 2 obs "Recopilando historial".
     assert "radar-badge--min" not in home
-    assert "Mínimo de 1 día" in home
-    # 131 verificados + 4 del teaser de errores de precio (P1-17).
-    assert home.count("sparkline sparkline--card") == 167
+    assert "Mínimo de 1 día" not in home
+    assert "Nuevo en el Radar" in home
+    # Sin sparkline en tarjetas: ningún producto tiene ≥5 obs y ≥7 días
+    # (la gráfica vuelve sola cuando el historial crezca).
+    assert home.count("sparkline sparkline--card") == 0
 
 
 def test_pagina_404_real(tmp_path):
@@ -1652,8 +1660,9 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
                    'data-sort', 'data-pagination', 'data-no-results',
                    'data-filter-categories'):
         assert marker in home, f"home sin {marker}"
-    # 131 verificados + 4 del teaser de errores de precio (P1-17).
-    assert home.count("sparkline sparkline--card") == 167
+    # 131 verificados + 4 del teaser de errores de precio (P1-17), pero
+    # sin sparkline en tarjetas hasta tener ≥5 obs y ≥7 días (P0-4).
+    assert home.count("sparkline sparkline--card") == 0
     assert 'data-name="nintendo switch 2"' in home
     assert 'data-price="10999"' in home
     assert 'data-ratio="1.0000"' in home
