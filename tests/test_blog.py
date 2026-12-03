@@ -80,7 +80,7 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 156
+    assert len(posts) == 159
     assert errors == []
     assert drafts == 12  # 12 borradores: 3 guías P1-18 + 3 comparativas P1-21 + 6 juegos digitales (2 dic)
 
@@ -93,6 +93,11 @@ def test_checkout_range_en_datos():
     assert B.checkout_range(by_id["haylou-solar-neo-2"]) == (454.20, 604.33)
     assert B.checkout_range(by_id["xiaomi-poco-x8-pro"]) == (6869.90, 8379.90)
     assert B.checkout_range(by_id["colmi-r12"]) == (657.27, 708.60)
+    # Ronda 30 AE (2 dic 2026): Smart Tag y P50 con checkout menor por
+    # cupones; R02 con checkout MAYOR por impuestos.
+    assert B.checkout_range(by_id["ugreen-smart-tag"]) == (195.90, 265.90)
+    assert B.checkout_range(by_id["colmi-r02"]) == (431.65, 463.90)
+    assert B.checkout_range(by_id["1more-penta-driver-p50"]) == (1695.32, 1934.09)
     assert B.checkout_range(by_id["ayn-thor-max"]) == (9156.64, 10876.64)
     assert B.checkout_range(by_id["nintendo-switch-2"]) is None
     assert B.checkout_range(by_id["sony-wh-1000xm5"]) is None
@@ -128,8 +133,8 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 338
-    assert summary["posts"] == 156
+    assert summary["pages"] == 345
+    assert summary["posts"] == 159
     assert summary["drafts"] == 12
     blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
     assert "Próximamente" not in blog_index
@@ -171,12 +176,12 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 338  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic)
+    assert summary["pages"] == 345  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic)
 
-    assert summary["posts"] == 156
+    assert summary["posts"] == 159
     assert summary["drafts"] == 12  # 12 borradores: 3 guías P1-18 + 3 comparativas P1-21 + 6 juegos digitales (2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 338
+    assert sitemap.count("<url>") == 345
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -390,12 +395,12 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 338  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic)
+    assert summary["pages"] == 345  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic)
 
-    assert summary["posts"] == 156
+    assert summary["posts"] == 159
     assert summary["drafts"] == 12  # 12 borradores: 3 guías P1-18 + 3 comparativas P1-21 + 6 juegos digitales (2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 338
+    assert sitemap.count("<url>") == 345
     esperados = {
         "xiaomi-smart-band-9-active": (
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (buen precio)",
@@ -430,12 +435,12 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 338  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic)
+    assert summary["pages"] == 345  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic)
 
-    assert summary["posts"] == 156
+    assert summary["posts"] == 159
     assert summary["drafts"] == 12  # 12 borradores: 3 guías P1-18 + 3 comparativas P1-21 + 6 juegos digitales (2 dic)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 338
+    assert sitemap.count("<url>") == 345
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
@@ -562,7 +567,7 @@ def test_breadcrumb_jsonld_en_ficha_post_categoria_nicho_pais(published_site):
 def test_sitemap_lastmod_real_e_imagenes(published_site):
     out, _ = published_site
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 338
+    assert sitemap.count("<url>") == 345
     assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
     # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
     assert "<lastmod>2026-12-01</lastmod>" in sitemap
@@ -582,7 +587,7 @@ def test_feed_rss_con_imagenes(published_site):
     assert "<title>Gangaka — Blog</title>" in feed
     assert "<link>https://gangaka.com/blog/</link>" in feed
     assert "<language>es-MX</language>" in feed
-    assert feed.count("<item>") == 156
+    assert feed.count("<item>") == 159
     assert "https://gangaka.com/blog/ayn-thor-base/" in feed
     assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
             'type="image/jpeg" width="1200" height="900" />' in feed)

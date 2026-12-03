@@ -4253,5 +4253,89 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "localizadores",
+    "external_ids": {
+      "aliexpress": "1005008463038071"
+    },
+    "id": "ugreen-smart-tag",
+    "image": "ugreen-smart-tag.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4F5HN3r"
+    },
+    "name": "UGREEN Smart Tag",
+    "niche": "tech",
+    "price": {
+      "amount": 265.9,
+      "checkout_max": 265.9,
+      "checkout_min": 195.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (367 reseñas), 2,000+ vendidos. Lista MX$458.45 (42% OFF). Variante verificada: 1-Pack Cosmic Black (también Sky Blue, Hot Pink, Light Mocha y packs de 2, 3 y 4). Rastreador Bluetooth con argolla para llavero. Envío gratis, entrega estimada 19–30 dic. Checkout verificado MX$195.90 (cupones y monedas); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005007942688300"
+    },
+    "id": "colmi-r02",
+    "image": "colmi-r02.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3JXSnaH"
+    },
+    "name": "COLMI R02 Smart Ring",
+    "niche": "fitness",
+    "price": {
+      "amount": 431.65,
+      "checkout_max": 463.9,
+      "checkout_min": 431.65,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "ColMi official store, 96.6% positivas, 7,386 seguidores. 4.6/5 (88 reseñas), 900+ vendidos. Lista MX$1,405.78 (69% OFF). Variante verificada: Black, talla 9 (tallas 8, 10, 11 y 12 agotadas en negro). Anillo inteligente con pantalla, monitoreo de salud y modos deporte. Envío gratis, entrega 10–15 dic. Checkout verificado MX$463.90 — el total es MAYOR que la ficha por impuestos (MX$116.56); en AliExpress el impuesto varía por producto y el precio final varía por cuenta y cupones. Ojo: el COLMI R12 ya está cargado; este es el R02, modelo distinto. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — ColMi official store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005008614775391"
+    },
+    "id": "1more-penta-driver-p50",
+    "image": "1more-penta-driver-p50.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3QHucFT"
+    },
+    "name": "1MORE Penta Driver P50",
+    "niche": "tech",
+    "price": {
+      "amount": 1934.09,
+      "checkout_max": 1934.09,
+      "checkout_min": 1695.32,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "1MORE Flagship Store, 94.8% positivas, 9,499 seguidores. 5.0/5 (solo 11 reseñas — base pequeña), 38 vendidos. Lista MX$3,517.24 (45% OFF). Variante verificada: Black, único color, máx. 3 piezas. Audífonos in-ear con cable, cinco drivers por lado. Envío gratis, entrega 12–21 dic. Checkout verificado MX$1,695.32 (cupones y monedas); el precio final varía por cuenta y cupones. Ojo: la base de reseñas es pequeña (11 reseñas) — el 5.0 es prometedor pero con poca evidencia. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — 1MORE Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
