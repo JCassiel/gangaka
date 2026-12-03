@@ -492,12 +492,14 @@
     "niche": "tech",
     "price": {
       "amount": 623.9,
+      "checkout_max": 623.9,
+      "checkout_min": 483.81,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Cyber Monday: MX$623.90 (antes MX$1,075.68, 42% OFF). Envío gratis, entrega estimada 18–29 dic. Cupón opcional en la ficha: MX$100 off en MX$600+ (código MXBF2, vigente hasta 3 dic 19:59 CT) — si el artículo es elegible, quedaría en MX$523.90 (no verificado en checkout; la ficha lo marca 'select items only'). Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (151 reseñas), +900 vendidos, 647 disponibles. Caja M.2 NVMe/SATA 20Gbps con RGB: convierte un SSD M.2 suelto en disco portátil. Verificado en vivo 1 dic 2026.",
+      "note": "Cyber Monday: ficha MX$623.90 (antes MX$1,075.68, 42% OFF). Checkout verificado MX$483.81 (subtotal MX$623.90, ahorro −MX$140.09, envío gratis) — mejor que el cupón MXBF2 de la ficha (MX$100 off en MX$600+, vigente hasta 3 dic 19:59 CT), que lo dejaría en MX$523.90. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Entrega estimada 18–29 dic. Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (151 reseñas), +900 vendidos, 647 disponibles. Caja M.2 NVMe/SATA 20Gbps con RGB: convierte un SSD M.2 suelto en disco portátil. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — Ugreen Official Store (1005008487639799)",
-      "source_date": "2026-12-01",
+      "source_date": "2026-12-02",
       "status": "verified"
     },
     "stores": [
@@ -1170,10 +1172,12 @@
     "niche": "tech",
     "price": {
       "amount": 362.17,
+      "checkout_max": 362.17,
+      "checkout_min": 292.17,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Cyber Monday: ficha MX$362.17 (lista MX$1,005.01, 64% OFF). Precio final aproximado: el cupón MXBF1 (MX$50 OFF en MX$250, vigente hasta 3 dic 19:59 CT) podría bajarlo a MX$312.17 — no verificado en checkout. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 18–29 dic). Vendedor: BASEUS Official Store, 98.6% positivas, 3.5M seguidores, 4.9/5 (681 reseñas), 5,000+ vendidos. Variante 160W Black (única), magnético, USB-C. Verificado en vivo 2 dic 2026.",
+      "note": "Cyber Monday: ficha MX$362.17 (lista MX$1,005.01, 64% OFF). Checkout verificado MX$292.17 (subtotal MX$362.17, ahorro −MX$70.00, envío gratis) — mejor que el cupón MXBF1 de la ficha (MX$50 OFF en MX$250, vigente hasta 3 dic 19:59 CT), que lo dejaría en MX$312.17. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 18–29 dic). Vendedor: BASEUS Official Store, 98.6% positivas, 3.5M seguidores, 4.9/5 (681 reseñas), 5,000+ vendidos. Variante 160W Black (única), magnético, USB-C. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — BASEUS Official Store",
       "source_date": "2026-12-02",
       "status": "verified"

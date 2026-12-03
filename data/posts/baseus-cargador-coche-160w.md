@@ -17,9 +17,7 @@ El cargador del coche siempre es el cuello de botella: cargas el teléfono lento
 
 ## El precio, verificado
 
-En AliExpress, BASEUS Official Store marca el cargador de coche 160W a MX$362.17 (precio de lista MX$1,005.01, 64% OFF), con envío gratis y entrega entre el 18 y el 29 de diciembre. El precio final es aproximado: en AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
-
-Hay un cupón que podría bajarlo más: el MXBF1 (MX$50 OFF en compras de MX$250 o más, vigente hasta el 3 de diciembre a las 19:59 CT) dejaría el total en MX$312.17. Ojo: ese cupón no se verificó en checkout, así que tómalo como posibilidad, no como precio cerrado. El Cyber Monday termina el 3 de diciembre a las 19:59 CT, así que el descuento de la ficha es por tiempo limitado.
+En AliExpress, BASEUS Official Store marca el cargador de coche 160W a MX$362.17 (precio de lista MX$1,005.01, 64% OFF), con envío gratis y entrega entre el 18 y el 29 de diciembre. El checkout verificado es MX$292.17 (subtotal MX$362.17, ahorro de MX$70.00): mejor que el cupón MXBF1 de la ficha (MX$50 OFF en compras de MX$250 o más, vigente hasta el 3 de diciembre a las 19:59 CT), que lo dejaría en MX$312.17. El precio final es un rango, MX$292.17–362.17, porque en AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan. El Cyber Monday termina el 3 de diciembre a las 19:59 CT, así que el descuento de la ficha es por tiempo limitado.
 
 ## Para quién sí
 
@@ -37,7 +35,7 @@ Hay un cupón que podría bajarlo más: el MXBF1 (MX$50 OFF en compras de MX$250
 ## Qué mirar antes de comprar
 
 - Vendedor: BASEUS Official Store, tienda oficial, 98.6% de opiniones positivas, 3.5M de seguidores, 4.9/5 con 681 reseñas, más de 5,000 vendidos.
-- Precio: ficha MX$362.17 frente a lista de MX$1,005.01 (64% OFF); el cupón MXBF1 podría dejarlo en MX$312.17, sin verificar en checkout.
+- Precio: ficha MX$362.17 frente a lista de MX$1,005.01 (64% OFF); checkout verificado MX$292.17 (ahorro de MX$70.00).
 - Envío: gratis, entrega entre el 18 y el 29 de diciembre.
 - Fecha límite: el Cyber Monday termina el 3 de diciembre a las 19:59 CT.
 
@@ -45,7 +43,7 @@ Hay un cupón que podría bajarlo más: el MXBF1 (MX$50 OFF en compras de MX$250
 
 ### ¿Cuánto cuesta el cargador de coche Baseus 160W?
 
-La ficha marca MX$362.17 (lista MX$1,005.01, 64% OFF). El precio final es aproximado, porque en AliExpress el total varía según tu cuenta y cupones; el cupón MXBF1 podría dejarlo en MX$312.17, sin verificar en checkout.
+La ficha marca MX$362.17 (lista MX$1,005.01, 64% OFF) y el checkout verificado es MX$292.17. El precio final es un rango, MX$292.17–362.17, porque en AliExpress el total varía según tu cuenta y cupones.
 
 ### ¿Quién lo vende?
 

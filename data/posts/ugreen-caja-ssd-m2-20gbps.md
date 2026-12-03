@@ -1,7 +1,7 @@
 ---
 slug: ugreen-caja-ssd-m2-20gbps
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 type: product
 product_id: ugreen-caja-ssd-m2-20gbps
 ---
@@ -17,14 +17,14 @@ product_id: ugreen-caja-ssd-m2-20gbps
 
 ## El precio, verificado
 
-En AliExpress, en la tienda oficial de UGREEN, la ficha marca MX$623.90 en Cyber Monday (antes MX$1,075.68, 42% OFF), con envío gratis y entrega estimada del 18 al 29 de diciembre. La ficha muestra además un cupón MXBF2 (MX$100 off en pedidos de MX$600+, vigente hasta el 3 de diciembre a las 19:59 CT): si el artículo es elegible, el total quedaría en MX$523.90, pero eso no está verificado en checkout — la ficha lo marca "select items only".
+En AliExpress, en la tienda oficial de UGREEN, la ficha marca MX$623.90 en Cyber Monday (antes MX$1,075.68, 42% OFF), con envío gratis y entrega estimada del 18 al 29 de diciembre. El checkout verificado es MX$483.81 (subtotal MX$623.90, ahorro de MX$140.09): mejor que el cupón MXBF2 de la ficha (MX$100 off en pedidos de MX$600+, vigente hasta el 3 de diciembre a las 19:59 CT), que lo dejaría en MX$523.90. El precio final es un rango, MX$483.81–623.90, porque en AliExpress el total varía según tu cuenta, por los cupones y bonificaciones que te aparezcan.
 
 ## Para quién sí
 
 - Para quien tiene un SSD M.2 suelto y quiere convertirlo en disco portátil sin comprar uno nuevo.
 - Para quien se quedó sin espacio y no quiere seguir borrando juegos o archivos.
 - Para quien mueve archivos grandes entre computadoras: 20Gbps se nota frente a un USB lento.
-- Para quien ya tiene cuenta de AliExpress con cupones: el MXBF2 de la ficha puede bajar el total a MX$523.90 si el artículo es elegible.
+- Para quien ya tiene cuenta de AliExpress con cupones: el checkout verificado es MX$483.81, mejor que lo que daría el cupón MXBF2 de la ficha (MX$523.90).
 
 ## Para quién no
 
@@ -37,13 +37,13 @@ En AliExpress, en la tienda oficial de UGREEN, la ficha marca MX$623.90 en Cyber
 - Vendedor: Ugreen Official Store (98.6% de valoraciones positivas, 4.9/5 con 151 reseñas, más de 900 vendidos). Compra solo en la tienda oficial.
 - Compatibilidad: caja M.2 NVMe/SATA de 20Gbps con RGB, según la ficha de la tienda oficial.
 - Stock: al verificar el 1 de diciembre quedaban 647 unidades disponibles.
-- Cupones: el MXBF2 (MX$100 off en MX$600+) aparece en la ficha, vigente hasta el 3 de diciembre a las 19:59 CT; la elegibilidad del artículo no está verificada en checkout.
+- Checkout: verificado en MX$483.81 (ahorro de MX$140.09 sobre la ficha); el cupón MXBF2 (MX$100 off en MX$600+) aparece en la ficha, vigente hasta el 3 de diciembre a las 19:59 CT.
 
 ## Preguntas frecuentes
 
 ### ¿El precio final es MX$623.90?
 
-Ese es el precio de la ficha, con envío gratis. Si el cupón MXBF2 de la ficha aplica a este artículo, el total quedaría en MX$523.90; eso no está verificado en checkout.
+La ficha marca MX$623.90, con envío gratis, y el checkout verificado es MX$483.81 (subtotal MX$623.90, ahorro de MX$140.09). El precio final es un rango, MX$483.81–623.90, porque en AliExpress el total varía según tu cuenta y cupones.
 
 ### ¿Sirve para NVMe y para SATA?
 
