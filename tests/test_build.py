@@ -213,7 +213,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # checkout total en Env 1; links del banner SiteStripe/Link Generator).
     assert by_id["haylou-solar-neo-2"]["price"]["amount"] == 604.33
     assert by_id["xiaomi-poco-x8-pro"]["price"]["amount"] == 8379.90
-    assert by_id["colmi-r12"]["price"]["amount"] == 657.27
+    assert by_id["colmi-r12"]["price"]["amount"] == 657.12
     # Ronda 30 AE (3 productos, verificación en vivo 2 dic 2026,
     # checkout total en Env 1; links del banner SiteStripe/Link Generator).
     assert by_id["ugreen-smart-tag"]["price"]["amount"] == 265.9
@@ -297,8 +297,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["aiwa-awtwsgprob"]["price"]["amount"] == 418
     assert by_id["anker-soundcore-space-q45"]["price"]["amount"] == 1557.69
     # Ronda 8 AE (2 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["haylou-solar-lite-2"]["price"]["amount"] == 484.31
-    assert by_id["haylou-watch-3"]["price"]["amount"] == 560.83
+    assert by_id["haylou-solar-lite-2"]["price"]["amount"] == 481.83
+    assert by_id["haylou-watch-3"]["price"]["amount"] == 557.95
     # Ronda 9 ML (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["jbl-charge-6"]["price"]["amount"] == 3519.2
     assert by_id["anker-soundcore-select-4-go"]["price"]["amount"] == 359.79
@@ -310,7 +310,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 11 AE (1 producto, verificación en vivo 2 dic 2026, noche).
     assert by_id["colmi-r09"]["price"]["amount"] == 505.69
     # Ronda 13 AE (1 producto, verificación en vivo 2 dic 2026, noche).
-    assert by_id["haylou-watch-faro"]["price"]["amount"] == 374.67
+    assert by_id["haylou-watch-faro"]["price"]["amount"] == 374.51
     # Ronda 14 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["haylou-watch-4s-gps"]["price"]["amount"] == 808.32
     assert by_id["ugreen-uno-hub-6-en-1"]["price"]["amount"] == 463.17
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 192
+    assert len(history) == 196
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

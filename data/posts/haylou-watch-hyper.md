@@ -37,7 +37,7 @@ Una advertencia honesta: este listado tiene solo 54 reseñas (4.7/5) y 235 vendi
 - Para quien lo necesita esta semana: el envío llega entre el 12 y el 23 de diciembre.
 - Para quien no quiere depender de cupones: sin el código MXBF4 el total sería MX$1,326.11.
 - Para quien solo compra productos con cientos de reseñas: este listado tiene 54 reseñas y 235 vendidos, poco frente a otros Haylou.
-- Para quien busca el modelo más barato de la marca: el Watch Faro tiene checkout verificado de MX$401.88 y el Solar Ultra GPS de MX$1,000.32, ambos con más reseñas.
+- Para quien busca el modelo más barato de la marca: el Watch Faro tiene checkout verificado de MX$401.72 y el Solar Ultra GPS de MX$1,000.32, ambos con más reseñas.
 
 ## Qué mirar antes de comprar
 

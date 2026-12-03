@@ -92,7 +92,7 @@ def test_checkout_range_en_datos():
     # cupones; R12 con checkout MAYOR por impuestos.
     assert B.checkout_range(by_id["haylou-solar-neo-2"]) == (454.20, 604.33)
     assert B.checkout_range(by_id["xiaomi-poco-x8-pro"]) == (6869.90, 8379.90)
-    assert B.checkout_range(by_id["colmi-r12"]) == (657.27, 708.60)
+    assert B.checkout_range(by_id["colmi-r12"]) == (657.12, 708.45)
     # Ronda 30 AE (2 dic 2026): Smart Tag y P50 con checkout menor por
     # cupones; R02 con checkout MAYOR por impuestos.
     assert B.checkout_range(by_id["ugreen-smart-tag"]) == (195.90, 265.90)
