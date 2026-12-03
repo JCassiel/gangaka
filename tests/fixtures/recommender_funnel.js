@@ -155,8 +155,33 @@ const motivo17 = R.reasonFor(data.handhelds[0], "price", 8000, 1500);
 check("por debajo del rango: motivo honesto con ambas cifras",
   motivo17.includes("Por debajo de tu presupuesto") && motivo17.includes("900") && motivo17.includes("1,500") && !motivo17.includes("en tu presupuesto"), motivo17);
 
+// 18) G10: RG35XX H ($1,499) como alternativa NUNCA afirma ser
+//    "el precio más bajo" cuando la PRO ($1,195) es la principal.
+const rg = { handhelds: [
+  H("rg35xx-pro", 1195, 4.6, 300, 66),
+  H("rg35xx-h", 1499, 4.5, 250, 64),
+  H("switch-2", 10999, 4.8, 900, 77),
+], suplementos: [] };
+r = R.recommendFromData(rg, "handhelds", { budget: "1500", priority: "price" });
+check("G10 RG35XX: principal es la PRO", eq(r.top[0].id, "rg35xx-pro"), r.top.map(c => c.id).join(","));
+const alt18 = R.reasonFor(r.top[1], "price", r.bandTop, r.bandLo, true);
+check("G10 RG35XX H: alternativa no dice 'el precio más bajo'",
+  !alt18.includes("El precio más bajo") && alt18.includes("También en tu presupuesto") && alt18.includes("1,499"), alt18);
+
+// 19) G10: candidato único en banda → inBandCount === 1.
+r = R.recommendFromData(data, "suplementos", { type: "proteína", budget: "any", priority: "price" });
+check("G10 candidato único: inBandCount 1", r.inBandCount === 1 && r.top.length === 1, "inBandCount=" + r.inBandCount);
+
+// 20) G10: las 3 prioridades coinciden cuando hay un solo elegible.
+const soloUno = { handhelds: [H("unico", 900, 4.2, 50, 70), H("caro", 7500, null, null, 60)], suplementos: [] };
+const tops20 = ["price", "value", "premium"].map(p =>
+  R.recommendFromData(soloUno, "handhelds", { budget: "1500", priority: p }).top[0]);
+check("G10 convergencia: las 3 prioridades devuelven el mismo",
+  tops20.every(t => t && t.id === "unico"), tops20.map(t => t && t.id).join(","));
+check("G10 convergencia: inBandCount 1", R.recommendFromData(soloUno, "handhelds", { budget: "1500", priority: "price" }).inBandCount === 1);
+
 if (failures.length) {
   console.error("\n" + failures.length + " fallo(s):\n- " + failures.join("\n- "));
   process.exit(1);
 }
-console.log("\nEmbudo OK: " + 17 + " grupos de aserciones en verde.");
+console.log("\nEmbudo OK: " + 20 + " grupos de aserciones en verde.");

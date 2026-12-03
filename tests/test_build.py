@@ -2583,3 +2583,28 @@ def test_top5_desde_datos_vivos():
     assert links[:5] == top5
     assert links[5] == "baseus-cargador-coche-160w"
     assert "2026-12-03" in post
+
+
+def test_g10_explicaciones_recomendador(tmp_path):
+    """G10: las explicaciones de candidato único, convergencia y falta
+    de alternativas existen en el main.js construido; y el rating
+    compartido de Thor Base/Max (4.9/5, 1,727) viene de los datos
+    fuente (la tienda agrega reseñas en la familia), no es un dato
+    duplicado por el código: parse_rating lee cada nota por separado."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "Solo encontramos una alternativa elegible en ese presupuesto." in js
+    assert "No encontramos otras alternativas en ese presupuesto." in js
+    assert "Las 3 prioridades coinciden:" in js
+    assert "Te quedan " in js and "dentro de tu presupuesto." in js
+    products = load("products.json")
+    notes = {}
+    for pid in ("ayn-thor-max", "ayn-thor-base"):
+        pr = next(p for p in products if p["id"] == pid)
+        notes[pid] = pr["price"].get("note") or ""
+    assert "4.9/5 (1,727 reseñas)" in notes["ayn-thor-max"]
+    assert "4.9/5 (1,727 reseñas)" in notes["ayn-thor-base"]
+    for pid, note in notes.items():
+        rating, reviews = B.parse_rating(note)
+        assert (rating, reviews) == (4.9, 1727), pid

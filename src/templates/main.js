@@ -614,7 +614,10 @@
         return a.price - b.price;
       });
     }
-    return { top: picked.slice(0, 3), priority, fallback, bandTop, bandLo };
+    return { top: picked.slice(0, 3), priority, fallback, bandTop, bandLo,
+             // G10: cuántos candidatos elegibles había en banda (para la
+             // explicación de candidato único) y tamaño del pool.
+             inBandCount: inBand.length, poolSize: pool.length };
   }
 
   // Motivo honesto con cifras reales. Reglas:
@@ -623,9 +626,12 @@
   //   "en tu presupuesto": dice "el más cercano a tu presupuesto" e
   //   indica ambas cifras (tope y precio). Lo mismo si queda por debajo
   //   del rango elegido (bandLo).
-  // - alt=true: motivo neutro propio de la alternativa, con sus cifras;
-  //   nunca copia el motivo de la recomendación principal.
-  function reasonFor(item, priority, bandTop, bandLo, alt) {
+  // - isAlternative=true: motivo neutro propio de la alternativa, con
+  //   sus cifras; nunca copia el motivo de la recomendación principal
+  //   y NUNCA afirma ser "el precio más bajo" (G10: esa afirmación es
+  //   solo del principal; la RG35XX H a $1,499 no es "la más barata"
+  //   cuando la PRO a $1,195 es la principal).
+  function reasonFor(item, priority, bandTop, bandLo, isAlternative) {
     const lo = bandLo || 0;
     const over = Number.isFinite(bandTop) && item.price >= bandTop;
     const under = lo > 0 && item.price < lo;
@@ -643,7 +649,7 @@
     const nearTxt = over ? "el más cercano a tu presupuesto"
       : under ? "el más cercano por debajo de tu presupuesto" : null;
 
-    if (alt) {
+    if (isAlternative) {
       const suffix = over ? " (tope " + topTxt + ")"
         : under ? " (desde " + loTxt + ")" : "";
       if (priority === "value" && item.value != null) {
@@ -741,18 +747,45 @@
           budget: (form.querySelector('input[name$="-budget"]:checked') || {}).value || "any",
           priority: (form.querySelector('input[name$="-priority"]:checked') || {}).value || "price",
         };
-        const { top, priority, fallback, bandTop, bandLo } = recommendFromData(data, quiz, opts);
+        const { top, priority, fallback, bandTop, bandLo, inBandCount } = recommendFromData(data, quiz, opts);
         if (!top.length) {
           out.innerHTML = "<p><strong>Sin resultados.</strong> No hay productos de este tipo en el catálogo por ahora.</p>";
         } else {
           const label = RECOMMENDER_PRIORITY_LABELS[priority] || priority;
           const main = resultCard(top[0], priority, bandTop, bandLo, true);
           const alts = top.slice(1).map(item => resultCard(item, priority, bandTop, bandLo, false)).join("");
+          // G10: si las 3 prioridades coinciden en el mismo producto,
+          // se dice (no es un fallo: es el más barato, el de mejor
+          // valor y el de mejor calidad en banda a la vez).
+          let converge = "";
+          if (!fallback && top.length) {
+            const tops = ["price", "value", "premium"].map(p =>
+              recommendFromData(data, quiz, { ...opts, priority: p }).top[0]);
+            if (tops.every(t => t && t.id === top[0].id)) {
+              converge = "<p><strong>Las 3 prioridades coinciden:</strong> es el más barato, el de mejor valor y el de mejor calidad dentro de tu presupuesto.</p>";
+            }
+          }
+          // G10: candidato único y sin alternativas se explican, nunca
+          // se ocultan en silencio.
+          let unico = "";
+          if (!fallback && inBandCount === 1) {
+            const restante = Number.isFinite(bandTop)
+              ? bandTop - top[0].price : null;
+            unico = "<p><strong>Solo encontramos una alternativa elegible en ese presupuesto.</strong>"
+              + (restante != null && restante > 0
+                ? " Te quedan " + formatMoney(restante, top[0].currency) + " dentro de tu presupuesto."
+                : "")
+              + "</p>";
+          } else if (top.length === 1) {
+            unico = "<p><strong>No encontramos otras alternativas en ese presupuesto.</strong></p>";
+          }
           out.innerHTML = "<p><strong>Tu prioridad:</strong> " + esc(label) + "</p>"
             + (fallback
               ? "<p><strong>Ninguno en ese presupuesto:</strong> el más cercano es este.</p>"
               : "")
+            + converge
             + main
+            + unico
             + (alts ? "<p class=\"eyebrow\">ALTERNATIVAS</p><div class=\"quiz-result-alts\">" + alts + "</div>" : "")
             + "<p>Precios verificados; revisa la ficha para el historial completo.</p>";
         }
