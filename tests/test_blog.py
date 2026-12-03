@@ -158,10 +158,10 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     assert "/blog/skullcandy-smokin-buds-360-xt/" not in blog_index
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
-    # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): Band 10 Pro, Robot Vacuum S40 y Robot Vacuum E5 (2 dic).
-    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40",
-                 "xiaomi-robot-vacuum-e5"):
+    # La home lista los 3 más recientes: el Top 5 regenerado (3 dic) y
+    # luego los de 2 dic por slug descendente (Band 10 Pro, Robot Vacuum S40).
+    for slug in ("top-5-mayor-descuento-diciembre-2026",
+                 "xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40"):
         assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
 
@@ -240,12 +240,14 @@ def test_post_listicle_top5(published_site):
     html_text = read(out, "blog", "top-5-mayor-descuento-diciembre-2026", "index.html")
     assert "Top 5 ofertas con mayor descuento (diciembre 2026)" in html_text
     assert '"@type": "Article"' in html_text
-    # Los 5 puestos, cada uno con enlace a su ficha.
-    for pid in ("huawei-freeclip-2", "huawei-freeclip",
-                "mario-kart-world-switch-2", "nintendo-switch-2", "ayn-thor-max"):
+    # Los 5 puestos + la mención, cada uno con enlace a su ficha
+    # (G09: regenerado 3 dic desde los datos vivos).
+    for pid in ("magcubic-hy300-pro", "colmi-r02",
+                "1more-sonoflow-mini-hq20", "qcy-melobuds-pro",
+                "soundpeats-pearlclip-pro", "baseus-cargador-coche-160w"):
         assert f"/producto/{pid}/" in html_text
-    assert "42% OFF" in html_text
-    assert "35% OFF" in html_text
+    assert "70% OFF" in html_text
+    assert "69% OFF" in html_text
     # El criterio explica por qué los Sony XM5 no entran.
     assert "WH-1000XM5" in html_text
     assert "no publica precio de lista" in html_text
@@ -264,12 +266,12 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "Leer el análisis completo en el blog" in ficha_ps5
     assert "/blog/playstation-5-slim-digital-825gb/" in ficha_ps5
     home = read(out, "index.html")
-    # La home lista los 3 más recientes (misma fecha: desempata el slug
-    # descendente): Band 10 Pro, Robot Vacuum S40 y Robot Vacuum E5 (2 dic). TV Box queda fuera
+    # La home lista los 3 más recientes: el Top 5 regenerado (3 dic) y
+    # luego los de 2 dic por slug descendente (Band 10 Pro, Robot Vacuum S40). TV Box queda fuera
     # del top 3 pero sí está en el índice del blog.
+    assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
     assert "/blog/xiaomi-smart-band-10-pro/" in home
     assert "/blog/xiaomi-robot-vacuum-s40/" in home
-    assert "/blog/xiaomi-robot-vacuum-e5/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index
@@ -428,11 +430,12 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         assert link in html_text
         assert '"@type": "Article"' in html_text
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
-    # Con los 4 publicados, la home lista los 3 más recientes (misma
-    # fecha: desempata el slug descendente): Band 10 Pro, Robot Vacuum S40 y Robot Vacuum E5 (2 dic).
+    # Con los 4 publicados, la home lista los 3 más recientes: el Top 5
+    # regenerado (3 dic) y luego los de 2 dic por slug descendente
+    # (Band 10 Pro, Robot Vacuum S40).
     home = read(out, "index.html")
-    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40",
-                 "xiaomi-robot-vacuum-e5"):
+    for slug in ("top-5-mayor-descuento-diciembre-2026",
+                 "xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40"):
         assert f"/blog/{slug}/" in home
 
 
@@ -459,11 +462,12 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
         assert f"/producto/{pid}/" in html_text
     assert "61% OFF" in html_text
     assert "48% OFF" in html_text
-    # La home lista los mismos 3 más recientes (el slug del listicle
+    # La home lista los 3 más recientes: el Top 5 regenerado (3 dic) y
+    # luego los de 2 dic por slug descendente (el slug del listicle
     # fitness queda por debajo de los Xiaomi al desempatar).
     home = read(out, "index.html")
-    for slug in ("xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40",
-                 "xiaomi-robot-vacuum-e5"):
+    for slug in ("top-5-mayor-descuento-diciembre-2026",
+                 "xiaomi-smart-band-10-pro", "xiaomi-robot-vacuum-s40"):
         assert f"/blog/{slug}/" in home
 
 
