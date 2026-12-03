@@ -1518,5 +1518,21 @@
     "product_id": "kz-zsn-pro-x",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 1979,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "huawei-watch-fit-4",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 5039.2,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "garmin-vivoactive-6",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

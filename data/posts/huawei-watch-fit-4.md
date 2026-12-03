@@ -6,7 +6,7 @@ type: product
 product_id: huawei-watch-fit-4
 ---
 
-Un reloj que solo da la hora no te dice nada de tu día: ni cuánto caminaste, ni cómo dormiste, ni si tu corazón se aceleró en esa subida. El Huawei Watch Fit 4 es un reloj con GPS y pantalla AMOLED que te pone toda esa información en la muñeca, sin pagar precio de reloj premium. Está en Mercado Libre a $1,997.95 MXN, en la tienda oficial de Huawei, con 42% OFF sobre su precio de lista.
+Un reloj que solo da la hora no te dice nada de tu día: ni cuánto caminaste, ni cómo dormiste, ni si tu corazón se aceleró en esa subida. El Huawei Watch Fit 4 es un reloj con GPS y pantalla AMOLED que te pone toda esa información en la muñeca, sin pagar precio de reloj premium. Está en Mercado Libre a $1,979 MXN, en la tienda oficial de Huawei, con 43% OFF sobre su precio de lista.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,7 +17,7 @@ Un reloj que solo da la hora no te dice nada de tu día: ni cuánto caminaste, n
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Huawei, la ficha marca $1,997.95 MXN en Cyber Monday (antes $3,499, 42% OFF), con envío gratis FULL y entrega el mismo día. La pista era $1,979 con un cupón de $150, pero ese cupón no apareció en la ficha y el precio vivo subió $18.95: el precio efectivo es $1,997.95, no $1,829. Vendedor: Huawei, tienda oficial, MercadoLíder Platinum, con más de 1 millón de ventas, 4.9/5 con 23,562 opiniones y más de 10,000 vendidos. Precio verificado en vivo el 2 de diciembre de 2026.
+En Mercado Libre, en la tienda oficial de Huawei, la ficha marca $1,979 MXN en Cyber Monday (antes $3,499, 43% OFF), con envío gratis FULL y entrega el mismo día. La oferta principal del catálogo es la variante Gris/Morado, publicación #2336547359, sin cupón: el precio bajó $18.95 desde los $1,997.95 registrados. Antes se había visto $1,979 solo como pista con un cupón de $150 que no aparecía en la ficha; ahora la publicación oficial misma está en $1,979. Vendedor: Huawei, tienda oficial, MercadoLíder Platinum, con más de 1 millón de ventas, 4.9/5 con 23,562 opiniones y más de 10,000 vendidos. Precio verificado en vivo el 2 de diciembre de 2026.
 
 ## Para quién sí
 
@@ -28,14 +28,14 @@ En Mercado Libre, en la tienda oficial de Huawei, la ficha marca $1,997.95 MXN e
 
 ## Para quién no
 
-- Para quien esperaba pagar $1,829: el cupón de $150 no apareció en la ficha y el precio vivo es $1,997.95.
+- Para quien esperaba pagar $1,829 con el cupón de $150: ese cupón nunca apareció; el precio vivo es $1,979 sin cupón.
 - Para quien busca un reloj con todas las apps de un smartwatch caro: este es un reloj de actividad y salud, no un mini teléfono en la muñeca.
 - Para quien lo necesita después del 3 de diciembre sin revisar el precio: la ficha lleva el sello OFERTA IMPERDIBLE de Cyber Monday y el precio puede subir.
 
 ## Qué mirar antes de comprar
 
 - Vendedor: Huawei, tienda oficial (MercadoLíder Platinum, más de 1 millón de ventas, 4.9/5 con 23,562 opiniones, más de 10,000 vendidos). Compra solo en la tienda oficial.
-- Precio: $1,997.95 MXN (antes $3,499, 42% OFF). El cupón de $150 no apareció en la ficha, así que el precio efectivo es $1,997.95.
+- Precio: $1,979 MXN (antes $3,499, 43% OFF), variante Gris/Morado, publicación #2336547359, sin cupón.
 - Funciones: GPS y pantalla AMOLED de 1.82".
 - Envío: gratis FULL, llega hoy.
 - Oferta: Cyber Monday termina el 3 de diciembre a las 19:59 (hora central); la ficha lleva el sello OFERTA IMPERDIBLE y el precio puede subir después de esa fecha.
@@ -44,7 +44,7 @@ En Mercado Libre, en la tienda oficial de Huawei, la ficha marca $1,997.95 MXN e
 
 ### ¿El precio final es $1,829?
 
-No: la pista era $1,979 con un cupón de $150, pero ese cupón no apareció en la ficha y el precio vivo subió a $1,997.95. El precio efectivo es $1,997.95.
+No: la pista era $1,829 con un cupón de $150 que nunca apareció. El precio vivo ahora es $1,979 sin cupón, en la publicación oficial #2336547359 (variante Gris/Morado).
 
 ### ¿Es de la tienda oficial de Huawei?
 

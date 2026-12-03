@@ -286,7 +286,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 561.9
     assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 288.9
     # Ronda 7 ML (3 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["huawei-watch-fit-4"]["price"]["amount"] == 1997.95
+    assert by_id["huawei-watch-fit-4"]["price"]["amount"] == 1979
     assert by_id["samsung-galaxy-buds-fe"]["price"]["amount"] == 1879
     assert by_id["anker-soundcore-boom-go-3i"]["price"]["amount"] == 949
     # Ronda 7 AE (2 productos, verificación en vivo 2 dic 2026, noche).
@@ -303,7 +303,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["jbl-charge-6"]["price"]["amount"] == 3519.2
     assert by_id["anker-soundcore-select-4-go"]["price"]["amount"] == 359.79
     # Ronda 10 ML (1 producto, verificación en vivo 2 dic 2026, noche).
-    assert by_id["garmin-vivoactive-6"]["price"]["amount"] == 5039.0
+    assert by_id["garmin-vivoactive-6"]["price"]["amount"] == 5039.2
     # Ronda 10 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["honor-watch-x5i"]["price"]["amount"] == 795.9
     assert by_id["nothing-ear"]["price"]["amount"] == 2790.9
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 190
+    assert len(history) == 192
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

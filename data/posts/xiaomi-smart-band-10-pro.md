@@ -19,7 +19,7 @@ Te propones caminar más, entrenar seguido y dormir mejor, pero sin un registro 
 
 En Mercado Libre, en la tienda oficial de Xiaomi, la ficha marca $1,260.03 MXN (precio de lista $1,999, 36% OFF), con envío gratis por FULL y llegada mañana. La tienda es Xiaomi, Tienda oficial, Mercado Líder Platinum, con 4.9/5 y 1,506 opiniones, más de 500 vendidos. La variante verificada es Glacier Silver.
 
-Ojo con el cupón: el cupón de $150 que se sugería no existe en vivo; no hay cupón en la ficha ni en el centro de cupones de ML para la tienda oficial de Xiaomi. El precio de la ficha es el precio efectivo.
+Ojo con el cupón: el cupón de $150 que se sugería no existe; lo que sí ofrece la ficha ahora es un cupón opcional que dejaría el precio en $1,197.03.
 
 ## Para quién sí
 
@@ -39,7 +39,7 @@ Ojo con el cupón: el cupón de $150 que se sugería no existe en vivo; no hay c
 - Vendedor: Xiaomi, Tienda oficial, Mercado Líder Platinum, 4.9/5 con 1,506 opiniones, más de 500 vendidos. Compra solo en la tienda oficial.
 - Modelo: Smart Band 10 Pro, variante Glacier Silver, con GPS, según la ficha de la tienda oficial.
 - Envío: gratis por FULL, llega mañana, según la ficha.
-- Precio: $1,260.03 MXN frente a un precio de lista de $1,999 (36% OFF), verificado en vivo el 2 de diciembre; el cupón de $150 sugerido no existe.
+- Precio: $1,260.03 MXN frente a un precio de lista de $1,999 (36% OFF), verificado en vivo el 2 de diciembre; hay un cupón opcional que lo dejaría en $1,197.03.
 
 ## Preguntas frecuentes
 
@@ -53,7 +53,7 @@ $1,260.03 MXN, con precio de lista de $1,999: 36% OFF, verificado en vivo el 2 d
 
 ### ¿Hay algún cupón que la baje más?
 
-No: el cupón de $150 que se sugería no existe en vivo, ni en la ficha ni en el centro de cupones de ML.
+Sí: la ficha ofrece un cupón opcional que lo dejaría en $1,197.03. El cupón de $150 que se sugería antes no existe.
 
 ### ¿Cuándo llega?
 

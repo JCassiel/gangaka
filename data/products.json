@@ -1361,7 +1361,7 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Tienda oficial Xiaomi, 4.9/5 (1,506 opiniones), +500 vendidos, MÁS VENDIDO. Lista $1,999 (36% OFF). Envío gratis FULL (llega mañana). Variante Glacier Silver, con GPS. El cupón de $150 sugerido no existe en vivo. Verificado en vivo 2 dic 2026.",
+      "note": "Tienda oficial Xiaomi, 4.9/5 (1,506 opiniones), +500 vendidos, MÁS VENDIDO. Lista $1,999 (36% OFF). Envío gratis FULL (llega mañana). Variante Glacier Silver, con GPS. Cupón opcional en la ficha: lo dejaría en $1,197.03. Verificado en vivo 2 dic 2026.",
       "source": "Mercado Libre — Tienda oficial Xiaomi",
       "source_date": "2026-12-02",
       "status": "verified"
@@ -1631,11 +1631,11 @@
     "name": "Huawei Watch Fit 4",
     "niche": "fitness",
     "price": {
-      "amount": 1997.95,
+      "amount": 1979,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Tienda oficial Huawei, MercadoLíder Platinum, +1M ventas, 4.9/5 (23,562 opiniones), +10,000 vendidos. Lista $3,499 (42% OFF). Envío gratis FULL (llega hoy). GPS + AMOLED 1.82\". El cupón de $150 no apareció en la ficha. Precio Cyber Monday, sello OFERTA IMPERDIBLE (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "Tienda oficial Huawei, MercadoLíder Platinum, +1M ventas, 4.9/5 (23,562 opiniones), +10,000 vendidos. Lista $3,499 (43% OFF). Envío gratis FULL (llega hoy). GPS + AMOLED 1.82\". Bajó $18.95 desde $1,997.95: la publicación oficial #2336547359 (variante Gris/Morado) marca $1,979 sin cupón. Precio Cyber Monday, sello OFERTA IMPERDIBLE (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
       "source": "Mercado Libre — Tienda oficial Huawei",
       "source_date": "2026-12-02",
       "status": "verified"
@@ -1951,7 +1951,7 @@
     "name": "Garmin Vivoactive 6",
     "niche": "fitness",
     "price": {
-      "amount": 5039.0,
+      "amount": 5039.2,
       "currency": "MXN",
       "max": null,
       "min": null,
