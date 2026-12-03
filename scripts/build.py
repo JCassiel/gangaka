@@ -2304,6 +2304,87 @@ def value_chip_html(product: dict, history: list) -> str:
     return chip
 
 
+def freshness_state(product: dict, today: str | None = None) -> str:
+    """Estado de frescura de un producto (G06, auditoría ChatGPT 3 dic
+    2026): "fresco" (verificado hace ≤2 días), "por-revisar" (3–7 días)
+    o "desactualizado" (>7 días). Sin fecha: "sin-fecha". La ficha ya
+    muestra la edad exacta ("Verificado hace N días"); el estado es la
+    señal que usa la cola de mantenimiento, no otro texto en el sitio."""
+    today = today or date.today().isoformat()
+    sd = product["price"].get("source_date")
+    if not is_valid_date(sd):
+        return "sin-fecha"
+    age = (date.fromisoformat(today) - date.fromisoformat(sd)).days
+    if age <= 2:
+        return "fresco"
+    if age <= 7:
+        return "por-revisar"
+    return "desactualizado"
+
+
+def maintenance_queue(products: list, coupons: list, history: list,
+                      today: str | None = None, featured_id: str | None = None,
+                      clicks: dict | None = None) -> list:
+    """Cola de mantenimiento priorizada por segmento (G06).
+
+    1. promo-por-vencer: productos de cupones que vencen en ≤2 días.
+    2. radar-del-dia: el destacado, si no se verificó hoy (cada 12–24 h).
+    3. con-clics: productos con clics salientes, los más viejos primero
+       (cada 24–48 h). `clicks` es {product_id: nº de clics}; sin él el
+       segmento queda vacío.
+    4. estable: el resto, por verificación más antigua (ciclo 3–7 días).
+    Devuelve [(product_id, tier, motivo)] sin duplicados: cada producto
+    sale una sola vez, en su segmento de mayor prioridad."""
+    today = today or date.today().isoformat()
+    ref = date.fromisoformat(today)
+    by_id = {p["id"]: p for p in products}
+    queue: list = []
+    seen: set = set()
+
+    def add(pid, tier, reason):
+        if pid in seen or pid not in by_id:
+            return
+        seen.add(pid)
+        queue.append((pid, tier, reason))
+
+    def age_days(p):
+        sd = p["price"].get("source_date")
+        if not is_valid_date(sd):
+            return 9999
+        return (ref - date.fromisoformat(sd)).days
+
+    # 1. Promos por vencer: cupones vigentes que caducan en ≤2 días.
+    for c in active_coupons(coupons, today):
+        valid_until = c.get("valid_until")
+        if not valid_until:
+            continue
+        if (date.fromisoformat(valid_until) - ref).days <= 2:
+            for pid in c.get("source_products") or []:
+                add(pid, "promo-por-vencer",
+                    f"cupón {c.get('code') or c['id']} vence {valid_until}")
+    # 2. Radar del día.
+    if featured_id and featured_id in by_id:
+        if age_days(by_id[featured_id]) >= 1:
+            add(featured_id, "radar-del-dia",
+                "destacado sin verificar hoy")
+    # 3. Con clics: los más viejos primero.
+    if clicks:
+        clicked = sorted(
+            (pid for pid, n in clicks.items() if n),
+            key=lambda pid: (age_days(by_id[pid]) if pid in by_id else 9999,
+                             pid))
+        for pid in clicked:
+            add(pid, "con-clics", f"{clicks[pid]} clics")
+    # 4. Catálogo estable: por verificación más antigua.
+    rest = sorted((p for p in products if p["id"] not in seen),
+                  key=lambda p: (-age_days(p), p["name"]))
+    for p in rest:
+        age = age_days(p)
+        add(p["id"], "estable",
+            f"verificado hace {age} {_dia_word(age)}")
+    return queue
+
+
 def verified_freshness(product: dict, today: str | None = None) -> str:
     """Frescura visible: "Verificado hoy" / "Verificado hace N días".
 

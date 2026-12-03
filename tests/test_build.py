@@ -2388,3 +2388,79 @@ def test_meta_minimo_serie_comparable(tmp_path):
         expected = (co["min"] if co["min"]
                     else B.price_history_stats(pid, history, "MXN")["min"])
         assert stated == expected, (pid, stated, expected)
+
+
+# --- Frescura y cola de mantenimiento (G06, 3 dic 2026) ---
+
+
+def _queue_product(pid, source_date):
+    return {"id": pid, "name": pid,
+            "price": {"status": "verified", "currency": "MXN",
+                      "amount": 100, "source_date": source_date}}
+
+
+def test_freshness_state():
+    """G06: fresco ≤2 días, por-revisar 3–7, desactualizado >7."""
+    assert B.freshness_state(_queue_product("a", "2026-12-03"),
+                             "2026-12-03") == "fresco"
+    assert B.freshness_state(_queue_product("a", "2026-12-01"),
+                             "2026-12-03") == "fresco"
+    assert B.freshness_state(_queue_product("a", "2026-11-30"),
+                             "2026-12-03") == "por-revisar"
+    assert B.freshness_state(_queue_product("a", "2026-11-25"),
+                             "2026-12-03") == "desactualizado"
+    assert B.freshness_state(_queue_product("a", None),
+                             "2026-12-03") == "sin-fecha"
+
+
+def test_maintenance_queue_priorizacion():
+    """G06: promos por vencer primero, luego el Radar del día, luego
+    con clics, luego el resto por antigüedad; sin duplicados; un cupón
+    vencido no prioriza nada."""
+    products = [
+        _queue_product("estable-viejo", "2026-11-20"),
+        _queue_product("estable-nuevo", "2026-12-03"),
+        _queue_product("con-clics", "2026-12-01"),
+        _queue_product("destacado", "2026-12-02"),
+        _queue_product("promo", "2026-12-03"),
+    ]
+    coupons = [{
+        "id": "c1", "store": "aliexpress", "kind": "code", "title": "C1",
+        "code": "C1", "discount_amount": 100, "discount_percent": None,
+        "discount_cap": None, "min_purchase": 600,
+        "valid_until": "2026-12-04", "verified_in": "checkout",
+        "source_products": ["promo"], "source_date": "2026-12-01"},
+        {"id": "c2", "store": "aliexpress", "kind": "code", "title": "C2",
+         "code": "C2", "discount_amount": 100, "discount_percent": None,
+         "discount_cap": None, "min_purchase": 600,
+         "valid_until": "2026-12-02", "verified_in": "checkout",
+         "source_products": ["estable-viejo"], "source_date": "2026-12-01"},
+    ]
+    queue = B.maintenance_queue(products, coupons, [], today="2026-12-03",
+                                featured_id="destacado",
+                                clicks={"con-clics": 5})
+    tiers = [t for _, t, _ in queue]
+    assert tiers == ["promo-por-vencer", "radar-del-dia", "con-clics",
+                     "estable", "estable"]
+    assert [pid for pid, _, _ in queue] == [
+        "promo", "destacado", "con-clics", "estable-viejo", "estable-nuevo"]
+    # El cupón vencido (c2, 2 dic) no metió a estable-viejo en tier 1.
+    assert queue[0][0] == "promo"
+
+
+def test_maintenance_queue_real():
+    """G06: con los datos reales del 3 dic, los 4 productos de los
+    cupones MXBF (vencen hoy 19:59 CT) van en tier 1."""
+    products = load("products.json")
+    coupons = load("coupons.json")
+    history = load("price_history.json")
+    queue = B.maintenance_queue(products, coupons, history,
+                                today="2026-12-03",
+                                featured_id="magcubic-hy300-pro")
+    top4 = [pid for pid, tier, _ in queue[:4]]
+    assert all(t == "promo-por-vencer" for _, t, _ in queue[:4])
+    assert set(top4) == {"ayn-thor-max", "ayn-thor-base",
+                         "ugreen-caja-ssd-m2-20gbps", "8bitdo-ultimate-2c"}
+    assert queue[4][1] == "radar-del-dia"
+    assert queue[4][0] == "magcubic-hy300-pro"
+    assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
