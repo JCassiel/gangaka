@@ -1878,6 +1878,61 @@ REPORT_TYPES = (
     ("otro", "Otro"),
 )
 
+# Tiendas vivas para el envío de ofertas (G-USER): solo las dos con
+# productos verificados y publicables. Sin "Otra": una propuesta de
+# otra tienda no se podría publicar.
+SUBMIT_STORES = (
+    ("aliexpress", "AliExpress"),
+    ("mercadolibre-mx", "Mercado Libre"),
+)
+
+
+def submit_offer_form_html(site: dict) -> str:
+    """Formulario de envío de ofertas por usuarios (G-USER, 3 dic 2026).
+
+    Nombre, enlace, precio visto y tienda (solo las dos vivas).
+    Al enviar, main.js (initSubmitOffer) abre el correo del visitante
+    con el mensaje ya escrito (mailto a contacto@gangaka.com). Sin
+    backend y sin publicación automática: la propia página lo dice.
+    Sin JS el formulario no aparece (hidden; initSubmitOffer lo
+    muestra) y queda el enlace mailto de la página.
+    """
+    email = html.escape(site["contact_email"], quote=True)
+    options = "".join(
+        f'<option value="{value}">{label}</option>'
+        for value, label in SUBMIT_STORES
+    )
+    return (
+        '<div class="submit-box" data-submit-box '
+        f'data-contact-email="{email}" hidden>'
+        "<p class=\"eyebrow\">PROPONER UNA OFERTA</p>"
+        "<p>Cuéntanos qué viste y dónde. El equipo lo revisa con las "
+        "reglas del sitio antes de publicar nada.</p>"
+        '<label class="submit-field">Nombre del producto'
+        '<input type="text" data-submit-name required '
+        'placeholder="Ej.: Soundcore Space Q45"></label>'
+        '<label class="submit-field">Enlace de la tienda'
+        '<input type="url" data-submit-link required '
+        'placeholder="https://..."></label>'
+        '<label class="submit-field">Precio que viste'
+        '<input type="text" data-submit-price required '
+        'placeholder="Ej.: $1,299 MXN"></label>'
+        '<label class="submit-field">Tienda'
+        f'<select data-submit-store>{options}</select></label>'
+        '<label class="submit-field">Comentario (opcional)'
+        '<textarea data-submit-comment rows="2" '
+        'placeholder="Ej.: solo queda 1 en stock"></textarea></label>'
+        '<button type="button" class="button button--primary" '
+        "data-submit-send>Enviar por correo</button>"
+        '<p class="submit-hint" data-submit-hint hidden>'
+        "Completa nombre, enlace, precio y tienda antes de enviar.</p>"
+        '<p class="submit-note">Esto abre tu correo con el mensaje listo. '
+        "No es un sistema de tickets ni una publicación automática: cada "
+        "propuesta se revisa a mano y solo se publica si cumple las "
+        "reglas del sitio.</p>"
+        "</div>"
+    )
+
 
 def report_form_html(product: dict, site: dict) -> str:
     """Reporte estructurado de problemas (G-REPORT, 3 dic 2026).
@@ -2903,8 +2958,13 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     ctx = {"site_name": site["site_name"]}
     # G12: las páginas de país activan el enlace "Países" del menú.
     nav_active = "paises" if active in COUNTRIES else active
+    # G-USER: la clave del menú usa guion bajo (los tokens del
+    # render no admiten guiones); la página pasa "enviar-oferta".
+    if nav_active == "enviar-oferta":
+        nav_active = "enviar_oferta"
     for key in ("tech", "fitness", "noticias", "blog",
-                "cupones", "eventos", "recomendador", "paises"):
+                "cupones", "eventos", "enviar_oferta", "recomendador",
+                "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
@@ -4106,6 +4166,22 @@ def build_site(out_dir: Path) -> dict:
         "de 2026 y meses sin intereses por banco. Solo fechas documentadas.",
         "/eventos/", "eventos",
     )
+    # Envío de ofertas por usuarios (G-USER, 3 dic 2026).
+    enviar_tpl = (TEMPLATES_DIR / "enviar-oferta.html").read_text(
+        encoding="utf-8")
+    pages["/enviar-oferta/"] = render_page(
+        site, rates, render_template(enviar_tpl, {
+            "submit_form_html": submit_offer_form_html(site),
+            "contact_email": site["contact_email"],
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Enviar una oferta", "/enviar-oferta/")],
+            site["domain"]
+        ),
+        f"Enviar una oferta — {site['site_name']}",
+        "Propón una oferta de AliExpress o Mercado Libre. Cada propuesta "
+        "se revisa a mano y solo se publica si cumple las reglas del sitio.",
+        "/enviar-oferta/", "enviar-oferta",
+    )
     # Recomendador (P1-23): quiz estático con datos reales del catálogo.
     recommender_tpl = (TEMPLATES_DIR / "recommender.html").read_text(encoding="utf-8")
     pages["/recomendador/"] = render_page(
@@ -4284,6 +4360,7 @@ def build_site(out_dir: Path) -> dict:
             lastmod[f"/{country_id}/"] = max(dates) if dates else today
         lastmod["/paises/"] = today
         lastmod["/eventos/"] = today
+        lastmod["/enviar-oferta/"] = today
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
         lastmod["/errores-de-precio/"] = max(
             (p["price"].get("source_date") for p in publishable
