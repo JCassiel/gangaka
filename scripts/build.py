@@ -1251,17 +1251,25 @@ VERIFIED_IN_LABELS = {
 
 
 def coupon_discount_text(coupon: dict) -> str:
-    """Texto del descuento: fijo, porcentual con tope, o sin monto registrado."""
+    """Texto del descuento: fijo, porcentual con tope, o sin monto registrado.
+
+    Si el descuento existe pero la tienda no publica la compra mínima,
+    se dice explícito: sin mínimo confirmado el cupón no entra en la
+    calculadora (G01, auditoría ChatGPT 3 dic 2026)."""
     cur = coupon.get("currency", "MXN")
     if coupon.get("discount_amount") is not None:
         text = format_money(coupon["discount_amount"], cur) + " OFF"
         if coupon.get("min_purchase"):
             text += f" en compras de {format_money(coupon['min_purchase'], cur)}+"
+        else:
+            text += " (compra mínima no publicada)"
         return text
     if coupon.get("discount_percent") is not None:
         text = f"{coupon['discount_percent']}% OFF"
         if coupon.get("min_purchase"):
             text += f" en compras de {format_money(coupon['min_purchase'], cur)}+"
+        else:
+            text += " (compra mínima no publicada)"
         if coupon.get("discount_cap"):
             text += f" (tope {format_money(coupon['discount_cap'], cur)})"
         return text
@@ -1288,6 +1296,17 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
         sources = "".join(
             f'<a href="/producto/{pid}/">{html.escape(products_by_id[pid]["name"])}</a>'
             for pid in c["source_products"] if pid in products_by_id)
+        # G01: cupón con descuento pero sin mínimo confirmado — se avisa
+        # que no entra en la calculadora (no se puede aplicar a ciegas).
+        no_min = ((c.get("discount_amount") is not None
+                   or c.get("discount_percent") is not None)
+                  and c.get("min_purchase") is None)
+        min_note = (
+            '<p class="coupon-note coupon-note--warn">Este código no entra '
+            "en la calculadora: la tienda no publica su compra mínima. "
+            "Verifica en checkout cuánto descuenta antes de pagar.</p>"
+            if no_min else ""
+        )
         items.append(
             '<article class="coupon-card">'
             f'<p class="eyebrow">{html.escape(store.get("name", c["store"]))} · '
@@ -1297,6 +1316,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'<p class="coupon-discount">{html.escape(coupon_discount_text(c))}</p>'
             f'<p class="coupon-valid">Vigencia: {html.escape(c.get("valid_note") or "sin fecha publicada")}</p>'
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
+            f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
             "</article>"
         )
@@ -1304,7 +1324,15 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
 
 
 def calculator_coupons(coupons: list) -> list:
-    """Cupones que entran en la calculadora: descuento fijo o porcentual."""
+    """Cupones que entran en la calculadora: descuento fijo o porcentual
+    CON compra mínima confirmada.
+
+    G01 (auditoría ChatGPT 3 dic 2026): un cupón sin mínimo confirmado
+    (MXBF18 $1,700 OFF, MXBF7 $1,000 OFF) NO entra — la calculadora lo
+    aplicaba a cualquier precio y llegaba a dar $0.00. Sin mínimo no se
+    puede saber si aplica: fuera de la calculadora hasta verificarlo.
+    El JS además bloquea el cupón si el precio no alcanza el mínimo y
+    el efectivo nunca baja de 0 (Math.max)."""
     return [{
         "id": c["id"],
         "code": c.get("code"),
@@ -1314,8 +1342,9 @@ def calculator_coupons(coupons: list) -> list:
         "discount_cap": c.get("discount_cap"),
         "min_purchase": c.get("min_purchase"),
     } for c in active_coupons(coupons)
-        if c.get("discount_amount") is not None
-        or c.get("discount_percent") is not None]
+        if (c.get("discount_amount") is not None
+            or c.get("discount_percent") is not None)
+        and c.get("min_purchase") is not None]
 
 
 def calculator_options_html(coupons: list) -> str:

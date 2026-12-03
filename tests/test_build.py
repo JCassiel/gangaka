@@ -1979,11 +1979,28 @@ def test_cupones_datos_y_vigencia():
     activos_4dic = {c["id"] for c in B.active_coupons(coupons, "2026-12-04")}
     assert activos_4dic == {"ml-150-1200", "ml-10-electronicos",
                             "ml-5-electronicos", "meli-dolar"}
-    # En la calculadora solo entran los de descuento fijo o porcentual.
+    # G01 (auditoría ChatGPT 3 dic 2026): en la calculadora solo entran
+    # los de descuento fijo o porcentual CON mínimo confirmado. MXBF18
+    # ($1,700 OFF) y MXBF7 ($1,000 OFF) no tienen mínimo publicado: la
+    # calculadora los aplicaba a cualquier precio y llegaba a dar $0.00.
     calc = {c["id"] for c in B.calculator_coupons(coupons)}
-    assert calc == {"mxbf18", "mxbf7", "mxbf2", "mxbf15", "ml-150-1200",
+    assert calc == {"mxbf2", "mxbf15", "ml-150-1200",
                     "ml-10-electronicos", "ml-5-electronicos"}
     assert "meli-dolar" not in calc  # cashback, no descuento en caja
+    assert "mxbf18" not in calc  # G01: sin mínimo confirmado
+    assert "mxbf7" not in calc  # G01: sin mínimo confirmado
+    # Un cupón sintético con descuento pero sin mínimo tampoco entra.
+    assert B.calculator_coupons([{
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "X", "discount_amount": 500, "discount_percent": None,
+        "discount_cap": None, "min_purchase": None,
+        "valid_until": None, "verified_in": "checkout",
+        "source_products": ["nintendo-switch-2"],
+        "source_date": "2026-12-03"}]) == []
+    # El efectivo nunca baja de 0: el JS lo fija con Math.max(0, ...).
+    js = Path(__file__).resolve().parent.parent.joinpath(
+        "src", "templates", "main.js").read_text(encoding="utf-8")
+    assert "Math.max(0, price - discount)" in js
 
 
 def test_cupones_boton_copiar(tmp_path):
@@ -2016,7 +2033,11 @@ def test_pagina_cupones(tmp_path):
     assert "Calculadora de precio efectivo" in page
     assert "data-calculator" in page
     assert 'id="calculator-coupons"' in page
-    assert '"id": "mxbf18"' in page
+    # G01: MXBF18 sigue en la lista (código real verificado) pero NO en
+    # la calculadora (sin mínimo confirmado); MXBF2 sí entra.
+    assert '"id": "mxbf2"' in page
+    assert '"id": "mxbf18"' not in page
+    assert "Este código no entra en la calculadora" in page
     assert "24 meses sin intereses" in page
     assert "$15 Meli Dólar" in page
     assert 'href="/cupones/"' in (out / "index.html").read_text(encoding="utf-8")
