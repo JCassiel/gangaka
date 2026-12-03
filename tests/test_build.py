@@ -1342,6 +1342,23 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "puede recibir una comisión sin costo extra para ti" in switch
 
 
+def test_ficha_h1_y_titulo_seo(tmp_path):
+    """P0-21 (auditorías 2 dic 2026): H1 y <title> de cada ficha =
+    "X: precio y ofertas en México" (página SEO completa, no solo el
+    nombre del producto)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for pid, name in (("nintendo-switch-2", "Nintendo Switch 2"),
+                      ("1more-open-ear-s21", "1MORE Open Ear S21")):
+        ficha = (out / "producto" / pid / "index.html").read_text(
+            encoding="utf-8")
+        assert f"<h1>{name}: precio y ofertas en México</h1>" in ficha
+        assert (
+            f"<title>{name}: precio y ofertas en México — Gangaka</title>"
+            in ficha
+        )
+
+
 def test_fichas_con_enlace_reportar(tmp_path):
     """P0-20 (auditorías 2 dic 2026): cada ficha tiene "Reportar un
     problema con esta oferta" → mailto a contacto@gangaka.com con el

@@ -2816,7 +2816,7 @@ def build_site(out_dir: Path) -> dict:
             )
         pages[f"/producto/{p['id']}/"] = render_page(
             site, rates, content,
-            f"{p['name']} — precio y ofertas — {site['site_name']}",
+            f"{p['name']}: precio y ofertas en México — {site['site_name']}",
             f"Precio de {p['name']} verificado y seguido a diario. "
             f"{note}"[:160],
             f"/producto/{p['id']}/", p["niche"], theme=p["niche"],
