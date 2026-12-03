@@ -2265,6 +2265,25 @@ def test_sparkline_detalle_y_radar_ocultos_sin_historial(tmp_path):
     assert "En monitoreo desde" in post
 
 
+def test_radar_del_dia_muestra_descuento_y_lista(tmp_path):
+    """Defecto visual (3 dic 2026, verificación V2 01:55): el recuadro
+    Radar del día mostraba el precio pero no el % OFF ni la lista,
+    aunque la tarjeta del mismo producto sí los mostraba (Magcubic
+    HY300 Pro sin el 70% OFF ni los $2,252.80). El panel debe usar
+    los mismos datos que la tarjeta (discount_pct ROUND_HALF_UP)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    radar = home.split("RADAR DEL DÍA", 1)[1].split("</aside>", 1)[0]
+    slug = radar.split('/producto/', 1)[1].split('/', 1)[0]
+    featured = next(p for p in load("products.json") if p["id"] == slug)
+    disc = B.list_discount(featured)
+    assert disc is not None, "el destacado del Radar debe tener descuento"
+    lista, pct = disc
+    assert f">{pct}% OFF<" in radar
+    assert B.format_money(lista, featured["price"]["currency"]) in radar
+
+
 def test_tarjeta_frescura_una_sola_linea(tmp_path):
     """Defecto visual 3 (3 dic 2026): 'Verificado hace 1 día' se partía
     en dos líneas en el pie de la tarjeta. Con nowrap queda en una sola
