@@ -298,3 +298,32 @@ Verificación en vivo en Mercado Libre México (Mac C, sesión firmada). Los 12 
 ### Matices registrados
 
 - Ninguno: los 10 sin cambio no mostraron matices nuevos.
+
+## Lote 9 — PC-hardware AE (6 productos), 2 dic ~20:32–20:35
+
+Verificación en vivo en AliExpress (nube Env 1, sesión firmada como Jesus Cassiel). Los 6 links de referido funcionan; ningún enlace roto. Sin compras: «Comprar ahora» solo hasta la página de confirmación, sin pulsar «Place order».
+
+- **Verificados:** 6
+- **Sin cambio:** 4
+- **Cambiaron:** 2
+- **Rotos:** 0
+
+| Producto | Ficha cargada → viva | Checkout cargado → vivo | Veredicto |
+|---|---|---|---|
+| UGREEN 100W GaN 6 en 1 | MX$727.82 | MX$569.73 | Sin cambio |
+| UGREEN Nexode 100W GaN de pared | MX$773.57 | MX$615.48 | Sin cambio |
+| UGREEN Nexode 65W CD244 | MX$580.53 → **MX$551.40** | MX$480.53 → **MX$451.40** | **Cambió (bajó)** |
+| UGREEN Nexode 165W 25000mAh | MX$1,497.64 | MX$1,237.46 | Sin cambio |
+| UGREEN Nexode 130W 20000mAh | MX$1,355.15 | MX$1,114.97 → **MX$1,094.97** | **Cambió (solo checkout, bajó $20)** |
+| Vention Power Bank 100W 20000mAh | MX$1,126.14 | MX$893.64 | Sin cambio |
+
+### Actualizaciones aplicadas
+
+- **UGREEN Nexode 65W CD244 — ficha $580.53 → $551.40 MXN, checkout $480.53 → $451.40 MXN** (bajó $29.13 en ficha). Checkout con cupón MXBF15 (−MX$80 sobre MX$400) + Perks −MX$20. Nota, post y tests actualizados; price_history +1 observación. El descuento en ficha pasa de 56% a 58% OFF (lista MX$1,310.15). Título del post lo genera build.py desde el mínimo histórico.
+- **UGREEN Nexode 130W 20000mAh — ficha sin cambio $1,355.15; checkout $1,114.97 → $1,094.97 MXN** (bajó $20). Checkout con descuento vendedor −MX$40.18 + cupón AliExpress −MX$200 + Perks −MX$20. Nota, post y tests actualizados; price_history +1 observación. La comparativa Nexode 130W vs Vention 100W (borrador P1-21) también actualizada: diferencia en checkout MX$221.33 → MX$201.33 (3 menciones de MX$1,114.97).
+- price_history.json: 200 → 202 observaciones. Tests: 119 en verde.
+
+### Matices registrados
+
+- **Advertencia Cyber Monday:** todos los checkouts verificados dependen de cupones de Cyber Monday que vencen mañana 3 dic 19:59 CT (los paneles muestran 17:59:59 PT). Sin esos cupones, los totales subirían a: 100W GaN 6 en 1 MX$687.73; Nexode 100W pared MX$733.48; CD244 MX$531.40; Nexode 165W MX$1,437.46; Nexode 130W MX$1,294.97; Vention 100W MX$1,083.64 (cálculo derivado del verificador, no observado en vivo). Las notas de los 6 productos ya dicen «Precio Cyber Monday (termina 3 dic 19:59 CT)».
+- **Vendedor CD244:** «UGREEN Flagship Store» (Trader, 98.3%, insignias Brand+ y Top Brand) — no se llama «Ugreen Official Store» como los demás UGREEN, aunque es tienda insignia de la marca. La valoración pasó de 98.8% (carga) a 98.3% (vivo hoy): actualizada en nota y post. No es motivo de baja.
