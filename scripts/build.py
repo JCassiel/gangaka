@@ -1268,6 +1268,53 @@ def value_meter_html(product: dict, history: list) -> str:
     )
 
 
+def active_stores(products: list, stores: list) -> list:
+    """Tiendas con monitoreo activo (G08, auditoría ChatGPT 3 dic 2026):
+    solo las que tienen al menos un producto verificado y publicable
+    con link efectivo en esa tienda. Amazon México tiene programa de
+    afiliados pero 0 links activos; Eneba y Amazon US están pendientes:
+    no cuentan como monitoreadas. Devuelve los dicts de stores.json en
+    su orden."""
+    live = set()
+    for p in products:
+        if p["price"]["status"] != "verified" or not is_publishable(p):
+            continue
+        links = p.get("links") or {}
+        for store in p.get("stores") or []:
+            if links.get(store) is not None:
+                live.add(store)
+    return [s for s in stores if s["id"] in live]
+
+
+def active_stores_sentence(products: list, stores: list) -> str:
+    """Frase honesta para el aviso legal (G08): qué tiendas tienen
+    productos con link activo hoy y qué pasa con las demás. Se genera
+    en el build desde los datos, no se escribe a mano."""
+    active = active_stores(products, stores)
+    active_names = [html.escape(s["name"]) for s in active]
+    if len(active_names) == 1:
+        act = active_names[0]
+    elif len(active_names) >= 2:
+        act = ", ".join(active_names[:-1]) + " y " + active_names[-1]
+    else:
+        act = "ninguna tienda"
+    parts = [f"Hoy, los productos publicados con link activo son de {act}."]
+    inactive = [s for s in stores if s not in active]
+    if inactive:
+        descs = []
+        for s in inactive:
+            if s.get("status") == "active":
+                descs.append(
+                    f"{html.escape(s['name'])} tiene programa de afiliados, "
+                    "pero ningún producto con link activo ahora mismo")
+            else:
+                descs.append(
+                    f"{html.escape(s['name'])} está pendiente de aprobación "
+                    "del programa de afiliados")
+        parts.append(" ".join(descs) + ".")
+    return " ".join(parts)
+
+
 def is_publishable(product: dict) -> bool:
     """Solo se publica un producto con link de referido efectivo.
 
@@ -1501,7 +1548,7 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
     Solo la tienda con link de referido efectivo muestra el precio
     verificado; las demás se marcan "Sin verificar": el modelo de datos
     tiene UN precio por producto y no se inventa un precio por tienda.
-    Solo aparece en productos con más de una tienda (hoy, 4 de 132)."""
+    Solo aparece en productos con más de una tienda (hoy, 4 de 163)."""
     stores = product.get("stores") or []
     if len(stores) < 2:
         return ""
@@ -2907,7 +2954,7 @@ def build_site(out_dir: Path) -> dict:
         "subtitle": site["subtitle"],
         "products_verified": len(verified),
         "products_total": len(publishable),
-        "stores_count": len(stores),
+        "stores_count": len(active_stores(publishable, stores)),
         "tech_count": sum(1 for p in publishable if p["niche"] == "tech"),
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
         "radar_panel_html": radar_panel_html(featured, history, rates),
@@ -3116,6 +3163,9 @@ def build_site(out_dir: Path) -> dict:
     # Páginas institucionales (P0-19, auditorías 2 dic 2026): solo
     # hechos verdaderos — verificación manual en vivo, sin APIs —,
     # sin autores inventados ni pruebas físicas inventadas.
+    # G08: el aviso legal distingue plataforma, vendedor y programa de
+    # afiliados, con la lista de tiendas activas generada desde los
+    # datos (no escrita a mano).
     for slug, title, description in (
         ("como-verificamos", "Cómo verificamos los precios",
          "Cada precio se comprobó en vivo, en la tienda, antes de "
@@ -3129,8 +3179,12 @@ def build_site(out_dir: Path) -> dict:
     ):
         static_tpl = (TEMPLATES_DIR / f"{slug}.html").read_text(
             encoding="utf-8")
+        ctx = {}
+        if slug == "aviso-legal":
+            ctx = {"active_stores_html":
+                   active_stores_sentence(publishable, stores)}
         pages[f"/{slug}/"] = render_page(
-            site, rates, render_template(static_tpl, {}),
+            site, rates, render_template(static_tpl, ctx),
             f"{title} — {site['site_name']}", description,
             f"/{slug}/", slug,
         )

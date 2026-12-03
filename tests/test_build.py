@@ -2523,3 +2523,28 @@ def test_filtros_facetados_y_etiquetas_marca(tmp_path):
     # sigue en el HTML estático; la oculta el JS en runtime).
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     assert 'data-unit=""' in tech or 'data-unit=' in tech
+
+
+def test_tiendas_activas_desde_monitoreo(tmp_path):
+    """G08: el conteo de tiendas sale del monitoreo activo — solo
+    Mercado Libre y AliExpress tienen productos con link; Amazon
+    México (programa activo, 0 links) y Eneba no cuentan. El aviso
+    legal distingue plataforma, vendedor y programa de afiliados."""
+    products = load("products.json")
+    stores = load("stores.json")
+    active = B.active_stores(products, stores)
+    assert [s["id"] for s in active] == ["mercadolibre-mx", "aliexpress"]
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "<dd>2</dd>" in home
+    assert "Tiendas monitoreadas" in home
+    aviso = (out / "aviso-legal" / "index.html").read_text(encoding="utf-8")
+    assert ("Plataforma, vendedor y programa de afiliados son tres cosas "
+            "distintas" in aviso)
+    assert ("los productos publicados con link activo son de Mercado Libre "
+            "y AliExpress" in aviso)
+    assert ("Amazon México tiene programa de afiliados, pero ningún "
+            "producto con link activo ahora mismo" in aviso)
+    assert ("Eneba está pendiente de aprobación del programa de afiliados"
+            in aviso)
