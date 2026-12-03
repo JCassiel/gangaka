@@ -4595,5 +4595,89 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005008687480810"
+    },
+    "id": "colmi-v76-gps",
+    "image": "colmi-v76-gps.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4OpV8eH"
+    },
+    "name": "COLMI V76 GPS Smartwatch AMOLED 1.43\"",
+    "niche": "fitness",
+    "price": {
+      "amount": 623.75,
+      "checkout_max": 623.75,
+      "checkout_min": 517.5,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "ColMi official store, 96.5% positivas, 7,388 seguidores. 4.8/5 (210 reseñas), 900+ vendidos. Smartwatch con GPS integrado y pantalla AMOLED de 1.43\". Envío gratis, entrega 9–16 dic. Solo queda 1 unidad. Checkout verificado MX$517.50 (descuento MX$106.25; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — ColMi official store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005005439865352"
+    },
+    "id": "moondrop-blessing3",
+    "image": "moondrop-blessing3.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3jRFKkv"
+    },
+    "name": "MOONDROP Blessing3 IEM tribrid 2DD+4BA",
+    "niche": "tech",
+    "price": {
+      "amount": 6278.9,
+      "checkout_max": 6278.9,
+      "checkout_min": 5278.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "MOONDROP Official Store, 98.4% positivas, 69.5K seguidores. 4.8/5 (20 reseñas), 116 vendidos. IEM tribrid de referencia (2 drivers dinámicos + 4 balanced armature). Envío gratis, entrega 16–28 dic. 151 disponibles. Checkout verificado MX$5,278.90 (descuento MX$1,000.00; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — MOONDROP Official Store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005003137017893"
+    },
+    "id": "oneodio-monitor-60",
+    "image": "oneodio-monitor-60.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3m14Zhn"
+    },
+    "name": "OneOdio Monitor 60 audífonos de estudio con cable",
+    "niche": "tech",
+    "price": {
+      "amount": 1427.48,
+      "checkout_max": 1427.48,
+      "checkout_min": 1227.48,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "OneOdio Official Store, 97.7% positivas, 170.7K seguidores. 5.0/5 (14 reseñas), 75 vendidos. Audífonos over-ear de monitoreo/DJ con cable. Envío gratis, entrega 16–28 dic. Solo quedan 3 unidades. Checkout verificado MX$1,227.48 (descuento MX$200.00; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — OneOdio Official Store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

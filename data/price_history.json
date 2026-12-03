@@ -2369,5 +2369,56 @@
     "product_id": "anker-soundcore-space-q45",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 623.75,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "colmi-v76-gps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 517.5,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "colmi-v76-gps",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 6278.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "moondrop-blessing3",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 5278.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "moondrop-blessing3",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1427.48,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "oneodio-monitor-60",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1227.48,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "oneodio-monitor-60",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
