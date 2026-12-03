@@ -1,0 +1,241 @@
+"""Tests de la sección permanente /noticias/ de Gangaka: plantilla de
+noticia, caja «Dónde comprar», índice propio y bloque en la home
+(RetroHandhelds, 3 dic 2026). Primera noticia: Anbernic RG DDS."""
+
+from pathlib import Path
+
+import pytest
+
+import build as B
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+SLUG = "noticia-anbernic-rg-dds-preventa"
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    out = tmp_path_factory.mktemp("site")
+    summary = B.build_site(out)
+    return out, summary
+
+
+def read(out, *parts):
+    return (out.joinpath(*parts)).read_text(encoding="utf-8")
+
+
+def test_resumen_con_noticia(site):
+    out, summary = site
+    assert summary["pages"] == 370  # 369 + 1 noticia RG DDS (3 dic)
+    assert summary["posts"] == 167
+    assert summary["drafts"] == 11
+    sitemap = read(out, "sitemap.xml")
+    assert sitemap.count("<url>") == 370
+    assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
+    assert "https://gangaka.com/noticias/" in sitemap
+    feed = read(out, "feed.xml")
+    assert feed.count("<item>") == 167
+
+
+def test_articulo_rg_dds_cifras_verificadas(site):
+    out, _ = site
+    page = read(out, "noticias", SLUG, "index.html")
+    # Precio verificado en checkout + ficha + lista (3 dic 2026).
+    assert "MX$5,140.90" in page
+    assert "MX$6,155.90" in page
+    assert "MX$9,470.62" in page
+    assert "MX$7,488.90" in page
+    assert "$284.99" in page
+    assert "$349.99" in page
+    # Cupón verificado en checkout + su vencimiento.
+    assert "PZGJMQY0GLFY" in page
+    assert "3 de diciembre de 2026" in page
+    # Link de referido verificado (SiteStripe, Anbernic Direct Store).
+    assert "https://s.click.aliexpress.com/e/_c3Epw3Qp" in page
+    assert "Anbernic Direct Store" in page
+    # Specs reales (RetroHandhelds): doble pantalla, G2 Gen 2, 6,000 mAh.
+    assert "Snapdragon G2 Gen 2" in page
+    assert "6,000 mAh" in page
+    assert "Adreno A22" in page
+    assert "1200×720" in page
+    assert "960×720" in page
+    # Envío de preventa según el listing (NO el 10 de diciembre).
+    assert "mediados de diciembre" in page
+    assert "31 de enero de 2027" in page
+    assert "10 de diciembre" not in page
+    # Códigos y specs falsos: no aparecen.
+    assert "70RHH" not in page
+    assert "RHBF65" not in page
+    assert "Unisoc T820" not in page
+    assert "5000 mAh" not in page
+    # Disponibilidad limitada, en español.
+    assert "Solo quedan 10 unidades" in page
+
+
+def test_articulo_rg_dds_estructura(site):
+    out, _ = site
+    page = read(out, "noticias", SLUG, "index.html")
+    assert "NOTICIA · 2026-12-03 · LECTURA DE 2 MIN" in page
+    assert "Por Gangaka · 3 de diciembre de 2026" in page
+    assert "Lo esencial" in page
+    # Video oficial de unboxing incrustado (canal ANBERNIC).
+    assert "https://www.youtube-nocookie.com/embed/sQQ214_xz2M" in page
+    # Caja «Dónde comprar» con oferta verificada + divulgación.
+    assert "DÓNDE COMPRAR" in page
+    assert "Anbernic RG DDS 8GB/128GB (preventa)" in page
+    assert "total en checkout" in page
+    assert "Enlace de afiliado" in page
+    # Foto de portada verificada + og:image.
+    assert "/productos/anbernic-rg-dds.jpg" in page
+    assert ('<meta property="og:image" content="https://gangaka.com/'
+            'productos/anbernic-rg-dds.jpg">') in page
+    assert "Foto oficial del producto (Anbernic)" in page
+    # NewsArticle, no Article genérico; breadcrumb y regreso a Noticias.
+    assert '"@type": "NewsArticle"' in page
+    assert '<a href="/noticias/">Noticias</a>' in page
+    assert "← Volver a las noticias" in page
+    # La noticia NO vive bajo /blog/.
+    assert not (out / "blog" / SLUG).exists()
+
+
+def test_indice_noticias_y_blog_separados(site):
+    out, _ = site
+    news = read(out, "noticias", "index.html")
+    assert "<h1>Noticias</h1>" in news
+    assert f"/noticias/{SLUG}/" in news
+    assert "NOTICIA · 2026-12-03" in news
+    # El índice de noticias no lista guías.
+    assert "/blog/guia-auriculares-anc-menos-1900/" not in news
+    blog = read(out, "blog", "index.html")
+    assert "<h1>Blog</h1>" in blog
+    assert "guia-auriculares-anc-menos-1900" in blog
+    # El índice del blog no lista noticias.
+    assert SLUG not in blog
+
+
+def test_home_bloque_noticias_y_navegacion(site):
+    out, _ = site
+    home = read(out, "index.html")
+    assert "Últimas noticias" in home
+    assert f"/noticias/{SLUG}/" in home
+    assert '<a href="/noticias/">Ver todas las noticias →</a>' in home
+    # «Noticias» en navegación principal y en el pie.
+    assert 'href="/noticias/"' in home
+    assert ">Noticias</a>" in home
+    # «Del blog» sigue listando guías, no noticias.
+    assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
+    assert "/blog/guia-auriculares-anc-menos-1900/" in home
+    assert "/blog/xiaomi-smart-band-10-pro/" in home
+
+
+def test_guia_anc_reestructurada_sin_cambiar_cifras(site):
+    out, _ = site
+    page = read(out, "blog", "guia-auriculares-anc-menos-1900", "index.html")
+    assert "Lo esencial" in page
+    assert "Los tres, lado a lado" in page
+    # Las cifras no cambiaron (3 dic 2026).
+    assert "MX$899.01" in page
+    assert "MX$854.06" in page
+    assert "MX$969.04" in page
+    assert "MX$1,599.01" in page
+    # Una caja «Dónde comprar» por modelo, con su ficha.
+    assert page.count("DÓNDE COMPRAR") == 3
+    for pid in ("anker-soundcore-life-q30", "anker-soundcore-space-one",
+                "anker-soundcore-space-q45"):
+        assert f"/producto/{pid}/" in page
+    # Foto hero verificada del repo + crédito.
+    assert "/blog-img/guia-auriculares-anc-menos-1900.jpg" in page
+    assert "Foto oficial del producto (Soundcore)" in page
+
+
+# --- Validación de la plantilla (unitaria) ---
+
+
+def test_post_url_y_fecha_larga():
+    assert B.post_url({"type": "news", "slug": "x"}) == "/noticias/x/"
+    assert B.post_url({"type": "listicle", "slug": "x"}) == "/blog/x/"
+    assert B.post_url({"type": "product", "slug": "x"}) == "/blog/x/"
+    assert B.format_date_long("2026-12-03") == "3 de diciembre de 2026"
+    assert B.format_date_long("2026-01-15") == "15 de enero de 2026"
+
+
+def test_latest_news_html_vacio_sin_noticias():
+    assert B.latest_news_html([]) == ""
+    assert B.latest_news_html([{"type": "listicle", "slug": "g",
+                                "date": "2026-12-03",
+                                "display_title": "Guía",
+                                "description": "d"}]) == ""
+
+
+def test_video_embed_html():
+    html_text = B.video_embed_html("sQQ214_xz2M")
+    assert "youtube-nocookie.com/embed/sQQ214_xz2M" in html_text
+    assert "<iframe" in html_text
+
+
+def test_offer_box_from_manual():
+    post = {
+        "slug": "noticia-ejemplo",
+        "offer_title": "Ejemplo 8GB/128GB (preventa)",
+        "offer_amount_f": 5140.90,
+        "offer_currency": "MXN",
+        "offer_price_label": "total en checkout",
+        "offer_list_text": "Precio de ficha MX$6,155.90",
+        "offer_store": "Tienda Oficial (AliExpress)",
+        "offer_verified": "2026-12-03",
+        "offer_link": "https://s.click.aliexpress.com/e/_ejemplo",
+        "offer_coupon": "Cupón X −MX$995",
+        "offer_note": "Preventa: envíos en diciembre.",
+    }
+    html_text = B.offer_box_from_manual(post)
+    assert "MX$5,140.90" in html_text
+    assert "total en checkout" in html_text
+    assert "Precio de ficha MX$6,155.90" in html_text
+    assert "Cupón X −MX$995" in html_text
+    assert "Preventa: envíos en diciembre." in html_text
+    assert "https://s.click.aliexpress.com/e/_ejemplo" in html_text
+    assert 'rel="sponsored nofollow"' in html_text
+    assert "Enlace de afiliado" in html_text
+
+
+def test_load_posts_rechaza_news_invalida(tmp_path):
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    (posts_dir / "mala.md").write_text(
+        "---\n"
+        "slug: mala\n"
+        "date: 2026-12-03\n"
+        "updated: 2026-12-03\n"
+        "type: news\n"
+        "title: Mala\n"
+        "description: Sin oferta válida.\n"
+        "offer_amount: no-es-numero\n"
+        "offer_store: Tienda X\n"
+        "offer_verified: 2026-12-03\n"
+        "offer_link: https://ejemplo.com/x\n"
+        "---\n\nTexto.\n",
+        encoding="utf-8")
+    _, errors, _ = B.load_posts(posts_dir, {})
+    assert errors
+    assert "offer_amount" in errors[0]
+
+
+def test_load_posts_news_con_video_y_sin_oferta(tmp_path):
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    (posts_dir / "buena.md").write_text(
+        "---\n"
+        "slug: buena\n"
+        "date: 2026-12-03\n"
+        "updated: 2026-12-03\n"
+        "type: news\n"
+        "title: Buena\n"
+        "description: Noticia sin oferta todavía.\n"
+        "video: https://www.youtube.com/watch?v=sQQ214_xz2M\n"
+        "---\n\nTexto de la noticia con suficientes palabras para leer.\n",
+        encoding="utf-8")
+    posts, errors, _ = B.load_posts(posts_dir, {})
+    assert errors == []
+    assert len(posts) == 1
+    assert posts[0]["video_id"] == "sQQ214_xz2M"
+    assert posts[0]["reading_minutes"] >= 1
