@@ -1046,15 +1046,15 @@
     "niche": "tech",
     "price": {
       "amount": 414.6,
+      "checkout_max": 414.6,
+      "checkout_min": 314.6,
       "currency": "MXN",
       "max": null,
       "min": null,
       "note": "Cyber Monday: MX$414.60 (antes MX$1,394.21, 70% OFF). Checkout verificado MX$314.60 (subtotal MX$414.60 − MXBF15 MX$80 en pedidos mayores a MX$400 − Perks MX$20, envío gratis). Envío gratis, entrega estimada 13–22 dic. Cupón MXBF15 vigente hasta 3 dic 19:59 CT. Precio aproximado: en AliExpress el total varía por cuenta (cupones, Perks, bonificaciones). Vendedor: 8Bitdo Official Store, 99.2% positivas, 4.9/5 (3,534 reseñas), +10,000 vendidos. Versión inalámbrica 2.4G para PC con Hall Effect (existe variante Bluetooth para Switch en otra ficha). Verificado en vivo 3 dic 2026.",
       "source": "AliExpress — 8Bitdo Official Store (1005005470604431)",
       "source_date": "2026-12-03",
-      "status": "verified",
-      "checkout_min": 314.6,
-      "checkout_max": 414.6
+      "status": "verified"
     },
     "stores": [
       "aliexpress"
@@ -4506,6 +4506,90 @@
       "note": "Hifiman Official Store, 97.1% positivas, 18.2K seguidores. 4.8/5 (323 reseñas), 1,000+ vendidos. Lista MX$10,324.73. Variante verificada: Original Headband. Audífonos open-back de planar magnético. Máx. 3 piezas por comprador. Envío gratis, entrega 11–20 dic. Checkout verificado MX$2,270.83; el precio final varía por cuenta y cupones. El SUNDARA Closed-Back (MX$1,957.60) es otro modelo, no este. Verificado en vivo 2 dic 2026.",
       "source": "AliExpress — Hifiman Official Store",
       "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005005585318465"
+    },
+    "id": "hifiman-ananda-nano",
+    "image": "hifiman-ananda-nano.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c2yljNhB"
+    },
+    "name": "HIFIMAN ANANDA NANO",
+    "niche": "tech",
+    "price": {
+      "amount": 5476.83,
+      "checkout_max": 5476.83,
+      "checkout_min": 4500.66,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Hifiman Official Store, 97.1% positivas, 18.2K seguidores. 4.8/5 (159 reseñas), 600+ vendidos. Lista MX$16,393.64 (ancla inflada según la fuente de scouting; su calle ronda ~$300 USD). Audífonos open-back de planar magnético con diafragma de grosor nanométrico y Stealth Magnets, 5 Hz–55 kHz, 14 Ω, 94 dB. Variante verificada: Silver (única). Máx. 3 piezas por comprador. Envío gratis, entrega 11–23 dic. Checkout verificado MX$4,500.66 (cupones −MX$900.00 + Monedas −MX$56.17 + Perks −MX$20.00; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Código HFMSA19 mostrado en SiteStripe (no introducido en checkout). Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — Hifiman Official Store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012269088479"
+    },
+    "id": "cubot-gt-5",
+    "image": "cubot-gt-5.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c32Kzftn"
+    },
+    "name": "Cubot GT 5 Smartwatch",
+    "niche": "tech",
+    "price": {
+      "amount": 1033.36,
+      "checkout_max": 1033.36,
+      "checkout_min": 1004.73,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cubot Mexico Brand Store, 96.3% positivas, 445 seguidores, Top Brand y Local+. 4.8/5 (63 reseñas), 293 vendidos. Lista MX$3,960.00. AMOLED 1.43\", GPS de doble banda, mapas sin conexión, música sin conexión, 5 ATM, batería 500 mAh. Variante verificada: Black (única). Máx. 3 piezas por comprador. Envío gratis desde México, entrega 6–15 dic; devolución gratis 15 días. Checkout verificado MX$1,004.73 (cupones −MX$150.00 + Perks −MX$20.00; impuestos MX$141.37); el precio final varía por cuenta y cupones. OJO: la pista de $842 era del listado 1005012374526663 (post 16 nov 2026, cupón ALIMX2), hoy no disponible en México; el precio vivo es MX$1,033.36. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — Cubot Mexico Brand Store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012325784838"
+    },
+    "id": "cubot-c28",
+    "image": "cubot-c28.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c37kfpqp"
+    },
+    "name": "CUBOT C28 Smartwatch",
+    "niche": "tech",
+    "price": {
+      "amount": 338.32,
+      "checkout_max": 338.32,
+      "checkout_min": 324.89,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Cubot Mexico Brand Store, 96.3% positivas, 445 seguidores. 4.9/5 (143 reseñas), 500+ vendidos. Lista MX$1,077.44. Pantalla TFT 2.02\", batería 410 mAh, 1 ATM, 100+ modos deportivos, llamadas Bluetooth. Variante verificada: Black (única). Máx. 3 piezas por comprador. Envío gratis desde México, entrega 6–15 dic; devolución gratis 90 días. Checkout verificado MX$324.89 (cupones −MX$50.00 + Perks −MX$20.00; impuestos MX$56.57); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — Cubot Mexico Brand Store",
+      "source_date": "2026-12-03",
       "status": "verified"
     },
     "stores": [
