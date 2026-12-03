@@ -7,15 +7,15 @@ updated: 2026-12-03
 type: listicle
 ---
 
-Este top no es solo "lo más barato": son los 5 productos donde tu dinero rinde más hoy, con el descuento real sobre el precio de lista y el precio verificado en vivo el 2 de diciembre de 2026. Solo entran productos con link de compra activo: sin link, no hay puesto. El orden sale de los datos vivos del sitio (la misma fuente que /errores-de-precio/), con el % sin redondear: un 70.26% va antes que un 69.29%.
+Este top no es solo "lo más barato": son los 5 productos donde tu dinero rinde más hoy, con el descuento real sobre el precio de lista y el precio verificado en vivo el 2 de diciembre de 2026. Solo entran productos con link de compra activo: sin link, no hay puesto. El orden sale de los datos vivos del sitio (la misma fuente que /errores-de-precio/), con el % sin redondear: un 69.97% va antes que un 69.29%.
 
 Criterio: los 5 productos con mayor descuento sobre el precio de lista publicado en la tienda, verificados en vivo el 2 de diciembre de 2026 y con verificación reciente (máximo 3 días). Solo entran productos con link de compra activo: sin link, no hay puesto. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
 
 ## 1. Magcubic HY300 Pro — 70% OFF
 
-El proyector para quien quiere cine en casa sin pagar cine en casa: a $669.90 MXN frente a una lista de $2,252.80 MXN, es el mayor descuento del catálogo. Ojo con dos cosas: la ficha aclara que sus 4.9/5 (1,727 reseñas) son ventas y reseñas agregadas de artículos similares de varios vendedores — este vendedor registra 71 ventas — y solo quedan 3 unidades. El total en checkout queda por encima de la ficha por impuestos: MX$712.09–850.09, con MX$712.09 verificado con un cupón de un solo uso de la cuenta (−MX$118) y Perks (−MX$20).
+El proyector para quien quiere cine en casa sin pagar cine en casa: a $670.90 MXN frente a una lista de $2,233.74 MXN, es el mayor descuento del catálogo. Ojo con dos cosas: la ficha aclara que sus 4.9/5 (1,727 reseñas) son ventas y reseñas agregadas de artículos similares de varios vendedores — este vendedor registra 71 ventas — y solo quedan 3 unidades. El total en checkout queda por encima de la ficha por impuestos: MX$711.58–849.58, con MX$711.58 verificado con un cupón de un solo uso de la cuenta (−MX$118) y Perks (−MX$20).
 
-$669.90 MXN (lista $2,252.80 MXN). Precio final aproximado MX$712.09–850.09. Envío gratis desde México (entrega 3–9 dic). Vendedor: Magcubic Projectors Store (Brand+). Variante HY300Pro-White, US Plug. Verificado en vivo 2 dic 2026.
+$670.90 MXN (lista $2,233.74 MXN). Precio final aproximado MX$711.58–849.58. Envío gratis desde México (entrega 6–14 dic). Vendedor: Magcubic Projectors Store (Brand+). Variante HY300Pro-White, US Plug. Verificado en vivo 3 dic 2026.
 
 [Ficha y compra](/producto/magcubic-hy300-pro/)
 

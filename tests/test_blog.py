@@ -87,7 +87,7 @@ def test_load_posts_publicados_y_borradores():
 
 def test_checkout_range_en_datos():
     by_id = {p["id"]: p for p in load("products.json")}
-    assert B.checkout_range(by_id["ayn-thor-base"]) == (6612.56, 7632.56)
+    assert B.checkout_range(by_id["ayn-thor-base"]) == (6552.54, 7572.54)
     # Ronda 29 AE (2 dic 2026): Neo 2 y X8 Pro con checkout menor por
     # cupones; R12 con checkout MAYOR por impuestos.
     assert B.checkout_range(by_id["haylou-solar-neo-2"]) == (454.20, 604.33)
@@ -103,7 +103,7 @@ def test_checkout_range_en_datos():
     assert B.checkout_range(by_id["ajazz-ak820"]) == (453.90, 460.37)
     assert B.checkout_range(by_id["ugreen-uno-100w-robot"]) == (795.72, 1005.90)
     assert B.checkout_range(by_id["hifiman-sundara"]) == (2270.83, 2797.48)
-    assert B.checkout_range(by_id["ayn-thor-max"]) == (9156.64, 10876.64)
+    assert B.checkout_range(by_id["ayn-thor-max"]) == (9072.54, 10792.54)
     assert B.checkout_range(by_id["nintendo-switch-2"]) is None
     assert B.checkout_range(by_id["sony-wh-1000xm5"]) is None
 
@@ -111,8 +111,8 @@ def test_checkout_range_en_datos():
 def test_format_range_y_precio_del_post():
     assert B.format_range(6612.56, 7632.56, "MXN") == "MX$6,612.56–7,632.56"
     by_id = {p["id"]: p for p in load("products.json")}
-    assert B.post_price_display(by_id["ayn-thor-base"]) == "MX$6,612.56–7,632.56"
-    assert B.post_price_display(by_id["ayn-thor-max"]) == "MX$9,156.64–10,876.64"
+    assert B.post_price_display(by_id["ayn-thor-base"]) == "MX$6,552.54–7,572.54"
+    assert B.post_price_display(by_id["ayn-thor-max"]) == "MX$9,072.54–10,792.54"
     assert B.post_price_display(by_id["nintendo-switch-2"]) == "$10,999 MXN"
 
 
@@ -194,15 +194,15 @@ def test_posts_publicados_resumen(published_site):
 def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-base", "index.html")
-    assert "AYN Thor Base 8+128 hoy: MX$6,612.56–7,632.56 (buen precio)" in html_text
+    assert "AYN Thor Base 8+128 hoy: MX$6,552.54–7,572.54 (buen precio)" in html_text
     assert "VEREDICTO" in html_text
-    assert "En monitoreo desde" in html_text
+    assert "Recopilando historial" in html_text
     assert "Mínimo de 1 día" not in html_text
     assert "Mínimo histórico" not in html_text
     assert "Confianza del mínimo: baja" in html_text
-    assert "1 observación" in html_text
+    assert "2 observaciones" in html_text
     # Tabla de observaciones generada desde price_history.json. Sin
-    # sparkline con 1 observación (regla P0-4 extendida, 3 dic 2026).
+    # sparkline con 2 observaciones (regla P0-4 extendida, 3 dic 2026).
     assert "sparkline sparkline--detail" not in html_text
     assert "<td>2026-12-01</td>" in html_text
     assert "AliExpress" in html_text
@@ -214,14 +214,14 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     # JSON-LD Article (plan §3.2) y fecha de actualización.
     assert '"@type": "Article"' in html_text
     assert '"datePublished": "2026-12-01"' in html_text
-    assert "Precios verificados el 2026-12-01" in html_text
+    assert "Precios verificados el 2026-12-03" in html_text
     assert "Cassiel" not in html_text
 
 
 def test_post_thor_max_rango(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-max", "index.html")
-    assert "AYN Thor Max hoy: MX$9,156.64–10,876.64 (buen precio)" in html_text
+    assert "AYN Thor Max hoy: MX$9,072.54–10,792.54 (buen precio)" in html_text
     assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
     assert '"@type": "Article"' in html_text
 
@@ -289,8 +289,8 @@ def test_meta_description_post_producto(published_site):
     m = re.search(r'<meta name="description" content="([^"]+)">', html_text)
     assert m is not None
     assert len(m.group(1)) <= 160
-    assert "MX$6,612.56" in m.group(1)
-    assert "2026-12-01" in m.group(1)
+    assert "MX$6,552.54" in m.group(1)
+    assert "2026-12-03" in m.group(1)
 
 
 # --- Enlaces internos y regla de publicación ---
@@ -421,7 +421,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
             "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (buen precio)",
             "https://meli.la/1yzhnQQ"),
         "8bitdo-ultimate-2c": (
-            "8BitDo Ultimate 2C hoy: $418.09 MXN (buen precio)",
+            "8BitDo Ultimate 2C hoy: MX$314.60–414.60 (buen precio)",
             "https://s.click.aliexpress.com/e/_c3HzVBbP"),
     }
     for slug, (titulo, link) in esperados.items():

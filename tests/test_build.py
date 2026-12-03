@@ -66,8 +66,8 @@ def test_price_history_stats_minimo():
     assert stats["count"] == 1
     assert stats["first_date"] == "2026-12-01"
     stats = B.price_history_stats("ayn-thor-max", history, "MXN")
-    assert stats["min"] == 10616.98
-    assert stats["count"] == 1
+    assert stats["min"] == 10534.9
+    assert stats["count"] == 2
 
 
 def test_validate_price_history_source_conocido_y_desconocido():
@@ -140,9 +140,11 @@ def test_featured_order_y_veredicto():
     verified = [p for p in products if p["price"]["status"] == "verified"]
     ordered = B.featured_order(verified, history)
     # G05 etapa 1 (3 dic 2026): el orden es Valor desc y, en empate,
-    # % real de descuento desc — el primero es el Magcubic HY300 Pro
-    # (Valor 88, 70.26% OFF), no el más barato ni el más reciente.
-    assert ordered[0]["id"] == "magcubic-hy300-pro"
+    # % real de descuento desc — el primero es el QCY MeloBuds Pro
+    # (Valor 88, 64.86% OFF), no el más barato ni el más reciente.
+    # El Magcubic HY300 Pro bajó a Valor 84 el 3 dic (ficha $670.90,
+    # $1.00 sobre su mínimo) y dejó de liderar el orden.
+    assert ordered[0]["id"] == "qcy-melobuds-pro"
     verdict, tone = B.featured_verdict(ordered[0], history)
     # 1 sola observación: "Nuevo en el Radar", nunca "mínimo histórico"
     # ni "mínimo de 1 día" (escalera por antigüedad, auditorías 2 dic 2026).
@@ -173,7 +175,7 @@ def test_orden_home_valor_y_descuento(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     grid = home.split('data-product-grid', 1)[1]
     first = re.search(r'/producto/([a-z0-9-]+)/', grid).group(1)
-    assert first == "magcubic-hy300-pro"
+    assert first == "qcy-melobuds-pro"
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "disc(b) - disc(a)" in js
 def _value_product(amount, note="", status="verified"):
@@ -421,7 +423,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["hifiman-sundara"]["price"]["amount"] == 2797.48
     assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
     assert by_id["nintendo-switch-2"]["price"]["amount"] == 10999
-    assert by_id["ayn-thor-base"]["price"]["amount"] == 7372.9
+    assert by_id["ayn-thor-base"]["price"]["amount"] == 7314.9
     assert by_id["ugreen-steam-deck-dock-6-en-1"]["price"]["amount"] == 905.91
     assert by_id["ugreen-steam-deck-dock-9-en-1"]["price"]["amount"] == 1134.38
     assert by_id["ugreen-cargador-65w-gan"]["price"]["amount"] == 567.89
@@ -429,7 +431,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 949
     assert by_id["amazon-echo-pop"]["price"]["amount"] == 929
     assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
-    assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 623.9
+    assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 617.9
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
     assert by_id["logitech-combo-mk250"]["price"]["amount"] == 462.44
     assert by_id["signa-hervidor-electrico-18l"]["price"]["amount"] == 169
@@ -472,8 +474,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["8bitdo-ultimate-2c-bluetooth"]["price"]["amount"] == 412.49
     assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 559.1
     assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 281.04
-    assert by_id["magcubic-hy300-pro"]["price"]["amount"] == 669.9
-    assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 418.09
+    assert by_id["magcubic-hy300-pro"]["price"]["amount"] == 670.9
+    assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 414.6
     # Reservas ronda 6 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["aiwa-aws10bt"]["price"]["amount"] == 856.35
     assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 561.9
@@ -613,7 +615,7 @@ def test_links_de_referido_verificados():
     assert by_id["amazon-echo-dot-5"]["links"]["mercadolibre-mx"] == "https://meli.la/1y4cwLp"
     assert by_id["amazon-echo-pop"]["links"]["mercadolibre-mx"] == "https://meli.la/2BKupQy"
     assert by_id["amazon-fire-tv-stick-4k-select"]["links"]["mercadolibre-mx"] == "https://meli.la/1Hf89Cg"
-    # Caja SSD UGREEN, verificada en vivo 1 dic 2026 (MX$623.90, comisión
+    # Caja SSD UGREEN, verificada en vivo 3 dic 2026 (MX$617.90, comisión
     # estimada 3.0%).
     assert by_id["ugreen-caja-ssd-m2-20gbps"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3NR7Nnf"
     # ML ronda 2, verificación en vivo 1 dic 2026 (cada meli.la abre el
@@ -1002,8 +1004,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    # 203 de precio publicado + 67 de total en checkout (G03, 3 dic 2026).
-    assert len(history) == 270
+    # 208 de precio publicado + 72 de total en checkout (G03, 3 dic 2026).
+    assert len(history) == 280
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1317,7 +1319,7 @@ def test_related_products_html():
     assert switch["id"] not in links
     assert all(by_id[l]["category"] == switch["category"] for l in links)
     # Switch 2 ($10,999, Nintendo): el primer relacionado es de la misma
-    # categoría, en ±25% y de otra marca (AYN Thor Max, $10,616.98),
+    # categoría, en ±25% y de otra marca (AYN Thor Max, $10,534.90),
     # no otro Nintendo ni el más barato de la categoría.
     assert links[0] == "ayn-thor-max"
     assert by_id[links[0]]["category"] == switch["category"]
@@ -2417,9 +2419,9 @@ def test_series_checkout_minimos():
     checkout = B.price_history_stats(pid, history, "MXN", series="checkout")
     assert checkout["min"] == 6869.9
     assert checkout["count"] == 1
-    # 67 productos con total de checkout verificado tienen su serie.
+    # 68 productos con total de checkout verificado tienen su serie.
     assert len({o["product_id"] for o in history
-                if o.get("series") == "checkout"}) == 67
+                if o.get("series") == "checkout"}) == 68
 
 
 def test_ficha_muestra_ambos_minimos(tmp_path):
@@ -2529,19 +2531,20 @@ def test_maintenance_queue_priorizacion():
 
 def test_maintenance_queue_real():
     """G06: con los datos reales del 3 dic, los 4 productos de los
-    cupones MXBF (vencen hoy 19:59 CT) van en tier 1."""
+    cupones MXBF (vencen hoy 19:59 CT) van en tier 1. El destacado es
+    el QCY MeloBuds Pro (el Magcubic se verificó hoy y sale del tier 2)."""
     products = load("products.json")
     coupons = load("coupons.json")
     history = load("price_history.json")
     queue = B.maintenance_queue(products, coupons, history,
                                 today="2026-12-03",
-                                featured_id="magcubic-hy300-pro")
+                                featured_id="qcy-melobuds-pro")
     top4 = [pid for pid, tier, _ in queue[:4]]
     assert all(t == "promo-por-vencer" for _, t, _ in queue[:4])
     assert set(top4) == {"ayn-thor-max", "ayn-thor-base",
                          "ugreen-caja-ssd-m2-20gbps", "8bitdo-ultimate-2c"}
     assert queue[4][1] == "radar-del-dia"
-    assert queue[4][0] == "magcubic-hy300-pro"
+    assert queue[4][0] == "qcy-melobuds-pro"
     assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
 
 

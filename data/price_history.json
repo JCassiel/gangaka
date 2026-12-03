@@ -56,6 +56,14 @@
     "store": "aliexpress"
   },
   {
+    "amount": 10534.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "ayn-thor-max",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
     "amount": 1925,
     "currency": "MXN",
     "date": "2026-12-01",
@@ -75,6 +83,14 @@
     "amount": 7372.9,
     "currency": "MXN",
     "date": "2026-12-01",
+    "product_id": "ayn-thor-base",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 7314.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
     "product_id": "ayn-thor-base",
     "source": "verificacion-manual",
     "store": "aliexpress"
@@ -139,6 +155,14 @@
     "amount": 623.9,
     "currency": "MXN",
     "date": "2026-12-01",
+    "product_id": "ugreen-caja-ssd-m2-20gbps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 617.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
     "product_id": "ugreen-caja-ssd-m2-20gbps",
     "source": "verificacion-manual",
     "store": "aliexpress"
@@ -304,6 +328,14 @@
     "store": "aliexpress"
   },
   {
+    "amount": 414.6,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "8bitdo-ultimate-2c",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
     "amount": 1263.75,
     "currency": "MXN",
     "date": "2026-12-02",
@@ -443,6 +475,14 @@
     "amount": 669.9,
     "currency": "MXN",
     "date": "2026-12-02",
+    "product_id": "magcubic-hy300-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 670.9,
+    "currency": "MXN",
+    "date": "2026-12-03",
     "product_id": "magcubic-hy300-pro",
     "source": "verificacion-manual",
     "store": "aliexpress"
@@ -1714,9 +1754,27 @@
     "store": "aliexpress"
   },
   {
+    "amount": 6552.54,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "ayn-thor-base",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
     "amount": 9156.64,
     "currency": "MXN",
     "date": "2026-12-01",
+    "product_id": "ayn-thor-max",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 9072.54,
+    "currency": "MXN",
+    "date": "2026-12-03",
     "product_id": "ayn-thor-max",
     "series": "checkout",
     "source": "checkout",
@@ -1948,6 +2006,15 @@
     "store": "aliexpress"
   },
   {
+    "amount": 711.58,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "magcubic-hy300-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
     "amount": 405.75,
     "currency": "MXN",
     "date": "2026-12-02",
@@ -2077,6 +2144,15 @@
     "amount": 483.81,
     "currency": "MXN",
     "date": "2026-12-02",
+    "product_id": "ugreen-caja-ssd-m2-20gbps",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 477.98,
+    "currency": "MXN",
+    "date": "2026-12-03",
     "product_id": "ugreen-caja-ssd-m2-20gbps",
     "series": "checkout",
     "source": "checkout",
@@ -2222,6 +2298,15 @@
     "currency": "MXN",
     "date": "2026-12-02",
     "product_id": "xiaomi-poco-x8-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 314.6,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "8bitdo-ultimate-2c",
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
