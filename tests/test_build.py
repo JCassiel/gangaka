@@ -1661,6 +1661,9 @@ def test_seguimiento_local(tmp_path):
     page = (out / "seguimientos" / "index.html").read_text(encoding="utf-8")
     assert "Mis seguimientos" in page
     assert "data-followed-list" in page
+    # Los dos enlaces van en líneas separadas (P0-17), no pegados.
+    assert page.count('class="section-link"') == 2
+    assert "Ver ofertas de tecnología →</a> · <a" not in page
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 357
     assert "https://gangaka.com/seguimientos/" in sitemap
