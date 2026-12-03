@@ -15,9 +15,17 @@
 
 <section class="container niche-catalog" aria-label="Ofertas relámpago">
   {{{ empty_state }}}
-  <div class="product-grid">
+  <div class="filter-bar" data-filter-bar hidden>
+    <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
+      <span class="eyebrow">CATEGORÍA</span>
+      <button type="button" class="filter-btn is-active" data-filter-category="all">Todas</button>
+    </div>
+    <p class="filter-count" data-filter-count aria-live="polite"></p>
+  </div>
+  <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>
+  <p class="empty-state" data-no-results hidden><strong>Sin resultados</strong>Ninguna oferta coincide con la categoría elegida. Prueba con otra categoría.</p>
 </section>
 
 <section class="container">

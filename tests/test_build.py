@@ -1296,9 +1296,11 @@ def test_jsonld_aggregate_rating(tmp_path):
 
 
 def test_related_products_html():
-    """P1-14 + P0-12: relacionados = misma categoría con precio ±25% y
-    marca distinta primero; luego misma categoría, luego mismo nicho,
-    luego el resto; sin el propio producto; siempre 4 y publicables."""
+    """P1-14 + P0-12 + G11: relacionados = misma categoría con precio
+    ±25% y marca distinta primero; luego misma categoría. Mejor 3
+    pertinentes que 4 con 1 irrelevante: el 4º solo entra si también
+    es de la misma categoría; si la categoría da menos de 3, se
+    completa hasta 3 con el mismo nicho. Sin el propio producto."""
     publishable = [p for p in load("products.json") if B.is_publishable(p)]
     rates = load("rates.json")
     history = load("price_history.json")
@@ -1306,22 +1308,41 @@ def test_related_products_html():
     switch = by_id["nintendo-switch-2"]
     html = B.related_products_html(switch, publishable, rates, history)
     assert "También te puede interesar" in html
-    assert html.count('<article class="product-card"') == 4
+    # Handhelds tiene 4 publicables: Switch 2 + 3 (Thor Max, Thor Base,
+    # RG35XX PRO). G11: 3 pertinentes de la misma categoría, no 4 con
+    # 1 irrelevante del resto del catálogo.
+    assert html.count('<article class="product-card"') == 3
     links = re.findall(r"/producto/([a-z0-9-]+)/", html)
-    assert len(set(links)) == 4
+    assert len(set(links)) == 3
     assert switch["id"] not in links
+    assert all(by_id[l]["category"] == switch["category"] for l in links)
     # Switch 2 ($10,999, Nintendo): el primer relacionado es de la misma
     # categoría, en ±25% y de otra marca (AYN Thor Max, $10,616.98),
     # no otro Nintendo ni el más barato de la categoría.
     assert links[0] == "ayn-thor-max"
     assert by_id[links[0]]["category"] == switch["category"]
     assert B.brand_key(by_id[links[0]]["name"]) != B.brand_key(switch["name"])
-    # Categoría con un solo publicable: cae al mismo nicho y al resto.
+    # Categoría con un solo publicable: se completa hasta 3 con el
+    # mismo nicho (G11: 3 pertinentes, no 4 con 1 irrelevante).
     solo = next(p for p in publishable if p["category"] == "consolas")
     html_solo = B.related_products_html(solo, publishable, rates, history)
     links_solo = re.findall(r"/producto/([a-z0-9-]+)/", html_solo)
-    assert len(set(links_solo)) == 4
+    assert len(set(links_solo)) == 3
     assert solo["id"] not in links_solo
+
+
+def test_errores_con_filtro_categoria(tmp_path):
+    """G11: /errores-de-precio/ tiene filtro por categoría (barra
+    data-filter-bar con data-filter-categories) sobre su rejilla de
+    ofertas (data-product-grid)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "errores-de-precio" / "index.html").read_text(
+        encoding="utf-8")
+    assert "data-filter-bar" in page
+    assert "data-filter-categories" in page
+    assert "data-product-grid" in page
+    assert "data-no-results" in page
 
 
 def test_brand_key():
@@ -1356,7 +1377,9 @@ def test_brand_key():
 
 
 def test_fichas_con_relacionados(tmp_path):
-    """P1-14: cada ficha publicada muestra 4 relacionados sin repetirse."""
+    """P1-14 + G11: cada ficha publicada muestra 3 o 4 relacionados sin
+    repetirse (4 solo si la misma categoría da 4; 3 si se completa con
+    el nicho)."""
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
@@ -1364,12 +1387,12 @@ def test_fichas_con_relacionados(tmp_path):
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert "También te puede interesar" in text
-        assert text.count('<article class="product-card"') == 4
+        assert text.count('<article class="product-card"') in (3, 4)
         # Solo la sección de relacionados (el JSON-LD al final de la
         # ficha también enlaza al propio producto).
         section = text.split("También te puede interesar")[1].split("</section>")[0]
         links = re.findall(r"/producto/([a-z0-9-]+)/", section)
-        assert len(set(links)) == 4
+        assert len(set(links)) in (3, 4)
         assert ficha.parent.name not in links
 
 

@@ -2654,17 +2654,18 @@ def brand_label(key: str) -> str:
 def related_products_html(product: dict, publishable: list, rates: dict,
                           history: list, limit: int = 4,
                           stores_by_id: dict | None = None) -> str:
-    """Productos relacionados en la ficha (P1-14): primero misma
+    """Productos relacionados en la ficha (P1-14 + G11): primero misma
     categoría con precio ±25% y marca distinta (alternativa real, no
-    más de lo mismo); luego misma categoría, luego mismo nicho, luego
-    el resto. Siempre publicables y sin el propio producto."""
+    más de lo mismo); luego misma categoría. Mejor 3 pertinentes que
+    4 con 1 irrelevante: el 4º solo entra si también es de la misma
+    categoría; si la categoría da menos de 3, se completa hasta 3 con
+    el mismo nicho y luego el resto. Siempre publicables y sin el
+    propio producto."""
     out: list[dict] = []
     seen = {product["id"]}
 
     def add(pool: list) -> None:
         for p in pool:
-            if len(out) >= limit:
-                return
             if p["id"] not in seen:
                 seen.add(p["id"])
                 out.append(p)
@@ -2682,8 +2683,14 @@ def related_products_html(product: dict, publishable: list, rates: dict,
          if p["category"] == product["category"]
          and brand_key(p["name"]) != brand and in_range(p)])
     add([p for p in by_name if p["category"] == product["category"]])
-    add([p for p in by_name if p["niche"] == product["niche"]])
-    add(by_name)
+    if len(out) >= limit:
+        out = out[:limit]
+    else:
+        # Menos de 4 en la misma categoría: completar hasta 3 con el
+        # mismo nicho y, en último caso, el resto del catálogo.
+        add([p for p in by_name if p["niche"] == product["niche"]])
+        add(by_name)
+        out = out[:3]
     if not out:
         return ""
     cards = "".join(product_card(p, rates, history, stores_by_id)
