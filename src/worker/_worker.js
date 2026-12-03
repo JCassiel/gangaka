@@ -1,12 +1,12 @@
-// src/worker/_worker.js — Pages Advanced Mode (P0-3, P0-3b).
+// src/worker/_worker.js — Pages Advanced Mode (P0-3, P0-3b, G-VOTO).
 //
 // Cloudflare Pages en modo Direct Upload NO compila un directorio
 // functions/ (se serviría como archivo estático). En cambio, un
 // _worker.js autocontenido en la raíz de la salida sí se despliega
 // como Worker del proyecto (modo avanzado) y recibe TODAS las
-// peticiones: este worker atiende POST /api/clicks, GET /api/clicks
-// y POST /api/vitals, y pasa el resto a los activos estáticos con
-// env.ASSETS.fetch().
+// peticiones: este worker atiende POST /api/clicks, GET /api/clicks,
+// POST /api/vitals, POST /api/votes y GET /api/votes, y pasa el resto
+// a los activos estáticos con env.ASSETS.fetch().
 //
 // Conteos de clics (P0-3b): binding KV CLICS_KV, namespace
 // "gangaka-clics" (creado por dashboard 2 dic 2026, entorno
@@ -19,6 +19,20 @@
 // aproximados (una escritura concurrente puede pisar a otra).
 // Si el binding falta o el incremento falla, el beacon sigue
 // devolviendo 204: nunca se rompe el clic por el conteo.
+//
+// Votos comunitarios (G-VOTO, 3 dic 2026): mismo namespace y binding.
+// Claves:
+//   votos:total:<product_id>:up
+//   votos:total:<product_id>:down
+// Un voto por navegador por producto se guarda en localStorage del
+// cliente (gangaka:voto:<id>); el servidor solo aplica el delta que el
+// cliente declara (previous -> vote) y limita el abuso por IP con dos
+// claves de corta vida (hash SHA-256 de la IP, TTL 60 s; nunca la IP
+// en claro ni cookies):
+//   votos:rl:<sha256(ip)>            — máx. 10 votos/min por IP
+//   votos:rl:<sha256(ip)>:<product>  — 1 cambio por producto cada 60 s
+// Sin KV, el voto se acepta (200) con los conteos calculados en
+// memoria, pero no persiste.
 //
 // No guarda IPs ni cookies; los payloads no incluyen datos personales.
 
@@ -49,6 +63,36 @@ async function kvListCounts(kv, prefix) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return out;
+}
+
+// G-VOTO: hash de la IP solo para el límite de abuso (TTL 60 s).
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest(
+    "SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)]
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// G-VOTO: true si la IP ya votó demasiado (429). Máx. 10 votos/min
+// por IP y 1 cambio por producto cada 60 s.
+async function voteRateLimited(kv, ipHash, productId) {
+  const minKey = `votos:rl:${ipHash}`;
+  const prodKey = `votos:rl:${ipHash}:${productId}`;
+  const [minRaw, prodRaw] = await Promise.all([
+    kv.get(minKey), kv.get(prodKey),
+  ]);
+  if (prodRaw !== null) return true;
+  if ((parseInt(minRaw, 10) || 0) >= 10) return true;
+  await Promise.all([
+    kv.put(minKey, String((parseInt(minRaw, 10) || 0) + 1),
+      { expirationTtl: 60 }),
+    kv.put(prodKey, "1", { expirationTtl: 60 }),
+  ]);
+  return false;
+}
+
+function voteCounts(up, down) {
+  return { up, down, score: up - down };
 }
 
 export default {
@@ -141,6 +185,100 @@ export default {
       } catch (e) {
         return new Response(null, { status: 400 });
       }
+    }
+    if (url.pathname === "/api/votes" && request.method === "POST") {
+      // G-VOTO: un voto por producto. Body:
+      // {product_id, vote: "up"|"down"|"none",
+      //  previous: "up"|"down"|"none"} — el cliente declara su voto
+      // anterior (localStorage) y el servidor aplica el delta.
+      try {
+        const body = await request.json();
+        const product_id = typeof body?.product_id === "string"
+          ? body.product_id : "";
+        const vote = body?.vote === "up" || body?.vote === "down"
+          ? body.vote : "none";
+        const previous = body?.previous === "up"
+          || body?.previous === "down" ? body.previous : "none";
+        if (!product_id || !/^[A-Za-z0-9_-]{1,100}$/.test(product_id)) {
+          return new Response(null, { status: 400 });
+        }
+        if (vote === "none" && previous === "none") {
+          return new Response(null, { status: 400 });
+        }
+        let up = 0;
+        let down = 0;
+        if (env.CLICS_KV) {
+          const ip = request.headers.get("CF-Connecting-IP") || "";
+          const ipHash = ip ? await sha256Hex(ip) : "sin-ip";
+          if (await voteRateLimited(env.CLICS_KV, ipHash, product_id)) {
+            return new Response(null, { status: 429 });
+          }
+          [up, down] = await Promise.all([
+            kvCount(env.CLICS_KV, `votos:total:${product_id}:up`),
+            kvCount(env.CLICS_KV, `votos:total:${product_id}:down`),
+          ]);
+        }
+        if (previous === "up") up = Math.max(0, up - 1);
+        if (previous === "down") down = Math.max(0, down - 1);
+        if (vote === "up") up += 1;
+        if (vote === "down") down += 1;
+        console.log(JSON.stringify({
+          event: "vote",
+          product_id, vote, previous,
+          ts: new Date().toISOString(),
+        }));
+        if (env.CLICS_KV) {
+          // Como los clics: sin incremento atómico, los conteos son
+          // aproximados si dos votos llegan a la vez.
+          ctx.waitUntil(Promise.all([
+            env.CLICS_KV.put(`votos:total:${product_id}:up`, String(up)),
+            env.CLICS_KV.put(`votos:total:${product_id}:down`, String(down)),
+          ]).catch((e) => console.log(JSON.stringify({
+            event: "kv_error", error: String(e),
+          }))));
+        }
+        return Response.json(
+          { product_id, ...voteCounts(up, down) },
+          { headers: { "Cache-Control": "no-store" } });
+      } catch (e) {
+        return new Response(null, { status: 400 });
+      }
+    }
+    if (url.pathname === "/api/votes" && request.method === "GET") {
+      // G-VOTO: lectura de conteos. ?product=<id> (un producto) o
+      // ?products=<id1>,<id2>,... (lote, máx. 100, para los listados).
+      const single = url.searchParams.get("product") || "";
+      const batch = url.searchParams.get("products") || "";
+      const ids = single ? [single]
+        : batch.split(",").map((s) => s.trim()).filter(Boolean);
+      if (!ids.length || ids.length > 100) {
+        return new Response(null, { status: 400 });
+      }
+      for (const id of ids) {
+        if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) {
+          return new Response(null, { status: 400 });
+        }
+      }
+      const votes = {};
+      if (env.CLICS_KV) {
+        const entries = await Promise.all(ids.map(async (id) => {
+          const [up, down] = await Promise.all([
+            kvCount(env.CLICS_KV, `votos:total:${id}:up`),
+            kvCount(env.CLICS_KV, `votos:total:${id}:down`),
+          ]);
+          return [id, voteCounts(up, down)];
+        }));
+        for (const [id, counts] of entries) votes[id] = counts;
+      } else {
+        for (const id of ids) votes[id] = voteCounts(0, 0);
+      }
+      if (single) {
+        return Response.json(
+          { product_id: single, ...votes[single] },
+          { headers: { "Cache-Control": "no-store" } });
+      }
+      return Response.json({ votes },
+        { headers: { "Cache-Control": "no-store" } });
     }
     return env.ASSETS.fetch(request);
   },
