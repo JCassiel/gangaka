@@ -12,10 +12,10 @@ Dos controles con 4.9/5, dos filosofías opuestas. El [GameSir G7 SE](/producto/
 
 ## Precio verificado
 
-- **G7 SE:** MX$858.56 en ficha, MX$703.49 en checkout verificado. Lista de MX$1,032.33 (17% OFF). Tienda oficial de GameSir, 4.9/5 (952 reseñas), más de 4,000 vendidos.
-- **Ultimate 2:** MX$812.85 en ficha, MX$674.85 en checkout verificado. Tienda oficial de 8Bitdo, 4.9/5 (1,208 reseñas), más de 5,000 vendidos. Ojo: su lista de MX$10,024.01 está claramente inflada; el precio vivo es el ancla real, no ese descuento.
+- **G7 SE:** MX$768.52 en ficha, MX$615.18 en checkout verificado. Tienda oficial de GameSir, 4.9/5 (959 reseñas), más de 4,000 vendidos.
+- **Ultimate 2:** MX$806.04 en ficha, MX$668.04 en checkout verificado. Tienda oficial de 8Bitdo, 4.9/5 (1,214 reseñas), más de 5,000 vendidos. Ojo: su lista de MX$9,940.13 está claramente inflada; el precio vivo es el ancla real, no ese descuento.
 
-El Ultimate 2 sale MX$28.64 más barato en checkout. Es una diferencia mínima: no dejes que decida por ti.
+El G7 SE sale MX$52.86 más barato en checkout. Es una diferencia mínima: no dejes que decida por ti.
 
 ## Joysticks: Hall Effect contra TMR
 
@@ -31,6 +31,6 @@ El punto débil del Ultimate 2 es de variantes: la verificada es la 2.4G con bas
 
 **Compra el Ultimate 2 si juegas en PC o Android y quieres jugar sin cable**, con base de carga y gatillos conmutables. **Compra el G7 SE si juegas en Xbox o en PC sentado al escritorio**, donde el cable no estorba y quieres un control que no depende de batería. Los dos tienen 4.9/5 y miles de ventas; el equivocado es el que compras para la plataforma que no es.
 
-Precios verificados en vivo el 2 de diciembre de 2026. Son precios de Cyber Monday, que termina el 3 de diciembre a las 19:59 CT. En AliExpress el total final varía por cuenta y cupones.
+Precios verificados en vivo el 3 de diciembre de 2026. Son precios de Cyber Monday, que termina el 3 de diciembre a las 19:59 CT. En AliExpress el total final varía por cuenta y cupones.
 
-<!-- REVISAR: precios verificados 2 dic 2026 (Cyber Monday termina 3 dic 19:59 CT); re-verificar precios y stock antes de publicar -->
+<!-- REVISAR: precios actualizados a la verificación del 3 dic 2026 (Cyber Monday termina 3 dic 19:59 CT); re-verificar precios y stock el 4 dic ANTES de publicar — los cupones MXBF vencen hoy -->
