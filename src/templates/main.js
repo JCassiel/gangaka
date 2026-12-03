@@ -517,7 +517,7 @@
   }
 
   // Lógica pura del embudo (sin DOM): devuelve { top, priority,
-  // fallback, bandTop }. top son hasta 3 candidatos; el primero es la
+  // fallback, bandTop, bandLo }. top son hasta 3 candidatos; el primero es la
   // recomendación principal y el resto, alternativas.
   // - price: el precio más bajo dentro del presupuesto.
   // - value: el mayor puntaje Valor dentro del presupuesto.
@@ -533,6 +533,7 @@
     }
     const band = (RECOMMENDER_BANDS[quiz] || {})[opts.budget || "any"] || [0, Infinity];
     const bandTop = band[1];
+    const bandLo = band[0];
     const inBand = pool.filter(c => c.price >= band[0] && c.price < band[1]);
     const priority = opts.priority || "price";
     let picked = [];
@@ -564,37 +565,79 @@
         return a.price - b.price;
       });
     }
-    return { top: picked.slice(0, 3), priority, fallback, bandTop };
+    return { top: picked.slice(0, 3), priority, fallback, bandTop, bandLo };
   }
 
-  // Motivo honesto con cifras reales. Si el producto supera el tope
-  // del presupuesto elegido, se dice explícitamente con ambas cifras.
-  function reasonFor(item, priority, bandTop) {
-    const over = Number.isFinite(bandTop) && item.price > bandTop;
+  // Motivo honesto con cifras reales. Reglas:
+  // - Cada motivo lleva al menos una cifra (precio, Valor o rating).
+  // - Si el producto supera el tope del presupuesto, el motivo NO dice
+  //   "en tu presupuesto": dice "el más cercano a tu presupuesto" e
+  //   indica ambas cifras (tope y precio). Lo mismo si queda por debajo
+  //   del rango elegido (bandLo).
+  // - alt=true: motivo neutro propio de la alternativa, con sus cifras;
+  //   nunca copia el motivo de la recomendación principal.
+  function reasonFor(item, priority, bandTop, bandLo, alt) {
+    const lo = bandLo || 0;
+    const over = Number.isFinite(bandTop) && item.price >= bandTop;
+    const under = lo > 0 && item.price < lo;
     const priceTxt = formatMoney(item.price, item.currency);
-    let r = "";
-    if (priority === "value") {
-      r = "Valor " + item.value + ", el más alto en tu presupuesto · " + priceTxt;
-    } else if (priority === "premium") {
-      if (item.rating != null && item.reviews != null) {
-        r = "La mejor calidad: " + item.rating + "/5 con "
-          + item.reviews.toLocaleString("es-MX") + " opiniones";
-      } else if (item.rating != null) {
-        r = "La mejor calidad: " + item.rating + "/5";
-      } else {
-        r = "Sin rating verificado: el mejor Valor (" + item.value + ") en tu rango";
+    const topTxt = Number.isFinite(bandTop)
+      ? formatMoney(bandTop, item.currency) : null;
+    const loTxt = lo > 0 ? formatMoney(lo, item.currency) : null;
+    const per100 = item.per100g != null
+      ? " · " + formatMoney(item.per100g, item.currency) + " por cada 100 g"
+      : "";
+    const ratingTxt = item.rating != null
+      ? item.rating + "/5" + (item.reviews != null
+        ? " con " + item.reviews.toLocaleString("es-MX") + " opiniones" : "")
+      : null;
+    const nearTxt = over ? "el más cercano a tu presupuesto"
+      : under ? "el más cercano por debajo de tu presupuesto" : null;
+
+    if (alt) {
+      const suffix = over ? " (tope " + topTxt + ")"
+        : under ? " (desde " + loTxt + ")" : "";
+      if (priority === "value" && item.value != null) {
+        return "Valor " + item.value + " · " + priceTxt + suffix;
       }
-    } else {
-      r = "El precio más bajo en tu presupuesto";
-      if (item.per100g != null) {
-        r += " · " + formatMoney(item.per100g, item.currency) + " por cada 100 g";
+      if (priority === "premium" && ratingTxt) {
+        return "Calidad " + ratingTxt + " · " + priceTxt + suffix;
       }
+      if (priority === "premium" && item.value != null) {
+        return "Valor " + item.value + " · " + priceTxt + suffix;
+      }
+      if (priority === "premium") {
+        return "También a considerar · " + priceTxt + suffix;
+      }
+      return (over ? "También cerca de tu presupuesto"
+        : under ? "También por debajo de tu presupuesto"
+        : "También en tu presupuesto") + " · " + priceTxt + per100 + suffix;
     }
-    if (over) {
-      r = "Supera tu presupuesto (máx. " + formatMoney(bandTop, item.currency)
-        + "): cuesta " + priceTxt + ". " + r;
+
+    let scope = "";
+    if (over) scope = "Supera tu presupuesto (tope " + topTxt + "): ";
+    else if (under) scope = "Por debajo de tu presupuesto (desde " + loTxt + "): ";
+    if (priority === "value" && item.value != null) {
+      return scope + (nearTxt
+        ? nearTxt + ", Valor " + item.value + " · " + priceTxt
+        : "Valor " + item.value + ", el más alto en tu presupuesto · " + priceTxt);
     }
-    return r;
+    if (priority === "premium") {
+      if (ratingTxt) {
+        return scope + (nearTxt
+          ? nearTxt + " con la mejor calidad: " + ratingTxt + " · " + priceTxt
+          : "La mejor calidad: " + ratingTxt + " · " + priceTxt);
+      }
+      if (item.value == null) {
+        return scope + "sin rating verificado · " + priceTxt;
+      }
+      return scope + (nearTxt
+        ? nearTxt + " · sin rating verificado, el mejor Valor (" + item.value + ") · " + priceTxt
+        : "Sin rating verificado: el mejor Valor (" + item.value + ") en tu rango · " + priceTxt);
+    }
+    return scope + (nearTxt
+      ? nearTxt + " · " + priceTxt + per100
+      : "El precio más bajo en tu presupuesto · " + priceTxt + per100);
   }
 
   function initRecommender() {
@@ -619,8 +662,8 @@
     // Tarjeta de resultado: foto, precio, chip Valor, "Por qué te
     // conviene" y CTA a la ficha. El primer resultado es la
     // recomendación principal; los otros dos, alternativas.
-    function resultCard(item, priority, bandTop, main) {
-      const r = reasonFor(item, priority, bandTop);
+    function resultCard(item, priority, bandTop, bandLo, main) {
+      const r = reasonFor(item, priority, bandTop, bandLo, !main);
       const img = item.image
         ? "<img class=\"quiz-result-image\" src=\"/productos/" + esc(item.image) + "\" alt=\"\" loading=\"lazy\">"
         : "";
@@ -631,7 +674,7 @@
         + img
         + "<h3><a href=\"" + item.url + "\">" + esc(item.name) + "</a></h3>"
         + "<p><strong>" + formatMoney(item.price, item.currency) + "</strong>" + value + "</p>"
-        + (r ? "<p><strong>Por qué te conviene:</strong> " + esc(r) + "</p>" : "")
+        + (r ? "<p><strong>" + (main ? "Por qué te conviene:" : "Por qué considerarlo:") + "</strong> " + esc(r) + "</p>" : "")
         + "<p><a class=\"button\" href=\"" + item.url + "\">Ver ficha →</a></p>"
         + "</article>";
     }
@@ -649,13 +692,13 @@
           budget: (form.querySelector('input[name$="-budget"]:checked') || {}).value || "any",
           priority: (form.querySelector('input[name$="-priority"]:checked') || {}).value || "price",
         };
-        const { top, priority, fallback, bandTop } = recommendFromData(data, quiz, opts);
+        const { top, priority, fallback, bandTop, bandLo } = recommendFromData(data, quiz, opts);
         if (!top.length) {
           out.innerHTML = "<p><strong>Sin resultados.</strong> No hay productos de este tipo en el catálogo por ahora.</p>";
         } else {
           const label = RECOMMENDER_PRIORITY_LABELS[priority] || priority;
-          const main = resultCard(top[0], priority, bandTop, true);
-          const alts = top.slice(1).map(item => resultCard(item, priority, bandTop, false)).join("");
+          const main = resultCard(top[0], priority, bandTop, bandLo, true);
+          const alts = top.slice(1).map(item => resultCard(item, priority, bandTop, bandLo, false)).join("");
           out.innerHTML = "<p><strong>Tu prioridad:</strong> " + esc(label) + "</p>"
             + (fallback
               ? "<p><strong>Ninguno en ese presupuesto:</strong> el más cercano es este.</p>"

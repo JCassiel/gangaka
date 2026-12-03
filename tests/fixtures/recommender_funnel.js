@@ -117,8 +117,46 @@ check("suplementos: filtro por tipo", r.top.length === 1 && eq(r.top[0].id, "whe
 const motivo11 = R.reasonFor(data.handhelds[1], "value", 1500);
 check("valor: motivo con Valor y precio", motivo11.includes("Valor 88") && motivo11.includes("1,400"), motivo11);
 
+// 12) Motivo de precio en banda: lleva el precio (defecto 3 dic 2026:
+//    decía solo "El precio más bajo en tu presupuesto", sin cifras).
+const motivo12 = R.reasonFor(data.handhelds[0], "price", 1500);
+check("precio en banda: motivo con precio", motivo12.includes("El precio más bajo en tu presupuesto") && motivo12.includes("900"), motivo12);
+
+// 13) Motivo fuera de presupuesto (valor): sin "en tu presupuesto",
+//    con "el más cercano a tu presupuesto" y ambas cifras (tope y precio).
+const motivo13 = R.reasonFor(data.handhelds[2], "value", 1500);
+check("valor fuera de banda: sin 'en tu presupuesto'", !motivo13.includes("en tu presupuesto"), motivo13);
+check("valor fuera de banda: 'el más cercano a tu presupuesto' + ambas cifras",
+  motivo13.includes("el más cercano a tu presupuesto") && motivo13.includes("2,900") && motivo13.includes("1,500"), motivo13);
+
+// 14) Motivo fuera de presupuesto (precio, suplemento): el caso Birdman
+//    Falcon Whey $979 con tope $500; el precio por 100 g se conserva.
+const motivo14 = R.reasonFor(data.suplementos[3], "price", 500);
+check("precio suplemento fuera de banda: sin 'en tu presupuesto'", !motivo14.includes("en tu presupuesto"), motivo14);
+check("precio suplemento fuera de banda: cercano + ambas cifras + por 100 g",
+  motivo14.includes("el más cercano a tu presupuesto") && motivo14.includes("900") && motivo14.includes("500") && motivo14.includes("81.26"), motivo14);
+
+// 15) Motivo premium fuera de banda: con precio y sin "en tu presupuesto".
+const motivo15 = R.reasonFor(data.suplementos[1], "premium", 500);
+check("premium fuera de banda: motivo con precio y cercano",
+  motivo15.includes("950") && motivo15.includes("el más cercano a tu presupuesto") && !motivo15.includes("en tu presupuesto"), motivo15);
+
+// 16) Alternativas: motivo propio con sus cifras, nunca copia del principal.
+const main16 = R.reasonFor(data.handhelds[1], "price", 1500);
+const alt16 = R.reasonFor(data.handhelds[1], "price", 1500, 0, true);
+check("alternativa precio: motivo propio, no copia", alt16 !== main16 && alt16.includes("1,400") && alt16.includes("También en tu presupuesto"), alt16);
+const alt16v = R.reasonFor(data.handhelds[1], "value", 1500, 0, true);
+check("alternativa valor: Valor y precio propios", alt16v.includes("Valor 88") && alt16v.includes("1,400") && !alt16v.includes("el más alto"), alt16v);
+const alt16o = R.reasonFor(data.handhelds[2], "value", 1500, 0, true);
+check("alternativa fuera de banda: sin 'en tu presupuesto'", !alt16o.includes("en tu presupuesto") && alt16o.includes("2,900"), alt16o);
+
+// 17) Por debajo del rango elegido: honesto, sin "en tu presupuesto".
+const motivo17 = R.reasonFor(data.handhelds[0], "price", 8000, 1500);
+check("por debajo del rango: motivo honesto con ambas cifras",
+  motivo17.includes("Por debajo de tu presupuesto") && motivo17.includes("900") && motivo17.includes("1,500") && !motivo17.includes("en tu presupuesto"), motivo17);
+
 if (failures.length) {
   console.error("\n" + failures.length + " fallo(s):\n- " + failures.join("\n- "));
   process.exit(1);
 }
-console.log("\nEmbudo OK: " + 11 + " grupos de aserciones en verde.");
+console.log("\nEmbudo OK: " + 17 + " grupos de aserciones en verde.");
