@@ -226,3 +226,39 @@ Verificación en vivo en AliExpress (nube Env 1, sesión firmada). Los 12 links 
 
 - **(a) Cyber Monday:** los checkouts de este lote dependen de cupones que **vencen el 3 dic 19:59 CT**; tras esa fecha los totales de checkout pueden subir. El matiz quedó en la nota de ambos productos.
 - **(b) Los 10 restantes** no se tocaron: ficha y checkout idénticos a lo cargado.
+
+## Lote 7 — Cocina / equipo / suplementos ML (12 productos), 2 dic ~20:12–20:14
+
+Verificación en vivo en Mercado Libre México (Mac C, sesión firmada). Los 12 links de referido funcionan y las 12 publicaciones existen con stock. Ninguna compra.
+
+- **Verificados:** 12
+- **Sin cambio:** 10
+- **Bajaron:** 1
+- **Subieron:** 1
+- **Rotos:** 0
+
+| Producto | Precio cargado → vivo | Veredicto |
+|---|---|---|
+| Ninja Crispi 4-en-1 | $3,146 | Sin cambio |
+| SIGNA Hervidor Eléctrico 1.8L | $169 | Sin cambio |
+| Hero Sport Creapure Creatina 300 g | $349 | Sin cambio |
+| Walking Pad Bluelander | $2,599 | Sin cambio |
+| Kettlebell 12 kg Hierro | $839 | Sin cambio |
+| Tapete MONZO | $249 | Sin cambio |
+| ON Whey Gold Standard 5 lb | $1,842.99 | Sin cambio |
+| Cellucor C4 Original | $799 | Sin cambio |
+| Banco de Ejercicio Bywell | $987 | Sin cambio |
+| Shaker Joyee Acero 720 ml | $334.95 | Sin cambio |
+| Birdman Falcon Performance 1.14 kg | $969 → **$979** | **Subió $10** |
+| Mancuerna Ajustable Lincky 2.5–24 kg | $2,140.38 → **$2,098** | **Bajó $42.38** |
+
+### Actualizaciones aplicadas
+
+- **Birdman Falcon Performance — $969 → $979 MXN** (subió $10; Tienda oficial Birdman). Lista sigue en $1,129: 13% OFF (antes 14%). Efectivo con $30 Meli Dólar: $949 (antes $939). Nota, post y tests actualizados; price_history +1 observación. Precio por gramo: ≈ $85.88 MXN por cada 100 g (antes ≈ $85). Título del post: «Birdman Falcon Performance 1.14 kg hoy: $979 MXN (buen precio)» — $10 sobre su mínimo ($969, 2 observaciones) está dentro del 5%, así que el veredicto se mantiene en «buen precio», no pasa a «espera».
+- **Mancuerna Ajustable Lincky — $2,140.38 → $2,098 MXN** (bajó $42.38; Lincky Tienda oficial, vendido por Mercado Libre). Lista sigue en $2,799: 25% OFF (antes 23%). Nota, post y tests actualizados; price_history +1 observación. Título del post: «Mancuerna Ajustable Lincky 2.5–24 kg hoy: $2,098 MXN (buen precio)» — nuevo mínimo de 4 observaciones.
+- price_history.json: 196 → 198 observaciones. Tests: 119 en verde.
+
+### Matices registrados (NO despublicar)
+
+- **(a) Kettlebell 12 kg:** el vendedor actual es TRANSFORMADORADEMETALESGLEZ, Mercado Líder Gold (+1,000 ventas), NO Tienda oficial — esto YA estaba registrado en la ficha desde su carga (producto genérico, vendedor anotado con su historial). Sin acción.
+- **(b) Banco Bywell:** el $912 que se muestra en la ficha es con cupón, no es el precio base ($987). Precio sin cambio; no se tocó.
