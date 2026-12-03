@@ -536,6 +536,14 @@
     "store": "mercadolibre-mx"
   },
   {
+    "amount": 1899.01,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "anker-soundcore-space-q45",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
     "amount": 484.31,
     "currency": "MXN",
     "date": "2026-12-02",

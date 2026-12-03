@@ -488,7 +488,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 8 ML (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-life-q30"]["price"]["amount"] == 899.01
     assert by_id["aiwa-awtwsgprob"]["price"]["amount"] == 418
-    assert by_id["anker-soundcore-space-q45"]["price"]["amount"] == 1557.69
+    assert by_id["anker-soundcore-space-q45"]["price"]["amount"] == 1899.01
     # Ronda 8 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["haylou-solar-lite-2"]["price"]["amount"] == 481.83
     assert by_id["haylou-watch-3"]["price"]["amount"] == 557.95
@@ -1002,8 +1002,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    # 202 de precio publicado + 67 de total en checkout (G03, 3 dic 2026).
-    assert len(history) == 269
+    # 203 de precio publicado + 67 de total en checkout (G03, 3 dic 2026).
+    assert len(history) == 270
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1800,7 +1800,9 @@ def test_pagina_errores_de_precio(tmp_path):
     enlace en el pie; total 280.
     Título visible "Grandes descuentos y ofertas relámpago" (la URL se
     queda); el badge duplicado que señalaba la auditoría no existe
-    (1 badge por tarjeta, verificado 3 dic 2026)."""
+    (como máximo 1 badge por tarjeta, verificado 3 dic 2026; una
+    tarjeta puede no llevar badge si su precio está por encima de su
+    propio mínimo — Q45 a $1,899.01, 22% sobre su mínimo)."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     assert summary["pages"] == 360
@@ -1812,9 +1814,21 @@ def test_pagina_errores_de_precio(tmp_path):
     assert "bose-soundlink-flex-ii" not in page
     # Con el umbral sin redondear (G04), el 39.93% no entra.
     assert "anker-soundcore-select-4-go" not in page
-    # Un badge por tarjeta, sin duplicar.
-    assert page.count('<span class="radar-badge') == page.count(
-        '<article class="product-card"')
+    # Como máximo un badge por tarjeta, sin duplicar. El badge marca
+    # "buen precio vs su propio mínimo", no "descuento vs lista": una
+    # oferta relámpago puede no llevar badge si su precio está por
+    # encima de su mínimo observado (Q45 a $1,899.01, 22% sobre su
+    # mínimo de $1,557.69, verificado 3 dic 2026).
+    parts = page.split('<article class="product-card"')
+    assert '<span class="radar-badge' not in parts[0]
+    cards = parts[1:]
+    badges = page.count('<span class="radar-badge')
+    assert badges <= len(cards)
+    assert all(c.count('<span class="radar-badge') <= 1 for c in cards)
+    # El Q45 sigue en la página (41% OFF) pero sin badge.
+    assert "anker-soundcore-space-q45" in page
+    q45 = [c for c in cards if "anker-soundcore-space-q45" in c]
+    assert len(q45) == 1 and '<span class="radar-badge' not in q45[0]
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 360
     assert "https://gangaka.com/errores-de-precio/" in sitemap
