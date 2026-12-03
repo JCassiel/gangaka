@@ -1342,6 +1342,23 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "puede recibir una comisión sin costo extra para ti" in switch
 
 
+def test_fichas_con_enlace_reportar(tmp_path):
+    """P0-20 (auditorías 2 dic 2026): cada ficha tiene "Reportar un
+    problema con esta oferta" → mailto a contacto@gangaka.com con el
+    id del producto en el asunto."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for pid in ("nintendo-switch-2", "birdman-creatina-450g",
+                "1more-open-ear-s21"):
+        ficha = (out / "producto" / pid / "index.html").read_text(
+            encoding="utf-8")
+        assert "Reportar un problema con esta oferta" in ficha
+        assert (
+            "mailto:contacto@gangaka.com?subject="
+            f"Problema%20con%20la%20oferta%3A%20{pid}" in ficha
+        )
+
+
 def test_birdman_sin_ventas_de_catalogo(tmp_path):
     """P0-14 (auditorías 2 dic 2026): "+750,000 vendidos (catálogo)"
     fuera de la nota y del post de Birdman (son ventas del catálogo,

@@ -27,6 +27,7 @@ import shutil
 import sys
 import tempfile
 import unicodedata
+import urllib.parse
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -2775,6 +2776,11 @@ def build_site(out_dir: Path) -> dict:
             "buy_html": buy_html(p, stores_by_id),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
+            "report_href": (
+                "mailto:" + site["contact_email"] + "?subject="
+                + urllib.parse.quote(
+                    f"Problema con la oferta: {p['id']}")
+            ),
             "blog_post_link_html": (
                 f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
                 "Leer el análisis completo en el blog →</a></p>"

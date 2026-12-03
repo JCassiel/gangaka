@@ -1858,6 +1858,17 @@ h3 {
   color: var(--tinta-2);
 }
 
+/* Enlace "Reportar un problema con esta oferta" (P0-20). */
+.report-link {
+  margin-top: var(--sp-4);
+  font-size: 0.85rem;
+}
+
+.report-link a {
+  color: var(--tinta-2);
+  text-decoration: underline;
+}
+
 .product-detail-sparkline {
   margin: var(--sp-3) 0;
   padding: var(--sp-3) 0;
