@@ -1180,10 +1180,14 @@ def test_imagen_hero_eager_y_vitals(tmp_path):
     B.build_site(out)
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
-    assert 'loading="eager"' in ficha
-    assert 'fetchpriority="high"' in ficha
-    assert 'decoding="async"' in ficha
-    assert 'loading="lazy"' not in ficha
+    # La imagen héroe de la ficha: eager + fetchpriority high (es el
+    # LCP). Las tarjetas de relacionados sí usan lazy (P0-5), así que
+    # el assert solo cubre la imagen héroe.
+    hero = re.search(
+        r'<img[^>]*nintendo-switch-2\.jpg[^>]*>', ficha).group(0)
+    assert 'loading="eager"' in hero
+    assert 'fetchpriority="high"' in hero
+    assert 'decoding="async"' in hero
     listicle = (out / "blog" / "top-5-fitness-diciembre-2026" / "index.html").read_text(
         encoding="utf-8")
     assert 'loading="eager"' in listicle
