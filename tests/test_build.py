@@ -1622,16 +1622,18 @@ def test_seguimiento_local(tmp_path):
         assert "te avisamos cuando baje" not in text.lower()
 
 
-def test_formulario_boletin_preparado(tmp_path):
-    """P0-10 parcial: formulario de boletín en la home, sin endpoint:
-    no envía ni guarda nada y lo dice en la propia página."""
+def test_formulario_boletin_oculto(tmp_path):
+    """P0-10 (auditorías 2 dic 2026): el boletín inactivo NO se muestra
+    en la home: un formulario que admite que no recoge correos es peor
+    que no tenerlo. Vuelve cuando exista un canal real."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     assert summary["pages"] == 357
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "data-newsletter-form" in home
-    assert "todavía no está activo" in home
-    assert "aún no recoge correos" in home
+    assert "data-newsletter-form" not in home
+    assert "todavía no está activo" not in home
+    assert "aún no recoge correos" not in home
+    assert "BOLETÍN SEMANAL" not in home
     js = (out / "main.js").read_text(encoding="utf-8")
     assert 'NEWSLETTER_ENDPOINT = ""' in js
 
