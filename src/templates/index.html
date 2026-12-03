@@ -82,7 +82,36 @@
         <option value="price-desc">Precio: mayor a menor</option>
         <option value="drop">Mayor caída vs. mínimo</option>
         <option value="recent">Más recientes</option>
+        <option value="unit-asc">Costo por 100 g: menor a mayor</option>
       </select>
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="presupuesto-home">PRESUPUESTO MÁX. (MXN)</label>
+      <input type="number" id="presupuesto-home" class="filter-search" data-max-budget min="0" step="1" placeholder="Ej. 1000" inputmode="numeric">
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="tienda-home">TIENDA</label>
+      <select id="tienda-home" class="filter-sort" data-filter-store>
+        <option value="all" selected>Todas las tiendas</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="marca-home">MARCA</label>
+      <select id="marca-home" class="filter-sort" data-filter-brand>
+        <option value="all" selected>Todas las marcas</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="eyebrow" for="descuento-home">DESCUENTO MÍNIMO</label>
+      <select id="descuento-home" class="filter-sort" data-min-discount>
+        <option value="0" selected>Sin mínimo</option>
+        <option value="20">20% OFF o más</option>
+        <option value="40">40% OFF o más</option>
+        <option value="50">50% OFF o más</option>
+      </select>
+    </div>
+    <div class="filter-group filter-group--check">
+      <label class="filter-check"><input type="checkbox" data-only-verified> Solo precio verificado</label>
     </div>
     <div class="filter-group" role="group" aria-label="Filtrar por categoría" data-filter-categories>
       <span class="eyebrow">CATEGORÍA</span>

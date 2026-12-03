@@ -155,9 +155,48 @@
       });
     }
 
+    // Filtros comerciales (P1): tienda y marca se pueblan desde las
+    // tarjetas (data-store / data-brand); la etiqueta de tienda sale
+    // de la píldora de la tarjeta.
+    const storeSelect = bar ? bar.querySelector("[data-filter-store]") : null;
+    const brandSelect = bar ? bar.querySelector("[data-filter-brand]") : null;
+    if (storeSelect) {
+      const stores = new Map();
+      cards.forEach(card => {
+        const id = card.getAttribute("data-store");
+        const pill = card.querySelector(".card-store");
+        const label = pill ? pill.textContent.trim() : id;
+        if (id && !stores.has(id)) stores.set(id, label);
+      });
+      stores.forEach((label, id) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = label;
+        storeSelect.appendChild(opt);
+      });
+    }
+    if (brandSelect) {
+      const brands = new Set();
+      cards.forEach(card => {
+        const b = card.getAttribute("data-brand");
+        if (b) brands.add(b);
+      });
+      Array.from(brands).sort().forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b.charAt(0).toUpperCase() + b.slice(1);
+        brandSelect.appendChild(opt);
+      });
+    }
+
     let activeCategory = "all";
     let query = "";
     let sort = "value";
+    let maxBudget = null;
+    let activeStore = "all";
+    let activeBrand = "all";
+    let minDiscount = 0;
+    let onlyVerified = false;
     let page = 1;
     try {
       const p = parseInt(new URLSearchParams(location.search).get("page") || "1", 10);
@@ -168,6 +207,17 @@
       return cards.filter(card => {
         if (activeCategory !== "all" && card.getAttribute("data-category") !== activeCategory) return false;
         if (query && !(card.getAttribute("data-name") || "").includes(query)) return false;
+        if (maxBudget !== null) {
+          const price = parseFloat(card.getAttribute("data-price") || "");
+          if (Number.isNaN(price) || price > maxBudget) return false;
+        }
+        if (activeStore !== "all" && card.getAttribute("data-store") !== activeStore) return false;
+        if (activeBrand !== "all" && card.getAttribute("data-brand") !== activeBrand) return false;
+        if (minDiscount > 0) {
+          const disc = parseFloat(card.getAttribute("data-discount") || "");
+          if (Number.isNaN(disc) || disc < minDiscount) return false;
+        }
+        if (onlyVerified && card.getAttribute("data-verified") !== "1") return false;
         return true;
       });
     }
@@ -186,6 +236,10 @@
         return Number.isNaN(v) ? -1 : v;
       };
       const dateVal = card => card.getAttribute("data-date") || "";
+      const unit = card => {
+        const v = parseFloat(card.getAttribute("data-unit") || "");
+        return Number.isNaN(v) ? Infinity : v;
+      };
       const sorted = list.slice();
       // "value": de mayor a menor; en empate, más cerca de su mínimo
       // primero y luego el más barato (sin el desempate, 34 productos
@@ -195,6 +249,9 @@
       else if (sort === "price-desc") sorted.sort((a, b) => num(b) - num(a));
       else if (sort === "drop") sorted.sort((a, b) => ratio(a) - ratio(b));
       else if (sort === "recent") sorted.sort((a, b) => dateVal(b).localeCompare(dateVal(a)));
+      // "unit-asc": costo por 100 g de menor a mayor (suplementos; los
+      // productos sin costo por 100 g van al final).
+      else if (sort === "unit-asc") sorted.sort((a, b) => unit(a) - unit(b));
       // "radar": orden original del build (el array ya viene en ese orden).
       return sorted;
     }
@@ -273,6 +330,45 @@
     if (sortSelect) {
       sortSelect.addEventListener("change", () => {
         sort = sortSelect.value;
+        page = 1;
+        apply();
+      });
+    }
+    const budgetInput = bar ? bar.querySelector("[data-max-budget]") : null;
+    if (budgetInput) {
+      budgetInput.addEventListener("input", () => {
+        const v = parseFloat(budgetInput.value);
+        maxBudget = Number.isNaN(v) ? null : v;
+        page = 1;
+        apply();
+      });
+    }
+    if (storeSelect) {
+      storeSelect.addEventListener("change", () => {
+        activeStore = storeSelect.value;
+        page = 1;
+        apply();
+      });
+    }
+    if (brandSelect) {
+      brandSelect.addEventListener("change", () => {
+        activeBrand = brandSelect.value;
+        page = 1;
+        apply();
+      });
+    }
+    const discountSelect = bar ? bar.querySelector("[data-min-discount]") : null;
+    if (discountSelect) {
+      discountSelect.addEventListener("change", () => {
+        minDiscount = parseInt(discountSelect.value, 10) || 0;
+        page = 1;
+        apply();
+      });
+    }
+    const verifiedCheck = bar ? bar.querySelector("[data-only-verified]") : null;
+    if (verifiedCheck) {
+      verifiedCheck.addEventListener("change", () => {
+        onlyVerified = verifiedCheck.checked;
         page = 1;
         apply();
       });

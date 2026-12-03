@@ -508,6 +508,21 @@ def parse_weight_grams(name: str, note: str | None = None) -> float | None:
     return _to_grams(value, unit)
 
 
+def price_per_100g(product: dict) -> float | None:
+    """Costo por cada 100 g en MXN (P1-20): solo suplementos con
+    gramaje determinable y precio verificado de monto único. None si
+    no aplica. El orden "Costo por 100 g" de los filtros lo usa."""
+    if product.get("category") != "suplementos":
+        return None
+    price = product["price"]
+    if price["status"] != "verified" or price["amount"] is None:
+        return None
+    grams = parse_weight_grams(product["name"], price.get("note"))
+    if not grams:
+        return None
+    return round(float(price["amount"]) / grams * 100, 2)
+
+
 def price_per_unit_html(product: dict) -> str:
     """Precio por cada 100 g (P1-20): solo suplementos con gramaje
     determinable y precio verificado de monto único. Vacío si no aplica
@@ -517,10 +532,9 @@ def price_per_unit_html(product: dict) -> str:
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
-    grams = parse_weight_grams(product["name"], price.get("note"))
-    if not grams:
+    per_100g = price_per_100g(product)
+    if per_100g is None:
         return ""
-    per_100g = round(float(price["amount"]) / grams * 100, 2)
     return (
         '<p class="price-per-unit">≈ '
         f"{format_money(per_100g, price['currency'])} por cada 100 g</p>"
@@ -2132,6 +2146,21 @@ def product_card(product: dict, rates: dict, history: list,
         "data_ratio": ratio,
         "data_date": product["price"].get("source_date") or "",
         "data_value": str(value_score(product, history)["total"]),
+        # Filtros comerciales (P1): tienda, marca, descuento, estado
+        # de verificación y costo por 100 g (solo suplementos).
+        "data_store": (product.get("stores") or [""])[0],
+        "data_brand": brand_key(product["name"]),
+        "data_discount": (
+            "" if list_discount(product) is None
+            else str(list_discount(product)[1])
+        ),
+        "data_verified": (
+            "1" if product["price"]["status"] == "verified" else "0"
+        ),
+        "data_unit": (
+            "" if price_per_100g(product) is None
+            else str(price_per_100g(product))
+        ),
         "card_badge": price_badge(product, history),
         "card_value": value_chip_html(product, history),
         "card_image": card_image_html(product),

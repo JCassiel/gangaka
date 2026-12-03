@@ -1335,6 +1335,27 @@ h3 {
   gap: var(--sp-2);
 }
 
+/* Checkbox "Solo precio verificado": se alinea abajo con el resto
+ * de grupos (sin eyebrow propio). */
+.filter-group--check {
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--tinta-2);
+  cursor: pointer;
+}
+
+.filter-check input {
+  accent-color: var(--acento);
+}
+
 .filter-group .eyebrow {
   margin: 0 var(--sp-1) 0 0;
 }

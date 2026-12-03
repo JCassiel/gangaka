@@ -1884,6 +1884,40 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert '" visibles"' not in js
 
 
+def test_filtros_comerciales(tmp_path):
+    """P1 (auditorías 2 dic 2026): filtros comerciales en home/nicho/
+    categoría — presupuesto máximo (MXN), tienda, marca, descuento
+    mínimo 20/40/50%, solo precio verificado — y orden por costo por
+    100 g. Las tarjetas llevan los datos que el JS lee."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    for attr in ("data-max-budget", "data-filter-store",
+                 "data-filter-brand", "data-min-discount",
+                 "data-only-verified"):
+        assert attr in home
+    assert 'value="unit-asc"' in home
+    assert 'value="50">50% OFF o más' in home
+    js = (out / "main.js").read_text(encoding="utf-8")
+    for marker in ("maxBudget", "activeStore", "activeBrand",
+                   "minDiscount", "onlyVerified", "unit-asc"):
+        assert marker in js
+    # Birdman (suplemento, ML, 21% OFF, $441/450 g → $98.00/100 g).
+    assert re.search(
+        r'<article class="product-card"[^>]*'
+        r'data-store="mercadolibre-mx" data-brand="birdman" '
+        r'data-discount="21" data-verified="1" data-unit="98.0"',
+        home,
+    )
+    products = {p["id"]: p for p in load("products.json")}
+    assert B.price_per_100g(products["birdman-creatina-450g"]) == 98.0
+    assert B.price_per_100g(products["nintendo-switch-2"]) is None
+    # La barra de /fitness/ también tiene los filtros.
+    fitness = (out / "fitness" / "index.html").read_text(encoding="utf-8")
+    assert "data-max-budget" in fitness
+    assert 'value="unit-asc"' in fitness
+
+
 def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):
     """P0-5 (auditorías 2 dic 2026): la tarjeta lleva la foto real de la
     ficha, % OFF + lista tachada, píldora de tienda y frescura."""
