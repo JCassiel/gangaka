@@ -1643,6 +1643,44 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
     )
 
 
+def vote_html(product: dict, variant: str = "detail") -> str:
+    """Widget de voto comunitario (G-VOTO, 3 dic 2026).
+
+    Dos botones, "Vale la pena" y "No tanto", con contador. Sin JS los
+    botones no aparecen (hidden; main.js initVotes los muestra). Los
+    conteos se cargan en vivo desde GET /api/votes y el voto propio se
+    guarda en localStorage (gangaka:voto:<id>). El medidor de Valor
+    editorial NO se toca: el voto lo complementa, no lo sustituye.
+    """
+    pid = html.escape(product["id"], quote=True)
+    up_btn = (
+        '<button type="button" class="vote-btn vote-btn--up" '
+        'data-vote="up" aria-pressed="false">Vale la pena '
+        '<span class="vote-count" data-vote-count="up">0</span></button>'
+    )
+    down_btn = (
+        '<button type="button" class="vote-btn vote-btn--down" '
+        'data-vote="down" aria-pressed="false">No tanto '
+        '<span class="vote-count" data-vote-count="down">0</span></button>'
+    )
+    if variant == "card":
+        return (
+            f'<div class="vote-box vote-box--card" data-vote-box '
+            f'data-product-id="{pid}" hidden>'
+            f"{up_btn}{down_btn}</div>"
+        )
+    return (
+        f'<div class="vote-box" data-vote-box data-product-id="{pid}" hidden>'
+        '<p class="eyebrow">¿VALE LA PENA?</p>'
+        "<p>¿Esta oferta vale la pena? Tu voto ayuda a otros a decidir.</p>"
+        '<div class="vote-buttons">'
+        f"{up_btn}{down_btn}</div>"
+        "<p class=\"vote-note\">Voto anónimo: se guarda solo en tu "
+        "navegador, sin cuenta ni correo.</p>"
+        "</div>"
+    )
+
+
 def follow_html(product: dict) -> str:
     """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
     localStorage del navegador y lo muestra en /seguimientos/.
@@ -2923,6 +2961,11 @@ def product_card(product: dict, rates: dict, history: list,
             "" if price_per_100g(product) is None
             else str(price_per_100g(product))
         ),
+        # G-VOTO: neto de votos (up - down) para la ordenación "Más
+        # votadas"; lo rellena main.js con GET /api/votes (en el build
+        # todos parten de 0).
+        "data_votes": "0",
+        "vote_html": vote_html(product, "card"),
         "card_value": value_chip_html(product, history),
         "card_image": card_image_html(product),
         # La tienda del precio/link real (G09) como atributo de datos:
@@ -3682,6 +3725,7 @@ def build_site(out_dir: Path) -> dict:
             "buy_html": buy_html(p, stores_by_id),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
+            "vote_html": vote_html(p),
             "report_href": (
                 "mailto:" + site["contact_email"] + "?subject="
                 + urllib.parse.quote(

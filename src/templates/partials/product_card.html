@@ -1,10 +1,11 @@
 <!-- src/templates/partials/product_card.html -->
-<article class="product-card" data-category="{{ category }}" data-category-label="{{ category_label }}" data-status="{{ price_status }}" data-name="{{ data_name }}" data-price="{{ data_price }}" data-ratio="{{ data_ratio }}" data-date="{{ data_date }}" data-value="{{ data_value }}" data-store="{{ data_store }}" data-store-label="{{ data_store_label }}" data-brand="{{ data_brand }}" data-brand-label="{{ data_brand_label }}" data-discount="{{ data_discount }}" data-verified="{{ data_verified }}" data-unit="{{ data_unit }}">
+<article class="product-card" data-category="{{ category }}" data-category-label="{{ category_label }}" data-status="{{ price_status }}" data-name="{{ data_name }}" data-price="{{ data_price }}" data-ratio="{{ data_ratio }}" data-date="{{ data_date }}" data-value="{{ data_value }}" data-store="{{ data_store }}" data-store-label="{{ data_store_label }}" data-brand="{{ data_brand }}" data-brand-label="{{ data_brand_label }}" data-discount="{{ data_discount }}" data-verified="{{ data_verified }}" data-unit="{{ data_unit }}" data-votes="{{ data_votes }}">
   {{{ card_image }}}
   <h3 class="product-card-name"><a href="/producto/{{ slug }}/">{{ name }}</a></h3>
   {{{ card_price }}}
   {{{ card_minimum }}}
   {{{ card_value }}}
+  {{{ vote_html }}}
   <div class="product-card-foot">
     <span class="product-card-action" aria-hidden="true">Ver oferta →</span>
   </div>
