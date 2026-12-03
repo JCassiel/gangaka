@@ -4337,5 +4337,167 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "celulares",
+    "external_ids": {
+      "mercadolibre-mx": "MLM58033811"
+    },
+    "id": "cubot-kingkong-es-3",
+    "image": "cubot-kingkong-es-3.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM58033811?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Cubot KingKong ES 3 256GB/6GB RAM",
+    "niche": "tech",
+    "price": {
+      "amount": 3586.91,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Cubot, MercadoLíder Platinum, FULL, +50 stock. 4.9/5 (12 opiniones en la publicación; 4.7/5, 5,530 opiniones en el catálogo), +50 vendidos. Lista $4,733.03. Variante verificada: negro 256 GB/6 GB RAM, batería 10,200 mAh, IP68/IP69K, Android 15. La publicación oficial MLM-4295145590 está a $3,521.47. Envío gratis. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Cubot",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "mercadolibre-mx": "MLM75492568"
+    },
+    "id": "samsung-galaxy-watch9",
+    "image": "samsung-galaxy-watch9.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM75492568?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Samsung Galaxy Watch9 44mm",
+    "niche": "fitness",
+    "price": {
+      "amount": 6129.7,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Samsung, MercadoLíder Platinum, FULL, +50 stock. 4.9/5 (271 opiniones), +500 vendidos. Lista $7,499 (18% OFF). Variante verificada: Plata con correa Verde, modelo SM-L340NZKPZTO, Bluetooth+Wi-Fi, 32 GB, 445 mAh, 5ATM+IP68. La variante Negra $6,089.16 es de Universo Electronico (no oficial, envío desde USA). Envío gratis. Publicación #6083668710. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Samsung",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "mercadolibre-mx": "MLM38302175"
+    },
+    "id": "soundcore-p20i",
+    "image": "soundcore-p20i.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/p/MLM38302175?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Soundcore P20i",
+    "niche": "tech",
+    "price": {
+      "amount": 329.01,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Soundcore, MercadoLíder Platinum, FULL. 4.8/5 (52,460 opiniones), +10,000 vendidos, MÁS VENDIDO. Lista $649 (49% OFF). Modelo P20i/A3949032 (distinto de P30i/P31i), 30 h de batería, IPX5, Bluetooth 5.3, drivers de 10 mm, USB-C. 5 colores al mismo precio. Hay una segunda publicación oficial a $338.01 (título «gamer»). Envío gratis. Publicación #2333568643. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Soundcore",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007805708183"
+    },
+    "id": "ajazz-ak820",
+    "image": "ajazz-ak820.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4qfgph7"
+    },
+    "name": "AJAZZ AK820 Teclado Mecánico",
+    "niche": "tech",
+    "price": {
+      "amount": 453.9,
+      "checkout_max": 460.37,
+      "checkout_min": 453.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "AJAZZ Flagship Store (Brand+, catálogo solo AJAZZ). 4.9/5 (1,222 reseñas), 5,000+ vendidos. Lista MX$997.66. Variante verificada: AK820 wired negra (hay más colores). 14 disponibles. Teclado mecánico 75% con perilla de control. Envío gratis, entrega 10–15 dic. Checkout verificado MX$460.37; el precio final varía por cuenta y cupones. El listado más barato MX$449.90 (Sketch-Gear) no es oficial. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — AJAZZ Flagship Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007780553823"
+    },
+    "id": "ugreen-uno-100w-robot",
+    "image": "ugreen-uno-100w-robot.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3VGVlrR"
+    },
+    "name": "UGREEN Uno 100W Robot",
+    "niche": "tech",
+    "price": {
+      "amount": 1005.9,
+      "checkout_max": 1005.9,
+      "checkout_min": 795.72,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (201 reseñas), 900+ vendidos. Lista MX$2,011.80. Variante verificada: US Plug 100W Black (la correcta para México). Cargador GaN de 100 W con pantalla que muestra expresiones, 3 USB-C + 1 USB-A. Envío gratis, entrega 19–30 dic — PLAZO LARGO. Checkout verificado MX$795.72; el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Ugreen Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "audio",
+    "external_ids": {
+      "aliexpress": "1005004110114541"
+    },
+    "id": "hifiman-sundara",
+    "image": "hifiman-sundara.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3UbI9bn"
+    },
+    "name": "HIFIMAN SUNDARA",
+    "niche": "tech",
+    "price": {
+      "amount": 2797.48,
+      "checkout_max": 2797.48,
+      "checkout_min": 2270.83,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Hifiman Official Store, 97.1% positivas, 18.2K seguidores. 4.8/5 (323 reseñas), 1,000+ vendidos. Lista MX$10,324.73. Variante verificada: Original Headband. Audífonos open-back de planar magnético. Máx. 3 piezas por comprador. Envío gratis, entrega 11–20 dic. Checkout verificado MX$2,270.83; el precio final varía por cuenta y cupones. El SUNDARA Closed-Back (MX$1,957.60) es otro modelo, no este. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Hifiman Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

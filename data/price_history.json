@@ -1438,5 +1438,53 @@
     "product_id": "1more-penta-driver-p50",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 3586.91,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "cubot-kingkong-es-3",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 6129.7,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "samsung-galaxy-watch9",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 329.01,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "soundcore-p20i",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 453.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ajazz-ak820",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1005.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-uno-100w-robot",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 2797.48,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "hifiman-sundara",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
