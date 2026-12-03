@@ -201,8 +201,9 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     assert "Mínimo histórico" not in html_text
     assert "Confianza del mínimo: baja" in html_text
     assert "1 observación" in html_text
-    # Sparkline + tabla de observaciones generadas desde price_history.json.
-    assert "sparkline sparkline--detail" in html_text
+    # Tabla de observaciones generada desde price_history.json. Sin
+    # sparkline con 1 observación (regla P0-4 extendida, 3 dic 2026).
+    assert "sparkline sparkline--detail" not in html_text
     assert "<td>2026-12-01</td>" in html_text
     assert "AliExpress" in html_text
     assert "$7,372.90 MXN" in html_text

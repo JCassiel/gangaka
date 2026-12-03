@@ -833,6 +833,25 @@ def sparkline_svg(observations: list, width: int, height: int, variant: str) -> 
     return "".join(parts)
 
 
+def history_sparkline_html(product: dict, history: list,
+                           width: int, height: int, variant: str) -> str:
+    """Sparkline con la regla P0-4 (auditorías 2 dic 2026): sin gráfica
+    con <5 observaciones o <7 días distintos — un punto (o dos) no es
+    un historial y el rectángulo vacío con un solo punto parece roto.
+    La línea 'En monitoreo desde…' de history_html ya está visible
+    junto a la gráfica, así que ocultar el SVG basta. La misma regla
+    vale para tarjetas, ficha, posts y Radar del día."""
+    stats = price_history_stats(product["id"], history,
+                                product["price"]["currency"])
+    if stats["count"] < 5 or stats["days"] < 7:
+        return ""
+    return sparkline_svg(
+        price_observations(product["id"], history,
+                           product["price"]["currency"]),
+        width, height, variant,
+    )
+
+
 def price_badge(product: dict, history: list) -> str:
     """Badge de radar por antigüedad: "Nuevo en el Radar" (1 obs) |
     "Recopilando historial" (<7 días) | "Mínimo de 7/30/90 días" |
@@ -2172,16 +2191,10 @@ def product_card(product: dict, rates: dict, history: list,
             if product.get("stores") else ""
         ),
         "card_freshness": verified_freshness(product),
-        # Sin sparkline en la tarjeta con <5 obs o <7 días: un punto
-        # (o dos) no es un historial y solo ocupa espacio. En la ficha
-        # el sparkline de detalle se queda cuando hay datos.
-        "card_sparkline": (
-            sparkline_svg(
-                price_observations(product["id"], history,
-                                   product["price"]["currency"]),
-                220, 48, "card",
-            ) if stats["count"] >= 5 and stats["days"] >= 7 else ""
-        ),
+        # Sin sparkline en la tarjeta con <5 obs o <7 días (regla P0-4,
+        # compartida con ficha, posts y Radar del día).
+        "card_sparkline": history_sparkline_html(
+            product, history, 220, 48, "card"),
         "price_html": price_html(product, rates),
         "price_per_unit_html": price_per_unit_html(product),
         "history_html": history_html(product, history),
@@ -2267,6 +2280,13 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
         )
     verdict, tone = featured_verdict(featured, history)
     niche_code = "TECH" if featured["niche"] == "tech" else "FITNESS"
+    # Sin gráfica con <5 obs o <7 días (regla P0-4): en su lugar, la
+    # línea honesta "En monitoreo desde…" de history_html.
+    chart_svg = history_sparkline_html(featured, history, 320, 96, "hero")
+    chart_html = (
+        f'<div class="radar-chart">{chart_svg}</div>'
+        if chart_svg else history_html(featured, history)
+    )
     return (
         '<aside class="radar-panel" aria-label="Radar del producto del día">'
         '<div class="radar-panel-head">'
@@ -2277,13 +2297,7 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
         f'<a href="/producto/{featured["id"]}/">{html.escape(featured["name"])}</a>'
         "</h2>"
         f"{price_html(featured, rates)}"
-        '<div class="radar-chart">'
-        + sparkline_svg(
-            price_observations(
-                featured["id"], history, featured["price"]["currency"]),
-            320, 96, "hero",
-        )
-        + "</div>"
+        f"{chart_html}"
         f'<p class="radar-verdict radar-verdict--{tone}">{html.escape(verdict)}</p>'
         f'<a class="radar-link" href="/producto/{featured["id"]}/">'
         "Ver historial y ficha completa →</a>"
@@ -2798,10 +2812,8 @@ def build_site(out_dir: Path) -> dict:
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "product_badge": price_badge(p, history),
-            "product_sparkline": sparkline_svg(
-                price_observations(p["id"], history, p["price"]["currency"]),
-                360, 110, "detail",
-            ),
+            "product_sparkline": history_sparkline_html(
+                p, history, 360, 110, "detail"),
             "buy_html": buy_html(p, stores_by_id),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
@@ -2915,11 +2927,7 @@ def build_site(out_dir: Path) -> dict:
                 + '<div class="blog-price-block">'
                 + price_html(product, rates)
                 + '<div class="product-detail-sparkline">'
-                + sparkline_svg(
-                    price_observations(
-                        product["id"], history, product["price"]["currency"]),
-                    360, 110, "detail",
-                )
+                + history_sparkline_html(product, history, 360, 110, "detail")
                 + "</div>"
                 + history_html(product, history)
                 + "</div>"

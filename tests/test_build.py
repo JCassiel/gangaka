@@ -1335,8 +1335,11 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     assert "Total observado en checkout" in s21
     assert "MX$647.84–713.97" in s21
     assert "El total final varía según tu cuenta" in s21
-    # La compra va antes que la gráfica: el botón sale primero en el HTML.
-    assert s21.index("Comprar en AliExpress") < s21.index("sparkline--detail")
+    # La compra va antes que el historial: el botón sale primero en el HTML.
+    # Con 1 observación no hay gráfica de detalle (regla P0-4 extendida,
+    # 3 dic 2026): un solo punto no es un historial.
+    assert "sparkline--detail" not in s21
+    assert s21.index("Comprar en AliExpress") < s21.index("En monitoreo desde")
     # Aviso de afiliación bajo el bloque de compra.
     assert "puede recibir una comisión sin costo extra para ti" in s21
     # Sin checkout verificado (Switch 2, Mercado Libre): no hay total.
@@ -2088,3 +2091,47 @@ def test_tarjeta_foto_altura_auto(tmp_path):
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     assert 'class="product-card-image"' in tech
     assert 'loading="lazy"' in tech
+
+
+def test_history_sparkline_regla_p04():
+    """Defecto visual 2 (3 dic 2026): la gráfica de detalle y el Radar
+    del día se veían como un rectángulo vacío con un solo punto. Misma
+    regla P0-4 que en las tarjetas: sin gráfica con <5 obs o <7 días."""
+    product = {"id": "p1", "price": {"currency": "MXN"}}
+    una = [{"product_id": "p1", "currency": "MXN",
+            "date": "2026-12-01", "amount": 100}]
+    assert B.history_sparkline_html(product, una, 360, 110, "detail") == ""
+    pocas_dias = [
+        {"product_id": "p1", "currency": "MXN",
+         "date": f"2026-12-0{d}", "amount": 100 + d}
+        for d in range(1, 6)
+    ]
+    assert B.history_sparkline_html(
+        product, pocas_dias, 360, 110, "detail") == ""
+    maduro = [
+        {"product_id": "p1", "currency": "MXN",
+         "date": f"2026-11-{d:02d}", "amount": 100 + d}
+        for d in range(24, 31)
+    ]
+    svg = B.history_sparkline_html(product, maduro, 360, 110, "detail")
+    assert "sparkline sparkline--detail" in svg
+
+
+def test_sparkline_detalle_y_radar_ocultos_sin_historial(tmp_path):
+    """Defecto visual 2 (3 dic 2026): ficha, post y Radar del día sin
+    gráfica cuando no hay historial suficiente; en su lugar queda la
+    línea honesta 'En monitoreo desde…'."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    radar = home.split("RADAR DEL DÍA", 1)[1].split("</aside>", 1)[0]
+    assert "sparkline" not in radar
+    assert "En monitoreo desde" in radar
+    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+        encoding="utf-8")
+    assert "sparkline--detail" not in s21
+    assert "En monitoreo desde" in s21
+    post = (out / "blog" / "1more-open-ear-s21" / "index.html").read_text(
+        encoding="utf-8")
+    assert "sparkline--detail" not in post
+    assert "En monitoreo desde" in post
