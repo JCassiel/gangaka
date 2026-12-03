@@ -5,6 +5,8 @@ updated: 2026-12-02
 type: listicle
 title: "Cómo elegir un control para PC y móvil sin gastar de más"
 description: "Alámbrico o inalámbrico, Hall Effect o TMR, PC, Switch o móvil: qué mirar antes de comprar un control, con precios reales verificados."
+image: guia-elegir-control-pc-movil.jpg
+image_alt: "Control de videojuegos negro sobre fondo verde lima"
 draft: true
 ---
 

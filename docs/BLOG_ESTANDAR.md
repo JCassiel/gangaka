@@ -162,18 +162,12 @@ marcador REVISAR intacto — la re-verificación es al publicar):**
 - Comparativa G7 SE vs Ultimate 2 (472 palabras, publica 4 dic) — añadir
   tabla; NO tocar cifras, fecha ni el flujo de publicación del 4 dic.
 
-**Briefs de imagen pendientes (ChatGPT, generar y verificar visualmente
-antes de publicar cada borrador):**
-- Guía control: control de videojuegos negro con joysticks, sobre fondo
-  lima oscuro, sin texto, 1200×900.
-- Guía power bank: power bank negro con cable USB-C sobre escritorio, fondo
-  crema, sin texto, 1200×900.
-- Q45 vs Space One: dos auriculares over-ear negros, uno junto al otro,
-  fondo crema, sin texto, 1200×900.
-- Nexode vs Vention: dos power banks sobre mesa, uno con pantalla encendida,
-  fondo crema, sin texto, 1200×900.
-- G7 SE vs Ultimate 2: dos controles de videojuegos, uno alámbrico y uno con
-  base de carga, fondo lima oscuro, sin texto, 1200×900.
+**Briefs de imagen — HECHOS 3 dic 2026 (ChatGPT, verificadas visualmente por Manolo, 1200×900 q85 sin EXIF en `src/assets/blog/`, cableadas en el frontmatter de cada borrador):**
+- Guía control: `guia-elegir-control-pc-movil.jpg` — control negro con joysticks, fondo lima oscuro, sin texto.
+- Guía power bank: `guia-elegir-power-bank.jpg` — power bank negro con cable USB-C sobre escritorio, fondo crema, sin texto.
+- Q45 vs Space One: `comparativa-soundcore-space-q45-vs-space-one.jpg` — dos auriculares over-ear negros, uno junto al otro, fondo crema, sin texto.
+- Nexode vs Vention: `comparativa-ugreen-nexode-130w-vs-vention-100w.jpg` — dos power banks sobre mesa, uno con pantalla encendida, fondo crema, sin texto.
+- G7 SE vs Ultimate 2: `comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2.jpg` — dos controles, uno alámbrico y uno con base de carga, fondo lima oscuro, sin texto.
 
 ## 8. Flujo de publicación
 

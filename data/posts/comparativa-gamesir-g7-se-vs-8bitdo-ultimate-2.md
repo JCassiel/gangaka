@@ -5,6 +5,8 @@ updated: 2026-12-02
 type: listicle
 title: "GameSir G7 SE vs 8BitDo Ultimate 2: cuál control comprar"
 description: "Alámbrico para Xbox y PC contra inalámbrico con base de carga: precios, joysticks y para quién conviene cada uno, con cifras verificadas."
+image: comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2.jpg
+image_alt: "Dos controles de videojuegos, uno alámbrico y uno en base de carga"
 draft: true
 ---
 

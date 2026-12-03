@@ -5,6 +5,8 @@ updated: 2026-12-02
 type: listicle
 title: "UGREEN Nexode 130W vs Vention 100W: power bank de 20000 mAh"
 description: "MX$1,094.97 contra MX$893.64 en checkout: más potencia y más evidencia contra menos precio y pantalla TFT, con cifras verificadas."
+image: comparativa-ugreen-nexode-130w-vs-vention-100w.jpg
+image_alt: "Dos power banks negros sobre una mesa, uno con pantalla encendida"
 draft: true
 ---
 

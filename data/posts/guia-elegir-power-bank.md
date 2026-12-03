@@ -5,6 +5,8 @@ updated: 2026-12-02
 type: listicle
 title: "Cómo elegir un power bank: capacidad, potencia y lo que de verdad importa"
 description: "20000 mAh, 100W, 130W, 165W: qué significan esos números y cuál power bank conviene según lo que cargas, con precios reales verificados."
+image: guia-elegir-power-bank.jpg
+image_alt: "Power bank negro con cable USB-C sobre escritorio de madera"
 draft: true
 ---
 

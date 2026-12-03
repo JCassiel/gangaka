@@ -5,6 +5,8 @@ updated: 2026-12-02
 type: listicle
 title: "Soundcore Space Q45 vs Space One: ¿vale la pena pagar $588 más?"
 description: "Misma marca, misma tienda oficial, 4.8/5 los dos: qué te da el Q45 por MX$1,557.69 que el Space One no te da por MX$969.04."
+image: comparativa-soundcore-space-q45-vs-space-one.jpg
+image_alt: "Dos auriculares over-ear negros, uno junto al otro"
 draft: true
 ---
 
