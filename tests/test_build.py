@@ -1809,6 +1809,9 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
     assert "renderPagination" in js
     assert 'let sort = "value"' in js
     assert "data-filter-status" not in js
+    # Contador "Mostrando 1–24 de 38" (P0-16), no "38 de 38 visibles".
+    assert '"Mostrando "' in js
+    assert '" visibles"' not in js
 
 
 def test_tarjetas_con_foto_descuento_tienda_y_frescura(tmp_path):

@@ -232,8 +232,14 @@
       const visible = new Set(list.slice(start, start + PAGE_SIZE));
       cards.forEach(card => { card.hidden = !visible.has(card); });
       if (countEl) {
-        countEl.textContent = list.length + " de " + cards.length + " visibles"
-          + (totalPages > 1 ? " · Página " + page + " de " + totalPages : "");
+        // "Mostrando 1–24 de 38 · Página 1 de 2": rango de la página
+        // actual + total filtrado (no "38 de 38 visibles", que no dice
+        // qué se está viendo).
+        const end = Math.min(start + PAGE_SIZE, list.length);
+        countEl.textContent = list.length
+          ? "Mostrando " + (start + 1) + "–" + end + " de " + list.length
+            + (totalPages > 1 ? " · Página " + page + " de " + totalPages : "")
+          : "Sin resultados";
       }
       if (noResultsEl) noResultsEl.hidden = list.length !== 0;
       renderPagination(totalPages);
