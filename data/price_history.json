@@ -1326,5 +1326,45 @@
     "product_id": "optimum-nutrition-creatine-300g",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2499,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "signa-df16c1",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2598.25,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "signa-df26c1",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1460.88,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ninja-bl610",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2398.77,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "cubot-tab-65",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 519,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "birdman-creatina-450g",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

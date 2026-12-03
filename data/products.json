@@ -3177,11 +3177,11 @@
     "name": "Birdman Creatina Monohidratada 450 g",
     "niche": "fitness",
     "price": {
-      "amount": 441.0,
+      "amount": 519,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Tienda oficial Birdman, 4.9/5 (83,179 opiniones), +750,000 vendidos (catálogo). Lista $559 (−21%). OJO: la oferta no muestra envío gratis explícito ni badge FULL. Verificado en vivo 2 dic 2026.",
+      "note": "Tienda oficial Birdman, 4.9/5 (83,253 opiniones), +750,000 vendidos (catálogo). Lista $559 (7% OFF). Precio subió $78 desde $441 (mínimo histórico). Envío gratis FULL Súper, stock +50. Verificado en vivo 2 dic 2026.",
       "source": "Mercado Libre — Tienda oficial Birdman",
       "source_date": "2026-12-02",
       "status": "verified"
@@ -4007,6 +4007,110 @@
       "min": null,
       "note": "SMX, Tienda oficial. 5.0/5 (solo 3 opiniones en esa publicación — base delgada; la familia del producto tiene 4.8★ y 18,689 opiniones en la publicación más vendida). 300 g, 60 porciones de 5 g: $7.65 por porción, mejor que los $8.39 de la pista, pero ~56% más cara por porción que Birdman ($4.90). NO es la creatina más barata por porción. La opción más vendida está a $396 (Eugen World Tienda oficial, 4.8★, +10,000 vendidos) pero con envío de $129. Envío gratis FULL. Verificado en vivo 2 dic 2026.",
       "source": "Mercado Libre — Tienda oficial SMX",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "equipo",
+    "external_ids": {
+      "mercadolibre-mx": "MLM62626390"
+    },
+    "id": "signa-df16c1",
+    "image": "signa-df16c1.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/caminadora-portatil-plegable-electrica-pantalla-lcd-2hp-12km-negro/p/MLM62626390?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Caminadora Portátil Plegable Eléctrica SIGNA DF16C1",
+    "niche": "fitness",
+    "price": {
+      "amount": 2499,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda Oficial SIGNA, MercadoLíder Platinum, 4.7/5 (342 opiniones), +1,000 vendidos. Lista $5,999 (58% OFF). 2 HP, 12 km/h, pantalla LCD, plegable. Stock +50. Envío gratis FULL. Vendido por Mercado Libre. Publicación #5617140558. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial SIGNA",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "equipo",
+    "external_ids": {
+      "mercadolibre-mx": "MLM74894021"
+    },
+    "id": "signa-df26c1",
+    "image": "signa-df26c1.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/caminadora-electrica-signa-plegable-para-100-kg-con-2-hp-y-12-kmh/p/MLM74894021?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Caminadora Eléctrica Plegable SIGNA DF26C1",
+    "niche": "fitness",
+    "price": {
+      "amount": 2598.25,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda Oficial SIGNA, 4.5/5 (19 opiniones), +100 vendidos. Lista $6,999 (62% OFF). 2 HP, capacidad 100 kg, 12 km/h, plegable. Envío gratis FULL. Publicación #5617140716. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial SIGNA",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "cocina",
+    "external_ids": {
+      "mercadolibre-mx": "MLM9439194"
+    },
+    "id": "ninja-bl610",
+    "image": "ninja-bl610.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/licuadora-ninja-bl610-profesional-1000w-con-jarra-de-21-l-para-hielo-y-smoothies/p/MLM9439194?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Licuadora Ninja BL610 Profesional 1000W 2.1L",
+    "niche": "tech",
+    "price": {
+      "amount": 1460.88,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Ninja, MercadoLíder Platinum, +1M ventas, 4.9/5 (10,669 opiniones), +50,000 vendidos, 1º en Licuadoras. Lista $2,499.99 (41% OFF). Total Crushing, jarra 2.1 L (72 oz). Stock +50. Envío gratis FULL. Publicación #MLM3759364290. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Ninja",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "mercadolibre-mx"
+    ]
+  },
+  {
+    "category": "tablets",
+    "external_ids": {
+      "mercadolibre-mx": "MLM56415601"
+    },
+    "id": "cubot-tab-65",
+    "image": "cubot-tab-65.jpg",
+    "links": {
+      "mercadolibre-mx": "https://www.mercadolibre.com.mx/cubot-tablets-tab-65-ram-12gb-rom-128gb-101-android-15-con-ia-gemini-wif-5g-con-teclado-y-raton-bluetooth-gris/p/MLM56415601?matt_tool=20380413&matt_word=cassielrom"
+    },
+    "name": "Cubot Tab 65 10.1\" 12GB/128GB con Teclado y Mouse Bluetooth",
+    "niche": "tech",
+    "price": {
+      "amount": 2398.77,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Tienda oficial Cubot, +50,000 ventas, 4.7/5 (649 opiniones), +1,000 vendidos, 15º en Tablets. Lista $4,431.75 (45% OFF). Android 15, 12 GB RAM, 128 GB, Wi-Fi 5G, Gemini, teclado y mouse Bluetooth incluidos. Stock +50. Envío gratis FULL, 15 MSI. Color gris. Publicación #MLM2577340965. Verificado en vivo 2 dic 2026.",
+      "source": "Mercado Libre — Tienda oficial Cubot",
       "source_date": "2026-12-02",
       "status": "verified"
     },
