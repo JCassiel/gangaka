@@ -197,6 +197,16 @@ def format_money(amount: float, currency: str) -> str:
     return f"{num} {currency}"
 
 
+MESES_ES = ("ene", "feb", "mar", "abr", "may", "jun",
+            "jul", "ago", "sep", "oct", "nov", "dic")
+
+
+def format_date_es(iso_date: str) -> str:
+    """'2026-12-03' -> '3 dic 2026' (fecha corta en español)."""
+    y, m, d = iso_date.split("-")
+    return f"{int(d)} {MESES_ES[int(m) - 1]} {y}"
+
+
 def to_usd(amount: float, currency: str, rates: dict) -> float | None:
     """Convierte un monto a USD con rates.json (base USD)."""
     if currency == "USD":
@@ -392,6 +402,17 @@ def validate_coupons(coupons: list, store_ids: set, product_ids: set) -> None:
             raise ValueError(f"{cid}: valid_until inválida: {c.get('valid_until')!r}")
         if not is_valid_date(c.get("source_date")):
             raise ValueError(f"{cid}: source_date inválida")
+        # G-SELL: un cupón marcado "verificado en checkout" exige evidencia
+        # en los datos: la verificación en checkout siempre establece la
+        # compra mínima (G01) y la nota debe narrar la verificación. Sin
+        # eso, el sello no puede aparecer: marcarlo sería inventarlo.
+        if c.get("verified_in") == "checkout":
+            if c.get("min_purchase") is None:
+                raise ValueError(
+                    f"{cid}: verificado en checkout sin mínimo confirmado")
+            if "checkout" not in (c.get("note") or "").lower():
+                raise ValueError(
+                    f"{cid}: verificado en checkout sin evidencia en la nota")
         for pid in c.get("source_products") or []:
             if pid not in product_ids:
                 raise ValueError(f"{cid}: producto de origen inexistente: {pid!r}")
@@ -1540,6 +1561,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'{VERIFIED_IN_LABELS[c["verified_in"]]}</p>'
             f"<h3>{html.escape(c['title'])}</h3>"
             f"{code_html}"
+            f"{coupon_seal_html(c, detail=False) if c.get('verified_in') == 'checkout' else ''}"
             f'<p class="coupon-discount">{html.escape(coupon_discount_text(c))}</p>'
             f'<p class="coupon-valid">Vigencia: {html.escape(c.get("valid_note") or "sin fecha publicada")}</p>'
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
@@ -1550,14 +1572,56 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
     return '<div class="coupon-grid">' + "".join(items) + "</div>"
 
 
+def coupon_seal_html(coupon: dict, detail: bool = True) -> str:
+    """Sello "Cupón verificado en checkout" (G-SELL, 3 dic 2026).
+
+    Solo se llama con cupones con verified_in == 'checkout': la puerta
+    de evidencia está en validate_coupons. En la ficha lleva el código,
+    el descuento y la fecha de verificación; en la tarjeta de /cupones/
+    solo la insignia (el código y el descuento ya están en la tarjeta).
+    """
+    badge = ('<span class="coupon-seal__badge">'
+             "✓ Cupón verificado en checkout</span>")
+    if not detail:
+        return f'<p class="coupon-seal coupon-seal--card">{badge}</p>'
+    code = html.escape(coupon.get("code") or coupon["id"])
+    return (
+        '<p class="coupon-seal">'
+        f"{badge} "
+        f'<code class="coupon-seal__code">{code}</code> '
+        f"{html.escape(coupon_discount_text(coupon))} · "
+        f"verificado el {format_date_es(coupon['source_date'])}</p>"
+    )
+
+
+def coupons_for_product(coupons: list, product_id: str,
+                        today: str | None = None) -> list:
+    """Cupones vigentes verificados en checkout para un producto."""
+    return [c for c in active_coupons(coupons, today)
+            if c.get("verified_in") == "checkout"
+            and product_id in (c.get("source_products") or [])]
+
+
+def product_coupon_seal_html(product: dict, coupons: list) -> str:
+    """Sello(s) de cupón verificado en la ficha, junto a la caja de compra.
+
+    Vacío si ningún cupón verificado en checkout aplica a este producto.
+    """
+    seals = [coupon_seal_html(c)
+             for c in coupons_for_product(coupons, product["id"])]
+    return "".join(seals)
+
+
 def calculator_coupons(coupons: list) -> list:
     """Cupones que entran en la calculadora: descuento fijo o porcentual
     CON compra mínima confirmada.
 
     G01 (auditoría ChatGPT 3 dic 2026): un cupón sin mínimo confirmado
-    (MXBF18 $1,700 OFF, MXBF7 $1,000 OFF) NO entra — la calculadora lo
-    aplicaba a cualquier precio y llegaba a dar $0.00. Sin mínimo no se
-    puede saber si aplica: fuera de la calculadora hasta verificarlo.
+    NO entra — la calculadora lo aplicaba a cualquier precio y llegaba a
+    dar $0.00. Sin mínimo no se puede saber si aplica: fuera de la
+    calculadora hasta verificarlo. Los mínimos de MXBF18 ($10,000) y
+    MXBF7 ($6,200) se confirmaron en checkout el 3 dic 2026 (lote 10),
+    así que ya entran (G-SELL).
     El JS además bloquea el cupón si el precio no alcanza el mínimo y
     el efectivo nunca baja de 0 (Math.max)."""
     return [{
@@ -3723,6 +3787,7 @@ def build_site(out_dir: Path) -> dict:
             "product_sparkline": history_sparkline_html(
                 p, history, 360, 110, "detail"),
             "buy_html": buy_html(p, stores_by_id),
+            "coupon_seal_html": product_coupon_seal_html(p, coupons),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
             "vote_html": vote_html(p),
