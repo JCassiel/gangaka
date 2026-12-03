@@ -1683,21 +1683,21 @@ def test_catalogo_busqueda_orden_paginacion(tmp_path):
 
 
 def test_cupones_datos_y_vigencia():
-    """P0-8: 9 cupones/promos reales; los de Cyber Monday vencen el 3 dic
-    y desaparecen al día siguiente; los sin vigencia publicada siguen."""
+    """P0-8: 8 cupones/promos reales; los de Cyber Monday vencen el 3 dic
+    y desaparecen al día siguiente; los sin vigencia publicada siguen.
+    AEGLMH11 se quitó (2 dic 2026): sin monto de descuento registrado."""
     coupons = load("coupons.json")
-    assert len(coupons) == 9
+    assert len(coupons) == 8
     B.validate_coupons(coupons, {"aliexpress", "mercadolibre-mx", "amazon-mx"},
                        {p["id"] for p in load("products.json")})
-    assert len(B.active_coupons(coupons, "2026-12-02")) == 9
+    assert len(B.active_coupons(coupons, "2026-12-02")) == 8
     activos_4dic = {c["id"] for c in B.active_coupons(coupons, "2026-12-04")}
-    assert activos_4dic == {"aeglmh11", "ml-150-1200", "ml-10-electronicos",
+    assert activos_4dic == {"ml-150-1200", "ml-10-electronicos",
                             "ml-5-electronicos", "meli-dolar"}
     # En la calculadora solo entran los de descuento fijo o porcentual.
     calc = {c["id"] for c in B.calculator_coupons(coupons)}
     assert calc == {"mxbf18", "mxbf7", "mxbf2", "mxbf15", "ml-150-1200",
                     "ml-10-electronicos", "ml-5-electronicos"}
-    assert "aeglmh11" not in calc  # sin monto registrado
     assert "meli-dolar" not in calc  # cashback, no descuento en caja
 
 
