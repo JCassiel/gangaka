@@ -47,6 +47,12 @@ El Q30 promete 80 horas según la ficha (70 según su propio título), el Q45 da
 
 Los tres son Hi-Res, así que la diferencia no es de día y noche. El Q45 suma LDAC, el códec de alta resolución de Sony, que solo notarás si escuchas música en alta calidad desde un teléfono compatible. Si escuchas Spotify en calidad estándar, el LDAC no te cambia nada: ahí manda el precio, y el Q45 cuesta MX$629.97 más que el Space One.
 
+## Para quién es cada uno
+
+- **Life Q30:** si tu presupuesto manda y no te importa que la base de opiniones sea delgada (82 opiniones) ni que la ficha se contradiga en la batería. Es el más barato y con el cupón queda en MX$854.06.
+- **Space One:** si quieres el equilibrio. Por MX$70.03 más que el Q30 tienes la evidencia más sólida del trío (5,888 opiniones, 4.8/5) y la misma ANC híbrida.
+- **Space Q45:** si la cancelación de ruido es tu prioridad número uno y escuchas música en alta resolución con un teléfono compatible (LDAC). Pagas MX$629.97 más que el Space One por la ANC adaptativa y las 10 horas extra de batería con ANC.
+
 ## La recomendación corta
 
 Por precio y evidencia, el Space One sigue siendo el equilibrio: MX$969.04, 5,888 opiniones y 4.8/5. El Life Q30 es el más barato (MX$899.01, o MX$854.06 con el cupón Tech 5% OFF) y suena bien, pero sus 82 opiniones son pocas para confiar a ciegas y su ficha se contradice en la batería. El Space Q45 es el premium del trío (MX$1,599.01): LDAC, ANC adaptativa y 4,076 opiniones que lo respaldan, por MX$700.00 más que el Q30. Los tres llegan con envío gratis FULL desde la tienda oficial de Soundcore en Mercado Libre.

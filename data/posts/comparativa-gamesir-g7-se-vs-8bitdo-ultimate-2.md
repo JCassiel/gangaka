@@ -27,6 +27,22 @@ Aquí está la diferencia real. El G7 SE es alámbrico: lo conectas y juegas, si
 
 El punto débil del Ultimate 2 es de variantes: la verificada es la 2.4G con base de carga para PC y Android, no la variante Bluetooth para Switch. Si lo quieres para Switch, este no es: busca la variante Bluetooth (o el Ultimate 2C Bluetooth, que está en MX$412.49 en ficha y MX$300.04 en checkout verificado).
 
+## Los dos, lado a lado
+
+| | G7 SE | Ultimate 2 |
+| --- | --- | --- |
+| Precio en ficha | MX$768.52 | MX$806.04 |
+| Checkout verificado | MX$615.18 | MX$668.04 |
+| Conexión | Alámbrico | Inalámbrico 2.4G + base de carga |
+| Plataforma | Xbox y PC | PC y Android |
+| Joysticks | Hall Effect | TMR |
+| Extras | — | Gatillos conmutables, control de movimiento |
+| Valoración | 4.9/5 (959 reseñas) | 4.9/5 (1,214 reseñas) |
+| Vendidos | Más de 4,000 | Más de 5,000 |
+| Tienda | Oficial de GameSir | Oficial de 8Bitdo |
+
+La diferencia en checkout: MX$52.86 a favor del G7 SE. Con los dos en 4.9/5 y miles de ventas, la decisión es de uso, no de precio: cable y Xbox, o inalámbrico con base y Android.
+
 ## Veredicto
 
 **Compra el Ultimate 2 si juegas en PC o Android y quieres jugar sin cable**, con base de carga y gatillos conmutables. **Compra el G7 SE si juegas en Xbox o en PC sentado al escritorio**, donde el cable no estorba y quieres un control que no depende de batería. Los dos tienen 4.9/5 y miles de ventas; el equivocado es el que compras para la plataforma que no es.

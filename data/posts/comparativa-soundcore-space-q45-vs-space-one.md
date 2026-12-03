@@ -25,6 +25,20 @@ El Q45 trae ANC adaptativa de hasta 98%: ajusta la cancelación según el ruido 
 
 Los dos son Hi-Res con Bluetooth 5.3. El Q45 suma LDAC, el códec de alta resolución: solo lo notarás si escuchas música en alta calidad desde un teléfono compatible. Con Spotify en calidad estándar, la diferencia no existe. Si tu música es en alta resolución, el Q45 tiene algo real que ofrecer; si no, no.
 
+## Los dos, lado a lado
+
+| | Space Q45 | Space One |
+| --- | --- | --- |
+| Precio | MX$1,557.69 | MX$969.04 |
+| Lista | MX$3,199 (51% OFF) | MX$2,299 (57% OFF) |
+| Valoración | 4.8/5 (4,076 opiniones) | 4.8/5 (5,888 opiniones) |
+| Vendidos | Más de 1,000 | Más de 10,000 |
+| ANC | Adaptativa (hasta 98%) | Híbrida |
+| Batería | 50 h con ANC / 65 h estándar | 40 h con ANC |
+| Códec | Hi-Res + LDAC | Hi-Res |
+
+La diferencia: MX$588.65. El Q45 te da ANC adaptativa, 10 horas más de batería con ANC y LDAC; el Space One te da más evidencia por menos dinero.
+
 ## Veredicto
 
 **Compra el Space One si quieres unos buenos auriculares con ANC por menos de MX$1,000.** Tiene más evidencia (5,888 opiniones), cuesta MX$588.65 menos y suena igual para el uso normal. **Compra el Q45 si la cancelación de ruido es tu prioridad número uno** (ANC adaptativa, más batería) o si escuchas en alta resolución y aprovechas el LDAC. Para todo lo demás, el Space One es la compra sensata.

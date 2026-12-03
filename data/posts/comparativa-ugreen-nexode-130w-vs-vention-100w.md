@@ -33,6 +33,22 @@ Aquí el Nexode gana por mucho: 4.9/5 con 266 reseñas y más de 1,000 vendidos,
 
 Si 20000 mAh se te queda corto, el salto es el [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/): MX$1,497.64 en ficha y MX$1,237.46 en checkout verificado, con 4.8/5 (687 reseñas) y más de 2,000 vendidos. Más capacidad y más potencia por MX$122.49 más que el Nexode 130W en checkout.
 
+## Los dos, lado a lado
+
+| | Nexode 130W | Vention 100W |
+| --- | --- | --- |
+| Precio en ficha | MX$1,355.15 | MX$1,126.14 |
+| Checkout verificado | MX$1,094.97 | MX$893.64 |
+| Potencia | 130W | 100W |
+| Capacidad | 20000 mAh | 20000 mAh |
+| Pantalla | Sin pantalla en ficha | TFT con estado de carga |
+| Cable | — | USB-C desmontable |
+| Valoración | 4.9/5 (266 reseñas) | 4.5/5 (26 reseñas) |
+| Vendidos | Más de 1,000 | 209 |
+| Tienda | Oficial de UGREEN | Insignia de Vention |
+
+La diferencia en checkout: MX$201.33. Por ese dinero el Nexode te da 30W más, más evidencia y una tienda oficial con más ventas; el Vention te da pantalla, cable desmontable y el precio más bajo.
+
 ## Veredicto
 
 **Compra el Vention 100W si tu presupuesto manda y solo cargas el teléfono**: es el más barato en checkout (MX$893.64) y su pantalla TFT es útil, pero compra sabiendo que sus reseñas son pocas. **Compra el Nexode 130W si cargas laptop o quieres comprar con evidencia**: MX$1,094.97 en checkout, 4.9/5 con 266 reseñas y 30W más de potencia. La diferencia de MX$201.33 es, en la práctica, el precio de no adivinar.

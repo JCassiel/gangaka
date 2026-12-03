@@ -32,6 +32,19 @@ El drift es ese movimiento fantasma del personaje cuando no tocas nada. Los joys
 - **Alrededor de MX$700 en checkout:** el G7 SE (MX$703.49) si juegas Xbox o PC con cable, o el Ultimate 2 (MX$674.85) si prefieres inalámbrico con base de carga.
 - **Para Switch 2:** el [GameSir Tarantula Pro](/producto/gamesir-tarantula-pro/) está en MX$1,075.32 en ficha y MX$883.83 en checkout verificado, con 4.9/5 (162 reseñas), 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC. Es el más caro de esta lista, pero es el único pensado para Switch 2.
 
+## Los seis, lado a lado
+
+| Control | Plataforma | Conexión | Joysticks | Ficha | Checkout | Valoración |
+| --- | --- | --- | --- | --- | --- | --- |
+| GameSir G7 SE | Xbox y PC | Alámbrico | Hall Effect | MX$858.56 | MX$703.49 | 4.9/5 (952 reseñas) |
+| 8BitDo Ultimate 2 | PC y Android | Inalámbrico 2.4G + base | TMR | MX$812.85 | MX$674.85 | — |
+| 8BitDo Ultimate 2C Bluetooth | Switch, Switch 2, Lite y OLED | Bluetooth 5.0 | Hall Effect | MX$412.49 | MX$300.04 | 4.9/5 (2,549 reseñas) |
+| 8BitDo Ultimate 2C (2.4G) | PC | Inalámbrico 2.4G | Hall Effect | MX$418.09 | — | 4.9/5 (3,534 reseñas) |
+| GameSir X5 Lite | Móvil | USB-C telescópico | — | — | — | 4.5/5 (33 reseñas) |
+| GameSir Tarantula Pro | Switch 2 | — | Gatillos Hall Effect | MX$1,075.32 | MX$883.83 | 4.9/5 (162 reseñas) |
+
+Las casillas con «—» son datos que esta guía no verificó en el texto: la ficha del producto tiene el detalle. Lo que la tabla sí deja claro es el mapa: el más barato con evidencia es el 2C Bluetooth, el inalámbrico con base es el Ultimate 2 y el único para Switch 2 es el Tarantula Pro.
+
 ## 5. Las reseñas: cantidad sí importa
 
 Un 4.5/5 con 33 reseñas no dice lo mismo que un 4.9/5 con 3,534. El X5 Lite tiene 4.5/5 con solo 33 reseñas y 122 vendidos: el producto puede ser bueno, pero la base es delgada y hay menos evidencia. El Tarantula Pro tiene 4.9/5 con 162 reseñas: mejor, pero tampoco es una muestra enorme. En cambio, los Ultimate 2C superan las 2,500 reseñas cada uno. Cuando dos controles cuestan parecido, elige el que tenga más reseñas verificadas.

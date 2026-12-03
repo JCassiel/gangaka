@@ -20,6 +20,22 @@ Aquí está la diferencia que más se nota en el uso diario. Un cargador de 20W 
 
 La regla práctica: si solo cargas el teléfono, no pagues por 130W. Si cargas laptop, busca 100W como mínimo.
 
+## Los tres, lado a lado
+
+| | Vention 100W | Nexode 130W | Nexode 165W |
+| --- | --- | --- | --- |
+| Capacidad | 20000 mAh | 20000 mAh | 25000 mAh |
+| Potencia | 100W | 130W | 165W |
+| Precio en ficha | MX$1,126.14 | MX$1,355.15 | MX$1,497.64 |
+| Checkout verificado | MX$893.64 | MX$1,114.97 | MX$1,237.46 |
+| Pantalla | TFT con estado de carga | Sin pantalla en ficha | Sin pantalla en ficha |
+| Cable | USB-C desmontable | — | — |
+| Valoración | 4.5/5 (26 reseñas) | 4.9/5 (266 reseñas) | 4.8/5 (687 reseñas) |
+| Vendidos | 209 | Más de 1,000 | Más de 2,000 |
+| Tienda | Insignia de Vention | Oficial de UGREEN | Oficial de UGREEN |
+
+El salto del Vention al Nexode 130W son MX$221.33 en checkout; del 130W al 165W, MX$122.49 por 5000 mAh y 35W más. La tabla no decide por ti, pero deja el precio de cada salto a la vista.
+
 ## 3. Los detalles que se agradecen después
 
 El Vention trae cable USB-C desmontable y pantalla TFT que muestra el estado de la carga: útil cuando quieres saber cuánta batería queda sin adivinar con cuatro LEDs. Los UGREEN no presumen pantalla en la ficha verificada, pero traen la reputación de la marca: el Nexode 130W tiene 4.9/5 (266 reseñas) y más de 1,000 vendidos, y el Nexode 165W tiene 4.8/5 (687 reseñas) y más de 2,000 vendidos, ambos en la tienda oficial de UGREEN.
