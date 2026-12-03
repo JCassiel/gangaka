@@ -4117,5 +4117,89 @@
     "stores": [
       "mercadolibre-mx"
     ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005012150344482"
+    },
+    "id": "haylou-solar-neo-2",
+    "image": "haylou-solar-neo-2.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3UN5FnJ"
+    },
+    "name": "HAYLOU Solar Neo 2",
+    "niche": "fitness",
+    "price": {
+      "amount": 604.33,
+      "checkout_max": 604.33,
+      "checkout_min": 454.2,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "Haylou Official Store, 96.9% positivas, 410.7K seguidores. 4.8/5 (222 reseñas), +1,000 vendidos. Lista MX$1,325.62 (54% OFF). Pantalla 1.43\" HD AMOLED, llamadas por voz, monitoreo de salud 24h, 150+ modos deporte, 1ATM. Envío gratis, entrega 11–20 dic. Checkout verificado MX$454.20 (cupones y monedas); el precio final varía por cuenta y cupones. Ojo: es 'Haylou Official Store', no confundir con 'HAYLOU Flagship Store' (no vende el Neo 2) ni con el Solar Lite 2 o el Solar Ultra GPS, ya cargados. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — Haylou Official Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "celulares",
+    "external_ids": {
+      "aliexpress": "1005011938529952"
+    },
+    "id": "xiaomi-poco-x8-pro",
+    "image": "xiaomi-poco-x8-pro.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3aauAVP"
+    },
+    "name": "Xiaomi POCO X8 Pro",
+    "niche": "tech",
+    "price": {
+      "amount": 8379.9,
+      "checkout_max": 8379.9,
+      "checkout_min": 6869.9,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "XIAOMI Authorized Store, 95.3% positivas, 384.1K seguidores; tienda autorizada de Xiaomi/POCO. 4.8/5 (92 reseñas), 403 vendidos. Lista MX$11,971.29 (30% OFF). Variante verificada: 8GB/256GB MintGreen — solo quedan 2 unidades de esa variante; entrega 30 dic–12 ene, se envía en 14 días. Pantalla 6.59\" 1.5K 120Hz AMOLED, cámara 50MP, Dimensity 8500-Ultra, batería 6,500 mAh. Envío gratis. Checkout verificado MX$6,869.90; el precio final varía por cuenta y cupones. Ojo: no es el POCO X8 (no Pro, 6.83\") ni el X8 Pro Max (6.83\", Dimensity 9500s). Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — XIAOMI Authorized Store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
+  },
+  {
+    "category": "wearables",
+    "external_ids": {
+      "aliexpress": "1005009094789565"
+    },
+    "id": "colmi-r12",
+    "image": "colmi-r12.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c34jIwqh"
+    },
+    "name": "COLMI R12 Smart Ring",
+    "niche": "fitness",
+    "price": {
+      "amount": 657.27,
+      "checkout_max": 708.6,
+      "checkout_min": 657.27,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "ColMi official store, 96.6% positivas, 7,386 seguidores. 4.6/5 (64 reseñas), 439 vendidos. Lista MX$1,548.51 (58% OFF). Variante verificada: Rose Gold talla 9 (1 unidad de esa variante; otras tallas ~MX$657.12). Anillo inteligente con pantalla táctil, carga inalámbrica, monitoreo de salud, modos deporte. Envío gratis, entrega 10–17 dic. Checkout verificado MX$708.60 — el total es MAYOR que la ficha por impuestos (MX$177.90); en AliExpress el impuesto varía por producto y el precio final varía por cuenta y cupones. Ojo: el COLMI R09 ya está cargado; este es el R12, modelo distinto. Verificado en vivo 2 dic 2026.",
+      "source": "AliExpress — ColMi official store",
+      "source_date": "2026-12-02",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

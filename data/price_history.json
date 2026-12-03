@@ -1366,5 +1366,29 @@
     "product_id": "birdman-creatina-450g",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 604.33,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "haylou-solar-neo-2",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 8379.9,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "xiaomi-poco-x8-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 657.27,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "colmi-r12",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
