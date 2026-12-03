@@ -597,15 +597,15 @@
     "name": "Birdman Falcon Performance 1.14 kg",
     "niche": "fitness",
     "price": {
-      "amount": 969,
+      "amount": 979,
       "checkout_max": null,
       "checkout_min": null,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $1,129 MXN, 14% OFF. Precio efectivo $939 MXN con $30 Meli Dólar (tarjeta Mercado Pago). Vendedor: Birdman, Tienda oficial, Mercado Líder Platinum, 4.8/5 (5,877 opiniones), +10,000 vendidos, envío gratis (FULL). Proteína vegetal 1.14 kg, sabor Choco Bronze. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $1,129 MXN, 13% OFF. Precio efectivo $949 MXN con $30 Meli Dólar (tarjeta Mercado Pago). Vendedor: Birdman, Tienda oficial, Mercado Líder Platinum, 4.8/5 (5,877 opiniones), +10,000 vendidos, envío gratis (FULL). Proteína vegetal 1.14 kg, sabor Choco Bronze. Verificado en vivo 2 dic 2026: subió $10 (estaba a $969 el 1 dic).",
       "source": "Mercado Libre MX — Birdman, Tienda oficial (MLM18486364)",
-      "source_date": "2026-12-01",
+      "source_date": "2026-12-02",
       "status": "verified"
     },
     "stores": [
@@ -849,13 +849,13 @@
     "name": "Mancuerna Ajustable Lincky 2.5–24 kg",
     "niche": "fitness",
     "price": {
-      "amount": 2140.38,
+      "amount": 2098,
       "checkout_max": null,
       "checkout_min": null,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $2,799 MXN, 23% OFF. Vendedor: Lincky, Tienda oficial, Mercado Líder Platinum, 4.8/5 (28 opiniones), +1,000 vendidos, envío gratis (FULL). Nota: no existe una mancuerna Bluelander 2–24 kg en ML; esta Lincky es el equivalente verificado. Una unidad. Verificado en vivo 2 dic 2026 (Mac, sesión firmada): bajó a $2,140.38 en oferta relámpago (estaba a $2,271.15 esta mañana; $2,140.38 el 1 dic).",
+      "note": "Precio de lista $2,799 MXN, 25% OFF. Vendedor: Lincky, Tienda oficial, Mercado Líder Platinum, 4.8/5 (28 opiniones), +1,000 vendidos, envío gratis (FULL). Nota: no existe una mancuerna Bluelander 2–24 kg en ML; esta Lincky es el equivalente verificado. Una unidad. Verificado en vivo 2 dic 2026 (Mac, sesión firmada): bajó a $2,098 (estaba a $2,140.38 en oferta relámpago).",
       "source": "Mercado Libre MX — Lincky, Tienda oficial (MLMU716057383)",
       "source_date": "2026-12-02",
       "status": "verified"

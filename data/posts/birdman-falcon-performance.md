@@ -6,7 +6,7 @@ type: product
 product_id: birdman-falcon-performance
 ---
 
-Entrenas, comes más o menos bien, pero entre el trabajo, el gym y la vida, llegar a tu proteína del día se vuelve un rompecabezas. Cocinar pollo a diario no siempre pasa, y los snacks de la calle no ayudan. Ahí es donde entra una proteína en polvo: un scoop, agua o leche, y listo. La Birdman Falcon Performance es proteína vegetal de 1.14 kg en sabor Choco Bronze, y en Mercado Libre está con 14% OFF sobre su precio de lista.
+Entrenas, comes más o menos bien, pero entre el trabajo, el gym y la vida, llegar a tu proteína del día se vuelve un rompecabezas. Cocinar pollo a diario no siempre pasa, y los snacks de la calle no ayudan. Ahí es donde entra una proteína en polvo: un scoop, agua o leche, y listo. La Birdman Falcon Performance es proteína vegetal de 1.14 kg en sabor Choco Bronze, y en Mercado Libre está con 13% OFF sobre su precio de lista.
 
 ## Por qué te puede ayudar en tu día a día
 
@@ -17,7 +17,7 @@ Entrenas, comes más o menos bien, pero entre el trabajo, el gym y la vida, lleg
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$969, con precio de lista de MX$1,129 (14% OFF), envío gratis (FULL). Con MX$30 de Meli Dólar usando la tarjeta Mercado Pago, el precio efectivo queda en MX$939. Precio verificado en vivo el 1 de diciembre de 2026.
+En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$979, con precio de lista de MX$1,129 (13% OFF), envío gratis (FULL). Con MX$30 de Meli Dólar usando la tarjeta Mercado Pago, el precio efectivo queda en MX$949. Precio verificado en vivo el 2 de diciembre de 2026 (subió MX$10 desde los MX$969 del 1 de diciembre).
 
 ## Para quién sí
 
@@ -30,20 +30,20 @@ En Mercado Libre, en la tienda oficial de Birdman, la ficha marca MX$969, con pr
 
 - Para quien busca proteína whey (de suero de leche): esta es vegetal.
 - Para quien no toma suplementos y prefiere cubrir su proteína solo con alimentos.
-- Para quien no tiene tarjeta Mercado Pago: sin ella, el precio queda en MX$969, no en los MX$939 efectivos.
+- Para quien no tiene tarjeta Mercado Pago: sin ella, el precio queda en MX$979, no en los MX$949 efectivos.
 
 ## Qué mirar antes de comprar
 
 - Vendedor: Birdman, Tienda oficial, Mercado Líder Platinum, 4.8/5 (5,877 opiniones), más de 10,000 vendidos.
 - Presentación: proteína vegetal de 1.14 kg, sabor Choco Bronze.
-- Precio: MX$969 en ficha (lista MX$1,129, 14% OFF); MX$939 efectivos con MX$30 de Meli Dólar (tarjeta Mercado Pago).
+- Precio: MX$979 en ficha (lista MX$1,129, 13% OFF); MX$949 efectivos con MX$30 de Meli Dólar (tarjeta Mercado Pago).
 - Envío: gratis (FULL).
 
 ## Preguntas frecuentes
 
 ### ¿Cuánto cuesta realmente?
 
-La ficha marca MX$969, con precio de lista de MX$1,129 (14% OFF). Con MX$30 de Meli Dólar usando la tarjeta Mercado Pago, el precio efectivo queda en MX$939.
+La ficha marca MX$979, con precio de lista de MX$1,129 (13% OFF). Con MX$30 de Meli Dólar usando la tarjeta Mercado Pago, el precio efectivo queda en MX$949.
 
 ### ¿Es proteína whey?
 

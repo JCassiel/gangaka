@@ -241,7 +241,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["logitech-combo-mk250"]["price"]["amount"] == 462.44
     assert by_id["signa-hervidor-electrico-18l"]["price"]["amount"] == 169
     # Fitness (13 productos, verificación en vivo 1 dic 2026, ML).
-    assert by_id["birdman-falcon-performance"]["price"]["amount"] == 969
+    assert by_id["birdman-falcon-performance"]["price"]["amount"] == 979
     assert by_id["creatina-hs-hero-sport-creapure"]["price"]["amount"] == 349
     assert by_id["walking-pad-bluelander"]["price"]["amount"] == 2599
     assert by_id["kettlebell-12kg-hierro"]["price"]["amount"] == 839
@@ -250,7 +250,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["huawei-watch-fit-5"]["price"]["amount"] == 2271.29
     assert by_id["on-whey-gold-standard-5lb"]["price"]["amount"] == 1842.99
     assert by_id["cellucor-c4-original"]["price"]["amount"] == 799
-    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2140.38
+    assert by_id["mancuerna-ajustable-lincky-24kg"]["price"]["amount"] == 2098
     assert by_id["banco-ejercicio-bywell"]["price"]["amount"] == 987
     assert by_id["shaker-joyee-acero-720ml"]["price"]["amount"] == 334.95
     assert by_id["huawei-band-10"]["price"]["amount"] == 641
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 196
+    assert len(history) == 198
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1201,7 +1201,7 @@ def test_precio_por_gramo_suplementos(tmp_path):
     ficha y tarjeta; ningún otro producto lo muestra."""
     by_id = {p["id"]: p for p in load("products.json")}
     esperados = {
-        "birdman-falcon-performance": "≈ $85 MXN por cada 100 g",
+        "birdman-falcon-performance": "≈ $85.88 MXN por cada 100 g",
         "creatina-hs-hero-sport-creapure": "≈ $105.76 MXN por cada 100 g",
         "on-whey-gold-standard-5lb": "≈ $81.26 MXN por cada 100 g",
         "cellucor-c4-original": "≈ $170 MXN por cada 100 g",

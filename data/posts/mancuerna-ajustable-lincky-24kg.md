@@ -6,18 +6,18 @@ type: product
 product_id: mancuerna-ajustable-lincky-24kg
 ---
 
-El problema de entrenar en casa con mancuernas es el espacio: un par de 5 kg, uno de 10, uno de 15… en dos meses tienes una pared llena de hierro y un cuarto que parece bodega. La mancuerna ajustable resuelve eso: una sola mancuerna que va de 2.5 a 24 kg con un selector. Esta Lincky cuesta MX$2,140.38 en Mercado Libre, con 23% OFF sobre su precio de lista de MX$2,799 (bajó en oferta relámpago desde los MX$2,140.38 de esta mañana; MX$2,140.38 el 1 de diciembre).
+El problema de entrenar en casa con mancuernas es el espacio: un par de 5 kg, uno de 10, uno de 15… en dos meses tienes una pared llena de hierro y un cuarto que parece bodega. La mancuerna ajustable resuelve eso: una sola mancuerna que va de 2.5 a 24 kg con un selector. Esta Lincky cuesta MX$2,098 en Mercado Libre, con 25% OFF sobre su precio de lista de MX$2,799 (bajó desde los MX$2,140.38 de la oferta relámpago).
 
 ## Por qué te puede ayudar en tu día a día
 
 - **De 2.5 a 24 kg en una sola mancuerna.** Giras el selector y cambias de peso en segundos: curls ligeros, press pesado, remos intermedios, todo con la misma pieza.
 - **Ahorra espacio de verdad.** Una mancuerna ajustable reemplaza un rack entero: ideal si entrenas en un departamento o en un rincón de la casa.
-- **23% OFF sobre lista.** La ficha marca MX$2,140.38 frente a un precio de lista de MX$2,799.
+- **25% OFF sobre lista.** La ficha marca MX$2,098 frente a un precio de lista de MX$2,799.
 - **Tienda oficial con historial.** La vende Lincky, Tienda oficial, Mercado Líder Platinum, con 4.8/5 en 28 opiniones, más de 1,000 vendidos y envío gratis (FULL).
 
 ## El precio, verificado
 
-En Mercado Libre, en la tienda oficial de Lincky, la ficha marca MX$2,140.38, con precio de lista de MX$2,799 (23% OFF) y envío gratis (FULL). Precio verificado en vivo el 2 de diciembre de 2026.
+En Mercado Libre, en la tienda oficial de Lincky, la ficha marca MX$2,098, con precio de lista de MX$2,799 (25% OFF) y envío gratis (FULL). Precio verificado en vivo el 2 de diciembre de 2026 (bajó MX$42.38 desde los MX$2,140.38).
 
 Nota: no existe una mancuerna Bluelander de 2–24 kg en Mercado Libre; esta Lincky es el equivalente verificado en ese rango de peso. Y ojo: el precio es por **una unidad**, no por el par.
 
@@ -39,14 +39,14 @@ Nota: no existe una mancuerna Bluelander de 2–24 kg en Mercado Libre; esta Lin
 - Vendedor: Lincky, Tienda oficial, Mercado Líder Platinum, 4.8/5 (28 opiniones), más de 1,000 vendidos.
 - Producto: mancuerna ajustable de 2.5 a 24 kg con selector. **Una unidad, no el par.**
 - Equivalencia: no existe una mancuerna Bluelander 2–24 kg en Mercado Libre; esta Lincky es el equivalente verificado.
-- Precio: MX$2,140.38 en ficha (lista MX$2,799, 23% OFF).
+- Precio: MX$2,098 en ficha (lista MX$2,799, 25% OFF).
 - Envío: gratis (FULL).
 
 ## Preguntas frecuentes
 
 ### ¿Cuánto cuesta realmente?
 
-La ficha marca MX$2,140.38, con precio de lista de MX$2,799 (23% OFF).
+La ficha marca MX$2,098, con precio de lista de MX$2,799 (25% OFF).
 
 ### ¿Viene el par?
 
