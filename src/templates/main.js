@@ -1148,6 +1148,77 @@
     window.__gangakaMenu = { menuNextState };
     window.__gangakaVotes = { voteNextState, applyVoteDelta, voteScore };
     window.__gangakaCategories = { categoriesNextState };
+    window.__gangakaReport = { reportMailto, REPORT_TYPE_LABELS };
+  }
+
+  // Reporte estructurado de problemas (G-REPORT, 3 dic 2026): tipo de
+  // problema + producto ya rellenado + comentario opcional. Al enviar se
+  // abre el correo del visitante con el mensaje ya escrito (mailto a
+  // contacto@gangaka.com). Sin backend y sin sistema de tickets: la
+  // propia ficha lo dice. Sin JS el formulario no aparece (hidden en el
+  // HTML del build; initReport lo muestra) y queda el enlace mailto de
+  // siempre como respaldo. La construcción del mailto es lógica pura
+  // (window.__gangakaReport) para testearla sin DOM.
+  const REPORT_TYPE_LABELS = {
+    agotado: "Agotado",
+    precio: "El precio cambió",
+    enlace: "Enlace roto",
+    producto: "Producto equivocado",
+    otro: "Otro",
+  };
+
+  function reportMailto(data) {
+    // data: {email, id, name, type, comment, price}. Devuelve el
+    // mailto listo o null si falta el correo, el id o el tipo.
+    const email = (data && data.email) || "";
+    const id = (data && data.id) || "";
+    const type = (data && data.type) || "";
+    if (!email || !id || !REPORT_TYPE_LABELS[type]) return null;
+    const name = (data && data.name) || id;
+    const price = (data && data.price) || "sin precio publicado";
+    const comment = ((data && data.comment) || "").trim();
+    const subject = "Problema con la oferta: " + id
+      + " — " + REPORT_TYPE_LABELS[type];
+    const body = [
+      "Producto: " + name + " (" + id + ")",
+      "Tipo de problema: " + REPORT_TYPE_LABELS[type],
+      "Precio publicado en Gangaka: " + price,
+      "Comentario: " + (comment || "—"),
+      "Página: https://gangaka.com/producto/" + id + "/",
+    ].join("\n");
+    return "mailto:" + email
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+  }
+
+  function initReport() {
+    const boxes = Array.from(document.querySelectorAll("[data-report-box]"));
+    if (!boxes.length) return;
+    boxes.forEach(box => {
+      const send = box.querySelector("[data-report-send]");
+      const hint = box.querySelector("[data-report-hint]");
+      const commentEl = box.querySelector("[data-report-comment]");
+      if (!send) return;
+      box.hidden = false;
+      send.addEventListener("click", () => {
+        const checked = box.querySelector(
+          "input[type=\"radio\"]:checked");
+        const href = reportMailto({
+          email: box.getAttribute("data-contact-email") || "",
+          id: box.getAttribute("data-product-id") || "",
+          name: box.getAttribute("data-product-name") || "",
+          price: box.getAttribute("data-product-price") || "",
+          type: checked ? checked.value : "",
+          comment: commentEl ? commentEl.value : "",
+        });
+        if (!href) {
+          if (hint) hint.hidden = false;
+          return;
+        }
+        if (hint) hint.hidden = true;
+        window.location.href = href;
+      });
+    });
   }
 
   // Seguimiento local de precios (P0-6 parcial): sin backend, sin
@@ -1320,6 +1391,7 @@
     initLocalPrices();
     initCatalog();
     initVotes();
+    initReport();
     initClickTracking();
     initCalculator();
     initCouponCopy();

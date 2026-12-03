@@ -2362,6 +2362,82 @@ h3 {
   font-size: 0.78rem;
 }
 
+/* --- Reporte estructurado de problemas (G-REPORT, 3 dic 2026) --- */
+/* Misma caja que el voto y el seguimiento local, mismos tokens,
+ * legible en claro y oscuro y en los dos acentos (tech y fitness).
+ * Sin JS el formulario no aparece y queda el enlace mailto. */
+
+.report-box {
+  margin-top: var(--sp-5);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+}
+
+.report-box p {
+  margin-bottom: var(--sp-2);
+}
+
+.report-types {
+  border: 1px solid var(--linea);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-3);
+  margin: 0 0 var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.report-types legend {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--tinta-2);
+  padding: 0 6px;
+}
+
+.report-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.report-comment-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: var(--sp-3);
+}
+
+.report-comment-label textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--sp-1);
+  padding: var(--sp-2);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radius-sm);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.report-hint {
+  color: var(--alerta-texto);
+  font-size: 0.85rem;
+  margin-top: var(--sp-2);
+  margin-bottom: 0;
+}
+
+.report-note {
+  color: var(--tinta-2);
+  font-size: 0.85rem;
+  margin-top: var(--sp-2);
+  margin-bottom: 0;
+}
+
 .followed-card button {
   padding: var(--sp-1) 10px;
   border-radius: var(--radius-sm);
