@@ -1742,6 +1742,7 @@ h3 {
 
 .product-price-box,
 .product-buy-section,
+.product-history-box,
 .product-notes {
   background: var(--superficie);
   border: 1px solid var(--linea);
@@ -1755,6 +1756,33 @@ h3 {
 
 .product-price-box .product-price {
   font-size: 2rem;
+}
+
+/* Total observado en checkout: el precio de la ficha no es lo que se
+ * paga en AliExpress (cupones e impuestos mueven el total). */
+.checkout-total {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.checkout-total strong {
+  font-family: var(--font-mono);
+  color: var(--acento);
+}
+
+.checkout-total span {
+  color: var(--tinta-2);
+  font-size: 0.85rem;
+}
+
+/* Aviso de afiliación bajo el bloque de compra (misma redacción del
+ * pie de la home). */
+.affiliate-note {
+  margin: var(--sp-3) 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--tinta-2);
 }
 
 .product-detail-sparkline {

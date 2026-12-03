@@ -526,6 +526,22 @@ def price_per_unit_html(product: dict) -> str:
     )
 
 
+def checkout_html(product: dict) -> str:
+    """Total observado en checkout (AliExpress): el precio de la ficha
+    no es lo que se paga — cupones, Perks e impuestos mueven el total.
+    Solo muestra el rango verificado; nunca inventa el desglose ni
+    mezcla el checkout en el historial o en el medidor (esos siguen
+    con el precio de ficha). Vacío sin checkout verificado."""
+    rng = checkout_range(product)
+    if rng is None:
+        return ""
+    return (
+        '<p class="checkout-total">Total observado en checkout: '
+        f'<strong>{format_range(rng[0], rng[1], product["price"]["currency"])}</strong> '
+        '<span>El total final varía según tu cuenta, cupones e impuestos.</span></p>'
+    )
+
+
 def supplement_type(product: dict) -> str | None:
     """Tipo de suplemento por nombre+nota: proteína, creatina o
     pre-entreno. Solo clasifica lo que el nombre o la nota verificada
@@ -2670,6 +2686,7 @@ def build_site(out_dir: Path) -> dict:
             "category": p["category"],
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": price_html(p, rates),
+            "checkout_html": checkout_html(p),
             "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),

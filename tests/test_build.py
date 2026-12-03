@@ -1310,6 +1310,29 @@ def test_fichas_con_relacionados(tmp_path):
         assert ficha.parent.name not in links
 
 
+def test_ficha_compra_arriba_y_total_checkout(tmp_path):
+    """P0-6 (auditorías 2 dic 2026): precio + CTA primero, historial
+    después; total observado en checkout destacado; aviso de afiliación
+    bajo la compra."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+        encoding="utf-8")
+    # Total de checkout como precio principal (rango verificado).
+    assert "Total observado en checkout" in s21
+    assert "MX$647.84–713.97" in s21
+    assert "El total final varía según tu cuenta" in s21
+    # La compra va antes que la gráfica: el botón sale primero en el HTML.
+    assert s21.index("Comprar en AliExpress") < s21.index("sparkline--detail")
+    # Aviso de afiliación bajo el bloque de compra.
+    assert "puede recibir una comisión sin costo extra para ti" in s21
+    # Sin checkout verificado (Switch 2, Mercado Libre): no hay total.
+    switch = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
+        encoding="utf-8")
+    assert "Total observado en checkout" not in switch
+    assert "puede recibir una comisión sin costo extra para ti" in switch
+
+
 def test_paginas_por_categoria(tmp_path):
     """P1-15: /categoria/<slug>/ por cada categoría con productos
     publicables (12); en el sitemap; enlazadas desde nichos, fichas y
