@@ -1598,5 +1598,21 @@
     "product_id": "birdman-creatina-450g",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 551.4,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-nexode-65w-cd244",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1355.15,
+    "currency": "MXN",
+    "date": "2026-12-02",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

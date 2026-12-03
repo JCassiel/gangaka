@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: listicle
 title: "UGREEN Nexode 130W vs Vention 100W: power bank de 20000 mAh"
-description: "MX$1,114.97 contra MX$893.64 en checkout: más potencia y más evidencia contra menos precio y pantalla TFT, con cifras verificadas."
+description: "MX$1,094.97 contra MX$893.64 en checkout: más potencia y más evidencia contra menos precio y pantalla TFT, con cifras verificadas."
 draft: true
 ---
 
@@ -12,10 +12,10 @@ Dos power banks de 20000 mAh, dos precios, dos niveles de evidencia. El [UGREEN 
 
 ## Precio verificado
 
-- **Nexode 130W:** MX$1,355.15 en ficha, MX$1,114.97 en checkout verificado. Tienda oficial de UGREEN, 4.9/5 (266 reseñas), más de 1,000 vendidos. Variante PB721. Ojo: su lista de MX$3,848.10 está inflada; no es un descuento real.
+- **Nexode 130W:** MX$1,355.15 en ficha, MX$1,094.97 en checkout verificado. Tienda oficial de UGREEN, 4.9/5 (266 reseñas), más de 1,000 vendidos. Variante PB721. Ojo: su lista de MX$3,848.10 está inflada; no es un descuento real.
 - **Vention 100W:** MX$1,126.14 en ficha, MX$893.64 en checkout verificado. Tienda insignia de Vention, 4.5/5 con solo 26 reseñas y 209 vendidos. Lista de MX$2,416.61.
 
-El Vention sale MX$221.33 más barato en checkout. La pregunta es si esa diferencia vale la evidencia que pierdes.
+El Vention sale MX$201.33 más barato en checkout. La pregunta es si esa diferencia vale la evidencia que pierdes.
 
 ## Potencia: 130W contra 100W
 
@@ -35,7 +35,7 @@ Si 20000 mAh se te queda corto, el salto es el [UGREEN Nexode 165W 25000mAh](/pr
 
 ## Veredicto
 
-**Compra el Vention 100W si tu presupuesto manda y solo cargas el teléfono**: es el más barato en checkout (MX$893.64) y su pantalla TFT es útil, pero compra sabiendo que sus reseñas son pocas. **Compra el Nexode 130W si cargas laptop o quieres comprar con evidencia**: MX$1,114.97 en checkout, 4.9/5 con 266 reseñas y 30W más de potencia. La diferencia de MX$221.33 es, en la práctica, el precio de no adivinar.
+**Compra el Vention 100W si tu presupuesto manda y solo cargas el teléfono**: es el más barato en checkout (MX$893.64) y su pantalla TFT es útil, pero compra sabiendo que sus reseñas son pocas. **Compra el Nexode 130W si cargas laptop o quieres comprar con evidencia**: MX$1,094.97 en checkout, 4.9/5 con 266 reseñas y 30W más de potencia. La diferencia de MX$201.33 es, en la práctica, el precio de no adivinar.
 
 Precios verificados en vivo el 2 de diciembre de 2026. Son precios de Cyber Monday, que termina el 3 de diciembre a las 19:59 CT. En AliExpress el total final varía por cuenta y cupones.
 

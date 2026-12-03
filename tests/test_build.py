@@ -343,7 +343,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["soundpeats-cove-pro"]["price"]["amount"] == 882.08
     # Ronda 24 AE (3 productos, verificación en vivo 2 dic 2026).
     assert by_id["anbernic-rg35xx-pro"]["price"]["amount"] == 1195.28
-    assert by_id["ugreen-nexode-65w-cd244"]["price"]["amount"] == 580.53
+    assert by_id["ugreen-nexode-65w-cd244"]["price"]["amount"] == 551.40
     assert by_id["ugreen-nexode-165w-25000mah"]["price"]["amount"] == 1497.64
     assert by_id["playstation-5-slim-digital-825gb"]["price"]["amount"] == 12499.55
     assert by_id["dreame-d15"]["price"]["amount"] == 3958.12
@@ -809,7 +809,7 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    assert len(history) == 200
+    assert len(history) == 202
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
