@@ -13,6 +13,10 @@
   <script>
     (function () {
       try {
+        // Sin JS el menú móvil queda como fila de enlaces visible
+        // (reglas html:not(.js) en main.css): la clase se pone aquí,
+        // antes de pintar, para no ver un flash del panel expandido.
+        document.documentElement.classList.add("js");
         var param = new URLSearchParams(location.search).get("tema");
         var saved = localStorage.getItem("gangaka:tema");
         var theme = (param === "claro" || param === "oscuro") ? param

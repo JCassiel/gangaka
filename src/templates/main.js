@@ -134,6 +134,46 @@
     applyTheme(currentTheme(), false);
   }
 
+  // Menú móvil (3 dic 2026): estado puro para el harness Node
+  // (window.__gangakaMenu). "toggle" invierte; "escape", "outside"
+  // y "link" cierran; cualquier otro evento no cambia el estado.
+  function menuNextState(isOpen, event) {
+    if (event === "toggle") return !isOpen;
+    if (event === "escape" || event === "outside" || event === "link") return false;
+    return isOpen;
+  }
+
+  function initMenu() {
+    const toggle = document.querySelector("#menu-toggle");
+    const panel = document.querySelector("#menu-panel");
+    if (!toggle || !panel) return;
+    let isOpen = false;
+    function setOpen(open) {
+      isOpen = open;
+      panel.classList.toggle("menu--open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    }
+    toggle.addEventListener("click", () => {
+      setOpen(menuNextState(isOpen, "toggle"));
+    });
+    panel.addEventListener("click", event => {
+      if (event.target.closest("a")) setOpen(menuNextState(isOpen, "link"));
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isOpen) {
+        setOpen(menuNextState(isOpen, "escape"));
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (isOpen && !event.target.closest("#menu-panel")
+          && !event.target.closest("#menu-toggle")) {
+        setOpen(menuNextState(isOpen, "outside"));
+      }
+    });
+  }
+
   function initLocalPrices() {
     const ratesEl = document.getElementById("rates-data");
     if (!ratesEl) return;
@@ -906,6 +946,7 @@
   if (typeof window !== "undefined") {
     window.__gangakaRecommender = { recommendFromData, reasonFor };
     window.__gangakaFilters = { countActiveFiltersFrom, filtersStartCollapsed };
+    window.__gangakaMenu = { menuNextState };
   }
 
   // Seguimiento local de precios (P0-6 parcial): sin backend, sin
@@ -1073,6 +1114,7 @@
 
   function main() {
     initTheme();
+    initMenu();
     initLocalPrices();
     initCatalog();
     initClickTracking();

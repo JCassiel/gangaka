@@ -2455,6 +2455,100 @@ def test_tema_toggle_y_persistencia(tmp_path):
     assert 'data-theme="fitness"' in fitness
 
 
+def test_header_movil_compacto(tmp_path):
+    """Header móvil compacto (3 dic 2026, captura de Cassiel 15:00):
+    antes 242 px de alto a 390 px (3 filas de enlaces + toggle en su
+    fila). Ahora una sola fila: marca (enlace a inicio, sin botón
+    «Inicio»), Tecnología + Deporte y fitness, toggle Tema y
+    hamburguesa; el resto vive en el panel del menú. En escritorio el
+    nav completo sigue visible y la hamburguesa se esconde."""
+    header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(
+        encoding="utf-8")
+    # Sin botón «Inicio»: la marca lleva al inicio.
+    assert ">Inicio<" not in header
+    assert 'href="/"' in header
+    assert 'aria-label="Gangaka — Inicio"' in header
+    assert "nav_inicio_class" not in header
+    # Secciones principales en la fila; el resto en el panel.
+    assert 'href="/tech/"' in header
+    assert 'href="/fitness/"' in header
+    # En pantallas muy angostas la etiqueta se abrevia a "Fitness".
+    assert 'nav-label--full' in header
+    assert 'nav-label--short' in header
+    assert 'href="/noticias/"' in header
+    assert 'href="/blog/"' in header
+    assert 'href="/cupones/"' in header
+    assert 'href="/recomendador/"' in header
+    assert 'href="/paises/"' in header
+    # Hamburguesa con su panel (aria).
+    assert 'id="menu-toggle"' in header
+    assert 'aria-expanded="false"' in header
+    assert 'aria-controls="menu-panel"' in header
+    assert 'aria-label="Abrir menú"' in header
+    assert 'id="menu-panel"' in header
+    assert 'class="menu-toggle-lines"' in header
+    # Sin JS el menú no deja la navegación rota: la clase se pone en
+    # el script inline de base.html, antes de pintar.
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert 'classList.add("js")' in base
+    # Lógica en main.js: máquina de estados + cierre por enlace,
+    # Escape y clic fuera.
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "menuNextState" in js
+    assert "initMenu()" in js
+    assert "__gangakaMenu" in js
+    assert '"Escape"' in js
+    assert 'closest("#menu-panel")' in js
+    assert 'closest("a")' in js
+    assert "Cerrar menú" in js
+    # CSS: hamburguesa a X, panel con animación y sin-JS visible.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".menu-toggle" in css
+    assert 'menu-toggle[aria-expanded="true"]' in css
+    assert "grid-template-rows: 0fr" in css
+    assert "grid-template-rows: 1fr" in css
+    assert "menu--open" in css
+    assert "html:not(.js) .menu-toggle" in css
+    assert "html:not(.js) .site-nav--menu" in css
+    assert "@media (min-width: 768px)" in css
+    # El padding del header es deliberado: .container.header-inner
+    # le gana a la regla .container del bloque responsive (640 px).
+    assert ".container.header-inner" in css
+    # En el sitio construido: header con hamburguesa y panel.
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    start = home.index('<header class="site-header">')
+    end = home.index("</header>", start)
+    header_built = home[start:end]
+    assert ">Inicio<" not in header_built
+    assert 'id="menu-toggle"' in header_built
+    assert 'id="menu-panel"' in header_built
+    assert 'href="/tech/"' in header_built
+
+
+def test_menu_movil_nodo(tmp_path):
+    """La máquina de estados del menú (main.js real del build):
+    toggle invierte; Escape, clic fuera y tocar un enlace cierran;
+    un evento desconocido no cambia nada."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "menu_toggle.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Menú OK" in run.stdout
+
+
 # --- Corrección visual 3 dic 2026 (post-auditorías) ---
 
 

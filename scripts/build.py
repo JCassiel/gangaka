@@ -2618,7 +2618,7 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     ctx = {"site_name": site["site_name"]}
     # G12: las páginas de país activan el enlace "Países" del menú.
     nav_active = "paises" if active in COUNTRIES else active
-    for key in ("inicio", "tech", "fitness", "noticias", "blog",
+    for key in ("tech", "fitness", "noticias", "blog",
                 "cupones", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""

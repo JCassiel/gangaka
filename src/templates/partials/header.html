@@ -1,25 +1,34 @@
 <!-- src/templates/partials/header.html -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="Gangaka — Inicio">
       <span class="brand-mark" aria-hidden="true">G</span>
       <span class="brand-name">{{ site_name }}</span>
       <span class="brand-tag">RADAR DE PRECIOS</span>
     </a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a class="{{ nav_inicio_class }}"{{{ inicio_current }}} href="/">Inicio</a>
+    <nav class="site-nav site-nav--primary" aria-label="Navegación principal">
       <a class="{{ nav_tech_class }}"{{{ tech_current }}} href="/tech/">Tecnología</a>
-      <a class="{{ nav_fitness_class }}"{{{ fitness_current }}} href="/fitness/">Deporte y fitness</a>
-      <a class="{{ nav_noticias_class }}"{{{ noticias_current }}} href="/noticias/">Noticias</a>
-      <a class="{{ nav_blog_class }}"{{{ blog_current }}} href="/blog/">Blog</a>
-      <a class="{{ nav_cupones_class }}"{{{ cupones_current }}} href="/cupones/">Cupones</a>
-      <a class="{{ nav_recomendador_class }}"{{{ recomendador_current }}} href="/recomendador/">Recomendador</a>
-      <a class="{{ nav_paises_class }}"{{{ paises_current }}} href="/paises/">Países</a>
-      {{{ juegos_nav_html }}}
+      <a class="{{ nav_fitness_class }}"{{{ fitness_current }}} href="/fitness/"><span class="nav-label--full">Deporte y fitness</span><span class="nav-label--short">Fitness</span></a>
     </nav>
-    <button type="button" class="button theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
-      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-      <span class="theme-toggle-label">Tema</span>
-    </button>
+    <div class="header-actions">
+      <button type="button" class="button theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+        <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+        <span class="theme-toggle-label">Tema</span>
+      </button>
+      <button type="button" class="button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
+        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav class="site-nav site-nav--menu" id="menu-panel" aria-label="Más secciones">
+      <span class="menu-panel-inner">
+        <span class="menu-panel-kicker" aria-hidden="true">Más del Radar</span>
+        <a class="{{ nav_noticias_class }}"{{{ noticias_current }}} href="/noticias/">Noticias</a>
+        <a class="{{ nav_blog_class }}"{{{ blog_current }}} href="/blog/">Blog</a>
+        <a class="{{ nav_cupones_class }}"{{{ cupones_current }}} href="/cupones/">Cupones</a>
+        <a class="{{ nav_recomendador_class }}"{{{ recomendador_current }}} href="/recomendador/">Recomendador</a>
+        <a class="{{ nav_paises_class }}"{{{ paises_current }}} href="/paises/">Países</a>
+        {{{ juegos_nav_html }}}
+      </span>
+    </nav>
   </div>
 </header>
