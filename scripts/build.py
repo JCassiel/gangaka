@@ -109,11 +109,15 @@ COUNTRIES = {
     "peru": {"name": "Perú", "currency": "PEN", "hreflang": "es-PE"},
 }
 COUNTRY_DESCRIPTIONS = {
-    "mexico": "Todos los productos verificados de Gangaka llegan a México: Mercado Libre, AliExpress y Amazon México. Precios en pesos mexicanos.",
-    "colombia": "Estos productos llegan a Colombia vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
-    "argentina": "Estos productos llegan a Argentina vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
-    "chile": "Estos productos llegan a Chile vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
-    "peru": "Estos productos llegan a Perú vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí.",
+    # G12: el hero es el mismo para todos los países — las ofertas se
+    # verifican en México y llegan a Latinoamérica por envío
+    # internacional; los precios se muestran en MXN, sin conversión a
+    # moneda local. México es el único mercado completo en diciembre.
+    "mexico": "Ofertas verificadas de tecnología y fitness en México, con productos de envío internacional para Latinoamérica. Todos los productos verificados de Gangaka llegan a México: Mercado Libre, AliExpress y Amazon México. Precios en pesos mexicanos.",
+    "colombia": "Ofertas verificadas de tecnología y fitness en México, con productos de envío internacional para Latinoamérica. Estos productos llegan a Colombia vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí. Los precios se muestran en pesos mexicanos (MXN), sin conversión a moneda local.",
+    "argentina": "Ofertas verificadas de tecnología y fitness en México, con productos de envío internacional para Latinoamérica. Estos productos llegan a Argentina vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí. Los precios se muestran en pesos mexicanos (MXN), sin conversión a moneda local.",
+    "chile": "Ofertas verificadas de tecnología y fitness en México, con productos de envío internacional para Latinoamérica. Estos productos llegan a Chile vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí. Los precios se muestran en pesos mexicanos (MXN), sin conversión a moneda local.",
+    "peru": "Ofertas verificadas de tecnología y fitness en México, con productos de envío internacional para Latinoamérica. Estos productos llegan a Perú vía AliExpress, con envío internacional. Los de Mercado Libre México y Amazon México solo envían dentro de México, por eso no aparecen aquí. Los precios se muestran en pesos mexicanos (MXN), sin conversión a moneda local.",
 }
 # Descripción corta por categoría (P1-15): subtítulo y meta description de
 # la página /categoria/<slug>/. Sin cifras inventadas: solo la promesa
@@ -2213,9 +2217,12 @@ def product_image_url(image: str) -> str:
 def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     header_tpl = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     ctx = {"site_name": site["site_name"]}
-    for key in ("inicio", "tech", "fitness", "blog", "cupones", "recomendador"):
-        ctx[f"nav_{key}_class"] = "nav-active" if key == active else ""
-        ctx[f"{key}_current"] = ' aria-current="page"' if key == active else ""
+    # G12: las páginas de país activan el enlace "Países" del menú.
+    nav_active = "paises" if active in COUNTRIES else active
+    for key in ("inicio", "tech", "fitness", "blog", "cupones",
+                "recomendador", "paises"):
+        ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
+        ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
     # (site["juegos_nav"] lo pone build_site); sin juegos, enlace vacío.
     if site.get("juegos_nav"):
@@ -3076,6 +3083,12 @@ def build_site(out_dir: Path) -> dict:
             "country_name": meta["name"],
             "country_description": COUNTRY_DESCRIPTIONS[country_id],
             "country_currency": meta["currency"],
+            # G12: las tarjetas muestran MXN aunque la página sea de
+            # otro país — el chip no debe prometer "moneda local".
+            "country_currency_note": (
+                "MONEDA LOCAL · MXN" if country_id == "mexico"
+                else "PRECIOS EN MXN · SIN CONVERSIÓN"
+            ),
             "country_count": len(country_list),
             "country_links_html": country_links_html(country_id),
             "empty_state": "",

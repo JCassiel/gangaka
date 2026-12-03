@@ -2631,3 +2631,29 @@ def test_g10_explicaciones_recomendador(tmp_path):
     for pid, note in notes.items():
         rating, reviews = B.parse_rating(note)
         assert (rating, reviews) == (4.9, 1727), pid
+
+
+def test_g12_hero_paises_y_nav(tmp_path):
+    """G12: el hero de las páginas de país dice que las ofertas se
+    verifican en México y llegan a Latinoamérica por envío
+    internacional; las de fuera de México aclaran que los precios van
+    en MXN sin conversión (nada de 'moneda local' COP/ARS); el menú
+    principal enlaza a /paises/ y lo marca activo en esas páginas."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    hero = ("Ofertas verificadas de tecnología y fitness en México, con "
+            "productos de envío internacional para Latinoamérica")
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/paises/">Países</a>' in home
+    for country_id in B.COUNTRIES:
+        page = (out / country_id / "index.html").read_text(encoding="utf-8")
+        assert hero in page, country_id
+        assert 'href="/paises/"' in page
+        if country_id == "mexico":
+            assert "MONEDA LOCAL · MXN" in page
+        else:
+            assert "PRECIOS EN MXN · SIN CONVERSIÓN" in page
+            assert "sin conversión a moneda local" in page
+            assert "MONEDA LOCAL · " not in page
+        # La página de país marca "Países" como activa en el menú.
+        assert 'class="nav-active" aria-current="page" href="/paises/"' in page
