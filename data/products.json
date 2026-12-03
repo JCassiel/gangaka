@@ -4679,5 +4679,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005005557220339"
+    },
+    "id": "fifine-headset-71",
+    "image": "fifine-headset-71.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c4T2Up0z"
+    },
+    "name": "FIFINE Headset 7.1 con micrófono",
+    "niche": "tech",
+    "price": {
+      "amount": 607.87,
+      "checkout_max": 670.0,
+      "checkout_min": 607.87,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "FIFINE Choice Store (98.3% positivas, 5,312 seguidores). 4.7/5 (308 reseñas), 1,000+ vendidos. Headset gamer H9 con sonido 7.1 (jack 3.5 + USB), micrófono con brazo flexible y control en línea. Envío gratis, entrega 09–14 dic. Checkout verificado MX$670.00 (subtotal MX$607.87 − descuento MX$106.07 + impuestos MX$168.20, que empujan el total por encima de la ficha). El precio final varía por cuenta y cupones. Verificado en vivo 3 dic 2026.",
+      "source": "AliExpress — FIFINE Choice Store",
+      "source_date": "2026-12-03",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

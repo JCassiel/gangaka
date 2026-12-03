@@ -2454,5 +2454,22 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 607.87,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "fifine-headset-71",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 670.0,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "fifine-headset-71",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
