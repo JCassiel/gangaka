@@ -3149,7 +3149,12 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
 
 def category_links_html(niche_id: str, publishable: list) -> str:
     """Chips de categorías del nicho (P1-15): enlazan a /categoria/<slug>/.
-    Solo categorías con productos publicables en ese nicho."""
+    Solo categorías con productos publicables en ese nicho.
+    En móvil las chips viven detrás del botón «Categorías» (3 dic 2026,
+    captura de Cassiel 15:41): el nav es el panel animado
+    (id categorias-nicho) y el envoltorio interno es el que se pliega
+    con grid-template-rows 0fr→1fr (misma técnica que el menú del
+    header). Sin JS el panel queda visible como fila."""
     cats = sorted({p["category"] for p in publishable if p["niche"] == niche_id})
     if not cats:
         return ""
@@ -3158,7 +3163,11 @@ def category_links_html(niche_id: str, publishable: list) -> str:
         f"{html.escape(CATEGORY_LABELS[c])}</a>"
         for c in cats
     )
-    return f'<nav class="category-chips" aria-label="Categorías">{links}</nav>'
+    return (
+        '<nav class="category-chips categories-panel" id="categorias-nicho" '
+        'aria-label="Categorías"><div class="categories-panel-inner">'
+        f"{links}</div></nav>"
+    )
 
 
 def country_links_html(current: str) -> str:

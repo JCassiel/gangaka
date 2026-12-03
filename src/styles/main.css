@@ -1687,6 +1687,144 @@ h3 {
   color: var(--acento-texto);
 }
 
+/* Panel de categorías en móvil (3 dic 2026): desplegable con
+   deslizamiento + fundido, misma técnica que el menú del header
+   (grid-template-rows 0fr→1fr); las chips entran escalonadas. En
+   escritorio el panel es la fila de chips de siempre y el botón
+   «Categorías» se esconde. Sin JS el panel queda visible como fila:
+   la clase categories--open la pone el JS y las reglas de
+   html:not(.js) devuelven el panel a su estado visible. */
+.categories-panel-inner {
+  display: contents;
+}
+
+@media (max-width: 767px) {
+  .categories-toggle {
+    margin-bottom: var(--sp-2);
+  }
+
+  .categories-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease,
+      visibility 0s linear 0.32s;
+  }
+
+  .categories-panel.categories--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.25s ease,
+      visibility 0s;
+  }
+
+  .categories-panel-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .categories-panel a {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+
+  .categories-panel.categories--open a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .categories-panel.categories--open a:nth-of-type(1) { transition-delay: 0.03s; }
+  .categories-panel.categories--open a:nth-of-type(2) { transition-delay: 0.05s; }
+  .categories-panel.categories--open a:nth-of-type(3) { transition-delay: 0.07s; }
+  .categories-panel.categories--open a:nth-of-type(4) { transition-delay: 0.09s; }
+  .categories-panel.categories--open a:nth-of-type(5) { transition-delay: 0.11s; }
+  .categories-panel.categories--open a:nth-of-type(6) { transition-delay: 0.13s; }
+  .categories-panel.categories--open a:nth-of-type(7) { transition-delay: 0.15s; }
+  .categories-panel.categories--open a:nth-of-type(8) { transition-delay: 0.17s; }
+  .categories-panel.categories--open a:nth-of-type(9) { transition-delay: 0.19s; }
+  .categories-panel.categories--open a:nth-of-type(10) { transition-delay: 0.21s; }
+  .categories-panel.categories--open a:nth-of-type(11) { transition-delay: 0.23s; }
+  .categories-panel.categories--open a:nth-of-type(12) { transition-delay: 0.25s; }
+  .categories-panel.categories--open a:nth-of-type(13) { transition-delay: 0.27s; }
+
+  /* Sin JS el panel no deja la navegación rota: las chips quedan
+     visibles como fila y el botón (hidden en el HTML) no aparece. */
+  html:not(.js) .categories-panel {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--sp-3);
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  html:not(.js) .categories-panel-inner {
+    display: contents;
+  }
+
+  html:not(.js) .categories-panel a {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .categories-toggle {
+    display: none;
+  }
+}
+
+/* Hero compacto en móvil para nicho y categoría (3 dic 2026): el
+   usuario común entra y ve los productos sin bajar. Menos padding,
+   título más chico, descripción recortada a 2 líneas y las píldoras
+   de confianza no esenciales escondidas (el conteo de productos se
+   mantiene visible; en escritorio todo sigue como hoy). */
+@media (max-width: 767px) {
+  .niche-hero--catalog {
+    padding: var(--sp-2) 0;
+  }
+
+  .niche-hero--catalog .breadcrumb {
+    margin-bottom: var(--sp-1);
+  }
+
+  .niche-hero--catalog .eyebrow {
+    margin-bottom: var(--sp-1);
+  }
+
+  .niche-hero--catalog h1 {
+    font-size: 1.45rem;
+    margin-bottom: var(--sp-1);
+  }
+
+  .niche-hero--catalog .page-subtitle {
+    font-size: 0.92rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .niche-hero--catalog .niche-meta-bar {
+    margin-top: var(--sp-2);
+  }
+
+  .niche-hero--catalog .meta-chip--trust {
+    display: none;
+  }
+}
+
 .niche-catalog {
   padding-top: var(--sp-4);
 }
@@ -1714,13 +1852,19 @@ h3 {
    a voluntad. El badge cuenta los filtros activos (par tinta/fondo:
    se invierte junto con el tema y sigue legible); el chevron gira
    con el estado. El botón arranca hidden y lo muestra el JS junto
-   con la barra (sin JS no hay ni botón ni barra). */
-.filters-toggle {
+   con la barra (sin JS no hay ni botón ni barra).
+   El botón «Categorías» (3 dic 2026, captura de Cassiel 15:41)
+   comparte este componente: en móvil las chips de categorías del
+   nicho viven detrás de él; el badge cuenta las categorías y en
+   escritorio el botón se esconde y las chips quedan visibles. */
+.filters-toggle,
+.categories-toggle {
   gap: 0.5rem;
   margin-bottom: var(--sp-3);
 }
 
-.filters-toggle[hidden] {
+.filters-toggle[hidden],
+.categories-toggle[hidden] {
   display: none;
 }
 
@@ -1744,12 +1888,36 @@ h3 {
   display: none;
 }
 
-.filters-toggle-chevron {
+/* Badge del botón «Categorías»: mismo par tinta/fondo que el de
+   filtros (se invierte junto con el tema y sigue legible). */
+.categories-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--tinta);
+  color: var(--fondo);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.categories-count[hidden] {
+  display: none;
+}
+
+.filters-toggle-chevron,
+.categories-toggle-chevron {
   display: inline-block;
   transition: transform 0.15s ease;
 }
 
-.filters-toggle[aria-expanded="true"] .filters-toggle-chevron {
+.filters-toggle[aria-expanded="true"] .filters-toggle-chevron,
+.categories-toggle[aria-expanded="true"] .categories-toggle-chevron {
   transform: rotate(180deg);
 }
 

@@ -1,5 +1,5 @@
 <!-- src/templates/niche.html -->
-<section class="niche-hero">
+<section class="niche-hero niche-hero--catalog">
   <div class="container">
     <p class="breadcrumb"><a href="/">Inicio</a> / {{ niche_title }}</p>
     <p class="eyebrow">RADAR DE NICHO</p>
@@ -7,9 +7,14 @@
     <p class="page-subtitle">{{ niche_description }}</p>
     <div class="niche-meta-bar">
       <span class="meta-chip meta-chip--accent">{{ niche_count }} productos seguidos</span>
-      <span class="meta-chip">MONEDA ORIGINAL · USD · MONEDA LOCAL</span>
-      <span class="meta-chip">SIN PRECIOS INVENTADOS</span>
+      <span class="meta-chip meta-chip--trust">MONEDA ORIGINAL · USD · MONEDA LOCAL</span>
+      <span class="meta-chip meta-chip--trust">SIN PRECIOS INVENTADOS</span>
     </div>
+    <button type="button" class="button categories-toggle" id="categories-toggle" aria-expanded="false" aria-controls="categorias-nicho" aria-label="Mostrar categorías" hidden>
+      <span class="categories-toggle-label">Categorías</span>
+      <span class="categories-count" id="categories-count" hidden>0</span>
+      <span class="categories-toggle-chevron" aria-hidden="true">▾</span>
+    </button>
     {{{ category_links_html }}}
   </div>
 </section>

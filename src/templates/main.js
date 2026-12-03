@@ -174,6 +174,57 @@
     });
   }
 
+  // Panel de categorías en nicho (3 dic 2026): misma máquina de
+  // estados que el menú del header (window.__gangakaCategories).
+  // "toggle" invierte; "escape", "outside" y "link" cierran;
+  // cualquier otro evento no cambia el estado. En móvil arranca
+  // colapsado para que lo primero que se vea sean los productos;
+  // en escritorio arranca abierto y el botón se esconde por CSS.
+  function categoriesNextState(isOpen, event) {
+    if (event === "toggle") return !isOpen;
+    if (event === "escape" || event === "outside" || event === "link") return false;
+    return isOpen;
+  }
+
+  function initCategories() {
+    const toggle = document.querySelector("#categories-toggle");
+    const panel = document.querySelector("#categorias-nicho");
+    if (!toggle || !panel) return;
+    const countEl = document.querySelector("#categories-count");
+    if (countEl) {
+      const n = panel.querySelectorAll("a").length;
+      countEl.textContent = String(n);
+      countEl.hidden = n === 0;
+    }
+    let isOpen = !window.matchMedia("(max-width: 767px)").matches;
+    function setOpen(open) {
+      isOpen = open;
+      panel.classList.toggle("categories--open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Ocultar categorías" : "Mostrar categorías");
+    }
+    setOpen(isOpen);
+    toggle.addEventListener("click", () => {
+      setOpen(categoriesNextState(isOpen, "toggle"));
+    });
+    panel.addEventListener("click", event => {
+      if (event.target.closest("a")) setOpen(categoriesNextState(isOpen, "link"));
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isOpen) {
+        setOpen(categoriesNextState(isOpen, "escape"));
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (isOpen && !event.target.closest("#categorias-nicho")
+          && !event.target.closest("#categories-toggle")) {
+        setOpen(categoriesNextState(isOpen, "outside"));
+      }
+    });
+    toggle.hidden = false;
+  }
+
   function initLocalPrices() {
     const ratesEl = document.getElementById("rates-data");
     if (!ratesEl) return;
@@ -947,6 +998,7 @@
     window.__gangakaRecommender = { recommendFromData, reasonFor };
     window.__gangakaFilters = { countActiveFiltersFrom, filtersStartCollapsed };
     window.__gangakaMenu = { menuNextState };
+    window.__gangakaCategories = { categoriesNextState };
   }
 
   // Seguimiento local de precios (P0-6 parcial): sin backend, sin
@@ -1115,6 +1167,7 @@
   function main() {
     initTheme();
     initMenu();
+    initCategories();
     initLocalPrices();
     initCatalog();
     initClickTracking();
