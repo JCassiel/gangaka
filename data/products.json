@@ -119,7 +119,7 @@
       "currency": "USD",
       "max": null,
       "min": null,
-      "note": "Verificado 1 dic 2026 en AliExpress: Tienda oficial MIYOO sin stock (\"no longer available / can't be shipped to your address\"), precio MX$1,211.90–1,305.90. Alternativa no oficial con solo 2 reseñas — no pasa la regla. Sigue pendiente; re-verificar stock.",
+      "note": "Verificado 3 dic 2026 en AliExpress: sigue sin stock en la tienda oficial MIYOO (mismo mensaje que 1 dic); rango mostrado MX$1,201.91–1,295.90; link de referido existe (s.click.aliexpress.com/e/_c3xrcZTj) pero no sirve sin stock ni envío a México. Sigue pendiente; re-verificar stock.",
       "source": null,
       "source_date": null,
       "status": "pending"
@@ -2577,15 +2577,15 @@
     "name": "8BitDo Ultimate 2",
     "niche": "tech",
     "price": {
-      "amount": 812.85,
-      "checkout_max": 812.85,
-      "checkout_min": 674.85,
+      "amount": 806.04,
+      "checkout_max": 806.04,
+      "checkout_min": 668.04,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "8Bitdo Official Store, 99.2% positivas, 151.9K seguidores. 4.9/5 (1,208 reseñas), +5,000 vendidos. Lista MX$10,024.01 (claramente inflada; el precio vivo es el ancla real). Control inalámbrico con joysticks TMR, gatillos conmutables y control de movimiento. Variante verificada: 2.4G con base de carga para PC/Android (NO la variante Bluetooth para Switch). Color: morado. Envío gratis (12–23 dic). Checkout verificado MX$674.85 (PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$772 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "8Bitdo Official Store, 99.2% positivas, 152.1K seguidores. 4.9/5 (1,214 reseñas), +5,000 vendidos. Lista MX$9,940.13 (claramente inflada; el precio vivo es el ancla real). Control inalámbrico con joysticks TMR, gatillos conmutables y control de movimiento. Variante verificada: 2.4G con base de carga para PC/Android (NO la variante Bluetooth para Switch). Color: morado. Envío gratis (11–22 dic). Checkout verificado MX$668.04 (PJ1B7FVZ044J −MX$118 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$772 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
       "source": "AliExpress — 8Bitdo Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-03",
       "status": "verified"
     },
     "stores": [
@@ -3397,15 +3397,15 @@
     "name": "GameSir G7 SE",
     "niche": "tech",
     "price": {
-      "amount": 858.56,
-      "checkout_max": 858.56,
-      "checkout_min": 703.49,
+      "amount": 768.52,
+      "checkout_max": 768.52,
+      "checkout_min": 615.18,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.9/5 (952 reseñas), +4,000 vendidos. Lista MX$1,032.33 (17% OFF). Variante verificada: G7 SE White (hay más colores). Control alámbrico para Xbox/PC con joysticks Hall Effect. Envío gratis. Checkout verificado MX$703.49 (cupones −MX$118, Coins −MX$17.07, Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+      "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.9/5 (959 reseñas), +4,000 vendidos. Variante verificada: G7 SE White (hay más colores). Control alámbrico para Xbox/PC con joysticks Hall Effect. Envío gratis (entrega 16–28 dic en checkout). Checkout verificado MX$615.18 (descuento MX$153.34 sobre la ficha); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
       "source": "AliExpress — GameSir Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-03",
       "status": "verified"
     },
     "stores": [

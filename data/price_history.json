@@ -2420,5 +2420,39 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 768.52,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "gamesir-g7-se",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 615.18,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "gamesir-g7-se",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 806.04,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "8bitdo-ultimate-2",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 668.04,
+    "currency": "MXN",
+    "date": "2026-12-03",
+    "product_id": "8bitdo-ultimate-2",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
