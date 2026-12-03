@@ -70,7 +70,7 @@ NICHES = {
     },
     "fitness": {
         "title": "Deporte y fitness",
-        "description": "Suplementos, equipo de entrenamiento y wearables. El nicho que mejor paga en comisiones y se compra cada mes.",
+        "description": "Descubre ofertas verificadas de suplementos, equipo de entrenamiento y wearables. Compara precios, costo por porción y reseñas antes de comprar.",
     },
 }
 CATEGORY_LABELS = {
