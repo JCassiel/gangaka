@@ -1470,6 +1470,67 @@ def test_filtros_colapsables_nodo(tmp_path):
     assert "Filtros OK" in run.stdout
 
 
+def test_voto_comunitario_widget(tmp_path):
+    """G-VOTO: cada ficha y cada tarjeta llevan los dos botones de voto
+    (hidden sin JS) con contador en 0, y los listados ofrecen la
+    ordenación "Más votadas". El medidor de Valor editorial no se toca."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert '<option value="votes">Más votadas</option>' in home
+    assert home.count("data-vote-box") >= 24
+    assert 'data-votes="0"' in home
+    assert re.search(r'data-vote-box[^>]*hidden', home)
+    for rel in ("tech/index.html", "fitness/index.html",
+                "categoria/audio/index.html"):
+        text = (out / rel).read_text(encoding="utf-8")
+        assert '<option value="votes">Más votadas</option>' in text
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    assert len(fichas) == 170
+    for ficha in fichas:
+        text = ficha.read_text(encoding="utf-8")
+        assert re.search(r'data-vote-box[^>]*hidden', text), ficha
+        assert 'data-vote="up"' in text and 'data-vote="down"' in text
+        assert "Vale la pena" in text and "No tanto" in text
+        assert 'data-vote-count="up">0<' in text
+        assert 'data-vote-count="down">0<' in text
+        # El medidor de Valor sigue en su sitio, sin tocar.
+        assert "VALOR POR TU DINERO" in text
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "initVotes" in js and "__gangakaVotes" in js
+    assert '"/api/votes"' in js and 'sort === "votes"' in js
+    assert "gangaka:voto:" in js
+    worker = (REPO / "src" / "worker" / "_worker.js").read_text(
+        encoding="utf-8")
+    assert '"/api/votes"' in worker
+    assert "votos:total:" in worker and "voteRateLimited" in worker
+    assert "sha256Hex" in worker
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".vote-box" in css and ".vote-btn--up.is-active" in css
+    assert ".vote-btn--down.is-active" in css
+
+
+def test_voto_comunitario_nodo(tmp_path):
+    """La lógica pura del voto (main.js real del build): cambio de voto,
+    retirada y delta de conteos (con suelo en 0)."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "votes.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Votos OK" in run.stdout
+
+
 def test_brand_key():
     """G07 (auditoría ChatGPT 3 dic 2026): marca canónica por token
     conocido en cualquier posición del nombre — nunca la primera
