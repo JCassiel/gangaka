@@ -128,3 +128,22 @@ python3 -m pytest tests/test_maintenance_queue.py -v
 3. **Formato de nota en el test de reseñas.** Gemini usaba `"4.9 (1500 reseñas)"`, pero `parse_rating` exige el formato `"4.9/5 (1500 reseñas)"`: sin el `/5` devuelve (None, None) y el test pasaba por el desempate de nombre, no por las reseñas. Corregido el formato.
 4. **Tests sintéticos con `currency` y nota en `price`.** `value_score` exige `price["currency"]` y lee la nota de `price["note"]`; el helper `_producto` del test ahora los incluye como los productos reales.
 5. **Las dos pruebas viejas de `tests/test_build.py`** afirmaban los tiers viejos (`radar-del-dia`, `con-clics`, `estable`): reescritas al nuevo modelo (top/resto) con `tamano_top=2` en la de priorización, y en la de datos reales el destacado (QCY MeloBuds Pro, verificado el 2 dic) queda FUERA de la cola por estar dentro de su cadencia de 2 días — eso es correcto, no un fallo.
+
+## Lote 4 dic 2026 — tier A (5 top, verificación en vivo ML desde Mac C, 15:23)
+
+- **Huawei Band 10** — SIN CAMBIO: $641 MXN (Kritech Tienda oficial, FULL; Antes $1,079, 40% OFF; 4.9/5, 18,093 opiniones). Nota: se quitó la cláusula de cupón no confirmada; MSI se cita como aparece ("18 meses de $46.48 con tarjeta Mercado Pago", sin "sin intereses" explícito).
+- **Xiaomi TV Box S (3rd Gen)** — SUBE $1,689 → **$1,859** (Xiaomi Tienda oficial; Antes $1,999, 7% OFF; 10 MSI de $185.90; 4.9/5, 11,810 opiniones). El precio destacado de $1,789 era de ARIFY, sin sello de Tienda oficial: NO se sigue. Link /p/MLM56348232.
+- **Amazon Fire TV Stick 4K Select** — SUBE $517 → **$579** (Todostore, Tienda oficial; FULL; 4 MSI de $144.75; 4.6/5, 7,313 opiniones). Link /p/MLM62234964.
+- **Sony WH-1000XM5** — SIN CAMBIO: $4,699 MXN (Sony Tienda oficial; 4.8/5, 5,813 opiniones — el conteo bajó en vivo; 15 MSI de $313.27).
+- **Huawei FreeClip** — SIN CAMBIO: $1,925 MXN (CompuDeal Tienda oficial; Antes $2,999, 35% OFF; 4.9/5, 5,278 opiniones; 4 MSI de $481.25).
+- Datos: products.json + price_history.json (305 → 310 observaciones; dataset publicable 307: 223 listing + 84 checkout). Tests: 10 fallos corregidos a las verdades calculadas (semillas 517→579 y 1689→1859, len history 305→310, dataset 302→307, CSV 303→308 líneas) → **276/276 en verde**. Commits e8b1f98 (datos) + 841f46f (tests). Build 409 págs, deploy e9dfe408, verificado en vivo (títulos de ambos dominios + 5 fichas con precios correctos).
+
+## Lote 4 dic 2026 — power banks guía 5 dic (verificación en vivo AE Env 1, 17:08–17:10)
+
+Cupones de Cyber Monday vencidos 3 dic 19:59: los 3 checkouts SUBIERON y ya no hay cupón promocional activo en ninguno (solo descuento vendedor + Coins, que varían por cuenta).
+
+- **UGREEN Nexode 130W 20000mAh** — ficha $1,355.15 → **$1,390.71**; checkout $1,094.97 → **$1,282.56** (vendedor −$80.41 + Coins −$27.74). 4.9/5 (265 reseñas), 1,000+ vendidos, solo quedan 3, llega 17–24 dic.
+- **Vention Power Bank 100W 20000mAh** — ficha $1,126.14 → **$1,217.23**; checkout $893.64 → **$1,192.91** (sin descuento vendedor ni cupón; Coins −$24.32). 4.5/5 (26 reseñas), 213 vendidos, solo quedan 3, entrega estimada 3 feb (la más lenta).
+- **UGREEN Nexode 165W 25000mAh** — ficha $1,497.64 → **$1,629.10**; checkout $1,237.46 → **$1,516.12** (vendedor −$80.41 + Coins −$32.57). 4.8/5 (676 reseñas), 2,000+ vendidos, solo quedan 3, llega 17–24 dic.
+- Las cifras de lista MX$ de las notas eran del 2 dic y no se re-verificaron hoy: se retiraron de las notas (no publicar datos sin verificar). El 165W sale del conteo de mínimos con cupón vencido (MXBF4): 37 → 36 productos.
+- Datos: products.json + price_history.json (310 → 316 observaciones; dataset publicable 313: 226 listing + 87 checkout). Guía actualizada en borrador (cifras nuevas, brechas checkout 130W−Vention MX$89.65 y 165W−130W MX$233.56, nota de stock bajo y entrega lenta del Vention). Tests: 10 fallos corregidos a las verdades calculadas → **276/276 en verde**. Build 409 págs, deploy 38f15b0c, verificado en vivo (títulos de ambos dominios + 3 fichas con precios correctos). La guía se publica el 5 dic.
