@@ -1,7 +1,7 @@
 ---
 slug: guia-elegir-power-bank
-date: 2026-12-02
-updated: 2026-12-02
+date: 2026-12-05
+updated: 2026-12-05
 type: listicle
 title: "Cómo elegir un power bank: capacidad, potencia y lo que de verdad importa"
 description: "20000 mAh, 100W, 130W, 165W: qué significan esos números y cuál power bank conviene según lo que cargas, con precios reales verificados."
@@ -18,7 +18,7 @@ Los tres modelos de esta guía rondan los 20000 mAh: el [UGREEN Nexode 130W 2000
 
 ## 2. La potencia: qué puedes cargar y a qué velocidad
 
-Aquí está la diferencia que más se nota en el uso diario. Un cargador de 20W carga un teléfono; uno de 100W o más carga también una laptop. El Vention de 100W está en MX$1,126.14 en ficha y MX$893.64 en checkout verificado, y ya alcanza para una laptop ligera. El Nexode de 130W está en MX$1,355.15 en ficha y MX$1,114.97 en checkout verificado: más potencia para laptops exigentes y carga más rápida. Y el Nexode de 165W está en MX$1,497.64 en ficha y MX$1,237.46 en checkout verificado, con 25000 mAh: el más capaz de los tres, para quien carga laptop y teléfono a la vez.
+Aquí está la diferencia que más se nota en el uso diario. Un cargador de 20W carga un teléfono; uno de 100W o más carga también una laptop. El Vention de 100W está en MX$1,217.23 en ficha y MX$1,192.91 en checkout verificado, y ya alcanza para una laptop ligera. El Nexode de 130W está en MX$1,390.71 en ficha y MX$1,282.56 en checkout verificado: más potencia para laptops exigentes y carga más rápida. Y el Nexode de 165W está en MX$1,629.10 en ficha y MX$1,516.12 en checkout verificado, con 25000 mAh: el más capaz de los tres, para quien carga laptop y teléfono a la vez.
 
 La regla práctica: si solo cargas el teléfono, no pagues por 130W. Si cargas laptop, busca 100W como mínimo.
 
@@ -28,28 +28,28 @@ La regla práctica: si solo cargas el teléfono, no pagues por 130W. Si cargas l
 | --- | --- | --- | --- |
 | Capacidad | 20000 mAh | 20000 mAh | 25000 mAh |
 | Potencia | 100W | 130W | 165W |
-| Precio en ficha | MX$1,126.14 | MX$1,355.15 | MX$1,497.64 |
-| Checkout verificado | MX$893.64 | MX$1,114.97 | MX$1,237.46 |
+| Precio en ficha | MX$1,217.23 | MX$1,390.71 | MX$1,629.10 |
+| Checkout verificado | MX$1,192.91 | MX$1,282.56 | MX$1,516.12 |
 | Pantalla | TFT con estado de carga | Sin pantalla en ficha | Sin pantalla en ficha |
 | Cable | USB-C desmontable | — | — |
-| Valoración | 4.5/5 (26 reseñas) | 4.9/5 (266 reseñas) | 4.8/5 (687 reseñas) |
-| Vendidos | 209 | Más de 1,000 | Más de 2,000 |
+| Valoración | 4.5/5 (26 reseñas) | 4.9/5 (265 reseñas) | 4.8/5 (676 reseñas) |
+| Vendidos | 213 | Más de 1,000 | Más de 2,000 |
 | Tienda | Insignia de Vention | Oficial de UGREEN | Oficial de UGREEN |
+| Stock | Solo quedan 3 | Solo quedan 3 | Solo quedan 3 |
+| Entrega estimada | 3 feb | 17–24 dic | 17–24 dic |
 
-El salto del Vention al Nexode 130W son MX$221.33 en checkout; del 130W al 165W, MX$122.49 por 5000 mAh y 35W más. La tabla no decide por ti, pero deja el precio de cada salto a la vista.
+El salto del Vention al Nexode 130W son MX$89.65 en checkout; del 130W al 165W, MX$233.56 por 5000 mAh y 35W más. La tabla no decide por ti, pero deja el precio de cada salto a la vista.
 
 ## 3. Los detalles que se agradecen después
 
-El Vention trae cable USB-C desmontable y pantalla TFT que muestra el estado de la carga: útil cuando quieres saber cuánta batería queda sin adivinar con cuatro LEDs. Los UGREEN no presumen pantalla en la ficha verificada, pero traen la reputación de la marca: el Nexode 130W tiene 4.9/5 (266 reseñas) y más de 1,000 vendidos, y el Nexode 165W tiene 4.8/5 (687 reseñas) y más de 2,000 vendidos, ambos en la tienda oficial de UGREEN.
+El Vention trae cable USB-C desmontable y pantalla TFT que muestra el estado de la carga: útil cuando quieres saber cuánta batería queda sin adivinar con cuatro LEDs. Los UGREEN no presumen pantalla en la ficha verificada, pero traen la reputación de la marca: el Nexode 130W tiene 4.9/5 (265 reseñas) y más de 1,000 vendidos, y el Nexode 165W tiene 4.8/5 (676 reseñas) y más de 2,000 vendidos, ambos en la tienda oficial de UGREEN.
 
-## 4. Las reseñas: el Vention es más barato, con menos evidencia
+## 4. Las reseñas y la entrega: el Vention es más barato por poco, y llega tarde
 
-El Vention es el más barato en checkout (MX$893.64 contra MX$1,114.97 del Nexode 130W), pero tiene 4.5/5 con solo 26 reseñas y 209 vendidos: una base delgada. Puede ser una ganga o puede ser un producto que todavía no ha demostrado nada. El Nexode 130W cuesta MX$221.33 más en checkout y trae 266 reseñas con 4.9/5. Esa diferencia es, en la práctica, lo que pagas por la evidencia.
+El Vention es el más barato en checkout (MX$1,192.91 contra MX$1,282.56 del Nexode 130W), pero la diferencia ya es de solo MX$89.65, y trae tres contras: 4.5/5 con solo 26 reseñas y 213 vendidos (una base delgada), y una entrega estimada al 3 de febrero, frente al 17–24 de diciembre de los UGREEN. Puede ser una ganga o puede ser un producto que todavía no ha demostrado nada. El Nexode 130W cuesta MX$89.65 más en checkout y trae 265 reseñas con 4.9/5 y entrega antes de Navidad. Esa diferencia es, en la práctica, lo que pagas por la evidencia y por no esperar dos meses.
 
 ## La recomendación corta
 
-Solo teléfono y presupuesto ajustado: el Vention 100W, sabiendo que sus reseñas son pocas. Laptop y teléfono: el Nexode 130W, el equilibrio de esta lista. Laptop exigente o viajes largos: el Nexode 165W de 25000 mAh. Los tres tienen envío gratis y se venden en sus tiendas oficiales. Y recuerda: en AliExpress el precio final varía por cuenta y cupones; la ficha es el techo y el checkout verificado es lo que se pagó en la verificación.
+Solo teléfono y presupuesto ajustado, y puedes esperar hasta febrero: el Vention 100W, sabiendo que sus reseñas son pocas. Para casi todos: el Nexode 130W, el equilibrio de esta lista — solo MX$89.65 más que el Vention en checkout, con mucha más evidencia y entrega en diciembre. Laptop exigente o viajes largos: el Nexode 165W de 25000 mAh. Los tres tienen envío gratis y se venden en sus tiendas oficiales, y los tres tienen stock bajo (solo quedan 3 unidades de cada uno al verificar). Y recuerda: en AliExpress el precio final varía por cuenta y cupones; la ficha es el techo y el checkout verificado es lo que se pagó en la verificación.
 
-Precios verificados en vivo el 2 de diciembre de 2026. Son precios de Cyber Monday, que termina el 3 de diciembre a las 19:59 CT.
-
-<!-- REVISAR: precios verificados 2 dic 2026 (Cyber Monday termina 3 dic 19:59 CT); re-verificar precios y stock antes de publicar -->
+Precios verificados en vivo el 4 de diciembre de 2026. Los cupones de Cyber Monday ya vencieron, así que estos precios son más altos que los de la semana pasada.

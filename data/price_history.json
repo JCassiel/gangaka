@@ -2562,5 +2562,56 @@
     "product_id": "huawei-freeclip",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1390.71,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1282.56,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1217.23,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "vention-power-bank-100w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1192.91,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "vention-power-bank-100w",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1629.1,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "ugreen-nexode-165w-25000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1516.12,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "ugreen-nexode-165w-25000mah",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
