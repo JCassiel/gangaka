@@ -70,8 +70,9 @@ def test_dq04_cupon_sin_minimo_fuera_de_calculadora():
     assert all(c.get("min_purchase") is not None for c in calc)
     # G-SELL: los mínimos de MXBF18/MXBF7 se confirmaron en checkout el
     # 3 dic 2026 (lote 10) y PJ1B7FVZ044J nació con mínimo confirmado.
+    # Los 5 códigos AE vencieron ese mismo día a las 19:59 CT: desde
+    # el 4 dic solo quedan las 3 promos de Mercado Libre.
     assert {c["id"] for c in calc} == {
-        "mxbf18", "mxbf7", "mxbf2", "mxbf15", "pj1b7fvz044j",
         "ml-150-1200", "ml-10-electronicos",
         "ml-5-electronicos"}
     for c in calc:

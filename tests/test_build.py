@@ -1350,6 +1350,84 @@ def test_jsonld_aggregate_rating(tmp_path):
     assert '"aggregateRating"' not in gt5
 
 
+def test_jsonld_merchant_listing(tmp_path):
+    """GSC 3 dic 2026 (Fichas de comerciantes): el JSON-LD de Producto
+    lleva brand (marca normalizada G07), hasMerchantReturnPolicy y
+    shippingDetails — solo con datos documentados, nunca inventados."""
+    site = load("site.json")
+    rates = load("rates.json")
+    stores = {s["id"]: s for s in load("stores.json")}
+    by_id = {p["id"]: p for p in load("products.json")}
+
+    def _ld(product):
+        raw = B.product_jsonld(product, site, rates, stores)
+        assert raw.startswith('<script type="application/ld+json">')
+        return json.loads(
+            raw[len('<script type="application/ld+json">'):-len("</script>")]
+        )
+
+    # brand: marca real normalizada; sin marca documentada no se pone
+    # nada y jamás se inventa un GTIN.
+    assert _ld(by_id["skullcandy-smokin-buds-xt"])["brand"] == {
+        "@type": "Brand", "name": "Skullcandy"}
+    assert _ld(by_id["oneodio-monitor-60"])["brand"]["name"] == "OneOdio"
+    assert _ld(by_id["fifine-headset-71"])["brand"]["name"] == "FIFINE"
+    assert "brand" not in _ld(by_id["kettlebell-12kg-hierro"])
+    for pid in ("skullcandy-smokin-buds-xt", "oneodio-monitor-60",
+                "kettlebell-12kg-hierro"):
+        assert "gtin" not in json.dumps(_ld(by_id[pid])).lower()
+
+    # hasMerchantReturnPolicy: ML 30 días gratis (Compra Protegida);
+    # AE solo donde la nota lo documenta (90 o 15 días); resto, nada.
+    ml_policy = {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "MX",
+        "returnPolicyCategory": (
+            "https://schema.org/MerchantReturnFiniteReturnWindow"),
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+    }
+    assert (_ld(by_id["skullcandy-smokin-buds-xt"])["offers"]
+            ["hasMerchantReturnPolicy"] == ml_policy)
+    assert (_ld(by_id["baseus-bowie-mh1"])["offers"]
+            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 90)
+    assert (_ld(by_id["cubot-gt-5"])["offers"]
+            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 15)
+    assert "hasMerchantReturnPolicy" not in (
+        _ld(by_id["1more-open-ear-s21"])["offers"])
+    assert "hasMerchantReturnPolicy" not in (
+        _ld(by_id["ayn-thor-max"])["offers"])
+
+    # shippingDetails: envío gratis documentado = 0; Thor cobra 257.64;
+    # sin dato en la nota no se afirma envío.
+    assert (_ld(by_id["1more-open-ear-s21"])["offers"]["shippingDetails"]
+            == {"@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": 0,
+                                 "currency": "MXN"},
+                "shippingDestination": {"@type": "DefinedRegion",
+                                        "addressCountry": "MX"}})
+    assert (_ld(by_id["ayn-thor-max"])["offers"]["shippingDetails"]
+            ["shippingRate"]["value"] == 257.64)
+    assert "shippingDetails" not in (
+        _ld(by_id["kettlebell-12kg-hierro"])["offers"])
+
+    # En el build: 169 de 170 fichas llevan brand y shippingDetails
+    # (la única sin ambos es la kettlebell, sin marca ni envío en su nota);
+    # 97 llevan hasMerchantReturnPolicy (94 ML + 3 AE con nota).
+    out = tmp_path / "site"
+    B.build_site(out)
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    assert len(fichas) == 170
+    textos = [f.read_text(encoding="utf-8") for f in fichas]
+    assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 169
+    assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
+              in t for t in textos) == 97
+    assert sum('"shippingDetails": {"@type": "OfferShippingDetails"'
+              in t for t in textos) == 169
+    assert not any('"gtin"' in t.lower() for t in textos)
+
+
 def test_related_products_html():
     """P1-14 + P0-12 + G11: relacionados = misma categoría con precio
     ±25% y marca distinta primero; luego misma categoría. Mejor 3
@@ -1548,6 +1626,8 @@ def test_brand_key():
     assert B.brand_key("Creatina HS Hero Sport Creapure 330 g") == "hs-hero-sport"
     assert B.brand_key("Xiaomi POCO X8 Pro") == "poco"
     assert B.brand_key("TP-Link Tapo C200") == "tapo"
+    assert B.brand_key("OneOdio Monitor 60") == "oneodio"
+    assert B.brand_key("FIFINE Headset 7.1") == "fifine"
     assert B.brand_key("Kettlebell 12 kg de Hierro Fundido") == ""
     # Etiquetas para mostrar: "JBL", no "Jbl"; "TP-Link", no "Tp-link".
     assert B.brand_label("jbl") == "JBL"
@@ -2371,17 +2451,18 @@ def test_cupones_datos_y_vigencia():
     assert activos_4dic == {"ml-150-1200", "ml-10-electronicos",
                             "ml-5-electronicos", "meli-dolar"}
     # G01 (auditoría ChatGPT 3 dic 2026): en la calculadora solo entran
-    # los de descuento fijo o porcentual CON mínimo confirmado. Antes
-    # MXBF18 ($1,700 OFF) y MXBF7 ($1,000 OFF) no tenían mínimo
-    # publicado; sus mínimos se confirmaron en checkout el 3 dic 2026
-    # (lote 10, G-SELL): $10,000 y $6,200, así que ya entran.
+    # los de descuento fijo o porcentual CON mínimo confirmado. Los
+    # mínimos de MXBF18 ($1,700 OFF) y MXBF7 ($1,000 OFF) se confirmaron
+    # en checkout el 3 dic 2026 (lote 10, G-SELL): $10,000 y $6,200.
+    # Los 5 códigos AE vencieron el 3 dic 2026 a las 19:59 CT, así que
+    # desde el 4 dic ya no están en la calculadora: solo quedan las 3
+    # promos de Mercado Libre sin fecha de vencimiento publicada.
     calc = {c["id"] for c in B.calculator_coupons(coupons)}
-    assert calc == {"mxbf18", "mxbf7", "mxbf2", "mxbf15",
-                    "pj1b7fvz044j", "ml-150-1200",
-                    "ml-10-electronicos", "ml-5-electronicos"}
+    assert calc == {"ml-150-1200", "ml-10-electronicos",
+                    "ml-5-electronicos"}
     assert "meli-dolar" not in calc  # cashback, no descuento en caja
-    assert "mxbf18" in calc  # G-SELL: mínimo $10,000 confirmado
-    assert "mxbf7" in calc  # G-SELL: mínimo $6,200 confirmado
+    assert "mxbf18" not in calc  # venció el 3 dic 2026
+    assert "mxbf7" not in calc  # venció el 3 dic 2026
     # Un cupón sintético con descuento pero sin mínimo tampoco entra.
     assert B.calculator_coupons([{
         "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
@@ -2398,15 +2479,32 @@ def test_cupones_datos_y_vigencia():
 
 def test_cupones_boton_copiar(tmp_path):
     """P0-9 (auditorías 2 dic 2026): cada código de /cupones/ lleva su
-    botón Copiar visible, con el JS que lo copia al portapapeles."""
+    botón Copiar visible, con el JS que lo copia al portapapeles.
+
+    Desde el 4 dic 2026 no hay códigos activos (los 5 de AliExpress
+    vencieron el 3 dic): la página no muestra botones y el mecanismo
+    se prueba con un cupón sintético.
+    """
     out = tmp_path / "site"
     B.build_site(out)
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
-    assert 'data-copy-code="MXBF18"' in page
-    assert 'data-copy-code="MXBF2"' in page
-    assert 'data-copy-code="PJ1B7FVZ044J"' in page
-    assert page.count('class="coupon-copy-btn"') == 5  # los 5 códigos AE
-    assert "Copiar</button>" in page
+    assert "data-copy-code" not in page  # sin códigos activos
+    assert "Sin código · se aplica en checkout" in page
+    stores = {"aliexpress": {"name": "AliExpress"}}
+    products = {"nintendo-switch-2": {"name": "Nintendo Switch 2"}}
+    sintetico = [{
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "CODIGO1", "discount_amount": 100,
+        "discount_percent": None, "discount_cap": None,
+        "min_purchase": 600, "valid_until": None,
+        "verified_in": "listing",
+        "source_products": ["nintendo-switch-2"],
+        "source_date": "2026-12-03", "note": "Visto en la ficha.",
+    }]
+    html_sintetico = B.coupons_list_html(sintetico, stores, products)
+    assert 'data-copy-code="CODIGO1"' in html_sintetico
+    assert html_sintetico.count('class="coupon-copy-btn"') == 1
+    assert "Copiar</button>" in html_sintetico
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "initCouponCopy" in js
     assert "data-copy-code" in js
@@ -2421,17 +2519,18 @@ def test_pagina_cupones(tmp_path):
     assert summary["pages"] == 372
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
     assert "Cupones y promos bancarias" in page
-    assert "MXBF18" in page
-    assert "MX$1,700" in page
-    assert "MXBF2" in page
+    assert "MXBF18" not in page  # venció el 3 dic 2026
+    assert "$150 OFF en compras de $1,200+" in page
+    assert "10% OFF en Electrónicos" in page
     assert "Calculadora de precio efectivo" in page
     assert "data-calculator" in page
     assert 'id="calculator-coupons"' in page
-    # G-SELL: MXBF18 entra en la calculadora desde que su mínimo se
-    # confirmó en checkout el 3 dic 2026 (lote 10); MXBF2 también.
-    assert '"id": "mxbf2"' in page
-    assert '"id": "mxbf18"' in page
-    assert '"id": "pj1b7fvz044j"' in page
+    # Los 5 códigos AE vencieron el 3 dic 2026: en la calculadora solo
+    # quedan las 3 promos de Mercado Libre.
+    assert '"id": "ml-150-1200"' in page
+    assert '"id": "ml-10-electronicos"' in page
+    assert '"id": "ml-5-electronicos"' in page
+    assert '"id": "mxbf18"' not in page
     # G-SELL: el aviso "no entra en la calculadora" ya no aparece en
     # /cupones/: todos los cupones con descuento tienen mínimo
     # confirmado desde el lote 10. El aviso en sí se prueba a nivel
@@ -2498,30 +2597,50 @@ def test_sello_cupon_verificado_en_checkout(tmp_path):
     verificado en checkout y en las tarjetas de /cupones/ de esos
     cupones; no aparece donde no hay verificación en checkout.
 
-    Anclado al 3 dic 2026 como el resto de la suite: los 5 cupones
-    verificados vencen ese día y al día siguiente desaparecen (y con
-    ellos el sello), como ya pasa con el resto de /cupones/.
+    Los 5 cupones verificados vencieron el 3 dic 2026 a las 19:59 CT,
+    así que desde el 4 dic el sello no aparece en ninguna ficha ni en
+    /cupones/ (comportamiento diseñado). El mecanismo se prueba con
+    un cupón sintético vigente.
     """
     assert B.format_date_es("2026-12-03") == "3 dic 2026"
     out = tmp_path / "site"
     B.build_site(out)
     ficha = (out / "producto" / "ayn-thor-max" / "index.html").read_text(
         encoding="utf-8")
-    assert 'class="coupon-seal"' in ficha
-    assert "MXBF18" in ficha
-    assert "verificado el 3 dic 2026" in ficha
-    # Magcubic: su checkout se verificó con PJ1B7FVZ044J.
+    assert 'class="coupon-seal"' not in ficha  # MXBF18 venció
+    # El código MXBF18 sigue en la nota de verificación (texto histórico
+    # del 3 dic 2026): lo que desaparece es el sello, no la narrativa.
+    # Magcubic: su checkout se verificó con PJ1B7FVZ044J, también vencido.
     ficha_m = (out / "producto" / "magcubic-hy300-pro" / "index.html").read_text(
         encoding="utf-8")
-    assert "PJ1B7FVZ044J" in ficha_m
+    assert 'class="coupon-seal"' not in ficha_m
+    # Igual que arriba: el código sigue en la nota histórica.
     # Sin cupón verificado en checkout: sin sello (el Q45 no es origen
     # de ningún cupón).
     ficha_q45 = (out / "producto" / "anker-soundcore-space-q45"
                  / "index.html").read_text(encoding="utf-8")
     assert 'class="coupon-seal"' not in ficha_q45
     page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
-    # 5 sellos: MXBF18, MXBF7, MXBF2, MXBF15 y PJ1B7FVZ044J.
-    assert page.count('class="coupon-seal coupon-seal--card"') == 5
+    # 0 sellos: los 5 cupones verificados vencieron el 3 dic 2026.
+    assert page.count('class="coupon-seal coupon-seal--card"') == 0
+    # El mecanismo sigue vivo: con un cupón sintético vigente y
+    # verificado en checkout, el sello aparece en la ficha.
+    producto = {"id": "ayn-thor-max", "name": "AYN Thor Max"}
+    sintetico = [{
+        "id": "x", "store": "aliexpress", "kind": "code", "title": "X",
+        "code": "CODIGO1", "discount_amount": 1700,
+        "discount_percent": None, "discount_cap": None,
+        "min_purchase": 10000, "valid_until": None,
+        "verified_in": "checkout",
+        "source_products": ["ayn-thor-max"],
+        "source_date": "2026-12-03",
+        "note": "Verificado en checkout el 3 dic 2026.",
+    }]
+    sello = B.product_coupon_seal_html(producto, sintetico)
+    assert 'class="coupon-seal"' in sello
+    assert "CODIGO1" in sello
+    assert "verificado el 3 dic 2026" in sello
+    assert B.product_coupon_seal_html(producto, []) == ""
 
 
 def test_pagina_eventos(tmp_path):
@@ -3462,83 +3581,3 @@ def test_g12_hero_paises_y_nav(tmp_path):
             assert "MONEDA LOCAL · " not in page
         # La página de país marca "Países" como activa en el menú.
         assert 'class="nav-active" aria-current="page" href="/paises/"' in page
-def test_jsonld_merchant_listing(tmp_path):
-    """GSC 3 dic 2026 (Fichas de comerciantes): el JSON-LD de Producto
-    lleva brand (marca normalizada G07), hasMerchantReturnPolicy y
-    shippingDetails — solo con datos documentados, nunca inventados."""
-    site = load("site.json")
-    rates = load("rates.json")
-    stores = {s["id"]: s for s in load("stores.json")}
-    by_id = {p["id"]: p for p in load("products.json")}
-
-    def _ld(product):
-        raw = B.product_jsonld(product, site, rates, stores)
-        assert raw.startswith('<script type="application/ld+json">')
-        return json.loads(
-            raw[len('<script type="application/ld+json">'):-len("</script>")]
-        )
-
-    # brand: marca real normalizada; sin marca documentada no se pone
-    # nada y jamás se inventa un GTIN.
-    assert _ld(by_id["skullcandy-smokin-buds-xt"])["brand"] == {
-        "@type": "Brand", "name": "Skullcandy"}
-    assert _ld(by_id["oneodio-monitor-60"])["brand"]["name"] == "OneOdio"
-    assert _ld(by_id["fifine-headset-71"])["brand"]["name"] == "FIFINE"
-    assert "brand" not in _ld(by_id["kettlebell-12kg-hierro"])
-    for pid in ("skullcandy-smokin-buds-xt", "oneodio-monitor-60",
-                "kettlebell-12kg-hierro"):
-        assert "gtin" not in json.dumps(_ld(by_id[pid])).lower()
-
-    # hasMerchantReturnPolicy: ML 30 días gratis (Compra Protegida);
-    # AE solo donde la nota lo documenta (90 o 15 días); resto, nada.
-    ml_policy = {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "MX",
-        "returnPolicyCategory": (
-            "https://schema.org/MerchantReturnFiniteReturnWindow"),
-        "merchantReturnDays": 30,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn",
-    }
-    assert (_ld(by_id["skullcandy-smokin-buds-xt"])["offers"]
-            ["hasMerchantReturnPolicy"] == ml_policy)
-    assert (_ld(by_id["baseus-bowie-mh1"])["offers"]
-            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 90)
-    assert (_ld(by_id["cubot-gt-5"])["offers"]
-            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 15)
-    assert "hasMerchantReturnPolicy" not in (
-        _ld(by_id["1more-open-ear-s21"])["offers"])
-    assert "hasMerchantReturnPolicy" not in (
-        _ld(by_id["ayn-thor-max"])["offers"])
-
-    # shippingDetails: envío gratis documentado = 0; Thor cobra 257.64;
-    # sin dato en la nota no se afirma envío.
-    assert (_ld(by_id["1more-open-ear-s21"])["offers"]["shippingDetails"]
-            == {"@type": "OfferShippingDetails",
-                "shippingRate": {"@type": "MonetaryAmount", "value": 0,
-                                 "currency": "MXN"},
-                "shippingDestination": {"@type": "DefinedRegion",
-                                        "addressCountry": "MX"}})
-    assert (_ld(by_id["ayn-thor-max"])["offers"]["shippingDetails"]
-            ["shippingRate"]["value"] == 257.64)
-    assert "shippingDetails" not in (
-        _ld(by_id["kettlebell-12kg-hierro"])["offers"])
-
-    # En el build: 169 de 170 fichas llevan brand y shippingDetails
-    # (la única sin ambos es la kettlebell, sin marca ni envío en su nota);
-    # 97 llevan hasMerchantReturnPolicy (94 ML + 3 AE con nota).
-    out = tmp_path / "site"
-    B.build_site(out)
-    fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 170
-    textos = [f.read_text(encoding="utf-8") for f in fichas]
-    assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 169
-    assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
-              in t for t in textos) == 97
-    assert sum('"shippingDetails": {"@type": "OfferShippingDetails"'
-              in t for t in textos) == 169
-    assert not any('"gtin"' in t.lower() for t in textos)
-
-
-    assert B.brand_key("OneOdio Monitor 60") == "oneodio"
-    assert B.brand_key("FIFINE Headset 7.1") == "fifine"
