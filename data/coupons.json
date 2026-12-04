@@ -1,85 +1,5 @@
 [
   {
-    "code": "MXBF18",
-    "currency": "MXN",
-    "discount_amount": 1700,
-    "discount_cap": null,
-    "discount_percent": null,
-    "id": "mxbf18",
-    "kind": "code",
-    "min_purchase": 10000,
-    "note": "Aplicado en checkout el 1 dic 2026 y re-verificado el 3 dic 2026 (lote 10): -$1,700 en compras de $10,000+; el mínimo del rango del producto es el total con este código + Perks.",
-    "source_date": "2026-12-03",
-    "source_products": [
-      "ayn-thor-max"
-    ],
-    "store": "aliexpress",
-    "title": "MX$1,700 de descuento (Cyber Monday)",
-    "valid_note": "Cyber Monday: termina 3 dic 19:59 CT.",
-    "valid_until": "2026-12-03",
-    "verified_in": "checkout"
-  },
-  {
-    "code": "MXBF7",
-    "currency": "MXN",
-    "discount_amount": 1000,
-    "discount_cap": null,
-    "discount_percent": null,
-    "id": "mxbf7",
-    "kind": "code",
-    "min_purchase": 6200,
-    "note": "Aplicado en checkout el 1 dic 2026 y re-verificado el 3 dic 2026 (lote 10): -$1,000 en compras de $6,200+; el mínimo del rango del producto es el total con este código + Perks.",
-    "source_date": "2026-12-03",
-    "source_products": [
-      "ayn-thor-base"
-    ],
-    "store": "aliexpress",
-    "title": "MX$1,000 de descuento (Cyber Monday)",
-    "valid_note": "Cyber Monday: termina 3 dic 19:59 CT.",
-    "valid_until": "2026-12-03",
-    "verified_in": "checkout"
-  },
-  {
-    "code": "MXBF2",
-    "currency": "MXN",
-    "discount_amount": 100,
-    "discount_cap": null,
-    "discount_percent": null,
-    "id": "mxbf2",
-    "kind": "code",
-    "min_purchase": 600,
-    "note": "Verificado en checkout el 3 dic 2026 (lote 10): -$100 en pedidos mayores a $600.",
-    "source_date": "2026-12-03",
-    "source_products": [
-      "ugreen-caja-ssd-m2-20gbps"
-    ],
-    "store": "aliexpress",
-    "title": "MX$100 off en compras de MX$600+",
-    "valid_note": "Vigente hasta 3 dic 19:59 CT.",
-    "valid_until": "2026-12-03",
-    "verified_in": "checkout"
-  },
-  {
-    "code": "MXBF15",
-    "currency": "MXN",
-    "discount_amount": 80,
-    "discount_cap": null,
-    "discount_percent": null,
-    "id": "mxbf15",
-    "kind": "code",
-    "min_purchase": 400,
-    "note": "Verificado en checkout el 3 dic 2026 (lote 10): -$80 en pedidos mayores a $400.",
-    "source_date": "2026-12-03",
-    "source_products": [
-      "8bitdo-ultimate-2c"
-    ],
-    "store": "aliexpress",
-    "title": "MX$80 off en pedidos de MX$400+",
-    "valid_note": "Vigente hasta 3 dic 19:59 CT.",
-    "valid_until": "2026-12-03",
-    "verified_in": "checkout"
-  },
-  {
     "code": null,
     "currency": "MXN",
     "discount_amount": 150,
@@ -160,26 +80,5 @@
     "valid_note": "Beneficio de la tarjeta Mercado Pago; el monto varía por producto.",
     "valid_until": null,
     "verified_in": "listing"
-  },
-  {
-    "code": "PJ1B7FVZ044J",
-    "currency": "MXN",
-    "discount_amount": 118,
-    "discount_cap": null,
-    "discount_percent": null,
-    "id": "pj1b7fvz044j",
-    "kind": "code",
-    "min_purchase": 665,
-    "note": "Verificado en checkout el 3 dic 2026 (lote 10 y lote 11): -$118 en pedidos mayores a $665. Mejor que MXBF2 ($100) y MXBF15 ($80).",
-    "source_date": "2026-12-03",
-    "source_products": [
-      "magcubic-hy300-pro",
-      "8bitdo-ultimate-2"
-    ],
-    "store": "aliexpress",
-    "title": "MX$118 de descuento (código de cuenta)",
-    "valid_note": "Código de cuenta: vigente hasta 3 dic 17:59:59 según AliExpress.",
-    "valid_until": "2026-12-03",
-    "verified_in": "checkout"
   }
 ]
