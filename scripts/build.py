@@ -1070,13 +1070,22 @@ def real_discount_html(product: dict, history: list) -> str:
     cur = product["price"]["currency"]
     # Detector de caídas: si esta ficha tuvo una caída marcada (ficha
     # bajó sin que el checkout se moviera, rebotó, o cambió de
-    # tienda), se señala aquí con enlace al detector. La bajada
-    # corroborada y la sin checkout no manchan la ficha.
+    # tienda), se señala aquí con enlace al detector, con el texto
+    # que corresponde a cada veredicto. La bajada corroborada y la
+    # sin checkout no manchan la ficha.
     nota_caida = ""
-    if caidas_sospechosas_producto(product, history):
+    sospechosas = caidas_sospechosas_producto(product, history)
+    if sospechosas:
+        tipos = {c["tipo"] for c in sospechosas}
+        if "rebote" in tipos:
+            texto_caida = "de precio que luego rebotó."
+        elif "cambio_tienda" in tipos:
+            texto_caida = "de precio que vino de otra tienda."
+        else:
+            texto_caida = "de precio que no se corroboró en checkout."
         nota_caida = (
             '<p class="real-discount-flag">Esta ficha tuvo una caída '
-            "de precio que no se corroboró en checkout. "
+            f"{texto_caida} "
             '<a href="/caidas-sospechosas/">Ver el detector de '
             "caídas</a>.</p>"
         )
