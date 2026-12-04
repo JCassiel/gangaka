@@ -90,13 +90,15 @@ def test_dq04_cupon_sin_minimo_fuera_de_calculadora():
 
 def test_dq05_cupon_vencido_no_aplicable():
     """DQ-05 (G01/G06): un cupón vencido no aparece como aplicable.
-    Los MXBF vencen el 3 dic 2026: el 4 dic ya no son vigentes."""
+    Los 5 códigos AE del Cyber Monday vencieron el 3 dic 2026 y se
+    quitaron del archivo (el archivo solo guarda cupones vigentes):
+    el 4 dic solo quedan las 4 promos de Mercado Libre."""
     coupons = load("coupons.json")
     assert {c["id"] for c in B.active_coupons(coupons, "2026-12-04")} == {
         "ml-150-1200", "ml-10-electronicos", "ml-5-electronicos",
         "meli-dolar"}
-    assert {c["id"] for c in B.active_coupons(coupons, "2026-12-03")} >= {
-        "mxbf18", "mxbf7", "mxbf2", "mxbf15"}
+    assert not {c["id"] for c in coupons} & {
+        "mxbf18", "mxbf7", "mxbf2", "mxbf15", "pj1b7fvz044j"}
 
 
 def test_dq06_descuento_consistente_en_todas_las_superficies(tmp_path):

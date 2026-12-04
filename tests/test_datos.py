@@ -10,7 +10,6 @@ presenta como predicción; sin PII."""
 import csv
 import io
 import json
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -43,6 +42,18 @@ def read(out, *parts):
 # --- Estadísticas agregadas (unidad, sin build) ---
 
 
+def test_hoy_mexico_es_la_fecha_en_hora_de_mexico():
+    # El build fecha en America/Mexico_City, no en UTC: entre las 18:00
+    # y las 23:59 CST la fecha UTC ya es el día siguiente (el 3 dic a
+    # las 23:00 CST /datos/ decía "generado el 4 dic").
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    assert B.DATE_RE.match(B.hoy_mexico())
+    assert B.hoy_mexico() == datetime.now(
+        ZoneInfo("America/Mexico_City")).date().isoformat()
+
+
 def test_dataset_stats_datos_reales():
     # Datos vivos 3 dic 2026: 170 productos publicados (131 tech, 39
     # fitness), 296 observaciones (215 de ficha, 81 de checkout), del
@@ -50,7 +61,7 @@ def test_dataset_stats_datos_reales():
     # cada producto no publicado sin link de referido (MSI Claw 8 AI+,
     # ROG Xbox Ally X20, XREAL).
     stats = B.dataset_stats(publishable(), load("price_history.json"))
-    assert stats["generated"] == date.today().isoformat()
+    assert stats["generated"] == B.hoy_mexico()
     assert stats["products"] == 170
     assert stats["tech_products"] == 131
     assert stats["fitness_products"] == 39
@@ -92,7 +103,7 @@ def test_dataset_json_estructura_y_conteos():
     text, stats = B.dataset_json(pub, hist)
     doc = json.loads(text)
     assert doc["dataset"].startswith("Gangaka — Deriva de Precios")
-    assert doc["generated"] == date.today().isoformat()
+    assert doc["generated"] == B.hoy_mexico()
     assert doc["license"] == "CC BY 4.0"
     assert doc["license_url"].startswith("https://creativecommons.org/")
     assert doc["date_range"] == {"first": "2026-12-01",
@@ -202,7 +213,7 @@ def test_archivos_descargables_en_build(site):
     assert doc["counts"]["observations"] == 296
     assert len(doc["observations"]) == 296
     assert len(doc["products"]) == 170
-    assert doc["generated"] == date.today().isoformat()
+    assert doc["generated"] == B.hoy_mexico()
     lines = read(out, "datos", "precios.csv").splitlines()
     assert len(lines) == 297
     assert lines[0] == ",".join(B.DATASET_CSV_COLUMNS)

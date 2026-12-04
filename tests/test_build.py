@@ -2766,14 +2766,16 @@ def test_verified_freshness():
 
 
 def test_cupones_datos_y_vigencia():
-    """P0-8: 9 cupones/promos reales; los de Cyber Monday vencen el 3 dic
-    y desaparecen al día siguiente; los sin vigencia publicada siguen.
+    """P0-8: 4 promos reales vigentes; los 5 códigos AE del Cyber Monday
+    (MXBF18/MXBF7/MXBF2/MXBF15/PJ1B7FVZ044J) se quitaron del archivo al
+    vencer el 3 dic 2026 (19:59 CT; PJ1B7FVZ044J 17:59 CT): el archivo
+    solo guarda cupones vigentes o sin vigencia publicada.
     AEGLMH11 se quitó (2 dic 2026): sin monto de descuento registrado."""
     coupons = load("coupons.json")
-    assert len(coupons) == 9
+    assert len(coupons) == 4
     B.validate_coupons(coupons, {"aliexpress", "mercadolibre-mx", "amazon-mx"},
                        {p["id"] for p in load("products.json")})
-    assert len(B.active_coupons(coupons, "2026-12-02")) == 9
+    assert len(B.active_coupons(coupons, "2026-12-02")) == 4
     activos_4dic = {c["id"] for c in B.active_coupons(coupons, "2026-12-04")}
     assert activos_4dic == {"ml-150-1200", "ml-10-electronicos",
                             "ml-5-electronicos", "meli-dolar"}
@@ -3744,11 +3746,26 @@ def test_maintenance_queue_priorizacion():
 
 def test_maintenance_queue_real():
     """G06: con los datos reales del 3 dic, los 6 productos de cupones
-    que vencen hoy (4 MXBF + Magcubic y Ultimate 2 con PJ1B7FVZ044J)
-    van en tier 1. El destacado es el QCY MeloBuds Pro."""
+    que vencen hoy van en tier 1. El destacado es el QCY MeloBuds Pro.
+
+    Los cupones son sintéticos con la forma de los 5 códigos AE del
+    Cyber Monday (vencieron el 3 dic 2026 y se quitaron de
+    data/coupons.json): la cola se prueba con la lógica, no con el
+    archivo, que ya no los contiene."""
     products = load("products.json")
-    coupons = load("coupons.json")
     history = load("price_history.json")
+    coupons = [
+        {"id": "mxbf18", "valid_until": "2026-12-03",
+         "source_products": ["ayn-thor-max"]},
+        {"id": "mxbf7", "valid_until": "2026-12-03",
+         "source_products": ["ayn-thor-base"]},
+        {"id": "mxbf2", "valid_until": "2026-12-03",
+         "source_products": ["ugreen-caja-ssd-m2-20gbps"]},
+        {"id": "mxbf15", "valid_until": "2026-12-03",
+         "source_products": ["8bitdo-ultimate-2c"]},
+        {"id": "pj1b7fvz044j", "valid_until": "2026-12-03",
+         "source_products": ["magcubic-hy300-pro", "8bitdo-ultimate-2"]},
+    ]
     queue = B.maintenance_queue(products, coupons, history,
                                 today="2026-12-03",
                                 featured_id="qcy-melobuds-pro")
