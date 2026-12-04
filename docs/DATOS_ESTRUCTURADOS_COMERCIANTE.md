@@ -56,6 +56,10 @@ Regla de todo el fix: **solo datos documentados — nunca inventados**.
 - Test `test_jsonld_merchant_listing` (en `tests/test_build.py`): casos por
   campo + conteos en build completo (brand 169, returnPolicy 97, shipping 169,
   cero `gtin`).
-- Verificación en vivo tras el deploy (curl + cache-buster nuevo): fichas ML
-  y AE con los 3 campos en el JSON-LD; títulos de `gangaka.com` y
-  `trabajaia.com` correctos.
+- Verificación en vivo 4 dic 2026 (curl + `?v=merchant1`, deploy
+  7988566c): Skullcandy Smokin' Buds XT (ML) con los 3 campos (brand
+  Skullcandy, devolución 30 días gratis, envío 0 MXN); AYN Thor Max
+  (AE) con brand + envío MX$257.64 y SIN returnPolicy (honesto: AE no
+  documenta devolución en ese listado); Baseus Bowie MH1 (AE) con
+  devolución de 90 días. Cero `gtin` en las 3. Títulos de `gangaka.com`
+  y `trabajaia.com` correctos.
