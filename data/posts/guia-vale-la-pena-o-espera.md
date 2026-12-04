@@ -70,7 +70,7 @@ Los cinco con cifras verificadas el 2 y 3 de diciembre de 2026:
 | [Mario Kart World](/producto/mario-kart-world-switch-2/) | MX$1,364.75 | MX$1,364.75 | 0% | 83 · Excelente valor | Compra |
 | [Space Q45](/producto/anker-soundcore-space-q45/) | MX$1,599.01 | MX$1,557.69 | +3% | 84 · Excelente valor | Compra |
 | [FreeClip 2](/producto/huawei-freeclip-2/) | MX$2,451.34 | MX$2,299.00 | +7% | 59 · Valor regular | Espera |
-| [Tapo C200](/producto/tp-link-tapo-c200/) | MX$558.16 | MX$499.00 | +12% | 51 · Valor regular | Espera |
+| [Tapo C200](/producto/tapo-c200/) | MX$558.16 | MX$499.00 | +12% | 51 · Valor regular | Espera |
 
 El Q45 merece un matiz: está a 3% de su mínimo, pero su Valor es 84, Excelente valor, con 4.8/5 y 4,076 opiniones. A 3% no hay nada que esperar: la diferencia con su mínimo es de MX$41.32. El FreeClip 2 y el Tapo C200 son el caso contrario: 7% y 12% sobre su mínimo, con Valor regular. Si no los necesitas hoy, espera a que vuelvan a su mínimo; si los necesitas hoy, paga sabiendo que estás MX$152.34 y MX$59.16 arriba de lo que ya costaron.
 
