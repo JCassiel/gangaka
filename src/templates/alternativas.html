@@ -1,0 +1,31 @@
+<!-- src/templates/alternativas.html — Alternativas por presupuesto y uso (auditoría Gemini Top 4).
+     Una banda de presupuesto dentro de una categoría: los productos reales de esa banda,
+     ordenados por Valor, con precio actual, mínimo observado y chip de Valor. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/categoria/{{ category }}/">{{ category_label }}</a> / Alternativas por presupuesto</p>
+    <p class="eyebrow">POR PRESUPUESTO Y USO</p>
+    <h1>{{ category_label }} por {{ band_label }}</h1>
+    <p class="page-subtitle">{{ page_description }}</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ budget_count }} productos en esta banda</span>
+      <span class="meta-chip">ORDENADOS POR VALOR</span>
+      <span class="meta-chip">PRECIOS EN MXN</span>
+    </div>
+  </div>
+</section>
+
+<section class="container section-block" aria-label="Alternativas">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">ORDENADOS POR VALOR (CALIDAD/PRECIO)</p>
+      <h2>Qué comprar con ese presupuesto</h2>
+      <p class="section-note">Cada tarjeta muestra el precio actual, el mínimo observado y el chip de Valor. El orden es por Valor de mayor a menor: el primero es el que más conviene hoy según el historial, no el más barato. Solo entran productos con precio verificado y link de referido.</p>
+    </div>
+  </div>
+  <div class="product-grid">
+    {{{ product_cards }}}
+  </div>
+  <p>¿No sabes si comprar ahora o esperar? La <a href="/blog/guia-vale-la-pena-o-espera/">guía «¿Vale la pena o espera?»</a> explica la regla con el historial de precios. El método completo está en <a href="/metodologia-radar/">Metodología del Radar</a>. Ver todas las <a href="/categoria/{{ category }}/">{{ category_label }}</a>.</p>
+  {{{ budget_links_html }}}
+</section>

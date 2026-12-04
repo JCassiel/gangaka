@@ -3802,6 +3802,108 @@ def category_links_html(niche_id: str, publishable: list) -> str:
     )
 
 
+# Bandas de presupuesto (auditoría Gemini Top 4, 3 dic 2026): las
+# páginas «Alternativas por presupuesto y uso» agrupan el catálogo por
+# categoría × banda. Las bandas son fijas y en MXN (todo el catálogo
+# está en MXN). Solo se crea la página si la banda tiene al menos
+# BUDGET_MIN_PRODUCTS productos en esa categoría: con 1 producto no
+# hay alternativas que comparar.
+BUDGET_BANDS = (
+    (None, 500, "menos-de-500", "menos de MX$500"),
+    (500, 1000, "500-a-1000", "de MX$500 a MX$1,000"),
+    (1000, 2500, "1000-a-2500", "de MX$1,000 a MX$2,500"),
+    (2500, 5000, "2500-a-5000", "de MX$2,500 a MX$5,000"),
+    (5000, None, "mas-de-5000", "más de MX$5,000"),
+)
+BUDGET_MIN_PRODUCTS = 2
+
+
+def budget_band(amount: float) -> tuple | None:
+    """Banda de presupuesto de un precio de ficha (MXN) o None."""
+    for band in BUDGET_BANDS:
+        lo, hi, _slug, _label = band
+        if (lo is None or amount >= lo) and (hi is None or amount < hi):
+            return band
+    return None
+
+
+def budget_pages(publishable: list, history: list) -> list:
+    """Páginas «Alternativas por presupuesto y uso»: una por
+    categoría × banda con al menos BUDGET_MIN_PRODUCTS productos
+    publicables con precio verificado. Orden: Valor desc, precio asc,
+    id. Devuelve [{category, niche, band, slug, label, url,
+    products}]. El nicho es el mayoritario de la categoría (igual
+    que en las páginas por categoría)."""
+    pages = []
+    for cat_id in sorted({p["category"] for p in publishable}):
+        cat_products = [p for p in publishable if p["category"] == cat_id]
+        niche_counts = Counter(p["niche"] for p in cat_products)
+        cat_niche = sorted(
+            niche_counts, key=lambda n: (-niche_counts[n], n)
+        )[0]
+        for band in BUDGET_BANDS:
+            lo, hi, slug, label = band
+            members = []
+            for p in cat_products:
+                if p["price"]["status"] != "verified":
+                    continue
+                cur = current_amount(p)
+                if cur is None:
+                    continue
+                if lo is not None and cur < lo:
+                    continue
+                if hi is not None and cur >= hi:
+                    continue
+                members.append(p)
+            if len(members) < BUDGET_MIN_PRODUCTS:
+                continue
+            members.sort(key=lambda p: (
+                -value_score(p, history)["total"],
+                current_amount(p),
+                p["id"],
+            ))
+            pages.append({
+                "category": cat_id,
+                "niche": cat_niche,
+                "band": band,
+                "slug": slug,
+                "label": label,
+                "url": f"/alternativas/{cat_id}/{slug}/",
+                "products": members,
+            })
+    return pages
+
+
+def budget_links_html(category_id: str, pages: list,
+                      exclude_url: str | None = None) -> str:
+    """Sección «Alternativas por presupuesto» de una página de
+    categoría (o de una página de presupuesto, que excluye su propia
+    banda): enlaces a las bandas de esa categoría que tienen página.
+    Vacío si la categoría no tiene ninguna (consolas y localizadores,
+    con 1 producto cada una, no tienen página de alternativas)."""
+    links = "".join(
+        f'<a class="meta-chip" href="{bp["url"]}">'
+        f"{html.escape(bp['label'])}</a>"
+        for bp in pages
+        if bp["category"] == category_id and bp["url"] != exclude_url
+    )
+    if not links:
+        return ""
+    return (
+        '<section class="container section-block" '
+        'aria-label="Alternativas por presupuesto">'
+        '<div class="section-head"><div>'
+        '<p class="eyebrow">POR PRESUPUESTO</p>'
+        "<h2>Alternativas por presupuesto</h2>"
+        '<p class="section-note">Si tu presupuesto manda, empieza por '
+        "la banda que te toca: los mismos productos de esta categoría, "
+        "ordenados por Valor dentro de cada banda.</p>"
+        "</div></div>"
+        '<nav class="category-chips" aria-label="Por presupuesto">'
+        f"{links}</nav></section>"
+    )
+
+
 def country_links_html(current: str) -> str:
     """Navegación entre países (P1-19): enlaza a las 5 páginas por país."""
     links = ""
@@ -4068,6 +4170,11 @@ def build_site(out_dir: Path) -> dict:
                       else first_product_og_image(niche_products, site)),
         )
 
+    # Páginas «Alternativas por presupuesto y uso» (auditoría Gemini
+    # Top 4): se calculan una vez y se usan en las páginas de
+    # categoría (enlaces) y en la generación de las páginas.
+    budget = budget_pages(publishable, history)
+
     # Páginas por categoría (P1-15): solo categorías con productos
     # publicables. URL propia /categoria/<slug>/; el nicho del
     # breadcrumb es el mayoritario de la categoría (wearables cruza
@@ -4093,6 +4200,7 @@ def build_site(out_dir: Path) -> dict:
                 product_card(p, rates, history, stores_by_id)
                 for p in cat_products
             ),
+            "budget_links_html": budget_links_html(cat_id, budget),
         }
         pages[f"/categoria/{cat_id}/"] = render_page(
             site, rates, render_template(category_tpl, category_ctx)
@@ -4107,6 +4215,46 @@ def build_site(out_dir: Path) -> dict:
             f"/categoria/{cat_id}/", cat_niche, theme=cat_niche,
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(cat_products, site)),
+        )
+
+    # Páginas «Alternativas por presupuesto y uso» (auditoría Gemini
+    # Top 4, 3 dic 2026): una por categoría × banda con al menos 2
+    # productos. Solo bandas con productos reales; las vacías (o con
+    # un solo producto) no se crean. Ordenadas por Valor dentro de
+    # cada banda; la tarjeta muestra precio actual, mínimo observado
+    # y chip de Valor, con enlace a la ficha.
+    alternativas_tpl = (TEMPLATES_DIR / "alternativas.html").read_text(
+        encoding="utf-8")
+    for bp in budget:
+        cat_id = bp["category"]
+        desc = (f"{CATEGORY_LABELS[cat_id]} por {bp['label']}: "
+                f"{len(bp['products'])} productos con precio verificado, "
+                "mínimo observado y puntaje de valor.")
+        pages[bp["url"]] = render_page(
+            site, rates, render_template(alternativas_tpl, {
+                "category": cat_id,
+                "category_label": CATEGORY_LABELS[cat_id],
+                "band_label": bp["label"],
+                "page_description": desc,
+                "budget_count": len(bp["products"]),
+                "product_cards": "".join(
+                    product_card(p, rates, history, stores_by_id)
+                    for p in bp["products"]
+                ),
+                "budget_links_html": budget_links_html(
+                    cat_id, budget, exclude_url=bp["url"]),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"),
+                 (CATEGORY_LABELS[cat_id], f"/categoria/{cat_id}/"),
+                 (f"{CATEGORY_LABELS[cat_id]} por {bp['label']}",
+                  bp["url"])],
+                site["domain"],
+            ),
+            f"{CATEGORY_LABELS[cat_id]} por {bp['label']} — {site['site_name']}",
+            desc,
+            bp["url"], bp["niche"], theme=bp["niche"],
+            og_image=(None if OG_IMAGE_FILE.exists()
+                      else first_product_og_image(bp["products"], site)),
         )
 
     # Páginas por país (P1-19) + índice /paises/.
@@ -4683,6 +4831,12 @@ def build_site(out_dir: Path) -> dict:
                      if p["category"] == cat_id
                      and is_valid_date(p["price"].get("source_date"))]
             lastmod[f"/categoria/{cat_id}/"] = max(dates) if dates else today
+        # Alternativas por presupuesto (Top 4): la fecha más reciente
+        # de los productos de la banda.
+        for bp in budget:
+            dates = [p["price"].get("source_date") for p in bp["products"]
+                     if is_valid_date(p["price"].get("source_date"))]
+            lastmod[bp["url"]] = max(dates) if dates else today
         # Países (P1-19): la fecha más reciente de los productos que llegan.
         for country_id in COUNTRIES:
             dates = [p["price"].get("source_date")
