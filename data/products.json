@@ -4707,5 +4707,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "pc-hardware",
+    "external_ids": {
+      "aliexpress": "1005007044861794"
+    },
+    "id": "fifine-k420-webcam",
+    "image": "fifine-k420-webcam.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3irdaVb"
+    },
+    "name": "FIFINE K420 Webcam 1440p QHD con micrófono y trípode",
+    "niche": "tech",
+    "price": {
+      "amount": 461.97,
+      "checkout_max": 610.58,
+      "checkout_min": 461.97,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "FIFINE Choice Store (98.3% positivas, 5,314 seguidores) — tienda Choice de la marca, aceptada como tienda de marca (precedente: Headset 7.1 H9, 3 dic 2026). 4.8/5 (1,819 reseñas), 10,000+ vendidos. Webcam 1440p/30FPS, micrófono integrado, ángulo 108°, tapa de privacidad, trípode, Plug & Play. Lista MX$1,215.73. Solo quedan 3 unidades. Envío gratis, entrega 10–15 dic. Checkout verificado MX$610.58 (subtotal MX$461.97 − descuento MX$4.62 + impuestos MX$153.23, que empujan el total por encima de la ficha). La pista era ~$420 MXN; el precio vivo es MX$461.97. El precio final varía por cuenta y cupones. Verificado en vivo 4 dic 2026.",
+      "source": "AliExpress — FIFINE Choice Store",
+      "source_date": "2026-12-04",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]

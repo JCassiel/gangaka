@@ -2471,5 +2471,22 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 461.97,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "fifine-k420-webcam",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 610.58,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "fifine-k420-webcam",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
