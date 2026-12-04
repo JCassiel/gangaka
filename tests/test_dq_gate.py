@@ -248,7 +248,7 @@ def test_dq15_fichas_y_enlaces_comerciales_accesibles(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == len(publishable()) == 170
+    assert len(fichas) == len(publishable()) == 171
     for p in publishable():
         assert (out / "producto" / p["id"] / "index.html").is_file()
         assert any(v for v in (p.get("links") or {}).values()), p["id"]
