@@ -74,3 +74,57 @@ Precios de Cyber Monday (vencen hoy 19:59 CT).
 El reporte decía que el listing del catálogo era el item 1005005973354168 (ficha $852.98, checkout $697.85, 28 reseñas, 156 vendidos). **Falso:** el catálogo apunta al 1005005708451590 — lo prueba la resolución del link `_mMnKWqr` (redirige a ese item) y la nota (952 reseñas, +4,000 vendidos, variante White, que coinciden con ese listing: 959 reseñas hoy). Las cifras $852.98/$697.85 son de un SEGUNDO listing oficial del mismo producto, **más caro** que el del catálogo ($768.52/$615.18). No hay cambio de listing; el catálogo ya tenía el mejor. El segundo listing queda anotado, no se carga como producto aparte (duplicado).
 
 price_history.json: 293 → 297 observaciones (217 de precio publicado + 80 de checkout).
+
+## Rotación de mantenimiento por importancia — 3 dic 2026
+
+Código generado por Gemini (Neon, esfuerzo máximo) a partir del brief de Manolo y aplicado con correcciones (ver abajo). A partir de hoy la cola de `scripts/maintenance_queue.py` ya no rota todo el catálogo con la misma cadencia: los productos más importantes se revisan más seguido.
+
+### Regla
+
+| Segmento | Quién entra | Cadencia |
+| --- | --- | --- |
+| promo-por-vencer | Productos de cupones vigentes que caducan en ≤ 2 días | Urgente, siempre primero |
+| top (Tier A) | Los ~30 productos más importantes | Cada 2 días |
+| resto (Tier B) | Todos los demás productos | 1 vez por semana (7 días) |
+
+Un producto entra en su tier cuando no se verificó en los últimos 2 días (top) o 7 días (resto); el límite es inclusivo: verificado hace exactamente 2 días (top) o 7 días (resto) ya entra. Sin fecha de verificación válida, entra siempre. Cada producto sale una sola vez en la cola, en su segmento de mayor prioridad, y dentro de cada tier van primero los más vencidos.
+
+### Cómo se define el top (30)
+
+Orden de importancia descendente, con desempate determinista:
+
+1. El destacado del día (`featured_id`): siempre en el top.
+2. Más reseñas, con `parse_rating` sobre la nota en `price["note"]`.
+3. Más clics salientes (`--clicks`, API en vivo); sin clics, este criterio vale 0 para todos.
+4. Mejor valor (`value_score(product, history)["total"]`, 0–100).
+5. Mejor rating, solo como desempate.
+6. Nombre e id ascendentes.
+
+El valor se usa de forma defensiva: si no se puede calcular (producto sintético sin precio real), vale 0 y nunca rompe la cola.
+
+### CLI
+
+```bash
+python3 scripts/maintenance_queue.py --limit 12
+python3 scripts/maintenance_queue.py --limit 12 --clicks
+python3 scripts/maintenance_queue.py --limit 12 --tier A
+python3 scripts/maintenance_queue.py --limit 12 --tier B
+```
+
+`--tier A|B` filtra a top o resto; las promos por vencer se muestran siempre primero en ambos casos. La salida imprime la cadencia de cada producto (`cada 2 días`, `cada 7 días` o `urgente · vence en ≤2 días`).
+
+### Tests
+
+`tests/test_maintenance_queue.py` cubre: top con 3 días entra, top verificado ayer queda fuera, resto con 8 días entra, resto con 3 días queda fuera, promo por vencer sigue primera, sin duplicados, top por reseñas, top por clics, destacado siempre en el top, top por valor, límite del top por defecto en 30, límites de cadencia inclusivos y producto sin fecha de verificación. `tests/test_build.py` actualizó sus dos pruebas de cola al nuevo modelo (la de priorización y la de datos reales).
+
+```bash
+python3 -m pytest tests/test_maintenance_queue.py -v
+```
+
+### Correcciones de Manolo al aplicar el código de Gemini
+
+1. **La nota vive en `price["note"]`, no en el nivel superior.** Gemini leía `producto.get("note")`, que en los productos reales no existe: todas las reseñas salían 0 y el top se ordenaba solo por clics y nombre. Corregido en `_nota()` (lee `price["note"]` primero).
+2. **El valor sí se usa.** Gemini no llamó a `value_score` porque no conocía su firma; Manolo la verificó (`value_score(product, history) -> dict` con `"total"` 0–100) y la integró como 4.º criterio, defensivo con try/except.
+3. **Formato de nota en el test de reseñas.** Gemini usaba `"4.9 (1500 reseñas)"`, pero `parse_rating` exige el formato `"4.9/5 (1500 reseñas)"`: sin el `/5` devuelve (None, None) y el test pasaba por el desempate de nombre, no por las reseñas. Corregido el formato.
+4. **Tests sintéticos con `currency` y nota en `price`.** `value_score` exige `price["currency"]` y lee la nota de `price["note"]`; el helper `_producto` del test ahora los incluye como los productos reales.
+5. **Las dos pruebas viejas de `tests/test_build.py`** afirmaban los tiers viejos (`radar-del-dia`, `con-clics`, `estable`): reescritas al nuevo modelo (top/resto) con `tamano_top=2` en la de priorización, y en la de datos reales el destacado (QCY MeloBuds Pro, verificado el 2 dic) queda FUERA de la cola por estar dentro de su cadencia de 2 días — eso es correcto, no un fallo.
