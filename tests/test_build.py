@@ -3462,3 +3462,83 @@ def test_g12_hero_paises_y_nav(tmp_path):
             assert "MONEDA LOCAL · " not in page
         # La página de país marca "Países" como activa en el menú.
         assert 'class="nav-active" aria-current="page" href="/paises/"' in page
+def test_jsonld_merchant_listing(tmp_path):
+    """GSC 3 dic 2026 (Fichas de comerciantes): el JSON-LD de Producto
+    lleva brand (marca normalizada G07), hasMerchantReturnPolicy y
+    shippingDetails — solo con datos documentados, nunca inventados."""
+    site = load("site.json")
+    rates = load("rates.json")
+    stores = {s["id"]: s for s in load("stores.json")}
+    by_id = {p["id"]: p for p in load("products.json")}
+
+    def _ld(product):
+        raw = B.product_jsonld(product, site, rates, stores)
+        assert raw.startswith('<script type="application/ld+json">')
+        return json.loads(
+            raw[len('<script type="application/ld+json">'):-len("</script>")]
+        )
+
+    # brand: marca real normalizada; sin marca documentada no se pone
+    # nada y jamás se inventa un GTIN.
+    assert _ld(by_id["skullcandy-smokin-buds-xt"])["brand"] == {
+        "@type": "Brand", "name": "Skullcandy"}
+    assert _ld(by_id["oneodio-monitor-60"])["brand"]["name"] == "OneOdio"
+    assert _ld(by_id["fifine-headset-71"])["brand"]["name"] == "FIFINE"
+    assert "brand" not in _ld(by_id["kettlebell-12kg-hierro"])
+    for pid in ("skullcandy-smokin-buds-xt", "oneodio-monitor-60",
+                "kettlebell-12kg-hierro"):
+        assert "gtin" not in json.dumps(_ld(by_id[pid])).lower()
+
+    # hasMerchantReturnPolicy: ML 30 días gratis (Compra Protegida);
+    # AE solo donde la nota lo documenta (90 o 15 días); resto, nada.
+    ml_policy = {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "MX",
+        "returnPolicyCategory": (
+            "https://schema.org/MerchantReturnFiniteReturnWindow"),
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+    }
+    assert (_ld(by_id["skullcandy-smokin-buds-xt"])["offers"]
+            ["hasMerchantReturnPolicy"] == ml_policy)
+    assert (_ld(by_id["baseus-bowie-mh1"])["offers"]
+            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 90)
+    assert (_ld(by_id["cubot-gt-5"])["offers"]
+            ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 15)
+    assert "hasMerchantReturnPolicy" not in (
+        _ld(by_id["1more-open-ear-s21"])["offers"])
+    assert "hasMerchantReturnPolicy" not in (
+        _ld(by_id["ayn-thor-max"])["offers"])
+
+    # shippingDetails: envío gratis documentado = 0; Thor cobra 257.64;
+    # sin dato en la nota no se afirma envío.
+    assert (_ld(by_id["1more-open-ear-s21"])["offers"]["shippingDetails"]
+            == {"@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": 0,
+                                 "currency": "MXN"},
+                "shippingDestination": {"@type": "DefinedRegion",
+                                        "addressCountry": "MX"}})
+    assert (_ld(by_id["ayn-thor-max"])["offers"]["shippingDetails"]
+            ["shippingRate"]["value"] == 257.64)
+    assert "shippingDetails" not in (
+        _ld(by_id["kettlebell-12kg-hierro"])["offers"])
+
+    # En el build: 169 de 170 fichas llevan brand y shippingDetails
+    # (la única sin ambos es la kettlebell, sin marca ni envío en su nota);
+    # 97 llevan hasMerchantReturnPolicy (94 ML + 3 AE con nota).
+    out = tmp_path / "site"
+    B.build_site(out)
+    fichas = sorted((out / "producto").glob("*/index.html"))
+    assert len(fichas) == 170
+    textos = [f.read_text(encoding="utf-8") for f in fichas]
+    assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 169
+    assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
+              in t for t in textos) == 97
+    assert sum('"shippingDetails": {"@type": "OfferShippingDetails"'
+              in t for t in textos) == 169
+    assert not any('"gtin"' in t.lower() for t in textos)
+
+
+    assert B.brand_key("OneOdio Monitor 60") == "oneodio"
+    assert B.brand_key("FIFINE Headset 7.1") == "fifine"
