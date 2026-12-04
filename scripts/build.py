@@ -2041,12 +2041,63 @@ def parse_rating(note: str | None) -> tuple[float | None, int | None]:
     return rating, review_count
 
 
-def product_jsonld(product: dict, site: dict, rates: dict) -> str:
+def note_return_days(note: str) -> int | None:
+    """Días de devolución gratis documentados en la nota verificada
+    (GSC 3 dic 2026): AliExpress no tiene devolución gratis de
+    plataforma — es por listado («devoluciones gratis 90 días»,
+    «devolución gratis 15 días»). Sin mención: None, no se afirma nada."""
+    match = re.search(
+        r"devoluci[óo]n(?:es)? gratis (\d+) d[ií]as",
+        note or "", re.IGNORECASE)
+    return int(match.group(1)) if match else None
+
+
+def shipping_rate_mxn(note: str) -> float | None:
+    """Tarifa de envío documentada en la nota verificada (GSC 3 dic 2026):
+    «envío estándar MX$257.64» es el costo observado; «envío gratis» es 0.
+    Sin mención: None, no se afirma envío en el schema."""
+    paid = re.search(
+        r"env[íi]o estándar MX\$([0-9]+(?:,[0-9]{3})*\.[0-9]{2})",
+        note or "", re.IGNORECASE)
+    if paid:
+        return float(paid.group(1).replace(",", ""))
+    if re.search(r"env[íi]o gratis", note or "", re.IGNORECASE):
+        return 0
+    return None
+
+
+def merchant_return_policy(store: dict, note: str) -> dict | None:
+    """MerchantReturnPolicy honesto (GSC 3 dic 2026): la política de la
+    tienda (Mercado Libre: 30 días gratis, Compra Protegida) o, sin ella,
+    los días documentados en la nota del listado (AliExpress: por listado).
+    Sin ninguna de las dos: None. El esquema solo admite devolución gratis
+    por correo, así que ambos caminos son gratis por correo."""
+    policy = (store or {}).get("merchant_policy") or {}
+    days = policy.get("return_days")
+    if days is None:
+        days = note_return_days(note)
+    if days is None:
+        return None
+    return {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "MX",
+        "returnPolicyCategory": (
+            "https://schema.org/MerchantReturnFiniteReturnWindow"
+        ),
+        "merchantReturnDays": days,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+    }
+
+
+def product_jsonld(product: dict, site: dict, rates: dict,
+                   stores_by_id: dict | None = None) -> str:
     """JSON-LD Product solo cuando el precio está verificado."""
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
     usd = to_usd(price["amount"], price["currency"], rates)
+    note = (price.get("note") or "").strip()
     offer = {
         "@type": "Offer",
         "priceCurrency": price["currency"],
@@ -2054,6 +2105,26 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
         "availability": "https://schema.org/InStock",
         "url": f"https://{site['domain']}/producto/{product['id']}/",
     }
+    # GSC 3 dic 2026 (Fichas de comerciantes): devoluciones y envío
+    # solo con datos documentados — nunca inventados.
+    store = (stores_by_id or {}).get(first_linked_store(product) or "", {})
+    policy = merchant_return_policy(store, note)
+    if policy is not None:
+        offer["hasMerchantReturnPolicy"] = policy
+    rate = shipping_rate_mxn(note)
+    if rate is not None:
+        offer["shippingDetails"] = {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": rate,
+                "currency": price["currency"],
+            },
+            "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "MX",
+            },
+        }
     data = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -2061,11 +2132,15 @@ def product_jsonld(product: dict, site: dict, rates: dict) -> str:
         "url": f"https://{site['domain']}/producto/{product['id']}/",
         "offers": offer,
     }
+    # GSC 3 dic 2026: brand con la marca normalizada (G07). Sin marca
+    # documentada no se pone nada — nunca se inventa un GTIN.
+    label = brand_label(brand_key(product["name"]))
+    if label:
+        data["brand"] = {"@type": "Brand", "name": label}
     if product.get("image"):
         # Foto real del producto (1200x900): la imagen grande es la que
         # usan Google Discover y las tarjetas sociales.
         data["image"] = f"https://{site['domain']}/productos/{product['image']}"
-    note = (price.get("note") or "").strip()
     if note:
         data["description"] = note[:300]
     rating_value, review_count = parse_rating(note)
@@ -3364,6 +3439,8 @@ BRAND_TOKENS = {
     "lincky": ("lincky", "Lincky"),
     "joyee": ("joyee", "Joyee"),
     "monzo": ("monzo", "MONZO"),
+    "oneodio": ("oneodio", "OneOdio"),
+    "fifine": ("fifine", "FIFINE"),
 }
 BRAND_LABELS = {key: label for key, label in BRAND_TOKENS.values()}
 BRAND_LABELS["hs-hero-sport"] = "HS Hero Sport"
@@ -4054,7 +4131,7 @@ def build_site(out_dir: Path) -> dict:
         }
         content = (
             render_template(product_tpl, ctx)
-            + product_jsonld(p, site, rates)
+            + product_jsonld(p, site, rates, stores_by_id)
             + build_breadcrumb_jsonld(
                 [("Inicio", "/"),
                  (NICHES[p["niche"]]["title"], f"/{p['niche']}/"),
