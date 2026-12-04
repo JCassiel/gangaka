@@ -178,10 +178,11 @@ def test_guia_calendario_coincide_con_events():
 def test_guia_contenido_y_sin_promesas(site):
     out, _ = site
     page = read(out, "blog", SLUG, "index.html")
-    # Cifras verificadas el 2 y 3 de diciembre de 2026.
-    for figure in ("MX$768.52", "MX$1,364.75", "MX$1,599.01",
+    # Cifras verificadas el 2, 3 y 4 de diciembre de 2026.
+    for figure in ("MX$768.52", "MX$920.50", "MX$1,364.75", "MX$1,599.01",
                    "MX$1,557.69", "MX$2,451.34", "MX$2,299.00",
-                   "MX$558.16", "MX$499.00", "MX$9,940.13"):
+                   "MX$558.16", "MX$499.00", "MX$912.87", "MX$806.04",
+                   "MX$10,031.30"):
         assert figure in page, figure
     # La regla: umbrales del medidor y del veredicto, sin contradecirlos.
     assert "más de 5% arriba" in page

@@ -148,7 +148,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert "Simulador de costo en puerta" in page
     assert "170 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
-    assert "38 productos el mínimo" in page
+    assert "37 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
     # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page

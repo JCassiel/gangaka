@@ -685,9 +685,9 @@ def test_pagina_caidas_sospechosas(tmp_path):
     assert "¿Bajada real o solo en la ficha?" in page
     # Las cinco secciones, con sus conteos reales.
     assert "Caídas que no se corroboran en checkout (1)" in page
-    assert "Caídas que rebotaron (0)" in page
+    assert "Caídas que rebotaron (1)" in page
     assert "Otro listado, no una bajada (0)" in page
-    assert "Bajadas corroboradas (1)" in page
+    assert "Bajadas corroboradas (0)" in page
     assert "Sin forma de corroborar (8)" in page
     # La limitación honesta está escrita en la página.
     assert "no guarda la variante" in page
@@ -1486,7 +1486,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert summary["verified"] == 171
     assert summary["pending"] == 0
     assert summary["posts"] == 169
-    assert summary["drafts"] == 11
+    assert summary["drafts"] == 10
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",

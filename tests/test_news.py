@@ -28,7 +28,7 @@ def test_resumen_con_noticia(site):
     out, summary = site
     assert summary["pages"] == 409  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic)
     assert summary["posts"] == 169
-    assert summary["drafts"] == 11
+    assert summary["drafts"] == 10
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 409
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap

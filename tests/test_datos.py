@@ -56,7 +56,7 @@ def test_hoy_mexico_es_la_fecha_en_hora_de_mexico():
 
 def test_dataset_stats_datos_reales():
     # Datos vivos 4 dic 2026: 171 productos publicados (132 tech, 39
-    # fitness), 298 observaciones (216 de ficha, 82 de checkout), del
+    # fitness), 302 observaciones (218 de ficha, 84 de checkout), del
     # 1 al 4 dic 2026 (4 días). 3 observaciones quedan fuera: una por
     # cada producto no publicado sin link de referido (MSI Claw 8 AI+,
     # ROG Xbox Ally X20, XREAL).
@@ -67,13 +67,13 @@ def test_dataset_stats_datos_reales():
     assert stats["fitness_products"] == 39
     assert stats["observations"] == 302
     assert stats["observations_excluded"] == 3
-    assert stats["listing_observations"] == 216
-    assert stats["checkout_observations"] == 82
+    assert stats["listing_observations"] == 218
+    assert stats["checkout_observations"] == 84
     assert stats["products_with_history"] == 171
     assert stats["products_with_2_or_more"] == 99
     assert stats["products_with_checkout"] == 76
     assert stats["products_with_checkout_range"] == 77
-    assert stats["corroborated_drops"] == 1
+    assert stats["corroborated_drops"] == 0
     assert stats["uncorroborated_drops"] == 1
     assert stats["date_first"] == "2026-12-01"
     assert stats["date_last"] == "2026-12-04"
@@ -111,11 +111,11 @@ def test_dataset_json_estructura_y_conteos():
     assert doc["counts"]["products"] == 171
     assert doc["counts"]["observations"] == 302
     assert doc["counts"]["observations_excluded_not_published"] == 3
-    assert doc["counts"]["listing_observations"] == 216
-    assert doc["counts"]["checkout_observations"] == 82
+    assert doc["counts"]["listing_observations"] == 218
+    assert doc["counts"]["checkout_observations"] == 84
     # Cada cifra del bloque counts es la del stats calculado.
     assert doc["counts"]["products_with_2_or_more_observations"] == 99
-    assert doc["counts"]["corroborated_drops"] == 1
+    assert doc["counts"]["corroborated_drops"] == 0
     assert len(doc["products"]) == 171
     assert len(doc["observations"]) == 302
     # Sin PII: solo las claves documentadas.
@@ -189,8 +189,8 @@ def test_pagina_datos(site):
     assert "Datos abiertos" in page
     # Las cifras de la página son las del dataset.
     assert "171 productos" in page
-    assert "298 observaciones" in page
-    assert "216" in page and "82" in page
+    assert "302 observaciones" in page
+    assert "218" in page and "84" in page
     assert "2026-12-01" in page and "2026-12-04" in page
     # Descargas enlazadas, con licencia y sin predicciones.
     assert 'href="/datos/precios.json"' in page
