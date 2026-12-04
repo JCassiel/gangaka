@@ -421,7 +421,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
             "TP-Link Tapo C200 hoy: $558.16 MXN (espera)",
             "https://meli.la/27vEFE8"),
         "xiaomi-tv-box-s-3rd-gen": (
-            "Xiaomi TV Box S (3rd Gen) hoy: $1,689 MXN (buen precio)",
+            "Xiaomi TV Box S (3rd Gen) hoy: $1,859 MXN (espera)",
             "https://meli.la/1yzhnQQ"),
         "8bitdo-ultimate-2c": (
             "8BitDo Ultimate 2C hoy: MX$314.60–414.60 (buen precio)",

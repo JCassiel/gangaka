@@ -792,7 +792,9 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3146
     assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 949
     assert by_id["amazon-echo-pop"]["price"]["amount"] == 929
-    assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 517
+    # Mantenimiento 4 dic 2026: re-verificado en vivo, $579
+    # (Todostore, Tienda oficial; Coolbox ya no aparece).
+    assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 579
     assert by_id["ugreen-caja-ssd-m2-20gbps"]["price"]["amount"] == 617.9
     assert by_id["mountup-soporte-doble-brazo-mc8014b"]["price"]["amount"] == 782.29
     assert by_id["logitech-combo-mk250"]["price"]["amount"] == 462.44
@@ -814,7 +816,9 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 3 (4 productos, verificación en vivo 1 dic 2026, noche).
     assert by_id["xiaomi-smart-band-9-active"]["price"]["amount"] == 599
     assert by_id["tapo-c200"]["price"]["amount"] == 558.16
-    assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1689
+    # Mantenimiento 4 dic 2026: re-verificado en vivo, $1,859
+    # (Xiaomi, Tienda oficial; ARIFY $1,789 sin sello, no cuenta).
+    assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1859
     # Ronda 4 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
     assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2077.96
@@ -1391,8 +1395,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    # 221 de precio publicado + 84 de total en checkout (G03, 4 dic 2026).
-    assert len(history) == 305
+    # 226 de precio publicado + 84 de total en checkout (G03, 4 dic 2026).
+    assert len(history) == 310
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -3759,13 +3763,13 @@ def test_maintenance_queue_priorizacion():
 
 
 def test_maintenance_queue_real():
-    """G06 (rotación por importancia, 3 dic 2026): con los datos
-    reales del 3 dic, los 6 productos de cupones que vencen hoy van
-    en tier 1; después viene el top (cada 2 días) y el resto (cada
-    7 días). El destacado es el QCY MeloBuds Pro, verificado el 2
-    dic (hace 1 día): dentro de su cadencia de 2 días, así que NO
-    entra en la cola — que el destacado esté fuera es correcto, no
-    un fallo.
+    """G06 (rotación por importancia, 3 dic 2026; datos del 4 dic):
+    con los datos reales del 4 dic, los 6 productos de cupones que
+    vencen hoy van en tier 1; después viene el top (cada 2 días)
+    y el resto (cada 7 días). El destacado es el Huawei Band 10,
+    verificado hoy (4 dic): dentro de su cadencia de 2 días, así
+    que NO entra en la cola — que el destacado esté fuera es
+    correcto, no un fallo.
 
     Los cupones son sintéticos con la forma de los 5 códigos AE del
     Cyber Monday (vencieron el 3 dic 2026 y se quitaron de
@@ -3775,20 +3779,20 @@ def test_maintenance_queue_real():
     products = load("products.json")
     history = load("price_history.json")
     coupons = [
-        {"id": "mxbf18", "valid_until": "2026-12-03",
+        {"id": "mxbf18", "valid_until": "2026-12-04",
          "source_products": ["ayn-thor-max"]},
-        {"id": "mxbf7", "valid_until": "2026-12-03",
+        {"id": "mxbf7", "valid_until": "2026-12-04",
          "source_products": ["ayn-thor-base"]},
-        {"id": "mxbf2", "valid_until": "2026-12-03",
+        {"id": "mxbf2", "valid_until": "2026-12-04",
          "source_products": ["ugreen-caja-ssd-m2-20gbps"]},
-        {"id": "mxbf15", "valid_until": "2026-12-03",
+        {"id": "mxbf15", "valid_until": "2026-12-04",
          "source_products": ["8bitdo-ultimate-2c"]},
-        {"id": "pj1b7fvz044j", "valid_until": "2026-12-03",
+        {"id": "pj1b7fvz044j", "valid_until": "2026-12-04",
          "source_products": ["magcubic-hy300-pro", "8bitdo-ultimate-2"]},
     ]
     queue = B.maintenance_queue(products, coupons, history,
-                                today="2026-12-03",
-                                featured_id="qcy-melobuds-pro")
+                                today="2026-12-04",
+                                featured_id="huawei-band-10")
     top6 = [pid for pid, tier, _ in queue[:6]]
     assert all(t == "promo-por-vencer" for _, t, _ in queue[:6])
     assert set(top6) == {"ayn-thor-max", "ayn-thor-base",
@@ -3797,7 +3801,7 @@ def test_maintenance_queue_real():
     assert queue[6][1] == "top"
     assert {t for _, t, _ in queue} <= {
         "promo-por-vencer", "top", "resto"}
-    assert "qcy-melobuds-pro" not in {pid for pid, _, _ in queue}
+    assert "huawei-band-10" not in {pid for pid, _, _ in queue}
     assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
 
 

@@ -56,7 +56,7 @@ def test_hoy_mexico_es_la_fecha_en_hora_de_mexico():
 
 def test_dataset_stats_datos_reales():
     # Datos vivos 4 dic 2026: 171 productos publicados (132 tech, 39
-    # fitness), 302 observaciones (218 de ficha, 84 de checkout), del
+    # fitness), 307 observaciones (223 de ficha, 84 de checkout), del
     # 1 al 4 dic 2026 (4 días). 3 observaciones quedan fuera: una por
     # cada producto no publicado sin link de referido (MSI Claw 8 AI+,
     # ROG Xbox Ally X20, XREAL).
@@ -65,12 +65,12 @@ def test_dataset_stats_datos_reales():
     assert stats["products"] == 171
     assert stats["tech_products"] == 132
     assert stats["fitness_products"] == 39
-    assert stats["observations"] == 302
+    assert stats["observations"] == 307
     assert stats["observations_excluded"] == 3
-    assert stats["listing_observations"] == 218
+    assert stats["listing_observations"] == 223
     assert stats["checkout_observations"] == 84
     assert stats["products_with_history"] == 171
-    assert stats["products_with_2_or_more"] == 99
+    assert stats["products_with_2_or_more"] == 104
     assert stats["products_with_checkout"] == 76
     assert stats["products_with_checkout_range"] == 77
     assert stats["corroborated_drops"] == 0
@@ -86,7 +86,7 @@ def test_dataset_observations_solo_publicables_y_ordenadas():
     pub = publishable()
     hist = load("price_history.json")
     obs = B.dataset_observations(pub, hist)
-    assert len(obs) == 302
+    assert len(obs) == 307
     pub_ids = {p["id"] for p in pub}
     assert all(o["product_id"] in pub_ids for o in obs)
     # Las 3 excluidas son de Amazon MX (productos no publicados).
@@ -109,15 +109,15 @@ def test_dataset_json_estructura_y_conteos():
     assert doc["date_range"] == {"first": "2026-12-01",
                                  "last": "2026-12-04"}
     assert doc["counts"]["products"] == 171
-    assert doc["counts"]["observations"] == 302
+    assert doc["counts"]["observations"] == 307
     assert doc["counts"]["observations_excluded_not_published"] == 3
-    assert doc["counts"]["listing_observations"] == 218
+    assert doc["counts"]["listing_observations"] == 223
     assert doc["counts"]["checkout_observations"] == 84
     # Cada cifra del bloque counts es la del stats calculado.
-    assert doc["counts"]["products_with_2_or_more_observations"] == 99
+    assert doc["counts"]["products_with_2_or_more_observations"] == 104
     assert doc["counts"]["corroborated_drops"] == 0
     assert len(doc["products"]) == 171
-    assert len(doc["observations"]) == 302
+    assert len(doc["observations"]) == 307
     # Sin PII: solo las claves documentadas.
     assert set(doc.keys()) == {"dataset", "generated", "license",
                                "license_url", "attribution", "currency",
@@ -166,7 +166,7 @@ def test_dataset_csv_mismas_observaciones_que_json():
     doc = json.loads(text)
     rows = list(csv.reader(io.StringIO(B.dataset_csv(pub, hist))))
     assert rows[0] == list(B.DATASET_CSV_COLUMNS)
-    assert len(rows) == 303  # cabecera + 302 observaciones
+    assert len(rows) == 308  # cabecera + 307 observaciones
     for csv_row, obs in zip(rows[1:], doc["observations"]):
         assert csv_row[0] == obs["date"]
         assert csv_row[1] == obs["product_id"]
@@ -182,15 +182,15 @@ def test_dataset_csv_mismas_observaciones_que_json():
 def test_pagina_datos(site):
     out, summary = site
     assert summary["pages"] == 409
-    assert summary["dataset_observations"] == 302
+    assert summary["dataset_observations"] == 307
     assert summary["dataset_products"] == 171
     page = read(out, "datos", "index.html")
     assert "Deriva de precios tech y fitness en LATAM" in page
     assert "Datos abiertos" in page
     # Las cifras de la página son las del dataset.
     assert "171 productos" in page
-    assert "302 observaciones" in page
-    assert "218" in page and "84" in page
+    assert "307 observaciones" in page
+    assert "223" in page and "84" in page
     assert "2026-12-01" in page and "2026-12-04" in page
     # Descargas enlazadas, con licencia y sin predicciones.
     assert 'href="/datos/precios.json"' in page
@@ -210,12 +210,12 @@ def test_pagina_datos(site):
 def test_archivos_descargables_en_build(site):
     out, _ = site
     doc = json.loads(read(out, "datos", "precios.json"))
-    assert doc["counts"]["observations"] == 302
-    assert len(doc["observations"]) == 302
+    assert doc["counts"]["observations"] == 307
+    assert len(doc["observations"]) == 307
     assert len(doc["products"]) == 171
     assert doc["generated"] == B.hoy_mexico()
     lines = read(out, "datos", "precios.csv").splitlines()
-    assert len(lines) == 303
+    assert len(lines) == 308
     assert lines[0] == ",".join(B.DATASET_CSV_COLUMNS)
     # El CSV del build coincide con el JSON del build, fila a fila.
     rows = list(csv.reader(io.StringIO("\n".join(lines))))
