@@ -158,10 +158,12 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     assert "/blog/skullcandy-smokin-buds-360-xt/" not in blog_index
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
-    # La home lista los 3 más recientes (todos del 3 dic): el Top 5
-    # regenerado, la guía ANC y la guía «¿Vale la pena o espera?».
-    for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
+    # La home lista los 3 más recientes: la comparativa G7 SE vs
+    # Ultimate 2 (4 dic), el Top 5 regenerado y la guía «¿Vale la pena
+    # o espera?» (3 dic).
+    for slug in ("comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2",
+                 "top-5-mayor-descuento-diciembre-2026",
+                 "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
 
@@ -431,12 +433,13 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         assert link in html_text
         assert '"@type": "Article"' in html_text
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
-    # Con los 4 publicados, la home lista los 3 más recientes (todos
-    # del 3 dic): el Top 5 regenerado, la guía ANC y la guía
-    # «¿Vale la pena o espera?».
+    # Con los 4 publicados, la home lista los 3 más recientes: la
+    # comparativa G7 SE vs Ultimate 2 (4 dic), el Top 5 regenerado y
+    # la guía «¿Vale la pena o espera?» (3 dic).
     home = read(out, "index.html")
-    for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
+    for slug in ("comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2",
+                 "top-5-mayor-descuento-diciembre-2026",
+                 "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
 
 
@@ -463,12 +466,14 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
         assert f"/producto/{pid}/" in html_text
     assert "61% OFF" in html_text
     assert "48% OFF" in html_text
-    # La home lista los 3 más recientes (todos del 3 dic): el Top 5
-    # regenerado, la guía ANC y la guía «¿Vale la pena o espera?».
+    # La home lista los 3 más recientes: la comparativa G7 SE vs
+    # Ultimate 2 (4 dic), el Top 5 regenerado y la guía «¿Vale la pena
+    # o espera?» (3 dic).
     # El listicle fitness (2 dic) queda fuera del top 3.
     home = read(out, "index.html")
-    for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
+    for slug in ("comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2",
+                 "top-5-mayor-descuento-diciembre-2026",
+                 "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
 
 
