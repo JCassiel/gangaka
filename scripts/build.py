@@ -3242,9 +3242,12 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # Descuentos reales: igual que enviar-oferta (guion -> guion bajo).
     if nav_active == "descuentos-reales":
         nav_active = "descuentos_reales"
+    # Setup remoto: igual que descuentos-reales.
+    if nav_active == "setup-remoto":
+        nav_active = "setup_remoto"
     for key in ("tech", "fitness", "noticias", "blog",
-                "cupones", "eventos", "descuentos_reales", "enviar_oferta",
-                "recomendador", "paises"):
+                "cupones", "eventos", "descuentos_reales", "setup_remoto",
+                "enviar_oferta", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
@@ -3904,6 +3907,67 @@ def budget_links_html(category_id: str, pages: list,
     )
 
 
+# Setup remoto (auditoría Gemini Top 6, 3 dic 2026): categorías del
+# catálogo que sirven para armar un espacio de trabajo en casa. Solo
+# tecnología de escritorio: audio (audífonos para llamadas y roles de
+# voz), PC y hardware, tablets, celulares y hogar inteligente. Fuera:
+# wearables, equipo de entrenamiento, juegos, cocina, suplementos,
+# handhelds, consolas, TV, robots y localizadores — no son escritorio.
+SETUP_CATEGORIES = ("audio", "pc-hardware", "tablets", "celulares",
+                    "hogar-inteligente")
+
+
+def setup_groups(publishable: list, history: list) -> list:
+    """Grupos de /setup-remoto/: un grupo por categoría de
+    SETUP_CATEGORIES con al menos 1 producto publicable con precio
+    verificado. Orden dentro de cada grupo: Valor desc, precio asc,
+    id. Devuelve [{category, label, products}]."""
+    groups = []
+    for cat_id in SETUP_CATEGORIES:
+        members = [p for p in publishable
+                   if p["category"] == cat_id
+                   and p["price"]["status"] == "verified"
+                   and current_amount(p) is not None]
+        if not members:
+            continue
+        members.sort(key=lambda p: (
+            -value_score(p, history)["total"],
+            current_amount(p),
+            p["id"],
+        ))
+        groups.append({
+            "category": cat_id,
+            "label": CATEGORY_LABELS[cat_id],
+            "products": members,
+        })
+    return groups
+
+
+def setup_sections_html(groups: list, rates: dict, history: list,
+                        stores_by_id: dict) -> str:
+    """Secciones por categoría de /setup-remoto/: título + tarjetas del
+    catálogo (precio actual, mínimo observado, chip de Valor)."""
+    parts = []
+    for group in groups:
+        cards = "".join(
+            product_card(p, rates, history, stores_by_id)
+            for p in group["products"]
+        )
+        parts.append(
+            '<section class="section-block" '
+            f'aria-label="{html.escape(group["label"])}">'
+            '<div class="section-head"><div>'
+            f'<h2>{html.escape(group["label"])}</h2>'
+            "<p class=\"section-note\">"
+            f"{len(group['products'])} productos con precio verificado, "
+            "ordenados por Valor de mayor a menor.</p>"
+            "</div></div>"
+            f'<div class="product-grid">{cards}</div>'
+            "</section>"
+        )
+    return "\n".join(parts)
+
+
 def country_links_html(current: str) -> str:
     """Navegación entre países (P1-19): enlaza a las 5 páginas por país."""
     links = ""
@@ -4403,6 +4467,29 @@ def build_site(out_dir: Path) -> dict:
         "/descuentos-reales/", "descuentos-reales",
     )
 
+    # Setup remoto (auditoría Gemini Top 6, 3 dic 2026): colección
+    # conjunta con la guía de TrabajaIA. Solo productos publicables
+    # con precio verificado de SETUP_CATEGORIES, ordenados por Valor.
+    setup = setup_groups(publishable, history)
+    setup_tpl = (TEMPLATES_DIR / "setup-remoto.html").read_text(
+        encoding="utf-8")
+    setup_total = sum(len(g["products"]) for g in setup)
+    pages["/setup-remoto/"] = render_page(
+        site, rates, render_template(setup_tpl, {
+            "setup_count": setup_total,
+            "setup_sections_html": setup_sections_html(
+                setup, rates, history, stores_by_id),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Setup remoto", "/setup-remoto/")],
+            site["domain"],
+        ),
+        f"Setup remoto — {site['site_name']}",
+        "Arma tu espacio de trabajo en casa: audífonos, computadoras, "
+        "tablets y accesorios con precio verificado en México, ordenados "
+        "por Valor.",
+        "/setup-remoto/", "tech",
+    )
+
     # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
     # sin backend y sin promesa de avisos. La lista se renderiza en el
     # cliente desde /buscar.json (main.js: initSeguimientos).
@@ -4848,6 +4935,12 @@ def build_site(out_dir: Path) -> dict:
         lastmod["/enviar-oferta/"] = today
         lastmod["/descuentos-reales/"] = max(
             (p["price"].get("source_date") for p in publishable
+             if is_valid_date(p["price"].get("source_date"))),
+            default=today)
+        # Setup remoto (Top 6): la fecha más reciente de sus productos.
+        lastmod["/setup-remoto/"] = max(
+            (p["price"].get("source_date")
+             for g in setup for p in g["products"]
              if is_valid_date(p["price"].get("source_date"))),
             default=today)
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
