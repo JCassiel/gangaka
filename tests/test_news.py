@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 373  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic)
-    assert summary["posts"] == 167
+    assert summary["pages"] == 403  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic)
+    assert summary["posts"] == 168
     assert summary["drafts"] == 11
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 373
+    assert sitemap.count("<url>") == 403
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 167
+    assert feed.count("<item>") == 168
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
