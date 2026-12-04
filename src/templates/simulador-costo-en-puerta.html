@@ -1,0 +1,82 @@
+<!-- src/templates/simulador-costo-en-puerta.html — Simulador de costo en puerta (auditoría Gemini Top 7).
+     Lo que pagas puesto en tu casa: ficha + envío + impuestos − descuentos verificados.
+     Solo cifras verificadas; donde no hay dato, la página lo dice. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Simulador de costo en puerta</p>
+    <p class="eyebrow">SIN SORPRESAS EN CHECKOUT</p>
+    <h1>Simulador de costo en puerta</h1>
+    <p class="page-subtitle">El precio de la ficha no es lo que pagas: en AliExpress se suman envío e impuestos y se restan los descuentos del checkout; en Mercado Libre el precio publicado ya incluye IVA y el envío suele ser gratis. Aquí ves el desglose con cifras verificadas, producto por producto. Nada estimado, nada inventado: donde no hay dato, lo dice.</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ door_with_count }} productos con costo en puerta verificado</span>
+      <span class="meta-chip">{{ door_without_count }} sin dato suficiente</span>
+      <span class="meta-chip">PRECIOS EN MXN</span>
+    </div>
+    <p class="product-warning">Los cupones del Cyber Monday (MXBF y PJ1B7FVZ044J) vencieron el 3 dic 2026 (MXBF a las 19:59 CT; PJ1B7FVZ044J a las 17:59 CT). En {{ door_expired_count }} productos el mínimo del rango se logró con esos cupones: ese mínimo ya puede no aplicar hoy. El máximo del rango (sin cupones) sigue siendo el total verificado sin descuentos.</p>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-simulador">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">ELIGE UN PRODUCTO</p>
+      <h2 id="titulo-simulador">¿Cuánto pagarías tú?</h2>
+      <p class="section-note">Elige un producto y el simulador muestra el desglose completo con la fecha de verificación. El enlace de cada ficha también llega aquí con el producto ya elegido.</p>
+    </div>
+  </div>
+  <div class="calculator" data-door-cost>
+    <div class="calculator-field">
+      <label for="door-cost-select">Producto</label>
+      <select id="door-cost-select" data-door-cost-select>
+        <option value="">Elige un producto…</option>
+      </select>
+    </div>
+    <div class="calculator-result" data-door-cost-result aria-live="polite">Elige un producto para ver su costo en puerta.</div>
+    <script type="application/json" id="door-cost-data">{{{ door_data_json }}}</script>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-tabla">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">TODOS LOS PRODUCTOS</p>
+      <h2 id="titulo-tabla">Costo en puerta de todo el catálogo</h2>
+      <p class="section-note">Ordenados por costo en puerta, del más barato al más caro; los productos sin dato suficiente van al final, con el motivo. «Envío + impuestos» van juntos en AliExpress porque los datos verificados no separan ambos conceptos. En Mercado Libre el envío es gratis cuando la nota verificada lo confirma.</p>
+    </div>
+  </div>
+  <table class="real-discount-table"><thead><tr>
+    <th>Producto</th><th>Tienda</th><th>Precio de ficha</th><th>Envío + impuestos</th><th>Descuentos</th><th>Costo en puerta</th><th>Verificado el</th>
+  </tr></thead><tbody>
+  {{{ door_rows_html }}}
+  </tbody></table>
+  <p>El método completo está en <a href="/metodologia-radar/">Metodología del Radar</a> y en <a href="/como-verificamos/">Cómo verificamos</a>.</p>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-metodo">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CÓMO SE CALCULA</p>
+      <h2 id="titulo-metodo">Qué significa cada línea</h2>
+    </div>
+  </div>
+  <dl class="verification-meta">
+    <div class="verification-row">
+      <dt>PRECIO DE FICHA</dt>
+      <dd>El precio publicado verificado en la tienda, con su fecha de verificación en cada ficha.</dd>
+    </div>
+    <div class="verification-row">
+      <dt>ENVÍO + IMPUESTOS</dt>
+      <dd>En AliExpress, lo que el checkout verificado suma sobre la ficha (envío e impuestos juntos: los datos no los separan). En Mercado Libre con envío gratis confirmado, 0.</dd>
+    </div>
+    <div class="verification-row">
+      <dt>DESCUENTOS</dt>
+      <dd>Lo que el checkout verificado resta: descuentos del vendedor, cupones y Perks vigentes el día de la verificación. En Mercado Libre no hay descuentos de checkout: el precio de publicación es el total.</dd>
+    </div>
+    <div class="verification-row">
+      <dt>COSTO EN PUERTA</dt>
+      <dd>El total que pagas puesto en tu casa. En AliExpress es un rango: el mínimo con los cupones de ese día, el máximo sin cupones. En Mercado Libre es el precio de publicación.</dd>
+    </div>
+  </dl>
+  <p>En Mercado Libre México el precio publicado ya incluye IVA: no se suma nada en checkout. En AliExpress el total varía según tu cuenta (cupones, Perks y bonificaciones): el rango lo refleja. Cuando un dato no existe, la página dice «No verificado» en vez de estimarlo.</p>
+  <p>Si ves un costo que ya no cuadra, usa el botón «Reportar un problema» de la ficha: cada corrección se verifica a mano antes de publicarse.</p>
+</section>

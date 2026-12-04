@@ -838,6 +838,139 @@
     compute();
   }
 
+  // Simulador de costo en puerta (auditoría Gemini Top 7, 3 dic 2026):
+  // desglose verificado por producto desde el JSON del build. La lógica
+  // pura es doorCostBreakdown (window.__gangakaDoorCost): nunca inventa
+  // cifras — sin total verificado, devuelve un error con el motivo.
+  function doorCostBreakdown(item) {
+    // item: {id, name, store, store_name, ficha, currency,
+    // envio_impuestos, descuentos, total_min, total_max, fecha,
+    // cupones_vencidos, envio_gratis, sin_dato}.
+    if (!item) return { error: "Producto no encontrado." };
+    if (item.total_min == null || item.total_max == null) {
+      return { error: (item.sin_dato || "Costo en puerta no verificado.")
+        + " Revisa la ficha para ver el precio publicado." };
+    }
+    const cur = item.currency || "MXN";
+    const isML = item.store === "mercadolibre-mx";
+    const lines = [
+      { label: "Precio de ficha", value: formatMoney(item.ficha, cur),
+        note: "Precio publicado verificado en la tienda." },
+      { label: "Envío + impuestos",
+        value: item.envio_impuestos === 0
+          ? "Gratis" : formatMoney(item.envio_impuestos, cur),
+        note: isML
+          ? "Envío gratis según la nota verificada del producto."
+          : "Según el total de checkout verificado; envío e impuestos van juntos porque los datos no los separan." },
+      { label: "Descuentos verificados en checkout",
+        value: item.descuentos === 0 ? "Sin descuentos"
+          : "−" + formatMoney(item.descuentos, cur),
+        note: isML
+          ? "En Mercado Libre no hay descuentos de checkout: el precio de publicación es el total."
+          : "Descuentos del vendedor, cupones y Perks vigentes el día de la verificación." },
+    ];
+    const total = item.total_min === item.total_max
+      ? formatMoney(item.total_min, cur)
+      : formatMoney(item.total_min, cur) + " – "
+        + formatMoney(item.total_max, cur)
+        + (isML ? "" : " (mínimo con cupones, máximo sin cupones)");
+    const warnings = [];
+    if (item.cupones_vencidos) {
+      warnings.push("El mínimo se verificó con cupones MXBF o "
+        + "PJ1B7FVZ044J, vencidos el 3 dic 2026: hoy puede no aplicar. "
+        + "El máximo es el total sin cupones.");
+    }
+    return { lines, total, warnings, fecha: item.fecha || null,
+             name: item.name, id: item.id };
+  }
+
+  function initDoorCost() {
+    const root = document.querySelector("[data-door-cost]");
+    if (!root) return;
+    const dataEl = document.getElementById("door-cost-data");
+    const select = root.querySelector("[data-door-cost-select]");
+    const resultEl = root.querySelector("[data-door-cost-result]");
+    if (!dataEl || !select || !resultEl) return;
+    let items = [];
+    try { items = JSON.parse(dataEl.textContent || "[]"); } catch (e) { return; }
+    if (!items.length) return;
+    const byStore = {};
+    items.forEach(item => {
+      const key = item.store_name || item.store || "Tienda";
+      (byStore[key] = byStore[key] || []).push(item);
+    });
+    Object.keys(byStore).sort().forEach(storeName => {
+      const group = document.createElement("optgroup");
+      group.label = storeName;
+      byStore[storeName].slice()
+        .sort((a, b) => a.name.localeCompare(b.name, "es"))
+        .forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = item.name;
+          group.appendChild(opt);
+        });
+      select.appendChild(group);
+    });
+    function render() {
+      resultEl.textContent = "";
+      if (!select.value) {
+        resultEl.textContent = "Elige un producto para ver su costo en puerta.";
+        return;
+      }
+      const out = doorCostBreakdown(
+        items.find(i => i.id === select.value));
+      if (out.error) { resultEl.textContent = out.error; return; }
+      const title = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = out.name + " — costo en puerta: " + out.total;
+      title.appendChild(strong);
+      resultEl.appendChild(title);
+      const list = document.createElement("dl");
+      list.className = "verification-meta";
+      out.lines.forEach(line => {
+        const row = document.createElement("div");
+        row.className = "verification-row";
+        const dt = document.createElement("dt");
+        dt.textContent = line.label.toUpperCase();
+        const dd = document.createElement("dd");
+        dd.textContent = line.value + " — " + line.note;
+        row.appendChild(dt);
+        row.appendChild(dd);
+        list.appendChild(row);
+      });
+      resultEl.appendChild(list);
+      out.warnings.forEach(text => {
+        const warn = document.createElement("p");
+        warn.className = "product-warning";
+        warn.textContent = text;
+        resultEl.appendChild(warn);
+      });
+      if (out.fecha) {
+        const date = document.createElement("p");
+        date.className = "real-discount-meta";
+        date.textContent = "Verificado el " + out.fecha + ".";
+        resultEl.appendChild(date);
+      }
+      const link = document.createElement("p");
+      const anchor = document.createElement("a");
+      anchor.href = "/producto/" + out.id + "/";
+      anchor.textContent = "Ver la ficha de este producto →";
+      link.appendChild(anchor);
+      resultEl.appendChild(link);
+    }
+    // Preselección desde la ficha (?producto=<id>).
+    try {
+      const wanted = new URLSearchParams(window.location.search)
+        .get("producto");
+      if (wanted && items.some(i => i.id === wanted)) {
+        select.value = wanted;
+      }
+    } catch (e) { /* sin URLSearchParams: se queda el placeholder */ }
+    select.addEventListener("change", render);
+    render();
+  }
+
   function initWebVitals() {
     if (!("PerformanceObserver" in window) || !navigator.sendBeacon) return;
     let lcp = null, cls = 0, inp = null, sent = false;
@@ -1170,6 +1303,7 @@
     window.__gangakaCategories = { categoriesNextState };
     window.__gangakaReport = { reportMailto, REPORT_TYPE_LABELS };
     window.__gangakaSubmitOffer = { submitOfferMailto, SUBMIT_STORES };
+    window.__gangakaDoorCost = { doorCostBreakdown };
   }
 
   // Reporte estructurado de problemas (G-REPORT, 3 dic 2026): tipo de
@@ -1474,6 +1608,7 @@
     initSubmitOffer();
     initClickTracking();
     initCalculator();
+    initDoorCost();
     initCouponCopy();
     initWebVitals();
     initRecommender();
