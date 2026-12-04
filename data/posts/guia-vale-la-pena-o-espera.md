@@ -1,0 +1,87 @@
+---
+slug: guia-vale-la-pena-o-espera
+date: 2026-12-03
+updated: 2026-12-03
+type: listicle
+title: "¿Comprar ahora o esperar? Cómo decidir con el historial"
+description: "Si está en su mínimo, compra; si está más de 5% arriba, espera. Cómo leer el historial de precios, con ejemplos reales verificados en diciembre de 2026."
+image: guia-vale-la-pena-o-espera.jpg
+image_alt: "Control GameSir G7 SE"
+image_credit: "Foto oficial del producto (GameSir)"
+buy_products: ["gamesir-g7-se", "mario-kart-world-switch-2", "anker-soundcore-space-q45", "huawei-freeclip-2", "tapo-c200"]
+---
+
+El % OFF grande no significa que sea buen momento para comprar. Lo que decide es otra cosa: dónde está el precio hoy comparado con el mínimo que hemos visto en la tienda. Si está en su mínimo, compra. Si está más de 5% arriba, espera. Esta guía te enseña a leerlo en cualquier ficha de Gangaka, con ejemplos reales de hoy.
+
+## Lo esencial
+
+- **La regla en una línea:** en su mínimo observado → compra; hasta 5% arriba → buen precio; más de 5% arriba → espera.
+- **El % OFF se mide contra el mínimo, no contra la lista:** el descuento real de hoy es cuánto está el precio sobre el mínimo que hemos observado en la tienda.
+- **La lista puede estar inflada:** si la lista es 5 veces o más el mínimo observado, el descuento anunciado no es un ahorro real.
+- **Sin historial no hay regla:** con 1 sola observación el "mínimo" es el precio de hoy. Hoy, 21 de los 170 productos con precio verificado tienen mínimo corroborado; los otros 149 aún están recopilando historial.
+- **Diciembre tiene sus días:** el 12/12 es el sábado 12 de diciembre, dentro de la Navidad de AliExpress (7–13 dic); después vienen las ofertas de temporada (15–18 dic), el Brand Day (20–23 dic) y el Payday (25–28 dic, por confirmar para México).
+
+## 1. La regla en 30 segundos
+
+Abre la ficha y busca el medidor de Valor y el bloque de Descuento real. Ahí está todo:
+
+- **En su mínimo (0% sobre): compra.** El medidor dice "En su mínimo observado" y el bloque de Descuento real dice "Hoy está en su mínimo observado". Es el mejor precio que hemos registrado.
+- **Hasta 5% sobre su mínimo: buen precio, compra si lo necesitas.** La ficha dice "Está sobre su mínimo: buen precio".
+- **Más de 5% sobre su mínimo: espera.** La ficha dice "Está sobre su mínimo: espera" y el medidor se topa en 59, aunque el descuento y las reseñas sean buenos. Eso no es un castigo: es el sitio diciéndote que el precio ya estuvo más bajo y puede volver.
+- **Sin historial suficiente: no hay mínimo contra el que comparar.** La ficha dice "Sin historial suficiente" y "Nuevo en el Radar: primera verificación". Con 1 observación no se puede afirmar nada: decide por lo que necesitas, no por el % OFF.
+
+## 2. Cómo leer el medidor de Valor
+
+El medidor de cada ficha es un puntaje de 0 a 100 con tres componentes, todos desde datos verificados:
+
+- **Precio contra el mínimo: 50 puntos.** En su mínimo vale 50; a menos de 5% del mínimo, 42; a menos de 10%, 34; a menos de 20%, 22; a menos de 35%, 10; más arriba, 0. Con historial corto (menos de 7 observaciones) el máximo en su mínimo es 38, no 50: con 2 observaciones el mínimo aún no está confirmado, y el medidor lo dice.
+- **Descuento contra la lista: 25 puntos.** 40% OFF o más vale 25; 30%, 20; 20%, 14; 10%, 8; menos, 4. Sin precio de lista publicado vale 8, neutro: no es un suspenso, es que no hay dato.
+- **Calidad verificada: 25 puntos.** La valoración y el número de opiniones reales: 4.8/5 con más de 100 opiniones vale 25. Sin rating verificado vale 8, neutro.
+
+Las etiquetas son: 80–100 Excelente valor, 60–79 Buen valor, 40–59 Valor regular y 0–39 Mejor esperar. Y hay una regla de coherencia: si el precio está más de 5% sobre su mínimo, el total se topa en 59. Mira el [Huawei FreeClip 2](/producto/huawei-freeclip-2/): hoy cuesta MX$2,451.34, un 7% sobre su mínimo de MX$2,299.00, con 39% OFF contra lista y 4.9/5 con 1,674 opiniones. Sin el tope sumaría 79; con el tope queda en 59, Valor regular. El descuento y las reseñas son buenos, pero el precio ya estuvo más bajo: eso es lo que pesa.
+
+## 3. El descuento real: contra el mínimo, no contra la lista
+
+El % OFF que anuncia la tienda se calcula contra su precio de lista, y la lista la pone el vendedor. El descuento real de Gangaka se calcula contra el mínimo observado en la tienda: cuánto está hoy el precio por encima del precio más bajo que hemos visto. 0% significa que hoy está en su mínimo. Para afirmarlo, el mínimo tiene que estar corroborado: al menos 2 observaciones en 2 días distintos. Con menos, la ficha dice "Sin historial suficiente" y no se inventa ningún descuento.
+
+El caso que lo explica todo es el [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/): hoy cuesta MX$806.04, en su mínimo observado, con Valor 71 (Buen valor) y 4.9/5 con 1,214 opiniones. Buen precio. Pero su lista declarada es MX$9,940.13: 12.3 veces su mínimo. Una lista 5 veces el mínimo ya se marca como inflada; esta es 12.3 veces. El −92% que saldría de esa lista es falso, y por eso la ficha no publica ningún % OFF. El precio es bueno; el descuento anunciado, no.
+
+El caso contrario es [Mario Kart World](/producto/mario-kart-world-switch-2/): lista MX$1,999 con 32% OFF validado, hoy MX$1,364.75 en su mínimo observado, Valor 83 (Excelente valor). Ahí el descuento sí es real, porque el precio de hoy está en su mínimo.
+
+## 4. Los ciclos de diciembre: cuándo se mueven los mínimos
+
+Los mínimos no se mueven todos los días: se mueven en las campañas grandes. El calendario documentado de diciembre es:
+
+- **Navidad de AliExpress, 7–13 de diciembre**, con calentamiento desde el 5. El día fuerte es el **12/12, el sábado 12 de diciembre**.
+- **Calendario de Adviento de Mercado Libre, desde el 1 de diciembre**: un regalo por día en la app.
+- **Ofertas de temporada de AliExpress, 15–18 de diciembre.**
+- **Brand Day de AliExpress, 20–23 de diciembre.**
+- **Payday de AliExpress, 25–28 de diciembre, por confirmar para México.**
+
+El Cyber Monday de AliExpress terminó el 3 de diciembre a las 19:59: sus cupones ya no aplican. Entre campañas, el precio suele estar quieto o subir; en campaña, es cuando un producto puede tocar un mínimo nuevo. Eso no significa que vaya a bajar: Gangaka no garantiza que un precio baje en el 12/12 ni en ninguna campaña. Lo que garantiza es decirte dónde está hoy contra su mínimo, para que decidas con datos y no con el % OFF.
+
+## 5. Cinco casos reales de hoy
+
+Los cinco con cifras verificadas el 2 y 3 de diciembre de 2026:
+
+| Producto | Hoy | Mínimo observado | Sobre el mínimo | Valor | Qué hacer |
+| --- | --- | --- | --- | --- | --- |
+| [GameSir G7 SE](/producto/gamesir-g7-se/) | MX$768.52 | MX$768.52 | 0% | 71 · Buen valor | Compra |
+| [Mario Kart World](/producto/mario-kart-world-switch-2/) | MX$1,364.75 | MX$1,364.75 | 0% | 83 · Excelente valor | Compra |
+| [Space Q45](/producto/anker-soundcore-space-q45/) | MX$1,599.01 | MX$1,557.69 | +3% | 84 · Excelente valor | Compra |
+| [FreeClip 2](/producto/huawei-freeclip-2/) | MX$2,451.34 | MX$2,299.00 | +7% | 59 · Valor regular | Espera |
+| [Tapo C200](/producto/tp-link-tapo-c200/) | MX$558.16 | MX$499.00 | +12% | 51 · Valor regular | Espera |
+
+El Q45 merece un matiz: está a 3% de su mínimo, pero su Valor es 84, Excelente valor, con 4.8/5 y 4,076 opiniones. A 3% no hay nada que esperar: la diferencia con su mínimo es de MX$41.32. El FreeClip 2 y el Tapo C200 son el caso contrario: 7% y 12% sobre su mínimo, con Valor regular. Si no los necesitas hoy, espera a que vuelvan a su mínimo; si los necesitas hoy, paga sabiendo que estás MX$152.34 y MX$59.16 arriba de lo que ya costaron.
+
+## Para quién es cada caso
+
+- **GameSir G7 SE y Mario Kart World:** si los quieres, hoy es el momento: están en su mínimo observado.
+- **Space Q45:** si lo quieres, hoy también es buen momento: está a 3% de su mínimo y su Valor es 84.
+- **FreeClip 2 y Tapo C200:** si no los necesitas ya, espera al siguiente ciclo del calendario; si los necesitas hoy, compra sabiendo cuánto pagas de más.
+
+## La recomendación corta
+
+Antes de comprar, abre la ficha y busca dos cosas: el medidor de Valor y el bloque de Descuento real. Si el precio está en su mínimo o a menos de 5%, compra. Si está más de 5% arriba, espera al siguiente ciclo — el 12/12 es el sábado 12 de diciembre — y vuelve a revisar. Y si la ficha dice "Sin historial suficiente", no hay mínimo contra el que comparar: decide por lo que necesitas, no por el % OFF.
+
+Precios verificados en vivo el 3 de diciembre de 2026 (GameSir G7 SE, Space Q45 y 8BitDo Ultimate 2) y el 2 de diciembre (Mario Kart World, FreeClip 2 y Tapo C200). Los precios pueden moverse: cada ficha muestra el precio actual y su mínimo observado. Gangaka no garantiza que un precio vaya a bajar en el 12/12 ni en ninguna campaña. El método completo está en [Metodología del Radar](/metodologia-radar/) y [Descuentos reales](/descuentos-reales/); el calendario, en [Eventos](/eventos/). Si tu presupuesto manda, empieza por [Audio por menos de MX$500](/alternativas/audio/menos-de-500/) o [Wearables por menos de MX$500](/alternativas/wearables/menos-de-500/).
