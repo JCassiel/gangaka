@@ -31,9 +31,29 @@ import tempfile
 import unicodedata
 import urllib.parse
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+
+# Zona horaria del sitio: America/Mexico_City. El build corría en UTC
+# y fechaba un día después entre las 18:00 y las 23:59 CST (p. ej.
+# /datos/ decía "generado el 4 dic" a las 23:00 del 3 dic). TODAS
+# las fechas que produce el build (no las fechas verificadas de los
+# datos) salen del helper hoy_mexico().
+ZONA_HORARIA_SITIO = ZoneInfo("America/Mexico_City")
+
+
+def hoy_mexico() -> str:
+    """Fecha de hoy en America/Mexico_City, ISO (AAAA-MM-DD).
+
+    Si el sistema no tiene la zona horaria (sin tzdata), usa la fecha
+    local en vez de romper el build.
+    """
+    try:
+        return datetime.now(ZONA_HORARIA_SITIO).date().isoformat()
+    except Exception:  # noqa: BLE001 - sin tzdata, fecha local
+        return date.today().isoformat()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -424,7 +444,7 @@ def active_coupons(coupons: list, today: str | None = None) -> list:
     """Cupones vigentes (P0-8): sin fecha de vencimiento publicada, o con
     vencimiento hoy o después. Los vencidos no se muestran ni entran en
     la calculadora."""
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico()
     return [c for c in coupons
             if c.get("valid_until") is None or c["valid_until"] >= today]
 
@@ -1422,7 +1442,7 @@ def dataset_stats(publishable: list, history: list) -> dict:
     counts = Counter(o["product_id"] for o in obs)
     analisis = caidas_analisis(publishable, history)
     return {
-        "generated": date.today().isoformat(),
+        "generated": hoy_mexico(),
         "products": len(publishable),
         "observations": len(obs),
         "observations_excluded": len(history) - len(obs),
@@ -2283,7 +2303,7 @@ EVENT_STATUS_LABELS = {
 def event_status(event: dict, today: str | None = None) -> str:
     """Estado de un evento según las fechas: por confirmar, próximo,
     en curso, termina hoy o terminado."""
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico()
     if event.get("por_confirmar"):
         return "por confirmar"
     inicio = event["fecha_inicio"]
@@ -2316,7 +2336,7 @@ def events_list_html(events: list, stores_by_id: dict,
                      today: str | None = None) -> str:
     """Calendario de eventos (G-EVENT): ordenados por fecha de inicio,
     con estado, tienda, fechas y fuente. Sin evento no hay tarjeta."""
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico()
     ordered = sorted(events, key=lambda e: e["fecha_inicio"])
     items = []
     for e in ordered:
@@ -3607,7 +3627,7 @@ def rss_feed_xml(posts: list, site: dict) -> str:
             "</item>"
         )
     last_build = (pubdate(max(p["date"] for p in posts)) if posts
-                  else pubdate(date.today().isoformat()))
+                  else pubdate(hoy_mexico()))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
@@ -3928,7 +3948,7 @@ def freshness_state(product: dict, today: str | None = None) -> str:
     o "desactualizado" (>7 días). Sin fecha: "sin-fecha". La ficha ya
     muestra la edad exacta ("Verificado hace N días"); el estado es la
     señal que usa la cola de mantenimiento, no otro texto en el sitio."""
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico()
     sd = product["price"].get("source_date")
     if not is_valid_date(sd):
         return "sin-fecha"
@@ -3953,7 +3973,7 @@ def maintenance_queue(products: list, coupons: list, history: list,
     4. estable: el resto, por verificación más antigua (ciclo 3–7 días).
     Devuelve [(product_id, tier, motivo)] sin duplicados: cada producto
     sale una sola vez, en su segmento de mayor prioridad."""
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico()
     ref = date.fromisoformat(today)
     by_id = {p["id"]: p for p in products}
     queue: list = []
@@ -4012,7 +4032,7 @@ def verified_freshness(product: dict, today: str | None = None) -> str:
     sd = product["price"].get("source_date")
     if not is_valid_date(sd):
         return ""
-    ref = date.fromisoformat(today) if today else date.today()
+    ref = date.fromisoformat(today or hoy_mexico())
     delta = (ref - date.fromisoformat(sd)).days
     if delta <= 0:
         return "Verificado hoy"
@@ -4928,7 +4948,7 @@ def build_site(out_dir: Path) -> dict:
     errores_tpl = (TEMPLATES_DIR / "errores.html").read_text(encoding="utf-8")
     ref_date = max((p["price"].get("source_date") for p in publishable
                     if is_valid_date(p["price"].get("source_date"))),
-                   default=date.today().isoformat())
+                   default=hoy_mexico())
     empty_state = ""
     if not deals:
         empty_state = (
@@ -5545,7 +5565,7 @@ def build_site(out_dir: Path) -> dict:
         # cambian a diario); fichas: fecha de verificación del precio;
         # posts: fecha de actualización del post; índices: lo más
         # reciente que listan.
-        today = date.today().isoformat()
+        today = hoy_mexico()
         lastmod: dict[str, str] = {"/": today}
         lastmod["/blog/"] = max(
             (p["updated"] for p in posts if p["type"] != "news"),

@@ -12,8 +12,10 @@ from __future__ import annotations
 import json
 import sys
 import urllib.request
-from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build import hoy_mexico  # noqa: E402 - fecha del build en hora de México
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RATES_FILE = ROOT_DIR / "data" / "rates.json"
@@ -44,7 +46,7 @@ def main() -> int:
         return 0
     new_rates = {
         "base": "USD",
-        "date": date.today().isoformat(),
+        "date": hoy_mexico(),
         "rates": {c: api_rates[c] for c in CURRENCIES},
         "source": "ExchangeRate-API (open.er-api.com)",
     }
