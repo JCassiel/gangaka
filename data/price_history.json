@@ -2522,5 +2522,45 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 641,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "huawei-band-10",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1859,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "xiaomi-tv-box-s-3rd-gen",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 579,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "amazon-fire-tv-stick-4k-select",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 4699,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "sony-wh-1000xm5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1925,
+    "currency": "MXN",
+    "date": "2026-12-04",
+    "product_id": "huawei-freeclip",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

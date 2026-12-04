@@ -175,9 +175,9 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $2,999 MXN, 36% OFF. Precio efectivo $1,910 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,232 opiniones), +5,000 vendidos, MÁS VENDIDO, envío gratis. Modelo T0017, Bluetooth 5.3, IP54. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $2,999 MXN, 35% OFF. Precio efectivo $1,910 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: CompuDeal, Tienda oficial, vendido por Mercado Libre, 4.9/5 (5,278 opiniones), +5,000 vendidos, MÁS VENDIDO, envío gratis. Modelo T0017, Bluetooth 5.3, IP54. Verificado en vivo 4 dic 2026.",
       "source": "Mercado Libre MX — CompuDeal, Tienda oficial (MLM29351013)",
-      "source_date": "2026-12-01",
+      "source_date": "2026-12-04",
       "status": "verified"
     },
     "stores": [
@@ -205,9 +205,9 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio efectivo $4,684 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Tienda oficial Sony, Mercado Líder Platinum, 4.8/5 (5,889 opiniones), envío gratis. Precio oficial más bajo visto (ofertas no oficiales desde $3,998). Verificado en vivo 1 dic 2026.",
+      "note": "Precio efectivo $4,684 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Tienda oficial Sony, Mercado Líder Platinum, 4.8/5 (5,813 opiniones), envío gratis. Precio oficial más bajo visto (ofertas no oficiales desde $3,998). Verificado en vivo 4 dic 2026.",
       "source": "Mercado Libre MX — Tienda oficial Sony (MLM19176887)",
-      "source_date": "2026-12-01",
+      "source_date": "2026-12-04",
       "status": "verified"
     },
     "stores": [
@@ -457,7 +457,7 @@
   {
     "category": "pc-hardware",
     "external_ids": {
-      "mercadolibre-mx": "MLM4686055490"
+      "mercadolibre-mx": "MLM62234964"
     },
     "id": "amazon-fire-tv-stick-4k-select",
     "image": "amazon-fire-tv-stick-4k-select.jpg",
@@ -467,13 +467,13 @@
     "name": "Amazon Fire TV Stick 4K Select",
     "niche": "tech",
     "price": {
-      "amount": 517,
+      "amount": 579,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Vendedor: Coolbox, Tienda oficial, Mercado Líder Platinum, 4.6/5 (7,252 opiniones), +10,000 vendidos, #2 en Media Streaming, envío gratis (llega 8–11 dic, no es FULL). Corre Vega OS 1.0, NO Android/Fire OS: restringe la instalación de apps (sin Play Store ni sideloading). Alternativa FULL en la misma ficha: Electro Shop, Tienda oficial, $599. El Fire TV Stick 4K estándar (Fire OS) cuesta $899–$999 en ML y no se carga. Verificado en vivo 1 dic 2026.",
-      "source": "Mercado Libre MX — Coolbox, Tienda oficial (MLM4686055490)",
-      "source_date": "2026-12-01",
+      "note": "Precio de lista $849 MXN, 31% OFF. Vendedor: Todostore, Tienda oficial, Mercado Líder Platinum, 4.6/5 (7,313 opiniones), +10,000 vendidos, #2 en Media Streaming, envío gratis (FULL), 4 MSI de $144.75. Corre Vega OS 1.0, NO Android/Fire OS: restringe la instalación de apps (sin Play Store ni sideloading). Alternativa FULL en la misma ficha: Electro Shop, Tienda oficial, $599. El Fire TV Stick 4K estándar (Fire OS) cuesta $899–$999 en ML y no se carga. Verificado en vivo 4 dic 2026.",
+      "source": "Mercado Libre MX — Todostore, Tienda oficial (MLM62234964)",
+      "source_date": "2026-12-04",
       "status": "verified"
     },
     "stores": [
@@ -945,9 +945,9 @@
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $1,079 MXN, 41% OFF. Precio efectivo $608.95 MXN con cupón. Vendedor: Kritech, Tienda oficial, Mercado Líder Platinum, 4.9/5 (17,874 opiniones), MÁS VENDIDO, envío gratis (FULL). Color negro. Verificado en vivo 1 dic 2026.",
+      "note": "Precio de lista $1,079 MXN, 40% OFF. Vendedor: Kritech, Tienda oficial, Mercado Líder Platinum, 4.9/5 (18,093 opiniones), MÁS VENDIDO, envío gratis (FULL), 18 meses de $46.48 con tarjeta Mercado Pago. Color negro. Verificado en vivo 4 dic 2026.",
       "source": "Mercado Libre MX — Kritech, Tienda oficial (MLM46202402)",
-      "source_date": "2026-12-01",
+      "source_date": "2026-12-04",
       "status": "verified"
     },
     "stores": [
@@ -1009,7 +1009,7 @@
   {
     "category": "hogar-inteligente",
     "external_ids": {
-      "mercadolibre-mx": "MLM2528241851"
+      "mercadolibre-mx": "MLM56348232"
     },
     "id": "xiaomi-tv-box-s-3rd-gen",
     "image": "xiaomi-tv-box-s-3rd-gen.jpg",
@@ -1019,13 +1019,13 @@
     "name": "Xiaomi TV Box S (3rd Gen)",
     "niche": "tech",
     "price": {
-      "amount": 1689,
+      "amount": 1859,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $1,999 MXN, 16% OFF. Vendedor: Xiaomi, Tienda oficial, Mercado Líder Platinum, 4.9/5 (11,741 opiniones), +10,000 vendidos, MÁS VENDIDO, envío gratis (FULL, llega 3 dic). Google TV 4K, Dolby Audio, Google Cast, 32 GB, 2 GB RAM, modelo MDZ-32-AA. La ficha muestra Dolby Audio; no se observó mención explícita a Dolby Vision. Verificado en vivo 1 dic 2026.",
-      "source": "Mercado Libre MX — Xiaomi, Tienda oficial (MLM2528241851)",
-      "source_date": "2026-12-01",
+      "note": "Precio de lista $1,999 MXN, 7% OFF. Vendedor: Xiaomi, Tienda oficial, Mercado Líder Platinum, 4.9/5 (11,810 opiniones), +10,000 vendidos, MÁS VENDIDO, envío gratis (FULL), 10 MSI de $185.90. Google TV 4K, Dolby Audio, Google Cast, 32 GB, 2 GB RAM, modelo MDZ-32-AA. La ficha muestra Dolby Audio; no se observó mención explícita a Dolby Vision. La oferta más barata de la publicación ($1,789) es de ARIFY, sin sello de Tienda oficial; la ficha sigue el precio oficial. Verificado en vivo 4 dic 2026.",
+      "source": "Mercado Libre MX — Xiaomi, Tienda oficial (MLM56348232)",
+      "source_date": "2026-12-04",
       "status": "verified"
     },
     "stores": [
