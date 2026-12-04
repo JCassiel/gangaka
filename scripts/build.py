@@ -3960,19 +3960,51 @@ def freshness_state(product: dict, today: str | None = None) -> str:
     return "desactualizado"
 
 
+# Cadencias de la rotación por importancia (G06, 3 dic 2026).
+TAMANO_TOP = 30
+CADENCIA_TOP_DIAS = 2
+CADENCIA_RESTO_DIAS = 7
+
+
 def maintenance_queue(products: list, coupons: list, history: list,
                       today: str | None = None, featured_id: str | None = None,
-                      clicks: dict | None = None) -> list:
-    """Cola de mantenimiento priorizada por segmento (G06).
+                      clicks: dict | None = None, tamano_top: int = TAMANO_TOP,
+                      cadencia_top_dias: int = CADENCIA_TOP_DIAS,
+                      cadencia_resto_dias: int = CADENCIA_RESTO_DIAS) -> list:
+    """Cola de mantenimiento priorizada por importancia (G06).
 
-    1. promo-por-vencer: productos de cupones que vencen en ≤2 días.
-    2. radar-del-dia: el destacado, si no se verificó hoy (cada 12–24 h).
-    3. con-clics: productos con clics salientes, los más viejos primero
-       (cada 24–48 h). `clicks` es {product_id: nº de clics}; sin él el
-       segmento queda vacío.
-    4. estable: el resto, por verificación más antigua (ciclo 3–7 días).
-    Devuelve [(product_id, tier, motivo)] sin duplicados: cada producto
-    sale una sola vez, en su segmento de mayor prioridad."""
+    Segmentos, de mayor a menor prioridad:
+    1. promo-por-vencer: productos de cupones vigentes que caducan
+       en <= 2 días. Entran aunque se hayan verificado hoy.
+    2. top (Tier A): los `tamano_top` productos más importantes
+       (30 por defecto), si no se verificaron en los últimos
+       `cadencia_top_dias` días (2 días por defecto).
+    3. resto (Tier B): todos los demás, si no se verificaron en
+       los últimos `cadencia_resto_dias` días (7 días por defecto).
+
+    El top se ordena por importancia descendente: primero el
+    destacado del día (`featured_id`, siempre en el top), luego
+    más reseñas (`parse_rating` sobre la nota en `price["note"]`),
+    luego más clics salientes (`clicks`, 0 si no se pasa), luego
+    mejor valor (`value_score(product, history)["total"]`, 0 si no
+    se puede calcular — nunca rompe la cola), luego mejor rating
+    como desempate y por último nombre e id ascendentes, para que
+    el orden sea determinista. Dentro de cada tier, la cola ordena
+    por mayor antigüedad de verificación y, a igual antigüedad,
+    por mayor importancia.
+
+    La cadencia es inclusiva: un producto del top verificado hace
+    exactamente 2 días entra, y uno del resto verificado hace
+    exactamente 7 días entra. Sin fecha de verificación válida
+    se considera vencido (edad 9999) y entra en su tier.
+
+    Devuelve [(product_id, tier, motivo)] sin duplicados: cada
+    producto sale una sola vez, en su segmento de mayor prioridad.
+    El tier es "promo-por-vencer", "top" o "resto"; el motivo
+    incluye la cadencia, p. ej. "verificado hace 3 días ·
+    cadencia 2 días". `history` se conserva por compatibilidad
+    con la firma anterior y alimenta `value_score`.
+    """
     today = today or hoy_mexico()
     ref = date.fromisoformat(today)
     by_id = {p["id"]: p for p in products}
@@ -3991,7 +4023,68 @@ def maintenance_queue(products: list, coupons: list, history: list,
             return 9999
         return (ref - date.fromisoformat(sd)).days
 
-    # 1. Promos por vencer: cupones vigentes que caducan en ≤2 días.
+    def _nota(producto):
+        """Nota verificada: vive en price["note"] (los productos del
+        repo no tienen nota en el nivel superior)."""
+        price = producto.get("price") or {}
+        return (price.get("note") or producto.get("note")
+                or producto.get("nota") or "")
+
+    def _valoracion_y_resenas(producto):
+        """Devuelve (rating, reseñas) o (0.0, 0) si no hay nota válida."""
+        try:
+            valoracion, resenas = parse_rating(_nota(producto))
+        except Exception:
+            return 0.0, 0
+        try:
+            valoracion = float(valoracion) if valoracion is not None else 0.0
+        except (TypeError, ValueError):
+            valoracion = 0.0
+        if isinstance(resenas, str):
+            resenas = resenas.replace(",", "").replace(".", "").replace(" ", "")
+        try:
+            resenas = int(resenas) if resenas is not None else 0
+        except (TypeError, ValueError):
+            resenas = 0
+        return valoracion, max(resenas, 0)
+
+    def _clics(pid):
+        if not clicks:
+            return 0
+        try:
+            return max(int(clicks.get(pid) or 0), 0)
+        except (TypeError, ValueError):
+            return 0
+
+    def _valor(producto):
+        """Medidor de valor 0–100 (value_score total). Defensivo: si
+        no se puede calcular (producto sintético sin precio real),
+        vale 0 y nunca rompe la cola."""
+        try:
+            total = value_score(producto, history).get("total")
+            return max(int(total), 0) if total is not None else 0
+        except Exception:
+            return 0
+
+    # Orden de importancia y conjunto del top (Tier A).
+    importancia = {}
+    for p in products:
+        valoracion, resenas = _valoracion_y_resenas(p)
+        importancia[p["id"]] = (resenas, _clics(p["id"]), _valor(p),
+                                valoracion)
+    orden_importancia = sorted(
+        products,
+        key=lambda p: (0 if p["id"] == featured_id else 1,
+                       -importancia[p["id"]][0],
+                       -importancia[p["id"]][1],
+                       -importancia[p["id"]][2],
+                       -importancia[p["id"]][3],
+                       p.get("name") or "",
+                       p["id"]))
+    posicion_importancia = {p["id"]: i for i, p in enumerate(orden_importancia)}
+    top_ids = {p["id"] for p in orden_importancia[:max(tamano_top, 0)]}
+
+    # 1. Promos por vencer: cupones vigentes que caducan en <= 2 días.
     for c in active_coupons(coupons, today):
         valid_until = c.get("valid_until")
         if not valid_until:
@@ -4000,28 +4093,32 @@ def maintenance_queue(products: list, coupons: list, history: list,
             for pid in c.get("source_products") or []:
                 add(pid, "promo-por-vencer",
                     f"cupón {c.get('code') or c['id']} vence {valid_until}")
-    # 2. Radar del día.
-    if featured_id and featured_id in by_id:
-        if age_days(by_id[featured_id]) >= 1:
-            add(featured_id, "radar-del-dia",
-                "destacado sin verificar hoy")
-    # 3. Con clics: los más viejos primero.
-    if clicks:
-        clicked = sorted(
-            (pid for pid, n in clicks.items() if n),
-            key=lambda pid: (age_days(by_id[pid]) if pid in by_id else 9999,
-                             pid))
-        for pid in clicked:
-            add(pid, "con-clics", f"{clicks[pid]} clics")
-    # 4. Catálogo estable: por verificación más antigua.
-    rest = sorted((p for p in products if p["id"] not in seen),
-                  key=lambda p: (-age_days(p), p["name"]))
-    for p in rest:
-        age = age_days(p)
-        add(p["id"], "estable",
-            f"verificado hace {age} {_dia_word(age)}")
-    return queue
 
+    # 2 y 3. Top y resto: solo entran si venció su cadencia.
+    pendientes = []
+    for p in products:
+        if p["id"] in seen:
+            continue
+        es_top = p["id"] in top_ids
+        cadencia = cadencia_top_dias if es_top else cadencia_resto_dias
+        edad = age_days(p)
+        if edad < cadencia:
+            continue
+        pendientes.append((p, es_top, cadencia, edad))
+    pendientes.sort(key=lambda item: (0 if item[1] else 1,
+                                      -item[3],
+                                      posicion_importancia[item[0]["id"]],
+                                      item[0].get("name") or ""))
+    for p, es_top, cadencia, edad in pendientes:
+        tier = "top" if es_top else "resto"
+        if edad >= 9999:
+            motivo = (f"sin fecha de verificación válida · "
+                      f"cadencia {cadencia} días")
+        else:
+            motivo = (f"verificado hace {edad} {_dia_word(edad)} · "
+                      f"cadencia {cadencia} días")
+        add(p["id"], tier, motivo)
+    return queue
 
 def verified_freshness(product: dict, today: str | None = None) -> str:
     """Frescura visible: "Verificado hoy" / "Verificado hace N días".
