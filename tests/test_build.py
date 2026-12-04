@@ -905,7 +905,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 24 AE (3 productos, verificación en vivo 2 dic 2026).
     assert by_id["anbernic-rg35xx-pro"]["price"]["amount"] == 1195.28
     assert by_id["ugreen-nexode-65w-cd244"]["price"]["amount"] == 551.40
-    assert by_id["ugreen-nexode-165w-25000mah"]["price"]["amount"] == 1497.64
+    assert by_id["ugreen-nexode-165w-25000mah"]["price"]["amount"] == 1629.10
     assert by_id["playstation-5-slim-digital-825gb"]["price"]["amount"] == 12499.55
     assert by_id["dreame-d15"]["price"]["amount"] == 3958.12
     assert by_id["jbl-flip-7"]["price"]["amount"] == 2144.35
@@ -935,8 +935,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["amazfit-bip-6"]["price"]["amount"] == 1619
     assert by_id["bose-soundlink-flex-ii"]["price"]["amount"] == 2762
     assert by_id["gamesir-tarantula-pro"]["price"]["amount"] == 1075.32
-    assert by_id["ugreen-nexode-130w-20000mah"]["price"]["amount"] == 1355.15
-    assert by_id["vention-power-bank-100w"]["price"]["amount"] == 1126.14
+    assert by_id["ugreen-nexode-130w-20000mah"]["price"]["amount"] == 1390.71
+    assert by_id["vention-power-bank-100w"]["price"]["amount"] == 1217.23
     assert by_id["gamesir-x5-lite"]["price"]["amount"] == 619.32
 
 
@@ -1395,8 +1395,8 @@ def test_historial_referencia_productos_existentes():
     ids = {p["id"] for p in load("products.json")}
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
-    # 226 de precio publicado + 84 de total en checkout (G03, 4 dic 2026).
-    assert len(history) == 310
+    # 229 de precio publicado + 87 de total en checkout (G03, 4 dic 2026).
+    assert len(history) == 316
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

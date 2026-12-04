@@ -101,10 +101,11 @@ def test_door_cost_identidad_y_conteos():
     with_door = [i for i in items if i["total_min"] is not None]
     assert len(with_door) == 170
     expired = [i for i in items if i["cupones_vencidos"]]
-    # 37 productos lograron su mínimo con MXBF/PJ1B7FVZ044J (3 dic 2026);
-    # el Ultimate 2 sale de la lista: su checkout del 4 dic ya no usa
-    # el cupón PJ1B7FVZ044J, vencido el 3 dic a las 19:59 CT.
-    assert len(expired) == 37
+    # 36 productos lograron su mínimo con MXBF/PJ1B7FVZ044J (3 dic 2026);
+    # el Ultimate 2 salió antes (su checkout del 4 dic ya no usa el cupón
+    # PJ1B7FVZ044J) y ahora sale el Nexode 165W (su checkout del 4 dic ya
+    # no usa el cupón MXBF4), ambos vencidos el 3 dic a las 19:59 CT.
+    assert len(expired) == 36
     for item in items:
         assert item["currency"] == "MXN"
         if item["total_min"] is None:
@@ -148,7 +149,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert "Simulador de costo en puerta" in page
     assert "170 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
-    assert "37 productos el mínimo" in page
+    assert "36 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
     # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page
