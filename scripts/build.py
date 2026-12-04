@@ -2731,6 +2731,118 @@ def format_range(lo: float, hi: float, currency: str) -> str:
     return f"{format_money(lo, currency)}–{format_money(hi, currency)}"
 
 
+FREE_SHIPPING_RE = re.compile(r"env[ií]o gratis", re.IGNORECASE)
+EXPIRED_COUPON_RE = re.compile(r"MXBF\d*|PJ1B7FVZ044J", re.IGNORECASE)
+
+
+def door_cost(product: dict, stores_by_id: dict | None = None) -> dict:
+    """Desglose verificado del costo en puerta (Top 7 auditoría Gemini).
+
+    Costo en puerta = lo que paga el comprador puesto en su casa: precio
+    de ficha + envío + impuestos − descuentos verificados en checkout.
+    Solo cifras verificadas en vivo o ya registradas en products.json;
+    nunca se inventan envíos, impuestos ni cupones.
+
+    - AliExpress con rango de checkout: el total verificado ya incluye
+      envío + impuestos − descuentos. Los datos no separan envío de
+      impuestos, así que van juntos en una sola línea
+      (checkout_max − ficha). Los descuentos son
+      (checkout_max − checkout_min).
+    - Mercado Libre con «envío gratis» en la nota verificada: el precio
+      de publicación es el total en puerta (en ML México el precio
+      publicado ya incluye IVA).
+    - Sin ninguno de los dos: total None con el motivo en «sin_dato».
+      «cupones_vencidos» marca los productos cuyo mínimo se logró con
+      los cupones MXBF / PJ1B7FVZ044J del Cyber Monday, vencidos el
+      3 dic 2026.
+    """
+    price = product["price"]
+    note = price.get("note") or ""
+    store = first_linked_store(product)
+    item = {
+        "id": product["id"],
+        "name": product["name"],
+        "store": store,
+        "store_name": ((stores_by_id or {}).get(store) or {}).get(
+            "name", store or ""),
+        "ficha": price.get("amount"),
+        "currency": price.get("currency") or "MXN",
+        "envio_impuestos": None,
+        "descuentos": None,
+        "total_min": None,
+        "total_max": None,
+        "fecha": price.get("source_date"),
+        "cupones_vencidos": False,
+        "envio_gratis": False,
+        "sin_dato": None,
+    }
+    if price.get("status") != "verified" or item["ficha"] is None:
+        item["sin_dato"] = "Precio pendiente de verificación."
+        return item
+    rng = checkout_range(product)
+    if rng is not None:
+        item["envio_impuestos"] = round(rng[1] - item["ficha"], 2)
+        item["descuentos"] = round(rng[1] - rng[0], 2)
+        item["total_min"], item["total_max"] = rng
+        item["cupones_vencidos"] = (
+            item["descuentos"] > 0
+            and EXPIRED_COUPON_RE.search(note) is not None)
+        return item
+    if store == "mercadolibre-mx" and FREE_SHIPPING_RE.search(note):
+        item["envio_impuestos"] = 0.0
+        item["descuentos"] = 0.0
+        item["total_min"] = item["total_max"] = item["ficha"]
+        item["envio_gratis"] = True
+        return item
+    if store == "mercadolibre-mx":
+        item["sin_dato"] = ("Envío no verificado: la nota del producto no "
+                            "confirma envío gratis.")
+    else:
+        item["sin_dato"] = ("Sin total de checkout verificado ni envío "
+                            "verificado para esta tienda.")
+    return item
+
+
+def door_cost_rows_html(items: list) -> str:
+    """Filas de la tabla de /simulador-costo-en-puerta/: un producto por
+    fila, ordenados por costo en puerta ascendente; sin dato al final,
+    con el motivo. La moneda siempre va etiquetada (format_money)."""
+    def sort_key(item):
+        total = item["total_min"]
+        return ((0, total, item["name"]) if total is not None
+                else (1, 0, item["name"]))
+    rows = []
+    for item in sorted(items, key=sort_key):
+        cur = item["currency"]
+        fecha = (format_date_es(item["fecha"])
+                 if is_valid_date(item.get("fecha")) else "—")
+        name_cell = (f'<a href="/producto/{item["id"]}/">'
+                     f'{html.escape(item["name"])}</a>')
+        if item["total_min"] is None:
+            total_cell = ("<strong>No verificado</strong><br>"
+                          "<span class=\"real-discount-meta\">"
+                          f"{html.escape(item['sin_dato'])}</span>")
+            envio_cell = "—"
+            desc_cell = "—"
+        else:
+            total_cell = format_range(
+                item["total_min"], item["total_max"], cur)
+            envio_cell = ("Gratis" if item["envio_impuestos"] == 0
+                          else format_money(item["envio_impuestos"], cur))
+            desc_cell = ("—" if item["descuentos"] == 0
+                         else "−" + format_money(item["descuentos"], cur))
+        rows.append(
+            "<tr><td>" + name_cell + "</td>"
+            f"<td>{html.escape(item['store_name'])}</td>"
+            f"<td>{format_money(item['ficha'], cur)}</td>"
+            f"<td>{envio_cell}</td>"
+            f"<td>{desc_cell}</td>"
+            f"<td>{total_cell}</td>"
+            f"<td>{fecha}</td></tr>"
+        )
+    return "\n".join(rows)
+
+
 def post_price_display(product: dict) -> str:
     """Precio a mostrar en el post: rango de checkout si existe, si no
     el precio de ficha (único o rango)."""
@@ -3245,8 +3357,12 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # Setup remoto: igual que descuentos-reales.
     if nav_active == "setup-remoto":
         nav_active = "setup_remoto"
+    # Simulador de costo en puerta: igual que descuentos-reales.
+    if nav_active == "simulador-costo-en-puerta":
+        nav_active = "simulador_costo_en_puerta"
     for key in ("tech", "fitness", "noticias", "blog",
                 "cupones", "eventos", "descuentos_reales", "setup_remoto",
+                "simulador_costo_en_puerta",
                 "enviar_oferta", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
@@ -4490,6 +4606,34 @@ def build_site(out_dir: Path) -> dict:
         "/setup-remoto/", "tech",
     )
 
+    # Simulador de costo en puerta (auditoría Gemini Top 7, 3 dic 2026):
+    # desglose verificado por producto: ficha + envío + impuestos −
+    # descuentos = total puesto en casa. Solo cifras verificadas.
+    door_items = [door_cost(p, stores_by_id) for p in publishable]
+    door_with = [i for i in door_items if i["total_min"] is not None]
+    door_without = [i for i in door_items if i["total_min"] is None]
+    door_expired = [i for i in door_items if i["cupones_vencidos"]]
+    door_tpl = (TEMPLATES_DIR / "simulador-costo-en-puerta.html"
+                ).read_text(encoding="utf-8")
+    pages["/simulador-costo-en-puerta/"] = render_page(
+        site, rates, render_template(door_tpl, {
+            "door_with_count": len(door_with),
+            "door_without_count": len(door_without),
+            "door_expired_count": len(door_expired),
+            "door_rows_html": door_cost_rows_html(door_items),
+            "door_data_json": json.dumps(door_items, ensure_ascii=False),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"),
+             ("Simulador de costo en puerta", "/simulador-costo-en-puerta/")],
+            site["domain"],
+        ),
+        f"Simulador de costo en puerta — {site['site_name']}",
+        "Cuánto pagas de verdad por un producto puesto en tu casa: "
+        "precio + envío + impuestos − descuentos verificados. Solo "
+        "cifras verificadas, sin estimaciones.",
+        "/simulador-costo-en-puerta/", "simulador-costo-en-puerta",
+    )
+
     # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
     # sin backend y sin promesa de avisos. La lista se renderiza en el
     # cliente desde /buscar.json (main.js: initSeguimientos).
@@ -4588,6 +4732,11 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": ficha_price_html(p, rates),
             "checkout_html": checkout_html(p),
+            "door_cost_link_html": (
+                '<p class="product-blog-link"><a href="/simulador-costo-en-puerta/'
+                f'?producto={p["id"]}">Ver el desglose en puerta de este '
+                "producto →</a></p>"
+            ),
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
@@ -4941,6 +5090,12 @@ def build_site(out_dir: Path) -> dict:
         lastmod["/setup-remoto/"] = max(
             (p["price"].get("source_date")
              for g in setup for p in g["products"]
+             if is_valid_date(p["price"].get("source_date"))),
+            default=today)
+        # Simulador de costo en puerta (Top 7): como descuentos-reales,
+        # la fecha más reciente de los productos publicables.
+        lastmod["/simulador-costo-en-puerta/"] = max(
+            (p["price"].get("source_date") for p in publishable
              if is_valid_date(p["price"].get("source_date"))),
             default=today)
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
