@@ -41,7 +41,9 @@ def test_articulo_rg_dds_cifras_verificadas(site):
     out, _ = site
     page = read(out, "noticias", SLUG, "index.html")
     # Precio verificado en checkout + ficha + lista (3 dic 2026).
-    assert "MX$5,140.90" in page
+    # Re-verificado a las 20:08: el cupón PZGJMQY0GLFY ya venció
+    # (17:59:59) y el total subió de MX$5,140.90 a MX$6,135.90.
+    assert "MX$6,135.90" in page
     assert "MX$6,155.90" in page
     assert "MX$9,470.62" in page
     assert "MX$7,488.90" in page
@@ -75,7 +77,7 @@ def test_articulo_rg_dds_cifras_verificadas(site):
 def test_articulo_rg_dds_estructura(site):
     out, _ = site
     page = read(out, "noticias", SLUG, "index.html")
-    assert "NOTICIA · 2026-12-03 · LECTURA DE 2 MIN" in page
+    assert "NOTICIA · 2026-12-03 · LECTURA DE 3 MIN" in page  # 2 min antes de la re-verificación del cupón (3 dic 20:08)
     assert "Por Gangaka · 3 de diciembre de 2026" in page
     assert "Lo esencial" in page
     # Video oficial de unboxing incrustado (canal ANBERNIC).
