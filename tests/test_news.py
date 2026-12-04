@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 408  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic)
-    assert summary["posts"] == 168
+    assert summary["pages"] == 409  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic)
+    assert summary["posts"] == 169
     assert summary["drafts"] == 11
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 408
+    assert sitemap.count("<url>") == 409
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 168
+    assert feed.count("<item>") == 169
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -124,9 +124,9 @@ def test_home_bloque_noticias_y_navegacion(site):
     # «Noticias» en navegación principal y en el pie.
     assert 'href="/noticias/"' in home
     assert ">Noticias</a>" in home
-    # «Del blog» sigue listando guías, no noticias.
+    # «Del blog» sigue listando el blog, no noticias.
     assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
-    assert "/blog/guia-auriculares-anc-menos-1900/" in home
+    assert "/blog/comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2/" in home
     assert "/blog/guia-vale-la-pena-o-espera/" in home
 
 

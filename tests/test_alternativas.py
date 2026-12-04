@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 408
+    assert summary["pages"] == 409
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 408
+    assert sitemap.count("<url>") == 409
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",
@@ -139,7 +139,7 @@ def test_guia_cifras_coinciden_con_catalogo():
     history = load("price_history.json")
     # (hoy, mínimo observado) de cada ejemplo de la tabla.
     casos = {
-        "gamesir-g7-se": (768.52, 768.52),
+        "gamesir-g7-se": (920.50, 768.52),
         "mario-kart-world-switch-2": (1364.75, 1364.75),
         "anker-soundcore-space-q45": (1599.01, 1557.69),
         "huawei-freeclip-2": (2451.34, 2299.00),
@@ -151,10 +151,10 @@ def test_guia_cifras_coinciden_con_catalogo():
         rd = B.real_discount(p, history)
         assert rd["status"] == "ok"
         assert rd["min"] == minimo
-    # Ultimate 2: lista inflada 12.3× el mínimo.
+    # Ultimate 2: lista inflada 12.4× el mínimo.
     rd = B.real_discount(by_id["8bitdo-ultimate-2"], history)
     assert rd["inflada"] is True
-    assert round(rd["ratio"], 1) == 12.3
+    assert round(rd["ratio"], 1) == 12.4
     # FreeClip 2: el tope de coherencia (79 -> 59).
     score = B.value_score(by_id["huawei-freeclip-2"], history)
     assert score["capped"] is True
@@ -196,8 +196,8 @@ def test_guia_contenido_y_sin_promesas(site):
     assert "15–18 de diciembre" in page
     assert "20–23 de diciembre" in page
     assert "por confirmar para México" in page
-    # La lista inflada: 12.3 veces el mínimo.
-    assert "12.3 veces" in page
+    # La lista inflada: 12.4 veces el mínimo.
+    assert "12.4 veces" in page
     # Enlaces a las páginas de presupuesto y a las fichas.
     assert 'href="/alternativas/audio/menos-de-500/"' in page
     assert 'href="/alternativas/wearables/menos-de-500/"' in page
