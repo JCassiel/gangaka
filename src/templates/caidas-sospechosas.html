@@ -1,0 +1,28 @@
+<!-- src/templates/caidas-sospechosas.html — Detector de caídas sospechosas
+     (auditoría Gemini, idea restante). Una bajada de la ficha no siempre es
+     un ahorro: aquí cada caída >= 5% se contrasta con el total de checkout. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Caídas sospechosas</p>
+    <p class="eyebrow">¿BAJADA REAL O SOLO EN LA FICHA?</p>
+    <h1>Caídas de precio sospechosas</h1>
+    <p class="page-subtitle">Que la ficha baje no significa que pagues menos. Aquí contrastamos cada caída de precio de al menos 5% con el total que se paga de verdad en checkout: si la ficha bajó pero el checkout no se movió, esa bajada no es un ahorro. El historial no guarda la variante ni el listing de cada verificación, así que el detector nunca afirma la causa de una caída: marca el patrón y muestra la evidencia.</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ flag_count }} caídas marcadas</span>
+      <span class="meta-chip">{{ corrobora_count }} bajadas corroboradas</span>
+      <span class="meta-chip">{{ sin_checkout_count }} sin forma de corroborar</span>
+    </div>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-caidas">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CÓMO SE DETECTA</p>
+      <h2 id="titulo-caidas">La ficha contra el checkout</h2>
+      <p class="section-note">Solo entran las caídas de 5% o más entre dos verificaciones seguidas de la misma ficha; las menores son ruido. En AliExpress el total de checkout es lo que se paga (ficha + envío + impuestos − descuentos), así que es la prueba: si no bajó, no ahorras nada. En Mercado Libre no verificamos checkout, así que esas caídas nunca se llaman falsas: se listan aparte y se dice claro que no hay forma de contrastarlas.</p>
+    </div>
+  </div>
+  {{{ caidas_secciones }}}
+  <p>El método completo y sus límites están en <a href="/metodologia-radar/">Metodología del Radar</a> y en <a href="/como-verificamos/">Cómo verificamos</a>. Las caídas que no aparecen aquí son menores al 5% o no tienen dos observaciones seguidas que comparar: entran solas cuando el historial crece.</p>
+</section>

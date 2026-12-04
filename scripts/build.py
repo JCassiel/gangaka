@@ -1046,6 +1046,18 @@ def real_discount_html(product: dict, history: list) -> str:
         return ""
     rd = real_discount(product, history)
     cur = product["price"]["currency"]
+    # Detector de caídas: si esta ficha tuvo una caída marcada (ficha
+    # bajó sin que el checkout se moviera, rebotó, o cambió de
+    # tienda), se señala aquí con enlace al detector. La bajada
+    # corroborada y la sin checkout no manchan la ficha.
+    nota_caida = ""
+    if caidas_sospechosas_producto(product, history):
+        nota_caida = (
+            '<p class="real-discount-flag">Esta ficha tuvo una caída '
+            "de precio que no se corroboró en checkout. "
+            '<a href="/caidas-sospechosas/">Ver el detector de '
+            "caídas</a>.</p>"
+        )
     head = ('<div class="real-discount">'
             '<p class="eyebrow">DESCUENTO REAL</p>')
     if rd["status"] == "sin_historial":
@@ -1057,7 +1069,8 @@ def real_discount_html(product: dict, history: list) -> str:
             f"{_dia_word(rd['days'])}: todavía no se puede contrastar "
             "el precio de lista con precios observados. El % OFF "
             "anunciado es contra el precio de lista, no contra un "
-            "precio que hayamos visto bajar.</p></div>"
+            "precio que hayamos visto bajar.</p>"
+            + nota_caida + "</div>"
         )
     if rd["above_min_pct"] == 0:
         main = (f"Hoy está en su mínimo observado "
@@ -1085,7 +1098,7 @@ def real_discount_html(product: dict, history: list) -> str:
             "El descuento anunciado contra esa lista no es un ahorro "
             "real.</p>"
         )
-    return head + body + "</div>"
+    return head + body + nota_caida + "</div>"
 
 
 def real_discount_ranking(publishable: list, history: list) -> list:
@@ -1139,6 +1152,232 @@ def real_discount_rows_html(ranking: list) -> str:
             "</tr>"
         )
     return "".join(rows)
+
+
+# --- Detector de caídas sospechosas (auditoría Gemini, idea restante,
+# 3 dic 2026): una bajada de la ficha no siempre es un ahorro. La
+# ficha puede bajar porque cambió la variante seleccionada, porque el
+# listado anterior se agotó, o porque el descuento es solo de fachada.
+# El historial NO guarda variante ni listing por observación, así que
+# el detector nunca afirma la causa: solo contrasta la bajada con lo
+# que se paga de verdad (serie "checkout") y marca el patrón con su
+# evidencia. CAIDA_MIN_PCT: una caída menor es ruido, no una bajada.
+CAIDA_MIN_PCT = 5.0
+CAIDA_CHECKOUT_MIN_PCT = 1.0
+CAIDA_REBOTE_TOLERANCIA = 0.05
+
+
+def _serie_obs(product_id: str, history: list, series: str) -> list:
+    """Observaciones de un producto en UNA serie, ordenadas por fecha.
+    El orden es estable: dos observaciones del mismo día conservan el
+    orden del archivo (el orden en que se verificaron)."""
+    obs = [o for o in history
+           if o["product_id"] == product_id
+           and o.get("series", "listing") == series]
+    return sorted(obs, key=lambda o: o["date"])
+
+
+def caidas_de_ficha(product: dict, history: list) -> list:
+    """Caídas de la serie de ficha: pares consecutivos donde el precio
+    baja >= CAIDA_MIN_PCT %. Cada caída trae fechas, montos, % y
+    tiendas, más dos patrones que se leen en la misma pasada:
+    cambio_tienda (la observación barata es de OTRA tienda: no es el
+    mismo listado bajando, es otra oferta) y rebote (la siguiente
+    observación vuelve al 95% del precio previo: la bajada no se
+    sostuvo). La caída en sí no es sospechosa: puede ser una bajada
+    real; la sospecha la decide caida_veredicto con el checkout."""
+    cur = product["price"]["currency"]
+    obs = [o for o in _serie_obs(product["id"], history, "listing")
+           if o["currency"] == cur and o["amount"]]
+    caidas = []
+    for i in range(len(obs) - 1):
+        a, b = obs[i], obs[i + 1]
+        if b["amount"] >= a["amount"]:
+            continue
+        pct = (a["amount"] - b["amount"]) / a["amount"] * 100
+        if pct < CAIDA_MIN_PCT:
+            continue
+        rebote = (i + 2 < len(obs)
+                  and obs[i + 2]["amount"]
+                  >= a["amount"] * (1 - CAIDA_REBOTE_TOLERANCIA))
+        caidas.append({
+            "de_fecha": a["date"], "de_monto": a["amount"],
+            "a_fecha": b["date"], "a_monto": b["amount"],
+            "pct": pct,
+            "de_tienda": a.get("store"), "a_tienda": b.get("store"),
+            "cambio_tienda": a.get("store") != b.get("store"),
+            "rebote": rebote,
+        })
+    return caidas
+
+
+def _checkout_alrededor(product: dict, history: list,
+                        de_fecha: str, a_fecha: str):
+    """Checkout antes y después de la ventana de la caída: el último
+    total de checkout con fecha <= de_fecha y el primero con fecha >=
+    a_fecha. (None, None) si falta alguno: no se puede corroborar."""
+    cur = product["price"]["currency"]
+    obs = [o for o in _serie_obs(product["id"], history, "checkout")
+           if o["currency"] == cur and o["amount"]]
+    antes = [o for o in obs if o["date"] <= de_fecha]
+    despues = [o for o in obs if o["date"] >= a_fecha]
+    if not antes or not despues:
+        return None, None
+    return antes[-1]["amount"], despues[0]["amount"]
+
+
+def caida_veredicto(product: dict, history: list, caida: dict) -> dict:
+    """Veredicto de UNA caída, por precedencia: cambio_tienda, rebote,
+    y luego el checkout en la misma ventana. Tipos:
+    - cambio_tienda: otra tienda, no una bajada del mismo listado.
+    - rebote: la bajada no se sostuvo en la siguiente observación.
+    - no_corrobora: el checkout no bajó >= 1% (o subió): la ficha
+      bajó pero lo que se paga, no.
+    - corrobora: el checkout bajó >= 1% en la misma ventana.
+    - sin_checkout: no hay checkout que rodee la ventana (Mercado
+      Libre no verifica checkout): no se afirma nada, ni a favor ni
+      en contra. checkout_pct es positivo cuando el checkout bajó."""
+    v = dict(caida)
+    antes, despues = _checkout_alrededor(
+        product, history, caida["de_fecha"], caida["a_fecha"])
+    v["checkout_antes"] = antes
+    v["checkout_despues"] = despues
+    v["checkout_pct"] = None
+    if antes and despues:
+        v["checkout_pct"] = (antes - despues) / antes * 100
+    if caida["cambio_tienda"]:
+        v["tipo"] = "cambio_tienda"
+    elif caida["rebote"]:
+        v["tipo"] = "rebote"
+    elif antes is None or despues is None:
+        v["tipo"] = "sin_checkout"
+    elif v["checkout_pct"] >= CAIDA_CHECKOUT_MIN_PCT:
+        v["tipo"] = "corrobora"
+    else:
+        v["tipo"] = "no_corrobora"
+    return v
+
+
+def caidas_analisis(publishable: list, history: list) -> dict:
+    """Toda la evidencia del detector para la página: una lista por
+    tipo de veredicto, cada entrada (producto, veredicto), ordenadas
+    por % de caída desc y luego id. Solo productos verificados; las
+    caídas < 5% no entran."""
+    out = {"no_corrobora": [], "rebote": [], "cambio_tienda": [],
+           "corrobora": [], "sin_checkout": []}
+    for p in publishable:
+        if p["price"]["status"] != "verified":
+            continue
+        for c in caidas_de_ficha(p, history):
+            v = caida_veredicto(p, history, c)
+            out[v["tipo"]].append((p, v))
+    for tipo in out:
+        out[tipo].sort(key=lambda pv: (-pv[1]["pct"], pv[0]["id"]))
+    return out
+
+
+def caidas_sospechosas_producto(product: dict, history: list) -> list:
+    """Caídas marcadas de UN producto (para la nota en su ficha): solo
+    los tipos que señalan un problema (no_corrobora, rebote,
+    cambio_tienda). La bajada corroborada y la sin checkout no
+    manchan la ficha."""
+    marcadas = []
+    for c in caidas_de_ficha(product, history):
+        v = caida_veredicto(product, history, c)
+        if v["tipo"] in ("no_corrobora", "rebote", "cambio_tienda"):
+            marcadas.append(v)
+    return marcadas
+
+
+def _caida_celda_ficha(p: dict, v: dict) -> str:
+    cur = p["price"]["currency"]
+    return (f"{format_money(v['de_monto'], cur)} "
+            f"({v['de_fecha']}) → {format_money(v['a_monto'], cur)} "
+            f"({v['a_fecha']})<br><span class=\"real-discount-meta\">"
+            f"−{v['pct']:.1f}%</span>")
+
+
+def _caida_celda_checkout(p: dict, v: dict) -> str:
+    cur = p["price"]["currency"]
+    if v["checkout_antes"] is None or v["checkout_despues"] is None:
+        return "sin datos de checkout"
+    signo = "−" if v["checkout_pct"] >= 0 else "+"
+    return (f"{format_money(v['checkout_antes'], cur)} → "
+            f"{format_money(v['checkout_despues'], cur)}"
+            f"<br><span class=\"real-discount-meta\">"
+            f"{signo}{abs(v['checkout_pct']):.1f}%</span>")
+
+
+def caidas_secciones_html(analisis: dict) -> str:
+    """Las cinco secciones de /caidas-sospechosas/: cada una con su
+    tabla (producto, caída, checkout, qué significa) o, si no hay
+    casos, una línea honesta que dice que no hay ninguno hoy. El
+    orden pone primero lo que señala un problema y al final lo que
+    tranquiliza (corroborada) y lo que no se puede juzgar
+    (sin_checkout)."""
+    textos = {
+        "no_corrobora": (
+            "Caídas que no se corroboran en checkout",
+            "La ficha bajó, pero el total que se paga no se movió (o "
+            "subió): esa bajada no es un ahorro. Revisa la ficha antes "
+            "de comprar.",
+        ),
+        "rebote": (
+            "Caídas que rebotaron",
+            "La ficha bajó y en la siguiente observación volvió a su "
+            "nivel: la bajada no se sostuvo. Pudo ser una variante "
+            "distinta en esa verificación — el historial no guarda la "
+            "variante, así que no se afirma la causa.",
+        ),
+        "cambio_tienda": (
+            "Otro listado, no una bajada",
+            "La observación barata es de otra tienda: no es el mismo "
+            "listado bajando de precio, es otra oferta distinta.",
+        ),
+        "corrobora": (
+            "Bajadas corroboradas",
+            "La ficha bajó y el total en checkout bajó también: estas "
+            "sí son bajadas reales. El detector no grita a todo: cuando "
+            "la bajada es de verdad, lo dice.",
+        ),
+        "sin_checkout": (
+            "Sin forma de corroborar",
+            "La ficha bajó pero no hay total de checkout que rodee la "
+            "ventana — en Mercado Libre no verificamos checkout. Estos "
+            "precios sí se verificaron en la publicación; lo que no se "
+            "puede contrastar es lo que se paga al final. No se les "
+            "llama falsos.",
+        ),
+    }
+    partes = []
+    for tipo in ("no_corrobora", "rebote", "cambio_tienda",
+                 "corrobora", "sin_checkout"):
+        titulo, nota = textos[tipo]
+        items = analisis[tipo]
+        partes.append(
+            f'<h2>{titulo} ({len(items)})</h2><p>{nota}</p>')
+        if not items:
+            partes.append(
+                "<p>Hoy ningún caso: ninguna caída de ficha cae en "
+                "esta categoría.</p>")
+            continue
+        filas = []
+        for p, v in items:
+            filas.append(
+                "<tr>"
+                f'<td><a href="/producto/{p["id"]}/">'
+                f"{html.escape(p['name'])}</a></td>"
+                f"<td>{_caida_celda_ficha(p, v)}</td>"
+                f"<td>{_caida_celda_checkout(p, v)}</td>"
+                "</tr>"
+            )
+        partes.append(
+            '<table class="real-discount-table"><thead><tr>'
+            "<th>Producto</th><th>Caída en ficha</th>"
+            "<th>Total en checkout</th>"
+            "</tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
+        )
+    return "".join(partes)
 
 
 def flash_deals(publishable: list) -> list:
@@ -3354,6 +3593,9 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # Descuentos reales: igual que enviar-oferta (guion -> guion bajo).
     if nav_active == "descuentos-reales":
         nav_active = "descuentos_reales"
+    # Caídas sospechosas: igual que descuentos-reales.
+    if nav_active == "caidas-sospechosas":
+        nav_active = "caidas_sospechosas"
     # Setup remoto: igual que descuentos-reales.
     if nav_active == "setup-remoto":
         nav_active = "setup_remoto"
@@ -3361,7 +3603,7 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     if nav_active == "simulador-costo-en-puerta":
         nav_active = "simulador_costo_en_puerta"
     for key in ("tech", "fitness", "noticias", "blog",
-                "cupones", "eventos", "descuentos_reales", "setup_remoto",
+                "cupones", "eventos", "descuentos_reales", "caidas_sospechosas", "setup_remoto",
                 "simulador_costo_en_puerta",
                 "enviar_oferta", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
@@ -4583,6 +4825,36 @@ def build_site(out_dir: Path) -> dict:
         "/descuentos-reales/", "descuentos-reales",
     )
 
+    # Detector de caídas sospechosas (auditoría Gemini, idea restante,
+    # 3 dic 2026): una bajada de la ficha no siempre es un ahorro. La
+    # página contrasta cada caída >= 5% con el total de checkout en la
+    # misma ventana y la clasifica: no corroborada, rebotó, otro
+    # listado, corroborada o sin forma de corroborar. El historial no
+    # guarda variante ni listing, así que la causa nunca se afirma.
+    analisis_caidas = caidas_analisis(publishable, history)
+    caidas_tpl = (TEMPLATES_DIR / "caidas-sospechosas.html"
+                  ).read_text(encoding="utf-8")
+    caidas_marcadas = (len(analisis_caidas["no_corrobora"])
+                       + len(analisis_caidas["rebote"])
+                       + len(analisis_caidas["cambio_tienda"]))
+    pages["/caidas-sospechosas/"] = render_page(
+        site, rates, render_template(caidas_tpl, {
+            "flag_count": caidas_marcadas,
+            "corrobora_count": len(analisis_caidas["corrobora"]),
+            "sin_checkout_count": len(analisis_caidas["sin_checkout"]),
+            "caidas_secciones": caidas_secciones_html(analisis_caidas),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"),
+             ("Caídas sospechosas", "/caidas-sospechosas/")],
+            site["domain"]
+        ),
+        f"Caídas de precio sospechosas — {site['site_name']}",
+        "¿Bajada real o solo en la ficha? Cada caída de precio "
+        "contrastada con el total de checkout: si la ficha bajó pero "
+        "lo que se paga no, no es un ahorro.",
+        "/caidas-sospechosas/", "caidas-sospechosas",
+    )
+
     # Setup remoto (auditoría Gemini Top 6, 3 dic 2026): colección
     # conjunta con la guía de TrabajaIA. Solo productos publicables
     # con precio verificado de SETUP_CATEGORIES, ordenados por Valor.
@@ -5083,6 +5355,12 @@ def build_site(out_dir: Path) -> dict:
         lastmod["/eventos/"] = today
         lastmod["/enviar-oferta/"] = today
         lastmod["/descuentos-reales/"] = max(
+            (p["price"].get("source_date") for p in publishable
+             if is_valid_date(p["price"].get("source_date"))),
+            default=today)
+        # Detector de caídas sospechosas: como descuentos-reales, la
+        # fecha más reciente de los productos publicables.
+        lastmod["/caidas-sospechosas/"] = max(
             (p["price"].get("source_date") for p in publishable
              if is_valid_date(p["price"].get("source_date"))),
             default=today)
