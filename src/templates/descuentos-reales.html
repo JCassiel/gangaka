@@ -1,0 +1,28 @@
+<!-- src/templates/descuentos-reales.html — Descuento real (auditoría Gemini Top 3).
+     El descuento de verdad: contra el mínimo observado, no contra la lista. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Descuentos reales</p>
+    <p class="eyebrow">SIN LISTAS INFLADAS</p>
+    <h1>Descuentos reales</h1>
+    <p class="page-subtitle">El descuento de verdad se mide contra el mínimo observado en la tienda, no contra el precio de lista: si la lista dice −92% pero el precio nunca bajó de ahí, no es un ahorro. Aquí solo entran productos con al menos 2 observaciones en 2 días distintos; el precio de lista inflado no cuenta.</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ ranking_count }} productos en el ranking</span>
+      <span class="meta-chip">{{ short_count }} aún sin historial suficiente</span>
+    </div>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-ranking">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">ORDENADOS POR DESCUENTO REAL</p>
+      <h2 id="titulo-ranking">Más cerca de su mínimo, primero</h2>
+      <p class="section-note">«Sobre el mínimo» es cuánto está hoy el precio por encima del mínimo que hemos observado. 0% significa que hoy está en su mínimo. La columna de lista muestra lo que anuncia la tienda; cuando esa lista es 5 veces o más el mínimo observado, se marca como inflada.</p>
+    </div>
+  </div>
+  {{{ empty_state }}}
+  {{{ ranking_table }}}
+  <p>Los productos que no aparecen aquí tienen menos de 2 observaciones en 2 días distintos: su mínimo aún no está corroborado y no se les inventa un descuento. Entran solos cuando el historial crece.</p>
+  <p>El método completo está en <a href="/metodologia-radar/">Metodología del Radar</a> y en <a href="/como-verificamos/">Cómo verificamos</a>.</p>
+</section>

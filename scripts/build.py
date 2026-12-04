@@ -939,6 +939,208 @@ def list_discount_raw(product: dict) -> tuple[float, float] | None:
     return (parsed[0], parsed[2])
 
 
+# --- Descuento real (auditoría Gemini, 3 dic 2026, Top 3) ---
+#
+# El % OFF anunciado es contra el precio de lista, y hay listas
+# infladas (8BitDo Ultimate 2: lista MX$9,940.13 contra precio vivo
+# MX$806.04). El índice «Descuento real» mide otra cosa que el
+# medidor de Valor: la HONESTIDAD del precio de lista, comparando el
+# precio actual contra el MÍNIMO OBSERVADO en la tienda, no contra
+# la lista. Detalle y umbrales en docs/DESCUENTOS_REALES.md.
+#
+# Umbrales (conservadores, documentados):
+# - REAL_DISCOUNT_MIN_OBS / MIN_DAYS: el mínimo debe estar
+#   corroborado en al menos 2 observaciones en 2 días distintos; con
+#   1 sola observación el "mínimo" es trivialmente el precio actual
+#   y no se puede afirmar nada.
+# - LISTA_INFLADA_RATIO: lista >= 5x el mínimo observado. Una lista
+#   5 veces el precio que se ha visto en la tienda no es una
+#   referencia real; a ese ratio el descuento anunciado es humo.
+# La regla de "mínimo histórico" (>= 7 observaciones) sigue intacta:
+# nada se llama "histórico" sin 7 observaciones; aquí se habla de
+# "mínimo observado", siempre con su conteo de observaciones visible.
+REAL_DISCOUNT_MIN_OBS = 2
+REAL_DISCOUNT_MIN_DAYS = 2
+LISTA_INFLADA_RATIO = 5.0
+
+# Precio de lista DECLARADO en la nota, sin exigir el %: mismas
+# redacciones que LIST_DISCOUNT_RES, solo el grupo del precio. Sin
+# la validación del % (esa solo la pasa list_discount). Se usa SOLO
+# para comparar la lista declarada contra el mínimo observado; NUNCA
+# para publicar un % OFF (eso solo sale de list_discount).
+LIST_PRICE_RES = [
+    re.compile(r"Lista (?:MX)?\$?([\d,]+(?:\.\d+)?)\s*(?:MXN)?",
+               re.IGNORECASE),
+    re.compile(r"Precio de lista \$?([\d,]+(?:\.\d+)?)\s*MXN?",
+               re.IGNORECASE),
+    re.compile(r"\(lista (?:MX)?\$([\d,]+(?:\.\d+)?)",
+               re.IGNORECASE),
+]
+
+
+def list_price_only(product: dict) -> float | None:
+    """Precio de lista declarado en la nota verificada, o None.
+
+    No exige el % OFF ni valida consistencia: es la cifra declarada
+    por la tienda, y solo sirve para contrastarla con el mínimo
+    observado (bandera de lista inflada). Publicar un % OFF a partir
+    de aquí está prohibido: para eso existe list_discount."""
+    price = product["price"]
+    if price["status"] != "verified":
+        return None
+    note = price.get("note") or ""
+    for pattern in LIST_PRICE_RES:
+        m = pattern.search(note)
+        if m:
+            lista = float(m.group(1).replace(",", ""))
+            if lista > 0:
+                return lista
+    return None
+
+
+def real_discount(product: dict, history: list) -> dict:
+    """Índice «Descuento real» de una ficha: precio actual contra el
+    mínimo OBSERVADO (serie "listing"), no contra la lista.
+
+    status "sin_historial": menos de REAL_DISCOUNT_MIN_OBS
+    observaciones o menos de REAL_DISCOUNT_MIN_DAYS días distintos:
+    no se afirma nada (ni %, ni lista inflada); el dict solo trae el
+    conteo para el texto honesto.
+    status "ok": above_min_pct = % que el precio actual está SOBRE
+    su mínimo observado (0 = en su mínimo), ROUND_HALF_UP; lista =
+    precio de lista declarado (o None); pct_lista = % OFF validado
+    (o None); inflada = lista >= LISTA_INFLADA_RATIO x mínimo.
+    Sin precio verificado: "sin_historial" con count 0."""
+    cur = current_amount(product)
+    stats = price_history_stats(product["id"], history,
+                                product["price"]["currency"])
+    base = {"status": "sin_historial", "count": stats["count"],
+            "days": stats["days"], "min": stats["min"],
+            "current": cur, "above_min_pct": None, "lista": None,
+            "pct_lista": None, "inflada": False, "ratio": None}
+    if cur is None or not stats["min"]:
+        return base
+    if (stats["count"] < REAL_DISCOUNT_MIN_OBS
+            or stats["days"] < REAL_DISCOUNT_MIN_DAYS):
+        return base
+    lo = stats["min"]
+    raw = (Decimal(str(cur - lo)) / Decimal(str(lo)) * 100)
+    above = int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    lista = list_price_only(product)
+    disc = list_discount(product)
+    ratio = (lista / lo) if lista else None
+    return {**base, "status": "ok", "above_min_pct": above,
+            "lista": lista,
+            "pct_lista": disc[1] if disc else None,
+            "inflada": ratio is not None and ratio >= LISTA_INFLADA_RATIO,
+            "ratio": ratio}
+
+
+def real_discount_html(product: dict, history: list) -> str:
+    """Bloque «Descuento real» para la ficha. Vacío si el precio está
+    pendiente (sin precio no hay descuento que medir). Sin historial
+    suficiente: texto honesto sin cifras afirmadas. Con historial: el
+    precio actual contra el mínimo observado, el % OFF anunciado
+    (solo si está validado) y la bandera de lista inflada."""
+    if product["price"]["status"] != "verified":
+        return ""
+    rd = real_discount(product, history)
+    cur = product["price"]["currency"]
+    head = ('<div class="real-discount">'
+            '<p class="eyebrow">DESCUENTO REAL</p>')
+    if rd["status"] == "sin_historial":
+        n = rd["count"]
+        return (
+            head
+            + "<p><strong>Sin historial suficiente.</strong> Solo "
+            f"{n} {_observacion_word(n)} en {rd['days']} "
+            f"{_dia_word(rd['days'])}: todavía no se puede contrastar "
+            "el precio de lista con precios observados. El % OFF "
+            "anunciado es contra el precio de lista, no contra un "
+            "precio que hayamos visto bajar.</p></div>"
+        )
+    if rd["above_min_pct"] == 0:
+        main = (f"Hoy está en su mínimo observado "
+                f"({format_money(rd['min'], cur)}).")
+    else:
+        main = (f"Hoy: {format_money(rd['current'], cur)} · mínimo "
+                f"observado: {format_money(rd['min'], cur)}. Hoy estás "
+                f"{rd['above_min_pct']}% sobre el mínimo.")
+    body = (f"<p>{main} Mínimo de {rd['count']} "
+            f"{_observacion_word(rd['count'])} en {rd['days']} "
+            f"{_dia_word(rd['days'])}.</p>")
+    if rd["lista"] is not None:
+        if rd["pct_lista"] is not None:
+            body += (f"<p>El anuncio dice {rd['pct_lista']}% OFF contra "
+                     f"un precio de lista de "
+                     f"{format_money(rd['lista'], cur)}.</p>")
+        else:
+            body += (f"<p>El precio de lista declarado es "
+                     f"{format_money(rd['lista'], cur)} (sin % OFF "
+                     "verificado en la nota).</p>")
+    if rd["inflada"]:
+        body += (
+            '<p class="real-discount-flag">Ese precio de lista está '
+            f"inflado: es {rd['ratio']:.1f} veces el mínimo observado. "
+            "El descuento anunciado contra esa lista no es un ahorro "
+            "real.</p>"
+        )
+    return head + body + "</div>"
+
+
+def real_discount_ranking(publishable: list, history: list) -> list:
+    """Ranking para /descuentos-reales/: productos verificados con
+    índice "ok", ordenados por % sobre el mínimo (0% primero = en su
+    mínimo = mejor descuento real), desempate por Valor desc y luego
+    id. Devuelve [(producto, real_discount)]. Los productos sin
+    historial suficiente no entran: no se les inventa un cero."""
+    ranked = []
+    for p in publishable:
+        if p["price"]["status"] != "verified":
+            continue
+        rd = real_discount(p, history)
+        if rd["status"] != "ok":
+            continue
+        ranked.append((p, rd))
+    ranked.sort(key=lambda pr: (pr[1]["above_min_pct"],
+                                -value_score(pr[0], history)["total"],
+                                pr[0]["id"]))
+    return ranked
+
+
+def real_discount_rows_html(ranking: list) -> str:
+    """Filas de la tabla de /descuentos-reales/: producto (enlace a la
+    ficha), hoy, mínimo observado, % sobre el mínimo y lista
+    anunciada con su bandera cuando está inflada."""
+    rows = []
+    for p, rd in ranking:
+        cur = p["price"]["currency"]
+        if rd["lista"] is not None:
+            lista_cell = format_money(rd["lista"], cur)
+            if rd["pct_lista"] is not None:
+                lista_cell += f" ({rd['pct_lista']}% OFF)"
+            if rd["inflada"]:
+                lista_cell += (
+                    f'<br><span class="real-discount-flag-inline">'
+                    f"Lista inflada: {rd['ratio']:.1f}× el mínimo</span>"
+                )
+        else:
+            lista_cell = "sin lista publicada"
+        rows.append(
+            "<tr>"
+            f'<td><a href="/producto/{p["id"]}/">{html.escape(p["name"])}</a></td>'
+            f"<td>{format_money(rd['current'], cur)}</td>"
+            f"<td>{format_money(rd['min'], cur)}"
+            f"<br><span class=\"real-discount-meta\">{rd['count']} "
+            f"{_observacion_word(rd['count'])}, {rd['days']} "
+            f"{_dia_word(rd['days'])}</span></td>"
+            f"<td>{rd['above_min_pct']}%</td>"
+            f"<td>{lista_cell}</td>"
+            "</tr>"
+        )
+    return "".join(rows)
+
+
 def flash_deals(publishable: list) -> list:
     """Ofertas relámpago (P1-17): productos verificados con ≥40% OFF vs
     lista y verificación reciente (≤3 días desde la verificación más
@@ -3037,9 +3239,12 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # render no admiten guiones); la página pasa "enviar-oferta".
     if nav_active == "enviar-oferta":
         nav_active = "enviar_oferta"
+    # Descuentos reales: igual que enviar-oferta (guion -> guion bajo).
+    if nav_active == "descuentos-reales":
+        nav_active = "descuentos_reales"
     for key in ("tech", "fitness", "noticias", "blog",
-                "cupones", "eventos", "enviar_oferta", "recomendador",
-                "paises"):
+                "cupones", "eventos", "descuentos_reales", "enviar_oferta",
+                "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
     # Menú de juegos digitales: solo existe cuando hay juegos publicables
@@ -4002,6 +4207,54 @@ def build_site(out_dir: Path) -> dict:
         "/errores-de-precio/", "errores",
     )
 
+    # Descuentos reales (auditoría Gemini Top 3, 3 dic 2026): el
+    # descuento de verdad, contra el mínimo observado, no contra la
+    # lista. Solo entran productos con índice "ok" (mínimo corroborado
+    # en >= 2 observaciones en >= 2 días); el resto no aparece y el
+    # conteo lo dice. Sin ranking no hay página vacía sin explicación:
+    # el estado vacío explica el método y cuántos faltan.
+    ranking = real_discount_ranking(publishable, history)
+    short_count = len([p for p in publishable
+                       if p["price"]["status"] == "verified"
+                       and real_discount(p, history)["status"]
+                       != "ok"])
+    descuentos_tpl = (TEMPLATES_DIR / "descuentos-reales.html"
+                      ).read_text(encoding="utf-8")
+    descuentos_empty = ""
+    if not ranking:
+        descuentos_empty = (
+            '<div class="empty-state"><p><strong>Todavía ningún producto '
+            "tiene historial suficiente para contrastar su precio de "
+            "lista.</strong> El ranking se llena solo a medida que el "
+            "historial crece: cada producto entra cuando su mínimo se "
+            "corrobora en 2 observaciones en 2 días distintos. Nada se "
+            "inventa: esta página nunca muestra un descuento sin datos."
+            "</p></div>"
+        )
+    pages["/descuentos-reales/"] = render_page(
+        site, rates, render_template(descuentos_tpl, {
+            "ranking_count": len(ranking),
+            "short_count": short_count,
+            "ranking_table": (
+                '<table class="real-discount-table"><thead><tr>'
+                "<th>Producto</th><th>Hoy</th><th>Mínimo observado</th>"
+                "<th>Sobre el mínimo</th><th>Lista anunciada</th>"
+                "</tr></thead><tbody>"
+                + real_discount_rows_html(ranking)
+                + "</tbody></table>"
+            ) if ranking else "",
+            "empty_state": descuentos_empty,
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Descuentos reales", "/descuentos-reales/")],
+            site["domain"]
+        ),
+        f"Descuentos reales — {site['site_name']}",
+        "El descuento de verdad: precio actual contra el mínimo "
+        "observado en la tienda, no contra el precio de lista. Solo "
+        "productos con historial suficiente para contrastar.",
+        "/descuentos-reales/", "descuentos-reales",
+    )
+
     # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
     # sin backend y sin promesa de avisos. La lista se renderiza en el
     # cliente desde /buscar.json (main.js: initSeguimientos).
@@ -4104,6 +4357,7 @@ def build_site(out_dir: Path) -> dict:
             "price_per_unit_html": price_per_unit_html(p),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
+            "real_discount_html": real_discount_html(p, history),
             "product_badge": price_badge(p, history),
             "product_sparkline": history_sparkline_html(
                 p, history, 360, 110, "detail"),
@@ -4438,6 +4692,10 @@ def build_site(out_dir: Path) -> dict:
         lastmod["/paises/"] = today
         lastmod["/eventos/"] = today
         lastmod["/enviar-oferta/"] = today
+        lastmod["/descuentos-reales/"] = max(
+            (p["price"].get("source_date") for p in publishable
+             if is_valid_date(p["price"].get("source_date"))),
+            default=today)
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
         lastmod["/errores-de-precio/"] = max(
             (p["price"].get("source_date") for p in publishable

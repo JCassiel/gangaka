@@ -2758,6 +2758,65 @@ h3 {
   color: var(--tinta-2);
 }
 
+/* Bloque «Descuento real» en la ficha (auditoría Gemini Top 3, 3 dic
+ * 2026): precio actual contra el mínimo observado, no contra la
+ * lista. La bandera de lista inflada es ámbar como .product-warning:
+ * advertencia, no error. */
+.real-discount {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linea);
+}
+
+.real-discount p {
+  margin: var(--sp-1) 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.real-discount-flag {
+  padding: var(--sp-2) var(--sp-3);
+  background: rgba(245, 176, 65, 0.13);
+  border: 1px solid rgba(245, 176, 65, 0.45);
+  border-left: 3px solid #F5B041;
+  border-radius: var(--radius-sm);
+}
+
+/* Tabla del ranking de /descuentos-reales/. En móvil la tabla hace
+ * scroll horizontal en vez de romper el layout. */
+.real-discount-table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--sp-3) 0;
+  font-size: 0.92rem;
+}
+
+.real-discount-table th,
+.real-discount-table td {
+  text-align: left;
+  padding: var(--sp-2);
+  border-bottom: 1px solid var(--linea);
+  vertical-align: top;
+}
+
+.real-discount-table th {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--tinta-2);
+}
+
+.real-discount-meta {
+  font-size: 0.8rem;
+  color: var(--tinta-2);
+}
+
+.real-discount-flag-inline {
+  font-weight: 600;
+  color: #F5B041;
+}
+
 /* Enlace "Reportar un problema con esta oferta" (P0-20). */
 .report-link {
   margin-top: var(--sp-4);
