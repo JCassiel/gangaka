@@ -127,7 +127,7 @@ def test_home_bloque_noticias_y_navegacion(site):
     # «Del blog» sigue listando guías, no noticias.
     assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
     assert "/blog/guia-auriculares-anc-menos-1900/" in home
-    assert "/blog/xiaomi-smart-band-10-pro/" in home
+    assert "/blog/guia-vale-la-pena-o-espera/" in home
 
 
 def test_guia_anc_reestructurada_sin_cambiar_cifras(site):

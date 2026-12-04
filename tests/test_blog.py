@@ -158,10 +158,10 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     assert "/blog/skullcandy-smokin-buds-360-xt/" not in blog_index
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "Del blog" in home
-    # La home lista los 3 más recientes: el Top 5 regenerado y la guía ANC (ambos 3 dic) y
-    # luego el de 2 dic por slug descendente (Band 10 Pro).
+    # La home lista los 3 más recientes (todos del 3 dic): el Top 5
+    # regenerado, la guía ANC y la guía «¿Vale la pena o espera?».
     for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "xiaomi-smart-band-10-pro"):
+                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
     assert "/blog/ayn-thor-base/" not in home
 
@@ -266,11 +266,12 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "Leer el análisis completo en el blog" in ficha_ps5
     assert "/blog/playstation-5-slim-digital-825gb/" in ficha_ps5
     home = read(out, "index.html")
-    # La home lista los 3 más recientes: el Top 5 regenerado y la guía ANC (ambos 3 dic) y
-    # luego el de 2 dic por slug descendente (Band 10 Pro). Robot Vacuum S40 queda fuera
-    # del top 3 pero sí está en el índice del blog.
+    # La home lista los 3 más recientes (todos del 3 dic): el Top 5
+    # regenerado, la guía ANC y la guía «¿Vale la pena o espera?».
+    # Robot Vacuum S40 queda fuera del top 3 pero sí está en el índice
+    # del blog.
     assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
-    assert "/blog/xiaomi-smart-band-10-pro/" in home
+    assert "/blog/guia-vale-la-pena-o-espera/" in home
     assert "/blog/guia-auriculares-anc-menos-1900/" in home
     blog_index = read(out, "blog", "index.html")
     assert "AYN Thor Base 8+128 hoy" in blog_index
@@ -430,12 +431,12 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         assert link in html_text
         assert '"@type": "Article"' in html_text
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
-    # Con los 4 publicados, la home lista los 3 más recientes: el Top 5
-    # regenerado y la guía ANC (ambos 3 dic) y luego el de 2 dic por
-    # slug descendente (Band 10 Pro).
+    # Con los 4 publicados, la home lista los 3 más recientes (todos
+    # del 3 dic): el Top 5 regenerado, la guía ANC y la guía
+    # «¿Vale la pena o espera?».
     home = read(out, "index.html")
     for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "xiaomi-smart-band-10-pro"):
+                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
 
 
@@ -462,12 +463,12 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
         assert f"/producto/{pid}/" in html_text
     assert "61% OFF" in html_text
     assert "48% OFF" in html_text
-    # La home lista los 3 más recientes: el Top 5 regenerado y la guía
-    # ANC (ambos 3 dic) y luego el de 2 dic por slug descendente (el
-    # slug del listicle fitness queda por debajo de los Xiaomi al desempatar).
+    # La home lista los 3 más recientes (todos del 3 dic): el Top 5
+    # regenerado, la guía ANC y la guía «¿Vale la pena o espera?».
+    # El listicle fitness (2 dic) queda fuera del top 3.
     home = read(out, "index.html")
     for slug in ("top-5-mayor-descuento-diciembre-2026",
-                 "guia-auriculares-anc-menos-1900", "xiaomi-smart-band-10-pro"):
+                 "guia-auriculares-anc-menos-1900", "guia-vale-la-pena-o-espera"):
         assert f"/blog/{slug}/" in home
 
 
