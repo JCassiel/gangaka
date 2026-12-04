@@ -1,7 +1,7 @@
 ---
 slug: guia-vale-la-pena-o-espera
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 type: listicle
 title: "¿Comprar ahora o esperar? Cómo decidir con el historial"
 description: "Si está en su mínimo, compra; si está más de 5% arriba, espera. Cómo leer el historial de precios, con ejemplos reales verificados en diciembre de 2026."
@@ -44,7 +44,7 @@ Las etiquetas son: 80–100 Excelente valor, 60–79 Buen valor, 40–59 Valor r
 
 El % OFF que anuncia la tienda se calcula contra su precio de lista, y la lista la pone el vendedor. El descuento real de Gangaka se calcula contra el mínimo observado en la tienda: cuánto está hoy el precio por encima del precio más bajo que hemos visto. 0% significa que hoy está en su mínimo. Para afirmarlo, el mínimo tiene que estar corroborado: al menos 2 observaciones en 2 días distintos. Con menos, la ficha dice "Sin historial suficiente" y no se inventa ningún descuento.
 
-El caso que lo explica todo es el [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/): hoy cuesta MX$806.04, en su mínimo observado, con Valor 71 (Buen valor) y 4.9/5 con 1,214 opiniones. Buen precio. Pero su lista declarada es MX$9,940.13: 12.3 veces su mínimo. Una lista 5 veces el mínimo ya se marca como inflada; esta es 12.3 veces. El −92% que saldría de esa lista es falso, y por eso la ficha no publica ningún % OFF. El precio es bueno; el descuento anunciado, no.
+El caso que lo explica todo es el [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/): hoy cuesta MX$912.87, un 13% sobre su mínimo observado de MX$806.04, con Valor 55 (Valor regular) y 4.9/5 con 1,219 opiniones. A 13% de su mínimo, la regla dice espera. Y su lista declarada es MX$10,031.30: 12.4 veces su mínimo. Una lista 5 veces el mínimo ya se marca como inflada; esta es 12.4 veces. El −91% que saldría de esa lista es falso, y por eso la ficha no publica ningún % OFF. El precio no es malo en sí; el descuento anunciado, no.
 
 El caso contrario es [Mario Kart World](/producto/mario-kart-world-switch-2/): lista MX$1,999 con 32% OFF validado, hoy MX$1,364.75 en su mínimo observado, Valor 83 (Excelente valor). Ahí el descuento sí es real, porque el precio de hoy está en su mínimo.
 
@@ -62,11 +62,11 @@ El Cyber Monday de AliExpress terminó el 3 de diciembre a las 19:59: sus cupone
 
 ## 5. Cinco casos reales de hoy
 
-Los cinco con cifras verificadas el 2 y 3 de diciembre de 2026:
+Los cinco con cifras verificadas entre el 2 y el 4 de diciembre de 2026:
 
 | Producto | Hoy | Mínimo observado | Sobre el mínimo | Valor | Qué hacer |
 | --- | --- | --- | --- | --- | --- |
-| [GameSir G7 SE](/producto/gamesir-g7-se/) | MX$768.52 | MX$768.52 | 0% | 71 · Buen valor | Compra |
+| [GameSir G7 SE](/producto/gamesir-g7-se/) | MX$920.50 | MX$768.52 | +20% | 55 · Valor regular | Espera |
 | [Mario Kart World](/producto/mario-kart-world-switch-2/) | MX$1,364.75 | MX$1,364.75 | 0% | 83 · Excelente valor | Compra |
 | [Space Q45](/producto/anker-soundcore-space-q45/) | MX$1,599.01 | MX$1,557.69 | +3% | 84 · Excelente valor | Compra |
 | [FreeClip 2](/producto/huawei-freeclip-2/) | MX$2,451.34 | MX$2,299.00 | +7% | 59 · Valor regular | Espera |
@@ -76,7 +76,8 @@ El Q45 merece un matiz: está a 3% de su mínimo, pero su Valor es 84, Excelente
 
 ## Para quién es cada caso
 
-- **GameSir G7 SE y Mario Kart World:** si los quieres, hoy es el momento: están en su mínimo observado.
+- **Mario Kart World:** si lo quieres, hoy es el momento: está en su mínimo observado.
+- **GameSir G7 SE:** subió a MX$920.50, un 20% sobre su mínimo: mejor esperar al 12/12.
 - **Space Q45:** si lo quieres, hoy también es buen momento: está a 3% de su mínimo y su Valor es 84.
 - **FreeClip 2 y Tapo C200:** si no los necesitas ya, espera al siguiente ciclo del calendario; si los necesitas hoy, compra sabiendo cuánto pagas de más.
 
@@ -84,4 +85,4 @@ El Q45 merece un matiz: está a 3% de su mínimo, pero su Valor es 84, Excelente
 
 Antes de comprar, abre la ficha y busca dos cosas: el medidor de Valor y el bloque de Descuento real. Si el precio está en su mínimo o a menos de 5%, compra. Si está más de 5% arriba, espera al siguiente ciclo — el 12/12 es el sábado 12 de diciembre — y vuelve a revisar. Y si la ficha dice "Sin historial suficiente", no hay mínimo contra el que comparar: decide por lo que necesitas, no por el % OFF.
 
-Precios verificados en vivo el 3 de diciembre de 2026 (GameSir G7 SE, Space Q45 y 8BitDo Ultimate 2) y el 2 de diciembre (Mario Kart World, FreeClip 2 y Tapo C200). Los precios pueden moverse: cada ficha muestra el precio actual y su mínimo observado. Gangaka no garantiza que un precio vaya a bajar en el 12/12 ni en ninguna campaña. El método completo está en [Metodología del Radar](/metodologia-radar/) y [Descuentos reales](/descuentos-reales/); el calendario, en [Eventos](/eventos/). Si tu presupuesto manda, empieza por [Audio por menos de MX$500](/alternativas/audio/menos-de-500/) o [Wearables por menos de MX$500](/alternativas/wearables/menos-de-500/).
+Precios verificados en vivo el 4 de diciembre de 2026 (GameSir G7 SE), el 3 de diciembre (Space Q45 y 8BitDo Ultimate 2) y el 2 de diciembre (Mario Kart World, FreeClip 2 y Tapo C200). Los precios pueden moverse: cada ficha muestra el precio actual y su mínimo observado. Gangaka no garantiza que un precio vaya a bajar en el 12/12 ni en ninguna campaña. El método completo está en [Metodología del Radar](/metodologia-radar/) y [Descuentos reales](/descuentos-reales/); el calendario, en [Eventos](/eventos/). Si tu presupuesto manda, empieza por [Audio por menos de MX$500](/alternativas/audio/menos-de-500/) o [Wearables por menos de MX$500](/alternativas/wearables/menos-de-500/).

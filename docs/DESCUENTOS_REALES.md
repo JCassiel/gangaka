@@ -33,7 +33,7 @@ contra el MÍNIMO OBSERVADO en la tienda (serie "listing" de
   precio que se ha visto en la tienda no es una referencia real.
   El umbral es conservador a propósito: a 3x caería también el
   Magcubic HY300 Pro (3.3x); a 5x solo cae el caso evidente
-  (Ultimate 2, 12.3x).
+  (Ultimate 2, 12.4x).
 - **Precio de lista declarado.** `list_price_only()` extrae la lista
   de la nota verificada con las mismas redacciones que
   `list_discount`, pero SIN exigir el % OFF ni validar consistencia.
@@ -67,6 +67,11 @@ historial suficiente. La única lista inflada es la del 8BitDo
 Ultimate 2 (12.3x). El ranking se llena solo a medida que el
 historial crece: cada producto entra al corroborar su mínimo en 2
 observaciones en 2 días distintos.
+
+Actualización 4 dic 2026: la lista del Ultimate 2 subió a
+MX$10,031.30 y su ratio a 12.4x; sigue siendo la única lista
+inflada. Su precio vivo también subió (MX$912.87, un 13% sobre su
+mínimo de MX$806.04).
 
 ## Qué NO hace
 
