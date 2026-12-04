@@ -3710,9 +3710,16 @@ def test_freshness_state():
 
 
 def test_maintenance_queue_priorizacion():
-    """G06: promos por vencer primero, luego el Radar del día, luego
-    con clics, luego el resto por antigüedad; sin duplicados; un cupón
-    vencido no prioriza nada."""
+    """G06 (rotación por importancia, 3 dic 2026): promos por vencer
+    primero, luego el top (cada 2 días), luego el resto (cada 7
+    días); sin duplicados; un cupón vencido no prioriza nada.
+
+    Con tamano_top=2 el top es {destacado, con-clics}: el destacado
+    tiene 1 día sin verificar (dentro de su cadencia de 2 días) y
+    queda fuera; con-clics (2 días) entra como top; estable-viejo
+    (13 días) entra como resto; estable-nuevo (hoy) queda fuera.
+    El cupón vencido (c2, 2 dic) no metió a estable-viejo en tier 1.
+    """
     products = [
         _queue_product("estable-viejo", "2026-11-20"),
         _queue_product("estable-nuevo", "2026-12-03"),
@@ -3733,25 +3740,30 @@ def test_maintenance_queue_priorizacion():
          "source_products": ["estable-viejo"], "source_date": "2026-12-01"},
     ]
     queue = B.maintenance_queue(products, coupons, [], today="2026-12-03",
-                                featured_id="destacado",
+                                featured_id="destacado", tamano_top=2,
                                 clicks={"con-clics": 5})
     tiers = [t for _, t, _ in queue]
-    assert tiers == ["promo-por-vencer", "radar-del-dia", "con-clics",
-                     "estable", "estable"]
+    assert tiers == ["promo-por-vencer", "top", "resto"]
     assert [pid for pid, _, _ in queue] == [
-        "promo", "destacado", "con-clics", "estable-viejo", "estable-nuevo"]
-    # El cupón vencido (c2, 2 dic) no metió a estable-viejo en tier 1.
+        "promo", "con-clics", "estable-viejo"]
     assert queue[0][0] == "promo"
+    assert [t for pid, t, _ in queue if pid == "estable-viejo"] == ["resto"]
 
 
 def test_maintenance_queue_real():
-    """G06: con los datos reales del 3 dic, los 6 productos de cupones
-    que vencen hoy van en tier 1. El destacado es el QCY MeloBuds Pro.
+    """G06 (rotación por importancia, 3 dic 2026): con los datos
+    reales del 3 dic, los 6 productos de cupones que vencen hoy van
+    en tier 1; después viene el top (cada 2 días) y el resto (cada
+    7 días). El destacado es el QCY MeloBuds Pro, verificado el 2
+    dic (hace 1 día): dentro de su cadencia de 2 días, así que NO
+    entra en la cola — que el destacado esté fuera es correcto, no
+    un fallo.
 
     Los cupones son sintéticos con la forma de los 5 códigos AE del
     Cyber Monday (vencieron el 3 dic 2026 y se quitaron de
     data/coupons.json): la cola se prueba con la lógica, no con el
-    archivo, que ya no los contiene."""
+    archivo, que ya no los contiene.
+    """
     products = load("products.json")
     history = load("price_history.json")
     coupons = [
@@ -3774,8 +3786,10 @@ def test_maintenance_queue_real():
     assert set(top6) == {"ayn-thor-max", "ayn-thor-base",
                          "ugreen-caja-ssd-m2-20gbps", "8bitdo-ultimate-2c",
                          "magcubic-hy300-pro", "8bitdo-ultimate-2"}
-    assert queue[6][1] == "radar-del-dia"
-    assert queue[6][0] == "qcy-melobuds-pro"
+    assert queue[6][1] == "top"
+    assert {t for _, t, _ in queue} <= {
+        "promo-por-vencer", "top", "resto"}
+    assert "qcy-melobuds-pro" not in {pid for pid, _, _ in queue}
     assert len({pid for pid, _, _ in queue}) == len(queue)  # sin duplicados
 
 
