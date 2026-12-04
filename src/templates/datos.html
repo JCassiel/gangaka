@@ -1,0 +1,94 @@
+<!-- src/templates/datos.html — Dataset público «Deriva de Precios Tech y
+     Fitness en LATAM» (auditoría Gemini, idea 9). Los precios verificados
+     de Gangaka como datos abiertos: solo observaciones reales, nada
+     estimado, ningún promedio ni tendencia presentado como predicción. -->
+<section class="cupones">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Inicio</a> / Datos abiertos</p>
+    <p class="eyebrow">DATOS ABIERTOS</p>
+    <h1>Deriva de precios tech y fitness en LATAM</h1>
+    <p class="page-subtitle">Los precios que Gangaka verifica, publicados como datos abiertos para que cualquiera pueda comprobarlos, analizarlos o reutilizarlos. Cada observación es un precio real visto en la tienda en una fecha concreta: precio de ficha o total verificado en checkout. Nada estimado, nada inventado.</p>
+    <div class="niche-meta-bar">
+      <span class="meta-chip meta-chip--accent">{{ dataset_products }} productos</span>
+      <span class="meta-chip">{{ dataset_observations }} observaciones</span>
+      <span class="meta-chip">{{ dataset_first }} – {{ dataset_last }}</span>
+      <span class="meta-chip">Generado el {{ dataset_generated }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-descargas">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">DESCARGAR</p>
+      <h2 id="titulo-descargas">Los archivos</h2>
+      <p class="section-note">Los dos archivos contienen las mismas {{ dataset_observations }} observaciones de los mismos {{ dataset_products }} productos. Se regeneran en cada publicación del sitio, así que la fecha de generación y los conteos siempre corresponden a la versión que descargas. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes usarlos y compartirlos citando a Gangaka (<a href="/datos/">gangaka.com/datos/</a>).</p>
+    </div>
+  </div>
+  <table class="real-discount-table"><thead><tr>
+    <th>Archivo</th><th>Contenido</th><th>Tamaño</th>
+  </tr></thead><tbody>
+    <tr><td><a href="/datos/precios.json" download>precios.json</a></td><td>Metadatos, resumen por producto y las {{ dataset_observations }} observaciones</td><td>{{ dataset_json_kb }}</td></tr>
+    <tr><td><a href="/datos/precios.csv" download>precios.csv</a></td><td>Una fila por observación: fecha, producto, tienda, serie, fuente, moneda y precio</td><td>{{ dataset_csv_kb }}</td></tr>
+  </tbody></table>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-cifras">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LAS CIFRAS</p>
+      <h2 id="titulo-cifras">Qué hay en el dataset</h2>
+      <p class="section-note">Solo conteos y rangos calculados del dataset real. Cada cifra se puede comprobar contra los archivos descargables: el JSON trae los mismos conteos en su bloque <code>counts</code>. No hay promedios ni tendencias aquí, y nada de esto es una predicción de lo que pasará con un precio.</p>
+    </div>
+  </div>
+  <table class="real-discount-table"><thead><tr>
+    <th>Medida</th><th>Valor</th><th>Cómo se comprueba</th>
+  </tr></thead><tbody>
+    <tr><td>Productos publicados</td><td>{{ dataset_products }} ({{ dataset_tech }} tech, {{ dataset_fitness }} fitness)</td><td>Filas de <code>products</code> en el JSON</td></tr>
+    <tr><td>Observaciones totales</td><td>{{ dataset_observations }}</td><td>Filas de <code>observations</code> en el JSON; filas del CSV menos la cabecera</td></tr>
+    <tr><td>Observaciones de ficha (listing)</td><td>{{ dataset_listing }}</td><td>Observaciones con <code>series = listing</code></td></tr>
+    <tr><td>Observaciones de checkout</td><td>{{ dataset_checkout }}</td><td>Observaciones con <code>series = checkout</code></td></tr>
+    <tr><td>Productos con historial</td><td>{{ dataset_with_history }}</td><td>Productos con al menos una observación</td></tr>
+    <tr><td>Productos con 2 o más observaciones</td><td>{{ dataset_with_2_or_more }}</td><td>Productos con 2+ filas en el CSV</td></tr>
+    <tr><td>Productos con observaciones de checkout</td><td>{{ dataset_with_checkout }}</td><td>Productos con al menos una observación <code>checkout</code></td></tr>
+    <tr><td>Productos con rango de checkout verificado en ficha</td><td>{{ dataset_with_range }}</td><td>Fichas con mínimo y máximo de checkout verificados</td></tr>
+    <tr><td>Bajadas corroboradas en checkout</td><td>{{ dataset_corrobora }}</td><td>Ver el <a href="/caidas-sospechosas/">detector de caídas sospechosas</a></td></tr>
+    <tr><td>Bajadas no corroboradas en checkout</td><td>{{ dataset_no_corrobora }}</td><td>Ver el <a href="/caidas-sospechosas/">detector de caídas sospechosas</a></td></tr>
+    <tr><td>Periodo cubierto</td><td>{{ dataset_first }} – {{ dataset_last }} ({{ dataset_days }} días con observaciones)</td><td>Fechas mínima y máxima del CSV</td></tr>
+    <tr><td>Observaciones excluidas</td><td>{{ dataset_excluded }}</td><td>Precios de productos no publicados (sin link de referido verificado): no entran en el dataset</td></tr>
+    <tr><td>Moneda</td><td>MXN (todos los productos publicados)</td><td>Columna <code>currency</code> del CSV</td></tr>
+  </tbody></table>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-metodo">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">METODOLOGÍA</p>
+      <h2 id="titulo-metodo">Cómo se recoge cada dato</h2>
+      <p class="section-note">El método completo está en <a href="/como-verificamos/">Cómo verificamos</a> y en <a href="/metodologia-radar/">Metodología del Radar</a>. Esto es lo que significan las columnas del dataset:</p>
+    </div>
+  </div>
+  <table class="real-discount-table"><thead><tr>
+    <th>Columna</th><th>Qué es</th>
+  </tr></thead><tbody>
+    <tr><td><code>date</code></td><td>Fecha de la verificación (AAAA-MM-DD). No es la fecha de publicación del producto.</td></tr>
+    <tr><td><code>product_id</code> / <code>product_name</code></td><td>El producto, igual que en su ficha (<code>/producto/&lt;id&gt;/</code>).</td></tr>
+    <tr><td><code>niche</code> / <code>category</code></td><td>Tech o fitness, y la categoría del catálogo.</td></tr>
+    <tr><td><code>store</code></td><td>La tienda donde se verificó: AliExpress o Mercado Libre (y Amazon MX en los productos no publicados, que no entran).</td></tr>
+    <tr><td><code>series</code></td><td><code>listing</code>: precio de ficha en la tienda. <code>checkout</code>: total verificado en checkout (ficha + envío + impuestos − descuentos). Son dos series distintas: sus mínimos nunca se mezclan.</td></tr>
+    <tr><td><code>source</code></td><td><code>verificacion-manual</code>: comprobado a mano en la tienda. <code>checkout</code>: comprobado en el checkout de la tienda.</td></tr>
+    <tr><td><code>currency</code> / <code>amount</code></td><td>Moneda y precio observado. Todos los productos publicados están en MXN.</td></tr>
+  </tbody></table>
+  <p>Solo entran los productos publicados en Gangaka, es decir, con link de referido verificado. Los precios de productos no publicados quedan fuera del dataset y se cuentan aparte como excluidos ({{ dataset_excluded }} observaciones a la fecha de generación). El dataset no contiene ningún dato personal: solo precios públicos de tiendas públicas.</p>
+</section>
+
+<section class="container section-block" aria-labelledby="titulo-limites">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LÍMITES HONESTOS</p>
+      <h2 id="titulo-limites">Lo que este dataset no es</h2>
+      <p class="section-note">Gangaka nació el 1 dic 2026: el historial cubre solo {{ dataset_days }} días ({{ dataset_first }} – {{ dataset_last }}). Con tan poco historial, casi ningún producto tiene aún una serie larga; {{ dataset_with_2_or_more }} de {{ dataset_products }} productos tienen 2 o más observaciones. Eso es el estado real de los datos, no un defecto escondido.</p>
+    </div>
+  </div>
+  <p><strong>Esto no es una predicción.</strong> Que un precio haya bajado (o subido) en estos días no dice nada de lo que hará mañana: los precios de checkout varían con cupones, Perks y bonificaciones de cada cuenta, y los cupones del Cyber Monday ya vencieron el 3 dic 2026. Usa el dataset para ver lo que pasó, no para apostar a lo que pasará. Cuando el historial crezca, aquí se publicará el primer reporte de deriva de precios con series más largas.</p>
+</section>

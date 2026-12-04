@@ -19,8 +19,10 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import html
+import io
 import json
 import re
 import shutil
@@ -1378,6 +1380,181 @@ def caidas_secciones_html(analisis: dict) -> str:
             "</tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
         )
     return "".join(partes)
+
+
+# --- Dataset público «Deriva de Precios Tech y Fitness en LATAM» ---
+# (auditoría Gemini, idea 9 de «Ideas nuevas — la siguiente ola», 3 dic
+# 2026): los precios que Gangaka ya verifica, publicados como datos
+# abiertos descargables en /datos/ (JSON + CSV). Solo observaciones
+# reales de productos publicados; nada estimado, nada de PII (los datos
+# ya son públicos y no contienen datos personales) y ningún promedio ni
+# tendencia se presenta como predicción.
+
+DATASET_LICENSE = "CC BY 4.0"
+DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/deed.es"
+DATASET_CSV_COLUMNS = ("date", "product_id", "product_name", "niche",
+                       "category", "store", "series", "source", "currency",
+                       "amount")
+
+
+def dataset_observations(publishable: list, history: list) -> list:
+    """Observaciones del dataset: solo productos publicables, ordenadas
+    por fecha, producto, serie y tienda (orden determinista). Las 3
+    observaciones de productos NO publicados (sin link de referido:
+    MSI Claw 8 AI+, ROG Xbox Ally X20 y XREAL) quedan fuera y se
+    cuentan en dataset_stats como «excluded»."""
+    pub_ids = {p["id"] for p in publishable}
+    obs = [o for o in history if o["product_id"] in pub_ids]
+    return sorted(obs, key=lambda o: (o["date"], o["product_id"],
+                                      o.get("series", "listing"),
+                                      o["store"]))
+
+
+def dataset_stats(publishable: list, history: list) -> dict:
+    """Estadísticas agregadas del dataset, calculadas del dataset real
+    con los helpers existentes (price_history_stats, checkout_range,
+    caidas_analisis): cada cifra se puede comprobar contra los archivos
+    descargables. Solo conteos y rangos de fechas; ningún promedio."""
+    obs = dataset_observations(publishable, history)
+    listing = [o for o in obs if o.get("series", "listing") == "listing"]
+    checkout = [o for o in obs if o.get("series") == "checkout"]
+    with_history = {o["product_id"] for o in obs}
+    counts = Counter(o["product_id"] for o in obs)
+    analisis = caidas_analisis(publishable, history)
+    return {
+        "generated": date.today().isoformat(),
+        "products": len(publishable),
+        "observations": len(obs),
+        "observations_excluded": len(history) - len(obs),
+        "listing_observations": len(listing),
+        "checkout_observations": len(checkout),
+        "products_with_history": len(with_history),
+        "products_with_2_or_more": sum(1 for n in counts.values() if n >= 2),
+        "products_with_checkout": len({o["product_id"] for o in checkout}),
+        "products_with_checkout_range": sum(
+            1 for p in publishable if checkout_range(p) is not None),
+        "corroborated_drops": len(analisis["corrobora"]),
+        "uncorroborated_drops": len(analisis["no_corrobora"]),
+        "date_first": min((o["date"] for o in obs), default=None),
+        "date_last": max((o["date"] for o in obs), default=None),
+        "days": len({o["date"] for o in obs}),
+        "stores": sorted({o["store"] for o in obs}),
+        "tech_products": sum(1 for p in publishable if p["niche"] == "tech"),
+        "fitness_products": sum(
+            1 for p in publishable if p["niche"] == "fitness"),
+        "currency": sorted({p["price"]["currency"] for p in publishable}),
+    }
+
+
+def dataset_product_rows(publishable: list, history: list) -> list:
+    """Una fila por producto publicado: precio actual de ficha, mínimos
+    por serie (listing y checkout nunca se mezclan: price_history_stats
+    con su serie) y conteos. Ordenadas por nombre."""
+    rows = []
+    for p in sorted(publishable, key=lambda p: p["name"]):
+        cur = p["price"]["currency"]
+        listing = price_history_stats(p["id"], history, cur, "listing")
+        checkout = price_history_stats(p["id"], history, cur, "checkout")
+        obs = price_observations(p["id"], history, cur)
+        rows.append({
+            "id": p["id"],
+            "name": p["name"],
+            "niche": p["niche"],
+            "category": p["category"],
+            "stores": sorted(p["stores"]),
+            "url": f"/producto/{p['id']}/",
+            "price_current": current_amount(p),
+            "price_source_date": p["price"].get("source_date"),
+            "currency": cur,
+            "min_listing": listing["min"],
+            "min_checkout": checkout["min"],
+            "observations_listing": listing["count"],
+            "observations_checkout": checkout["count"],
+            "first_date": obs[0]["date"] if obs else None,
+            "last_date": obs[-1]["date"] if obs else None,
+        })
+    return rows
+
+
+def dataset_json(publishable: list, history: list) -> tuple[str, dict]:
+    """El archivo /datos/precios.json: metadatos (fecha de generación y
+    conteos), resumen por producto y todas las observaciones. Devuelve
+    (texto JSON, stats)."""
+    stats = dataset_stats(publishable, history)
+    by_product = {p["id"]: p for p in publishable}
+    observations = [{
+        "date": o["date"],
+        "product_id": o["product_id"],
+        "product_name": by_product[o["product_id"]]["name"],
+        "niche": by_product[o["product_id"]]["niche"],
+        "category": by_product[o["product_id"]]["category"],
+        "store": o["store"],
+        "series": o.get("series", "listing"),
+        "source": o["source"],
+        "currency": o["currency"],
+        "amount": o["amount"],
+    } for o in dataset_observations(publishable, history)]
+    doc = {
+        "dataset": "Gangaka — Deriva de Precios Tech y Fitness en LATAM",
+        "generated": stats["generated"],
+        "license": DATASET_LICENSE,
+        "license_url": DATASET_LICENSE_URL,
+        "attribution": "Gangaka (https://gangaka.com/datos/)",
+        "currency": stats["currency"],
+        "date_range": {"first": stats["date_first"],
+                       "last": stats["date_last"]},
+        "counts": {
+            "products": stats["products"],
+            "observations": stats["observations"],
+            "observations_excluded_not_published": (
+                stats["observations_excluded"]),
+            "listing_observations": stats["listing_observations"],
+            "checkout_observations": stats["checkout_observations"],
+            "products_with_history": stats["products_with_history"],
+            "products_with_2_or_more_observations": (
+                stats["products_with_2_or_more"]),
+            "products_with_checkout_observations": (
+                stats["products_with_checkout"]),
+            "products_with_checkout_range": (
+                stats["products_with_checkout_range"]),
+            "corroborated_drops": stats["corroborated_drops"],
+            "uncorroborated_drops": stats["uncorroborated_drops"],
+            "days_with_observations": stats["days"],
+        },
+        "methodology": (
+            "Cada observación es un precio verificado manualmente en la "
+            "tienda (serie listing: precio de ficha) o un total verificado "
+            "en checkout (serie checkout: ficha + envío + impuestos − "
+            "descuentos). Solo productos publicados en gangaka.com (con "
+            "link de referido verificado); las observaciones de productos "
+            "no publicados quedan fuera y se cuentan aparte. Los mínimos "
+            "de listing y de checkout nunca se mezclan. Ningún promedio "
+            "ni tendencia de este dataset es una predicción."),
+        "products": dataset_product_rows(publishable, history),
+        "observations": observations,
+    }
+    return json.dumps(doc, ensure_ascii=False, indent=2) + "\n", stats
+
+
+def dataset_csv(publishable: list, history: list) -> str:
+    """El archivo /datos/precios.csv: una fila por observación, mismas
+    columnas y mismo orden que el JSON."""
+    by_product = {p["id"]: p for p in publishable}
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(DATASET_CSV_COLUMNS)
+    for o in dataset_observations(publishable, history):
+        p = by_product[o["product_id"]]
+        writer.writerow([o["date"], o["product_id"], p["name"], p["niche"],
+                         p["category"], o["store"],
+                         o.get("series", "listing"), o["source"],
+                         o["currency"], o["amount"]])
+    return buf.getvalue()
+
+
+def format_kb(n_bytes: int) -> str:
+    """Tamaño de archivo en KB, sin decimales («182 KB»)."""
+    return f"{max(1, round(n_bytes / 1024))} KB"
 
 
 def flash_deals(publishable: list) -> list:
@@ -3553,7 +3730,9 @@ def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
         target = m.group(1).split("?")[0]
         if target in pages or target in ("/main.css", "/main.js",
                                          "/favicon.svg", "/sitemap.xml",
-                                         "/robots.txt", "/feed.xml"):
+                                         "/robots.txt", "/feed.xml",
+                                         "/datos/precios.json",
+                                         "/datos/precios.csv"):
             continue
         raise ValueError(f"{label}: enlace interno roto: {target}")
 
@@ -3604,7 +3783,7 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
         nav_active = "simulador_costo_en_puerta"
     for key in ("tech", "fitness", "noticias", "blog",
                 "cupones", "eventos", "descuentos_reales", "caidas_sospechosas", "setup_remoto",
-                "simulador_costo_en_puerta",
+                "simulador_costo_en_puerta", "datos",
                 "enviar_oferta", "recomendador", "paises"):
         ctx[f"nav_{key}_class"] = "nav-active" if key == nav_active else ""
         ctx[f"{key}_current"] = ' aria-current="page"' if key == nav_active else ""
@@ -4906,6 +5085,51 @@ def build_site(out_dir: Path) -> dict:
         "/simulador-costo-en-puerta/", "simulador-costo-en-puerta",
     )
 
+    # Dataset público «Deriva de Precios» (auditoría Gemini, idea 9,
+    # 3 dic 2026): los precios verificados como datos abiertos. La
+    # página explica la metodología y enlaza los archivos descargables
+    # (JSON + CSV), generados aquí desde los mismos datos del sitio;
+    # las cifras de la página son las del dataset, comprobables contra
+    # los archivos. Ningún promedio ni tendencia se presenta como
+    # predicción.
+    dataset_json_text, dataset_stats = dataset_json(publishable, history)
+    dataset_csv_text = dataset_csv(publishable, history)
+    datos_tpl = (TEMPLATES_DIR / "datos.html").read_text(encoding="utf-8")
+    pages["/datos/"] = render_page(
+        site, rates, render_template(datos_tpl, {
+            "dataset_generated": dataset_stats["generated"],
+            "dataset_products": dataset_stats["products"],
+            "dataset_observations": dataset_stats["observations"],
+            "dataset_excluded": dataset_stats["observations_excluded"],
+            "dataset_listing": dataset_stats["listing_observations"],
+            "dataset_checkout": dataset_stats["checkout_observations"],
+            "dataset_with_history": dataset_stats["products_with_history"],
+            "dataset_with_2_or_more": dataset_stats["products_with_2_or_more"],
+            "dataset_with_checkout": dataset_stats["products_with_checkout"],
+            "dataset_with_range": dataset_stats["products_with_checkout_range"],
+            "dataset_corrobora": dataset_stats["corroborated_drops"],
+            "dataset_no_corrobora": dataset_stats["uncorroborated_drops"],
+            "dataset_first": dataset_stats["date_first"],
+            "dataset_last": dataset_stats["date_last"],
+            "dataset_days": dataset_stats["days"],
+            "dataset_tech": dataset_stats["tech_products"],
+            "dataset_fitness": dataset_stats["fitness_products"],
+            "dataset_json_kb": format_kb(len(
+                dataset_json_text.encode("utf-8"))),
+            "dataset_csv_kb": format_kb(len(
+                dataset_csv_text.encode("utf-8"))),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Datos abiertos", "/datos/")],
+            site["domain"],
+        ),
+        f"Datos abiertos: deriva de precios — {site['site_name']}",
+        f"Los precios verificados de Gangaka como datos abiertos: "
+        f"{dataset_stats['observations']} observaciones reales de "
+        f"{dataset_stats['products']} productos tech y fitness, "
+        "descargables en JSON y CSV, con metodología y licencia CC BY 4.0.",
+        "/datos/", "datos",
+    )
+
     # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
     # sin backend y sin promesa de avisos. La lista se renderiza en el
     # cliente desde /buscar.json (main.js: initSeguimientos).
@@ -5376,6 +5600,9 @@ def build_site(out_dir: Path) -> dict:
             (p["price"].get("source_date") for p in publishable
              if is_valid_date(p["price"].get("source_date"))),
             default=today)
+        # Dataset público (idea 9): se regenera en cada build con los
+        # datos del día; su fecha es hoy.
+        lastmod["/datos/"] = today
         # Errores de precio (P1-17): cambia con las ofertas vigentes.
         lastmod["/errores-de-precio/"] = max(
             (p["price"].get("source_date") for p in publishable
@@ -5420,6 +5647,16 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+
+        # Dataset público (idea 9): los archivos descargables de
+        # /datos/, generados desde los mismos datos del sitio. No van
+        # al sitemap (son datos, no páginas); la página /datos/ sí.
+        dataset_dir = tmp / "datos"
+        dataset_dir.mkdir(parents=True, exist_ok=True)
+        (dataset_dir / "precios.json").write_text(
+            dataset_json_text, encoding="utf-8")
+        (dataset_dir / "precios.csv").write_text(
+            dataset_csv_text, encoding="utf-8")
 
         # Índice de búsqueda estático (P0-7): catálogo publicable en JSON
         # (id, nombre, nicho, categoría, precio, mínimo, fecha, URL) para
@@ -5505,6 +5742,8 @@ def build_site(out_dir: Path) -> dict:
         "games": len(publishable_games),
         "game_drafts": len([g for g in games if g.get("draft")]),
         "stores": len(stores),
+        "dataset_observations": dataset_stats["observations"],
+        "dataset_products": dataset_stats["products"],
         "out_dir": str(out_dir),
     }
 
