@@ -35,6 +35,13 @@
     ],
     "how_to_collect": "Recoger del navegador de Cassiel (cuenta Mercado Libre Afiliados MX). Sin inventar: el link solo se carga cuando se copia de su cuenta.",
     "id": "mercadolibre-mx",
+    "merchant_policy": {
+      "note": "Compra Protegida: devolución gratis a 30 días (productos nuevos).",
+      "return_days": 30,
+      "return_fees": "free",
+      "return_method": "mail",
+      "source": "Compra Protegida de Mercado Libre MX: devolución gratis dentro de los 30 días posteriores a la entrega para productos nuevos. Verificado en vivo en la ficha Skullcandy Smokin' Buds XT (docs/AUDITORIA_REFERIDOS_2026-12-02.md, 2 dic 2026)."
+    },
     "name": "Mercado Libre",
     "program_url": "https://www.mercadolibre.com.mx/afiliados",
     "referral_url": "https://www.mercadolibre.com.mx/social/cassiel?matt_word=cassielrom&matt_tool=20380413&forceInApp=tr",

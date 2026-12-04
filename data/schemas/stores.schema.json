@@ -24,6 +24,42 @@
         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
         "type": "string"
       },
+      "merchant_policy": {
+        "additionalProperties": false,
+        "description": "Política de devoluciones del comerciante para el JSON-LD de Producto (GSC 3 dic 2026). Solo términos documentados y reales por tienda; sin merchant_policy no se afirma devolución alguna. AliExpress no la lleva: sus devoluciones gratis son por listado (90 o 15 días según la nota verificada), no de la plataforma.",
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "return_days": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "return_fees": {
+            "enum": [
+              "free"
+            ],
+            "type": "string"
+          },
+          "return_method": {
+            "enum": [
+              "mail"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "note",
+          "return_days",
+          "return_fees",
+          "return_method",
+          "source"
+        ],
+        "type": "object"
+      },
       "name": {
         "minLength": 1,
         "type": "string"
