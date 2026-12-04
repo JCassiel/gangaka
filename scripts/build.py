@@ -3596,10 +3596,15 @@ def related_posts_html(post: dict, posts: list, limit: int = 3) -> str:
             f'<ul class="recent-posts">{items}</ul>')
 
 
-def rss_feed_xml(posts: list, site: dict) -> str:
-    """Feed RSS 2.0 del blog (/feed.xml): todos los posts publicados,
-    los más recientes primero, con la imagen grande en media:content
-    cuando el post tiene foto (lectores y agregadores)."""
+def _build_rss_xml(
+    posts: list,
+    site: dict,
+    channel_title: str,
+    channel_path: str,
+    channel_description: str,
+) -> str:
+    """Construye un feed RSS 2.0 con los posts indicados (más recientes
+    primero) y media:content cuando el post tiene foto."""
     from datetime import datetime, timedelta, timezone
     from email.utils import format_datetime
     cst = timezone(timedelta(hours=-6))  # America/Mexico_City en diciembre
@@ -3608,8 +3613,9 @@ def rss_feed_xml(posts: list, site: dict) -> str:
         dt = datetime.strptime(value, "%Y-%m-%d").replace(hour=12, tzinfo=cst)
         return format_datetime(dt)
 
+    ordered = sorted(posts, key=lambda p: p["date"], reverse=True)
     items = []
-    for post in posts:
+    for post in ordered:
         image = post_image(post, site)
         media = ""
         if image:
@@ -3626,19 +3632,48 @@ def rss_feed_xml(posts: list, site: dict) -> str:
             + media +
             "</item>"
         )
-    last_build = (pubdate(max(p["date"] for p in posts)) if posts
+    last_build = (pubdate(max(p["date"] for p in ordered)) if ordered
                   else pubdate(hoy_mexico()))
+    items_xml = ("\n".join(items) + "\n") if items else ""
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n'
         "<channel>\n"
-        f"<title>{html.escape(site['site_name'])} — Blog</title>\n"
-        f"<link>https://{site['domain']}/blog/</link>\n"
-        f"<description>{html.escape(site['subtitle'])}</description>\n"
+        f"<title>{html.escape(channel_title)}</title>\n"
+        f"<link>https://{site['domain']}{channel_path}</link>\n"
+        f"<description>{html.escape(channel_description)}</description>\n"
         "<language>es-MX</language>\n"
         f"<lastBuildDate>{last_build}</lastBuildDate>\n"
-        + "\n".join(items) +
-        "\n</channel>\n</rss>\n"
+        + items_xml +
+        "</channel>\n</rss>\n"
+    )
+
+
+def rss_feed_xml(posts: list, site: dict) -> str:
+    """Feed RSS 2.0 del blog (/feed.xml): todos los posts publicados,
+    los más recientes primero, con la imagen grande en media:content
+    cuando el post tiene foto (lectores y agregadores)."""
+    return _build_rss_xml(
+        posts,
+        site,
+        channel_title=f"{site['site_name']} — Blog",
+        channel_path="/blog/",
+        channel_description=site["subtitle"],
+    )
+
+
+def news_feed_xml(posts: list, site: dict) -> str:
+    """Feed RSS 2.0 dedicado a noticias (/noticias/feed.xml): solo posts
+    publicados con type == 'news', más recientes primero."""
+    news = [p for p in posts if p["type"] == "news"]
+    return _build_rss_xml(
+        news,
+        site,
+        channel_title=f"{site['site_name']} — Noticias",
+        channel_path="/noticias/",
+        channel_description=(
+            "Lanzamientos, preventas y bajadas de precio verificadas en vivo."
+        ),
     )
 
 
@@ -3689,7 +3724,11 @@ def news_index_html(posts: list) -> str:
             f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
             "</article>"
         )
-    return '<div class="blog-list">' + "".join(items) + "</div>"
+    return (
+        '<div class="blog-list">' + "".join(items) + "</div>"
+        '<p><a href="/noticias/feed.xml">'
+        "Suscribirse al feed de noticias (RSS)</a></p>"
+    )
 
 
 def latest_news_html(posts: list) -> str:
@@ -3751,6 +3790,7 @@ def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
         if target in pages or target in ("/main.css", "/main.js",
                                          "/favicon.svg", "/sitemap.xml",
                                          "/robots.txt", "/feed.xml",
+                                         "/noticias/feed.xml",
                                          "/datos/precios.json",
                                          "/datos/precios.csv"):
             continue
@@ -3848,7 +3888,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
                 og_type: str = "website",
                 og_extra: str = "",
                 noindex: bool = False,
-                hreflang: tuple[tuple[str, str], ...] | None = None) -> str:
+                hreflang: tuple[tuple[str, str], ...] | None = None,
+                head_extra: str = "") -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
@@ -3903,6 +3944,7 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "favicon_html": favicon_html,
         "og_type": og_type,
         "og_extra": og_extra,
+        "head_extra": head_extra,
         "og_tags": og_tags,
         "site_name": site["site_name"],
         "css_version": file_hash(STYLES_FILE),
@@ -5466,6 +5508,11 @@ def build_site(out_dir: Path) -> dict:
         "lanzamientos, preventas y ofertas.",
         "/noticias/", "noticias",
         og_image=news_og,
+        head_extra=(
+            '<link rel="alternate" type="application/rss+xml" '
+            f'title="{html.escape(site["site_name"])} — Noticias" '
+            f'href="https://{site["domain"]}/noticias/feed.xml">'
+        ),
     )
     # Página de cupones y promos bancarias (P0-8).
     cupones_tpl = (TEMPLATES_DIR / "cupones.html").read_text(encoding="utf-8")
@@ -5764,6 +5811,11 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+        # Feed dedicado de noticias: archivo, no página (no entra al
+        # sitemap ni al conteo de páginas).
+        (tmp / "noticias").mkdir(parents=True, exist_ok=True)
+        (tmp / "noticias" / "feed.xml").write_text(
+            news_feed_xml(posts, site), encoding="utf-8")
 
         # Dataset público (idea 9): los archivos descargables de
         # /datos/, generados desde los mismos datos del sitio. No van
