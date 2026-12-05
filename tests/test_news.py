@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 409  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic)
-    assert summary["posts"] == 169
-    assert summary["drafts"] == 10
+    assert summary["pages"] == 412  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic)
+    assert summary["posts"] == 171
+    assert summary["drafts"] == 9
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 409
+    assert sitemap.count("<url>") == 412
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 169
+    assert feed.count("<item>") == 171
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -127,7 +127,7 @@ def test_home_bloque_noticias_y_navegacion(site):
     # «Del blog» sigue listando el blog, no noticias.
     assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
     assert "/blog/comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2/" in home
-    assert "/blog/guia-vale-la-pena-o-espera/" in home
+    assert "/blog/guia-elegir-power-bank/" in home
 
 
 def test_guia_anc_reestructurada_sin_cambiar_cifras(site):
@@ -241,3 +241,80 @@ def test_load_posts_news_con_video_y_sin_oferta(tmp_path):
     assert len(posts) == 1
     assert posts[0]["video_id"] == "sQQ214_xz2M"
     assert posts[0]["reading_minutes"] >= 1
+
+
+SLUG_12_12 = "noticia-12-12-qcy-t13-anc"
+
+
+def test_noticia_12_12_qcy_t13_anc_cifras_verificadas(site):
+    out, _ = site
+    page = read(out, "noticias", SLUG_12_12, "index.html")
+    # Precio verificado en checkout + ficha + lista (5 dic 2026).
+    assert "MX$425.90" in page
+    assert "MX$1,038.78" in page
+    assert "MX$475.90" in page
+    # Link de referido verificado (SiteStripe, QCY Official Store).
+    assert "https://s.click.aliexpress.com/e/_c4tm4Xep" in page
+    assert "QCY Official Store" in page
+    # Fechas del 12/12.
+    assert "6 de diciembre" in page
+    assert "12 de diciembre" in page
+    assert "5 de diciembre de 2026" in page
+    # Subidas post-Cyber Monday con enlaces a las fichas.
+    assert "MX$635.90" in page
+    assert "MX$537.90" in page
+    assert "MX$952.90" in page
+    assert "MX$902.01" in page
+    assert "MX$912.87" in page
+    assert "MX$10,031.30" in page
+    for pid in ("qcy-melobuds-pro", "baseus-ep10-pro-anc",
+                "qcy-melobuds-n70", "gamesir-g7-se", "8bitdo-ultimate-2"):
+        assert f"/producto/{pid}/" in page
+    # La noticia NO vive bajo /blog/.
+    assert not (out / "blog" / SLUG_12_12).exists()
+
+
+def test_noticia_12_12_qcy_t13_anc_estructura(site):
+    out, _ = site
+    page = read(out, "noticias", SLUG_12_12, "index.html")
+    assert "NOTICIA · 2026-12-05 · LECTURA DE 2 MIN" in page
+    assert "Por Gangaka · 5 de diciembre de 2026" in page
+    assert "Lo esencial" in page
+    # Caja «Dónde comprar» con oferta verificada + divulgación.
+    assert "DÓNDE COMPRAR" in page
+    assert "QCY T13 ANC (negro)" in page
+    assert "total en checkout" in page
+    assert "Enlace de afiliado" in page
+    # Foto de portada verificada + og:image.
+    assert "/productos/qcy-t13-anc.jpg" in page
+    assert ('<meta property="og:image" content="https://gangaka.com/'
+            'productos/qcy-t13-anc.jpg">') in page
+    assert "Foto oficial del producto (QCY)" in page
+    # NewsArticle, no Article genérico; breadcrumb y regreso a Noticias.
+    assert '"@type": "NewsArticle"' in page
+    assert '<a href="/noticias/">Noticias</a>' in page
+    assert "← Volver a las noticias" in page
+
+
+def test_indice_noticias_lista_ambas_noticias(site):
+    out, _ = site
+    news = read(out, "noticias", "index.html")
+    assert f"/noticias/{SLUG_12_12}/" in news
+    assert f"/noticias/{SLUG}/" in news
+    assert "NOTICIA · 2026-12-05" in news
+
+
+def test_noticias_feed_dos_items(site):
+    out, _ = site
+    feed = read(out, "noticias", "feed.xml")
+    assert feed.count("<item>") == 2
+    assert f"/noticias/{SLUG_12_12}/" in feed
+    assert f"/noticias/{SLUG}/" in feed
+
+
+def test_home_ultimas_noticias_ambas(site):
+    out, _ = site
+    home = read(out, "index.html")
+    assert "Últimas noticias" in home
+    assert f"/noticias/{SLUG_12_12}/" in home
+    assert f"/noticias/{SLUG}/" in home

@@ -72,7 +72,7 @@ def test_budget_pages_solo_bandas_con_alternativas():
     # Bandas conocidas (3 dic 2026, catálogo real).
     by_url = {bp["url"]: bp for bp in pages}
     assert len(by_url["/alternativas/audio/menos-de-500/"]["products"]) == 14
-    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 22
+    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 23
     assert len(by_url["/alternativas/wearables/menos-de-500/"]["products"]) == 5
     # Bandas de 1 producto NO se crean: no hay alternativas.
     assert "/alternativas/consolas/mas-de-5000/" not in by_url
@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 409
+    assert summary["pages"] == 412
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 409
+    assert sitemap.count("<url>") == 412
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",
@@ -186,7 +186,7 @@ def test_guia_contenido_y_sin_promesas(site):
         assert figure in page, figure
     # La regla: umbrales del medidor y del veredicto, sin contradecirlos.
     assert "más de 5% arriba" in page
-    assert "21 de los 170 productos" in page
+    assert "32 de los 172 productos" in page
     # Sin promesas: no se garantiza que un precio vaya a bajar.
     assert "no garantiza que un precio baje" in page
     assert "garantizamos que baje" not in page

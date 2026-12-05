@@ -89,10 +89,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 409
-    assert summary["posts"] == 169
-    assert summary["drafts"] == 10  # 10 borradores: 2 guías P1-18 + 2 comparativas P1-21 + 6 juegos digitales (2 dic)
-    assert summary["products"] == 171
+    assert summary["pages"] == 412
+    assert summary["posts"] == 171
+    assert summary["drafts"] == 9  # 9 borradores: 1 guía P1-18 + 2 comparativas P1-21 + 6 juegos digitales (2 dic)
+    assert summary["products"] == 172
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     # La foto lleva el cache-buster ?v=<hash del contenido> (3 dic 2026).
