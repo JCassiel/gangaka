@@ -49,8 +49,8 @@ MX$768.52 = mínimo, Valor 71; Mario Kart World MX$1,364.75 = mínimo,
 Valor 83; Space Q45 MX$1,599.01, mínimo MX$1,557.69 (+3%), Valor 84;
 FreeClip 2 MX$2,451.34, mínimo MX$2,299.00 (+7%), Valor 59;
 Tapo C200 MX$558.16, mínimo MX$499.00 (+12%), Valor 51.
-"21 de los 170 productos con precio verificado tienen mínimo
-corroborado" (21 con índice Descuento real "ok" de 170).
+"32 de los 172 productos con precio verificado tienen mínimo
+corroborado" (32 con índice Descuento real "ok" de 172).
 
 **Sin promesas:** la guía dice dos veces que Gangaka no garantiza
 que un precio vaya a bajar en el 12/12 ni en ninguna campaña.

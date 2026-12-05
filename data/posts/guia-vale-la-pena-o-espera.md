@@ -18,7 +18,7 @@ El % OFF grande no significa que sea buen momento para comprar. Lo que decide es
 - **La regla en una línea:** en su mínimo observado → compra; hasta 5% arriba → buen precio; más de 5% arriba → espera.
 - **El % OFF se mide contra el mínimo, no contra la lista:** el descuento real de hoy es cuánto está el precio sobre el mínimo que hemos observado en la tienda.
 - **La lista puede estar inflada:** si la lista es 5 veces o más el mínimo observado, el descuento anunciado no es un ahorro real.
-- **Sin historial no hay regla:** con 1 sola observación el "mínimo" es el precio de hoy. Hoy, 21 de los 170 productos con precio verificado tienen mínimo corroborado; los otros 149 aún están recopilando historial.
+- **Sin historial no hay regla:** con 1 sola observación el "mínimo" es el precio de hoy. Hoy, 32 de los 172 productos con precio verificado tienen mínimo corroborado; los otros 140 aún están recopilando historial.
 - **Diciembre tiene sus días:** el 12/12 es el sábado 12 de diciembre, dentro de la Navidad de AliExpress (7–13 dic); después vienen las ofertas de temporada (15–18 dic), el Brand Day (20–23 dic) y el Payday (25–28 dic, por confirmar para México).
 
 ## 1. La regla en 30 segundos

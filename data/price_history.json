@@ -2613,5 +2613,124 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 425.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-t13-anc",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 425.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-t13-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 635.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-melobuds-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 635.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-melobuds-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 537.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "baseus-ep10-pro-anc",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 537.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "baseus-ep10-pro-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 952.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-melobuds-n70",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 952.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "qcy-melobuds-n70",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1540.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1429.73,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "ugreen-nexode-130w-20000mah",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1305.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "vention-power-bank-100w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1279.77,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "vention-power-bank-100w",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1768.9,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "ugreen-nexode-165w-25000mah",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1653.11,
+    "currency": "MXN",
+    "date": "2026-12-05",
+    "product_id": "ugreen-nexode-165w-25000mah",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
