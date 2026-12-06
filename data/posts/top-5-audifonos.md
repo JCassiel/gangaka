@@ -6,7 +6,7 @@ type: listicle
 draft: true
 title: "Top 5 audífonos"
 description: "Cinco audífonos que se venden en México, desde un par económico para el trayecto diario hasta una diadema de gama alta para quienes pasan horas en aviones, con precios reales verificados."
-image: top-5-audifonos.jpg  # PENDIENTE: imagen del blog (sin texto dentro) antes de publicar
+image: top-5-audifonos.jpg  # Imagen lista 5 dic (ChatGPT, sin texto; 1200x800 q85)
 image_alt: "Audífonos inalámbricos y diadema sobre una mesa"
 ---
 
