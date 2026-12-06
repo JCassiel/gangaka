@@ -6,8 +6,8 @@ type: news
 draft: true
 title: "La Nintendo 3DS que nunca murió: Anbernic RG DDS, doble pantalla y Android 16, ya en preventa para México"
 description: "La Anbernic RG DDS es una portátil plegable estilo Nintendo 3DS, con dos pantallas, Snapdragon G2 Gen 2 y DDS Launcher con funciones de IA. La base de 8 GB y 128 GB cuesta MX$5,900.97 en la tienda oficial de Anbernic en AliExpress."
-image: anbernic-rg-dds.jpg  # PENDIENTE: elegir un fotograma limpio de la galería del producto o del artículo de Notebookcheck; la imagen principal de AliExpress lleva un banner "CLICK TO BUY / Official Authentic" y NO debe usarse tal cual
-image_alt: "Consola portátil Anbernic RG DDS abierta, en negro, mostrando sus dos pantallas y el stylus"
+image: anbernic-rg-dds.jpg  # Imagen lista 5 dic: render oficial de anbernic.com, recorte sin texto (consola blanca, pantallas encendidas), 1200x800 q85
+image_alt: "Consola portátil Anbernic RG DDS abierta, en blanco, mostrando sus dos pantallas encendidas"
 image_credit: "Foto oficial del producto (Anbernic)"
 offer_title: "Anbernic RG DDS 8 GB + 128 GB"
 offer_amount: 6403.54

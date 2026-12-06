@@ -6,7 +6,7 @@ type: news
 title: "Anbernic RG DDS: preventa abierta con doble pantalla y Snapdragon G2 Gen 2"
 description: "La nueva portátil retro de Anbernic ya se puede reservar: doble pantalla, Snapdragon G2 Gen 2 y 6,000 mAh desde MX$6,135.90 en checkout verificado."
 image: anbernic-rg-dds.jpg
-image_alt: "Anbernic RG DDS negra con doble pantalla encendida"
+image_alt: "Anbernic RG DDS blanca con doble pantalla encendida"
 image_credit: "Foto oficial del producto (Anbernic)"
 video: https://www.youtube.com/watch?v=sQQ214_xz2M
 offer_title: "Anbernic RG DDS 8GB/128GB (preventa)"
