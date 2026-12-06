@@ -1,35 +1,35 @@
 ---
 slug: noticia-anbernic-rg-dds-preventa
 date: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-06
 type: news
 title: "Anbernic RG DDS: preventa abierta con doble pantalla y Snapdragon G2 Gen 2"
-description: "La nueva portátil retro de Anbernic ya se puede reservar: doble pantalla, Snapdragon G2 Gen 2 y 6,000 mAh desde MX$6,135.90 en checkout verificado."
+description: "La nueva portátil retro de Anbernic ya se puede reservar: doble pantalla, Snapdragon G2 Gen 2, Android 16 y 6,000 mAh por MX$6,403.54 en checkout verificado."
 image: anbernic-rg-dds.jpg
 image_alt: "Anbernic RG DDS blanca con doble pantalla encendida"
 image_credit: "Foto oficial del producto (Anbernic)"
 video: https://www.youtube.com/watch?v=sQQ214_xz2M
-offer_title: "Anbernic RG DDS 8GB/128GB (preventa)"
-offer_amount: 6135.90
+offer_title: "Anbernic RG DDS 8 GB + 128 GB (preventa)"
+offer_amount: 6403.54
 offer_currency: MXN
 offer_price_label: "total en checkout"
-offer_list_text: "Precio de ficha MX$6,155.90 · 35% OFF sobre MX$9,470.62"
-offer_store: "Anbernic Direct Store (AliExpress)"
-offer_verified: 2026-12-03
-offer_link: https://s.click.aliexpress.com/e/_c3Epw3Qp
-offer_coupon: "Perks −MX$20 (vencen hoy 23:59:59) · el cupón PZGJMQY0GLFY (−MX$995) venció hoy a las 17:59:59"
-offer_note: "Preventa: envíos desde mediados de diciembre, a más tardar el 31 de enero de 2027. Solo quedan 10 unidades de la White 8/128."
+offer_list_text: "MX$5,900.97 en ficha (−25% sobre MX$7,868.03) + MX$502.57 de envío a México"
+offer_store: "Anbernic Official Store (AliExpress)"
+offer_verified: 2026-12-06
+offer_link: https://s.click.aliexpress.com/e/_c314DOYt
+offer_coupon: "Desde el 6 dic 20:00 CT: cupón anunciado MX$550 en pedidos MX$4,400+ (XMAS55, hasta el 13 dic 19:59 CT); no incluido en el total verificado"
+offer_note: "Preventa: los envíos empiezan el 10 de diciembre de 2026 y deben completarse a más tardar el 31 de enero. Android 16 según la ficha oficial."
 ---
 
-Anbernic abrió la preventa de la RG DDS, su nueva portátil retro plegable con doble pantalla, en la línea de la Nintendo 3DS. La versión de 8GB/128GB queda en **MX$6,135.90 en checkout verificado** hoy, 3 de diciembre de 2026 (re-verificado a las 20:08, ya sin el cupón), en la tienda oficial de Anbernic en AliExpress. Es una preventa: los envíos empiezan a mediados de diciembre y todos los pedidos se envían a más tardar el 31 de enero de 2027.
+Anbernic abrió la preventa de la RG DDS, su nueva portátil retro plegable con doble pantalla, en la línea de la Nintendo 3DS. La versión de 8 GB + 128 GB queda en **MX$6,403.54 en checkout verificado** el 6 de diciembre de 2026, en Anbernic Official Store en AliExpress. Es una preventa: los envíos empiezan el 10 de diciembre de 2026 y deben completarse a más tardar el 31 de enero.
 
 ## Lo esencial
 
 - **Preventa abierta en AliExpress**: Anbernic RG DDS, la plegable de doble pantalla.
-- **8GB/128GB por MX$6,135.90 en checkout verificado** (ficha MX$6,155.90).
+- **8 GB + 128 GB por MX$6,403.54 en checkout verificado** (ficha MX$5,900.97 + envío MX$502.57).
 - **Doble pantalla de 4.7" + 4", Snapdragon G2 Gen 2 y batería de 6,000 mAh.**
-- **Envíos desde mediados de diciembre**, a más tardar el 31 de enero de 2027.
-- **El cupón de MX$995 ya venció** (3 dic, 17:59:59); los Perks (−MX$20) vencen hoy a las 23:59:59.
+- **Envíos desde el 10 de diciembre de 2026**, completados a más tardar el 31 de enero.
+- **Android 16** según la ficha oficial; cupón anunciado desde hoy a las 20:00 CT.
 
 ## Una 3DS moderna, con hardware de 2026
 
@@ -39,8 +39,8 @@ Por dentro lleva el Snapdragon G2 Gen 2 con GPU Adreno A22, 8 o 12 GB de RAM y 1
 
 ## Precio y disponibilidad
 
-La preventa tiene dos versiones sin bolsa: **8GB/128GB por MX$6,155.90 de ficha** (35% OFF sobre MX$9,470.62) y **12GB/256GB por MX$7,488.90** (34% OFF sobre MX$11,521.38). En dólares, Anbernic las anuncia a $284.99 y $349.99. Las tres variantes de color de la 8/128 —blanca, azul y negra— cuestan lo mismo.
+La preventa tiene dos versiones: **8 GB + 128 GB por MX$5,900.97 de ficha** (25% OFF sobre MX$7,868.03) y **12 GB + 256 GB por MX$7,246.90** (24% OFF sobre MX$9,662.53). En dólares, la hoja de preventa las anuncia a $284.99 y $349.99, envío no incluido.
 
-Re-verificamos el checkout de la 8/128 blanca en vivo a las 20:08: subtotal MX$6,155.90, menos Perks (−MX$20), con envío gratis y sin impuestos: **total MX$6,135.90**. El cupón PZGJMQY0GLFY (−MX$995) ya no aplica: venció hoy a las 17:59:59 y AliExpress lo rechaza al teclearlo. Ojo: los Perks vencen hoy a las 23:59:59, así que mañana el total puede subir a MX$6,155.90. La tienda es Anbernic Direct Store, la oficial de la marca (96.3% positiva, 72.4K seguidores), y el listing lleva 4.7 estrellas con 15 reseñas y 291 vendidos. De la White 8/128 solo quedan 10 unidades.
+Re-verificamos el checkout de la 8 GB + 128 GB en vivo el 6 de diciembre: subtotal MX$5,900.97 + envío a México MX$502.57, sin línea separada de impuestos: **total MX$6,403.54**. La tienda es Anbernic Official Store y quedaban 60 unidades de esa variante. Desde hoy a las 20:00 CT AliExpress anuncia un cupón de MX$550 en pedidos de MX$4,400 o más (XMAS55, hasta el 13 de diciembre a las 19:59 CT); no está incluido en el total verificado.
 
-Es una preventa y conviene comprarla sabiendo eso: el pedido se envía a partir de mediados de diciembre y, según el listing, todos los pedidos salen a más tardar el 31 de enero de 2027. Si la quieres al precio que verificamos hoy, los Perks son lo que queda: vencen esta noche a las 23:59:59.
+Es una preventa y conviene comprarla sabiendo eso: según la hoja oficial de preventa, los envíos empiezan el 10 de diciembre de 2026 y se completan a más tardar el 31 de enero. La ficha también muestra “Release on: Jan. 31”, así que la entrega puede tardar hasta enero.

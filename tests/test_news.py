@@ -26,71 +26,70 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 412  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic)
-    assert summary["posts"] == 171
-    assert summary["drafts"] == 12
+    assert summary["pages"] == 413  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic)
+    assert summary["posts"] == 172
+    assert summary["drafts"] == 11
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 412
+    assert sitemap.count("<url>") == 413
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 171
+    assert feed.count("<item>") == 172
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
     out, _ = site
     page = read(out, "noticias", SLUG, "index.html")
-    # Precio verificado en checkout + ficha + lista (3 dic 2026).
-    # Re-verificado a las 20:08: el cupón PZGJMQY0GLFY ya venció
-    # (17:59:59) y el total subió de MX$5,140.90 a MX$6,135.90.
-    assert "MX$6,135.90" in page
-    assert "MX$6,155.90" in page
-    assert "MX$9,470.62" in page
-    assert "MX$7,488.90" in page
+    # Precio re-verificado en checkout + ficha + lista (6 dic 2026,
+    # Anbernic Official Store): MX$5,900.97 + envío MX$502.57.
+    assert "MX$6,403.54" in page
+    assert "MX$5,900.97" in page
+    assert "MX$7,868.03" in page
+    assert "MX$7,246.90" in page
     assert "$284.99" in page
     assert "$349.99" in page
-    # Cupón verificado en checkout + su vencimiento.
-    assert "PZGJMQY0GLFY" in page
-    assert "3 de diciembre de 2026" in page
-    # Link de referido verificado (SiteStripe, Anbernic Direct Store).
-    assert "https://s.click.aliexpress.com/e/_c3Epw3Qp" in page
-    assert "Anbernic Direct Store" in page
+    # Cupón anunciado desde el 6 dic 20:00 CT, no incluido en el total.
+    assert "XMAS55" in page
+    assert "6 de diciembre de 2026" in page
+    # Link de referido verificado (Anbernic Official Store).
+    assert "https://s.click.aliexpress.com/e/_c314DOYt" in page
+    assert "Anbernic Official Store" in page
     # Specs reales (RetroHandhelds): doble pantalla, G2 Gen 2, 6,000 mAh.
     assert "Snapdragon G2 Gen 2" in page
     assert "6,000 mAh" in page
     assert "Adreno A22" in page
     assert "1200×720" in page
     assert "960×720" in page
-    # Envío de preventa según el listing (NO el 10 de diciembre).
-    assert "mediados de diciembre" in page
-    assert "31 de enero de 2027" in page
-    assert "10 de diciembre" not in page
+    # Envío de preventa según la hoja oficial re-verificada el 6 dic.
+    assert "10 de diciembre de 2026" in page
+    assert "31 de enero" in page
+    assert "Android 16" in page
     # Códigos y specs falsos: no aparecen.
     assert "70RHH" not in page
     assert "RHBF65" not in page
     assert "Unisoc T820" not in page
     assert "5000 mAh" not in page
     # Disponibilidad limitada, en español.
-    assert "Solo quedan 10 unidades" in page
+    assert "quedaban 60 unidades" in page
 
 
 def test_articulo_rg_dds_estructura(site):
     out, _ = site
     page = read(out, "noticias", SLUG, "index.html")
-    assert "NOTICIA · 2026-12-03 · LECTURA DE 3 MIN" in page  # 2 min antes de la re-verificación del cupón (3 dic 20:08)
+    assert "NOTICIA · 2026-12-03 · LECTURA DE 2 MIN" in page  # actualizado el 6 dic con la oferta oficial
     assert "Por Gangaka · 3 de diciembre de 2026" in page
     assert "Lo esencial" in page
     # Video oficial de unboxing incrustado (canal ANBERNIC).
     assert "https://www.youtube-nocookie.com/embed/sQQ214_xz2M" in page
     # Caja «Dónde comprar» con oferta verificada + divulgación.
     assert "DÓNDE COMPRAR" in page
-    assert "Anbernic RG DDS 8GB/128GB (preventa)" in page
+    assert "Anbernic RG DDS 8 GB + 128 GB (preventa)" in page
     assert "total en checkout" in page
     assert "Enlace de afiliado" in page
     # Foto de portada verificada + og:image.
-    assert "/productos/anbernic-rg-dds.jpg" in page
+    assert "/blog-img/anbernic-rg-dds.jpg" in page
     assert ('<meta property="og:image" content="https://gangaka.com/'
-            'productos/anbernic-rg-dds.jpg">') in page
+            'blog-img/anbernic-rg-dds.jpg">') in page
     assert "Foto oficial del producto (Anbernic)" in page
     # NewsArticle, no Article genérico; breadcrumb y regreso a Noticias.
     assert '"@type": "NewsArticle"' in page
@@ -125,7 +124,7 @@ def test_home_bloque_noticias_y_navegacion(site):
     assert 'href="/noticias/"' in home
     assert ">Noticias</a>" in home
     # «Del blog» sigue listando el blog, no noticias.
-    assert "/blog/top-5-mayor-descuento-diciembre-2026/" in home
+    assert "/blog/top-5-audifonos/" in home
     assert "/blog/comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2/" in home
     assert "/blog/guia-elegir-power-bank/" in home
 

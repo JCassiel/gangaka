@@ -89,9 +89,9 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 412
-    assert summary["posts"] == 171
-    assert summary["drafts"] == 12  # 12 borradores: 1 guía P1-18 + 2 comparativas P1-21 + 6 juegos digitales (2 dic) + 1 noticia MANGMI (5 dic) + 1 noticia RG DDS (5 dic) + 1 listicle Top 5 audífonos (5 dic)
+    assert summary["pages"] == 413
+    assert summary["posts"] == 172
+    assert summary["drafts"] == 11  # 11 borradores tras publicar Top 5 audífonos el 6 dic
     assert summary["products"] == 172
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")

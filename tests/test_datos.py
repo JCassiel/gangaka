@@ -56,8 +56,8 @@ def test_hoy_mexico_es_la_fecha_en_hora_de_mexico():
 
 def test_dataset_stats_datos_reales():
     # Datos vivos 5 dic 2026: 172 productos publicados (133 tech, 39
-    # fitness), 327 observaciones (233 de ficha, 94 de checkout), del
-    # 1 al 5 dic 2026 (5 días). 3 observaciones quedan fuera: una por
+    # fitness), 335 observaciones (238 de ficha, 97 de checkout), del
+    # 1 al 6 dic 2026 (6 días). 3 observaciones quedan fuera: una por
     # cada producto no publicado sin link de referido (MSI Claw 8 AI+,
     # ROG Xbox Ally X20, XREAL).
     stats = B.dataset_stats(publishable(), load("price_history.json"))
@@ -65,19 +65,19 @@ def test_dataset_stats_datos_reales():
     assert stats["products"] == 172
     assert stats["tech_products"] == 133
     assert stats["fitness_products"] == 39
-    assert stats["observations"] == 327
+    assert stats["observations"] == 335
     assert stats["observations_excluded"] == 3
-    assert stats["listing_observations"] == 233
-    assert stats["checkout_observations"] == 94
+    assert stats["listing_observations"] == 238
+    assert stats["checkout_observations"] == 97
     assert stats["products_with_history"] == 172
-    assert stats["products_with_2_or_more"] == 105
+    assert stats["products_with_2_or_more"] == 106
     assert stats["products_with_checkout"] == 77
     assert stats["products_with_checkout_range"] == 78
     assert stats["corroborated_drops"] == 0
     assert stats["uncorroborated_drops"] == 1
     assert stats["date_first"] == "2026-12-01"
-    assert stats["date_last"] == "2026-12-05"
-    assert stats["days"] == 5
+    assert stats["date_last"] == "2026-12-06"
+    assert stats["days"] == 6
     assert stats["stores"] == ["aliexpress", "mercadolibre-mx"]
     assert stats["currency"] == ["MXN"]
 
@@ -86,7 +86,7 @@ def test_dataset_observations_solo_publicables_y_ordenadas():
     pub = publishable()
     hist = load("price_history.json")
     obs = B.dataset_observations(pub, hist)
-    assert len(obs) == 327
+    assert len(obs) == 335
     pub_ids = {p["id"] for p in pub}
     assert all(o["product_id"] in pub_ids for o in obs)
     # Las 3 excluidas son de Amazon MX (productos no publicados).
@@ -107,17 +107,17 @@ def test_dataset_json_estructura_y_conteos():
     assert doc["license"] == "CC BY 4.0"
     assert doc["license_url"].startswith("https://creativecommons.org/")
     assert doc["date_range"] == {"first": "2026-12-01",
-                                 "last": "2026-12-05"}
+                                 "last": "2026-12-06"}
     assert doc["counts"]["products"] == 172
-    assert doc["counts"]["observations"] == 327
+    assert doc["counts"]["observations"] == 335
     assert doc["counts"]["observations_excluded_not_published"] == 3
-    assert doc["counts"]["listing_observations"] == 233
-    assert doc["counts"]["checkout_observations"] == 94
+    assert doc["counts"]["listing_observations"] == 238
+    assert doc["counts"]["checkout_observations"] == 97
     # Cada cifra del bloque counts es la del stats calculado.
-    assert doc["counts"]["products_with_2_or_more_observations"] == 105
+    assert doc["counts"]["products_with_2_or_more_observations"] == 106
     assert doc["counts"]["corroborated_drops"] == 0
     assert len(doc["products"]) == 172
-    assert len(doc["observations"]) == 327
+    assert len(doc["observations"]) == 335
     # Sin PII: solo las claves documentadas.
     assert set(doc.keys()) == {"dataset", "generated", "license",
                                "license_url", "attribution", "currency",
@@ -166,7 +166,7 @@ def test_dataset_csv_mismas_observaciones_que_json():
     doc = json.loads(text)
     rows = list(csv.reader(io.StringIO(B.dataset_csv(pub, hist))))
     assert rows[0] == list(B.DATASET_CSV_COLUMNS)
-    assert len(rows) == 328  # cabecera + 327 observaciones
+    assert len(rows) == 336  # cabecera + 335 observaciones
     for csv_row, obs in zip(rows[1:], doc["observations"]):
         assert csv_row[0] == obs["date"]
         assert csv_row[1] == obs["product_id"]
@@ -181,26 +181,26 @@ def test_dataset_csv_mismas_observaciones_que_json():
 
 def test_pagina_datos(site):
     out, summary = site
-    assert summary["pages"] == 412
-    assert summary["dataset_observations"] == 327
+    assert summary["pages"] == 413
+    assert summary["dataset_observations"] == 335
     assert summary["dataset_products"] == 172
     page = read(out, "datos", "index.html")
     assert "Deriva de precios tech y fitness en LATAM" in page
     assert "Datos abiertos" in page
     # Las cifras de la página son las del dataset.
     assert "172 productos" in page
-    assert "327 observaciones" in page
-    assert "233" in page and "94" in page
-    assert "2026-12-01" in page and "2026-12-05" in page
+    assert "335 observaciones" in page
+    assert "238" in page and "97" in page
+    assert "2026-12-01" in page and "2026-12-06" in page
     # Descargas enlazadas, con licencia y sin predicciones.
     assert 'href="/datos/precios.json"' in page
     assert 'href="/datos/precios.csv"' in page
     assert "CC BY 4.0" in page
     assert "no es una predicción" in page
-    assert "historial cubre solo 5 días" in page
+    assert "historial cubre solo 6 días" in page
     # Sitemap y menú: la página existe y se enlaza en toda la web.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 412
+    assert sitemap.count("<url>") == 413
     assert "https://gangaka.com/datos/" in sitemap
     home = read(out, "index.html")
     assert 'href="/datos/"' in home
@@ -210,12 +210,12 @@ def test_pagina_datos(site):
 def test_archivos_descargables_en_build(site):
     out, _ = site
     doc = json.loads(read(out, "datos", "precios.json"))
-    assert doc["counts"]["observations"] == 327
-    assert len(doc["observations"]) == 327
+    assert doc["counts"]["observations"] == 335
+    assert len(doc["observations"]) == 335
     assert len(doc["products"]) == 172
     assert doc["generated"] == B.hoy_mexico()
     lines = read(out, "datos", "precios.csv").splitlines()
-    assert len(lines) == 328
+    assert len(lines) == 336
     assert lines[0] == ",".join(B.DATASET_CSV_COLUMNS)
     # El CSV del build coincide con el JSON del build, fila a fila.
     rows = list(csv.reader(io.StringIO("\n".join(lines))))

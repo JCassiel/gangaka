@@ -2732,5 +2732,72 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 425.9,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "qcy-t13-anc",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 425.9,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "qcy-t13-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 475.9,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "moondrop-chu-ii",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 635.32,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "moondrop-chu-ii",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 931.9,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "soundpeats-pearlclip-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 913.2,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "soundpeats-pearlclip-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 969.04,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "anker-soundcore-space-one",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 4699,
+    "currency": "MXN",
+    "date": "2026-12-06",
+    "product_id": "sony-wh-1000xm5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
