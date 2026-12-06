@@ -28,7 +28,7 @@ def test_resumen_con_noticia(site):
     out, summary = site
     assert summary["pages"] == 413  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic)
     assert summary["posts"] == 172
-    assert summary["drafts"] == 11
+    assert summary["drafts"] == 12
     sitemap = read(out, "sitemap.xml")
     assert sitemap.count("<url>") == 413
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
@@ -317,3 +317,11 @@ def test_home_ultimas_noticias_ambas(site):
     assert "Últimas noticias" in home
     assert f"/noticias/{SLUG_12_12}/" in home
     assert f"/noticias/{SLUG}/" in home
+
+
+def test_noticia_anbernic_rg_47g1_queda_en_borrador(site):
+    # + 1 borrador noticia noticia-anbernic-rg-47g1-gameplay (6 dic):
+    # sin ficha oficial con precio MX$ ni referido al 6 dic; no se publica.
+    out, _ = site
+    pagina = out / "noticias" / "noticia-anbernic-rg-47g1-gameplay" / "index.html"
+    assert not pagina.exists()
