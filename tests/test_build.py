@@ -1497,7 +1497,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert summary["verified"] == 172
     assert summary["pending"] == 0
     assert summary["posts"] == 171
-    assert summary["drafts"] == 10
+    assert summary["drafts"] == 12
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
@@ -3252,8 +3252,9 @@ def test_header_movil_compacto(tmp_path):
     antes 242 px de alto a 390 px (3 filas de enlaces + toggle en su
     fila). Ahora una sola fila: marca (enlace a inicio, sin botón
     «Inicio»), Tecnología + Deporte y fitness, toggle Tema y
-    hamburguesa; el resto vive en el panel del menú. En escritorio el
-    nav completo sigue visible y la hamburguesa se esconde."""
+    hamburguesa; el resto vive en el panel del menú. En escritorio
+    (5 dic 2026) igual: solo Tecnología y Deporte y fitness visibles
+    y el resto en el panel desplegable de la hamburguesa."""
     header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(
         encoding="utf-8")
     # Sin botón «Inicio»: la marca lleva al inicio.
@@ -3303,6 +3304,9 @@ def test_header_movil_compacto(tmp_path):
     assert "html:not(.js) .menu-toggle" in css
     assert "html:not(.js) .site-nav--menu" in css
     assert "@media (min-width: 768px)" in css
+    # La hamburguesa ya no se esconde en escritorio (5 dic 2026).
+    desktop = css.split("@media (min-width: 768px)", 1)[1].split("@media", 1)[0]
+    assert ".button.menu-toggle {\n    display: none;" not in desktop
     # El padding del header es deliberado: .container.header-inner
     # le gana a la regla .container del bloque responsive (640 px).
     assert ".container.header-inner" in css

@@ -516,10 +516,10 @@ h3 {
   }
 }
 
-/* Escritorio (≥768 px): nav completo en fila, sin hamburguesa, y el
-   panel de menú pasa a ser enlaces en línea. En tablet (768–1023 px)
-   el menú puede bajar a segunda fila por ancho; en ≥1024 px todo
-   cabe en una sola fila y el toggle queda en ella. */
+/* Escritorio (≥768 px): header limpio (5 dic 2026, captura de
+   Cassiel) — la hamburguesa sigue visible y el resto vive en su
+   panel desplegable; antes el nav completo en línea saturaba el
+   header. Solo Tecnología y Deporte y fitness quedan visibles. */
 @media (min-width: 768px) {
   /* Padding vertical deliberado de 8 px: compacto (≈53 px de alto)
      sin depender del override accidental de .container (0 px). */
@@ -558,36 +558,42 @@ h3 {
     display: inline;
   }
 
-  .button.menu-toggle {
+  /* Sin JS el menú no debe dejar la navegación rota: la hamburguesa
+     se esconde y el panel queda como segunda fila de enlaces. */
+  html:not(.js) .menu-toggle {
     display: none;
   }
 
-  .site-nav--menu {
+  html:not(.js) .site-nav--menu {
     position: static;
     display: flex;
+    flex-wrap: wrap;
     grid-template-rows: none;
     opacity: 1;
     visibility: visible;
     background: none;
     border-bottom: 0;
     box-shadow: none;
+    flex-basis: 100%;
     transition: none;
   }
 
-  .menu-panel-inner {
-    display: contents;
+  html:not(.js) .menu-panel-inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0;
   }
 
-  .menu-panel-kicker {
+  html:not(.js) .menu-panel-kicker {
     display: none;
   }
 
-  .site-nav--menu a {
+  html:not(.js) .site-nav--menu a {
     opacity: 1;
     transform: none;
     border-bottom: 0;
-    padding: var(--sp-2) 10px;
-    transition-delay: 0s;
   }
 }
 
