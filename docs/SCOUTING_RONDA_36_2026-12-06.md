@@ -26,6 +26,14 @@ HE-R10D: aviso de venta próxima desde el 6 dic 20:00 CT a MX$2,503.90 (sigue +2
 
 Los 3 quedan en vigilancia (Navidad AE 7–13 dic); no se cargan a estos precios.
 
+**AE — SEGUNDO LOTE VERIFICADO 6 dic 08:10–08:12 (misma sesión): 0 de 3 pasa.**
+
+- **HIFIMAN SVANAR Wireless LE (AE): NO PASA — la variante LE no existe en vivo.** Búsqueda en págs. 1–3 y en la tienda oficial: el único SVANAR de Hifiman Official Store es el modelo distinto SVANAR Wireless 2 (item 1005013067141610, MX$5,986.90, 4.2★ 12 reseñas, 65 vendidos) — no es el candidato. Sin ficha LE no hay checkout ni link.
+- **HIFIMAN SUNDARA Closed-Back (AE): NO PASA por precio.** Ficha item 1005004762506103: MX$2,273.90 (tachado MX$10,335.91); checkout MX$2,217.21 (envío gratis, entrega 15–28 dic) — +25.1% sobre la pista ~MX$1,772. Hifiman Official Store (97.1%), 4.8★ 83 reseñas, 381 vendidos. Variante cerrada negra, distinta de la open-back cargada.
+- **HAYLOU Velo 1.96" (AE): NO PASA por total con impuesto y vendedor.** Ficha item 1005012784571136: MX$996.90 (tachado MX$2,076.87; próximo MX$966.90); checkout MX$1,317.58 (subtotal − MX$9.98 + Tax MX$330.66, envío gratis) — la ficha entra en la pista (+14.7% sobre ~MX$869) pero el total a pagar está +51.6%. Vendedor: Haylou Flagship Store (Trader, 98.3%), no "HAYLOU Official Store" como nombre registrado. Solo 4.0★ con 1 reseña, 20 vendidos.
+
+**Resultado del día: 0 de 6 verificados pasa la regla de calidad; nada cargado, ningún link generado, sin deploy (el sitio no cambió).** Las pistas de ChapatuPromo del 3 dic quedaron por debajo del precio vivo en los 6 casos (patrón repetido de rondas 34–35). Siguiente ventana: venta Navidad AE 7–13 dic (empieza mañana) — re-verificar UGREEN Mic (precio próximo MX$944.90) y el lote de mantenimiento AE (MeloBuds Pro, Baseus EP10 Pro, MeloBuds N70) tras el inicio de la venta; HE-R10D re-verificar tras las 20:00 CT de hoy si su precio baja de la pista.
+
 ## Fuentes consultadas 6 dic 2026
 
 - ChapatuPromo smartwatches 3 dic: https://chapatupromo.com/minimo-de-minimos-en-smartwatches-jueves-3-diciembre-2026/
