@@ -2799,5 +2799,41 @@
     "product_id": "sony-wh-1000xm5",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 594.92,
+    "currency": "MXN",
+    "date": "2026-12-07",
+    "product_id": "qcy-melobuds-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 506.48,
+    "currency": "MXN",
+    "date": "2026-12-07",
+    "product_id": "baseus-ep10-pro-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 956.9,
+    "currency": "MXN",
+    "date": "2026-12-07",
+    "product_id": "qcy-melobuds-n70",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 929.92,
+    "currency": "MXN",
+    "date": "2026-12-07",
+    "product_id": "ugreen-microfono-usb-rgb",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
