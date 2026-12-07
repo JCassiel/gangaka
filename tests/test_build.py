@@ -827,7 +827,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 5 (5 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-space-one"]["price"]["amount"] == 969.04
     assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1585.52
-    assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 537.9
+    assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 506.48
     assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 480.91
     assert by_id["haylou-s40-anc"]["price"]["amount"] == 782.84
     # Ronda 6 + reservas ronda 5 (8 productos, verificación en vivo 2 dic 2026, noche).
@@ -836,7 +836,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["xiaomi-robot-vacuum-e5"]["price"]["amount"] == 1899
     assert by_id["moondrop-space-travel-2"]["price"]["amount"] == 526.9
     assert by_id["8bitdo-ultimate-2c-bluetooth"]["price"]["amount"] == 412.49
-    assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 635.9
+    assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 594.92
     assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 281.04
     assert by_id["magcubic-hy300-pro"]["price"]["amount"] == 670.9
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 414.6
@@ -888,12 +888,12 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["8bitdo-ultimate-3c-plus"]["price"]["amount"] == 673.9
     assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 445.9
     assert by_id["ugreen-wifi-6-ax900"]["price"]["amount"] == 223.98
-    assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 798.71
+    assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 948.9
     # Ronda 19 AE (1 producto, verificación en vivo 2 dic 2026, noche).
     assert by_id["ugreen-100w-gan-6-en-1"]["price"]["amount"] == 727.82
     # Ronda 20 AE (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["ugreen-nexode-100w-gan-pared"]["price"]["amount"] == 773.57
-    assert by_id["qcy-melobuds-n70"]["price"]["amount"] == 952.9
+    assert by_id["qcy-melobuds-n70"]["price"]["amount"] == 956.9
     assert by_id["8bitdo-ultimate-2"]["price"]["amount"] == 912.87
     # Ronda 22 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["tangzu-waner-sg-ii"]["price"]["amount"] == 452.9
@@ -1400,7 +1400,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 236 de precio publicado + 94 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 338
+    assert len(history) == 342
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -2498,7 +2498,7 @@ def test_pagina_errores_de_precio(tmp_path):
     assert summary["pages"] == 413
     page = (out / "errores-de-precio" / "index.html").read_text(encoding="utf-8")
     assert "Grandes descuentos y ofertas relámpago" in page
-    assert "magcubic-hy300-pro" in page
+    assert "qcy-melobuds-pro" in page
     # Un producto con poco descuento no entra en la página.
     assert "bose-soundlink-flex-ii" not in page
     # Con el umbral sin redondear (G04), el 39.93% no entra.
@@ -2511,12 +2511,13 @@ def test_pagina_errores_de_precio(tmp_path):
     badges = page.count('<span class="radar-badge')
     assert badges <= len(cards)
     assert all(c.count('<span class="radar-badge') <= 1 for c in cards)
-    # El Q45 sigue en la página (50% OFF) y su tarjeta simplificada
-    # muestra precio, mínimo y Valor (sin badge).
-    assert "anker-soundcore-space-q45" in page
-    q45 = [c for c in cards if "anker-soundcore-space-q45" in c]
+    # El PearlClip Pro sigue en la página (55% OFF, verificado 6 dic) y
+    # su tarjeta simplificada muestra precio, mínimo y Valor (sin badge).
+    # (El Q45 salió el 7 dic: verificado el 3 dic, fuera de la ventana de 3 días.)
+    assert "soundpeats-pearlclip-pro" in page
+    q45 = [c for c in cards if "soundpeats-pearlclip-pro" in c]
     assert len(q45) == 1
-    assert "$1,599.01 MXN" in q45[0]
+    assert "$931.90 MXN" in q45[0]
     assert "card-minimum" in q45[0]
     assert "Valor" in q45[0]
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -3905,7 +3906,7 @@ def test_top5_desde_datos_vivos():
                 encoding="utf-8")
     links = re.findall(r"/producto/([a-z0-9-]+)/", post)
     assert links[:5] == top5
-    assert links[5] == "soundpeats-pearlclip-pro"
+    assert links[5] == "huawei-band-10"
     assert "2026-12-03" in post
 
 

@@ -244,12 +244,12 @@ def test_post_listicle_top5(published_site):
     assert '"@type": "Article"' in html_text
     # Los 5 puestos + la mención, cada uno con enlace a su ficha
     # (G09: regenerado 6 dic desde los datos vivos).
-    for pid in ("magcubic-hy300-pro", "qcy-melobuds-pro",
-                "qcy-t13-anc", "anker-soundcore-space-one",
-                "qcy-melobuds-n70", "soundpeats-pearlclip-pro"):
+    for pid in ("qcy-melobuds-pro", "qcy-t13-anc",
+                "anker-soundcore-space-one", "soundpeats-pearlclip-pro",
+                "qcy-melobuds-n70", "huawei-band-10"):
         assert f"/producto/{pid}/" in html_text
-    assert "70% OFF" in html_text
-    assert "60% OFF" in html_text
+    assert "64% OFF" in html_text
+    assert "59% OFF" in html_text
     # El criterio explica por qué los Sony XM5 no entran.
     assert "WH-1000XM5" in html_text
     assert "no publica precio de lista" in html_text

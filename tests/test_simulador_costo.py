@@ -106,7 +106,7 @@ def test_door_cost_identidad_y_conteos():
     # PJ1B7FVZ044J) y los 3 power banks salieron el 4 dic (sus checkouts
     # re-verificados ya no usan cupones MXBF; las notas dicen "sin cupón
     # promocional"), vencidos el 3 dic a las 19:59 CT.
-    assert len(expired) == 33
+    assert len(expired) == 32
     for item in items:
         assert item["currency"] == "MXN"
         if item["total_min"] is None:
@@ -150,7 +150,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert "Simulador de costo en puerta" in page
     assert "171 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
-    assert "33 productos el mínimo" in page
+    assert "32 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
     # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page
