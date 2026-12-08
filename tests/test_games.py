@@ -87,7 +87,7 @@ def test_sin_paginas_de_juegos_mientras_todo_es_borrador(tmp_path):
     página de sección, ni fichas, ni menú, ni entradas en el sitemap."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 413
+    assert summary["pages"] == 414
     assert summary["games"] == 0
     assert summary["game_drafts"] == 6
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
