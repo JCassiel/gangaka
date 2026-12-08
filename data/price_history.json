@@ -1,2839 +1,2856 @@
 [
-  {
-    "amount": 18904,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "msi-claw-8-ai-plus-nueva",
-    "source": "verificacion-manual",
-    "store": "amazon-mx"
-  },
-  {
-    "amount": 26999,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "rog-xbox-ally-x20-2026",
-    "source": "verificacion-manual",
-    "store": "amazon-mx"
-  },
-  {
-    "amount": 4870.39,
-    "currency": "MXN",
-    "date": "2026-11-27",
-    "product_id": "xreal-gafas-ar",
-    "source": "verificacion-manual",
-    "store": "amazon-mx"
-  },
-  {
-    "amount": 10999,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "nintendo-switch-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1499,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "mario-kart-world-switch-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 4699,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "sony-wh-1000xm5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 10616.98,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ayn-thor-max",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 10534.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ayn-thor-max",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1925,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "huawei-freeclip",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2299,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "huawei-freeclip-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 7372.9,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ayn-thor-base",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 7314.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ayn-thor-base",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 905.91,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ugreen-steam-deck-dock-6-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1134.38,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ugreen-steam-deck-dock-9-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 567.89,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ugreen-cargador-65w-gan",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 3125,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ninja-crispi-freidora-aire",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1079,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "amazon-echo-dot-5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 949,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "amazon-echo-pop",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 517,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "amazon-fire-tv-stick-4k-select",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 623.9,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ugreen-caja-ssd-m2-20gbps",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 617.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ugreen-caja-ssd-m2-20gbps",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 782.29,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "mountup-soporte-doble-brazo-mc8014b",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 459,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "logitech-combo-mk250",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 169,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "signa-hervidor-electrico-18l",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 969,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "birdman-falcon-performance",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 349,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "creatina-hs-hero-sport-creapure",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2599,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "walking-pad-bluelander",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 839,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "kettlebell-12kg-hierro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 239,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "tapete-monzo-pvc",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3699,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "huawei-watch-gt-5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2271.29,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "huawei-watch-fit-5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1842.99,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "on-whey-gold-standard-5lb",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 799,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "cellucor-c4-original",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2140.38,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "mancuerna-ajustable-lincky-24kg",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 987,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "banco-ejercicio-bywell",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 334.95,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "shaker-joyee-acero-720ml",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 641,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "huawei-band-10",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 599,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "xiaomi-smart-band-9-active",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 499,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "tapo-c200",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1689,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "xiaomi-tv-box-s-3rd-gen",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 418.09,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "8bitdo-ultimate-2c",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 414.6,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "8bitdo-ultimate-2c",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1263.75,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-bowie-mh1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2011.3,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1390.96,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "magcubic-hy320pro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1170,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-nutri-blender-bn300",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 362.17,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-cargador-coche-160w",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 969.04,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anker-soundcore-space-one",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1562,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-professional-plus-bn701laa",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 455.92,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-ep10-pro-anc",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 480.91,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-flowbuds-n55",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 782.84,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-s40-anc",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1512,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-redmi-watch-6",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1260.03,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-smart-band-10-pro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1999,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-robot-vacuum-e5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 526.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "moondrop-space-travel-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 412.49,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-2c-bluetooth",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 559.1,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "qcy-melobuds-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 281.04,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-cargador-30w-gan",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 669.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "magcubic-hy300-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 670.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "magcubic-hy300-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 856.35,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "aiwa-aws10bt",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 561.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-magflow-qi2-2-25w",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 218.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "kz-zsn-pro-x",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1997.95,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "huawei-watch-fit-4",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1879,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-buds-fe",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 949,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anker-soundcore-boom-go-3i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 869.83,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-cyclone-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 403.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "moondrop-chu-ii",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 899.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anker-soundcore-life-q30",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 418,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "aiwa-awtwsgprob",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1557.69,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anker-soundcore-space-q45",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1899.01,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "anker-soundcore-space-q45",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 484.31,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-lite-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 560.83,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-3",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 3519.2,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "jbl-charge-6",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 359.79,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anker-soundcore-select-4-go",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 5039.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "garmin-vivoactive-6",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 795.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "honor-watch-x5i",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2790.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "nothing-ear",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 505.69,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r09",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 374.67,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-faro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 808.32,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-4s-gps",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 463.17,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-uno-hub-6-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1406.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-13-en-1-hub",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 897.94,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-clip1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 701.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-max5c",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1245.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "realme-buds-air8",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1924.44,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-h3",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1266.97,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-ultra-gps",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1402.76,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-hyper",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1323.81,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-200w-gan",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 673.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-3c-plus",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 445.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-bowie-h1i",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 223.98,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-wifi-6-ax900",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 798.71,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-microfono-usb-rgb",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 727.82,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-100w-gan-6-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 773.57,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-100w-gan-pared",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 930.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "qcy-melobuds-n70",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 812.85,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 452.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tangzu-waner-sg-ii",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 983.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-g8-plus",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 905.91,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-steam-deck-dock-6-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1134.38,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-steam-deck-dock-9-en-1",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 567.89,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-cargador-65w-gan",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 882.08,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-cove-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1195.28,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anbernic-rg35xx-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 580.53,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-65w-cd244",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1497.64,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 12499.55,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "playstation-5-slim-digital-825gb",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3958.12,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "dreame-d15",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2639.2,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "jbl-flip-7",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3749.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "marshall-emberton-iii",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 14053.78,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-s26-fe",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 4499.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "roborock-q7-l5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3899.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-robot-vacuum-s40",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 289.06,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "realme-techlife-buds",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 7499.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "dreame-d15-plus",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 25499.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-s26-ultra",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 5457.12,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "realme-15",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 599.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-q20i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 699.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "sony-wh-ch520",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1999.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-space-one-pro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 519.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-p30i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 599.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-p31i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 441.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "birdman-creatina-450g",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 426.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-q11i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 649.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-c50i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 479.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "birdman-creatine-for-women",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 279.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "redmi-buds-6-play",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3829.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-creami-nc301laa",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 549.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tp-link-tapo-c210",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1999.0,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-space-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 858.56,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-g7-se",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1619,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "amazfit-bip-6",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2762,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "bose-soundlink-flex-ii",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1075.32,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-tarantula-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1355.15,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1126.14,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "vention-power-bank-100w",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 619.32,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-x5-lite",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2271.15,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "mancuerna-ajustable-lincky-24kg",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 559,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "skullcandy-smokin-buds-xt",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2451.34,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "huawei-freeclip-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 462.44,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "logitech-combo-mk250",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2140.38,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "mancuerna-ajustable-lincky-24kg",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3857.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-creami-nc301laa",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 3146,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-crispi-freidora-aire",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1178.78,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-nutri-blender-bn300",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2077.96,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1573.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-professional-plus-bn701laa",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 25690.24,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-s26-ultra",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 249,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tapete-monzo-pvc",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 558.16,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tapo-c200",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 593.42,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tp-link-tapo-c210",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1899,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-robot-vacuum-e5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 279,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "skullcandy-smokin-buds-xt",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 781.03,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-sonoflow-se-hq31",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 373.64,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-sonoflow-mini-hq20",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 4403.56,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-crispi-pro-6-en-1",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1719,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-boom-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1269,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "redmi-buds-8-pro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 15499,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-s25-ultra",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1099,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-liberty-4-nc",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 864.34,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "qcy-h3-pro",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 370.89,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "infinix-xwatch-h4",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 7499,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-pad-7",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 6538.68,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "hisense-55qd6qv",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 647.84,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-open-ear-s21",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 743.66,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-pearlclip-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1999,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "altera-vortex",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1319,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "altera-mancuernas-40kg",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 459,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "optimum-nutrition-creatine-300g",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2499,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "signa-df16c1",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2598.25,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "signa-df26c1",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1460.88,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-bl610",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2398.77,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "cubot-tab-65",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 519,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "birdman-creatina-450g",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 604.33,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-neo-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 8379.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-poco-x8-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 657.27,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r12",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2359,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-poco-c71",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 7900,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tcl-qm6k-55",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1364.75,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "mario-kart-world-switch-2",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 265.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-smart-tag",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 431.65,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r02",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1934.09,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-penta-driver-p50",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 3586.91,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "cubot-kingkong-es-3",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 6129.7,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "samsung-galaxy-watch9",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 329.01,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundcore-p20i",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 453.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ajazz-ak820",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1005.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-uno-100w-robot",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2797.48,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "hifiman-sundara",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 949,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "amazon-echo-dot-5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 929,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "amazon-echo-pop",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2144.35,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "jbl-flip-7",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 288.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "kz-zsn-pro-x",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1979,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "huawei-watch-fit-4",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 5039.2,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "garmin-vivoactive-6",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 481.83,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-lite-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 557.95,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-3",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 374.51,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-faro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 657.12,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r12",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 979,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "birdman-falcon-performance",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 2098,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "mancuerna-ajustable-lincky-24kg",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1585.52,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ninja-professional-plus-bn701laa",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 441,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "birdman-creatina-450g",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 551.4,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-65w-cd244",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1355.15,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 713.97,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-open-ear-s21",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1695.32,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-penta-driver-p50",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 316.21,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-sonoflow-mini-hq20",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 647.36,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "1more-sonoflow-se-hq31",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 674.85,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 300.04,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-2c-bluetooth",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 515.61,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "8bitdo-ultimate-3c-plus",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 460.37,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ajazz-ak820",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 985.28,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "anbernic-rg35xx-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 6612.56,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ayn-thor-base",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 6552.54,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ayn-thor-base",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 9156.64,
-    "currency": "MXN",
-    "date": "2026-12-01",
-    "product_id": "ayn-thor-max",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 9072.54,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ayn-thor-max",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 435.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-bowie-h1i",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 511.37,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-bowie-mh1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 292.17,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-cargador-coche-160w",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 355.92,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "baseus-ep10-pro-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 463.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r02",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 420.63,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r09",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 708.45,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "colmi-r12",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 714.35,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-cyclone-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 703.49,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-g7-se",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 794.03,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-g8-plus",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 883.83,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-tarantula-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 486.87,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "gamesir-x5-lite",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 356.8,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-flowbuds-n55",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 605.67,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-s40-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 503.34,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-lite-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 454.2,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-neo-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1000.32,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-solar-ultra-gps",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 604.11,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-3",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 629.94,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-4s-gps",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 401.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-faro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1126.11,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "haylou-watch-hyper",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 2270.83,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "hifiman-sundara",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 657.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "honor-watch-x5i",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 359.06,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "kz-zsn-pro-x",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 712.09,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "magcubic-hy300-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 711.58,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "magcubic-hy300-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 405.75,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "moondrop-chu-ii",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 569.93,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "moondrop-space-travel-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1738.25,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "nothing-ear",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 760.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "qcy-melobuds-n70",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 459.1,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "qcy-melobuds-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1409.65,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "realme-buds-air8",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 641.53,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-clip1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 726.4,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-cove-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1421.4,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-h3",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 590.79,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "soundpeats-pearlclip-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 485.79,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "tangzu-waner-sg-ii",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 569.73,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-100w-gan-6-en-1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1166.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-13-en-1-hub",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1063.63,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-200w-gan",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 483.81,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-caja-ssd-m2-20gbps",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 477.98,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "ugreen-caja-ssd-m2-20gbps",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 278.14,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-cargador-30w-gan",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 467.89,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-cargador-65w-gan",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 441.81,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-magflow-qi2-2-25w",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 503.64,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-max5c",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 680.71,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-microfono-usb-rgb",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 615.48,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-100w-gan-pared",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1094.97,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1237.46,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 451.4,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-nexode-65w-cd244",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 195.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-smart-tag",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 695.73,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-steam-deck-dock-6-en-1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 884.2,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-steam-deck-dock-9-en-1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 795.72,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-uno-100w-robot",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 343.08,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "ugreen-uno-hub-6-en-1",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 893.64,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "vention-power-bank-100w",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 6869.9,
-    "currency": "MXN",
-    "date": "2026-12-02",
-    "product_id": "xiaomi-poco-x8-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 314.6,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "8bitdo-ultimate-2c",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 5476.83,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "hifiman-ananda-nano",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 4500.66,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "hifiman-ananda-nano",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1033.36,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "cubot-gt-5",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1004.73,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "cubot-gt-5",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 338.32,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "cubot-c28",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 324.89,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "cubot-c28",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1599.01,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "anker-soundcore-space-q45",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 623.75,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "colmi-v76-gps",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 517.5,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "colmi-v76-gps",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 6278.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "moondrop-blessing3",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 5278.9,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "moondrop-blessing3",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1427.48,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "oneodio-monitor-60",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1227.48,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "oneodio-monitor-60",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 768.52,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "gamesir-g7-se",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 615.18,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "gamesir-g7-se",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 806.04,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "8bitdo-ultimate-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 668.04,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "8bitdo-ultimate-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 607.87,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "fifine-headset-71",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 670.0,
-    "currency": "MXN",
-    "date": "2026-12-03",
-    "product_id": "fifine-headset-71",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 461.97,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "fifine-k420-webcam",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 610.58,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "fifine-k420-webcam",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 920.5,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "gamesir-g7-se",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 902.01,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "gamesir-g7-se",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 912.87,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "8bitdo-ultimate-2",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 912.87,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "8bitdo-ultimate-2",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 641,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "huawei-band-10",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1859,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "xiaomi-tv-box-s-3rd-gen",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 579,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "amazon-fire-tv-stick-4k-select",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 4699,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "sony-wh-1000xm5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1925,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "huawei-freeclip",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 1390.71,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1282.56,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1217.23,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "vention-power-bank-100w",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1192.91,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "vention-power-bank-100w",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1629.1,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1516.12,
-    "currency": "MXN",
-    "date": "2026-12-04",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 425.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-t13-anc",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 425.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-t13-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 635.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-melobuds-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 635.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-melobuds-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 537.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "baseus-ep10-pro-anc",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 537.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "baseus-ep10-pro-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 952.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-melobuds-n70",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 952.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "qcy-melobuds-n70",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1540.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1429.73,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "ugreen-nexode-130w-20000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1305.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "vention-power-bank-100w",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1279.77,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "vention-power-bank-100w",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1768.9,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 1653.11,
-    "currency": "MXN",
-    "date": "2026-12-05",
-    "product_id": "ugreen-nexode-165w-25000mah",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 425.9,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "qcy-t13-anc",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 425.9,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "qcy-t13-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 475.9,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "moondrop-chu-ii",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 635.32,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "moondrop-chu-ii",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 931.9,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "soundpeats-pearlclip-pro",
-    "source": "verificacion-manual",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 913.2,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "soundpeats-pearlclip-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 969.04,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "anker-soundcore-space-one",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 4699,
-    "currency": "MXN",
-    "date": "2026-12-06",
-    "product_id": "sony-wh-1000xm5",
-    "source": "verificacion-manual",
-    "store": "mercadolibre-mx"
-  },
-  {
-    "amount": 594.92,
-    "currency": "MXN",
-    "date": "2026-12-07",
-    "product_id": "qcy-melobuds-pro",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 506.48,
-    "currency": "MXN",
-    "date": "2026-12-07",
-    "product_id": "baseus-ep10-pro-anc",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 956.9,
-    "currency": "MXN",
-    "date": "2026-12-07",
-    "product_id": "qcy-melobuds-n70",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  },
-  {
-    "amount": 929.92,
-    "currency": "MXN",
-    "date": "2026-12-07",
-    "product_id": "ugreen-microfono-usb-rgb",
-    "series": "checkout",
-    "source": "checkout",
-    "store": "aliexpress"
-  }
+ {
+  "amount": 18904,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "msi-claw-8-ai-plus-nueva",
+  "source": "verificacion-manual",
+  "store": "amazon-mx"
+ },
+ {
+  "amount": 26999,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "rog-xbox-ally-x20-2026",
+  "source": "verificacion-manual",
+  "store": "amazon-mx"
+ },
+ {
+  "amount": 4870.39,
+  "currency": "MXN",
+  "date": "2026-11-27",
+  "product_id": "xreal-gafas-ar",
+  "source": "verificacion-manual",
+  "store": "amazon-mx"
+ },
+ {
+  "amount": 10999,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "nintendo-switch-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1499,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "mario-kart-world-switch-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 4699,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "sony-wh-1000xm5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 10616.98,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ayn-thor-max",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 10534.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ayn-thor-max",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1925,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "huawei-freeclip",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2299,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "huawei-freeclip-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 7372.9,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ayn-thor-base",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 7314.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ayn-thor-base",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 905.91,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ugreen-steam-deck-dock-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1134.38,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ugreen-steam-deck-dock-9-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 567.89,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ugreen-cargador-65w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3125,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ninja-crispi-freidora-aire",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1079,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "amazon-echo-dot-5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 949,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "amazon-echo-pop",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 517,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "amazon-fire-tv-stick-4k-select",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 623.9,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ugreen-caja-ssd-m2-20gbps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 617.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ugreen-caja-ssd-m2-20gbps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 782.29,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "mountup-soporte-doble-brazo-mc8014b",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 459,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "logitech-combo-mk250",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 169,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "signa-hervidor-electrico-18l",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 969,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "birdman-falcon-performance",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 349,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "creatina-hs-hero-sport-creapure",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2599,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "walking-pad-bluelander",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 839,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "kettlebell-12kg-hierro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 239,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "tapete-monzo-pvc",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3699,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "huawei-watch-gt-5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2271.29,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "huawei-watch-fit-5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1842.99,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "on-whey-gold-standard-5lb",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 799,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "cellucor-c4-original",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2140.38,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "mancuerna-ajustable-lincky-24kg",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 987,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "banco-ejercicio-bywell",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 334.95,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "shaker-joyee-acero-720ml",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 641,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "huawei-band-10",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 599,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "xiaomi-smart-band-9-active",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 499,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "tapo-c200",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1689,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "xiaomi-tv-box-s-3rd-gen",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 418.09,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "8bitdo-ultimate-2c",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 414.6,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "8bitdo-ultimate-2c",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1263.75,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-bowie-mh1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2011.3,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1390.96,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "magcubic-hy320pro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1170,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-nutri-blender-bn300",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 362.17,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-cargador-coche-160w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 969.04,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anker-soundcore-space-one",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1562,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-professional-plus-bn701laa",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 455.92,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-ep10-pro-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 480.91,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-flowbuds-n55",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 782.84,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-s40-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1512,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-redmi-watch-6",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1260.03,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-smart-band-10-pro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1999,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-robot-vacuum-e5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 526.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "moondrop-space-travel-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 412.49,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-2c-bluetooth",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 559.1,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "qcy-melobuds-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 281.04,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-cargador-30w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 669.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "magcubic-hy300-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 670.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "magcubic-hy300-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 856.35,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "aiwa-aws10bt",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 561.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-magflow-qi2-2-25w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 218.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "kz-zsn-pro-x",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1997.95,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "huawei-watch-fit-4",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1879,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-buds-fe",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 949,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anker-soundcore-boom-go-3i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 869.83,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-cyclone-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 403.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "moondrop-chu-ii",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 899.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anker-soundcore-life-q30",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 418,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "aiwa-awtwsgprob",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1557.69,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anker-soundcore-space-q45",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1899.01,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "anker-soundcore-space-q45",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 484.31,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-lite-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 560.83,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3519.2,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "jbl-charge-6",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 359.79,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anker-soundcore-select-4-go",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 5039.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "garmin-vivoactive-6",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 795.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "honor-watch-x5i",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2790.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "nothing-ear",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 505.69,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r09",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 374.67,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-faro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 808.32,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-4s-gps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 463.17,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-uno-hub-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1406.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-13-en-1-hub",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 897.94,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-clip1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 701.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-max5c",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1245.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "realme-buds-air8",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1924.44,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-h3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1266.97,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-ultra-gps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1402.76,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-hyper",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1323.81,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-200w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 673.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-3c-plus",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 445.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-bowie-h1i",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 223.98,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-wifi-6-ax900",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 798.71,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-microfono-usb-rgb",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 727.82,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-100w-gan-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 773.57,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-100w-gan-pared",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 930.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "qcy-melobuds-n70",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 812.85,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 452.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tangzu-waner-sg-ii",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 983.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-g8-plus",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 905.91,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-steam-deck-dock-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1134.38,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-steam-deck-dock-9-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 567.89,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-cargador-65w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 882.08,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-cove-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1195.28,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anbernic-rg35xx-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 580.53,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-65w-cd244",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1497.64,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 12499.55,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "playstation-5-slim-digital-825gb",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3958.12,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "dreame-d15",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2639.2,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "jbl-flip-7",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3749.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "marshall-emberton-iii",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 14053.78,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-s26-fe",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 4499.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "roborock-q7-l5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3899.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-robot-vacuum-s40",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 289.06,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "realme-techlife-buds",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 7499.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "dreame-d15-plus",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 25499.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-s26-ultra",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 5457.12,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "realme-15",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 599.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-q20i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 699.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "sony-wh-ch520",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1999.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-space-one-pro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 519.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-p30i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 599.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-p31i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 441.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "birdman-creatina-450g",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 426.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-q11i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 649.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-c50i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 479.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "birdman-creatine-for-women",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 279.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "redmi-buds-6-play",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3829.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-creami-nc301laa",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 549.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tp-link-tapo-c210",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1999.0,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-space-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 858.56,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-g7-se",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1619,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "amazfit-bip-6",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2762,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "bose-soundlink-flex-ii",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1075.32,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-tarantula-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1355.15,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1126.14,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "vention-power-bank-100w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 619.32,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-x5-lite",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2271.15,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "mancuerna-ajustable-lincky-24kg",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 559,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "skullcandy-smokin-buds-xt",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2451.34,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "huawei-freeclip-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 462.44,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "logitech-combo-mk250",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2140.38,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "mancuerna-ajustable-lincky-24kg",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3857.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-creami-nc301laa",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 3146,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-crispi-freidora-aire",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1178.78,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-nutri-blender-bn300",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2077.96,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1573.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-professional-plus-bn701laa",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 25690.24,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-s26-ultra",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 249,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tapete-monzo-pvc",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 558.16,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tapo-c200",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 593.42,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tp-link-tapo-c210",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1899,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-robot-vacuum-e5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 279,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "skullcandy-smokin-buds-xt",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 781.03,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-sonoflow-se-hq31",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 373.64,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-sonoflow-mini-hq20",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 4403.56,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-crispi-pro-6-en-1",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1719,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-boom-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1269,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "redmi-buds-8-pro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 15499,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-s25-ultra",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1099,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-liberty-4-nc",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 864.34,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "qcy-h3-pro",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 370.89,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "infinix-xwatch-h4",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 7499,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-pad-7",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 6538.68,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "hisense-55qd6qv",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 647.84,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-open-ear-s21",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 743.66,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-pearlclip-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1999,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "altera-vortex",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1319,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "altera-mancuernas-40kg",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 459,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "optimum-nutrition-creatine-300g",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2499,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "signa-df16c1",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2598.25,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "signa-df26c1",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1460.88,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-bl610",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2398.77,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "cubot-tab-65",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 519,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "birdman-creatina-450g",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 604.33,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-neo-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 8379.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-poco-x8-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 657.27,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r12",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2359,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-poco-c71",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 7900,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tcl-qm6k-55",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1364.75,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "mario-kart-world-switch-2",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 265.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-smart-tag",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 431.65,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r02",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1934.09,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-penta-driver-p50",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3586.91,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "cubot-kingkong-es-3",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 6129.7,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "samsung-galaxy-watch9",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 329.01,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundcore-p20i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 453.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ajazz-ak820",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1005.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-uno-100w-robot",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2797.48,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "hifiman-sundara",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 949,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "amazon-echo-dot-5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 929,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "amazon-echo-pop",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2144.35,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "jbl-flip-7",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 288.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "kz-zsn-pro-x",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1979,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "huawei-watch-fit-4",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 5039.2,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "garmin-vivoactive-6",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 481.83,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-lite-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 557.95,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 374.51,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-faro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 657.12,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r12",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 979,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "birdman-falcon-performance",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2098,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "mancuerna-ajustable-lincky-24kg",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1585.52,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ninja-professional-plus-bn701laa",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 441,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "birdman-creatina-450g",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 551.4,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-65w-cd244",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1355.15,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 713.97,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-open-ear-s21",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1695.32,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-penta-driver-p50",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 316.21,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-sonoflow-mini-hq20",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 647.36,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "1more-sonoflow-se-hq31",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 674.85,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 300.04,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-2c-bluetooth",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 515.61,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "8bitdo-ultimate-3c-plus",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 460.37,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ajazz-ak820",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 985.28,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "anbernic-rg35xx-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 6612.56,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ayn-thor-base",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 6552.54,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ayn-thor-base",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 9156.64,
+  "currency": "MXN",
+  "date": "2026-12-01",
+  "product_id": "ayn-thor-max",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 9072.54,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ayn-thor-max",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 435.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-bowie-h1i",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 511.37,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-bowie-mh1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 292.17,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-cargador-coche-160w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 355.92,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "baseus-ep10-pro-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 463.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r02",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 420.63,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r09",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 708.45,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "colmi-r12",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 714.35,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-cyclone-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 703.49,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-g7-se",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 794.03,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-g8-plus",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 883.83,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-tarantula-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 486.87,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "gamesir-x5-lite",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 356.8,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-flowbuds-n55",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 605.67,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-s40-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 503.34,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-lite-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 454.2,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-neo-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1000.32,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-solar-ultra-gps",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 604.11,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-3",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 629.94,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-4s-gps",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 401.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-faro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1126.11,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "haylou-watch-hyper",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 2270.83,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "hifiman-sundara",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 657.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "honor-watch-x5i",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 359.06,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "kz-zsn-pro-x",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 712.09,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "magcubic-hy300-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 711.58,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "magcubic-hy300-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 405.75,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "moondrop-chu-ii",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 569.93,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "moondrop-space-travel-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1738.25,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "nothing-ear",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 760.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "qcy-melobuds-n70",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 459.1,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "qcy-melobuds-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1409.65,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "realme-buds-air8",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 641.53,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-clip1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 726.4,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-cove-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1421.4,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-h3",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 590.79,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "soundpeats-pearlclip-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 485.79,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "tangzu-waner-sg-ii",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 569.73,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-100w-gan-6-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1166.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-13-en-1-hub",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1063.63,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-200w-gan",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 483.81,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-caja-ssd-m2-20gbps",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 477.98,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "ugreen-caja-ssd-m2-20gbps",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 278.14,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-cargador-30w-gan",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 467.89,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-cargador-65w-gan",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 441.81,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-magflow-qi2-2-25w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 503.64,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-max5c",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 680.71,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-microfono-usb-rgb",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 615.48,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-100w-gan-pared",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1094.97,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1237.46,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 451.4,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-nexode-65w-cd244",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 195.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-smart-tag",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 695.73,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-steam-deck-dock-6-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 884.2,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-steam-deck-dock-9-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 795.72,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-uno-100w-robot",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 343.08,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "ugreen-uno-hub-6-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 893.64,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "vention-power-bank-100w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 6869.9,
+  "currency": "MXN",
+  "date": "2026-12-02",
+  "product_id": "xiaomi-poco-x8-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 314.6,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "8bitdo-ultimate-2c",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 5476.83,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "hifiman-ananda-nano",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 4500.66,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "hifiman-ananda-nano",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1033.36,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "cubot-gt-5",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1004.73,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "cubot-gt-5",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 338.32,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "cubot-c28",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 324.89,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "cubot-c28",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1599.01,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "anker-soundcore-space-q45",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 623.75,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "colmi-v76-gps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 517.5,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "colmi-v76-gps",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 6278.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "moondrop-blessing3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 5278.9,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "moondrop-blessing3",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1427.48,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "oneodio-monitor-60",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1227.48,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "oneodio-monitor-60",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 768.52,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "gamesir-g7-se",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 615.18,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "gamesir-g7-se",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 806.04,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "8bitdo-ultimate-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 668.04,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "8bitdo-ultimate-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 607.87,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "fifine-headset-71",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 670.0,
+  "currency": "MXN",
+  "date": "2026-12-03",
+  "product_id": "fifine-headset-71",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 461.97,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "fifine-k420-webcam",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 610.58,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "fifine-k420-webcam",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 920.5,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "gamesir-g7-se",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 902.01,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "gamesir-g7-se",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 912.87,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "8bitdo-ultimate-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 912.87,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "8bitdo-ultimate-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 641,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "huawei-band-10",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1859,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "xiaomi-tv-box-s-3rd-gen",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 579,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "amazon-fire-tv-stick-4k-select",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 4699,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "sony-wh-1000xm5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1925,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "huawei-freeclip",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1390.71,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1282.56,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1217.23,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "vention-power-bank-100w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1192.91,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "vention-power-bank-100w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1629.1,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1516.12,
+  "currency": "MXN",
+  "date": "2026-12-04",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 425.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-t13-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 425.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-t13-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 635.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-melobuds-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 635.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-melobuds-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 537.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "baseus-ep10-pro-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 537.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "baseus-ep10-pro-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 952.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-melobuds-n70",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 952.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "qcy-melobuds-n70",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1540.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1429.73,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1305.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "vention-power-bank-100w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1279.77,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "vention-power-bank-100w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1768.9,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1653.11,
+  "currency": "MXN",
+  "date": "2026-12-05",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 425.9,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "qcy-t13-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 425.9,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "qcy-t13-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 475.9,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "moondrop-chu-ii",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 635.32,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "moondrop-chu-ii",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 931.9,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "soundpeats-pearlclip-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 913.2,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "soundpeats-pearlclip-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 969.04,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "anker-soundcore-space-one",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 4699,
+  "currency": "MXN",
+  "date": "2026-12-06",
+  "product_id": "sony-wh-1000xm5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 594.92,
+  "currency": "MXN",
+  "date": "2026-12-07",
+  "product_id": "qcy-melobuds-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 506.48,
+  "currency": "MXN",
+  "date": "2026-12-07",
+  "product_id": "baseus-ep10-pro-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 956.9,
+  "currency": "MXN",
+  "date": "2026-12-07",
+  "product_id": "qcy-melobuds-n70",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 929.92,
+  "currency": "MXN",
+  "date": "2026-12-07",
+  "product_id": "ugreen-microfono-usb-rgb",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 760.9,
+  "currency": "MXN",
+  "date": "2026-12-08",
+  "product_id": "ugreen-webcam-2k",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 745.74,
+  "currency": "MXN",
+  "date": "2026-12-08",
+  "product_id": "ugreen-webcam-2k",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ }
 ]
