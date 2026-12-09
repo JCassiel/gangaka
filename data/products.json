@@ -4791,5 +4791,33 @@
   "stores": [
    "aliexpress"
   ]
+ },
+ {
+  "category": "tablets",
+  "external_ids": {
+   "aliexpress": "1005009315519255"
+  },
+  "id": "xiaomi-redmi-pad-2",
+  "image": "xiaomi-redmi-pad-2.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c3Ila2Rb"
+  },
+  "name": "Xiaomi Redmi Pad 2 4/128 GB",
+  "niche": "tech",
+  "price": {
+   "amount": 4480.9,
+   "checkout_max": 4480.9,
+   "checkout_min": 3930.9,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "XIAOMI Authorized Store (tienda autorizada). 4.7/5 (39 reseñas), 179 vendidos. Variante verificada: 4GB/128GB. Ficha MX$4,480.90. Envío gratis, entrega estimada 17–31 dic. Checkout verificado MX$3,930.90 con cupón de MX$550; sin ese cupón el total es la ficha MX$4,480.90, por eso checkout_max es ese monto. El precio final varía por cuenta y cupones. Verificado en vivo 9 dic 2026.",
+   "source": "AliExpress — XIAOMI Authorized Store",
+   "source_date": "2026-12-09",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
  }
 ]

@@ -2888,5 +2888,22 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 4480.9,
+  "currency": "MXN",
+  "date": "2026-12-09",
+  "product_id": "xiaomi-redmi-pad-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3930.9,
+  "currency": "MXN",
+  "date": "2026-12-09",
+  "product_id": "xiaomi-redmi-pad-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
