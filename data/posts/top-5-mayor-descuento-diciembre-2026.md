@@ -3,15 +3,15 @@ slug: top-5-mayor-descuento-diciembre-2026
 title: "Top 5 ofertas con mayor descuento (diciembre 2026)"
 description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados en vivo y link de compra activo."
 date: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-09
 type: listicle
 ---
 
-Este top no es solo "lo más barato": son los 5 productos con mayor descuento sobre el precio de lista entre las verificaciones recientes de Gangaka, actualizado el 7 de diciembre de 2026. Solo entran productos con link de compra activo y verificación de los últimos 3 días. El orden usa el porcentaje sin redondear. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
+Este top no es solo "lo más barato": son los 5 productos con mayor descuento sobre el precio de lista entre las verificaciones recientes de Gangaka, actualizado el 9 de diciembre de 2026. Solo entran productos con link de compra activo y verificación de los últimos 3 días. El orden usa el porcentaje sin redondear. Los Sony WH-1000XM5 no entran en este top porque su ficha no publica precio de lista y su descuento no se puede calcular.
 
 ## 1. QCY MeloBuds Pro — 64% OFF
 
-$594.92 MXN frente a una lista de $1,647.46 MXN, con checkout verificado de MX$594.92 y envío gratis. ANC adaptativa, Bluetooth 5.3, LDAC y 40 horas de batería. Bajó desde MX$635.90 con la venta de Navidad de AliExpress. Verificado en vivo el 7 de diciembre de 2026.
+$596.07 MXN frente a una lista de $1,647.46 MXN, con checkout verificado de MX$596.07 y envío gratis. ANC adaptativa, Bluetooth 5.3, LDAC y 40 horas de batería. Verificado en vivo el 9 de diciembre de 2026.
 
 [Ficha y compra](/producto/qcy-melobuds-pro/)
 
@@ -35,12 +35,12 @@ $931.90 MXN frente a una lista de $2,070.89 MXN. El checkout verificado fue MX$9
 
 ## 5. QCY MeloBuds N70 — 55% OFF
 
-$956.90 MXN frente a una lista de $2,126.44 MXN, con checkout verificado de MX$956.90 y envío gratis. ANC adaptativa, Bluetooth 6.0, LDAC y 50 horas de batería. Verificado en vivo el 7 de diciembre de 2026.
+$958.90 MXN frente a una lista de $2,126.44 MXN, con checkout verificado de MX$958.90 y envío gratis. ANC adaptativa, Bluetooth 6.0, LDAC y 50 horas de batería. Verificado en vivo el 9 de diciembre de 2026.
 
 [Ficha y compra](/producto/qcy-melobuds-n70/)
 
-## Se quedó fuera: Huawei Band 10 — 41% OFF
+## Se quedó fuera: UGREEN Micrófono USB con RGB — 40% OFF
 
-$641 MXN frente a una lista de $1,079 MXN, en tienda oficial en Mercado Libre con envío gratis FULL. Verificado en vivo el 4 de diciembre de 2026.
+$883.17 MXN frente a una lista de $1,482.66 MXN, con checkout verificado de MX$865.57 y envío gratis en la tienda oficial de UGREEN. Micrófono USB condensador con 7 modos RGB y monitoreo en tiempo real. Verificado en vivo el 9 de diciembre de 2026.
 
-[Ficha y compra](/producto/huawei-band-10/)
+[Ficha y compra](/producto/ugreen-microfono-usb-rgb/)
