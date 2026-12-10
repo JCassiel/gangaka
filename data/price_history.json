@@ -2905,5 +2905,90 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 496.87,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "haylou-flowbuds-n50",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 472.01,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "haylou-flowbuds-n50",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 610.68,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "ugreen-nexode-air-100w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 558.12,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "ugreen-nexode-air-100w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1885.19,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "doogee-anywise-w1-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1885.19,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "doogee-anywise-w1-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1382.06,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "ugreen-160w-smart-display",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1301.2,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "ugreen-160w-smart-display",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1933.9,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "netac-shadow-iii-ddr4",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1933.9,
+  "currency": "MXN",
+  "date": "2026-12-10",
+  "product_id": "netac-shadow-iii-ddr4",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
