@@ -1,7 +1,7 @@
 ---
 slug: mangmi-air-x-pro-preventa-10-diciembre
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-10
 type: news
 draft: true
 title: "MANGMI Air X Pro: venta el 10 de diciembre por US$178.99, con Snapdragon 865 y pantalla de 5.5 pulgadas"
@@ -16,9 +16,9 @@ offer_currency: MXN
 offer_price_label: "total en checkout"
 offer_list_text: "Precio de ficha US$178.99 · 10.5% OFF sobre US$199.99 (la ficha oficial no publica precio en MX$)"
 offer_store: "MANGMI (tienda oficial)"
-offer_verified: 2026-12-05
+offer_verified: 2026-12-10
 offer_link: https://mangmi.com/products/mangmi-air-x-pro
-offer_note: "Venta desde el 10 de diciembre a las 6 p. m. PST; precio early bird US$178.99 solo 72 horas (10-13 de diciembre). Al 5 de diciembre la ficha muestra Agotado con aviso por correo. Envío según la política de MANGMI: pedidos en stock se envían en 1 semana; 4PX/YunExpress Standard 7-20 días hábiles y DHL/FedEx Express 3-7 días hábiles; costos calculados por peso y sin tarifa específica para México publicada."
+offer_note: "Venta desde el 10 de diciembre a las 6 p. m. PST (20:00 CST); precio early bird US$178.99 solo 72 horas (10-13 de diciembre). Re-verificado el 10 de diciembre por la mañana (08:52 CST): la ficha oficial sigue «Sold Out» con aviso por correo, sin precio en MX$, sin checkout a México ni referido; queda pendiente la re-verificación al abrir la venta esta noche. Envío según la política de MANGMI: pedidos en stock se envían en 1 semana; 4PX/YunExpress Standard 7-20 días hábiles y DHL/FedEx Express 3-7 días hábiles; costos calculados por peso y sin tarifa específica para México publicada."
 ---
 
 MANGMI ya puso fecha y precio a su nueva portátil Android para emulación: la Air X Pro sale a la venta el 10 de diciembre por US$178.99 en sus primeras 72 horas.
@@ -68,8 +68,8 @@ Especificaciones según Retro Handhelds (4 de diciembre de 2026) y la ficha ofic
 - **Tienda:** MANGMI (tienda oficial)
 - **Ver oferta en MANGMI:** https://mangmi.com/products/mangmi-air-x-pro
 - **Precio visto en ficha (5 de diciembre de 2026):** US$178.99 en la tienda oficial de MANGMI
-- **Verificado:** 5 de diciembre de 2026
-- **Enlace verificado:** 5 de diciembre de 2026
+- **Verificado:** 10 de diciembre de 2026 (08:52 CST, antes de la apertura de las 20:00 CST: ficha oficial «Sold Out», US$178.99/US$199.99, sin precio MX$)
+- **Enlace verificado:** 10 de diciembre de 2026
 - **Envío:** según la política de MANGMI, pedidos en stock se envían en 1 semana; 4PX/YunExpress Standard 7-20 días hábiles y DHL/FedEx Express 3-7 días hábiles. Costos calculados por peso; sin tarifa específica para México publicada. La política indica que impuestos y aranceles los paga el cliente al recibir el pedido.
 
 ## Fuentes
