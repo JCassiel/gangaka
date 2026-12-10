@@ -4354,6 +4354,8 @@ BRAND_TOKENS = {
     "monzo": ("monzo", "MONZO"),
     "oneodio": ("oneodio", "OneOdio"),
     "fifine": ("fifine", "FIFINE"),
+    "doogee": ("doogee", "DOOGEE"),
+    "netac": ("netac", "Netac"),
 }
 BRAND_LABELS = {key: label for key, label in BRAND_TOKENS.values()}
 BRAND_LABELS["hs-hero-sport"] = "HS Hero Sport"
