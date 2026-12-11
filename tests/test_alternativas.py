@@ -72,7 +72,7 @@ def test_budget_pages_solo_bandas_con_alternativas():
     # Bandas conocidas (3 dic 2026, catálogo real).
     by_url = {bp["url"]: bp for bp in pages}
     assert len(by_url["/alternativas/audio/menos-de-500/"]["products"]) == 15
-    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 23
+    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 24
     assert len(by_url["/alternativas/wearables/menos-de-500/"]["products"]) == 5
     # Bandas de 1 producto NO se crean: no hay alternativas.
     assert "/alternativas/consolas/mas-de-5000/" not in by_url
@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 420
+    assert summary["pages"] == 423
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 420
+    assert sitemap.count("<url>") == 423
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",

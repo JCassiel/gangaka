@@ -43,8 +43,8 @@ def test_setup_groups_solo_categorias_de_escritorio():
         "audio", "pc-hardware", "tablets", "celulares", "hogar-inteligente"]
     # Conteos conocidos (3 dic 2026, catálogo real).
     by_cat = {g["category"]: g for g in groups}
-    assert len(by_cat["audio"]["products"]) == 61
-    assert len(by_cat["pc-hardware"]["products"]) == 29
+    assert len(by_cat["audio"]["products"]) == 62
+    assert len(by_cat["pc-hardware"]["products"]) == 31
     assert len(by_cat["tablets"]["products"]) == 3
     assert len(by_cat["celulares"]["products"]) == 7
     assert len(by_cat["hogar-inteligente"]["products"]) == 6
@@ -66,10 +66,10 @@ def test_setup_groups_solo_categorias_de_escritorio():
 
 def test_pagina_setup_remoto_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 420
+    assert summary["pages"] == 423
     page = read(out, "setup-remoto", "index.html")
     assert "Setup remoto" in page
-    assert "106 productos para tu setup" in page
+    assert "109 productos para tu setup" in page
     for label in ("Audio", "PC y hardware", "Tablets", "Celulares",
                   "Hogar inteligente"):
         assert label in page
@@ -86,7 +86,7 @@ def test_pagina_setup_remoto_en_sitemap_y_menu(site):
             assert f'href="/producto/{p["id"]}/"' in page
     # Sitemap y menú: la página existe y se enlaza en toda la web.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 420
+    assert sitemap.count("<url>") == 423
     assert "https://gangaka.com/setup-remoto/" in sitemap
     home = read(out, "index.html")
     assert 'href="/setup-remoto/"' in home
