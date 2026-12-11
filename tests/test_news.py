@@ -325,3 +325,19 @@ def test_noticia_anbernic_rg_47g1_queda_en_borrador(site):
     out, _ = site
     pagina = out / "noticias" / "noticia-anbernic-rg-47g1-gameplay" / "index.html"
     assert not pagina.exists()
+
+
+def test_indice_noticias_radar_en_verificacion(site):
+    # Plan diario 11 dic 2026: los borradores retenidos se hacen visibles
+    # como seguimiento (confianza), sin links a tiendas ni a borradores.
+    out, _ = site
+    news = read(out, "noticias", "index.html")
+    assert "En el radar: lo que estamos verificando" in news
+    for nombre in ("MANGMI Air X Pro", "8BitDo SN30 Pro 2.4G",
+                   "RØDE NTH-50 Wireless", "Anbernic RG 47G1"):
+        assert nombre in news
+    assert "US$178.99" in news
+    assert 'href="/enviar-oferta/"' in news
+    radar = news.split("En el radar", 1)[1]
+    assert "mangmi.com" not in radar
+    assert "noticia-mangmi" not in radar
