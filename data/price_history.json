@@ -2990,5 +2990,56 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 714.57,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "haylou-flowloop-s33",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 678.8,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "haylou-flowloop-s33",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 610.83,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "ugreen-hub-7-puertos-usb30",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 807.46,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "ugreen-hub-7-puertos-usb30",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 305.93,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "ugreen-hub-usb-c-6-en-1-4k30hz",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 404.44,
+  "currency": "MXN",
+  "date": "2026-12-11",
+  "product_id": "ugreen-hub-usb-c-6-en-1-4k30hz",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

@@ -4959,5 +4959,89 @@
   "stores": [
    "aliexpress"
   ]
+ },
+ {
+  "category": "audio",
+  "external_ids": {
+   "aliexpress": "1005012741634118"
+  },
+  "id": "haylou-flowloop-s33",
+  "image": "haylou-flowloop-s33.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c4mdwKGh"
+  },
+  "name": "HAYLOU FlowLoop S33 ANC over-ear",
+  "niche": "tech",
+  "price": {
+   "amount": 714.57,
+   "checkout_max": 714.57,
+   "checkout_min": 678.8,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "Haylou Official Store (96.7% positivas, 411.1K seguidores). 5.0/5 (47 reseñas — base delgada anotada), 423 vendidos, 92 disponibles. Over-ear con ANC de 45 dB, Hi-Res LDAC y hasta 100 h de reproducción. Variante verificada: FlowLoop S33-B negro. (lista MX$1,804.20, 60% OFF). Envío gratis, entrega estimada 22–30 dic. Checkout verificado MX$678.80 (ficha MX$714.57 − ahorro automático MX$35.77, sin impuestos separados); sin ese ahorro el total es la ficha, por eso checkout_max es ese monto. El precio final varía por cuenta y cupones. Verificado en vivo 11 dic 2026.",
+   "source": "AliExpress — Haylou Official Store",
+   "source_date": "2026-12-11",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "pc-hardware",
+  "external_ids": {
+   "aliexpress": "1005007352429750"
+  },
+  "id": "ugreen-hub-7-puertos-usb30",
+  "image": "ugreen-hub-7-puertos-usb30.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c3UShWK5"
+  },
+  "name": "UGREEN Hub 7 puertos USB 3.0 con interruptores",
+  "niche": "tech",
+  "price": {
+   "amount": 610.83,
+   "checkout_max": 807.46,
+   "checkout_min": 610.83,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "Ugreen Official Store (98.5% positivas). 4.9/5 (412 reseñas), 2,000+ vendidos. Hub de 7 puertos USB 3.0 (5 Gbps) con interruptor individual ON/OFF e indicador LED por puerto. Variante verificada: 7 IN 1 USB3.0 HUB. (lista MX$2,023.72, 70% OFF). Envío gratis, entrega estimada 18–28 dic. Checkout verificado MX$807.46 (ficha MX$610.83 + impuestos MX$202.76 − ahorro automático MX$6.13, que empujan el total por encima de la ficha); el rango publicado va de la ficha a ese total. El precio final varía por cuenta y cupones. Verificado en vivo 11 dic 2026.",
+   "source": "AliExpress — Ugreen Official Store",
+   "source_date": "2026-12-11",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "pc-hardware",
+  "external_ids": {
+   "aliexpress": "1005007145964637"
+  },
+  "id": "ugreen-hub-usb-c-6-en-1-4k30hz",
+  "image": "ugreen-hub-usb-c-6-en-1-4k30hz.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c4nqBTAD"
+  },
+  "name": "UGREEN Hub USB-C 6 en 1 HDMI 4K30Hz",
+  "niche": "tech",
+  "price": {
+   "amount": 305.93,
+   "checkout_max": 404.44,
+   "checkout_min": 305.93,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "Ugreen Official Store (98.5% positivas). 4.7/5 (50 reseñas), 412 vendidos. Hub USB-C con HDMI 4K30Hz, 2× USB 3.0 (5 Gbps) y lector SD/microSD. Variante verificada: 4K30Hz 6-in-1 HUB (la más barata de la ficha; no es la variante 6-in-2 de doble USB-C). (lista MX$1,013.40, 70% OFF). Envío gratis, entrega estimada 17–22 dic. Checkout verificado MX$404.44 (ficha MX$305.93 + impuestos MX$102.51 − ahorro automático MX$3.06, que empujan el total por encima de la ficha); el rango publicado va de la ficha a ese total. El precio final varía por cuenta y cupones. Verificado en vivo 11 dic 2026.",
+   "source": "AliExpress — Ugreen Official Store",
+   "source_date": "2026-12-11",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
  }
 ]
