@@ -97,9 +97,9 @@ def test_door_cost_sin_dato_no_inventa():
 
 def test_door_cost_identidad_y_conteos():
     items = door_items()
-    assert len(items) == 182
+    assert len(items) == 184
     with_door = [i for i in items if i["total_min"] is not None]
-    assert len(with_door) == 181
+    assert len(with_door) == 183
     expired = [i for i in items if i["cupones_vencidos"]]
     # 33 productos lograron su mínimo con MXBF/PJ1B7FVZ044J (3 dic 2026);
     # el Ultimate 2 salió antes (su checkout del 4 dic ya no usa el cupón
@@ -122,7 +122,7 @@ def test_door_cost_identidad_y_conteos():
 
 def test_door_cost_filas_ordenadas():
     rows = B.door_cost_rows_html(door_items())
-    assert rows.count("<tr>") == 182
+    assert rows.count("<tr>") == 184
     # Orden: costo en puerta ascendente; sin dato al final.
     totals = re.findall(r"MX\$([\d,]+\.\d{2})–", rows)
     assert totals  # hay rangos en la tabla
@@ -145,10 +145,10 @@ def test_door_cost_filas_ordenadas():
 
 def test_pagina_simulador_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 423
+    assert summary["pages"] == 425
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
-    assert "181 productos con costo en puerta verificado" in page
+    assert "183 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
     assert "32 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
@@ -158,7 +158,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert '"ayn-thor-max"' in page
     assert "Elige un producto para ver su costo en puerta." in page
     # Tabla completa: 173 filas + cabecera.
-    assert page.count("<tr>") == 183
+    assert page.count("<tr>") == 185
     assert "AYN Thor Max" in page
     assert "MX$9,072.54–10,792.54" in page
     # Metodología visible en la página.
@@ -168,7 +168,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert ('class="nav-active" aria-current="page" '
             'href="/simulador-costo-en-puerta/"' in page)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 423
+    assert sitemap.count("<url>") == 425
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
     home = read(out, "index.html")
     assert 'href="/simulador-costo-en-puerta/"' in home
@@ -178,7 +178,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
 def test_fichas_enlazan_al_simulador(site):
     out, _ = site
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 182
+    assert len(fichas) == 184
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         pid = ficha.parent.name
