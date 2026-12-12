@@ -181,7 +181,7 @@ def test_dataset_csv_mismas_observaciones_que_json():
 
 def test_pagina_datos(site):
     out, summary = site
-    assert summary["pages"] == 425
+    assert summary["pages"] == 426
     assert summary["dataset_observations"] == 367
     assert summary["dataset_products"] == 184
     page = read(out, "datos", "index.html")
@@ -200,7 +200,7 @@ def test_pagina_datos(site):
     assert "historial cubre solo 12 días" in page
     # Sitemap y menú: la página existe y se enlaza en toda la web.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 425
+    assert sitemap.count("<url>") == 426
     assert "https://gangaka.com/datos/" in sitemap
     home = read(out, "index.html")
     assert 'href="/datos/"' in home

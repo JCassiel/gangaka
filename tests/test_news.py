@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 425  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
-    assert summary["posts"] == 172
+    assert summary["pages"] == 426  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["posts"] == 173
     assert summary["drafts"] == 14
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 425
+    assert sitemap.count("<url>") == 426
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 172
+    assert feed.count("<item>") == 173
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -303,10 +303,11 @@ def test_indice_noticias_lista_ambas_noticias(site):
     assert "NOTICIA · 2026-12-05" in news
 
 
-def test_noticias_feed_dos_items(site):
+def test_noticias_feed_tres_items(site):
     out, _ = site
     feed = read(out, "noticias", "feed.xml")
-    assert feed.count("<item>") == 2
+    assert feed.count("<item>") == 3
+    assert "/noticias/noticia-12-12-fifine-m6-ugreen-dac/" in feed
     assert f"/noticias/{SLUG_12_12}/" in feed
     assert f"/noticias/{SLUG}/" in feed
 
@@ -341,3 +342,19 @@ def test_indice_noticias_radar_en_verificacion(site):
     radar = news.split("En el radar", 1)[1]
     assert "mangmi.com" not in radar
     assert "noticia-mangmi" not in radar
+
+
+def test_noticia_12_12_fifine_ugreen_publicada(site):
+    # Plan diario 12 dic 2026: primera noticia desde el 5 dic, con los
+    # 2 precios verificados en checkout esa mañana (ronda 42).
+    out, _ = site
+    page = read(out, "noticias", "noticia-12-12-fifine-m6-ugreen-dac", "index.html")
+    assert "MX$413.57" in page
+    assert "MX$338.27" in page
+    assert "MX$103.90" in page
+    assert "https://s.click.aliexpress.com/e/_c4dy0hYp" in page
+    assert "https://s.click.aliexpress.com/e/_c35akifx" in page
+    assert "/producto/fifine-lavalier-m6-usb-c/" in page
+    assert "Lo que no publicamos hoy" in page
+    news = read(out, "noticias", "index.html")
+    assert "/noticias/noticia-12-12-fifine-m6-ugreen-dac/" in news

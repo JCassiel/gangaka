@@ -66,7 +66,7 @@ def test_setup_groups_solo_categorias_de_escritorio():
 
 def test_pagina_setup_remoto_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 425
+    assert summary["pages"] == 426
     page = read(out, "setup-remoto", "index.html")
     assert "Setup remoto" in page
     assert "111 productos para tu setup" in page
@@ -86,7 +86,7 @@ def test_pagina_setup_remoto_en_sitemap_y_menu(site):
             assert f'href="/producto/{p["id"]}/"' in page
     # Sitemap y menú: la página existe y se enlaza en toda la web.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 425
+    assert sitemap.count("<url>") == 426
     assert "https://gangaka.com/setup-remoto/" in sitemap
     home = read(out, "index.html")
     assert 'href="/setup-remoto/"' in home
