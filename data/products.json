@@ -5043,5 +5043,61 @@
   "stores": [
    "aliexpress"
   ]
+ },
+ {
+  "category": "audio",
+  "external_ids": {
+   "aliexpress": "1005004984194708"
+  },
+  "id": "fifine-lavalier-m6-usb-c",
+  "image": "fifine-lavalier-m6-usb-c.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c4dy0hYp"
+  },
+  "name": "FIFINE Micrófono lavalier inalámbrico M6 USB-C",
+  "niche": "tech",
+  "price": {
+   "amount": 312.79,
+   "checkout_max": 413.57,
+   "checkout_min": 312.79,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "FIFINE Choice Store (98.3% positivas, 5,329 seguidores) — tienda Choice de la marca, aceptada como tienda de marca (precedente: Headset 7.1 H9 y K420). 4.7/5 (323 reseñas), 2,000+ vendidos. Micrófono lavalier inalámbrico 2.4 GHz con receptor USB-C para celular, tablet y laptop; variante M6 Type-C. (lista MX$600.10, 48% OFF). Envío gratis, entrega estimada 18–23 dic. Checkout verificado MX$413.57 (ficha MX$312.79 − ahorro automático MX$3.12 + impuestos MX$103.90, que empujan el total por encima de la ficha); el rango publicado va de la ficha a ese total. El precio final varía por cuenta y cupones. Verificado en vivo 12 dic 2026.",
+   "source": "AliExpress — FIFINE Choice Store",
+   "source_date": "2026-12-12",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "audio",
+  "external_ids": {
+   "aliexpress": "1005007715930011"
+  },
+  "id": "ugreen-sound-card-usb-c-35mm",
+  "image": "ugreen-sound-card-usb-c-35mm.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c35akifx"
+  },
+  "name": "UGREEN Adaptador USB-C a 3.5 mm con DAC",
+  "niche": "tech",
+  "price": {
+   "amount": 255.9,
+   "checkout_max": 338.27,
+   "checkout_min": 255.9,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "Ugreen Official Store (98.5% positivas). 4.9/5 (100 reseñas), 480 vendidos, 52 disponibles. Adaptador de audio USB-C a AUX 3.5 mm con chip DAC para audífonos con micrófono. Variante verificada: Upgrade DAC Black (la variante DAC Model estaba agotada/no enviable). (lista MX$511.80, 50% OFF). Envío gratis, entrega estimada 18–23 dic. Checkout verificado MX$338.27 (ficha MX$255.90 − ahorro automático MX$2.66 + impuestos MX$85.03, que empujan el total por encima de la ficha); el rango publicado va de la ficha a ese total. El precio final varía por cuenta y cupones. Verificado en vivo 12 dic 2026.",
+   "source": "AliExpress — Ugreen Official Store",
+   "source_date": "2026-12-12",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
  }
 ]

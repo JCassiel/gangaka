@@ -3041,5 +3041,39 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 312.79,
+  "currency": "MXN",
+  "date": "2026-12-12",
+  "product_id": "fifine-lavalier-m6-usb-c",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 413.57,
+  "currency": "MXN",
+  "date": "2026-12-12",
+  "product_id": "fifine-lavalier-m6-usb-c",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 255.9,
+  "currency": "MXN",
+  "date": "2026-12-12",
+  "product_id": "ugreen-sound-card-usb-c-35mm",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 338.27,
+  "currency": "MXN",
+  "date": "2026-12-12",
+  "product_id": "ugreen-sound-card-usb-c-35mm",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
