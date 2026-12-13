@@ -902,7 +902,7 @@ def discount_pct(lista: float, amount: float) -> int:
     """% de descuento con ROUND_HALF_UP (G04, auditoría ChatGPT 3 dic
     2026): UNA sola función para tarjetas, fichas, blog y rankings —
     nunca round() de Python (redondeo bancario: 62.5% daba 62)."""
-    raw = Decimal(str(lista - amount)) / Decimal(str(lista)) * 100
+    raw = (Decimal(str(lista)) - Decimal(str(amount))) / Decimal(str(lista)) * 100
     return int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
@@ -4247,7 +4247,7 @@ def product_card(product: dict, rates: dict, history: list,
         "data_brand_label": brand_label(brand_key(product["name"])),
         "data_discount": (
             "" if list_discount_raw(product) is None
-            else f"{list_discount_raw(product)[1]:.2f}"
+            else f"{list_discount_raw(product)[1]:.4f}".rstrip("0").rstrip(".")
         ),
         "data_verified": (
             "1" if product["price"]["status"] == "verified" else "0"
@@ -4356,6 +4356,7 @@ BRAND_TOKENS = {
     "fifine": ("fifine", "FIFINE"),
     "doogee": ("doogee", "DOOGEE"),
     "netac": ("netac", "Netac"),
+    "trn": ("trn", "TRN"),
 }
 BRAND_LABELS = {key: label for key, label in BRAND_TOKENS.values()}
 BRAND_LABELS["hs-hero-sport"] = "HS Hero Sport"
