@@ -3075,5 +3075,107 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 602.15,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "qcy-melobuds-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 509.36,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "baseus-ep10-pro-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 872.56,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "qcy-melobuds-n70",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 891.58,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "ugreen-microfono-usb-rgb",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 677.9,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "trn-vx-pro-plus",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 677.9,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "trn-vx-pro-plus",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 657.9,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "trn-black-pearl",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 878.44,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "trn-black-pearl",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 602.15,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "qcy-melobuds-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 509.36,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "baseus-ep10-pro-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 872.56,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "qcy-melobuds-n70",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 891.58,
+  "currency": "MXN",
+  "date": "2026-12-13",
+  "product_id": "ugreen-microfono-usb-rgb",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
  }
 ]
