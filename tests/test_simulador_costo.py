@@ -106,7 +106,7 @@ def test_door_cost_identidad_y_conteos():
     # PJ1B7FVZ044J) y los 3 power banks salieron el 4 dic (sus checkouts
     # re-verificados ya no usan cupones MXBF; las notas dicen "sin cupón
     # promocional"), vencidos el 3 dic a las 19:59 CT.
-    assert len(expired) == 32
+    assert len(expired) == 30
     for item in items:
         assert item["currency"] == "MXN"
         if item["total_min"] is None:
@@ -145,12 +145,12 @@ def test_door_cost_filas_ordenadas():
 
 def test_pagina_simulador_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 429
+    assert summary["pages"] == 427
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
     assert "185 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
-    assert "32 productos el mínimo" in page
+    assert "30 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
     # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page
@@ -168,7 +168,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert ('class="nav-active" aria-current="page" '
             'href="/simulador-costo-en-puerta/"' in page)
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 429
+    assert sitemap.count("<url>") == 427
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
     home = read(out, "index.html")
     assert 'href="/simulador-costo-en-puerta/"' in home
