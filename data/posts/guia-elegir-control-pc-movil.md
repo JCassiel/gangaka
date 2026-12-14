@@ -30,7 +30,7 @@ El drift es ese movimiento fantasma del personaje cuando no tocas nada. Los joys
 
 ## 4. Cuánto gastar según tu caso
 
-- **Menos de MX$450:** el [Ultimate 2C Bluetooth](/producto/8bitdo-ultimate-2c-bluetooth/) está en MX$412.49 en ficha y MX$300.04 en checkout verificado, con 4.9/5 (2,549 reseñas) y más de 10,000 vendidos. Para Switch es la mejor relación precio-calidad del catálogo. Su hermano 2.4G para PC, el [Ultimate 2C](/producto/8bitdo-ultimate-2c/), está en MX$418.09, con 4.9/5 (3,534 reseñas) y más de 10,000 vendidos.
+- **Menos de MX$450:** el [Ultimate 2C Bluetooth](/producto/8bitdo-ultimate-2c-bluetooth/) era la recomendación para Switch, pero su listado oficial dejó de estar disponible en AliExpress México (verificado el 14 dic 2026); queda en vigilancia hasta que reaparezca. Su hermano 2.4G para PC, el [Ultimate 2C](/producto/8bitdo-ultimate-2c/), está en MX$418.09, con 4.9/5 (3,534 reseñas) y más de 10,000 vendidos.
 - **Alrededor de MX$700 en checkout:** el G7 SE (MX$703.49) si juegas Xbox o PC con cable, o el Ultimate 2 (MX$674.85) si prefieres inalámbrico con base de carga.
 - **Para Switch 2:** el [GameSir Tarantula Pro](/producto/gamesir-tarantula-pro/) está en MX$1,075.32 en ficha y MX$883.83 en checkout verificado, con 4.9/5 (162 reseñas), 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC. Es el más caro de esta lista, pero es el único pensado para Switch 2.
 
@@ -40,7 +40,7 @@ El drift es ese movimiento fantasma del personaje cuando no tocas nada. Los joys
 | --- | --- | --- | --- | --- | --- | --- |
 | GameSir G7 SE | Xbox y PC | Alámbrico | Hall Effect | MX$858.56 | MX$703.49 | 4.9/5 (952 reseñas) |
 | 8BitDo Ultimate 2 | PC y Android | Inalámbrico 2.4G + base | TMR | MX$812.85 | MX$674.85 | — |
-| 8BitDo Ultimate 2C Bluetooth | Switch, Switch 2, Lite y OLED | Bluetooth 5.0 | Hall Effect | MX$412.49 | MX$300.04 | 4.9/5 (2,549 reseñas) |
+| 8BitDo Ultimate 2C Bluetooth | Switch, Switch 2, Lite y OLED | Bluetooth 5.0 | Hall Effect | sin listado oficial (14 dic 2026) | — | 4.9/5 (2,808 reseñas) |
 | 8BitDo Ultimate 2C (2.4G) | PC | Inalámbrico 2.4G | Hall Effect | MX$418.09 | — | 4.9/5 (3,534 reseñas) |
 | GameSir X5 Lite | Móvil | USB-C telescópico | — | — | — | 4.5/5 (33 reseñas) |
 | GameSir Tarantula Pro | Switch 2 | — | Gatillos Hall Effect | MX$1,075.32 | MX$883.83 | 4.9/5 (162 reseñas) |

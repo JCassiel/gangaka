@@ -1,7 +1,8 @@
 ---
 slug: 8bitdo-ultimate-2c-bluetooth
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-14
+draft: true
 type: product
 product_id: 8bitdo-ultimate-2c-bluetooth
 ---

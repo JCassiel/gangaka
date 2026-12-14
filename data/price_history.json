@@ -3177,5 +3177,56 @@
   "product_id": "ugreen-microfono-usb-rgb",
   "source": "verificacion-manual",
   "store": "aliexpress"
+ },
+ {
+  "amount": 205.9,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "1more-p10-piston-fit-usb-c",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 205.9,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "1more-p10-piston-fit-usb-c",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 942.55,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "ugreen-steam-deck-dock-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 861.53,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "ugreen-steam-deck-dock-6-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 598.92,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "ugreen-cargador-65w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 598.92,
+  "currency": "MXN",
+  "date": "2026-12-14",
+  "product_id": "ugreen-cargador-65w-gan",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

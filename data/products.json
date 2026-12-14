@@ -305,15 +305,15 @@
   "name": "UGREEN Steam Deck Dock 6-in-1",
   "niche": "tech",
   "price": {
-   "amount": 905.91,
-   "checkout_max": 905.91,
-   "checkout_min": 695.73,
+   "amount": 942.55,
+   "checkout_max": 942.55,
+   "checkout_min": 861.53,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Cyber Monday: MX$905.91 (antes MX$1,651.85, 45% OFF). Envío gratis, entrega estimada 19–30 dic. Checkout verificado MX$695.73 (descuento vendedor −MX$40.18 + MXBF3 −MX$150 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Vendedor: Ugreen Official Store, 98.6% positivas, 4.8/5 (342 reseñas), +2,000 vendidos. Hub plegable USB-C 6 puertos (HDMI 4K, 100W PD). Variante 6-in-1 5Gbps. Verificado en vivo 2 dic 2026.",
+   "note": "Ugreen Official Store. 4.8/5 (305 reseñas), 2,000+ vendidos, solo 3 disponibles. Hub plegable USB-C 6 puertos (HDMI 4K, 100W PD), variante HDMI 6-in-1 5Gbps. Ficha MX$942.55 (lista MX$1,660.63, 43% OFF; subió MX$36.64 desde MX$905.91 verificado el 2 dic). Checkout verificado MX$861.53 (descuento de tienda autoaplicado −MX$81.02, sin Coins ni impuestos separados); el rango publicado va de ese total a la ficha. Envío gratis, entrega 23 dic–6 ene. El precio final varía por cuenta y cupones. Verificado en vivo 14 dic 2026.",
    "source": "AliExpress — Ugreen Official Store (1005006634832058)",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-14",
    "status": "verified"
   },
   "stores": [
@@ -361,15 +361,15 @@
   "name": "UGREEN Cargador 65W GaN",
   "niche": "tech",
   "price": {
-   "amount": 567.89,
-   "checkout_max": 567.89,
-   "checkout_min": 467.89,
+   "amount": 598.92,
+   "checkout_max": 598.92,
+   "checkout_min": 598.92,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Cyber Monday: MX$567.89 (antes MX$1,310.15, 57% OFF). Envío gratis, entrega estimada 19–30 dic. Checkout verificado MX$467.89 (MXBF15 −MX$80 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Vendedor: Ugreen Official Store, 98.6% positivas, 4.9/5 (2,207 reseñas), +10,000 vendidos. Cargador GaN 65W, 3 puertos (2 USB-C + 1 USB-A), PD 3.0, QC 4.0/3.0, sin cable incluido. Mismo precio para enchufe EU y US. Verificado en vivo 2 dic 2026.",
+   "note": "Ugreen Official Store. 4.9/5 (2,087 reseñas), 10,000+ vendidos, solo 3 disponibles. Cargador GaN 65W, 3 puertos (2 USB-C + 1 USB-A), PD 3.0, QC 4.0/3.0, sin cable incluido. Variante verificada: 3 Ports GaN 65W US (mismo precio que la EU). Ficha MX$598.92 (lista MX$1,320.97, 55% OFF; subió MX$31.03 desde MX$567.89 verificado el 2 dic). Checkout verificado MX$598.92 (sin Coins ni impuestos separados). Envío gratis, entrega 23 dic–6 ene. El precio final varía por cuenta y cupones. Verificado en vivo 14 dic 2026.",
    "source": "AliExpress — Ugreen Official Store (1005003416182958)",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-14",
    "status": "verified"
   },
   "stores": [
@@ -1444,21 +1444,21 @@
   "id": "8bitdo-ultimate-2c-bluetooth",
   "image": "8bitdo-ultimate-2c-bluetooth.jpg",
   "links": {
-   "aliexpress": "https://s.click.aliexpress.com/e/_mtj1vB5"
+   "aliexpress": null
   },
   "name": "8BitDo Ultimate 2C Bluetooth",
   "niche": "tech",
   "price": {
-   "amount": 412.49,
-   "checkout_max": 412.49,
-   "checkout_min": 300.04,
+   "amount": null,
+   "checkout_max": null,
+   "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Cyber Monday: ficha MX$412.49 (lista MX$602.45, 32% OFF). Precio final aproximado MX$300.04–412.49: MX$300.04 con el cupón automático (−MX$80), Perks (−MX$20) y monedas (−MX$12.45), verificado en checkout. El precio sugerido de $177 con monedas es falso. En AliExpress el total varía según tu cuenta (cupones y bonificaciones). Envío gratis (entrega 10–19 dic). Vendedor: 8Bitdo Official Store, 99.2% positivas, 151.8K seguidores, 4.9/5 (2,549 reseñas), 10,000+ vendidos. Variante Bluetooth 5.0 para Switch/Switch 2/Lite/OLED, joysticks Hall Effect, sin dongle 2.4G — es distinta del Ultimate 2C 2.4G para PC. Verificado en vivo 2 dic 2026.",
-   "source": "AliExpress — 8Bitdo Official Store",
-   "source_date": "2026-12-02",
-   "status": "verified"
+   "note": "Verificado 14 dic 2026 en AliExpress: el listado oficial (item 1005006593373628, 8Bitdo Official Store) ya no está disponible ni enviable a México (\"Sorry, this item is no longer available\"; variantes Blue/Pink no seleccionables; SiteStripe: no elegible en el país). Queda pendiente sin precio ni link hasta que reaparezca un listado oficial Bluetooth para Switch; el Ultimate 2C Wireless para PC sigue en el catálogo como producto distinto.",
+   "source": null,
+   "source_date": null,
+   "status": "pending"
   },
   "stores": [
    "aliexpress"
@@ -5150,6 +5150,34 @@
    "note": "TRN Official Store (tienda oficial de la marca). 4.8/5 (359 reseñas), 1,000+ vendidos. DAC/amplificador portátil para audífonos. Ficha MX$657.90 (lista MX$1,297.63, 49% OFF). Checkout verificado MX$878.44 (ficha MX$657.90 + impuestos MX$220.54, que empujan el total por encima de la ficha); el rango publicado va de la ficha a ese total. Envío gratis, entrega 21 dic–5 ene. El precio final varía por cuenta y cupones. Verificado en vivo 13 dic 2026.",
    "source": "AliExpress — TRN Official Store",
    "source_date": "2026-12-13",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "audio",
+  "external_ids": {
+   "aliexpress": "1005009560356631"
+  },
+  "id": "1more-p10-piston-fit-usb-c",
+  "image": "1more-p10-piston-fit-usb-c.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c3qkcLmh"
+  },
+  "name": "1MORE P10 Piston Fit USB-C con micrófono",
+  "niche": "tech",
+  "price": {
+   "amount": 205.9,
+   "checkout_max": 205.9,
+   "checkout_min": 205.9,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "1MORE Flagship Store (tienda de marca, sello Brand+ y banner oficial; misma tienda ya aceptada en los demás 1MORE del catálogo), 91.4% positivas. 4.6/5 (34 reseñas — base delgada anotada), 172 vendidos, 122 disponibles. Audífonos in-ear con cable USB-C y micrófono. Variante verificada: P10-BLACK (única). Ficha MX$205.90 (lista MX$623.94, 67% OFF). Checkout verificado MX$205.90 sin Coins (la sesión autoaplicó 20 Coins −MX$4.05; sin impuestos separados). Envío gratis, entrega 23–31 dic. El precio final varía por cuenta y cupones. Verificado en vivo 14 dic 2026.",
+   "source": "AliExpress — 1MORE Flagship Store",
+   "source_date": "2026-12-14",
    "status": "verified"
   },
   "stores": [
