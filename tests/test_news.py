@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 429  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
-    assert summary["posts"] == 174
+    assert summary["pages"] == 430  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["posts"] == 175
     assert summary["drafts"] == 15
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 429
+    assert sitemap.count("<url>") == 430
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 174
+    assert feed.count("<item>") == 175
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -303,10 +303,11 @@ def test_indice_noticias_lista_ambas_noticias(site):
     assert "NOTICIA · 2026-12-05" in news
 
 
-def test_noticias_feed_cinco_items(site):
+def test_noticias_feed_seis_items(site):
     out, _ = site
     feed = read(out, "noticias", "feed.xml")
-    assert feed.count("<item>") == 5
+    assert feed.count("<item>") == 6
+    assert "/noticias/noticia-15-12-1more-nano-descartes/" in feed
     assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in feed
     assert "/noticias/noticia-13-12-trn-vx-pro-plus-black-pearl/" in feed
     assert "/noticias/noticia-12-12-fifine-m6-ugreen-dac/" in feed
@@ -318,10 +319,10 @@ def test_home_ultimas_noticias_ambas(site):
     out, _ = site
     home = read(out, "index.html")
     assert "Últimas noticias" in home
+    assert "/noticias/noticia-15-12-1more-nano-descartes/" in home
     assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in home
     assert "/noticias/noticia-13-12-trn-vx-pro-plus-black-pearl/" in home
     assert "/noticias/noticia-12-12-fifine-m6-ugreen-dac/" in home
-    assert f"/noticias/{SLUG_12_12}/" in home
 
 
 def test_noticia_anbernic_rg_47g1_queda_en_borrador(site):
@@ -399,3 +400,20 @@ def test_noticia_14_12_1more_p10_ugreen_publicada(site):
     assert "base todavía delgada" in page
     news = read(out, "noticias", "index.html")
     assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in news
+
+
+def test_noticia_15_12_1more_nano_publicada(site):
+    # Plan diario 15 dic 2026: alta 1MORE NANO + descartes TRN MT1 /
+    # 1MORE Q30 + 8BitDo Bluetooth sigue fuera, verificados (ronda 45).
+    out, _ = site
+    page = read(out, "noticias", "noticia-15-12-1more-nano-descartes", "index.html")
+    assert "MX$773.29" in page
+    assert "MX$1,663.18" in page
+    assert "MX$152.57" in page
+    assert "MX$693.42" in page
+    assert "https://s.click.aliexpress.com/e/_c3BpnwRX" in page
+    assert "/producto/1more-nano-bocina-bluetooth/" in page
+    assert "Lo que no publicamos hoy" in page
+    assert "base delgada" in page
+    news = read(out, "noticias", "index.html")
+    assert "/noticias/noticia-15-12-1more-nano-descartes/" in news
