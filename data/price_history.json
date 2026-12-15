@@ -3228,5 +3228,22 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 773.29,
+  "currency": "MXN",
+  "date": "2026-12-15",
+  "product_id": "1more-nano-bocina-bluetooth",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 773.29,
+  "currency": "MXN",
+  "date": "2026-12-15",
+  "product_id": "1more-nano-bocina-bluetooth",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

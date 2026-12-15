@@ -5183,5 +5183,33 @@
   "stores": [
    "aliexpress"
   ]
+ },
+ {
+  "category": "audio",
+  "external_ids": {
+   "aliexpress": "1005012643296596"
+  },
+  "id": "1more-nano-bocina-bluetooth",
+  "image": "1more-nano-bocina-bluetooth.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c3BpnwRX"
+  },
+  "name": "1MORE NANO bocina Bluetooth portátil",
+  "niche": "tech",
+  "price": {
+   "amount": 773.29,
+   "checkout_max": 773.29,
+   "checkout_min": 773.29,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "1MORE Flagship Store (tienda de marca Brand+/Official Store; misma tienda ya aceptada en los demás 1MORE del catálogo), 94.0% positivas, 9,576 seguidores. 4.5/5 (16 reseñas — base delgada anotada), 58 vendidos. Bocina Bluetooth portátil con emparejamiento estéreo TWS. Variante verificada: Black. Ficha MX$773.29 (lista MX$1,663.18, 54% OFF). Checkout verificado MX$773.29 sin Coins (la sesión autoaplicó 77 Coins −MX$15.56; sin impuestos separados). Envío gratis, entrega 24 dic–5 ene. El precio final varía por cuenta y cupones. Verificado en vivo 15 dic 2026.",
+   "source": "AliExpress — 1MORE Flagship Store",
+   "source_date": "2026-12-15",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
  }
 ]
