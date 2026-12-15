@@ -280,6 +280,22 @@ export default {
       return Response.json({ votes },
         { headers: { "Cache-Control": "no-store" } });
     }
-    return env.ASSETS.fetch(request);
+    // Cabeceras de seguridad en cada respuesta estática (loop nocturno
+    // 14 dic 2026, mismo set que TrabajaIA; sin CSP a propósito por
+    // scripts/estilos inline). Las rutas /api/* responden antes y no
+    // pasan por aquí.
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("Permissions-Policy",
+      "camera=(), microphone=(), geolocation=(), payment=()");
+    headers.set("Cross-Origin-Opener-Policy", "same-origin");
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 };

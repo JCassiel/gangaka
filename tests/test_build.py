@@ -1618,6 +1618,12 @@ def test_medicion_clics_salientes(tmp_path):
     assert "waitUntil" in worker_text
     assert 'request.method === "GET"' in worker_text
     assert "last_7_days" in worker_text
+    # Cabeceras de seguridad en respuestas estáticas (loop nocturno
+    # 14 dic 2026, mismo set que TrabajaIA).
+    for header in ("X-Frame-Options", "X-Content-Type-Options",
+                   "Referrer-Policy", "Permissions-Policy",
+                   "Cross-Origin-Opener-Policy"):
+        assert header in worker_text, header
     assert not (out / "functions").exists()
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "/api/clicks" in js
