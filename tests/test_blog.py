@@ -212,7 +212,7 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     assert "Verificación manual" in html_text
     # Botón de compra con el link real verificado.
     assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
-    assert 'rel="sponsored nofollow"' in html_text
+    assert 'rel="sponsored nofollow noopener noreferrer" target="_blank"' in html_text
     # JSON-LD Article (plan §3.2) y fecha de actualización.
     assert '"@type": "Article"' in html_text
     assert '"datePublished": "2026-12-01"' in html_text

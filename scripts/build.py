@@ -2131,7 +2131,7 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
             # data-click-* (P0-3): main.js envía un beacon a /api/clicks
             # con el producto y la tienda, sin bloquear la navegación.
             buttons.append(
-                f'<li><a href="{html.escape(url, quote=True)}" rel="sponsored nofollow"'
+                f'<li><a href="{html.escape(url, quote=True)}" rel="sponsored nofollow noopener noreferrer" target="_blank"'
                 f' data-click-product="{html.escape(product["id"], quote=True)}"'
                 f' data-click-store="{html.escape(store_id, quote=True)}">'
                 f'Comprar en {html.escape(store.get("name", store_id))}</a></li>'
@@ -2451,7 +2451,7 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
                 f"<td>{html.escape(name)}</td>"
                 f"<td>{html.escape(display)}</td>"
                 f'<td><a href="{html.escape(url, quote=True)}" '
-                'rel="sponsored nofollow">Comprar →</a></td>'
+                'rel="sponsored nofollow noopener noreferrer" target="_blank">Comprar →</a></td>'
                 "</tr>"
             )
         else:
@@ -3386,7 +3386,7 @@ def offer_box_from_manual(post: dict) -> str:
     buttons = (
         '<ul class="buy-list"><li>'
         f'<a href="{html.escape(post["offer_link"], quote=True)}" '
-        'rel="sponsored nofollow" '
+        'rel="sponsored nofollow noopener noreferrer" target="_blank" '
         f'data-click-product="{html.escape(post["slug"], quote=True)}" '
         f'data-click-store="{html.escape(store_id, quote=True)}">'
         f'Comprar en {html.escape(store)}</a></li></ul>'
@@ -4814,7 +4814,7 @@ def game_ficha_html(game: dict, itad_cache: dict) -> str:
         f'<p>Clave digital para Steam. Región de la clave: '
         f'{html.escape(game["key_region"])} — activa en México.</p>'
         f'<p><a class="buy-button" href="{html.escape(game["eneba_url"], quote=True)}" '
-        f'rel="sponsored nofollow">Comprar la clave en Eneba →</a></p>'
+        f'rel="sponsored nofollow noopener noreferrer" target="_blank">Comprar la clave en Eneba →</a></p>'
         f'<p class="follow-honest">Solo vendedores de Eneba con buena '
         f'reputación (500+ reseñas, 98%+). Revisa la reputación del '
         f'vendedor antes de pagar.</p>'

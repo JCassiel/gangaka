@@ -1478,7 +1478,7 @@ def test_publicados_siempre_con_boton_de_compra(tmp_path):
     for page in product_pages:
         html_text = page.read_text(encoding="utf-8")
         assert 'class="buy-list"' in html_text
-        assert 'rel="sponsored nofollow"' in html_text
+        assert 'rel="sponsored nofollow noopener noreferrer" target="_blank"' in html_text
 
 
 def test_sin_nombre_personal_en_html(tmp_path):
@@ -1602,7 +1602,7 @@ def test_medicion_clics_salientes(tmp_path):
     html_buy = B.buy_html(by_id["nintendo-switch-2"], stores_by_id)
     assert 'data-click-product="nintendo-switch-2"' in html_buy
     assert 'data-click-store="mercadolibre-mx"' in html_buy
-    assert 'rel="sponsored nofollow"' in html_buy
+    assert 'rel="sponsored nofollow noopener noreferrer" target="_blank"' in html_buy
     out = tmp_path / "site"
     B.build_site(out)
     worker = out / "_worker.js"

@@ -195,7 +195,7 @@ def test_offer_box_from_manual():
     assert "Cupón X −MX$995" in html_text
     assert "Preventa: envíos en diciembre." in html_text
     assert "https://s.click.aliexpress.com/e/_ejemplo" in html_text
-    assert 'rel="sponsored nofollow"' in html_text
+    assert 'rel="sponsored nofollow noopener noreferrer" target="_blank"' in html_text
     assert "Enlace de afiliado" in html_text
 
 
