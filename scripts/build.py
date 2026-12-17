@@ -3707,6 +3707,26 @@ def render_llms_txt(site: dict, publishable: list, today: str) -> str:
     return "\n".join(lines)
 
 
+def build_manifest(site: dict) -> str:
+    """Manifest PWA instalable (loop 17 dic 2026): guardar Gangaka en
+    pantalla de inicio para volver a las ofertas verificadas del día
+    sin buscar el enlace. Icono SVG existente, sin backend."""
+    manifest = {
+        "name": f"{site['site_name']} — {site['tagline']}",
+        "short_name": site["site_name"],
+        "description": site["subtitle"],
+        "lang": site.get("language", "es-MX"),
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#0E1513",
+        "theme_color": "#0E1513",
+        "icons": [{"src": "/favicon.svg", "sizes": "any",
+                   "type": "image/svg+xml", "purpose": "any"}],
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
 def rss_feed_xml(posts: list, site: dict) -> str:
     """Feed RSS 2.0 del blog (/feed.xml): todos los posts publicados,
     los más recientes primero, con la imagen grande en media:content
@@ -3850,7 +3870,9 @@ def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
                                          "/robots.txt", "/feed.xml",
                                          "/noticias/feed.xml",
                                          "/datos/precios.json",
-                                         "/datos/precios.csv"):
+                                         "/datos/precios.csv",
+                                             "/manifest.webmanifest",
+                                             "/llms.txt"):
             continue
         raise ValueError(f"{label}: enlace interno roto: {target}")
 
@@ -5875,6 +5897,8 @@ def build_site(out_dir: Path) -> dict:
             rss_feed_xml(posts, site), encoding="utf-8")
         (tmp / "llms.txt").write_text(
             render_llms_txt(site, publishable, today), encoding="utf-8")
+        (tmp / "manifest.webmanifest").write_text(
+            build_manifest(site), encoding="utf-8")
         # Feed dedicado de noticias: archivo, no página (no entra al
         # sitemap ni al conteo de páginas).
         (tmp / "noticias").mkdir(parents=True, exist_ok=True)
