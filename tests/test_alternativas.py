@@ -52,7 +52,7 @@ def test_budget_band_fronteras():
 def test_budget_pages_solo_bandas_con_alternativas():
     history = load("price_history.json")
     pages = B.budget_pages(publishable_verified(), history)
-    assert len(pages) == 28
+    assert len(pages) == 29
     urls = [bp["url"] for bp in pages]
     assert len(urls) == len(set(urls))
     for bp in pages:
@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 431
+    assert summary["pages"] == 436
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 431
+    assert sitemap.count("<url>") == 436
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",

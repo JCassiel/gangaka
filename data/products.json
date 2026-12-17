@@ -1444,21 +1444,21 @@
   "id": "8bitdo-ultimate-2c-bluetooth",
   "image": "8bitdo-ultimate-2c-bluetooth.jpg",
   "links": {
-   "aliexpress": null
+   "aliexpress": "https://s.click.aliexpress.com/e/_c4O3yoGp"
   },
   "name": "8BitDo Ultimate 2C Bluetooth",
   "niche": "tech",
   "price": {
-   "amount": null,
-   "checkout_max": null,
-   "checkout_min": null,
+   "amount": 499.9,
+   "checkout_max": 499.9,
+   "checkout_min": 499.9,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Verificado 14 dic 2026 en AliExpress: el listado oficial (item 1005006593373628, 8Bitdo Official Store) ya no está disponible ni enviable a México (\"Sorry, this item is no longer available\"; variantes Blue/Pink no seleccionables; SiteStripe: no elegible en el país). Queda pendiente sin precio ni link hasta que reaparezca un listado oficial Bluetooth para Switch; el Ultimate 2C Wireless para PC sigue en el catálogo como producto distinto.",
-   "source": null,
-   "source_date": null,
-   "status": "pending"
+   "note": "8BitDo Official Store. 4.9/5 (2,883 reseñas), 10,000+ vendidos, 149 disponibles. Control Bluetooth para Switch (variante verificada: Pink). Ficha MX$499.90 (lista MX$609.63, 18% OFF). Checkout verificado MX$499.90 sin Coins (la sesión autoaplicó Coins −MX$15.07; sin impuestos separados). Envío gratis, entrega 29 dic–6 ene. El listado oficial estuvo muerto/no enviable a México del 14 al 16 dic y volvió el 17 dic. El precio final varía por cuenta y cupones. Verificado en vivo 17 dic 2026.",
+   "source": "AliExpress — 8BitDo Official Store",
+   "source_date": "2026-12-17",
+   "status": "verified"
   },
   "stores": [
    "aliexpress"
@@ -3615,15 +3615,15 @@
   "name": "1MORE SonoFlow SE HQ31",
   "niche": "tech",
   "price": {
-   "amount": 781.03,
-   "checkout_max": 781.03,
-   "checkout_min": 647.36,
+   "amount": 806.34,
+   "checkout_max": 806.34,
+   "checkout_min": 806.34,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "1MORE Flagship Store (1MORE Official Store), 94.8% positivas, 9,498 seguidores. 5.0/5 (27 reseñas), 213 vendidos. Lista MX$1,551.61 (50% OFF). Variante verificada: Oat-white (azul y rosa también a MX$781.03; negro MX$836.90 agotado); queda 1 unidad por color. ANC híbrido + LDAC. Envío gratis, entrega 12–21 dic. Checkout verificado MX$647.36 (cupones −MX$118, Coins −MX$15.67; sin monedas MX$663.03); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+   "note": "1MORE Flagship Store (tienda de marca Brand+), 5.0/5 (24 reseñas), 207 vendidos. ANC híbrido + LDAC. Variante verificada: blue. Ficha MX$806.34 (lista MX$1,573.17, 49% OFF). Checkout verificado MX$806.34 sin Coins (la sesión autoaplicó Coins −MX$16.09; sin impuestos separados); subió desde el rango MX$647.36–781.03 del 2 dic. Envío gratis, entrega 30 dic–6 ene. El precio final varía por cuenta y cupones. Verificado en vivo 17 dic 2026.",
    "source": "AliExpress — 1MORE Flagship Store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-17",
    "status": "verified"
   },
   "stores": [
@@ -4693,15 +4693,15 @@
   "name": "FIFINE Headset 7.1 con micrófono",
   "niche": "tech",
   "price": {
-   "amount": 607.87,
-   "checkout_max": 670.0,
-   "checkout_min": 607.87,
+   "amount": 660.34,
+   "checkout_max": 879.4,
+   "checkout_min": 660.34,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "FIFINE Choice Store (98.3% positivas, 5,312 seguidores). 4.7/5 (308 reseñas), 1,000+ vendidos. Headset gamer H9 con sonido 7.1 (jack 3.5 + USB), micrófono con brazo flexible y control en línea. Envío gratis, entrega 09–14 dic. Checkout verificado MX$670.00 (subtotal MX$607.87 − descuento MX$106.07 + impuestos MX$168.20, que empujan el total por encima de la ficha). El precio final varía por cuenta y cupones. Verificado en vivo 3 dic 2026.",
+   "note": "FIFINE Choice Store (tienda Choice de la marca, aceptada como tienda de marca). 4.7/5 (268 reseñas), 1,000+ vendidos. Headset gamer H9 con sonido 7.1 (jack 3.5 + USB), micrófono con brazo flexible y control en línea. Variante verificada: black. Ficha MX$660.34 (lista MX$1,459.76, 55% OFF). Checkout verificado MX$879.40 sin Coins (ficha MX$660.34 + impuestos MX$219.06, que empujan el total por encima de la ficha; la sesión autoaplicó Coins −MX$6.61); subió desde MX$670.00 del 3 dic, sobre todo por el impuesto mostrado hoy. Envío gratis, entrega 23 dic–4 ene. El precio final varía por cuenta y cupones. Verificado en vivo 17 dic 2026.",
    "source": "AliExpress — FIFINE Choice Store",
-   "source_date": "2026-12-03",
+   "source_date": "2026-12-17",
    "status": "verified"
   },
   "stores": [
@@ -5206,6 +5206,34 @@
    "note": "1MORE Flagship Store (tienda de marca Brand+/Official Store; misma tienda ya aceptada en los demás 1MORE del catálogo), 94.0% positivas, 9,576 seguidores. 4.5/5 (16 reseñas — base delgada anotada), 58 vendidos. Bocina Bluetooth portátil con emparejamiento estéreo TWS. Variante verificada: Black. Ficha MX$773.29 (lista MX$1,663.18, 54% OFF). Checkout verificado MX$773.29 sin Coins (la sesión autoaplicó 77 Coins −MX$15.56; sin impuestos separados). Envío gratis, entrega 24 dic–5 ene. El precio final varía por cuenta y cupones. Verificado en vivo 15 dic 2026.",
    "source": "AliExpress — 1MORE Flagship Store",
    "source_date": "2026-12-15",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "hogar",
+  "external_ids": {
+   "aliexpress": "1005005819445223"
+  },
+  "id": "enchen-boost-cortadora",
+  "image": "enchen-boost-cortadora.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_mK8R94r"
+  },
+  "name": "ENCHEN Boost cortadora de pelo eléctrica",
+  "niche": "tech",
+  "price": {
+   "amount": 193.9,
+   "checkout_max": 258.36,
+   "checkout_min": 193.9,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "ENCHEN Manufacturer Store (tienda de marca/manufacturer con sello Brand+; no hay ENCHEN Official Store separada en AliExpress México). 4.8/5 (1,368 reseñas), 5,000+ vendidos, 58 disponibles. Cortadora de pelo inalámbrica con carga USB-C y cuchillas de cerámica. Variante verificada: black. Ficha MX$193.90 (lista MX$472.93, 59% OFF). Checkout verificado MX$258.36 sin Coins (ficha MX$193.90 + impuestos MX$64.46, que empujan el total por encima de la ficha; la sesión autoaplicó Coins −MX$1.94); el rango publicado va de la ficha a ese total. Envío gratis, entrega 23 dic–4 ene. El precio final varía por cuenta y cupones. Verificado en vivo 17 dic 2026.",
+   "source": "AliExpress — ENCHEN Manufacturer Store",
+   "source_date": "2026-12-17",
    "status": "verified"
   },
   "stores": [

@@ -3245,5 +3245,73 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 193.9,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "enchen-boost-cortadora",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 258.36,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "enchen-boost-cortadora",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 499.9,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "8bitdo-ultimate-2c-bluetooth",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 499.9,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "8bitdo-ultimate-2c-bluetooth",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 806.34,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "1more-sonoflow-se-hq31",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 806.34,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "1more-sonoflow-se-hq31",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 660.34,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "fifine-headset-71",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 879.4,
+  "currency": "MXN",
+  "date": "2026-12-17",
+  "product_id": "fifine-headset-71",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

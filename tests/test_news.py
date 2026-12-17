@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 431  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
-    assert summary["posts"] == 176
+    assert summary["pages"] == 436  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["posts"] == 177
     assert summary["drafts"] == 15
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 431
+    assert sitemap.count("<url>") == 436
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 176
+    assert feed.count("<item>") == 177
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -303,10 +303,11 @@ def test_indice_noticias_lista_ambas_noticias(site):
     assert "NOTICIA · 2026-12-05" in news
 
 
-def test_noticias_feed_siete_items(site):
+def test_noticias_feed_ocho_items(site):
     out, _ = site
     feed = read(out, "noticias", "feed.xml")
-    assert feed.count("<item>") == 7
+    assert feed.count("<item>") == 8
+    assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in feed
     assert "/noticias/noticia-16-12-descartes-ronda-46/" in feed
     assert "/noticias/noticia-15-12-1more-nano-descartes/" in feed
     assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in feed
@@ -320,10 +321,10 @@ def test_home_ultimas_noticias_ambas(site):
     out, _ = site
     home = read(out, "index.html")
     assert "Últimas noticias" in home
+    assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in home
     assert "/noticias/noticia-16-12-descartes-ronda-46/" in home
     assert "/noticias/noticia-15-12-1more-nano-descartes/" in home
     assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in home
-    assert "/noticias/noticia-13-12-trn-vx-pro-plus-black-pearl/" in home
 
 
 def test_noticia_anbernic_rg_47g1_queda_en_borrador(site):
@@ -434,3 +435,22 @@ def test_noticia_16_12_descartes_publicada(site):
     assert "s.click.aliexpress.com" not in page
     news = read(out, "noticias", "index.html")
     assert "/noticias/noticia-16-12-descartes-ronda-46/" in news
+
+
+def test_noticia_17_12_enchen_8bitdo_publicada(site):
+    # Plan diario 17 dic 2026: alta ENCHEN Boost + regreso 8BitDo 2C
+    # Bluetooth + subidas HQ31/FIFINE + DOOGEE sigue fuera (ronda 47).
+    out, _ = site
+    page = read(out, "noticias", "noticia-17-12-enchen-boost-8bitdo-volvio", "index.html")
+    assert "MX$258.36" in page
+    assert "MX$193.90" in page
+    assert "MX$499.90" in page
+    assert "MX$806.34" in page
+    assert "MX$879.40" in page
+    assert "MX$3,889.48" in page
+    assert "https://s.click.aliexpress.com/e/_mK8R94r" in page
+    assert "/producto/enchen-boost-cortadora/" in page
+    assert "/producto/8bitdo-ultimate-2c-bluetooth/" in page
+    assert "Lo que no publicamos hoy" in page
+    news = read(out, "noticias", "index.html")
+    assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in news
