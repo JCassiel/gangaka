@@ -3658,6 +3658,55 @@ def _build_rss_xml(
     )
 
 
+def render_llms_txt(site: dict, publishable: list, today: str) -> str:
+    """Índice /llms.txt para modelos de lenguaje (loop 17 dic 2026).
+
+    Solo productos publicables con precio verificado, ordenados por
+    verificación más reciente; cada línea lleva precio, moneda y fecha
+    para que ningún asistente cite una cifra sin su contexto. Los
+    precios cambian: la ficha enlazada es la fuente vigente."""
+    verified = [p for p in publishable
+                if p["price"]["status"] == "verified"
+                and p["price"].get("amount") is not None]
+    verified.sort(key=lambda p: p["price"].get("source_date") or "",
+                  reverse=True)
+    domain = site["domain"]
+    lines = [
+        f"# {site['site_name']}",
+        "",
+        f"> {site['subtitle']}",
+        "",
+        f"Actualizado: {today}. {len(verified)} productos con precio "
+        "verificado contra la tienda (fuente y fecha en cada ficha). "
+        "Los precios cambian sin aviso: confirma siempre en la ficha "
+        "antes de citar una cifra. Algunos enlaces de compra son de "
+        "afiliados.",
+        "",
+        "## Páginas clave",
+        "",
+        f"- [Ofertas de hoy](https://{domain}/): productos verificados "
+        "con precio e histórico.",
+        f"- [Noticias de precios](https://{domain}/noticias/): altas, "
+        "bajas y regresos verificados por día.",
+        f"- [Cómo verificamos](https://{domain}/como-verificamos/): "
+        "metodología de verificación de precios.",
+        f"- [Datos abiertos](https://{domain}/datos/): dataset de "
+        "precios descargable.",
+        f"- [Sitemap](https://{domain}/sitemap.xml)",
+        "",
+        "## Productos verificados más recientes",
+        "",
+    ]
+    for prod in verified[:30]:
+        price = prod["price"]
+        lines.append(
+            f"- [{prod['name']}](https://{domain}/producto/{prod['id']}/)"
+            f": {price['amount']} {price['currency']} "
+            f"(verificado {price.get('source_date') or 'sin fecha'})")
+    lines += ["", f"Contacto: {site.get('contact_email', '')}", ""]
+    return "\n".join(lines)
+
+
 def rss_feed_xml(posts: list, site: dict) -> str:
     """Feed RSS 2.0 del blog (/feed.xml): todos los posts publicados,
     los más recientes primero, con la imagen grande en media:content
@@ -5824,6 +5873,8 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+        (tmp / "llms.txt").write_text(
+            render_llms_txt(site, publishable, today), encoding="utf-8")
         # Feed dedicado de noticias: archivo, no página (no entra al
         # sitemap ni al conteo de páginas).
         (tmp / "noticias").mkdir(parents=True, exist_ok=True)
