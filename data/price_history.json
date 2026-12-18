@@ -3313,5 +3313,73 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 1092.41,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "baseus-bowie-mh1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1092.41,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "baseus-bowie-mh1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 505.63,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "haylou-flowbuds-n55",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 505.63,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "haylou-flowbuds-n55",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 290.44,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "ugreen-cargador-30w-gan",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 386.85,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "ugreen-cargador-30w-gan",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1045.01,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "gamesir-cyclone-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1045.01,
+  "currency": "MXN",
+  "date": "2026-12-18",
+  "product_id": "gamesir-cyclone-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

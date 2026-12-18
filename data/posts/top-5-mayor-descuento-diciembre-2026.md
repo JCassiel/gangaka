@@ -3,17 +3,17 @@ slug: top-5-mayor-descuento-diciembre-2026
 title: "Top 5 ofertas con mayor descuento (diciembre 2026)"
 description: "Las 5 ofertas con mayor descuento sobre precio de lista en Gangaka, con precios verificados en vivo y link de compra activo."
 date: 2026-12-03
-updated: 2026-12-17
+updated: 2026-12-18
 type: listicle
 ---
 
-Este top no es solo "lo más barato": son los 5 productos con mayor descuento sobre el precio de lista entre las verificaciones recientes de Gangaka, actualizado el 17 de diciembre de 2026. Solo entran productos con link de compra activo y verificación de los últimos 3 días. El orden usa el porcentaje sin redondear. Cuando el checkout suma impuestos sobre el precio de ficha, lo decimos en cada entrada.
+Este top no es solo "lo más barato": son los 5 productos con mayor descuento sobre el precio de lista entre las verificaciones recientes de Gangaka, actualizado el 18 de diciembre de 2026. Solo entran productos con link de compra activo y verificación de los últimos 3 días. El orden usa el porcentaje sin redondear. Cuando el checkout suma impuestos sobre el precio de ficha, lo decimos en cada entrada. Ojo: el descuento es sobre el precio de lista que muestra la tienda, que en AliExpress suele venir inflado; el precio que importa es el de ficha y checkout.
 
-## 1. 1MORE P10 Piston Fit USB-C — 67% OFF
+## 1. Baseus Bowie MH1 — 68% OFF
 
-$205.90 MXN frente a una lista de $623.94 MXN, con checkout verificado de MX$205.90 sin Coins y envío gratis en la tienda de marca de 1MORE. In-ear con cable USB-C y micrófono, variante P10-BLACK. Verificado en vivo el 14 de diciembre de 2026.
+$1,092.41 MXN frente a una lista de $3,456.21 MXN, con checkout verificado de MX$1,092.41 sin Coins y envío gratis en la tienda propia de Baseus. Audífonos over-ear, variante Cosmic Black, 4.8/5 con 702 reseñas. Verificado en vivo el 18 de diciembre de 2026.
 
-[Ficha y compra](/producto/1more-p10-piston-fit-usb-c/)
+[Ficha y compra](/producto/baseus-bowie-mh1/)
 
 ## 2. ENCHEN Boost cortadora de pelo eléctrica — 59% OFF
 
@@ -27,20 +27,20 @@ $660.34 MXN frente a una lista de $1,459.76 MXN, con checkout verificado de MX$8
 
 [Ficha y compra](/producto/fifine-headset-71/)
 
-## 4. UGREEN Cargador 65W GaN — 55% OFF
-
-$598.92 MXN frente a una lista de $1,320.97 MXN, con checkout verificado de MX$598.92 y envío gratis en la tienda oficial de UGREEN. Cargador GaN de 65W con 3 puertos, sin cable incluido; quedaban solo 3 disponibles al verificar. Verificado en vivo el 14 de diciembre de 2026.
-
-[Ficha y compra](/producto/ugreen-cargador-65w-gan/)
-
-## 5. 1MORE NANO bocina Bluetooth — 54% OFF
+## 4. 1MORE NANO bocina Bluetooth — 54% OFF
 
 $773.29 MXN frente a una lista de $1,663.18 MXN, con checkout verificado de MX$773.29 sin Coins y envío gratis en la tienda de marca de 1MORE. Bocina Bluetooth portátil con emparejamiento estéreo TWS, variante Black. Verificado en vivo el 15 de diciembre de 2026.
 
 [Ficha y compra](/producto/1more-nano-bocina-bluetooth/)
 
-## Se quedó fuera: 1MORE SonoFlow SE HQ31 — 49% OFF
+## 5. HAYLOU Flowbuds N55 — 52% OFF
 
-$806.34 MXN frente a una lista de $1,573.17 MXN, con checkout verificado de MX$806.34 sin Coins y envío gratis en la tienda de marca de 1MORE. Over-ear con ANC híbrido y LDAC, variante blue. Verificado en vivo el 17 de diciembre de 2026.
+$505.63 MXN frente a una lista de $1,047.46 MXN, con checkout verificado de MX$505.63 sin Coins y envío gratis en la tienda oficial de Haylou. Audífonos TWS con ANC de 54 dB y LDAC, variante Black, 4.7/5 con 1,386 reseñas. Verificado en vivo el 18 de diciembre de 2026.
 
-[Ficha y compra](/producto/1more-sonoflow-se-hq31/)
+[Ficha y compra](/producto/haylou-flowbuds-n55/)
+
+## Se quedó fuera: UGREEN Cargador 30W GaN — 50% OFF
+
+$290.44 MXN frente a una lista de $584.75 MXN, con checkout verificado de MX$386.85 sin Coins (la ficha más impuestos) y envío gratis en la tienda oficial de UGREEN. Cargador GaN de 30W con cable de 1 m incluido, variante US GaN 30W Cable Set. Verificado en vivo el 18 de diciembre de 2026.
+
+[Ficha y compra](/producto/ugreen-cargador-30w-gan/)
