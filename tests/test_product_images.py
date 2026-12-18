@@ -89,8 +89,8 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 452
-    assert summary["posts"] == 193
+    assert summary["pages"] == 453
+    assert summary["posts"] == 194
     assert summary["drafts"] == 15  # 14 borradores tras borrador 8BitDo SN30 Pro 2.4G (9 dic)
     assert summary["products"] == 189
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
