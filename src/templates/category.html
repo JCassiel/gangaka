@@ -1,7 +1,7 @@
 <!-- src/templates/category.html -->
 <section class="niche-hero niche-hero--catalog">
   <div class="container">
-    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/{{ niche }}/">{{ niche_label }}</a> / {{ category_label }}</p>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/{{ niche }}/">{{ niche_label }}</a> / {{ category_label }}</nav>
     <p class="eyebrow">CATEGORÍA</p>
     <h1>{{ category_label }}</h1>
     <p class="page-subtitle">{{ category_description }}</p>
@@ -69,6 +69,7 @@
   </div>
 
   {{{ empty_state }}}
+  <h2 class="sr-only">Productos en {{ category_label }}</h2>
   <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>

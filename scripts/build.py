@@ -1404,8 +1404,8 @@ def caidas_secciones_html(analisis: dict) -> str:
             )
         partes.append(
             '<table class="real-discount-table"><thead><tr>'
-            "<th>Producto</th><th>Caída en ficha</th>"
-            "<th>Total en checkout</th>"
+            '<th scope="col">Producto</th><th scope="col">Caída en ficha</th>'
+            '<th scope="col">Total en checkout</th>'
             "</tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
         )
     return "".join(partes)
@@ -2378,8 +2378,8 @@ def msi_table_html(msi: list) -> str:
     )
     return (
         '<div class="table-scroll"><table class="blog-history-table">'
-        "<thead><tr><th>Banco</th><th>Tarjeta</th><th>Plazo</th>"
-        "<th>Nota</th></tr></thead>"
+        '<thead><tr><th scope="col">Banco</th><th scope="col">Tarjeta</th><th scope="col">Plazo</th>'
+        '<th scope="col">Nota</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>"
     )
 
@@ -2468,7 +2468,7 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
         '<p class="eyebrow">COMPARAR</p>'
         '<h2 class="product-buy-title">Comparar tiendas</h2>'
         '<table class="comparator-table">'
-        "<thead><tr><th>Tienda</th><th>Precio</th><th></th></tr></thead>"
+        '<thead><tr><th scope="col">Tienda</th><th scope="col">Precio</th><th scope="col"><span class="sr-only">Enlace</span></th></tr></thead>'
         f"<tbody>{''.join(rows)}</tbody>"
         "</table>"
         f'<p class="comparator-note">El precio mostrado es el único precio '
@@ -2909,7 +2909,8 @@ def render_post_markdown(md_text: str) -> str:
         raise ValueError(
             "falta el paquete 'markdown' (pip install markdown) para generar el blog"
         ) from exc
-    return markdown.markdown(md_text, extensions=["tables"])
+    rendered = markdown.markdown(md_text, extensions=["tables"])
+    return rendered.replace("<th>", '<th scope="col">')
 
 
 YOUTUBE_RE = re.compile(
@@ -3484,7 +3485,7 @@ def observations_table_html(product: dict, history: list, stores_by_id: dict) ->
         )
     return (
         '<div class="table-scroll"><table class="blog-history-table">'
-        "<thead><tr><th>Fecha</th><th>Tienda</th><th>Precio</th><th>Fuente</th></tr></thead>"
+        '<thead><tr><th scope="col">Fecha</th><th scope="col">Tienda</th><th scope="col">Precio</th><th scope="col">Fuente</th></tr></thead>'
         "<tbody>" + "".join(rows) + "</tbody></table></div>"
     )
 
@@ -4961,6 +4962,8 @@ def build_site(out_dir: Path) -> dict:
     verified = [p for p in publishable if p["price"]["status"] == "verified"]
     verified_sorted = featured_order(verified, history)
     featured = verified_sorted[0] if verified_sorted else None
+    default_og = (None if OG_IMAGE_FILE.exists()
+                  else first_product_og_image(verified_sorted, site))
     verified_cards = "".join(
         product_card(p, rates, history, stores_by_id) for p in verified_sorted
     )
@@ -4992,8 +4995,7 @@ def build_site(out_dir: Path) -> dict:
         "inicio",
         # Sin /og-image.jpg global, la home usa la foto del destacado:
         # una home sin og:image no se comparte ni aparece en Discover.
-        og_image=(None if OG_IMAGE_FILE.exists()
-                  else first_product_og_image(verified_sorted, site)),
+        og_image=default_og,
         # La home es la x-default del conjunto regional (P1-19).
         hreflang=hreflang_alternates(site),
         head_extra=build_website_jsonld(site),
@@ -5188,6 +5190,7 @@ def build_site(out_dir: Path) -> dict:
         "Argentina, Chile y Perú. Solo aparecen los productos que realmente "
         "llegan a cada país.",
         "/paises/", "paises",
+        og_image=default_og,
     )
 
     # Errores de precio / ofertas relámpago (P1-17).
@@ -5215,12 +5218,17 @@ def build_site(out_dir: Path) -> dict:
         ),
     }
     pages["/errores-de-precio/"] = render_page(
-        site, rates, render_template(errores_tpl, errores_ctx),
+        site, rates, render_template(errores_tpl, errores_ctx)
+        + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Grandes descuentos", "/errores-de-precio/")],
+            site["domain"],
+        ),
         f"Grandes descuentos y ofertas relámpago — {site['site_name']}",
         "Descuentos de 40% o más contra el precio de lista, verificados "
         "en vivo y con su fecha de verificación. Si el precio ya subió, "
         "la oferta sale de la lista.",
         "/errores-de-precio/", "errores",
+        og_image=default_og,
     )
 
     # Descuentos reales (auditoría Gemini Top 3, 3 dic 2026): el
@@ -5253,8 +5261,8 @@ def build_site(out_dir: Path) -> dict:
             "short_count": short_count,
             "ranking_table": (
                 '<table class="real-discount-table"><thead><tr>'
-                "<th>Producto</th><th>Hoy</th><th>Mínimo observado</th>"
-                "<th>Sobre el mínimo</th><th>Lista anunciada</th>"
+                '<th scope="col">Producto</th><th scope="col">Hoy</th><th scope="col">Mínimo observado</th>'
+                '<th scope="col">Sobre el mínimo</th><th scope="col">Lista anunciada</th>'
                 "</tr></thead><tbody>"
                 + real_discount_rows_html(ranking)
                 + "</tbody></table>"
@@ -5269,6 +5277,7 @@ def build_site(out_dir: Path) -> dict:
         "observado en la tienda, no contra el precio de lista. Solo "
         "productos con historial suficiente para contrastar.",
         "/descuentos-reales/", "descuentos-reales",
+        og_image=default_og,
     )
 
     # Detector de caídas sospechosas (auditoría Gemini, idea restante,
@@ -5299,6 +5308,7 @@ def build_site(out_dir: Path) -> dict:
         "contrastada con el total de checkout: si la ficha bajó pero "
         "lo que se paga no, no es un ahorro.",
         "/caidas-sospechosas/", "caidas-sospechosas",
+        og_image=default_og,
     )
 
     # Setup remoto (auditoría Gemini Top 6, 3 dic 2026): colección
@@ -5322,6 +5332,7 @@ def build_site(out_dir: Path) -> dict:
         "tablets y accesorios con precio verificado en México, ordenados "
         "por Valor.",
         "/setup-remoto/", "tech",
+        og_image=default_og,
     )
 
     # Simulador de costo en puerta (auditoría Gemini Top 7, 3 dic 2026):
@@ -5350,6 +5361,7 @@ def build_site(out_dir: Path) -> dict:
         "precio + envío + impuestos − descuentos verificados. Solo "
         "cifras verificadas, sin estimaciones.",
         "/simulador-costo-en-puerta/", "simulador-costo-en-puerta",
+        og_image=default_og,
     )
 
     # Dataset público «Deriva de Precios» (auditoría Gemini, idea 9,
@@ -5395,6 +5407,7 @@ def build_site(out_dir: Path) -> dict:
         f"{dataset_stats['products']} productos tech y fitness, "
         "descargables en JSON y CSV, con metodología y licencia CC BY 4.0.",
         "/datos/", "datos",
+        og_image=default_og,
     )
 
     # Mis seguimientos (P0-6 parcial): seguimiento local en el navegador,
@@ -5403,11 +5416,16 @@ def build_site(out_dir: Path) -> dict:
     seguimientos_tpl = (TEMPLATES_DIR / "seguimientos.html").read_text(
         encoding="utf-8")
     pages["/seguimientos/"] = render_page(
-        site, rates, render_template(seguimientos_tpl, {}),
+        site, rates, render_template(seguimientos_tpl, {})
+        + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Mis seguimientos", "/seguimientos/")],
+            site["domain"],
+        ),
         f"Mis seguimientos — {site['site_name']}",
         "Los precios que guardaste en este navegador, con el precio actual "
         "verificado al lado. Sin cuenta, sin correo y sin avisos.",
         "/seguimientos/", "seguimientos",
+        og_image=default_og,
     )
 
     # Páginas institucionales (P0-19, auditorías 2 dic 2026): solo
@@ -5434,9 +5452,14 @@ def build_site(out_dir: Path) -> dict:
             ctx = {"active_stores_html":
                    active_stores_sentence(publishable, stores)}
         pages[f"/{slug}/"] = render_page(
-            site, rates, render_template(static_tpl, ctx),
+            site, rates, render_template(static_tpl, ctx)
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), (title, f"/{slug}/")],
+                site["domain"],
+            ),
             f"{title} — {site['site_name']}", description,
             f"/{slug}/", slug,
+            og_image=default_og,
         )
 
     # Juegos digitales: sección + fichas SOLO si hay juegos publicables
@@ -5629,11 +5652,14 @@ def build_site(out_dir: Path) -> dict:
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
             "calculator_json": json.dumps(calculator_coupons(coupons), ensure_ascii=False),
             "calculator_options": calculator_options_html(coupons),
-        }),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Cupones", "/cupones/")], site["domain"]
+        ),
         f"Cupones y promos bancarias — {site['site_name']}",
         "Cupones verificados en vivo de AliExpress y Mercado Libre, con "
         "calculadora de precio efectivo. Nada inventado.",
         "/cupones/", "cupones",
+        og_image=default_og,
     )
     # Calendario de eventos y MSI por banco (G-EVENT, 3 dic 2026).
     eventos_tpl = (TEMPLATES_DIR / "eventos.html").read_text(encoding="utf-8")
@@ -5648,6 +5674,7 @@ def build_site(out_dir: Path) -> dict:
         "Calendario de eventos de AliExpress y Mercado Libre en diciembre "
         "de 2026 y meses sin intereses por banco. Solo fechas documentadas.",
         "/eventos/", "eventos",
+        og_image=default_og,
     )
     # Envío de ofertas por usuarios (G-USER, 3 dic 2026).
     enviar_tpl = (TEMPLATES_DIR / "enviar-oferta.html").read_text(
@@ -5664,6 +5691,7 @@ def build_site(out_dir: Path) -> dict:
         "Propón una oferta de AliExpress o Mercado Libre. Cada propuesta "
         "se revisa a mano y solo se publica si cumple las reglas del sitio.",
         "/enviar-oferta/", "enviar-oferta",
+        og_image=default_og,
     )
     # Recomendador (P1-23): quiz estático con datos reales del catálogo.
     recommender_tpl = (TEMPLATES_DIR / "recommender.html").read_text(encoding="utf-8")
@@ -5671,11 +5699,15 @@ def build_site(out_dir: Path) -> dict:
         site, rates, render_template(recommender_tpl, {
             "recommender_json": json.dumps(
                 recommender_data(publishable, history), ensure_ascii=False),
-        }),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Recomendador", "/recomendador/")],
+            site["domain"],
+        ),
         f"Recomendador — {site['site_name']}",
         "¿Qué handheld o qué suplemento te conviene? Responde unas "
         "preguntas y te recomendamos desde el catálogo verificado de Gangaka.",
         "/recomendador/", "recomendador",
+        og_image=default_og,
     )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
@@ -5685,8 +5717,8 @@ def build_site(out_dir: Path) -> dict:
         offer_html = ""
         doc_type = "Article"
         breadcrumb_html = (
-            '<p class="breadcrumb"><a href="/">Inicio</a> / '
-            '<a href="/blog/">Blog</a></p>')
+            '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
+            '<a href="/blog/">Blog</a></nav>')
         back_html = (
             '<p class="product-back">'
             '<a class="back-link" href="/blog/">← Volver al blog</a></p>')
@@ -5734,8 +5766,8 @@ def build_site(out_dir: Path) -> dict:
                     f"{format_date_long(post['date'])} · Lectura de "
                     f"{post['reading_minutes']} min</p>")
                 breadcrumb_html = (
-                    '<p class="breadcrumb"><a href="/">Inicio</a> / '
-                    '<a href="/noticias/">Noticias</a></p>')
+                    '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
+                    '<a href="/noticias/">Noticias</a></nav>')
                 back_html = (
                     '<p class="product-back">'
                     '<a class="back-link" href="/noticias/">'

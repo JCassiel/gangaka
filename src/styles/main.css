@@ -25,6 +25,15 @@
   --acento-borde: rgba(200, 245, 66, 0.35);
   --acento-hover: #d4f865;
   --alerta-borde: rgba(255, 92, 56, 0.4);
+  --estado-ok-texto: #7ddba8;
+  --estado-ok-bg: rgba(48, 164, 108, 0.18);
+  --estado-ok-bg-suave: rgba(48, 164, 108, 0.1);
+  --estado-ok-borde: rgba(48, 164, 108, 0.55);
+  --estado-ok-borde-suave: rgba(48, 164, 108, 0.4);
+  --estado-warn-texto: #f8c25e;
+  --estado-warn-bg: rgba(245, 165, 36, 0.12);
+  --estado-warn-borde: rgba(245, 165, 36, 0.45);
+  --estado-flag-texto: #F5B041;
   --header-bg: rgba(14, 21, 19, 0.94);
 
   --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,6 +44,7 @@
   --sp-3: 16px;
   --sp-4: 24px;
   --sp-5: 48px;
+  --sp-6: 64px;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -92,6 +102,15 @@ html[data-color="light"] {
   --alerta-borde: rgba(179, 39, 30, 0.4);
   --acento-texto: #4A6800;
   --alerta-texto: #B3271E;
+  --estado-ok-texto: #145937;
+  --estado-ok-bg: rgba(20, 122, 72, 0.12);
+  --estado-ok-bg-suave: rgba(20, 122, 72, 0.08);
+  --estado-ok-borde: rgba(20, 122, 72, 0.45);
+  --estado-ok-borde-suave: rgba(20, 122, 72, 0.35);
+  --estado-warn-texto: #8A4B00;
+  --estado-warn-bg: rgba(180, 104, 0, 0.12);
+  --estado-warn-borde: rgba(180, 104, 0, 0.45);
+  --estado-flag-texto: #8A4B00;
   --header-bg: rgba(242, 239, 230, 0.94);
   color-scheme: light;
 }
@@ -114,6 +133,15 @@ html[data-color="light"][data-theme="fitness"] {
   --alerta-borde: rgba(179, 18, 46, 0.4);
   --acento-texto: #9A3D00;
   --alerta-texto: #B3122E;
+  --estado-ok-texto: #145937;
+  --estado-ok-bg: rgba(20, 122, 72, 0.12);
+  --estado-ok-bg-suave: rgba(20, 122, 72, 0.08);
+  --estado-ok-borde: rgba(20, 122, 72, 0.45);
+  --estado-ok-borde-suave: rgba(20, 122, 72, 0.35);
+  --estado-warn-texto: #8A4B00;
+  --estado-warn-bg: rgba(180, 104, 0, 0.12);
+  --estado-warn-borde: rgba(180, 104, 0, 0.45);
+  --estado-flag-texto: #8A4B00;
   --header-bg: rgba(245, 240, 230, 0.94);
   color-scheme: light;
 }
@@ -181,10 +209,22 @@ a:hover {
   text-decoration: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .eyebrow {
   margin: 0 0 var(--sp-2);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -263,7 +303,7 @@ h3 {
   padding-left: var(--sp-2);
   border-left: 1px solid var(--linea);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   color: var(--tinta-2);
@@ -306,6 +346,8 @@ h3 {
 .button.theme-toggle {
   flex-shrink: 0;
   gap: 0.4rem;
+  min-width: 36px;
+  min-height: 36px;
   padding: 0.45rem 0.6rem;
   font-size: 0.85rem;
 }
@@ -410,10 +452,9 @@ h3 {
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
-  background: var(--header-bg);
-  backdrop-filter: blur(8px);
+  background: var(--fondo);
   border-bottom: 1px solid var(--linea);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
   transition:
     grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.25s ease,
@@ -431,7 +472,10 @@ h3 {
 }
 
 .menu-panel-inner {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(100vh - 60px);
+  max-height: calc(100dvh - 60px);
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -440,7 +484,7 @@ h3 {
 
 .menu-panel-kicker {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -794,8 +838,8 @@ h3 {
 
 .radar-meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--tinta-2);
 }
@@ -1210,7 +1254,7 @@ h3 {
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1224,7 +1268,7 @@ h3 {
 
 .radar-badge--new {
   background: transparent;
-  color: var(--texto-suave);
+  color: var(--tinta-2);
   border: 1px solid var(--linea);
 }
 
@@ -1242,30 +1286,30 @@ h3 {
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   border: 1px solid var(--linea);
   color: var(--tinta);
 }
 
 .value-chip--excelente {
-  background: rgba(48, 164, 108, 0.18);
-  border-color: rgba(48, 164, 108, 0.55);
-  color: #7ddba8;
+  background: var(--estado-ok-bg);
+  border-color: var(--estado-ok-borde);
+  color: var(--estado-ok-texto);
 }
 
 .value-chip--bueno {
-  background: rgba(48, 164, 108, 0.1);
-  border-color: rgba(48, 164, 108, 0.4);
-  color: #7ddba8;
+  background: var(--estado-ok-bg-suave);
+  border-color: var(--estado-ok-borde-suave);
+  color: var(--estado-ok-texto);
 }
 
 .value-chip--regular {
-  background: rgba(245, 165, 36, 0.12);
-  border-color: rgba(245, 165, 36, 0.45);
-  color: #f8c25e;
+  background: var(--estado-warn-bg);
+  border-color: var(--estado-warn-borde);
+  color: var(--estado-warn-texto);
 }
 
 .value-chip--espera {
@@ -1278,8 +1322,8 @@ h3 {
  * chip cuando el historial es corto (<7 observaciones). */
 .value-confidence {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
   color: var(--tinta-2);
   white-space: nowrap;
 }
@@ -1455,21 +1499,21 @@ h3 {
 }
 
 .value-meter--excelente .value-meter-label {
-  background: rgba(48, 164, 108, 0.18);
-  border-color: rgba(48, 164, 108, 0.55);
-  color: #7ddba8;
+  background: var(--estado-ok-bg);
+  border-color: var(--estado-ok-borde);
+  color: var(--estado-ok-texto);
 }
 
 .value-meter--bueno .value-meter-label {
-  background: rgba(48, 164, 108, 0.1);
-  border-color: rgba(48, 164, 108, 0.4);
-  color: #7ddba8;
+  background: var(--estado-ok-bg-suave);
+  border-color: var(--estado-ok-borde-suave);
+  color: var(--estado-ok-texto);
 }
 
 .value-meter--regular .value-meter-label {
-  background: rgba(245, 165, 36, 0.12);
-  border-color: rgba(245, 165, 36, 0.45);
-  color: #f8c25e;
+  background: var(--estado-warn-bg);
+  border-color: var(--estado-warn-borde);
+  color: var(--estado-warn-texto);
 }
 
 .value-meter--espera .value-meter-label {
@@ -1522,7 +1566,7 @@ h3 {
   gap: var(--sp-1);
   margin-top: var(--sp-2);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   color: var(--tinta-2);
 }
@@ -1664,8 +1708,8 @@ h3 {
   border: 1px solid var(--linea);
   background: var(--superficie);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   color: var(--tinta-2);
 }
 
@@ -2589,7 +2633,7 @@ h3 {
 
 .comparator-table th {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--tinta-2);
@@ -2624,7 +2668,8 @@ h3 {
 
 .error-404 {
   max-width: 44rem;
-  padding: var(--sp-6) 0;
+  padding-top: var(--sp-6);
+  padding-bottom: var(--sp-6);
 }
 
 .error-404 h1 {
@@ -2820,7 +2865,7 @@ h3 {
 
 .real-discount-flag-inline {
   font-weight: 600;
-  color: #F5B041;
+  color: var(--estado-flag-texto);
 }
 
 /* Enlace "Reportar un problema con esta oferta" (P0-20). */
@@ -2913,7 +2958,7 @@ h3 {
 .product-media-caption {
   margin: var(--sp-3) 0 0;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--tinta-2);
 }
 
@@ -2954,9 +2999,9 @@ h3 {
 
 .verification-row dt {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   color: var(--tinta-2);
 }
 
@@ -3243,7 +3288,7 @@ h3 {
 
 .blog-history-table th {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3438,5 +3483,33 @@ h3 {
   .blog-index h1,
   .blog-post h1 {
     font-size: 2.35rem;
+  }
+}
+
+/* Ajustes móviles de ergonomía y legibilidad (al final para respetar cascada):
+ * evita el auto-zoom forzado de iOS Safari en campos <16px y amplía zonas
+ * táctiles compactas en pantallas <=767px. */
+@media (max-width: 767px) {
+  .filter-search,
+  .filter-sort,
+  .calculator-field input,
+  .calculator-field select,
+  .report-comment-label textarea,
+  .submit-field input,
+  .submit-field select,
+  .submit-field textarea {
+    font-size: 1rem;
+  }
+
+  .filter-btn,
+  .page-btn,
+  .vote-btn,
+  .vote-box--card .vote-btn,
+  .follow-button {
+    min-height: 36px;
+  }
+
+  .page-btn {
+    min-width: 36px;
   }
 }

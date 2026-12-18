@@ -1,7 +1,7 @@
 <!-- src/templates/niche.html -->
 <section class="niche-hero niche-hero--catalog">
   <div class="container">
-    <p class="breadcrumb"><a href="/">Inicio</a> / {{ niche_title }}</p>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / {{ niche_title }}</nav>
     <p class="eyebrow">RADAR DE NICHO</p>
     <h1>{{ niche_title }}</h1>
     <p class="page-subtitle">{{ niche_description }}</p>
@@ -79,6 +79,7 @@
   </div>
 
   {{{ empty_state }}}
+  <h2 class="sr-only">Productos de {{ niche_title }}</h2>
   <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>
