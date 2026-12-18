@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 444  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
-    assert summary["posts"] == 185
+    assert summary["pages"] == 445  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["posts"] == 186
     assert summary["drafts"] == 15
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 444
+    assert sitemap.count("<url>") == 445
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 185
+    assert feed.count("<item>") == 186
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -118,7 +118,7 @@ def test_home_bloque_noticias_y_navegacion(site):
     out, _ = site
     home = read(out, "index.html")
     assert "Últimas noticias" in home
-    assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in home
+    assert "/noticias/noticia-18-12-ronda-48-precios-descartes/" in home
     assert '<a href="/noticias/">Ver todas las noticias →</a>' in home
     # «Noticias» en navegación principal y en el pie.
     assert 'href="/noticias/"' in home
@@ -303,10 +303,11 @@ def test_indice_noticias_lista_ambas_noticias(site):
     assert "NOTICIA · 2026-12-05" in news
 
 
-def test_noticias_feed_ocho_items(site):
+def test_noticias_feed_nueve_items(site):
     out, _ = site
     feed = read(out, "noticias", "feed.xml")
-    assert feed.count("<item>") == 8
+    assert feed.count("<item>") == 9
+    assert "/noticias/noticia-18-12-ronda-48-precios-descartes/" in feed
     assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in feed
     assert "/noticias/noticia-16-12-descartes-ronda-46/" in feed
     assert "/noticias/noticia-15-12-1more-nano-descartes/" in feed
@@ -321,10 +322,10 @@ def test_home_ultimas_noticias_ambas(site):
     out, _ = site
     home = read(out, "index.html")
     assert "Últimas noticias" in home
+    assert "/noticias/noticia-18-12-ronda-48-precios-descartes/" in home
     assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in home
     assert "/noticias/noticia-16-12-descartes-ronda-46/" in home
     assert "/noticias/noticia-15-12-1more-nano-descartes/" in home
-    assert "/noticias/noticia-14-12-1more-p10-ugreen-subidas/" in home
 
 
 def test_noticia_anbernic_rg_47g1_queda_en_borrador(site):
@@ -454,3 +455,22 @@ def test_noticia_17_12_enchen_8bitdo_publicada(site):
     assert "Lo que no publicamos hoy" in page
     news = read(out, "noticias", "index.html")
     assert "/noticias/noticia-17-12-enchen-boost-8bitdo-volvio/" in news
+
+
+def test_noticia_18_12_ronda_48_publicada(site):
+    # Plan diario 18 dic 2026: 0 productos nuevos; Bowie MH1 baja,
+    # Flowbuds/UGREEN 30W/Cyclone 2 suben, G502 y S200 Ultra fuera
+    # (ronda 48, verificados en checkout esa mañana).
+    out, _ = site
+    page = read(out, "noticias", "noticia-18-12-ronda-48-precios-descartes", "index.html")
+    assert "MX$1,092.41" in page
+    assert "MX$505.63" in page
+    assert "MX$386.85" in page
+    assert "MX$1,045.01" in page
+    assert "MX$9,372.42" in page
+    assert "https://s.click.aliexpress.com/e/_mrt6003" in page
+    assert "/producto/baseus-bowie-mh1/" in page
+    assert "/producto/gamesir-cyclone-2/" in page
+    assert "Lo que no publicamos hoy" in page
+    news = read(out, "noticias", "index.html")
+    assert "/noticias/noticia-18-12-ronda-48-precios-descartes/" in news
