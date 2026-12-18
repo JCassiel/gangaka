@@ -2835,6 +2835,29 @@ def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
     )
 
 
+def build_website_jsonld(site: dict) -> str:
+    """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
+    ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
+    concretas (p. ej. /?q=audifonos) sin inventar rutas nuevas."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": site["site_name"],
+        "url": f"https://{site['domain']}/",
+        "inLanguage": site.get("language", "es-MX"),
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": f"https://{site['domain']}/?q={{search_term_string}}",
+            },
+            "query-input": "required name=search_term_string",
+        },
+    }
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False) + "</script>")
+
+
 # --- Blog (/blog/) ---
 
 
@@ -4973,6 +4996,7 @@ def build_site(out_dir: Path) -> dict:
                   else first_product_og_image(verified_sorted, site)),
         # La home es la x-default del conjunto regional (P1-19).
         hreflang=hreflang_alternates(site),
+        head_extra=build_website_jsonld(site),
     )
 
     # Páginas por nicho

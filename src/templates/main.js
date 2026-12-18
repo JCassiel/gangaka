@@ -335,9 +335,17 @@
     let onlyVerified = false;
     let page = 1;
     try {
-      const p = parseInt(new URLSearchParams(location.search).get("page") || "1", 10);
+      const params = new URLSearchParams(location.search);
+      const p = parseInt(params.get("page") || "1", 10);
       if (p > 0) page = p;
-    } catch (e) { /* página 1 */ }
+      // Búsqueda enlazable (loop 17 dic 2026): /?q=audifonos abre ya
+      // filtrado; escribir actualiza la URL en apply() para compartirla.
+      const initialQ = params.get("q");
+      if (initialQ) {
+        query = normalizeQuery(initialQ);
+        if (searchInput) searchInput.value = initialQ;
+      }
+    } catch (e) { /* página 1, sin búsqueda inicial */ }
 
     // G07: las opciones de cada filtro salen SOLO de los productos
     // filtrados por los demás filtros (facetado): si buscas "audífonos",
@@ -544,6 +552,9 @@
         const url = new URL(location.href);
         if (page > 1) url.searchParams.set("page", String(page));
         else url.searchParams.delete("page");
+        const rawQ = searchInput ? searchInput.value.trim() : "";
+        if (rawQ) url.searchParams.set("q", rawQ);
+        else url.searchParams.delete("q");
         history.replaceState(null, "", url);
       } catch (e) { /* sin History API: la paginación sigue funcionando */ }
     }
