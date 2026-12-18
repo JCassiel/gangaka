@@ -26,15 +26,15 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 447  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
-    assert summary["posts"] == 188
+    assert summary["pages"] == 448  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["posts"] == 189
     assert summary["drafts"] == 15
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 447
+    assert sitemap.count("<url>") == 448
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
-    assert feed.count("<item>") == 188
+    assert feed.count("<item>") == 189
 
 
 def test_articulo_rg_dds_cifras_verificadas(site):
@@ -124,7 +124,7 @@ def test_home_bloque_noticias_y_navegacion(site):
     assert 'href="/noticias/"' in home
     assert ">Noticias</a>" in home
     # «Del blog» sigue listando el blog, no noticias.
-    assert "/blog/gym-en-casa-costo-por-sesion-mexico-2026/" in home
+    assert "/blog/proteina-costo-por-gramo-mexico-2026/" in home
     assert "/blog/mancuernas-costo-por-kilo-mexico-2026/" in home
     assert "/blog/setup-home-office-mexico-2026/" in home
 
