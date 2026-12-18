@@ -243,13 +243,13 @@ def test_post_listicle_top5(published_site):
     assert "Top 5 ofertas con mayor descuento (diciembre 2026)" in html_text
     assert '"@type": "Article"' in html_text
     # Los 5 puestos + la mención, cada uno con enlace a su ficha
-    # (regenerado 17 dic desde los datos vivos, ronda 47).
-    for pid in ("1more-p10-piston-fit-usb-c", "enchen-boost-cortadora",
-                "fifine-headset-71", "ugreen-cargador-65w-gan",
-                "1more-nano-bocina-bluetooth", "1more-sonoflow-se-hq31"):
+    # (regenerado 18 dic desde los datos vivos, ronda 48).
+    for pid in ("baseus-bowie-mh1", "enchen-boost-cortadora",
+                "fifine-headset-71", "1more-nano-bocina-bluetooth",
+                "haylou-flowbuds-n55", "ugreen-cargador-30w-gan"):
         assert f"/producto/{pid}/" in html_text
     assert "59% OFF" in html_text
-    assert "67% OFF" in html_text
+    assert "68% OFF" in html_text
     # El criterio explica por qué los Sony XM5 no entran.
     assert "impuestos" in html_text
 

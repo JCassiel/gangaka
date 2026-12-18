@@ -71,8 +71,8 @@ def test_budget_pages_solo_bandas_con_alternativas():
         assert totals == sorted(totals, reverse=True)
     # Bandas conocidas (3 dic 2026, catálogo real).
     by_url = {bp["url"]: bp for bp in pages}
-    assert len(by_url["/alternativas/audio/menos-de-500/"]["products"]) == 18
-    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 27
+    assert len(by_url["/alternativas/audio/menos-de-500/"]["products"]) == 17
+    assert len(by_url["/alternativas/audio/500-a-1000/"]["products"]) == 28
     assert len(by_url["/alternativas/wearables/menos-de-500/"]["products"]) == 5
     # Bandas de 1 producto NO se crean: no hay alternativas.
     assert "/alternativas/consolas/mas-de-5000/" not in by_url
@@ -111,12 +111,12 @@ def test_pagina_presupuesto_contenido(site):
     out, _ = site
     page = read(out, "alternativas", "audio", "menos-de-500", "index.html")
     assert "Audio por menos de MX$500" in page
-    assert "18 productos en esta banda" in page
+    assert "17 productos en esta banda" in page
     assert "ORDENADOS POR VALOR" in page
     # 14 tarjetas con precio actual, mínimo observado y chip de Valor.
-    assert page.count('<article class="product-card"') == 18
-    assert page.count('class="value-chip') == 18
-    assert page.count('class="card-minimum"') == 18
+    assert page.count('<article class="product-card"') == 17
+    assert page.count('class="value-chip') == 17
+    assert page.count('class="card-minimum"') == 17
     # Dentro de la banda: Skullcandy a MX$279. Fuera: Q45 a MX$1,599.
     assert 'href="/producto/skullcandy-smokin-buds-xt/"' in page
     assert 'href="/producto/anker-soundcore-space-q45/"' not in page

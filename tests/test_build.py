@@ -646,9 +646,10 @@ def test_caidas_datos_reales():
     hist = load("price_history.json")
     pub = [p for p in prods if B.is_publishable(p)]
     analisis = B.caidas_analisis(pub, hist)
-    assert len(analisis["no_corrobora"]) == 1
-    assert analisis["no_corrobora"][0][0]["id"] == "ugreen-nexode-65w-cd244"
-    assert analisis["no_corrobora"][0][1]["checkout_pct"] == pytest.approx(0.0)
+    assert len(analisis["no_corrobora"]) == 2
+    assert analisis["no_corrobora"][0][0]["id"] == "baseus-bowie-mh1"
+    assert analisis["no_corrobora"][1][0]["id"] == "ugreen-nexode-65w-cd244"
+    assert analisis["no_corrobora"][1][1]["checkout_pct"] == pytest.approx(0.0)
     assert len(analisis["rebote"]) == 1
     assert analisis["rebote"][0][0]["id"] == "gamesir-g7-se"
     assert len(analisis["cambio_tienda"]) == 0
@@ -682,7 +683,7 @@ def test_pagina_caidas_sospechosas(tmp_path):
     assert "Caídas de precio sospechosas" in page
     assert "¿Bajada real o solo en la ficha?" in page
     # Las cinco secciones, con sus conteos reales.
-    assert "Caídas que no se corroboran en checkout (1)" in page
+    assert "Caídas que no se corroboran en checkout (2)" in page
     assert "Caídas que rebotaron (1)" in page
     assert "Otro listado, no una bajada (0)" in page
     assert "Bajadas corroboradas (3)" in page
@@ -818,7 +819,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # (Xiaomi, Tienda oficial; ARIFY $1,789 sin sello, no cuenta).
     assert by_id["xiaomi-tv-box-s-3rd-gen"]["price"]["amount"] == 1859
     # Ronda 4 (3 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1263.75
+    assert by_id["baseus-bowie-mh1"]["price"]["amount"] == 1092.41
     assert by_id["ninja-pro-4-en-1-freidora-aire-5qt"]["price"]["amount"] == 2077.96
     assert by_id["magcubic-hy320pro"]["price"]["amount"] == 1390.96
     # Reservas ronda 4 (2 productos, verificación en vivo 2 dic 2026, noche).
@@ -828,7 +829,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["anker-soundcore-space-one"]["price"]["amount"] == 969.04
     assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1585.52
     assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 509.36
-    assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 480.91
+    assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 505.63
     assert by_id["haylou-s40-anc"]["price"]["amount"] == 782.84
     # Ronda 6 + reservas ronda 5 (8 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["xiaomi-redmi-watch-6"]["price"]["amount"] == 1512
@@ -837,7 +838,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["moondrop-space-travel-2"]["price"]["amount"] == 526.9
     assert by_id["8bitdo-ultimate-2c-bluetooth"]["price"]["amount"] == 499.90  # listado oficial volvió 17 dic
     assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 602.15
-    assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 281.04
+    assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 290.44
     assert by_id["magcubic-hy300-pro"]["price"]["amount"] == 670.9
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 414.6
     # Reservas ronda 6 (3 productos, verificación en vivo 2 dic 2026, noche).
@@ -849,7 +850,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["samsung-galaxy-buds-fe"]["price"]["amount"] == 1879
     assert by_id["anker-soundcore-boom-go-3i"]["price"]["amount"] == 949
     # Ronda 7 AE (2 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["gamesir-cyclone-2"]["price"]["amount"] == 869.83
+    assert by_id["gamesir-cyclone-2"]["price"]["amount"] == 1045.01
     assert by_id["moondrop-chu-ii"]["price"]["amount"] == 475.9
     # Ronda 8 ML (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["anker-soundcore-life-q30"]["price"]["amount"] == 899.01
@@ -1434,7 +1435,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 398  # +8 obs ronda 47 AE (17 dic)
+    assert len(history) == 406  # +8 obs ronda 48 AE (18 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -2556,10 +2557,10 @@ def test_pagina_errores_de_precio(tmp_path):
     # (El PearlClip Pro salió el 10 dic: verificado el 6 dic, fuera de la
     # ventana de 3 días con la referencia en el 10 dic.)
     assert "soundpeats-pearlclip-pro" not in page
-    assert "1more-p10-piston-fit-usb-c" in page
-    q45 = [c for c in cards if "1more-p10-piston-fit-usb-c" in c]
+    assert "baseus-bowie-mh1" in page
+    q45 = [c for c in cards if "baseus-bowie-mh1" in c]
     assert len(q45) == 1
-    assert "$205.90 MXN" in q45[0]
+    assert "$1,092.41 MXN" in q45[0]
     assert "card-minimum" in q45[0]
     assert "Valor" in q45[0]
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -3948,7 +3949,7 @@ def test_top5_desde_datos_vivos():
                 encoding="utf-8")
     links = re.findall(r"/producto/([a-z0-9-]+)/", post)
     assert links[:5] == top5
-    assert links[5] == "1more-sonoflow-se-hq31"
+    assert links[5] == "ugreen-cargador-30w-gan"
     assert "2026-12-03" in post
 
 
