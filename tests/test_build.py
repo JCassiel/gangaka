@@ -4002,3 +4002,98 @@ def test_g12_hero_paises_y_nav(tmp_path):
             assert "MONEDA LOCAL · " not in page
         # La página de país marca "Países" como activa en el menú.
         assert 'class="nav-active" aria-current="page" href="/paises/"' in page
+
+
+def test_auditoria_contraste_tokens_estado_y_vars_definidas():
+    """Auditoría UX/A11y: ningún var(--...) indefinido en main.css y los
+    tokens semánticos de chips/medidor/bandera pasan WCAG AA (>= 4.5:1)
+    en oscuro, claro, oscuro fitness y claro fitness."""
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    defined = set(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:", css))
+    used = set(re.findall(r"var\((--[a-zA-Z0-9_-]+)", css))
+    assert not (used - defined), f"Variables CSS sin definir: {sorted(used - defined)}"
+
+    def parse_color(val):
+        val = val.strip()
+        if val.startswith("#"):
+            return (int(val[1:3], 16), int(val[3:5], 16), int(val[5:7], 16), 1.0)
+        m = re.match(r"rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)", val)
+        assert m, f"Color no soportado: {val}"
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                1.0 if m.group(4) is None else float(m.group(4)))
+
+    def blend(fg, bg):
+        a = fg[3]
+        return tuple(round(fg[i] * a + bg[i] * (1 - a)) for i in range(3)) + (1.0,)
+
+    def lum(c):
+        def ch(v):
+            v /= 255
+            return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        return 0.2126 * ch(c[0]) + 0.7152 * ch(c[1]) + 0.0722 * ch(c[2])
+
+    def contrast(fg, bg):
+        lo, hi = sorted((lum(fg), lum(bg)))
+        return (hi + 0.05) / (lo + 0.05)
+
+    def tokens_any(selector):
+        block = css.split(selector, 1)[1].split("}", 1)[0]
+        return dict(re.findall(r"--([\w-]+):\s*([^;]+);", block))
+
+    dark = tokens_any(":root {")
+    dark_fitness = {**dark, **tokens_any('html[data-theme="fitness"] {')}
+    light = {**dark, **tokens_any('html[data-color="light"] {')}
+    light_fitness = {
+        **dark_fitness,
+        **tokens_any('html[data-color="light"][data-theme="fitness"] {'),
+    }
+    for name, tokens in (("oscuro", dark), ("claro", light),
+                         ("oscuro fitness", dark_fitness), ("claro fitness", light_fitness)):
+        sup = parse_color(tokens["superficie"])
+        fondo = parse_color(tokens["fondo"])
+        ok_txt = parse_color(tokens["estado-ok-texto"])
+        warn_txt = parse_color(tokens["estado-warn-texto"])
+        flag_txt = parse_color(tokens["estado-flag-texto"])
+        assert contrast(ok_txt, blend(parse_color(tokens["estado-ok-bg"]), sup)) >= 4.5, name
+        assert contrast(ok_txt, blend(parse_color(tokens["estado-ok-bg-suave"]), sup)) >= 4.5, name
+        assert contrast(warn_txt, blend(parse_color(tokens["estado-warn-bg"]), sup)) >= 4.5, name
+        assert contrast(flag_txt, sup) >= 4.5, name
+        assert contrast(flag_txt, fondo) >= 4.5, name
+
+
+def test_auditoria_semantica_a11y_y_og_fallback(tmp_path):
+    """Auditoría A11y/SEO: migas como <nav>, 404 con .container, tablas con
+    scope=col, sin salto H1->H3 en catálogos y og:image de respaldo en
+    páginas utilitarias/institucionales."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    not_found = (out / "404.html").read_text(encoding="utf-8")
+    assert 'class="container error-404"' in not_found
+    for rel in ("tech/index.html", "fitness/index.html", "categoria/audio/index.html",
+                "mexico/index.html", "errores-de-precio/index.html"):
+        html_text = (out / rel).read_text(encoding="utf-8")
+        assert '<nav class="breadcrumb" aria-label="Migas de pan">' in html_text, rel
+        assert '<p class="breadcrumb">' not in html_text, rel
+        assert '<h2 class="sr-only">' in html_text, rel
+    for rel in ("datos/index.html", "simulador-costo-en-puerta/index.html",
+                "descuentos-reales/index.html", "caidas-sospechosas/index.html",
+                "eventos/index.html", "blog/baseus-bowie-mh1/index.html"):
+        html_text = (out / rel).read_text(encoding="utf-8")
+        assert '<th scope="col">' in html_text, rel
+    for rel in ("cupones/index.html", "descuentos-reales/index.html",
+                "caidas-sospechosas/index.html", "setup-remoto/index.html",
+                "simulador-costo-en-puerta/index.html", "datos/index.html",
+                "eventos/index.html", "errores-de-precio/index.html",
+                "recomendador/index.html", "paises/index.html",
+                "como-verificamos/index.html", "metodologia-radar/index.html",
+                "aviso-legal/index.html", "enviar-oferta/index.html",
+                "seguimientos/index.html"):
+        html_text = (out / rel).read_text(encoding="utf-8")
+        assert 'property="og:image"' in html_text, rel
+        assert 'name="twitter:image"' in html_text, rel
+    for rel in ("cupones/index.html", "errores-de-precio/index.html",
+                "recomendador/index.html", "seguimientos/index.html",
+                "como-verificamos/index.html", "metodologia-radar/index.html",
+                "aviso-legal/index.html"):
+        html_text = (out / rel).read_text(encoding="utf-8")
+        assert '"@type": "BreadcrumbList"' in html_text, rel

@@ -530,8 +530,12 @@
       const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
       if (page > totalPages) page = totalPages;
       if (page < 1) page = 1;
-      // Reordenar el DOM según la ordenación y mostrar solo la página.
-      list.forEach(card => grid.appendChild(card));
+      // Reordenar el DOM solo si cambió el orden (evita churn en carga inicial).
+      let orderChanged = false;
+      for (let i = 0; i < list.length; i++) {
+        if (grid.children[i] !== list[i]) { orderChanged = true; break; }
+      }
+      if (orderChanged) list.forEach(card => grid.appendChild(card));
       const start = (page - 1) * PAGE_SIZE;
       const visible = new Set(list.slice(start, start + PAGE_SIZE));
       cards.forEach(card => { card.hidden = !visible.has(card); });

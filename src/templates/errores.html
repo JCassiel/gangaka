@@ -1,7 +1,7 @@
 <!-- src/templates/errores.html -->
 <section class="niche-hero">
   <div class="container">
-    <p class="breadcrumb"><a href="/">Inicio</a> / Grandes descuentos</p>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Grandes descuentos</nav>
     <p class="eyebrow">OFERTAS RELÁMPAGO</p>
     <h1>Grandes descuentos y ofertas relámpago</h1>
     <p class="page-subtitle">Un error de precio real dura minutos. Aquí solo aparecen descuentos de 40% o más contra el precio de lista, verificados en vivo y con su fecha de verificación. Si el precio ya subió, la oferta sale de esta lista sola.</p>
@@ -27,6 +27,7 @@
     </div>
     <p class="filter-count" data-filter-count aria-live="polite"></p>
   </div>
+  <h2 class="sr-only">Ofertas relámpago verificadas</h2>
   <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>

@@ -4,7 +4,7 @@
      estimado, ningún promedio ni tendencia presentado como predicción. -->
 <section class="cupones">
   <div class="container">
-    <p class="breadcrumb"><a href="/">Inicio</a> / Datos abiertos</p>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Datos abiertos</nav>
     <p class="eyebrow">DATOS ABIERTOS</p>
     <h1>Deriva de precios tech y fitness en LATAM</h1>
     <p class="page-subtitle">Los precios que Gangaka verifica, publicados como datos abiertos para que cualquiera pueda comprobarlos, analizarlos o reutilizarlos. Cada observación es un precio real visto en la tienda en una fecha concreta: precio de ficha o total verificado en checkout. Nada estimado, nada inventado.</p>
@@ -26,7 +26,7 @@
     </div>
   </div>
   <table class="real-discount-table"><thead><tr>
-    <th>Archivo</th><th>Contenido</th><th>Tamaño</th>
+    <th scope="col">Archivo</th><th scope="col">Contenido</th><th scope="col">Tamaño</th>
   </tr></thead><tbody>
     <tr><td><a href="/datos/precios.json" download>precios.json</a></td><td>Metadatos, resumen por producto y las {{ dataset_observations }} observaciones</td><td>{{ dataset_json_kb }}</td></tr>
     <tr><td><a href="/datos/precios.csv" download>precios.csv</a></td><td>Una fila por observación: fecha, producto, tienda, serie, fuente, moneda y precio</td><td>{{ dataset_csv_kb }}</td></tr>
@@ -42,7 +42,7 @@
     </div>
   </div>
   <table class="real-discount-table"><thead><tr>
-    <th>Medida</th><th>Valor</th><th>Cómo se comprueba</th>
+    <th scope="col">Medida</th><th scope="col">Valor</th><th scope="col">Cómo se comprueba</th>
   </tr></thead><tbody>
     <tr><td>Productos publicados</td><td>{{ dataset_products }} ({{ dataset_tech }} tech, {{ dataset_fitness }} fitness)</td><td>Filas de <code>products</code> en el JSON</td></tr>
     <tr><td>Observaciones totales</td><td>{{ dataset_observations }}</td><td>Filas de <code>observations</code> en el JSON; filas del CSV menos la cabecera</td></tr>
@@ -69,7 +69,7 @@
     </div>
   </div>
   <table class="real-discount-table"><thead><tr>
-    <th>Columna</th><th>Qué es</th>
+    <th scope="col">Columna</th><th scope="col">Qué es</th>
   </tr></thead><tbody>
     <tr><td><code>date</code></td><td>Fecha de la verificación (AAAA-MM-DD). No es la fecha de publicación del producto.</td></tr>
     <tr><td><code>product_id</code> / <code>product_name</code></td><td>El producto, igual que en su ficha (<code>/producto/&lt;id&gt;/</code>).</td></tr>

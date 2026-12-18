@@ -1,7 +1,7 @@
 <!-- src/templates/country.html -->
 <section class="niche-hero">
   <div class="container">
-    <p class="breadcrumb"><a href="/">Inicio</a> / <a href="/paises/">Países</a> / {{ country_name }}</p>
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/paises/">Países</a> / {{ country_name }}</nav>
     <p class="eyebrow">OFERTAS POR PAÍS</p>
     <h1>Ofertas para {{ country_name }}</h1>
     <p class="page-subtitle">{{ country_description }}</p>
@@ -44,6 +44,7 @@
   </div>
 
   {{{ empty_state }}}
+  <h2 class="sr-only">Productos para {{ country_name }}</h2>
   <div class="product-grid" data-product-grid>
     {{{ product_cards }}}
   </div>
