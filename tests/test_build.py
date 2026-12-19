@@ -830,12 +830,12 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ninja-professional-plus-bn701laa"]["price"]["amount"] == 1585.52
     assert by_id["baseus-ep10-pro-anc"]["price"]["amount"] == 509.36
     assert by_id["haylou-flowbuds-n55"]["price"]["amount"] == 505.63
-    assert by_id["haylou-s40-anc"]["price"]["amount"] == 782.84
+    assert by_id["haylou-s40-anc"]["price"]["amount"] == 854.65
     # Ronda 6 + reservas ronda 5 (8 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["xiaomi-redmi-watch-6"]["price"]["amount"] == 1512
     assert by_id["xiaomi-smart-band-10-pro"]["price"]["amount"] == 1260.03
     assert by_id["xiaomi-robot-vacuum-e5"]["price"]["amount"] == 1899
-    assert by_id["moondrop-space-travel-2"]["price"]["amount"] == 526.9
+    assert by_id["moondrop-space-travel-2"]["price"]["amount"] == 627.90
     assert by_id["8bitdo-ultimate-2c-bluetooth"]["price"]["amount"] == 499.90  # listado oficial volvió 17 dic
     assert by_id["qcy-melobuds-pro"]["price"]["amount"] == 602.15
     assert by_id["ugreen-cargador-30w-gan"]["price"]["amount"] == 290.44
@@ -843,8 +843,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["8bitdo-ultimate-2c"]["price"]["amount"] == 414.6
     # Reservas ronda 6 (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["aiwa-aws10bt"]["price"]["amount"] == 856.35
-    assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 561.9
-    assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 288.9
+    assert by_id["ugreen-magflow-qi2-2-25w"]["price"]["amount"] == 581.50
+    assert by_id["kz-zsn-pro-x"]["price"]["amount"] == 290.90
     # Ronda 7 ML (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["huawei-watch-fit-4"]["price"]["amount"] == 1979
     assert by_id["samsung-galaxy-buds-fe"]["price"]["amount"] == 1879
@@ -1435,7 +1435,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 406  # +8 obs ronda 48 AE (18 dic)
+    assert len(history) == 414  # +8 obs ronda 49 AE (19 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,

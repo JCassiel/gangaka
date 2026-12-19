@@ -3381,5 +3381,73 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 854.65,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "haylou-s40-anc",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 854.65,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "haylou-s40-anc",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 627.9,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "moondrop-space-travel-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 838.41,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "moondrop-space-travel-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 581.5,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "ugreen-magflow-qi2-2-25w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 581.5,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "ugreen-magflow-qi2-2-25w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 290.9,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "kz-zsn-pro-x",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 388.4,
+  "currency": "MXN",
+  "date": "2026-12-19",
+  "product_id": "kz-zsn-pro-x",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
