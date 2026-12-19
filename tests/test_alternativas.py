@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 468
+    assert summary["pages"] == 469
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 468
+    assert sitemap.count("<url>") == 469
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",
