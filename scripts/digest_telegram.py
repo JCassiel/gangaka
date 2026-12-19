@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Digest de ofertas listo para Telegram/WhatsApp (distribución).
+
+Formato adaptado de los canales MX de ofertas (escaneo 19 dic 2026):
+"De $X a $Y" + enlace. Diferencia Gangaka: solo caídas REALES contra
+el historial propio (precio actual = mínimo observado con >=2
+observaciones y por debajo del máximo observado), precio con fecha de
+verificación, y enlace a la ficha con UTM — nunca afiliado directo en
+Telegram/WhatsApp (regla de la casa).
+
+Uso: python3 scripts/digest_telegram.py [--canal telegram|whatsapp]
+"""
+import argparse
+import json
+from collections import defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+BASE = "https://gangaka.com"
+
+
+def money(amount, currency="MXN"):
+    return f"${amount:,.0f} {currency}" if float(amount) == int(amount) \
+        else f"${amount:,.2f} {currency}"
+
+
+def real_drops(products, history, top_n=5, today=None, max_age_days=7):
+    today = today or date.today()
+    cutoff = (today - timedelta(days=max_age_days)).isoformat()
+    obs = defaultdict(list)
+    for o in history:
+        if o.get("series", "listing") == "listing":
+            obs[o["product_id"]].append(o)
+    drops = []
+    for p in products:
+        price = p.get("price") or {}
+        if price.get("status") != "verified" or price.get("amount") is None:
+            continue
+        # Frescura: no distribuir precios verificados hace >7 días.
+        if (price.get("source_date") or "") < cutoff:
+            continue
+        cur = price.get("currency", "MXN")
+        series = [o for o in obs.get(p["id"], []) if o.get("currency", cur) == cur]
+        if len(series) < 2:
+            continue
+        amounts = [float(o["amount"]) for o in series]
+        current = float(price["amount"])
+        if current > min(amounts) or current >= max(amounts):
+            continue
+        drops.append((round((1 - current / max(amounts)) * 100), p, max(amounts)))
+    drops.sort(key=lambda d: (-d[0], d[1]["id"]))
+    return drops[:top_n]
+
+
+def build_digest(products, history, canal="telegram", top_n=5):
+    utm = f"utm_source={canal}&utm_medium=digest&utm_campaign=minimos"
+    drops = real_drops(products, history, top_n)
+    lines = ["Gangaka — precios en su mínimo observado (verificado, con fecha)", ""]
+    if not drops:
+        lines.append("Hoy ningún producto verificado está en su mínimo observado. "
+                     "No inventamos descuentos.")
+    for pct, p, high in drops:
+        price = p["price"]
+        lines.append(
+            f"• {p['name']}\n"
+            f"  De {money(high, price.get('currency','MXN'))} a "
+            f"{money(price['amount'], price.get('currency','MXN'))} "
+            f"(-{pct}% vs. máximo observado) · verificado {price.get('source_date') or 'sin fecha'}\n"
+            f"  {BASE}/producto/{p['id']}/?{utm}")
+    lines += ["", f"Descuentos reales completos: {BASE}/descuentos-reales/?{utm}",
+              "Precios en pesos; pueden cambiar en tienda. Revisa la ficha antes de comprar."]
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--canal", default="telegram", choices=["telegram", "whatsapp"])
+    args = ap.parse_args()
+    products = json.loads((REPO / "data/products.json").read_text(encoding="utf-8"))
+    history = json.loads((REPO / "data/price_history.json").read_text(encoding="utf-8"))
+    print(build_digest(products, history, canal=args.canal))
+
+
+if __name__ == "__main__":
+    main()
