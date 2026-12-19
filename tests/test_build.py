@@ -2571,6 +2571,19 @@ def test_pagina_errores_de_precio(tmp_path):
     assert 'href="/errores-de-precio/"' in home
 
 
+def test_rankings_compartibles_con_utm_y_rss(tmp_path):
+    # Distribución 19 dic: las dos páginas ranking se comparten con
+    # UTM hacia la propia página y ofrecen RSS/seguimientos.
+    out = tmp_path / "site"
+    B.build_site(out)
+    for slug in ("errores-de-precio", "descuentos-reales"):
+        page = (out / slug / "index.html").read_text(encoding="utf-8")
+        assert "utm_source%3Dwhatsapp" in page, slug
+        assert "utm_source%3Dtelegram" in page, slug
+        assert "/noticias/feed.xml" in page, slug
+        assert "/seguimientos/" in page, slug
+
+
 def test_share_html_comparte_pagina_gangaka_con_utm():
     out = B.share_html("Producto — Gangaka", "/producto/prueba/")
     assert "wa.me/?text=" in out

@@ -5243,6 +5243,12 @@ def build_site(out_dir: Path) -> dict:
         "flash_count": len(deals),
         "flash_ref_date": ref_date,
         "empty_state": empty_state,
+        # Distribución 19 dic: la selección es compartible con UTM,
+        # enlaza a esta página, nunca directo al afiliado.
+        "share_html": share_html(
+            "Grandes descuentos verificados en Gangaka",
+            "/errores-de-precio/", site["domain"],
+        ),
         "product_cards": "".join(
             product_card(p, rates, history, stores_by_id) for p, _, _ in deals
         ),
@@ -5298,6 +5304,10 @@ def build_site(out_dir: Path) -> dict:
                 + "</tbody></table>"
             ) if ranking else "",
             "empty_state": descuentos_empty,
+            "share_html": share_html(
+                "Descuentos reales contra el mínimo observado en Gangaka",
+                "/descuentos-reales/", site["domain"],
+            ),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Descuentos reales", "/descuentos-reales/")],
             site["domain"]
