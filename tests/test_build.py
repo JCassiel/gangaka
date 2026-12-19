@@ -2571,6 +2571,15 @@ def test_pagina_errores_de_precio(tmp_path):
     assert 'href="/errores-de-precio/"' in home
 
 
+def test_share_html_comparte_pagina_gangaka_con_utm():
+    out = B.share_html("Producto — Gangaka", "/producto/prueba/")
+    assert "wa.me/?text=" in out
+    assert "t.me/share/url?url=" in out
+    assert "gangaka.com%2Fproducto%2Fprueba%2F%3Futm_source%3Dwhatsapp" in out
+    assert "utm_source%3Dtelegram" in out
+    assert "utm_medium%3Dshare" in out
+
+
 def test_seguimiento_local(tmp_path):
     """P0-6 parcial: seguimiento local en la ficha + /seguimientos/;
     sin promesa de avisos en ningún texto del sitio construido."""
@@ -2582,6 +2591,9 @@ def test_seguimiento_local(tmp_path):
     assert "data-follow-button" in ficha
     assert 'data-product-id="nintendo-switch-2"' in ficha
     assert "Mis seguimientos" in ficha
+    assert "PÁSALE LA OFERTA A ALGUIEN" in ficha
+    assert "Compartir por WhatsApp" in ficha
+    assert "Compartir por Telegram" in ficha
     assert "todavía no hay canal de avisos" in ficha
     page = (out / "seguimientos" / "index.html").read_text(encoding="utf-8")
     assert "Mis seguimientos" in page

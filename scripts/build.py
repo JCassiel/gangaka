@@ -2630,6 +2630,36 @@ def report_form_html(product: dict, site: dict) -> str:
     )
 
 
+def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
+    """Bloque para compartir la página por WhatsApp/Telegram (19 dic).
+
+    Distribución medible: la URL compartida lleva UTM de origen y apunta
+    a la ficha/post de Gangaka, nunca directo al enlace de afiliado.
+    Es compartir por el lector, no un canal de alertas de Gangaka.
+    """
+    def target(source: str) -> str:
+        sep = "&" if "?" in path else "?"
+        return (f"https://{domain}{path}{sep}utm_source={source}"
+                "&utm_medium=share&utm_campaign=compartir")
+    wa = "https://wa.me/?text=" + urllib.parse.quote(
+        f"{text} {target('whatsapp')}", safe="")
+    tg = ("https://t.me/share/url?url="
+          + urllib.parse.quote(target("telegram"), safe="")
+          + "&text=" + urllib.parse.quote(text, safe=""))
+    return (
+        '<div class="follow-box">'
+        '<p class="eyebrow">PÁSALE LA OFERTA A ALGUIEN</p>'
+        "<p>Si conoces a alguien que ande buscando esto, mándale la "
+        "ficha con el precio verificado y su fecha, no solo el precio "
+        "de la tienda.</p>"
+        f'<p><a href="{html.escape(wa, quote=True)}" target="_blank" '
+        'rel="noopener">Compartir por WhatsApp</a> · '
+        f'<a href="{html.escape(tg, quote=True)}" target="_blank" '
+        'rel="noopener">Compartir por Telegram</a></p>'
+        "</div>"
+    )
+
+
 def follow_html(product: dict) -> str:
     """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
     localStorage del navegador y lo muestra en /seguimientos/.
@@ -5535,6 +5565,9 @@ def build_site(out_dir: Path) -> dict:
             "coupon_seal_html": product_coupon_seal_html(p, coupons),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),
+            "share_html": share_html(
+                f"{p['name']} — precio verificado en Gangaka",
+                f"/producto/{p['id']}/", site["domain"]),
             "vote_html": vote_html(p),
             "report_form_html": report_form_html(p, site),
             "report_href": (
@@ -5803,6 +5836,9 @@ def build_site(out_dir: Path) -> dict:
             "body_html": post["body_html"],
             "offer_html": offer_html,
             "updated_line": updated_line,
+            "share_html": share_html(
+                f"{display_title} — Gangaka", post_url(post),
+                site["domain"]),
             "related_html": related_posts_html(post, posts),
             "back_html": back_html,
         }) + blog_post_jsonld(
