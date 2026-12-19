@@ -626,6 +626,45 @@ def price_per_unit_html(product: dict) -> str:
     )
 
 
+def cost_per_use_html(product: dict) -> str:
+    """Calculadora de costo por uso (loop 19 dic, idea Codex adaptada a
+    MXN): convierte el precio verificado en costo por uso según usos
+    por semana durante un año, para decidir con el precio en contexto
+    justo antes del bloque de compra. Solo precio verificado de monto
+    único; el enlace de afiliado no se toca (sin UTM saliente que
+    pueda invalidar el referido). Valor por defecto renderizado en
+    servidor (3 usos/semana) para que se entienda sin JS."""
+    price = product["price"]
+    if price["status"] != "verified" or price["amount"] is None:
+        return ""
+    amount = float(price["amount"])
+    currency = price.get("currency") or "MXN"
+    default = amount / (52 * 3)
+    return (
+        '<div class="cost-per-use" data-amount="%s" data-currency="%s">'
+        '<p class="eyebrow">COSTO POR USO</p>'
+        "<p>Si lo usas <b data-cpu-uses>3</b> veces por semana durante "
+        "un año, cada uso te cuesta "
+        "<strong data-cpu-result>%s</strong>.</p>"
+        '<label>Usos por semana '
+        '<input type="range" min="1" max="14" value="3" data-cpu-slider '
+        'aria-label="Usos por semana"></label>'
+        '<p class="cost-per-use-note">Estimación con el precio '
+        "verificado de esta ficha; no incluye envío ni consumibles.</p>"
+        "</div>"
+        "<script>(function(){var b=document.currentScript.previousElementSibling;"
+        "if(!b||!b.dataset.amount)return;"
+        "var s=b.querySelector('[data-cpu-slider]'),"
+        "u=b.querySelector('[data-cpu-uses]'),"
+        "r=b.querySelector('[data-cpu-result]'),"
+        "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
+        "function f(){u.textContent=s.value;"
+        "r.textContent='$'+(a/(52*s.value)).toLocaleString('es-MX',"
+        "{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}"
+        "s.addEventListener('input',f);f();})();</script>"
+    ) % (amount, currency, format_money(default, currency))
+
+
 def warning_html(product: dict) -> str:
     """Banner ámbar junto al precio (P0-7): advertencias verificadas
     (región japonesa, variante, vendedor no oficial…). Vacío sin
@@ -5565,6 +5604,7 @@ def build_site(out_dir: Path) -> dict:
             ),
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
+            "cost_per_use_html": cost_per_use_html(p),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "real_discount_html": real_discount_html(p, history),
