@@ -2056,6 +2056,17 @@ h3 {
   color: var(--acento-tinta);
 }
 
+/* Chips por tienda (loop 20 dic): acceso en un toque sin abrir Filtros;
+   scroll horizontal, objetivo táctil 44px, siguiente chip asoma. */
+.store-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.store-chips::-webkit-scrollbar{display:none}
+.store-chips[hidden]{display:none}
+.store-chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--linea);background:var(--fondo);color:var(--tinta-2);font:600 .85rem var(--font-sans,inherit);cursor:pointer;white-space:nowrap}
+.store-chip b{font-weight:700;color:var(--tinta)}
+.store-chip.is-active{background:var(--acento);border-color:var(--acento-texto);color:var(--acento-tinta)}
+.store-chip.is-active b{color:inherit}
+@media (prefers-reduced-motion:reduce){.store-chips{scroll-behavior:auto}}
+
 .filter-search,
 .filter-sort {
   appearance: none;

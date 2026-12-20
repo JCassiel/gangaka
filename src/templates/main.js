@@ -340,6 +340,8 @@
       if (p > 0) page = p;
       // Búsqueda enlazable (loop 17 dic 2026): /?q=audifonos abre ya
       // filtrado; escribir actualiza la URL en apply() para compartirla.
+      const initialStore = params.get("tienda");
+      if (initialStore) activeStore = initialStore;
       const initialQ = params.get("q");
       if (initialQ) {
         query = normalizeQuery(initialQ);
@@ -523,6 +525,51 @@
       paginationEl.appendChild(mkBtn("Siguiente →", page + 1, { disabled: page >= totalPages, label: "Página siguiente" }));
     }
 
+    // Chips por tienda (loop 20 dic): las tiendas con más productos
+    // verificados del feed, en un toque y sin abrir el panel Filtros.
+    // Sincronizan el mismo estado que el select de tienda; el filtro
+    // viaja en la URL (?tienda=) para compartirlo.
+    const storeChipsEl = document.querySelector("[data-store-chips]");
+    function syncStoreChips() {
+      if (!storeChipsEl) return;
+      storeChipsEl.querySelectorAll("[data-store-chip]").forEach(chip => {
+        const on = chip.getAttribute("data-store-chip") === activeStore;
+        chip.classList.toggle("is-active", on);
+        chip.setAttribute("aria-pressed", String(on));
+      });
+    }
+    if (storeChipsEl) {
+      const counts = new Map();
+      cards.forEach(card => {
+        const id = card.getAttribute("data-store");
+        if (!id) return;
+        const cur = counts.get(id) || { label: card.getAttribute("data-store-label") || id, n: 0 };
+        cur.n++; counts.set(id, cur);
+      });
+      const top = Array.from(counts.entries()).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+      if (top.length > 1) {
+        const mk = (id, label, n) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "store-chip";
+          b.setAttribute("data-store-chip", id);
+          b.setAttribute("aria-pressed", "false");
+          b.innerHTML = "";
+          b.append(document.createTextNode(label + " "));
+          const strong = document.createElement("b"); strong.textContent = String(n);
+          b.append(strong);
+          b.addEventListener("click", () => {
+            activeStore = id; page = 1;
+            if (storeSelect) storeSelect.value = id;
+            apply();
+          });
+          return b;
+        };
+        storeChipsEl.append(mk("all", "Todas", cards.length));
+        top.forEach(([id, info]) => storeChipsEl.append(mk(id, info.label, info.n)));
+        storeChipsEl.hidden = false;
+      }
+    }
+
     function apply() {
       let list = sortCards(filteredCards());
       if (rebuildFilterOptions()) list = sortCards(filteredCards());
@@ -560,6 +607,7 @@
       }
       if (noResultsEl) noResultsEl.hidden = list.length !== 0;
       updateFilterCount();
+      syncStoreChips();
       renderPagination(totalPages);
       try {
         const url = new URL(location.href);
@@ -568,6 +616,8 @@
         const rawQ = searchInput ? searchInput.value.trim() : "";
         if (rawQ) url.searchParams.set("q", rawQ);
         else url.searchParams.delete("q");
+        if (activeStore !== "all") url.searchParams.set("tienda", activeStore);
+        else url.searchParams.delete("tienda");
         history.replaceState(null, "", url);
       } catch (e) { /* sin History API: la paginación sigue funcionando */ }
     }
