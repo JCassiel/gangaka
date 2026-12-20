@@ -6339,9 +6339,8 @@ def build_site(out_dir: Path) -> dict:
                               f"{len({c['store'] for c in kit_picks if c.get('store')}) or 1} tienda(s), "
                               f"verificación más antigua: {min(c['verified'] for c in kit_picks)}; "
                               f"el envío no está incluido y varía por tienda). "
-                              f"Compra solo lo que necesites; compartir: "
-                              f'<a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>.'),
-                    "nav_html": _kit_nav(slug),
+                              f"Compra solo lo que necesites."),
+                    "nav_html": _kit_nav(slug) + f'<a href="{wa}" target="_blank" rel="noopener">Compartir por WhatsApp</a>', 
                     "cards_html": "".join(_col_card(c) for c in kit_picks),
                 }) + build_breadcrumb_jsonld(
                     [("Inicio", "/"), ("Kits", "/kits/"), (title, f"/kits/{slug}/")],

@@ -66,3 +66,9 @@ def test_kits_sobrante_vigencia_y_sin_kit_total_literal():
     assert "verificación más antigua" in build
     assert "el envío no está incluido" in build
     assert "kit_total MX$" not in build  # no filtrar nombre de variable
+
+
+def test_kit_whatsapp_no_va_en_intro_escapada():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert "Compartir por WhatsApp" in build
+    assert 'compartir: "' not in build  # la intro se escapa: HTML literal
