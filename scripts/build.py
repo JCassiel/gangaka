@@ -6015,6 +6015,65 @@ def build_site(out_dir: Path) -> dict:
             f"/colecciones/{slug}/", "colecciones",
             og_image=default_og,
         )
+    # Selección del día (/hoy/): 5 gangas verificadas para compartir
+    # (WhatsApp con UTM). Automática en cada build: mínimo observado y
+    # ahorro real primero, una por categoría para variar; nunca precios
+    # sin verificar (col_items ya exige verified MXN + foto + afiliado).
+    hoy_tpl = (TEMPLATES_DIR / "hoy.html").read_text(encoding="utf-8")
+    hoy_sorted = _col_sort(col_items)
+    hoy_picks, hoy_cats = [], set()
+    for c in hoy_sorted:
+        if c["category"] not in hoy_cats:
+            hoy_picks.append(c); hoy_cats.add(c["category"])
+        if len(hoy_picks) == 5:
+            break
+    if len(hoy_picks) < 5:
+        for c in hoy_sorted:
+            if c not in hoy_picks:
+                hoy_picks.append(c)
+            if len(hoy_picks) == 5:
+                break
+
+    def _hoy_card(rank: int, c: dict) -> str:
+        chips = [f'<span>Verificado {html.escape(c["verified"])}</span>']
+        if c["atMin"]:
+            chips.append('<span class="min">En su mínimo observado</span>')
+        elif c["minObserved"]:
+            chips.append(f'<span>Mínimo observado MX${c["minObserved"]:,.2f}</span>')
+        if c["savingVsMax"]:
+            chips.append(f'<span>MX${c["savingVsMax"]:,.0f} bajo su máximo observado</span>')
+        return (
+            '<article class="hoy-card">'
+            f'<span class="hoy-rank">#{rank} de hoy</span>'
+            f'<img src="{html.escape(c["image"], quote=True)}" alt="{html.escape(c["name"], quote=True)}" loading="lazy">'
+            '<div class="hoy-body">'
+            f'<div class="hoy-cat">{html.escape(c["categoryLabel"])}</div>'
+            f'<h2><a href="{html.escape(c["detailUrl"], quote=True)}">{html.escape(c["name"])}</a></h2>'
+            f'<div class="hoy-price">MX${c["price"]:,.2f}</div>'
+            f'<div class="hoy-chips">{"".join(chips)}</div>'
+            f'<a class="hoy-offer" href="{html.escape(c["offerUrl"], quote=True)}" rel="sponsored noopener">Ver oferta →</a>'
+            "</div></article>"
+        )
+
+    if hoy_picks:
+        hoy_share_text = "Las gangas verificadas de hoy en Gangaka: " + "; ".join(
+            f'{c["name"]} MX${c["price"]:,.2f}' for c in hoy_picks[:3]
+        ) + f' — https://{site["domain"]}/hoy/?utm_source=whatsapp&utm_medium=share&utm_campaign=hoy'
+        pages["/hoy/"] = render_page(
+            site, rates, render_template(hoy_tpl, {
+                "intro": f"{len(hoy_picks)} productos elegidos hoy de {len(col_items)} con precio verificado: "
+                         "mínimo observado y ahorro real contra su historial, con fecha en cada tarjeta. "
+                         "Compártela y vuelve mañana: la selección se regenera sola.",
+                "share_url": "https://wa.me/?text=" + urllib.parse.quote(hoy_share_text),
+                "cards_html": "".join(_hoy_card(i + 1, c) for i, c in enumerate(hoy_picks)),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Hoy", "/hoy/")], site["domain"],
+            ),
+            f"Gangas de hoy verificadas — {site['site_name']}",
+            "Selección diaria de 5 gangas con precio verificado en MXN, fecha y mínimo observado. Para compartir por WhatsApp.",
+            "/hoy/", "hoy",
+            og_image=default_og,
+        )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = f"BLOG · {post['date']}"
