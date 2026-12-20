@@ -32,7 +32,7 @@ import tempfile
 import unicodedata
 import urllib.parse
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -2346,12 +2346,18 @@ def coupon_freshness_html(coupon: dict, today: str | None = None) -> str:
             expiry = " · vence mañana"
         elif left > 1:
             expiry = f" · vence en {left} días"
+    # Caducidad del SELLO (no del cupón): la verificación vale 14 días;
+    # pasada esa fecha el sello cae solo y se dice la fecha exacta.
+    # Nunca se anuncia como vencimiento comercial de la tienda.
+    seal_until = date.fromisoformat(coupon["source_date"]) + timedelta(days=14)
     if age > 14:
         return ('<p class="coupon-note coupon-note--warn">'
-                f"{age_txt}{expiry}. Pendiente de volver a verificar: "
-                "la tienda puede haberla cambiado; confirma en checkout "
-                "antes de pagar.</p>")
-    return f'<p class="coupon-fresh">{age_txt}{expiry}</p>'
+                f"{age_txt}{expiry}. Verificación vencida el "
+                f"{format_date_es(seal_until.isoformat())}. Pendiente de "
+                "volver a verificar: la tienda puede haberla cambiado; "
+                "confirma en checkout antes de pagar.</p>")
+    return (f'<p class="coupon-fresh">{age_txt}{expiry} · sello válido '
+            f'hasta el {format_date_es(seal_until.isoformat())}</p>')
 
 
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
@@ -2422,7 +2428,9 @@ def coupon_seal_html(coupon: dict, detail: bool = True) -> str:
         f"{badge} "
         f'<code class="coupon-seal__code">{code}</code> '
         f"{html.escape(coupon_discount_text(coupon))} · "
-        f"verificado el {format_date_es(coupon['source_date'])}</p>"
+        f"verificado el {format_date_es(coupon['source_date'])} · "
+        "sello válido hasta el "
+        f"{format_date_es((date.fromisoformat(coupon['source_date']) + timedelta(days=14)).isoformat())}</p>"
     )
 
 

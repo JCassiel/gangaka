@@ -4161,6 +4161,10 @@ def test_cupon_frescura_edad_expiracion_y_aviso():
     html_viejo = B.coupon_freshness_html(viejo, "2026-12-19")
     assert "Verificado hace 17 días" in html_viejo
     assert "Pendiente de volver a verificar" in html_viejo
+    # Sello con caducidad visible (20 dic): 14 días desde la verificación,
+    # nunca como vencimiento comercial del cupón.
+    assert "sello válido hasta el 2 ene 2027" in B.coupon_freshness_html(base, "2026-12-19")
+    assert "Verificación vencida el 16 dic 2026" in html_viejo
 
 
 def test_hub_cupones_por_tienda(tmp_path):
