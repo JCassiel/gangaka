@@ -3016,8 +3016,8 @@ def follow_html(product: dict) -> str:
         f'<input type="number" id="follow-target" data-follow-target '
         f'min="1" step="1" inputmode="numeric" value="{target_default}">'
         "</div>"
-        '<p class="follow-honest">Sin cuenta y sin correo. No te vamos a '
-        "avisar por ningún canal: todavía no hay canal de avisos.</p>"
+        '<p class="follow-honest">Sin cuenta y sin correo: las alertas por '
+        'palabra clave viven solo en este navegador, sin avisos fuera de él.</p>'
         '<button type="button" class="follow-button" data-follow-button '
         f'data-product-id="{html.escape(product["id"], quote=True)}" '
         f'data-product-price="{amount}">Guardar objetivo</button>'
