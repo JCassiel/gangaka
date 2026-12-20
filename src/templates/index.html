@@ -9,25 +9,8 @@
         <a class="hero-swipe-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Descubre gangas deslizando</a>
         <div class="mini-card" aria-hidden="true"><i>ME GUSTA →</i><b>Ganga verificada</b><span>Precio con fecha</span></div>
       </div>
-      <div class="hero-cta">
-        <a class="button" href="/tech/">Explorar tecnología</a>
-        <a class="button" href="/fitness/">Ver deporte y fitness</a>
-        <a class="button" href="/colecciones/caprichos-menos-de-300/">Caprichos &lt;MX$300</a>
-      </div>
-      <dl class="hero-stats" aria-label="Resumen del catálogo">
-        <div class="hero-stat hero-stat--accent">
-          <dd>{{ products_verified }}</dd>
-          <dt>Ofertas con precio verificado</dt>
-        </div>
-        <div class="hero-stat">
-          <dd>{{ products_total }}</dd>
-          <dt>Productos seguidos</dt>
-        </div>
-        <div class="hero-stat">
-          <dd>{{ stores_count }}</dd>
-          <dt>Tiendas monitoreadas</dt>
-        </div>
-      </dl>
+      <p class="hero-alt"><a href="/tech/">Tecnología</a> · <a href="/fitness/">Fitness</a> · <a href="/colecciones/caprichos-menos-de-300/">Caprichos &lt;MX$300</a></p>
+      <p class="hero-stats-line"><strong>{{ products_verified }}</strong> precios verificados · {{ stores_count }} tiendas · <a href="/como-verificamos/">Cómo verificamos</a></p>
     </div>
 
     {{{ radar_panel_html }}}
