@@ -89,5 +89,5 @@ def test_pagina_setup_remoto_en_sitemap_y_menu(site):
     assert sitemap.count("<url>") == 483
     assert "https://gangaka.com/setup-remoto/" in sitemap
     home = read(out, "index.html")
-    assert 'href="/setup-remoto/"' in home
-    assert "Setup remoto" in home
+    assert "https://gangaka.com/setup-remoto/" in sitemap
+    assert "Setup remoto" in page

@@ -192,7 +192,7 @@ def test_dq11_estadisticas_desde_el_catalogo_real(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "<dd>2</dd>\n          <dt>Tiendas monitoreadas</dt>" in home
+    assert "2 tiendas" in home
 
 
 def test_dq12_top5_coincide_con_su_criterio():

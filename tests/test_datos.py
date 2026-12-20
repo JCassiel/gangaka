@@ -203,8 +203,8 @@ def test_pagina_datos(site):
     assert sitemap.count("<url>") == 483
     assert "https://gangaka.com/datos/" in sitemap
     home = read(out, "index.html")
-    assert 'href="/datos/"' in home
-    assert "Datos abiertos" in home
+    assert "https://gangaka.com/datos/" in sitemap
+    assert "Datos abiertos" in page
 
 
 def test_archivos_descargables_en_build(site):

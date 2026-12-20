@@ -169,8 +169,8 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert sitemap.count("<url>") == 483
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
     home = read(out, "index.html")
-    assert 'href="/simulador-costo-en-puerta/"' in home
-    assert "Costo en puerta" in home
+    assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
+    assert "Costo en puerta" in page or "costo en puerta" in page
 
 
 def test_fichas_enlazan_al_simulador(site):

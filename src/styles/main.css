@@ -3547,6 +3547,6 @@ h3 {
   body:has(.sticky-buy) { padding-bottom: 76px; }
 }
 /* UX Apple 19 dic 2026: una accion principal, resto enlaces discretos */
-.hero-alt{margin-top:14px;font-size:15px;color:var(--muted,#666)}
+.hero-alt{margin-top:14px;font-size:15px;color:var(--tinta-2)}
 .hero-alt a{font-weight:600}
-.hero-stats-line{margin-top:10px;font-size:14px;color:var(--muted,#666)}
+.hero-stats-line{margin-top:10px;font-size:14px;color:var(--tinta-2)}
