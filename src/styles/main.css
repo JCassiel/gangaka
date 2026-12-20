@@ -901,6 +901,20 @@ h3 {
   color: var(--alerta-texto);
 }
 
+.radar-offer {
+  display: block;
+  text-align: center;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-weight: 800;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: filter .15s ease, transform .15s ease;
+}
+.radar-offer:hover { filter: brightness(1.07); transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) { .radar-offer { transition: none; } }
+
 .radar-link {
   font-family: var(--font-mono);
   font-size: 0.8rem;

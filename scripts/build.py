@@ -4680,7 +4680,8 @@ def related_products_html(product: dict, publishable: list, rates: dict,
     )
 
 
-def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
+def radar_panel_html(featured: dict | None, history: list, rates: dict,
+                     stores_by_id: dict | None = None) -> str:
     """Panel 'Radar del día': el destacado, o un estado honesto si no hay
     ningún producto publicable (hoy todos los links son null)."""
     if featured is None:
@@ -4704,6 +4705,21 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
         f'<div class="radar-chart">{chart_svg}</div>'
         if chart_svg else history_html(featured, history)
     )
+    # UX Apple v2 (loop 19 dic): un solo «Ver oferta» afiliado en el hero,
+    # a la tienda del precio real (first_linked_store); la ficha queda
+    # como enlace secundario. Sin link efectivo no se promete oferta.
+    store_id = first_linked_store(featured)
+    offer_url = (featured.get("links") or {}).get(store_id or "")
+    store_name = ((stores_by_id or {}).get(store_id or "") or {}).get(
+        "name", store_id or "")
+    offer_html = (
+        f'<a class="radar-offer" href="{html.escape(offer_url, quote=True)}" '
+        'rel="sponsored nofollow noopener noreferrer" target="_blank" '
+        f'data-click-product="{html.escape(featured["id"], quote=True)}" '
+        f'data-click-store="{html.escape(store_id or "", quote=True)}">'
+        f"Ver oferta en {html.escape(store_name)} →</a>"
+        if offer_url else ""
+    )
     return (
         '<aside class="radar-panel" aria-label="Radar del producto del día">'
         '<div class="radar-panel-head">'
@@ -4717,6 +4733,7 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict) -> str:
         f"{card_discount_html(featured)}"
         f"{chart_html}"
         f'<p class="radar-verdict radar-verdict--{tone}">{html.escape(verdict)}</p>'
+        f"{offer_html}"
         f'<a class="radar-link" href="/producto/{featured["id"]}/">'
         "Ver historial y ficha completa →</a>"
         "</aside>"
@@ -5119,7 +5136,7 @@ def build_site(out_dir: Path) -> dict:
         "stores_count": len(active_stores(publishable, stores)),
         "tech_count": sum(1 for p in publishable if p["niche"] == "tech"),
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
-        "radar_panel_html": radar_panel_html(featured, history, rates),
+        "radar_panel_html": radar_panel_html(featured, history, rates, stores_by_id),
         "verified_cards": verified_cards,
         "flash_html": flash_teaser_html(flash_deals(publishable), rates, history,
                                       stores_by_id),

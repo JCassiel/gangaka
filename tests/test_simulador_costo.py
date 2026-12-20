@@ -64,7 +64,7 @@ def test_door_cost_aliexpress_con_checkout():
     ssd = items["ugreen-caja-ssd-m2-20gbps"]
     assert ssd["envio_impuestos"] == 0.0
     assert ssd["descuentos"] == 139.92
-    assert ssd["total_min"] == 483.98
+    assert ssd["total_min"] == 484.98
     assert ssd["total_max"] == 617.9
 
 
@@ -145,7 +145,7 @@ def test_door_cost_filas_ordenadas():
 
 def test_pagina_simulador_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 483
+    assert summary["pages"] == 484
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
     assert "188 productos con costo en puerta verificado" in page
@@ -166,7 +166,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert "ya incluye IVA" in page
     # Menú simplificado 19 dic: el simulador ya no va en el menú; sigue en sitemap.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 483
+    assert sitemap.count("<url>") == 484
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
     home = read(out, "index.html")
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap

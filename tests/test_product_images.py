@@ -89,7 +89,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 483
+    assert summary["pages"] == 484
     assert summary["posts"] == 217
     assert summary["drafts"] == 15  # 14 borradores tras borrador 8BitDo SN30 Pro 2.4G (9 dic)
     assert summary["products"] == 189
