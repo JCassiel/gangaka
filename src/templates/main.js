@@ -298,6 +298,14 @@
     // conserva en sessionStorage para que recargar no la borre.
     const BAJADAS_KEY = "gangaka:precios-vistos-v1";
     const BAJADAS_SS = "gangaka:bajadas-sesion";
+    // Ahora entra en tu presupuesto (loop 20 dic 2026, Astra 6.3):
+    // presupuesto guardado al usar el filtro; solo cruza si el precio
+    // verificado anterior (misma tienda, verificación más reciente)
+    // estaba sobre el presupuesto y el actual queda dentro.
+    const PRESUPUESTO_KEY = "gangaka:presupuesto-v1";
+    const ENTRA_SS = "gangaka:entra-presupuesto-sesion";
+    let presupuestoGuardado = null;
+    try { const v = parseFloat(localStorage.getItem(PRESUPUESTO_KEY) || ""); if (v > 0) presupuestoGuardado = v; } catch (e) { /* sin storage */ }
     const cardSlug = card => {
       const a = card.querySelector(".product-card-name a");
       const m = a && (a.getAttribute("href") || "").match(/\/producto\/([^/]+)\//);
@@ -335,14 +343,34 @@
         }
         try { sessionStorage.setItem(BAJADAS_SS, JSON.stringify(drops)); } catch (e) { /* sin storage */ }
       }
+      // Cruce de presupuesto: comparar ANTES de sobrescribir el snapshot.
+      let entra = {};
+      try { const s = JSON.parse(sessionStorage.getItem(ENTRA_SS) || "null"); if (s && typeof s === "object" && !Array.isArray(s)) entra = s; } catch (e) { /* sin storage */ }
+      if (!Object.keys(entra).length && presupuestoGuardado) {
+        let prevAll = null;
+        try { prevAll = JSON.parse(localStorage.getItem(BAJADAS_KEY) || "null"); } catch (e) { prevAll = null; }
+        if (prevAll && typeof prevAll === "object") {
+          Object.entries(current).forEach(([slug, cur]) => {
+            const prev = prevAll[slug];
+            if (!prev || typeof prev.price !== "number" || !(prev.price > 0)) return;
+            if ((prev.store || "") !== cur.store) return;
+            if (!cur.date || !prev.date || cur.date <= prev.date) return;
+            if (prev.price > presupuestoGuardado && cur.price <= presupuestoGuardado) entra[slug] = prev.price;
+          });
+        }
+        try { sessionStorage.setItem(ENTRA_SS, JSON.stringify(entra)); } catch (e) { /* sin storage */ }
+      }
+      Object.keys(entra).forEach(slug => { if (!current[slug] || !(presupuestoGuardado && current[slug].price <= presupuestoGuardado)) delete entra[slug]; });
       try { localStorage.setItem(BAJADAS_KEY, JSON.stringify(current)); } catch (e) { /* sin storage */ }
-      return drops;
+      return { drops, entra };
     })();
+    const entraPresupuesto = bajadas.entra;
+    const bajadasMap = bajadas.drops;
     let onlyDrops = false;
     const bajadasEl = document.querySelector("[data-bajadas-visita]");
     function renderBajadas() {
       if (!bajadasEl) return;
-      const n = Object.keys(bajadas).length;
+      const n = Object.keys(bajadasMap).length;
       bajadasEl.hidden = n === 0;
       if (!n) return;
       const txt = bajadasEl.querySelector("[data-bajadas-txt]");
@@ -356,7 +384,7 @@
       cards.forEach(card => {
         const slug = cardSlug(card);
         let nota = card.querySelector(".bajada-nota");
-        if (onlyDrops && bajadas[slug]) {
+        if (onlyDrops && bajadasMap[slug]) {
           if (!nota) {
             nota = document.createElement("span");
             nota.className = "bajada-nota";
@@ -364,7 +392,7 @@
             if (name) name.after(nota); else card.appendChild(nota);
           }
           const cur = parseFloat(card.getAttribute("data-price") || "");
-          nota.textContent = "Antes " + fmtMXN(bajadas[slug]) + " · Ahora " + fmtMXN(cur);
+          nota.textContent = "Antes " + fmtMXN(bajadasMap[slug]) + " · Ahora " + fmtMXN(cur);
           nota.hidden = false;
         } else if (nota) {
           nota.hidden = true;
@@ -374,6 +402,24 @@
     if (bajadasEl) {
       const btn = bajadasEl.querySelector("[data-bajadas-btn]");
       if (btn) btn.addEventListener("click", () => { onlyDrops = !onlyDrops; page = 1; apply(); });
+    }
+    let onlyEntra = false;
+    const entraEl = document.querySelector("[data-entra-presupuesto]");
+    function renderEntra() {
+      if (!entraEl) return;
+      const n = Object.keys(entraPresupuesto).length;
+      entraEl.hidden = n === 0 || !presupuestoGuardado;
+      if (entraEl.hidden) return;
+      const txt = entraEl.querySelector("[data-entra-txt]");
+      const btn = entraEl.querySelector("[data-entra-btn]");
+      if (txt) txt.textContent = onlyEntra ? "En tu presupuesto (" + n + ")"
+        : (n === 1 ? "1 producto ahora entra en tu presupuesto de " + fmtMXN(presupuestoGuardado)
+                   : n + " ahora entran en tu presupuesto de " + fmtMXN(presupuestoGuardado));
+      if (btn) { btn.textContent = onlyEntra ? "Ver todo" : "Verlos ›"; btn.setAttribute("aria-pressed", String(onlyEntra)); }
+    }
+    if (entraEl) {
+      const btn = entraEl.querySelector("[data-entra-btn]");
+      if (btn) btn.addEventListener("click", () => { onlyEntra = !onlyEntra; page = 1; apply(); });
     }
 
     const countEl = bar ? bar.querySelector("[data-filter-count]") : null;
@@ -458,7 +504,8 @@
           if (Number.isNaN(disc) || disc < minDiscount) return false;
         }
         if (onlyVerified && card.getAttribute("data-verified") !== "1") return false;
-        if (onlyDrops && !bajadas[cardSlug(card)]) return false;
+        if (onlyDrops && !bajadasMap[cardSlug(card)]) return false;
+        if (onlyEntra && !entraPresupuesto[cardSlug(card)]) return false;
         return true;
       });
     }
@@ -698,6 +745,7 @@
       updateFilterCount();
       syncStoreChips();
       renderBajadas();
+      renderEntra();
       renderPagination(totalPages);
       try {
         const url = new URL(location.href);
@@ -742,7 +790,12 @@
     if (budgetInput) {
       budgetInput.addEventListener("input", () => {
         const v = parseFloat(budgetInput.value);
-        maxBudget = Number.isNaN(v) ? null : v;
+        maxBudget = Number.isNaN(v) || v <= 0 ? null : v;
+        try {
+          if (maxBudget) localStorage.setItem(PRESUPUESTO_KEY, String(maxBudget));
+          else localStorage.removeItem(PRESUPUESTO_KEY);
+          sessionStorage.removeItem(ENTRA_SS);
+        } catch (e) { /* sin storage */ }
         page = 1;
         apply();
       });
