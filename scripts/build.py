@@ -5865,6 +5865,67 @@ def build_site(out_dir: Path) -> dict:
         "/cupones/", "cupones",
         og_image=default_og,
     )
+    # Hubs de cupones por tienda (19 dic 2026, competencia PromoDescuentos):
+    # solo tiendas con cupones activos verificados; productos que ya cubren
+    # el mínimo más bajo, con precio y fecha de su ficha. Sin tienda con
+    # cupones no hay hub (nada de páginas vacías para SEO).
+    for store_id, store_slug in (("mercadolibre-mx", "mercadolibre"),
+                                 ("aliexpress", "aliexpress")):
+        store_coupons = [c for c in active_coupons(coupons)
+                         if c["store"] == store_id]
+        if not store_coupons:
+            continue
+        store_name = stores_by_id.get(store_id, {}).get("name", store_id)
+        mins = [c["min_purchase"] for c in store_coupons
+                if c.get("min_purchase")]
+        cover_html = ""
+        if mins:
+            floor = min(mins)
+            cover = sorted(
+                (p for p in publishable
+                 if store_id in (p.get("stores") or [])
+                 and p["price"].get("currency") == "MXN"
+                 and isinstance(p["price"].get("amount"), (int, float))
+                 and p["price"]["amount"] >= floor),
+                key=lambda p: p["price"]["amount"])[:12]
+            if cover:
+                items = "".join(
+                    f'<li><a href="/producto/{p["id"]}/">'
+                    f'{html.escape(p["name"])}</a> — '
+                    f'MX${p["price"]["amount"]:,.0f} '
+                    f'(verificado el {html.escape(str(p["price"].get("source_date", "")))})</li>'
+                    for p in cover)
+                cover_html = (
+                    '<section class="container section-block">'
+                    f'<h2>Productos que ya cubren el mínimo de MX${floor:,.0f}</h2>'
+                    '<p>Precios verificados de cada ficha; el cupón se '
+                    'confirma en checkout antes de pagar.</p>'
+                    f'<ul>{items}</ul></section>')
+        hub_content = (
+            '<section class="cupones"><div class="container">'
+            '<nav class="breadcrumb" aria-label="Migas de pan">'
+            '<a href="/">Inicio</a> / <a href="/cupones/">Cupones</a> / '
+            f'{html.escape(store_name)}</nav>'
+            '<p class="eyebrow">CUPONES POR TIENDA</p>'
+            f'<h1>Cupones de {html.escape(store_name)} verificados</h1>'
+            '<p class="page-subtitle">Solo promos vistas en vivo, con fecha '
+            'de verificación. Si una lleva más de 14 días sin reverificar, '
+            'la tarjeta lo dice: confirma en checkout antes de pagar.</p>'
+            '</div></section>'
+            '<section class="container section-block">'
+            + coupons_list_html(store_coupons, stores_by_id, products_by_id)
+            + '</section>' + cover_html
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Cupones", "/cupones/"),
+                 (store_name, f"/cupones/{store_slug}/")], site["domain"]))
+        pages[f"/cupones/{store_slug}/"] = render_page(
+            site, rates, hub_content,
+            f"Cupones de {store_name} verificados — {site['site_name']}",
+            f"Promos y cupones de {store_name} verificados en vivo, con "
+            "fecha, mínimo de compra y productos que ya lo cubren.",
+            f"/cupones/{store_slug}/", "cupones",
+            og_image=default_og,
+        )
     # Calendario de eventos y MSI por banco (G-EVENT, 3 dic 2026).
     eventos_tpl = (TEMPLATES_DIR / "eventos.html").read_text(encoding="utf-8")
     pages["/eventos/"] = render_page(
