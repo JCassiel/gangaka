@@ -695,6 +695,22 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
             "tope: espera una baja o mira gangas de esta categoría."
             % format_money(amount - max_default, currency))
         cat_hidden = ""
+    # «Precio para que convenga» (Astra 6.3 Light + Gemini Helio Alto
+    # 20 dic): brecha en pesos y % (redondeado hacia arriba, Gemini)
+    # hasta tu tope; meta matemática, nunca pronóstico de baja.
+    if amount > max_default:
+        pct_default = math.ceil((amount - max_default) / amount * 100)
+        gap_default = (
+            "Precio para que convenga: %s — tendría que bajar %s "
+            "(−%d%% sobre el verificado de hoy). Es tu meta "
+            "matemática, no un pronóstico: nada indica que vaya a "
+            "bajar." % (format_money(max_default, currency),
+                        format_money(amount - max_default, currency),
+                        pct_default))
+    elif amount == max_default:
+        gap_default = "Está justo en tu límite."
+    else:
+        gap_default = "Ya cumple tu objetivo por uso."
     category = (product.get("category") or "").strip()
     cat_link = (
         f' <a data-cpu-cat href="/categoria/{html.escape(category, quote=True)}'
@@ -774,6 +790,7 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "veces</label> a ese objetivo, tu precio máximo es "
         "<b data-cpu-max>%s</b>. "
         '<span data-cpu-verdict>%s</span>%s</p>'
+        '<p data-cpu-gap>%s</p>'
         '<p class="cpu-limit-note">Cálculo local, sin cuenta; no se '
         "guarda en ningún servidor.</p></details>"
         '<p class="cost-per-use-note">Estimación con el precio '
@@ -791,6 +808,7 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "mx=b.querySelector('[data-cpu-max]'),"
         "vd=b.querySelector('[data-cpu-verdict]'),"
         "ct=b.querySelector('[data-cpu-cat]'),"
+        "gp=b.querySelector('[data-cpu-gap]'),"
         "nd=b.querySelector('[data-cpu-needed]'),"
         "wk=b.querySelector('[data-cpu-weeks]'),"
         "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
@@ -804,8 +822,9 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "if(pv>0&&tv2>0){var cap=pv*tv2;mx.textContent=m(cap);"
         "vd.textContent=a<=cap?'El precio verificado de hoy queda '+m(cap-a)+' por debajo de tu tope.'"
         ":'El precio verificado de hoy queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
-        "if(ct)ct.hidden=a<=cap;}"
-        "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;}}"
+        "if(ct)ct.hidden=a<=cap;"
+        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el verificado de hoy). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
+        "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;if(gp)gp.textContent='Ingresa al menos 1 uso y un objetivo mayor a cero.';}}"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
         "cmp.textContent=Math.round(Math.abs(d)*100)===0?"
@@ -822,7 +841,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
          needed_default,
          max(1, math.ceil(needed_default / 3)),
          planned_default, format_money(max_default, currency),
-         verdict_default, cat_link, base_note, compare_html)
+         verdict_default, cat_link, gap_default, base_note,
+         compare_html)
 
 def warning_html(product: dict) -> str:
     """Banner ámbar junto al precio (P0-7): advertencias verificadas

@@ -80,3 +80,16 @@ def test_limite_de_usos_precio_maximo_personal():
     assert "hidden>Ver gangas" in barato  # debajo: sin empujar a otra ganga
     # Inválido honesto en JS, sin prometer baja ni calidad.
     assert "Ingresa usos y un objetivo mayor a cero" in html
+
+
+def test_precio_para_que_convenga_brecha_y_meta():
+    # Astra+Gemini 20 dic: brecha pesos + % hacia arriba, meta no pronóstico.
+    html = B.cost_per_use_html(_alt("este", 2000.0))  # tope 1560, brecha 440 = 22%
+    assert "Precio para que convenga: $1,560 MXN" in html
+    assert "tendría que bajar $440 MXN (−22% sobre el verificado de hoy)" in html
+    assert "no un pronóstico: nada indica que vaya a bajar" in html
+    assert "data-cpu-gap" in html
+    barato = B.cost_per_use_html(_alt("este", 1000.0))
+    assert "Ya cumple tu objetivo por uso." in barato
+    exacto = B.cost_per_use_html(_alt("este", 1560.0))
+    assert "Está justo en tu límite." in exacto
