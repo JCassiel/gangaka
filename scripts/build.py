@@ -5907,6 +5907,114 @@ def build_site(out_dir: Path) -> dict:
         "/descubre/", "descubre",
         og_image=default_og,
     )
+    # Colecciones por impulso (/colecciones/...): feed de descubrimiento
+    # indexable, generado del catálogo verificado (foto + afiliado + fecha).
+    # Ahorro solo contra historial observado suficiente; nunca inventado.
+    colecciones_tpl = (TEMPLATES_DIR / "colecciones.html").read_text(encoding="utf-8")
+    col_items = []
+    for prod in publishable:
+        price = prod["price"]
+        offer = next((u for u in (prod.get("links") or {}).values() if u), None)
+        cur = current_amount(prod)
+        if price["status"] != "verified" or price.get("currency") != "MXN" \
+                or not prod.get("image") or not offer or cur is None:
+            continue
+        stats = price_history_stats(prod["id"], history, price["currency"])
+        obs = [o["amount"] for o in history
+               if o["product_id"] == prod["id"] and o["currency"] == price["currency"]
+               and o.get("series", "listing") == "listing"]
+        enough = stats["count"] >= REAL_DISCOUNT_MIN_OBS and stats["days"] >= REAL_DISCOUNT_MIN_DAYS
+        col_items.append({
+            "id": prod["id"], "name": prod["name"], "category": prod["category"],
+            "categoryLabel": CATEGORY_LABELS[prod["category"]],
+            "image": product_image_url(prod["image"]), "price": cur,
+            "verified": price.get("source_date") or "",
+            "minObserved": stats["min"] if enough else None,
+            "atMin": bool(enough and stats["min"] and cur <= stats["min"]),
+            "savingVsMax": round(max(obs) - cur, 2) if (stats["count"] >= 5 and stats["days"] >= 7 and obs and max(obs) > cur) else 0,
+            "offerUrl": offer, "detailUrl": f"/producto/{prod['id']}/",
+        })
+
+    def _col_sort(items):
+        return sorted(items, key=lambda c: (c["atMin"], c["savingVsMax"], c["verified"]), reverse=True)
+
+    collections_def = [
+        ("caprichos-menos-de-300", "Caprichos por menos de MX$300",
+         "Gustos pequeños con precio verificado: todo cuesta MX$300 o menos según la última verificación con fecha en cada tarjeta.",
+         [c for c in col_items if c["price"] <= 300]),
+        ("que-comprar-con-500", "Qué comprar con MX$500",
+         "Si hoy tienes MX$500 para un gusto, estas son las opciones verificadas que no se pasan de ese presupuesto.",
+         [c for c in col_items if c["price"] <= 500]),
+        ("que-comprar-con-1000", "Qué comprar con MX$1,000",
+         "Presupuesto de MX$1,000 y precio verificado con fecha: audio, setup y caprichos que sí caben.",
+         [c for c in col_items if c["price"] <= 1000]),
+        ("para-tu-setup", "Para tu setup",
+         "PC, audio y hogar inteligente con precio verificado para mejorar tu escritorio sin pagar de más.",
+         [c for c in col_items if c["category"] in ("pc-hardware", "audio", "hogar-inteligente")]),
+        ("para-regalar", "Para regalar",
+         "Ideas de regalo hasta MX$2,000 con precio verificado: audio, wearables, juegos y cocina.",
+         [c for c in col_items if c["price"] <= 2000
+          and c["category"] in ("audio", "wearables", "juegos", "cocina", "hogar")]),
+    ]
+    collections_def = [(s, t, i, _col_sort(items)[:48]) for s, t, i, items in collections_def if items]
+
+    def _col_nav(current: str) -> str:
+        links = [f'<a href="/colecciones/"{" aria-current=\"page\"" if current == "" else ""}>Todas</a>']
+        for slug, title, _intro, items in collections_def:
+            cur_attr = ' aria-current="page"' if slug == current else ""
+            links.append(f'<a href="/colecciones/{slug}/"{cur_attr}>{html.escape(title)} ({len(items)})</a>')
+        return "".join(links)
+
+    def _col_card(c: dict) -> str:
+        chips = [f'<span>Verificado {html.escape(c["verified"])}</span>']
+        if c["atMin"]:
+            chips.append('<span class="min">En su mínimo observado</span>')
+        elif c["minObserved"]:
+            chips.append(f'<span>Mínimo observado MX${c["minObserved"]:,.2f}</span>')
+        if c["savingVsMax"]:
+            chips.append(f'<span>MX${c["savingVsMax"]:,.0f} bajo su máximo observado</span>')
+        return (
+            '<article class="col-card">'
+            f'<img src="{html.escape(c["image"], quote=True)}" alt="{html.escape(c["name"], quote=True)}" loading="lazy">'
+            '<div class="col-body">'
+            f'<div class="col-cat">{html.escape(c["categoryLabel"])}</div>'
+            f'<h2><a href="{html.escape(c["detailUrl"], quote=True)}">{html.escape(c["name"])}</a></h2>'
+            f'<div class="col-price">MX${c["price"]:,.2f}</div>'
+            f'<div class="col-chips">{"".join(chips)}</div>'
+            f'<a class="col-offer" href="{html.escape(c["offerUrl"], quote=True)}" rel="sponsored noopener">Ver oferta →</a>'
+            "</div></article>"
+        )
+
+    pages["/colecciones/"] = render_page(
+        site, rates, render_template(colecciones_tpl, {
+            "title": "Colecciones para darte un gusto sin pagar de más",
+            "intro": "Caprichos por presupuesto, setup y regalos: tarjetas grandes con precio verificado, fecha y mínimo observado cuando hay historial. Desliza, compara y compra solo si el precio real te conviene.",
+            "nav_html": _col_nav(""),
+            "cards_html": "".join(_col_card(c) for c in _col_sort(col_items)[:48]),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Colecciones", "/colecciones/")], site["domain"],
+        ),
+        f"Colecciones por presupuesto — {site['site_name']}",
+        "Caprichos <MX$300, qué comprar con MX$500 o MX$1,000, setup y regalos con precio verificado y fecha.",
+        "/colecciones/", "colecciones",
+        og_image=default_og,
+    )
+    for slug, title, intro, items in collections_def:
+        pages[f"/colecciones/{slug}/"] = render_page(
+            site, rates, render_template(colecciones_tpl, {
+                "title": title,
+                "intro": f"{intro} {len(items)} opciones hoy.",
+                "nav_html": _col_nav(slug),
+                "cards_html": "".join(_col_card(c) for c in items),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Colecciones", "/colecciones/"), (title, f"/colecciones/{slug}/")],
+                site["domain"],
+            ),
+            f"{title} — {site['site_name']}",
+            f"{title}: {len(items)} productos con precio verificado en MXN, fecha de verificación y mínimo observado.",
+            f"/colecciones/{slug}/", "colecciones",
+            og_image=default_og,
+        )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = f"BLOG · {post['date']}"
