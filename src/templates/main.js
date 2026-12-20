@@ -702,7 +702,45 @@
     }
     if (bar) bar.hidden = false;
     if (filtersToggle) filtersToggle.hidden = false;
+
+    // Volver de una ficha sin perder el hilo (loop 20 dic): tienda,
+    // página y scroll del feed se guardan en sessionStorage al abrir
+    // un producto y se restauran al regresar a la misma ruta sin
+    // parámetros explícitos (una URL compartida ?tienda= manda).
+    const FEED_STATE_KEY = "gangaka:feed-state";
+    let restoreScrollY = null;
+    try {
+      const params = new URLSearchParams(location.search);
+      const saved = JSON.parse(sessionStorage.getItem(FEED_STATE_KEY) || "null");
+      if (saved && saved.path === location.pathname
+          && !params.has("tienda") && !params.has("page") && !params.has("q")
+          && Date.now() - (saved.at || 0) < 30 * 60 * 1000) {
+        if (saved.store) {
+          activeStore = saved.store;
+          if (storeSelect) storeSelect.value = saved.store;
+        }
+        if (saved.page > 0) page = saved.page;
+        if (saved.scrollY > 0) restoreScrollY = saved.scrollY;
+      }
+    } catch (e) { /* sin sessionStorage: feed normal */ }
+    function saveFeedState() {
+      try {
+        sessionStorage.setItem(FEED_STATE_KEY, JSON.stringify({
+          path: location.pathname, store: activeStore, page: page,
+          scrollY: window.scrollY, at: Date.now(),
+        }));
+      } catch (e) { /* navegación sigue igual */ }
+    }
+    grid.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (link && link.getAttribute("href").includes("/producto/")) saveFeedState();
+    });
+    window.addEventListener("pagehide", saveFeedState);
+
     apply();
+    if (restoreScrollY !== null) {
+      requestAnimationFrame(() => window.scrollTo(0, restoreScrollY));
+    }
   }
 
   // Voto comunitario por oferta (G-VOTO, 3 dic 2026): "Vale la pena" /

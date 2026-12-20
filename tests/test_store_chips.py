@@ -22,3 +22,12 @@ def test_css_chip_tactil_44px_y_oculto():
     css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".store-chip{" in css and "min-height:44px" in css
     assert ".store-chips[hidden]{display:none}" in css
+
+def test_js_recuerda_tienda_pagina_scroll_al_volver():
+    js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    assert 'gangaka:feed-state' in js
+    assert 'sessionStorage.setItem(FEED_STATE_KEY' in js
+    assert 'includes("/producto/")' in js
+    # URL compartida manda sobre lo guardado.
+    assert '!params.has("tienda")' in js
+    assert 'window.scrollTo(0, restoreScrollY)' in js
