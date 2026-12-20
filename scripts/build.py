@@ -2074,7 +2074,7 @@ def featured_order(verified: list, history: list) -> list:
     return sorted(verified, key=key)
 
 
-def featured_verdict(product: dict, history: list) -> tuple[str, str]:
+def featured_verdict(product: dict, history: list, _for_score: bool = False) -> tuple[str, str]:
     """(veredicto, tono) para el producto del día. Tono: min | good | wait."""
     cur = current_amount(product)
     stats = price_history_stats(product["id"], history, product["price"]["currency"])
@@ -2091,6 +2091,8 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
                 return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "min"
             return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "good"
         if stats["count"] <= 1:
+            if _for_score:
+                return "Calidad-precio Gangaka", "good"
             score = value_score(product, history)["total"]
             return f"Calidad-precio Gangaka: {score}/100", "good"
         if stats["days"] >= 7:
@@ -2231,7 +2233,7 @@ def value_score(product: dict, history: list) -> dict:
 
     total = price_pts + discount_pts + quality_pts
     capped = False
-    _, verdict_tone = featured_verdict(product, history)
+    _, verdict_tone = featured_verdict(product, history, _for_score=True)
     if verdict_tone == "wait" and total > 59:
         total = 59
         capped = True
