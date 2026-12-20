@@ -3588,4 +3588,5 @@ h3 {
 .feed-surprise h3 { margin:0; font-size:1.15rem; }
 .feed-surprise p { margin:0; color:var(--tinta-2); }
 .feed-surprise-cta { margin-top:auto; font-weight:700; color:var(--acento-texto); }
+.feed-joya-wa { font-size:.9rem; color:var(--tinta-2); text-decoration:underline; }
 @media (prefers-reduced-motion: reduce) { .feed-surprise { animation:none; } }

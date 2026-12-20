@@ -34,3 +34,16 @@ def test_sorpresas_intercaladas_en_feed_sin_filtros():
     assert "countActiveFilters() === 0" in js
     css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".feed-surprise[hidden]" in css
+
+
+def test_joya_escondida_una_sola_verificada_vigente():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert "feed-joya" in build and "Joya escondida" in build
+    # Una sola, tras la tarjeta 12, otra categoría, precio MXN <=7 días.
+    assert "_i + 1 == 12 and _joya_html" in build
+    assert "_age > 7" in build
+    assert "utm_campaign=joya-escondida" in build
+    # WhatsApp a la ficha de Gangaka, nunca afiliado directo.
+    assert "https://gangaka.com/producto/{_cand['id']}/" in build
+    css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".feed-joya-wa" in css

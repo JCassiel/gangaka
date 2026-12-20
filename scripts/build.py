@@ -5208,9 +5208,52 @@ def build_site(out_dir: Path) -> dict:
     ]
     _cards = [product_card(p, rates, history, stores_by_id)
               for p in verified_sorted]
+    # Joya escondida (loop 19 dic 23:12, ajuste Astra 6.3): UNA sola en el
+    # feed, tras la tarjeta 12, de categoría distinta a las primeras 8 y
+    # fuera del top del feed (escondida de verdad), solo si su precio MXN
+    # se verificó hace <=7 días; si no hay candidata vigente, se omite.
+    # CTA principal a la ficha; WhatsApp secundario a la ficha con UTM,
+    # nunca afiliado directo ni descuento sin referencia comprobable.
+    _joya_html = ""
+    _top_cats = {p["category"] for p in verified_sorted[:8]}
+    for _cand in verified_sorted[16:]:
+        _pr = _cand["price"]
+        _amt = current_amount(_cand)
+        if (_cand["category"] in _top_cats or _amt is None
+                or _pr.get("currency") != "MXN"
+                or not is_valid_date(_pr.get("source_date"))):
+            continue
+        _age = (date.fromisoformat(hoy_mexico())
+                - date.fromisoformat(_pr["source_date"])).days
+        if _age < 0 or _age > 7:
+            continue
+        _ficha = (f"https://gangaka.com/producto/{_cand['id']}/"
+                  "?utm_source=whatsapp&utm_medium=share"
+                  "&utm_campaign=joya-escondida"
+                  f"&utm_content={_cand['id']}")
+        _wa_text = (f"Joya escondida en Gangaka: {_cand['name']} — "
+                    f"{format_money(_amt, 'MXN')} (verificado el "
+                    f"{_pr['source_date']}) {_ficha}")
+        _wa = "https://wa.me/?text=" + urllib.parse.quote(_wa_text, safe="")
+        _joya_html = (
+            '<article class="feed-surprise feed-joya">'
+            '<p class="eyebrow">Joya escondida</p>'
+            f'<h3>{html.escape(_cand["name"])}</h3>'
+            '<p>Quizá no venías por esto… '
+            f'{html.escape(format_money(_amt, "MXN"))} · verificado el '
+            f'{html.escape(_pr["source_date"])}</p>'
+            '<a class="feed-surprise-cta" '
+            f'href="/producto/{_cand["id"]}/?utm_source=home'
+            '&amp;utm_medium=feed-joya">Ver oferta →</a>'
+            f'<a class="feed-joya-wa" href="{html.escape(_wa, quote=True)}" '
+            'target="_blank" rel="noopener">Compartir por WhatsApp</a>'
+            '</article>')
+        break
     _feed = []
     for _i, _card in enumerate(_cards):
         _feed.append(_card)
+        if _i + 1 == 12 and _joya_html:
+            _feed.append(_joya_html)
         if (_i + 1) % 8 == 0:
             _s = _surprises[((_i + 1) // 8 - 1) % len(_surprises)]
             _feed.append(
