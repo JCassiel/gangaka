@@ -2318,6 +2318,9 @@ h3 {
   margin-bottom: var(--sp-2);
 }
 
+.follow-target { max-width: 16rem; margin-bottom: var(--sp-2); }
+.follow-target input { min-height: 48px; font-size: 1.05rem; }
+.follow-button { min-height: 48px; }
 .follow-honest {
   color: var(--tinta-2);
   font-size: 0.9rem;

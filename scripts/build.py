@@ -2813,18 +2813,27 @@ def follow_html(product: dict) -> str:
     amount = current_amount(product)
     if amount is None:
         return ""
+    # Precio objetivo local-first (19 dic 23:42, Gemini/Astra): precargado
+    # ~10% abajo, editable; se guarda solo en el navegador y se compara
+    # en /seguimientos/. Nunca "te avisaremos": no hay canal de avisos.
+    target_default = int(round(amount * 0.9))
     return (
         '<div class="follow-box" data-follow-box>'
-        '<p class="eyebrow">SEGUIR ESTE PRECIO</p>'
-        "<p>¿Esperas a que baje? Guarda este precio en tu navegador y "
-        "compáralo cuando vuelvas: en "
-        '<a href="/seguimientos/">Mis seguimientos</a> ves el precio '
-        "actual contra el que guardaste.</p>"
+        '<p class="eyebrow">DEFINE TU PRECIO IDEAL</p>'
+        "<p>¿Esperas a que baje? Guarda tu precio objetivo en este "
+        "navegador y en "
+        '<a href="/seguimientos/">Mis seguimientos</a> ves si ya bajó '
+        "a tu meta o cuánto falta.</p>"
+        '<div class="calculator-field follow-target">'
+        '<label for="follow-target">Precio objetivo (MXN)</label>'
+        f'<input type="number" id="follow-target" data-follow-target '
+        f'min="1" step="1" inputmode="numeric" value="{target_default}">'
+        "</div>"
         '<p class="follow-honest">Sin cuenta y sin correo. No te vamos a '
         "avisar por ningún canal: todavía no hay canal de avisos.</p>"
         '<button type="button" class="follow-button" data-follow-button '
         f'data-product-id="{html.escape(product["id"], quote=True)}" '
-        f'data-product-price="{amount}">Seguir este precio</button>'
+        f'data-product-price="{amount}">Guardar objetivo</button>'
         "</div>"
     )
 

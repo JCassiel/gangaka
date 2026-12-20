@@ -1489,26 +1489,29 @@
     const followed = loadFollowed();
     buttons.forEach(btn => {
       const id = btn.getAttribute("data-product-id");
-      const isFollowing = followed.some(item => item.id === id);
-      btn.setAttribute("aria-pressed", isFollowing ? "true" : "false");
-      btn.textContent = isFollowing ? "Siguiendo ✓" : "Seguir este precio";
+      const box = btn.closest("[data-follow-box]");
+      const targetInput = box ? box.querySelector("[data-follow-target]") : null;
+      const existing = followed.find(item => item.id === id);
+      if (existing && targetInput && existing.target) {
+        targetInput.value = existing.target;
+      }
+      btn.setAttribute("aria-pressed", existing ? "true" : "false");
+      btn.textContent = existing
+        ? "Objetivo guardado · Sin notificaciones" : "Guardar objetivo";
       btn.addEventListener("click", () => {
         const list = loadFollowed();
         const idx = list.findIndex(item => item.id === id);
-        if (idx >= 0) {
-          list.splice(idx, 1);
-          btn.setAttribute("aria-pressed", "false");
-          btn.textContent = "Seguir este precio";
-        } else {
-          list.push({
-            id,
-            price: parseFloat(btn.getAttribute("data-product-price")),
-            date: new Date().toISOString().slice(0, 10),
-          });
-          btn.setAttribute("aria-pressed", "true");
-          btn.textContent = "Siguiendo ✓";
-        }
+        const target = targetInput ? parseFloat(targetInput.value) : NaN;
+        const entry = {
+          id,
+          price: parseFloat(btn.getAttribute("data-product-price")),
+          target: isFinite(target) && target > 0 ? target : null,
+          date: new Date().toISOString().slice(0, 10),
+        };
+        if (idx >= 0) list[idx] = entry; else list.push(entry);
         saveFollowed(list);
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "Objetivo guardado · Sin notificaciones";
       });
     });
   }
@@ -1542,6 +1545,14 @@
           + " el " + esc(item.date) + "</p>"
           + "<p>Hoy: <strong>" + formatMoney(now, current.price.currency || "MXN") + "</strong>"
           + " (" + esc(verdict) + ", verificado " + esc(current.source_date || "—") + ")</p>"
+          + (item.target
+            ? (now <= item.target
+              ? "<p><strong>¡Ya está dentro de tu presupuesto!</strong> Tu objetivo: "
+                + formatMoney(item.target, "MXN") + "</p>"
+              : "<p>Tu objetivo: <strong>" + formatMoney(item.target, "MXN")
+                + "</strong> · faltan " + formatMoney(now - item.target, "MXN")
+                + " (" + Math.round((now - item.target) / now * 100) + "% menos)</p>")
+            : "")
           + "<p><button type=\"button\" data-unfollow=\"" + esc(item.id) + "\">Dejar de seguir</button></p>"
           + "</article>";
       }).filter(Boolean);

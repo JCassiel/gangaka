@@ -2609,6 +2609,9 @@ def test_seguimiento_local(tmp_path):
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     assert "data-follow-button" in ficha
+    assert "DEFINE TU PRECIO IDEAL" in ficha
+    assert "data-follow-target" in ficha
+    assert "Guardar objetivo" in ficha
     assert 'data-product-id="nintendo-switch-2"' in ficha
     assert "Mis seguimientos" in ficha
     assert "PÁSALE LA OFERTA A ALGUIEN" in ficha
@@ -2633,6 +2636,8 @@ def test_seguimiento_local(tmp_path):
     assert "https://gangaka.com/seguimientos/" in sitemap
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "gangaka-seguimientos" in js
+    assert "Objetivo guardado · Sin notificaciones" in js
+    assert "Ya está dentro de tu presupuesto" in js
     assert "gangaka-alertas-palabra" in js
     assert "initKeywordAlerts" in js
     assert "Compartir alerta por WhatsApp" in js
