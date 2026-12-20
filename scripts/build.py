@@ -2948,6 +2948,30 @@ def submit_offer_form_html(site: dict) -> str:
     )
 
 
+def alive_check_html(product: dict, site: dict) -> str:
+    """¿Sigue viva? (loop 20 dic): un toque local-first bajo Dónde
+    comprar. Sin backend ni conteos inventados: el voto vive solo en
+    este navegador; un «Ya no» deriva al reporte por correo ya
+    existente para priorizar la reverificación. Solo precio verificado."""
+    if product["price"].get("status") != "verified":
+        return ""
+    pid = html.escape(product["id"], quote=True)
+    href = ("mailto:" + site["contact_email"] + "?subject="
+            + urllib.parse.quote(f"Ya no está a ese precio: {product['id']}"))
+    return (
+        f'<p class="coupon-vote alive-check" data-alive-check="{pid}">'
+        "<span>¿Sigue viva a este precio?</span> "
+        '<button type="button" data-alive="si" aria-pressed="false">Sí</button> '
+        '<button type="button" data-alive="no" aria-pressed="false">Ya no</button> '
+        '<span class="coupon-vote-status" role="status"></span> '
+        f'<a data-alive-report aria-label="Reportar cambio de precio por correo electrónico" '
+        f'href="{html.escape(href, quote=True)}" hidden>'
+        "Reportar cambio de precio</a>"
+        '<span class="alive-help">Tu voto queda en este navegador; '
+        "el correo evita datos personales y no garantiza respuesta.</span></p>"
+    )
+
+
 def report_form_html(product: dict, site: dict) -> str:
     """Reporte estructurado de problemas (G-REPORT, 3 dic 2026).
 
@@ -6394,6 +6418,7 @@ def build_site(out_dir: Path) -> dict:
                 f"/producto/{p['id']}/", site["domain"],
                 card_html=share_card_html(p, stores_by_id)),
             "vote_html": vote_html(p),
+            "alive_html": alive_check_html(p, site),
             "report_form_html": report_form_html(p, site),
             "report_href": (
                 "mailto:" + site["contact_email"] + "?subject="

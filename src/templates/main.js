@@ -2095,6 +2095,38 @@
     });
   }
 
+
+  // ¿Sigue viva? en ficha (loop 20 dic): voto local-first; «Ya no»
+  // muestra el aviso por correo. No cambia el precio publicado.
+  function initAliveChecks() {
+    var KEY = "gangaka-alive-checks";
+    var votes = {};
+    try { votes = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { votes = {}; }
+    document.querySelectorAll("[data-alive-check]").forEach(box => {
+      var id = box.getAttribute("data-alive-check") || "";
+      var status = box.querySelector(".coupon-vote-status");
+      var report = box.querySelector("[data-alive-report]");
+      var show = () => {
+        if (status) status.textContent = votes[id] === "si"
+          ? "Gracias, queda marcado en este navegador."
+          : votes[id] === "no" ? "Gracias. ¿Nos avisas para reverificarla?" : "";
+        if (report) report.hidden = votes[id] !== "no";
+        box.querySelectorAll("[data-alive]").forEach(b => {
+          b.setAttribute("aria-pressed",
+            b.getAttribute("data-alive") === votes[id] ? "true" : "false");
+        });
+      };
+      box.querySelectorAll("[data-alive]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          votes[id] = btn.getAttribute("data-alive");
+          try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {}
+          show();
+        });
+      });
+      show();
+    });
+  }
+
   // Botón Copiar enlace del bloque de compartir (19 dic): copia la
   // ficha con UTM copy_link; mismo fallback que copiar cupón.
   function initShareCopy() {
@@ -2256,6 +2288,7 @@
     initDoorCost();
     initCouponCopy();
     initCouponVotes();
+    initAliveChecks();
     initShareCopy();
     initShareCard();
     initWebVitals();
