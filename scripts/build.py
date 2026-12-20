@@ -2918,9 +2918,19 @@ def merchant_return_policy(store: dict, note: str) -> dict | None:
     }
 
 
+JSONLD_OFFER_MAX_AGE_DAYS = 30
+
+
 def product_jsonld(product: dict, site: dict, rates: dict,
-                   stores_by_id: dict | None = None) -> str:
-    """JSON-LD Product solo cuando el precio está verificado."""
+                   stores_by_id: dict | None = None,
+                   today: str | None = None) -> str:
+    """JSON-LD Product solo cuando el precio está verificado.
+
+    Cortacircuitos de frescura (loop 20 dic 2026): la Offer solo se
+    declara si la verificación tiene fecha válida y ≤30 días; pasado
+    ese plazo el Product queda sin oferta en vez de afirmar a Google
+    un precio/InStock que ya no reverificamos. Sin priceValidUntil:
+    no conocemos vigencia real de la tienda."""
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
@@ -2953,13 +2963,20 @@ def product_jsonld(product: dict, site: dict, rates: dict,
                 "addressCountry": "MX",
             },
         }
+    sd = price.get("source_date")
+    fresh = False
+    if is_valid_date(sd):
+        age = (date.fromisoformat(today or hoy_mexico())
+               - date.fromisoformat(sd)).days
+        fresh = 0 <= age <= JSONLD_OFFER_MAX_AGE_DAYS
     data = {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": product["name"],
         "url": f"https://{site['domain']}/producto/{product['id']}/",
-        "offers": offer,
     }
+    if fresh:
+        data["offers"] = offer
     # GSC 3 dic 2026: brand con la marca normalizada (G07). Sin marca
     # documentada no se pone nada — nunca se inventa un GTIN.
     label = brand_label(brand_key(product["name"]))
@@ -2980,7 +2997,7 @@ def product_jsonld(product: dict, site: dict, rates: dict,
             "reviewCount": review_count,
             "bestRating": 5,
         }
-    if usd:
+    if usd and fresh:
         data["offers"]["priceCurrency"] = price["currency"]
     return (
         '<script type="application/ld+json">'
