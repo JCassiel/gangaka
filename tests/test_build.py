@@ -3344,7 +3344,16 @@ def test_header_movil_compacto(tmp_path):
     assert 'href="/blog/"' in header
     assert 'href="/cupones/"' in header
     assert 'href="/recomendador/"' in header
-    assert 'href="/paises/"' in header
+    # Panel simplificado por intención (19 dic 2026, Cassiel): solo
+    # Descuentos reales, Cupones, ¿Qué comprar?, Noticias, Blog y
+    # Enviar una oferta; el resto vive en el pie.
+    panel = header.split('id="menu-panel"', 1)[1]
+    for href in ("/descuentos-reales/", "/cupones/", "/recomendador/",
+                 "/noticias/", "/blog/", "/enviar-oferta/"):
+        assert f'href="{href}"' in panel
+    for href in ("/eventos/", "/caidas-sospechosas/", "/setup-remoto/",
+                 "/simulador-costo-en-puerta/", "/datos/", "/paises/"):
+        assert f'href="{href}"' not in panel
     # Hamburguesa con su panel (aria).
     assert 'id="menu-toggle"' in header
     assert 'aria-expanded="false"' in header
