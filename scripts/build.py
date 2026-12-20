@@ -837,9 +837,10 @@ def history_html(product: dict, history: list) -> str:
     principal es el mínimo publicado; si existe serie de checkout, se
     añade su propio mínimo en línea aparte — nunca se presenta el
     extremo superior de un rango como "el mínimo" del producto."""
+    drop_html = recent_drop_html(product, history)
     stats = price_history_stats(product["id"], history, product["price"]["currency"])
     if not stats["min"]:
-        return ""
+        return drop_html
     cur = product["price"]["currency"]
     n = stats["count"]
     if n <= 1:
@@ -855,6 +856,7 @@ def history_html(product: dict, history: list) -> str:
             f'<span class="badge-min">{format_money(stats["min"], cur)}</span> · '
             f'{n} {_observacion_word(n)} desde {stats["first_date"]}</p>'
         )
+    out = drop_html + out
     co_stats = price_history_stats(
         product["id"], history, cur, series="checkout")
     if co_stats["min"]:
@@ -868,24 +870,78 @@ def history_html(product: dict, history: list) -> str:
     return out
 
 
+def recent_drop_html(product: dict, history: list,
+                     today: str | None = None) -> str:
+    """«Bajó de precio» automática y honesta (loop 20 dic 2026,
+    Astra 6.3: «Volvió a bajar» solo si hubo una bajada previa
+    documentada; con una sola bajada se dice «Bajó de precio»).
+    Solo serie listing, misma tienda/moneda, última observación =
+    precio actual verificado (source_date coincide), bajada >=2%
+    contra la observación anterior de otro día y verificación de
+    hace <=3 días (el historial puede omitir verificaciones intermedias: ventana corta o la bajada afirmada puede ya no ser la última real). Sin eso, vacío: nunca urgencia inventada."""
+    price = product.get("price") or {}
+    if price.get("status") != "verified" or price.get("amount") is None:
+        return ""
+    cur = price["currency"]
+    obs = [o for o in history
+           if o["product_id"] == product["id"] and o["currency"] == cur
+           and o.get("series", "listing") == "listing"]
+    if len(obs) < 2:
+        return ""
+    obs.sort(key=lambda o: o["date"])
+    latest = obs[-1]
+    if price.get("source_date") != latest["date"]:
+        return ""
+    if abs(float(price["amount"]) - float(latest["amount"])) > 0.01:
+        return ""
+    today_d = date.fromisoformat(today or hoy_mexico())
+    age = (today_d - date.fromisoformat(latest["date"])).days
+    if age < 0 or age > 3:
+        return ""
+    prev = next((o for o in reversed(obs[:-1])
+                 if o["date"] < latest["date"]
+                 and (not o.get("store") or not latest.get("store")
+                      or o["store"] == latest["store"])), None)
+    if prev is None or float(prev["amount"]) <= float(latest["amount"]):
+        return ""
+    drop = 1 - float(latest["amount"]) / float(prev["amount"])
+    if drop < 0.02:
+        return ""
+    earlier = [o for o in obs if o["date"] < prev["date"]]
+    volvio = any(float(o["amount"]) < float(prev["amount"])
+                 and float(o["amount"]) <= float(latest["amount"]) * 1.05
+                 for o in earlier)
+    label = "Volvió a bajar" if volvio else "Bajó de precio"
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago",
+             "sep", "oct", "nov", "dic"]
+    d = date.fromisoformat(latest["date"])
+    fecha = f"{d.day} {meses[d.month - 1]}"
+    return (
+        f'<p class="card-minimum"><strong>{label}</strong> · '
+        f'{format_money(float(prev["amount"]), cur)} → '
+        f'{format_money(float(latest["amount"]), cur)} · {fecha}</p>'
+    )
+
+
 def card_minimum_html(product: dict, history: list) -> str:
     """Mínimo compacto para la tarjeta simplificada (mobile-first, 3 dic
     2026): una sola línea con la etiqueta honesta de antigüedad y el
     monto. Con 1 observación no hay mínimo que presumir: se muestra la
     1ª verificación. Sin historial: vacío. El mínimo en checkout y el
     resto del historial viven en la ficha."""
+    drop_html = recent_drop_html(product, history)
     stats = price_history_stats(product["id"], history,
                                 product["price"]["currency"])
     if not stats["min"]:
-        return ""
+        return drop_html
     amount = format_money(stats["min"], product["price"]["currency"])
     if stats["count"] <= 1:
-        return (
+        return drop_html + (
             '<p class="card-minimum">1ª verificación: '
             f'<span class="badge-min">{amount}</span></p>'
         )
     label, _ = history_label(stats)
-    return (
+    return drop_html + (
         f'<p class="card-minimum">{label}: '
         f'<span class="badge-min">{amount}</span></p>'
     )
