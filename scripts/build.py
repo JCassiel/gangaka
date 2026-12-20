@@ -4033,6 +4033,60 @@ def news_feed_xml(posts: list, site: dict) -> str:
     )
 
 
+def verificadas_feed_xml(publishable: list, site: dict) -> str:
+    """RSS /verificadas.xml: 30 gangas verificadas más recientes.
+
+    Distribución sin servidor (lectores, bots de Telegram, creadores):
+    precio MXN + fecha de verificación en cada ítem y enlace a la
+    ficha, nunca al afiliado directo. El precio puede cambiar: la
+    ficha es la fuente vigente y el ítem lo dice.
+    """
+    from datetime import datetime, timedelta, timezone
+    from email.utils import format_datetime
+    cst = timezone(timedelta(hours=-6))
+    verified = [p for p in publishable
+                if p["price"]["status"] == "verified"
+                and p["price"].get("amount") is not None
+                and p["price"].get("currency") == "MXN"
+                and is_valid_date(p["price"].get("source_date"))]
+    verified.sort(key=lambda p: (p["price"]["source_date"], p["name"]),
+                  reverse=True)
+    items = []
+    for prod in verified[:30]:
+        price = prod["price"]
+        fecha = price["source_date"]
+        dt = datetime.strptime(fecha, "%Y-%m-%d").replace(hour=12, tzinfo=cst)
+        url = f"https://{site['domain']}/producto/{prod['id']}/"
+        desc = (f"MX${price['amount']:,.2f} verificado el {fecha}. "
+                "El precio puede cambiar: confirma el vigente en la ficha "
+                "antes de comprar. Enlaces de afiliado en la ficha, sin "
+                "costo extra para ti.")
+        items.append(
+            "<item>"
+            f"<title>{html.escape(prod['name'])} — MX${price['amount']:,.2f}</title>"
+            f"<link>{url}?utm_source=rss&amp;utm_medium=verificadas</link>"
+            f'<guid isPermaLink="false">{url}#verificado-{fecha}</guid>'
+            f"<pubDate>{format_datetime(dt)}</pubDate>"
+            f"<description><![CDATA[{desc}]]></description>"
+            "</item>"
+        )
+    last = verified[0]["price"]["source_date"] if verified else hoy_mexico()
+    last_dt = datetime.strptime(last, "%Y-%m-%d").replace(hour=12, tzinfo=cst)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n<channel>\n'
+        f"<title>{html.escape(site['site_name'])} — Gangas verificadas</title>\n"
+        f"<link>https://{site['domain']}/hoy/</link>\n"
+        "<description>Las gangas verificadas más recientes: precio en "
+        "MXN y fecha de verificación en cada ítem. Confirma el precio "
+        "vigente en la ficha.</description>\n"
+        "<language>es-MX</language>\n"
+        f"<lastBuildDate>{format_datetime(last_dt)}</lastBuildDate>\n"
+        + ("\n".join(items) + "\n" if items else "")
+        + "</channel>\n</rss>\n"
+    )
+
+
 def blog_index_html(posts: list) -> str:
     """Lista de posts publicados en /blog/, o un estado honesto si aún no
     hay ninguno publicado (los borradores no se listan).
@@ -4146,7 +4200,7 @@ def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
         if target in pages or target in ("/main.css", "/main.js",
                                          "/favicon.svg", "/sitemap.xml",
                                          "/robots.txt", "/feed.xml",
-                                         "/noticias/feed.xml",
+                                         "/noticias/feed.xml", "/verificadas.xml",
                                          "/datos/precios.json",
                                          "/datos/precios.csv",
                                              "/manifest.webmanifest",
@@ -6784,6 +6838,8 @@ def build_site(out_dir: Path) -> dict:
         )
         (tmp / "feed.xml").write_text(
             rss_feed_xml(posts, site), encoding="utf-8")
+        (tmp / "verificadas.xml").write_text(
+            verificadas_feed_xml(publishable, site), encoding="utf-8")
         (tmp / "llms.txt").write_text(
             render_llms_txt(site, publishable, today), encoding="utf-8")
         (tmp / "manifest.webmanifest").write_text(
