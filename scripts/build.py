@@ -5180,9 +5180,47 @@ def build_site(out_dir: Path) -> dict:
     featured = verified_sorted[0] if verified_sorted else None
     default_og = (None if OG_IMAGE_FILE.exists()
                   else first_product_og_image(verified_sorted, site))
-    verified_cards = "".join(
-        product_card(p, rates, history, stores_by_id) for p in verified_sorted
-    )
+    # Sorpresas intercaladas en el feed (loop 19 dic 22:57): cada 8
+    # tarjetas una tarjeta de descubrimiento honesta (colección, hoy,
+    # alerta, cupones) para alargar el scroll sin descuentos falsos.
+    # No son .product-card: el JS las reubica tras ordenar/paginar y
+    # las oculta cuando hay filtros activos.
+    _surprises = [
+        ("Sigue deslizando", "Gangas de hoy",
+         "5 verificadas de hoy, una por categoría, sin urgencia falsa.",
+         "/hoy/?utm_source=home&utm_medium=feed-sorpresa", "Ver las de hoy"),
+        ("Caprichos", "Caprichos por menos de MX$300",
+         "Precios verificados en MXN con fecha y mínimo observado.",
+         "/colecciones/caprichos-menos-de-300/?utm_source=home&utm_medium=feed-sorpresa",
+         "Ver caprichos"),
+        ("Tu presupuesto", "¿Qué comprar con MX$500?",
+         "Solo productos verificados que caben en tu presupuesto.",
+         "/colecciones/que-comprar-con-500/?utm_source=home&utm_medium=feed-sorpresa",
+         "Ver con MX$500"),
+        ("No te lo pierdas", "Alerta por palabra clave",
+         "Escribe qué buscas y revisa coincidencias con precio verificado.",
+         "/seguimientos/?utm_source=home&utm_medium=feed-sorpresa",
+         "Crear mi alerta"),
+        ("Antes de pagar", "Cupones del día",
+         "Promos con vigencia visible; si no está reverificado, lo dice.",
+         "/cupones/?utm_source=home&utm_medium=feed-sorpresa",
+         "Ver cupones"),
+    ]
+    _cards = [product_card(p, rates, history, stores_by_id)
+              for p in verified_sorted]
+    _feed = []
+    for _i, _card in enumerate(_cards):
+        _feed.append(_card)
+        if (_i + 1) % 8 == 0:
+            _s = _surprises[((_i + 1) // 8 - 1) % len(_surprises)]
+            _feed.append(
+                '<article class="feed-surprise">'
+                f'<p class="eyebrow">{html.escape(_s[0])}</p>'
+                f'<h3>{html.escape(_s[1])}</h3>'
+                f'<p>{html.escape(_s[2])}</p>'
+                f'<a class="feed-surprise-cta" href="{html.escape(_s[3], quote=True)}">'
+                f'{html.escape(_s[4])} →</a></article>')
+    verified_cards = "".join(_feed)
     if not verified_cards:
         verified_cards = (
             '<div class="empty-state"><p><strong>Aún no hay ofertas publicadas.</strong> '

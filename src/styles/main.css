@@ -3585,3 +3585,13 @@ h3 {
   .card-share-wa { transition: none; }
   .card-share-wa:hover { transform: none; }
 }
+
+/* Sorpresas del feed (loop 19 dic): descubrimiento honesto entre tarjetas. */
+.feed-surprise { display:flex; flex-direction:column; gap:var(--sp-2); justify-content:center;
+  background:var(--superficie-2); border:1px dashed var(--linea-fuerte);
+  border-radius:var(--radius-md); padding:var(--sp-4); }
+.feed-surprise[hidden] { display:none; }
+.feed-surprise h3 { margin:0; font-size:1.15rem; }
+.feed-surprise p { margin:0; color:var(--tinta-2); }
+.feed-surprise-cta { margin-top:auto; font-weight:700; color:var(--acento-texto); }
+@media (prefers-reduced-motion: reduce) { .feed-surprise { animation:none; } }

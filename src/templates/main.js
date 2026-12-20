@@ -539,6 +539,15 @@
       const start = (page - 1) * PAGE_SIZE;
       const visible = new Set(list.slice(start, start + PAGE_SIZE));
       cards.forEach(card => { card.hidden = !visible.has(card); });
+      // Sorpresas del feed: solo en descubrimiento sin filtros, tras
+      // cada 8 tarjetas visibles de la página actual.
+      const surprises = Array.from(grid.querySelectorAll(".feed-surprise"));
+      const showSurprises = countActiveFilters() === 0 && list.length > 8;
+      surprises.forEach((s, i) => {
+        const anchor = list[start + (i + 1) * 8];
+        s.hidden = !(showSurprises && anchor);
+        if (!s.hidden && anchor) grid.insertBefore(s, anchor);
+      });
       if (countEl) {
         // "Mostrando 1–24 de 38 · Página 1 de 2": rango de la página
         // actual + total filtrado (no "38 de 38 visibles", que no dice
