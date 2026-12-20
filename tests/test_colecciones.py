@@ -72,3 +72,29 @@ def test_kit_whatsapp_no_va_en_intro_escapada():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert "Compartir por WhatsApp" in build
     assert 'compartir: "' not in build  # la intro se escapa: HTML literal
+
+
+def test_sin_sorpresas_vitrina_vs_checkout(tmp_path):
+    """Loop 20 dic 2026: /sin-sorpresas/ solo checkout real verificado
+    MXN <=14 días, diferencias en ambos sentidos, sin garantía."""
+    import build as B
+    B.build_site(tmp_path)
+    page = tmp_path / "sin-sorpresas" / "index.html"
+    assert page.is_file()
+    html_out = page.read_text(encoding="utf-8")
+    assert "Vitrina vs. checkout real" in html_out
+    assert "no un precio garantizado" in html_out
+    assert "código postal" in html_out
+    assert "Vitrina MX$" in html_out
+    assert "Checkout MX$" in html_out or "Checkout " in html_out
+    assert "Revisado el 2026-12-" in html_out
+    # Diferencias en ambos sentidos o igualdad declarada, nunca solo caídas.
+    assert ("arriba de vitrina" in html_out
+            or "igual a vitrina" in html_out
+            or "bajo vitrina" in html_out)
+    assert "Precio garantizado" not in html_out.replace(
+        "no un precio garantizado", "").replace("Sin precios garantizados", "")
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert "https://gangaka.com/sin-sorpresas/" in sitemap
+    colecciones = (tmp_path / "colecciones" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/sin-sorpresas/"' in colecciones

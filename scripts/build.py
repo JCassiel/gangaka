@@ -6500,6 +6500,7 @@ def build_site(out_dir: Path) -> dict:
             cur_attr = ' aria-current="page"' if slug == current else ""
             links.append(f'<a href="/colecciones/{slug}/"{cur_attr}>{html.escape(title)} ({len(items)})</a>')
         links.append('<a href="/kits/">Kits por presupuesto</a>')
+        links.append('<a href="/sin-sorpresas/">Vitrina vs. checkout</a>')
         return "".join(links)
 
     def _col_card(c: dict) -> str:
@@ -6552,6 +6553,87 @@ def build_site(out_dir: Path) -> dict:
             f"/colecciones/{slug}/", "colecciones",
             og_image=default_og,
         )
+    # Vitrina vs. checkout real (/sin-sorpresas/, loop 20 dic 2026,
+    # Gemini Helio Alto + Astra 6.3 Light): solo productos verificados
+    # MXN con rango de checkout real observado y verificación de <=14
+    # días respecto a la más reciente del catálogo. Se muestran
+    # diferencias positivas Y negativas (nunca solo caídas), sin
+    # prometer el total exacto: varía por CP, cuenta, cupón y envío.
+    _ss_ref = max((c["verified"] for c in col_items if c["verified"]), default="")
+    def _ss_fresh(fecha):
+        try:
+            return (date.fromisoformat(_ss_ref) - date.fromisoformat(fecha)).days <= 14
+        except ValueError:
+            return False
+    ss_items = []
+    for prod in publishable:
+        price = prod["price"]
+        rng = checkout_range(prod)
+        offer = next((u for u in (prod.get("links") or {}).values() if u), None)
+        if (rng is None or price["status"] != "verified"
+                or price.get("currency") != "MXN" or price.get("amount") is None
+                or not prod.get("image") or not offer
+                or not _ss_fresh(price.get("source_date") or "")):
+            continue
+        ss_items.append({
+            "id": prod["id"], "name": prod["name"],
+            "categoryLabel": CATEGORY_LABELS[prod["category"]],
+            "image": product_image_url(prod["image"]),
+            "vitrina": price["amount"], "checkout_min": rng[0],
+            "checkout_max": rng[1],
+            "diff": round(rng[1] - price["amount"], 2),
+            "verified": price.get("source_date") or "",
+            "offerUrl": offer, "detailUrl": f"/producto/{prod['id']}/",
+        })
+    ss_items.sort(key=lambda c: (c["verified"], abs(c["diff"])), reverse=True)
+    ss_items = ss_items[:48]
+    def _ss_card(c):
+        if c["diff"] > 0.01:
+            diff_chip = f'<span>Checkout hasta MX${c["diff"]:,.2f} arriba de vitrina</span>'
+        elif c["diff"] < -0.01:
+            diff_chip = f'<span class="min">Checkout MX${abs(c["diff"]):,.2f} bajo vitrina</span>'
+        else:
+            diff_chip = '<span class="min">Checkout igual a vitrina</span>'
+        checkout_label = format_range(c["checkout_min"], c["checkout_max"], "MXN")
+        return (
+            '<article class="col-card">'
+            f'<img src="{html.escape(c["image"], quote=True)}" alt="{html.escape(c["name"], quote=True)}" loading="lazy">'
+            '<div class="col-body">'
+            f'<div class="col-cat">{html.escape(c["categoryLabel"])}</div>'
+            f'<h2><a href="{html.escape(c["detailUrl"], quote=True)}">{html.escape(c["name"])}</a></h2>'
+            f'<div class="col-price">{html.escape(checkout_label)}</div>'
+            '<div class="col-chips">'
+            f'<span>Vitrina MX${c["vitrina"]:,.2f}</span>'
+            f'<span>Checkout {html.escape(checkout_label)}</span>'
+            f"{diff_chip}"
+            f'<span>Revisado el {html.escape(c["verified"])}</span>'
+            "</div>"
+            f'<a class="col-offer" href="{html.escape(c["offerUrl"], quote=True)}" rel="sponsored noopener">Ver en tienda ↗</a>'
+            "</div></article>"
+        )
+    if ss_items:
+        pages["/sin-sorpresas/"] = render_page(
+            site, rates, render_template(colecciones_tpl, {
+                "title": "Vitrina vs. checkout real",
+                "intro": (
+                    f"{len(ss_items)} productos donde comparamos el precio de vitrina "
+                    "con el total que vimos en checkout, en MXN y con fecha. "
+                    "Tu total puede variar según tu código postal, cuenta, "
+                    "cupones y envío: esto es lo que observamos, no un precio garantizado."
+                ),
+                "nav_html": _col_nav("sin-sorpresas"),
+                "cards_html": "".join(_ss_card(c) for c in ss_items),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Colecciones", "/colecciones/"),
+                 ("Vitrina vs. checkout", "/sin-sorpresas/")], site["domain"],
+            ),
+            f"Vitrina vs. checkout real — {site['site_name']}",
+            "Precio de vitrina contra total observado en checkout en MXN, "
+            "con fecha de revisión y diferencia real. Sin precios garantizados.",
+            "/sin-sorpresas/", "colecciones",
+            og_image=default_og,
+        )
+
     # Kits por presupuesto (/kits/...): paquete autoarmado en build con
     # 3-4 verificados cuyo TOTAL real cabe en el presupuesto (no una lista
     # de productos sueltos). Solo col_items (verified MXN + foto + afiliado)
