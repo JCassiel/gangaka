@@ -2972,6 +2972,64 @@ def alive_check_html(product: dict, site: dict) -> str:
     )
 
 
+def access_change_html(product: dict, history: list,
+                       stores_by_id: dict) -> str:
+    """Renglón «condición de acceso y cambio» en ficha (loop 20 dic 2026,
+    Gemini Helio Alto + Astra 6.3 Light + AntiGravity 390px: bajo el
+    precio, una línea discreta). Tienda con link efectivo, envío solo
+    si la nota verificada lo dice (con su fecha; si no consta, «envío
+    no confirmado», nunca se interpreta la ausencia) y diferencia
+    contra la observación previa de otro día, misma moneda, serie
+    listing y misma tienda. Sin observación previa comparable:
+    «primera revisión registrada», sin resta inventada."""
+    price = product.get("price") or {}
+    if price.get("status") != "verified" or price.get("amount") is None:
+        return ""
+    store_id = first_linked_store(product)
+    if not store_id:
+        return ""
+    store_name = stores_by_id.get(store_id, {}).get("name", store_id)
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago",
+             "sep", "oct", "nov", "dic"]
+
+    def fecha(iso: str) -> str:
+        d = date.fromisoformat(iso)
+        return f"{d.day} {meses[d.month - 1]} {d.year}"
+
+    note = (price.get("note") or "").lower()
+    source_date = price.get("source_date")
+    if "envío gratis" in note and source_date:
+        envio = f"envío gratis en la nota del {fecha(source_date)}"
+    elif "envío" in note and source_date:
+        envio = f"envío según la nota del {fecha(source_date)} (revísalo en checkout)"
+    else:
+        envio = "envío no confirmado"
+    cur = price["currency"]
+    obs = sorted(
+        (o for o in history
+         if o["product_id"] == product["id"] and o["currency"] == cur
+         and o.get("series", "listing") == "listing"),
+        key=lambda o: o["date"])
+    cambio = "primera revisión registrada (sin comparación previa)"
+    if obs and source_date and obs[-1]["date"] == source_date \
+            and abs(float(obs[-1]["amount"]) - float(price["amount"])) <= 0.01:
+        prev = next((o for o in reversed(obs[:-1])
+                     if o["date"] < source_date
+                     and (not o.get("store") or o["store"] == store_id)), None)
+        if prev is not None:
+            diff = float(price["amount"]) - float(prev["amount"])
+            if abs(diff) < 0.01:
+                cambio = f"sin cambio frente al {fecha(prev['date'])}"
+            else:
+                verbo = "bajó" if diff < 0 else "subió"
+                cambio = (f"{verbo} {format_money(abs(diff), cur)} "
+                          f"frente al {fecha(prev['date'])}")
+    return (
+        '<p class="product-history access-change">'
+        f"{html.escape(store_name)} · {envio} · {cambio}</p>"
+    )
+
+
 def report_form_html(product: dict, site: dict) -> str:
     """Reporte estructurado de problemas (G-REPORT, 3 dic 2026).
 
@@ -6419,6 +6477,7 @@ def build_site(out_dir: Path) -> dict:
                 card_html=share_card_html(p, stores_by_id)),
             "vote_html": vote_html(p),
             "alive_html": alive_check_html(p, site),
+            "access_html": access_change_html(p, history, stores_by_id),
             "report_form_html": report_form_html(p, site),
             "report_href": (
                 "mailto:" + site["contact_email"] + "?subject="
