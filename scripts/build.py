@@ -4483,6 +4483,32 @@ def card_image_html(product: dict) -> str:
     )
 
 
+def card_share_html(product: dict, today: str | None = None) -> str:
+    """WhatsApp desde la tarjeta del feed (loop 19 dic): solo precio
+    verificado y vigente (≤2 días, revisión Astra 6.3), enlace a la ficha de Gangaka con
+    UTM (nunca afiliado directo), utm_content=<slug>_<tienda>."""
+    price = product["price"]
+    amount = current_amount(product)
+    sd = price.get("source_date")
+    if price["status"] != "verified" or amount is None or not is_valid_date(sd):
+        return ""
+    age = (date.fromisoformat(today or hoy_mexico())
+           - date.fromisoformat(sd)).days
+    if age < 0 or age > 2:
+        return ""
+    store = first_linked_store(product) or "gangaka"
+    target = (f"https://gangaka.com/producto/{product['id']}/"
+              "?utm_source=whatsapp&utm_medium=share&utm_campaign=tarjeta"
+              f"&utm_content={product['id']}_{store}")
+    text = (f"{product['name']} — {format_money(amount, price['currency'])} "
+            f"en Gangaka (verificado el {sd}) {target}")
+    wa = "https://wa.me/?text=" + urllib.parse.quote(text, safe="")
+    return (f'<a class="card-share-wa" href="{html.escape(wa, quote=True)}" '
+            'target="_blank" rel="noopener" '
+            f'aria-label="Compartir {html.escape(product["name"], quote=True)} por WhatsApp">'
+            "WhatsApp</a>")
+
+
 def product_card(product: dict, rates: dict, history: list,
                  stores_by_id: dict | None = None) -> str:
     tpl = (PARTIALS_DIR / "product_card.html").read_text(encoding="utf-8")
@@ -4541,6 +4567,7 @@ def product_card(product: dict, rates: dict, history: list,
         ),
         "card_price": card_price_html(product),
         "card_minimum": card_minimum_html(product, history),
+        "card_share": card_share_html(product),
     }
     return render_template(tpl, ctx)
 

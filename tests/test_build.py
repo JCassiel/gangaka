@@ -4173,3 +4173,21 @@ def test_hub_cupones_por_tienda(tmp_path):
     assert 'href="/cupones/mercadolibre/"' in cupones
     assert "https://gangaka.com/cupones/mercadolibre/" in (
         out / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_card_share_whatsapp_solo_verificado_vigente_con_utm():
+    base = {
+        "id": "prueba-x", "name": "Producto Prueba",
+        "price": {"status": "verified", "amount": 499, "currency": "MXN",
+                  "source_date": "2026-12-19"},
+        "stores": ["mercado-libre"], "links": {"mercado-libre": "https://meli.la/x"},
+    }
+    out = B.card_share_html(base, today="2026-12-19")
+    assert "wa.me/?text=" in out
+    assert "utm_campaign%3Dtarjeta" in out
+    assert "utm_content%3Dprueba-x_mercado-libre" in out
+    assert "meli.la" not in out  # nunca afiliado directo
+    # Vencido (>2 días) o sin verificar: sin botón.
+    assert B.card_share_html(base, today="2026-12-22") == ""
+    pending = {**base, "price": {**base["price"], "status": "pending"}}
+    assert B.card_share_html(pending, today="2026-12-19") == ""
