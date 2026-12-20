@@ -6117,6 +6117,8 @@ def build_site(out_dir: Path) -> dict:
             "atMin": bool(enough and stats["min"] and cur <= stats["min"]),
             "savingVsMax": round(max(obs) - cur, 2) if (stats["count"] >= 5 and stats["days"] >= 7 and obs and max(obs) > cur) else 0,
             "offerUrl": offer, "detailUrl": f"/producto/{prod['id']}/",
+            "store": (stores_by_id.get((prod.get("stores") or [""])[0], {})
+                      .get("name") or ""),
         })
     swipe_cards.sort(key=lambda c: (c["atMin"], c["verified"]), reverse=True)
     swipe_cards = swipe_cards[:60]
@@ -6326,14 +6328,18 @@ def build_site(out_dir: Path) -> dict:
         )
         for slug, title, desc, kit_budget, kit_picks, kit_total in kits_def:
             wa = ("https://wa.me/?text=" + urllib.parse.quote(
-                f"{title}: kit_total MX${kit_total:,.2f} con precios verificados "
+                f"{title}: total MX${kit_total:,.2f} con precios verificados "
                 f"https://gangaka.com/kits/{slug}/?utm_source=whatsapp&utm_medium=share&utm_campaign=kit"))
             pages[f"/kits/{slug}/"] = render_page(
                 site, rates, render_template(colecciones_tpl, {
                     "title": title,
                     "intro": (f"{desc} Total real hoy: MX${kit_total:,.2f} de un presupuesto de "
-                              f"MX${kit_budget:,} ({len(kit_picks)} productos, cada uno con su fecha de "
-                              f"verificación). Compra solo lo que necesites; compartir: "
+                              f"MX${kit_budget:,} — te sobran MX${kit_budget - kit_total:,.2f} "
+                              f"({len(kit_picks)} productos en "
+                              f"{len({c['store'] for c in kit_picks if c.get('store')}) or 1} tienda(s), "
+                              f"verificación más antigua: {min(c['verified'] for c in kit_picks)}; "
+                              f"el envío no está incluido y varía por tienda). "
+                              f"Compra solo lo que necesites; compartir: "
                               f'<a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>.'),
                     "nav_html": _kit_nav(slug),
                     "cards_html": "".join(_col_card(c) for c in kit_picks),
@@ -6342,7 +6348,7 @@ def build_site(out_dir: Path) -> dict:
                     site["domain"],
                 ),
                 f"{title} — {site['site_name']}",
-                f"{title}: {len(kit_picks)} productos verificados, kit_total real MX${kit_total:,.2f} bajo MX${kit_budget:,}.",
+                f"{title}: {len(kit_picks)} productos verificados, total real MX${kit_total:,.2f} bajo MX${kit_budget:,}.",
                 f"/kits/{slug}/", "colecciones",
                 og_image=default_og,
             )

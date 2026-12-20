@@ -58,3 +58,11 @@ def test_kits_presupuesto_total_real():
     assert "len(kit_picks) >= 3 and kit_total <= kit_budget" in build
     assert "<= 30" in build
     assert 'href="/kits/"' in build  # enlazado desde colecciones
+
+
+def test_kits_sobrante_vigencia_y_sin_kit_total_literal():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert "te sobran MX$" in build
+    assert "verificación más antigua" in build
+    assert "el envío no está incluido" in build
+    assert "kit_total MX$" not in build  # no filtrar nombre de variable
