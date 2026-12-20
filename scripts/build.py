@@ -1030,11 +1030,7 @@ def history_html(product: dict, history: list) -> str:
     cur = product["price"]["currency"]
     n = stats["count"]
     if n <= 1:
-        out = (
-            f'<p class="product-history">En monitoreo desde {stats["first_date"]} · '
-            f'1ª verificación: <span class="badge-min">'
-            f'{format_money(stats["min"], cur)}</span></p>'
-        )
+        out = ""
     else:
         label, _ = history_label(stats)
         out = (
@@ -2095,7 +2091,8 @@ def featured_verdict(product: dict, history: list) -> tuple[str, str]:
                 return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "min"
             return f"Hoy está {diff} bajo su mínimo de {days} {_dia_word(days)}", "good"
         if stats["count"] <= 1:
-            return "Nuevo en el Radar: primera verificación", "good"
+            score = value_score(product, history)["total"]
+            return f"Calidad-precio Gangaka: {score}/100", "good"
         if stats["days"] >= 7:
             return f"Está en su mínimo de {days} {_dia_word(days)}", "min"
         n = stats["count"]
