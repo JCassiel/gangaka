@@ -4191,3 +4191,12 @@ def test_card_share_whatsapp_solo_verificado_vigente_con_utm():
     assert B.card_share_html(base, today="2026-12-22") == ""
     pending = {**base, "price": {**base["price"], "status": "pending"}}
     assert B.card_share_html(pending, today="2026-12-19") == ""
+
+
+def test_avisos_minimos_movil():
+    # Cassiel 19 dic 23:10: avisos discretos 1-2 líneas, sin caja grande.
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    assert 'class="trust-banner" role="note">Precios verificados' in home
+    assert "MONETIZACIÓN" not in home
+    css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".trust-banner {\n  margin: 0;" in css
