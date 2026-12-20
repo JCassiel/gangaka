@@ -4953,6 +4953,53 @@ def cheaper_alternatives_html(product: dict, publishable: list,
     )
 
 
+def step_up_html(product: dict, publishable: list,
+                 stores_by_id: dict | None = None) -> str:
+    """«Un escalón arriba» (loop 20 dic 2026, Gemini Helio Alto):
+    la opción verificada MXN más cercana por encima en la misma
+    categoría, hasta +60% del precio de esta ficha, con diferencia
+    real en pesos, tienda y fecha. No implica specs equivalentes;
+    se oculta sin candidata. Complementa «Opciones por menos»."""
+    cur = current_amount(product)
+    if cur is None or (product.get("price") or {}).get("currency") != "MXN":
+        return ""
+    cands = []
+    for p in publishable:
+        if p["id"] == product["id"] or p["category"] != product["category"]:
+            continue
+        amt = current_amount(p)
+        if amt is None or amt <= cur or amt > cur * 1.6:
+            continue
+        if (p.get("price") or {}).get("currency") != "MXN":
+            continue
+        cands.append((amt, p))
+    if not cands:
+        return ""
+    amt, p = min(cands, key=lambda x: x[0])
+    store_id = first_linked_store(p)
+    store_name = ""
+    if store_id and stores_by_id:
+        store_name = stores_by_id.get(store_id, {}).get("name", "")
+    meta = " · ".join(x for x in [
+        store_name,
+        f"verificado el {p['price'].get('source_date')}"
+        if p["price"].get("source_date") else "",
+    ] if x)
+    return (
+        '<section class="cta-more" aria-labelledby="titulo-escalon">'
+        '<h2 id="titulo-escalon">Un escalón arriba</h2>'
+        '<ul class="cta-more-list"><li><a class="cta-more-row" '
+        f'href="/producto/{html.escape(p["id"], quote=True)}/?utm_source=ficha&utm_medium=escalon-arriba">'
+        f'<span class="cta-more-main"><strong>{html.escape(p["name"])}</strong>'
+        f'<span>{html.escape(meta)}</span></span>'
+        f'<span class="cta-more-pay">{html.escape(format_money(amt, "MXN"))}'
+        f'<span class="cta-more-save">{html.escape(format_money(amt - cur, "MXN"))} más</span></span>'
+        '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li></ul>'
+        '<p class="cta-more-note">Misma categoría y precio verificado; '
+        'no implica especificaciones equivalentes.</p></section>'
+    )
+
+
 def related_products_html(product: dict, publishable: list, rates: dict,
                           history: list, limit: int = 4,
                           stores_by_id: dict | None = None) -> str:
@@ -6126,6 +6173,7 @@ def build_site(out_dir: Path) -> dict:
             "price_source_date": source_date,
             "product_image_html": product_image_html(p),
             "cheaper_html": cheaper_alternatives_html(
+                p, publishable, stores_by_id) + step_up_html(
                 p, publishable, stores_by_id),
             "related_html": related_products_html(
                 p, publishable, rates, history, stores_by_id=stores_by_id),

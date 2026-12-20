@@ -36,3 +36,15 @@ def test_sin_candidatas_o_sin_precio_se_oculta():
 def test_bloque_bajo_comprar_en_plantilla():
     s = (ROOT / "src/templates/product.html").read_text(encoding="utf-8")
     assert s.index("{{{ cheaper_html }}}") > s.index("Dónde comprar")
+
+def test_escalon_arriba_mas_cercano_hasta_60():
+    base = prod("base", "audio", 1000)
+    pool = [base, prod("cerca", "audio", 1200), prod("lejos", "audio", 1500),
+            prod("fuera", "audio", 2000), prod("otra", "hogar", 1100),
+            prod("usd", "audio", 1100, "USD"),
+            prod("sinver", "audio", 1100, status="pending")]
+    html = B.step_up_html(base, pool, {"ml": {"name": "Mercado Libre"}})
+    assert "Un escalón arriba" in html and "Prod cerca" in html
+    assert "lejos" not in html and "fuera" not in html and "otra" not in html
+    assert "$200 MXN más" in html and "no implica especificaciones equivalentes" in html
+    assert B.step_up_html(base, [base, prod("x", "audio", 2000)], {}) == ""
