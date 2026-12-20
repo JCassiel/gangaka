@@ -1698,18 +1698,91 @@
     const listEl = document.querySelector("[data-followed-list]");
     if (!listEl) return;
     const followed = loadFollowed();
-    if (!followed.length) return;
+    // Lista compartible sin cuenta (loop 20 dic 2026): el enlace lleva
+    // solo slugs en #lista= (sin precios ni afiliado directo; UTM antes
+    // del #). Al abrir se muestran precios verificados actuales con su
+    // fecha, en vista previa que NO toca los seguimientos del receptor
+    // hasta que pulsa agregar (une, nunca sobrescribe).
+    const sharedIds = (() => {
+      const m = (window.location.hash || "").match(/#lista=([a-z0-9,-]+)/i);
+      if (!m) return [];
+      const seen = new Set();
+      return m[1].toLowerCase().split(",")
+        .filter(id => /^[a-z0-9-]+$/.test(id) && !seen.has(id) && seen.add(id))
+        .slice(0, 20);
+    })();
+    if (!followed.length && !sharedIds.length) return;
     fetch("/buscar.json").then(response => {
       if (!response.ok) throw new Error("buscar.json " + response.status);
       return response.json();
     }).then(catalog => {
       const byId = {};
       catalog.forEach(item => { byId[item.id] = item; });
+      const priceOf = item => item.price && item.price.amount != null
+        ? item.price.amount : item.min;
+      // Vista previa de lista compartida.
+      const sharedEl = document.querySelector("[data-lista-compartida]");
+      if (sharedIds.length && sharedEl) {
+        const found = sharedIds.map(id => byId[id]).filter(Boolean);
+        const missing = sharedIds.length - found.length;
+        sharedEl.hidden = false;
+        sharedEl.innerHTML = "<h2>Lista compartida (" + found.length + ")</h2>"
+          + "<p>Precios verificados actuales; pueden cambiar. Sin cuenta ni sincronización: confirma el total final en tienda.</p>"
+          + (missing ? "<p>" + missing + " de " + sharedIds.length + " productos ya no están activos hoy.</p>" : "")
+          + (found.length ? found.map(item =>
+              "<article class=\"followed-card\"><h2><a href=\"" + esc(item.url) + "\">"
+              + esc(item.name) + "</a></h2><p><strong>"
+              + formatMoney(priceOf(item), (item.price && item.price.currency) || "MXN")
+              + "</strong> (verificado " + esc(item.source_date || "—") + ")</p></article>"
+            ).join("")
+            + "<p><button type=\"button\" data-lista-agregar>Agregar a mis seguimientos</button> "
+            + "<button type=\"button\" data-lista-cerrar>Cerrar vista</button></p>"
+            : "<p>No encontramos productos en este enlace.</p>");
+        const addBtn = sharedEl.querySelector("[data-lista-agregar]");
+        if (addBtn) addBtn.addEventListener("click", () => {
+          const mine = loadFollowed();
+          const have = new Set(mine.map(i => i.id));
+          found.forEach(item => {
+            if (!have.has(item.id) && priceOf(item) != null) {
+              mine.push({ id: item.id, price: priceOf(item), target: null,
+                          date: new Date().toISOString().slice(0, 10) });
+            }
+          });
+          saveFollowed(mine);
+          addBtn.textContent = "Agregados a tus seguimientos";
+          addBtn.disabled = true;
+        });
+        const closeBtn = sharedEl.querySelector("[data-lista-cerrar]");
+        if (closeBtn) closeBtn.addEventListener("click", () => {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          sharedEl.hidden = true;
+        });
+      }
+      // Compartir mi lista (solo slugs; enlace sin precios fijos).
+      const shareEl = document.querySelector("[data-lista-compartir]");
+      if (followed.length && shareEl) {
+        shareEl.hidden = false;
+        shareEl.querySelector("[data-lista-txt]").textContent =
+          followed.length + (followed.length === 1 ? " producto · enlace sin precios fijos" : " productos · enlace sin precios fijos");
+        const btn = shareEl.querySelector("[data-lista-btn]");
+        btn.addEventListener("click", () => {
+          const ids = loadFollowed().map(i => i.id)
+            .filter(id => /^[a-z0-9-]+$/.test(id)).slice(0, 20);
+          if (!ids.length) return;
+          const url = "https://gangaka.com/seguimientos/?utm_source=share&utm_medium=referral&utm_campaign=lista#lista=" + ids.join(",");
+          const done = () => { btn.textContent = "Enlace copiado · sin precios fijos"; };
+          if (navigator.share) {
+            navigator.share({ title: "Mi lista en Gangaka", url }).then(done).catch(() => {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(done).catch(() => {});
+          }
+        });
+      }
+      if (!followed.length) return;
       const rows = followed.map(item => {
         const current = byId[item.id];
         if (!current) return null;
-        const now = current.price && current.price.amount != null
-          ? current.price.amount : current.min;
+        const now = priceOf(current);
         if (now == null) return null;
         const diff = Math.round((now - item.price) / item.price * 100);
         const verdict = diff < 0
@@ -1748,7 +1821,6 @@
         + "los precios. Inténtalo de nuevo más tarde.</p>";
     });
   }
-
 
   // Alertas por palabra clave (19 dic, estilo Slickdeals adaptado):
   // local-first, sin cuenta. Se guardan en este navegador y al abrir
