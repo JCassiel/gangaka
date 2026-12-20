@@ -560,6 +560,33 @@ def card_price_html(product: dict) -> str:
     return f'<p class="card-price">{main}</p>'
 
 
+def card_provenance_html(product: dict, today: str | None = None) -> str:
+    """Procedencia honesta en tarjeta (Gemini+Astra 20 dic, patrón
+    Dealabs/Slickdeals sin inventar comunidad): quién revisó el precio
+    y cuándo, con la fecha real de verificación. Sello vigente solo
+    <=14 días; más viejo se declara última revisión y se pide confirmar.
+    Sin precio verificado o fecha válida: vacío (la tarjeta ya dice
+    «Precio por verificar»)."""
+    price = product["price"]
+    source_date = price.get("source_date") or ""
+    if price["status"] != "verified" or not source_date:
+        return ""
+    try:
+        verified = date.fromisoformat(source_date)
+        ref = date.fromisoformat(today or hoy_mexico())
+    except ValueError:
+        return ""
+    fecha = format_date_es(source_date)
+    if (ref - verified).days <= 14:
+        text = f"Monitor Gangaka · precio verificado el {fecha}"
+    else:
+        # Sin alarma (regla Cassiel 19 dic: el aviso de vejez en rojo
+        # solo crea desconfianza): fecha real, tono neutro.
+        text = f"Monitor Gangaka · última revisión el {fecha}"
+    return (f'<p class="card-provenance">'
+            f'<time datetime="{source_date}">{text}</time></p>')
+
+
 def _to_grams(value: str, unit: str) -> float | None:
     amount = float(value.replace(",", "."))
     unit = unit.lower()
@@ -4732,6 +4759,7 @@ def product_card(product: dict, rates: dict, history: list,
             if product.get("stores") else ""
         ),
         "card_price": card_price_html(product),
+        "card_provenance": card_provenance_html(product),
         "card_minimum": card_minimum_html(product, history),
         "card_share": card_share_html(product),
     }
