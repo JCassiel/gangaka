@@ -145,7 +145,7 @@ def test_door_cost_filas_ordenadas():
 
 def test_pagina_simulador_en_sitemap_y_menu(site):
     out, summary = site
-    assert summary["pages"] == 476
+    assert summary["pages"] == 477
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
     assert "188 productos con costo en puerta verificado" in page
@@ -164,11 +164,9 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     # Metodología visible en la página.
     assert "Qué significa cada línea" in page
     assert "ya incluye IVA" in page
-    # Menú activo y sitemap.
-    assert ('class="nav-active" aria-current="page" '
-            'href="/simulador-costo-en-puerta/"' in page)
+    # Menú simplificado 19 dic: el simulador ya no va en el menú; sigue en sitemap.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 476
+    assert sitemap.count("<url>") == 477
     assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
     home = read(out, "index.html")
     assert 'href="/simulador-costo-en-puerta/"' in home

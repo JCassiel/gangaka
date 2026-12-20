@@ -5861,6 +5861,52 @@ def build_site(out_dir: Path) -> dict:
         "/recomendador/", "recomendador",
         og_image=default_og,
     )
+    # Descubre (/descubre/): mazo swipe insignia con precios verificados
+    # (fecha visible), foto grande, mínimo observado honesto y afiliado.
+    descubre_tpl = (TEMPLATES_DIR / "descubre.html").read_text(encoding="utf-8")
+    swipe_cards = []
+    for prod in publishable:
+        price = prod["price"]
+        offer = next((u for u in (prod.get("links") or {}).values() if u), None)
+        cur = current_amount(prod)
+        if price["status"] != "verified" or not prod.get("image") or not offer or cur is None:
+            continue
+        stats = price_history_stats(prod["id"], history, price["currency"])
+        obs = [o["amount"] for o in history
+               if o["product_id"] == prod["id"] and o["currency"] == price["currency"]
+               and o.get("series", "listing") == "listing"]
+        enough = stats["count"] >= REAL_DISCOUNT_MIN_OBS and stats["days"] >= REAL_DISCOUNT_MIN_DAYS
+        swipe_cards.append({
+            "id": prod["id"], "name": prod["name"],
+            "category": prod["category"],
+            "categoryLabel": CATEGORY_LABELS[prod["category"]],
+            "image": product_image_url(prod["image"]),
+            "price": cur, "verified": price.get("source_date") or "",
+            "storeLabel": price.get("source") or "",
+            "minObserved": stats["min"] if enough else None,
+            "atMin": bool(enough and stats["min"] and cur <= stats["min"]),
+            "savingVsMax": round(max(obs) - cur, 2) if (stats["count"] >= 5 and stats["days"] >= 7 and obs and max(obs) > cur) else 0,
+            "offerUrl": offer, "detailUrl": f"/producto/{prod['id']}/",
+        })
+    swipe_cards.sort(key=lambda c: (c["atMin"], c["verified"]), reverse=True)
+    swipe_cards = swipe_cards[:60]
+    pages["/descubre/"] = render_page(
+        site, rates, render_template(descubre_tpl, {
+            "cards_json": json.dumps(swipe_cards, ensure_ascii=False).replace("<", r"\u003c"),
+            "noscript_html": "".join(
+                f'<li><a href="{html.escape(c["detailUrl"])}">{html.escape(c["name"])}</a>'
+                f' — MX${c["price"]:,.2f} (verificado {html.escape(c["verified"])})</li>'
+                for c in swipe_cards[:20]
+            ),
+        }) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Descubre", "/descubre/")], site["domain"],
+        ),
+        f"Descubre gangas deslizando — {site['site_name']}",
+        "Desliza ofertas con precio verificado, fecha y mínimo observado. "
+        "Guarda tus favoritas y compra solo si el precio real te conviene.",
+        "/descubre/", "descubre",
+        og_image=default_og,
+    )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = f"BLOG · {post['date']}"

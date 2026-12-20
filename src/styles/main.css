@@ -744,6 +744,14 @@ h3 {
   gap: var(--sp-2);
   margin-top: var(--sp-4);
 }
+.hero-swipe{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:var(--sp-4)}
+.hero-swipe-btn{display:inline-flex;align-items:center;gap:10px;background:var(--acento);color:var(--acento-tinta);font-weight:800;font-size:19px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .15s ease}
+.hero-swipe-btn:hover{transform:translateY(-2px) scale(1.02);text-decoration:none}
+.mini-card{width:132px;background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:miniswipe 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.mini-card b{display:block;font-size:12px;line-height:1.25}.mini-card span{color:var(--acento-texto);font-weight:800;font-size:15px}
+.mini-card i{display:block;font-style:normal;color:var(--acento-texto);font-weight:900;font-size:11px;letter-spacing:.06em;margin-bottom:4px}
+@keyframes miniswipe{0%,100%{transform:rotate(-4deg) translateX(-6px)}50%{transform:rotate(5deg) translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.mini-card{animation:none}.hero-swipe-btn{transition:none}}
 
 .button {
   display: inline-flex;

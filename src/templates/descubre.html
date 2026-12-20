@@ -1,0 +1,155 @@
+<!-- src/templates/descubre.html — Descubre gangas deslizando: mazo swipe -->
+<style>
+.swipe-wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.swipe-head{text-align:center;margin-bottom:14px}
+.swipe-head h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:6px 0}
+.swipe-head p{color:var(--tinta-2);margin:0}
+.swipe-progress{height:6px;background:var(--superficie-2);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.swipe-progress i{display:block;height:100%;width:0;background:var(--acento);border-radius:99px;transition:width .35s ease}
+.swipe-count{text-align:center;color:var(--tinta-2);font-size:13px;margin-bottom:12px}
+.deck{position:relative;height:min(600px,76vh);min-height:480px}
+.swipe-card{position:absolute;inset:0;background:var(--superficie);border:1px solid var(--linea);border-radius:24px;box-shadow:0 22px 52px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.swipe-card.behind{transform:scale(.96) translateY(14px);opacity:.75;pointer-events:none}
+.swipe-card img{width:100%;height:46%;object-fit:cover;background:var(--superficie-2)}
+.swipe-body{padding:20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.swipe-card .cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento-texto);font-weight:700}
+.swipe-card h2{font-size:clamp(22px,5.5vw,30px);line-height:1.15;margin:0}
+.swipe-card .price{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1;color:var(--acento-texto)}
+.swipe-card .price small{display:block;font-size:14px;font-weight:600;color:var(--tinta-2);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{border:1px solid var(--linea);background:var(--superficie-2);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.chips .min{color:var(--estado-ok-texto);border-color:var(--estado-ok-borde)}
+.stamp{position:absolute;top:24px;z-index:2;padding:8px 16px;border:4px solid;border-radius:12px;font-weight:900;letter-spacing:.08em;font-size:22px;opacity:0;pointer-events:none;background:var(--superficie)}
+.stamp.like{left:20px;color:var(--acento-texto);border-color:var(--acento);transform:rotate(-10deg)}
+.stamp.pass{right:20px;color:var(--alerta-texto);border-color:var(--alerta);transform:rotate(10deg)}
+.swipe-actions{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
+.swipe-btn{width:68px;height:68px;border-radius:50%;border:2px solid var(--linea);background:var(--superficie);font-size:28px;cursor:pointer;transition:transform .15s ease;color:var(--tinta)}
+.swipe-btn:hover{transform:scale(1.07)} .swipe-btn:active{transform:scale(.95)}
+.swipe-btn.like{border-color:var(--acento);color:var(--acento-texto)}
+.swipe-btn.pass{border-color:var(--alerta);color:var(--alerta-texto)}
+.swipe-btn.undo{width:48px;height:48px;font-size:20px;color:var(--tinta-2)}
+.offer-btn{display:block;text-align:center;background:var(--acento);color:var(--acento-tinta);font-weight:800;font-size:18px;padding:16px;border-radius:16px;text-decoration:none}
+.offer-btn:hover{text-decoration:none;filter:brightness(1.06)}
+.swipe-summary{background:var(--superficie);border:1px solid var(--linea);border-radius:24px;padding:28px}
+.swipe-summary li{margin:12px 0;line-height:1.45}
+.swipe-note{text-align:center;color:var(--tinta-2);font-size:13px;margin-top:16px;line-height:1.5}
+.swipe-anim{animation:swipepop .45s ease}
+@keyframes swipepop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.swipe-card,.swipe-btn,.swipe-progress i{transition:none!important}.swipe-anim{animation:none}}
+</style>
+<section class="swipe-wrap" aria-labelledby="swipe-title">
+  <div class="swipe-head">
+    <p class="eyebrow">DESCUBRE · PRECIOS VERIFICADOS CON FECHA</p>
+    <h1 id="swipe-title">Descubre gangas deslizando</h1>
+    <p>Derecha si te gusta (queda en tus favoritas a rastrear), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
+  </div>
+  <div class="swipe-progress" aria-hidden="true"><i id="swipe-bar"></i></div>
+  <p class="swipe-count" id="swipe-count" aria-live="polite"></p>
+  <div class="deck" id="deck"></div>
+  <div class="swipe-actions">
+    <button type="button" class="swipe-btn pass" id="btn-pass" aria-label="Paso, siguiente ganga">✕</button>
+    <button type="button" class="swipe-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento">↩</button>
+    <button type="button" class="swipe-btn like" id="btn-like" aria-label="Me gusta, guardar en favoritas">♥</button>
+  </div>
+  <div id="swipe-end"></div>
+  <p class="swipe-note">Cada precio lleva su fecha de verificación y su mínimo observado cuando hay historial suficiente. Sin descuentos inventados: si no lo observamos, no lo afirmamos. Enlaces de afiliado sin costo extra para ti.</p>
+  <noscript><p>Activa JavaScript para deslizar, o explora las ofertas:</p><ul>{{{ noscript_html }}}</ul></noscript>
+</section>
+<script>
+(function(){
+"use strict";
+var CARDS={{{ cards_json }}};
+var deck=document.getElementById('deck'),endBox=document.getElementById('swipe-end');
+var bar=document.getElementById('swipe-bar'),count=document.getElementById('swipe-count');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var favs=[];try{favs=JSON.parse(localStorage.getItem('gangaka:favoritas')||'[]')}catch(e){}
+var queue=CARDS.slice(),history=[],liked=[],seen=0,total=CARDS.length;
+var taste={category:{},maxPrice:0};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return 'MX$'+Number(n).toLocaleString('es-MX',{maximumFractionDigits:2})}
+function score(c){var s=0;if(taste.category[c.category])s+=taste.category[c.category]*2;if(taste.maxPrice&&c.price<=taste.maxPrice*1.5)s+=1;if(c.atMin)s+=1;return s}
+function reorder(){queue.sort(function(a,b){return score(b)-score(a)||String(b.verified).localeCompare(String(a.verified))})}
+function cardHTML(c,behind){
+  var chips='<span>Verificado '+esc(c.verified)+'</span>';
+  if(c.atMin)chips+='<span class="min">En su mínimo observado</span>';
+  else if(c.minObserved)chips+='<span>Mínimo observado '+money(c.minObserved)+'</span>';
+  if(c.surprise)chips+='<span>✦ Sorpresa de otra categoría</span>';
+  return '<article class="swipe-card'+(behind?' behind':'')+'" '+(behind?'aria-hidden="true"':'')+'>'
+    +'<span class="stamp like">ME GUSTA</span><span class="stamp pass">PASO</span>'
+    +'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy">'
+    +'<div class="swipe-body"><div class="cat">'+esc(c.categoryLabel)+'</div><h2>'+esc(c.name)+'</h2>'
+    +'<div class="price">'+money(c.price)+'<small>'+esc(c.storeLabel)+'</small></div>'
+    +'<div class="chips">'+chips+'</div>'
+    +(behind?'':'<a class="offer-btn" href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a>'
+    +'<a href="'+esc(c.detailUrl)+'" style="text-align:center">Ver ficha e historial</a>')
+    +'</div></article>';
+}
+function render(){
+  bar.style.width=(total?Math.round(seen/total*100):100)+'%';
+  count.textContent=queue.length?('Quedan '+queue.length+' de '+total+' · '+liked.length+' favoritas'):'';
+  if(!queue.length){deck.innerHTML='';showEnd();return}
+  deck.innerHTML=(queue[1]?cardHTML(queue[1],true):'')+cardHTML(queue[0],false);
+  attach(deck.querySelector('.swipe-card:not(.behind)'));
+}
+function showEnd(){
+  document.querySelector('.swipe-actions').style.display='none';
+  var totalPrice=liked.reduce(function(s,c){return s+c.price},0);
+  var saving=liked.reduce(function(s,c){return s+(c.savingVsMax||0)},0);
+  var items=liked.map(function(c){
+    return '<li><strong>'+esc(c.name)+'</strong> — '+money(c.price)+' (verificado '+esc(c.verified)+')'
+      +' <a href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a></li>'}).join('');
+  endBox.innerHTML='<div class="swipe-summary swipe-anim"><h2>'+(liked.length?'Tus favoritas ('+liked.length+')':'Sin favoritas esta vez')+'</h2>'
+    +(liked.length?'<ol>'+items+'</ol><p>Total: <strong>'+money(totalPrice)+'</strong>'
+      +(saving>0?' · Ahorro potencial real contra el precio más alto que observamos: <strong>'+money(saving)+'</strong>':'')
+      +'</p><p>Quedan guardadas en este navegador para rastrear bajadas.</p>'
+      :'<p>Pasaste todo el mazo. Vuelve mañana: verificamos precios a diario.</p>')
+    +'<p><a href="/descuentos-reales/">Descuentos reales</a> · <a href="/errores-de-precio/">Errores de precio</a> · <a href="/">Seguir descubriendo</a></p>'
+    +'<button type="button" class="button" id="btn-share">Compartir Descubre</button></div>';
+  var b=document.getElementById('btn-share');
+  if(b)b.addEventListener('click',function(){
+    var data={title:'Descubre gangas deslizando — Gangaka',text:'Precios verificados con fecha y mínimo observado, sin descuentos inventados.',url:'https://gangaka.com/descubre/?utm_source=share&utm_medium=swipe'};
+    if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='Enlace copiado ✓'}
+  });
+}
+function saveFavs(){try{localStorage.setItem('gangaka:favoritas',JSON.stringify(favs))}catch(e){}}
+function decide(like){
+  if(!queue.length)return;
+  var c=queue.shift();history.push({card:c,like:like});seen++;
+  if(like){
+    liked.push(c);taste.category[c.category]=(taste.category[c.category]||0)+1;
+    taste.maxPrice=Math.max(taste.maxPrice,c.price);
+    if(favs.indexOf(c.id)<0){favs.push(c.id);saveFavs()}
+  }
+  if(seen>0&&seen%6===0&&queue.length>3){var i=queue.findIndex(function(x){return !taste.category[x.category]});if(i>0){var s=queue.splice(i,1)[0];s.surprise=true;queue.unshift(s)}}
+  else reorder();
+  render();
+  if(like&&!reduced){deck.classList.add('swipe-anim');setTimeout(function(){deck.classList.remove('swipe-anim')},480)}
+}
+function attach(el){
+  if(!el)return;var x0=null,dx=0;
+  el.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;x0=e.clientX;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',function(e){
+    if(x0===null)return;dx=e.clientX-x0;
+    el.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';
+    el.querySelector('.stamp.like').style.opacity=Math.max(0,Math.min(1,dx/90));
+    el.querySelector('.stamp.pass').style.opacity=Math.max(0,Math.min(1,-dx/90));
+  });
+  function up(){
+    if(x0===null)return;
+    if(Math.abs(dx)>90){var like=dx>0;el.style.transition=reduced?'none':'transform .25s ease';el.style.transform='translateX('+(like?520:-520)+'px) rotate('+(like?18:-18)+'deg)';setTimeout(function(){decide(like)},reduced?0:220)}
+    else{el.style.transition=reduced?'none':'transform .25s ease';el.style.transform='';el.querySelectorAll('.stamp').forEach(function(s){s.style.opacity=0})}
+    x0=null;dx=0;
+  }
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+document.getElementById('btn-like').addEventListener('click',function(){decide(true)});
+document.getElementById('btn-pass').addEventListener('click',function(){decide(false)});
+document.getElementById('btn-undo').addEventListener('click',function(){
+  var h=history.pop();if(!h)return;seen--;
+  if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});favs=favs.filter(function(id){return id!==h.card.id});saveFavs()}
+  queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.swipe-actions').style.display='';render();
+});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
+render();
+})();
+</script>
