@@ -2775,6 +2775,38 @@ h3 {
   align-items: start;
 }
 
+/* Hero de ficha móvil (loop 20 dic 2026, AntiGravity 390px: la foto
+ * caía en y=5,751px tras toda la decisión). En móvil la foto sube
+ * compacta (180px) antes del precio; las notas verificadas quedan
+ * tras la decisión. Escritorio sin cambio. */
+@media (max-width: 899px) {
+  .product-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-sidebar {
+    display: contents;
+  }
+
+  .product-media,
+  .product-media-slot {
+    order: -1;
+    width: 100%;
+  }
+
+  .product-image {
+    height: 180px;
+    aspect-ratio: auto;
+  }
+
+  .product-notes {
+    order: 1;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
 .product-decision,
 .product-sidebar {
   display: flex;
