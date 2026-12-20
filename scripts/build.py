@@ -2180,6 +2180,31 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
     return '<ul class="buy-list">' + "".join(buttons) + "</ul>"
 
 
+
+def sticky_buy_html(product: dict, stores_by_id: dict) -> str:
+    """Barra fija móvil de compra (loop 19 dic 2026, conversión): precio
+    verificado + botón a la primera tienda, al alcance del pulgar mientras
+    se lee la ficha. Mismo enlace de afiliado y mismos data-click-* que
+    buy_html (beacon de clics), sin tocar atribución. Sin precio verificado
+    o sin enlace devuelve "" (no se promete un precio que no hay)."""
+    price = product.get("price") or {}
+    if price.get("status") != "verified" or price.get("amount") is None:
+        return ""
+    for store_id in product.get("stores") or []:
+        url = (product.get("links") or {}).get(store_id)
+        if url:
+            store = stores_by_id.get(store_id, {})
+            return (
+                '<div class="sticky-buy" role="region" aria-label="Comprar este producto">'
+                f'<span class="sticky-buy-price">{html.escape(format_money(price["amount"], price.get("currency", "MXN")))}</span>'
+                f'<a class="sticky-buy-btn" href="{html.escape(url, quote=True)}" '
+                'rel="sponsored nofollow noopener noreferrer" target="_blank"'
+                f' data-click-product="{html.escape(product["id"], quote=True)}"'
+                f' data-click-store="{html.escape(store_id, quote=True)}">'
+                f'Comprar en {html.escape(store.get("name", store_id))}</a></div>'
+            )
+    return ""
+
 VERIFIED_IN_LABELS = {
     "checkout": "Verificado en checkout",
     "listing": "Visto en la ficha",
@@ -5628,6 +5653,7 @@ def build_site(out_dir: Path) -> dict:
             "product_sparkline": history_sparkline_html(
                 p, history, 360, 110, "detail"),
             "buy_html": buy_html(p, stores_by_id),
+            "sticky_buy_html": sticky_buy_html(p, stores_by_id),
             "coupon_seal_html": product_coupon_seal_html(p, coupons),
             "comparator_html": comparator_html(p, stores_by_id),
             "follow_html": follow_html(p),

@@ -3513,3 +3513,28 @@ h3 {
     min-width: 36px;
   }
 }
+
+/* Barra fija móvil de compra en ficha (loop 19 dic 2026, conversión):
+   precio verificado + botón de tienda al alcance del pulgar; mismo
+   enlace de afiliado que la sección COMPRA. Solo móvil. */
+.sticky-buy { display: none; }
+@media (max-width: 767px) {
+  .sticky-buy {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sp-3); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--fondo, #fff); border-top: 1px solid var(--linea);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .sticky-buy-price {
+    font-family: var(--font-mono); font-weight: 700; font-size: 1rem;
+    color: var(--tinta); min-width: 0;
+  }
+  .sticky-buy-btn {
+    flex: 0 0 auto; min-height: 44px; display: inline-flex; align-items: center;
+    padding: 0 18px; border-radius: var(--radius-sm);
+    background: var(--acento); color: var(--acento-tinta);
+    font-weight: 700; text-decoration: none;
+  }
+  body:has(.sticky-buy) { padding-bottom: 76px; }
+}
