@@ -3700,3 +3700,7 @@ h3 {
   html { scroll-padding-bottom: 92px; }
   .site-nav a { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* Calculadora costo por uso colapsada (loop 20 dic, AntiGravity
+   390px): gancho visible, detalle al tocar, resumen >=44px. */
+.cpu-box summary { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; min-height:44px; cursor:pointer; }

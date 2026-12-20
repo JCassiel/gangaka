@@ -93,3 +93,14 @@ def test_precio_para_que_convenga_brecha_y_meta():
     assert "Ya cumple tu objetivo por uso." in barato
     exacto = B.cost_per_use_html(_alt("este", 1560.0))
     assert "Está justo en tu límite." in exacto
+
+
+def test_calculadora_colapsada_con_gancho_visible():
+    # Compresión 390px (AntiGravity 20 dic): details cerrado con la
+    # cifra en el resumen; controles dentro, nada borrado.
+    html = B.cost_per_use_html(_product())
+    assert '<details class="cpu-box"><summary>' in html
+    resumen = html.split("</summary>")[0]
+    assert "COSTO POR USO" in resumen and "$10 MXN" in resumen
+    assert "data-cpu-slider" in html and "Tu límite" in html
+    assert "precio objetivo en «Define tu precio ideal»" in html

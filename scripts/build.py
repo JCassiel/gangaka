@@ -769,11 +769,17 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
             "Compara precios, no calidad ni duración."
         )
     return (
+        # Compresión 390px (AntiGravity 20 dic): bloque de ~522px
+        # colapsado; el gancho con la cifra queda visible en el
+        # resumen y el detalle se abre al tocar. Sin JS el details
+        # sigue abriéndose y las cifras por defecto ya vienen.
         '<div class="cost-per-use" data-amount="%s" data-currency="%s">'
-        '<p class="eyebrow">COSTO POR USO</p>'
-        "<p>Si lo usas <b data-cpu-uses>3</b> veces por semana durante "
-        "un año, cada uso te cuesta "
-        "<strong data-cpu-result>%s</strong>.</p>"
+        '<details class="cpu-box"><summary>'
+        '<span class="eyebrow">COSTO POR USO</span> '
+        "<span>Si lo usas <b data-cpu-uses>3</b> veces por semana "
+        "durante un año, cada uso te cuesta "
+        "<strong data-cpu-result>%s</strong> · Ajustar</span>"
+        "</summary>"
         '<label>Usos por semana '
         '<input type="range" min="1" max="14" value="3" data-cpu-slider '
         'aria-label="Usos por semana"></label>'
@@ -792,11 +798,13 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         '<span data-cpu-verdict>%s</span>%s</p>'
         '<p data-cpu-gap>%s</p>'
         '<p class="cpu-limit-note">Cálculo local, sin cuenta; no se '
-        "guarda en ningún servidor.</p></details>"
+        "guarda en ningún servidor. Ese precio máximo puede ser tu "
+        "precio objetivo en «Define tu precio ideal», abajo.</p>"
+        "</details>"
         '<p class="cost-per-use-note">Estimación con el precio '
         "verificado de esta ficha; no incluye envío ni consumibles.%s"
         "%s</p>"
-        "</div>"
+        "</details></div>"
         "<script>(function(){var b=document.currentScript.previousElementSibling;"
         "if(!b||!b.dataset.amount)return;"
         "var s=b.querySelector('[data-cpu-slider]'),"
@@ -3347,8 +3355,8 @@ def follow_html(product: dict) -> str:
     return (
         '<div class="follow-box" data-follow-box>'
         '<p class="eyebrow">DEFINE TU PRECIO IDEAL</p>'
-        "<p>¿Esperas a que baje? Guarda tu precio objetivo en este "
-        "navegador y en "
+        "<p>¿Esperas a que baje? Guarda tu límite de compra —tu "
+        "precio objetivo— en este navegador y en "
         '<a href="/seguimientos/">Mis seguimientos</a> ves si ya bajó '
         "a tu meta o cuánto falta.</p>"
         '<div class="calculator-field follow-target">'
