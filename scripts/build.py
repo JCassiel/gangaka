@@ -4699,6 +4699,60 @@ def brand_label(key: str) -> str:
     return BRAND_LABELS.get(key or "", "")
 
 
+
+def cheaper_alternatives_html(product: dict, publishable: list,
+                              stores_by_id: dict | None = None) -> str:
+    """Bloque de conversión bajo «Dónde comprar» (loop 20 dic 2026,
+    Astra 6.3 + Gemini Helio Alto): hasta 3 alternativas vigentes de
+    la misma categoría con precio verificado en MXN menor que el de
+    esta ficha, la más cercana en precio primero (evita accesorios
+    baratos irrelevantes). Filas compactas a la ficha, diferencia real
+    en pesos y fecha de verificación; se oculta sin precio verificado
+    propio o sin candidatas. Nunca % de descuento ni urgencia."""
+    cur = current_amount(product)
+    if cur is None or (product.get("price") or {}).get("currency") != "MXN":
+        return ""
+    cands = []
+    for p in publishable:
+        if p["id"] == product["id"] or p["category"] != product["category"]:
+            continue
+        amt = current_amount(p)
+        if amt is None or amt >= cur:
+            continue
+        if (p.get("price") or {}).get("currency") != "MXN":
+            continue
+        cands.append((amt, p))
+    cands.sort(key=lambda x: x[0], reverse=True)
+    cands = cands[:3]
+    if not cands:
+        return ""
+    rows = ""
+    for amt, p in cands:
+        store_id = first_linked_store(p)
+        store_name = ""
+        if store_id and stores_by_id:
+            store_name = stores_by_id.get(store_id, {}).get("name", "")
+        meta = " · ".join(x for x in [
+            store_name,
+            f"verificado el {p['price'].get('source_date')}"
+            if p["price"].get("source_date") else "",
+        ] if x)
+        rows += (
+            '<li><a class="cta-more-row" '
+            f'href="/producto/{html.escape(p["id"], quote=True)}/?utm_source=ficha&utm_medium=opciones-por-menos">'
+            f'<span class="cta-more-main"><strong>{html.escape(p["name"])}</strong>'
+            f'<span>{html.escape(meta)}</span></span>'
+            f'<span class="cta-more-pay">{html.escape(format_money(amt, "MXN"))}'
+            f'<span class="cta-more-save">{html.escape(format_money(cur - amt, "MXN"))} menos</span></span>'
+            '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        )
+    return (
+        '<section class="cta-more" aria-labelledby="titulo-por-menos">'
+        '<h2 id="titulo-por-menos">Opciones por menos</h2>'
+        f'<ul class="cta-more-list">{rows}</ul></section>'
+    )
+
+
 def related_products_html(product: dict, publishable: list, rates: dict,
                           history: list, limit: int = 4,
                           stores_by_id: dict | None = None) -> str:
@@ -5871,6 +5925,8 @@ def build_site(out_dir: Path) -> dict:
             "price_source": source,
             "price_source_date": source_date,
             "product_image_html": product_image_html(p),
+            "cheaper_html": cheaper_alternatives_html(
+                p, publishable, stores_by_id),
             "related_html": related_products_html(
                 p, publishable, rates, history, stores_by_id=stores_by_id),
         }

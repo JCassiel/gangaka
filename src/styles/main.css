@@ -3593,3 +3593,22 @@ h3 {
 .feed-surprise-cta { margin-top:auto; font-weight:700; color:var(--acento-texto); }
 .feed-joya-wa { font-size:.9rem; color:var(--tinta-2); text-decoration:underline; }
 @media (prefers-reduced-motion: reduce) { .feed-surprise { animation:none; } }
+
+/* Bloque bajo CTA «Opciones por menos» (loop 20 dic 2026): filas
+   compactas pulsables, sin caja ni sombra, claro/oscuro por vars. */
+.cta-more { margin-top: 1.5rem; text-align: left; }
+.cta-more h2 { font-size: 1.125rem; margin: 0 0 0.75rem; }
+.cta-more-list { list-style: none; margin: 0; padding: 0; }
+.cta-more-row {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 64px;
+  padding: 0.65rem 0.25rem; border-top: 1px solid var(--border);
+  color: inherit; text-decoration: none;
+}
+.cta-more-list li:last-child .cta-more-row { border-bottom: 1px solid var(--border); }
+.cta-more-main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.cta-more-main strong { font-size: 0.95rem; }
+.cta-more-main span { font-size: 0.82rem; opacity: 0.75; }
+.cta-more-pay { display: flex; flex-direction: column; align-items: flex-end;
+  font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.cta-more-save { font-weight: 600; font-size: 0.78rem; opacity: 0.8; }
+.cta-more-chevron { opacity: 0.6; font-size: 1.2rem; }

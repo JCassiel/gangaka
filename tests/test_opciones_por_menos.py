@@ -1,0 +1,38 @@
+"""Bloque bajo CTA «Opciones por menos» (loop 20 dic 2026): misma
+categoría, precio verificado MXN menor, máx. 3, diferencia real."""
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("build", ROOT / "scripts/build.py")
+B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+
+def prod(pid, cat, amount, currency="MXN", status="verified"):
+    return {"id": pid, "name": f"Prod {pid}", "category": cat,
+            "price": {"status": status, "amount": amount, "currency": currency,
+                      "source_date": "2026-12-19"},
+            "stores": ["ml"], "links": {"ml": "https://example.com/x"}}
+
+def test_solo_misma_categoria_mas_baratas_max3():
+    base = prod("base", "audio", 1000)
+    pool = [base, prod("a", "audio", 900), prod("b", "audio", 800),
+            prod("c", "audio", 700), prod("d", "audio", 100),
+            prod("cara", "audio", 1500), prod("otra", "hogar", 500),
+            prod("usd", "audio", 500, "USD"),
+            prod("sinver", "audio", 400, status="pending")]
+    html = B.cheaper_alternatives_html(base, pool, {"ml": {"name": "Mercado Libre"}})
+    assert "Opciones por menos" in html
+    assert html.count("cta-more-row") == 3
+    assert "Prod a" in html and "Prod d" not in html  # cercanas primero
+    assert "cara" not in html and "otra" not in html and "usd" not in html
+    assert "$100 MXN menos" in html and "verificado el 2026-12-19" in html
+    assert "%" not in html
+
+def test_sin_candidatas_o_sin_precio_se_oculta():
+    base = prod("base", "audio", 1000)
+    assert B.cheaper_alternatives_html(base, [base], {}) == ""
+    assert B.cheaper_alternatives_html(prod("x", "audio", None), [base], {}) == ""
+
+def test_bloque_bajo_comprar_en_plantilla():
+    s = (ROOT / "src/templates/product.html").read_text(encoding="utf-8")
+    assert s.index("{{{ cheaper_html }}}") > s.index("Dónde comprar")
