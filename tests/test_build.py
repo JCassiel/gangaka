@@ -4137,3 +4137,13 @@ def test_auditoria_semantica_a11y_y_og_fallback(tmp_path):
                 "aviso-legal/index.html"):
         html_text = (out / rel).read_text(encoding="utf-8")
         assert '"@type": "BreadcrumbList"' in html_text, rel
+
+
+def test_cupon_frescura_edad_expiracion_y_aviso():
+    base = {"source_date": "2026-12-19", "valid_until": "2026-12-20"}
+    assert "Verificado hoy" in B.coupon_freshness_html(base, "2026-12-19")
+    assert "vence mañana" in B.coupon_freshness_html(base, "2026-12-19")
+    viejo = {"source_date": "2026-12-02", "valid_until": None}
+    html_viejo = B.coupon_freshness_html(viejo, "2026-12-19")
+    assert "Verificado hace 17 días" in html_viejo
+    assert "Pendiente de volver a verificar" in html_viejo

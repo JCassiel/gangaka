@@ -2250,6 +2250,7 @@ h3 {
 }
 
 .coupon-valid,
+.coupon-fresh,
 .coupon-note,
 .coupon-source {
   font-size: 0.88rem;

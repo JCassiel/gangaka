@@ -2265,10 +2265,44 @@ def coupon_discount_text(coupon: dict) -> str:
     return "Ver ficha del producto"
 
 
+def coupon_freshness_html(coupon: dict, today: str | None = None) -> str:
+    """Frescura honesta del cupón (19 dic): edad de la verificación,
+    cuenta regresiva si hay vencimiento confirmado y aviso visible si
+    lleva >14 días sin re-verificar (el sello de confianza cae solo,
+    como PromoDescuentos; nunca urgencia inventada)."""
+    today_d = date.fromisoformat(today or hoy_mexico())
+    try:
+        age = (today_d - date.fromisoformat(coupon["source_date"])).days
+    except (KeyError, ValueError):
+        return ""
+    if age <= 0:
+        age_txt = "Verificado hoy"
+    elif age == 1:
+        age_txt = "Verificado ayer"
+    else:
+        age_txt = f"Verificado hace {age} días"
+    expiry = ""
+    if coupon.get("valid_until"):
+        left = (date.fromisoformat(coupon["valid_until"]) - today_d).days
+        if left == 0:
+            expiry = " · vence hoy"
+        elif left == 1:
+            expiry = " · vence mañana"
+        elif left > 1:
+            expiry = f" · vence en {left} días"
+    if age > 14:
+        return ('<p class="coupon-note coupon-note--warn">'
+                f"{age_txt}{expiry}. Pendiente de volver a verificar: "
+                "la tienda puede haberla cambiado; confirma en checkout "
+                "antes de pagar.</p>")
+    return f'<p class="coupon-fresh">{age_txt}{expiry}</p>'
+
+
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
-    active = active_coupons(coupons)
+    active = sorted(active_coupons(coupons),
+                    key=lambda c: c.get("source_date", ""), reverse=True)
     if not active:
         return ('<p class="empty-state"><strong>Sin cupones activos ahora mismo</strong>'
                 "No hay cupones verificados vigentes. Cuando se verifique uno "
@@ -2305,6 +2339,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f"{coupon_seal_html(c, detail=False) if c.get('verified_in') == 'checkout' else ''}"
             f'<p class="coupon-discount">{html.escape(coupon_discount_text(c))}</p>'
             f'<p class="coupon-valid">Vigencia: {html.escape(c.get("valid_note") or "sin fecha publicada")}</p>'
+            f"{coupon_freshness_html(c)}" 
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
             f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
