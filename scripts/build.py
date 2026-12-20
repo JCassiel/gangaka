@@ -6184,6 +6184,7 @@ def build_site(out_dir: Path) -> dict:
         for slug, title, _intro, items in collections_def:
             cur_attr = ' aria-current="page"' if slug == current else ""
             links.append(f'<a href="/colecciones/{slug}/"{cur_attr}>{html.escape(title)} ({len(items)})</a>')
+        links.append('<a href="/kits/">Kits por presupuesto</a>')
         return "".join(links)
 
     def _col_card(c: dict) -> str:
@@ -6236,6 +6237,106 @@ def build_site(out_dir: Path) -> dict:
             f"/colecciones/{slug}/", "colecciones",
             og_image=default_og,
         )
+    # Kits por presupuesto (/kits/...): paquete autoarmado en build con
+    # 3-4 verificados cuyo TOTAL real cabe en el presupuesto (no una lista
+    # de productos sueltos). Solo col_items (verified MXN + foto + afiliado)
+    # con verificación de <=30 días respecto a la más reciente del catálogo,
+    # categorías distintas primero; si no junta 3, el kit no se publica.
+    _kit_ref = max((c["verified"] for c in col_items if c["verified"]), default="")
+    def _kit_fresh(c):
+        try:
+            return (date.fromisoformat(_kit_ref) - date.fromisoformat(c["verified"])).days <= 30
+        except ValueError:
+            return False
+    def _build_kit(cats, kit_budget):
+        cands = _col_sort([c for c in col_items
+                           if c["category"] in cats and c["price"] <= kit_budget * 0.6
+                           and _kit_fresh(c)])
+        kit_picks, kit_total, used_cats = [], 0.0, set()
+        for c in cands:  # primera pasada: una por categoría
+            if c["category"] in used_cats or kit_total + c["price"] > kit_budget:
+                continue
+            kit_picks.append(c); kit_total += c["price"]; used_cats.add(c["category"])
+            if len(kit_picks) == 4:
+                break
+        if len(kit_picks) < 3:
+            # Respaldo: lo más barato por categoría, para que el kit
+            # siempre junte 3 si el catálogo lo permite bajo presupuesto.
+            kit_picks, kit_total, used_cats = [], 0.0, set()
+            for c in sorted(cands, key=lambda c: c["price"]):
+                if c["category"] in used_cats or kit_total + c["price"] > kit_budget:
+                    continue
+                kit_picks.append(c); kit_total += c["price"]; used_cats.add(c["category"])
+                if len(kit_picks) == 4:
+                    break
+        return kit_picks, round(kit_total, 2)
+    kits_def = []
+    for slug, title, cats, kit_budget, desc in [
+        ("home-office-menos-de-1500", "Kit home office por menos de MX$1,500",
+         ("pc-hardware", "audio", "hogar-inteligente", "conectividad"), 1500,
+         "Escritorio funcional sin gastar de más: hardware, audio y hogar inteligente con precio verificado."),
+        ("fitness-en-casa-menos-de-2000", "Kit fitness en casa por menos de MX$2,000",
+         ("equipo", "suplementos", "wearables"), 2000,
+         "Entrena en casa con equipo, suplementos y wearable con precio verificado."),
+    ]:
+        kit_picks, kit_total = _build_kit(cats, kit_budget)
+        if len(kit_picks) >= 3 and kit_total <= kit_budget:
+            kits_def.append((slug, title, desc, kit_budget, kit_picks, kit_total))
+    if kits_def:
+        def _kit_nav(current):
+            links = ['<a href="/kits/"' + (' aria-current="page"' if current == "" else "") + '>Todos los kits</a>',
+                     '<a href="/colecciones/">Colecciones</a>']
+            for slug, title, _d, _b, _p, _t in kits_def:
+                cur = ' aria-current="page"' if slug == current else ""
+                links.append(f'<a href="/kits/{slug}/"{cur}>{html.escape(title)}</a>')
+            return "".join(links)
+        kit_cards = "".join(
+            '<article class="col-card"><div class="col-body">'
+            f'<div class="col-cat">Kit · {len(kit_picks)} productos</div>'
+            f'<h2><a href="/kits/{slug}/">{html.escape(title)}</a></h2>'
+            f'<p>{html.escape(desc)}</p>'
+            f'<div class="col-price">MX${kit_total:,.2f}</div>'
+            f'<div class="col-chips"><span>Total real del kit</span><span>Presupuesto MX${kit_budget:,}</span></div>'
+            f'<a class="col-offer" href="/kits/{slug}/">Ver el kit →</a>'
+            "</div></article>"
+            for slug, title, desc, kit_budget, kit_picks, kit_total in kits_def
+        )
+        pages["/kits/"] = render_page(
+            site, rates, render_template(colecciones_tpl, {
+                "title": "Kits completos por presupuesto",
+                "intro": "Paquetes autoarmados en cada actualización: 3-4 productos con precio verificado cuyo total real cabe en el presupuesto. Cada tarjeta lleva su fecha; si un precio cambia en tienda, el total puede variar.",
+                "nav_html": _kit_nav(""),
+                "cards_html": kit_cards,
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Kits", "/kits/")], site["domain"],
+            ),
+            f"Kits por presupuesto — {site['site_name']}",
+            "Kits home office y fitness en casa con total real bajo presupuesto y precios verificados en MXN.",
+            "/kits/", "colecciones",
+            og_image=default_og,
+        )
+        for slug, title, desc, kit_budget, kit_picks, kit_total in kits_def:
+            wa = ("https://wa.me/?text=" + urllib.parse.quote(
+                f"{title}: kit_total MX${kit_total:,.2f} con precios verificados "
+                f"https://gangaka.com/kits/{slug}/?utm_source=whatsapp&utm_medium=share&utm_campaign=kit"))
+            pages[f"/kits/{slug}/"] = render_page(
+                site, rates, render_template(colecciones_tpl, {
+                    "title": title,
+                    "intro": (f"{desc} Total real hoy: MX${kit_total:,.2f} de un presupuesto de "
+                              f"MX${kit_budget:,} ({len(kit_picks)} productos, cada uno con su fecha de "
+                              f"verificación). Compra solo lo que necesites; compartir: "
+                              f'<a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>.'),
+                    "nav_html": _kit_nav(slug),
+                    "cards_html": "".join(_col_card(c) for c in kit_picks),
+                }) + build_breadcrumb_jsonld(
+                    [("Inicio", "/"), ("Kits", "/kits/"), (title, f"/kits/{slug}/")],
+                    site["domain"],
+                ),
+                f"{title} — {site['site_name']}",
+                f"{title}: {len(kit_picks)} productos verificados, kit_total real MX${kit_total:,.2f} bajo MX${kit_budget:,}.",
+                f"/kits/{slug}/", "colecciones",
+                og_image=default_og,
+            )
     # Selección del día (/hoy/): 5 gangas verificadas para compartir
     # (WhatsApp con UTM). Automática en cada build: mínimo observado y
     # ahorro real primero, una por categoría para variar; nunca precios

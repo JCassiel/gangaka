@@ -47,3 +47,14 @@ def test_joya_escondida_una_sola_verificada_vigente():
     assert "https://gangaka.com/producto/{_cand['id']}/" in build
     css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".feed-joya-wa" in css
+
+
+def test_kits_presupuesto_total_real():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert 'pages["/kits/"]' in build
+    assert "home-office-menos-de-1500" in build
+    assert "fitness-en-casa-menos-de-2000" in build
+    # Solo si junta >=3 y el total cabe; frescura <=30 días.
+    assert "len(kit_picks) >= 3 and kit_total <= kit_budget" in build
+    assert "<= 30" in build
+    assert 'href="/kits/"' in build  # enlazado desde colecciones
