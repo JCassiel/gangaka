@@ -2408,6 +2408,61 @@ def coupon_freshness_html(coupon: dict, today: str | None = None) -> str:
             f'hasta el {format_date_es(seal_until.isoformat())}</p>')
 
 
+def coupon_bought_html(products_by_id: dict, stores_by_id: dict) -> str:
+    """«¿Qué compraste?» tras votar «Sí» (loop 20 dic, Astra 6.3):
+    chips de categoría con >=3 gangas verificadas MXN de <=30 días;
+    cada chip revela 3 fichas recientes con precio y fecha. Nunca se
+    asegura que el cupón aplique a esas gangas. Oculto hasta el voto
+    «sí» (JS local); sin JS no estorba ni promete nada."""
+    try:
+        ref = date.fromisoformat(hoy_mexico())
+    except ValueError:
+        return ""
+    by_cat: dict = {}
+    for prod in products_by_id.values():
+        price = prod.get("price") or {}
+        if price.get("status") != "verified" or price.get("currency") != "MXN":
+            continue
+        amount = current_amount(prod)
+        try:
+            verified = date.fromisoformat(price.get("source_date") or "")
+        except ValueError:
+            continue
+        if amount is None or not (0 <= (ref - verified).days <= 30):
+            continue
+        by_cat.setdefault(prod["category"], []).append((verified, prod, amount))
+    cats = [(c, sorted(v, reverse=True, key=lambda x: x[0]))
+            for c, v in by_cat.items() if len(v) >= 3]
+    if not cats:
+        return ""
+    cats.sort(key=lambda kv: len(kv[1]), reverse=True)
+    chips, panels = [], []
+    for cat, items in cats[:4]:
+        label = CATEGORY_LABELS[cat]
+        chips.append(
+            f'<button type="button" class="coupon-bought-chip" '
+            f'data-bought-cat="{cat}" aria-expanded="false">'
+            f'{html.escape(label)}</button>')
+        rows = "".join(
+            f'<li><a href="/producto/{prod["id"]}/?utm_source=cupones'
+            f'&utm_medium=que-compraste">{html.escape(prod["name"])}</a> '
+            f'· MX${amount:,.2f}'.removesuffix(".00") +
+            f' · {html.escape((stores_by_id.get(first_linked_store(prod) or "") or {}).get("name", ""))}'
+            f' · verificado el {verified.day} '
+            f'{MESES_ES_CORTOS[verified.month - 1]}</li>'
+            for verified, prod, amount in items[:3])
+        panels.append(
+            f'<div class="coupon-bought-panel" data-bought-panel="{cat}" '
+            f'hidden><ul>{rows}</ul></div>')
+    return (
+        '<div class="coupon-bought" data-coupon-bought hidden>'
+        '<p>¿Qué más te interesa? Gangas verificadas de esa categoría; '
+        'el cupón podría no aplicar a estos productos, confirma en '
+        'checkout.</p>'
+        f'<p class="coupon-bought-chips">{" ".join(chips)}</p>'
+        f'{"".join(panels)}</div>')
+
+
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
@@ -2474,7 +2529,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
             f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
-            f"{fallback_html}{vote_html}"
+            f"{fallback_html}{vote_html}{coupon_bought_html(products_by_id, stores_by_id)}"
             "</article>"
         )
     return '<div class="coupon-grid">' + "".join(items) + "</div>"

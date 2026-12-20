@@ -3641,6 +3641,14 @@ h3 {
 .coupon-vote button[aria-pressed="true"] { background:var(--acento); color:var(--acento-tinta); }
 .coupon-vote-status { font-size:0.85rem; }
 .coupon-fallback { margin:var(--sp-2) 0 0; font-size:0.9rem; }
+.coupon-bought { margin:var(--sp-2) 0 0; font-size:0.9rem; color:var(--tinta-2); }
+.coupon-bought[hidden], .coupon-bought-panel[hidden] { display:none; }
+.coupon-bought p { margin:0 0 var(--sp-2); }
+.coupon-bought-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.coupon-bought-chip { min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--acento-borde); background:var(--acento-suave); color:var(--acento-texto); font-weight:600; cursor:pointer; }
+.coupon-bought-chip[aria-expanded="true"] { background:var(--acento); color:var(--acento-tinta); }
+.coupon-bought-panel ul { margin:0; padding-left:1.1rem; }
+.coupon-bought-panel li { margin:0.35rem 0; }
 
 .share-card { margin-top: var(--sp-3); display: flex; flex-wrap: wrap;
   gap: var(--sp-2); align-items: center; }

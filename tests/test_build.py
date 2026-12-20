@@ -4226,3 +4226,10 @@ def test_cupones_te_funciono_y_fallback_sello_vencido(tmp_path):
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "gangaka-coupon-votes" in js
     assert "Marcaste que no funcionó" in js
+    # Tras votar «Sí»: ¿Qué compraste? con gangas verificadas por
+    # categoría, sin asegurar que el cupón aplique; oculto sin voto.
+    assert "¿Qué más te interesa?" in page
+    assert "el cupón podría no aplicar a estos productos" in page
+    assert 'data-coupon-bought hidden' in page
+    assert "data-bought-cat=" in page and "utm_medium=que-compraste" in page
+    assert "data-coupon-bought" in js
