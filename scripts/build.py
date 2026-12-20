@@ -654,20 +654,72 @@ def price_per_unit_html(product: dict) -> str:
     )
 
 
-def cost_per_use_html(product: dict) -> str:
-    """Calculadora de costo por uso (loop 19 dic, idea Codex adaptada a
-    MXN): convierte el precio verificado en costo por uso según usos
-    por semana durante un año, para decidir con el precio en contexto
-    justo antes del bloque de compra. Solo precio verificado de monto
-    único; el enlace de afiliado no se toca (sin UTM saliente que
-    pueda invalidar el referido). Valor por defecto renderizado en
-    servidor (3 usos/semana) para que se entienda sin JS."""
+def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
+    """Calculadora de costo por uso (loop 19 dic; comparación 20 dic,
+    Astra 6.3 Light + Gemini Helio Alto + AntiGravity): precio
+    verificado en costo por uso según usos/semana durante un año.
+    La comparación va fusionada en la nota existente (crecimiento
+    neto ~0 en móvil, AntiGravity): mediana de >=2 alternativas
+    verificadas MXN de la misma categoría y precio parecido
+    (0.5x-2x, excluye accesorios), verificadas <=30 días respecto a
+    la más reciente del pool, mismo periodo/frecuencia para todos;
+    el slider actualiza la diferencia. Compara precios, no calidad
+    ni duración (durabilidad equivalente no se asume). Sin
+    comparables la línea se oculta. Enlace de afiliado intacto."""
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
     amount = float(price["amount"])
     currency = price.get("currency") or "MXN"
     default = amount / (52 * 3)
+    compare_html = ""
+    median = None
+    n_alt = 0
+    if publishable and currency == "MXN":
+        dates = [q["price"].get("source_date") for q in publishable
+                 if is_valid_date((q.get("price") or {}).get("source_date"))]
+        ref = max(dates) if dates else None
+
+        def fresh(q):
+            d = (q.get("price") or {}).get("source_date")
+            if not ref or not is_valid_date(d):
+                return False
+            return (date.fromisoformat(ref) - date.fromisoformat(d)).days <= 30
+
+        if fresh(product):
+            alts = []
+            for q in publishable:
+                if q["id"] == product["id"] or q["category"] != product["category"]:
+                    continue
+                qp = q.get("price") or {}
+                if qp.get("status") != "verified" or qp.get("currency") != "MXN":
+                    continue
+                amt = qp.get("amount")
+                if amt is None or not (amount * 0.5 <= float(amt) <= amount * 2):
+                    continue
+                if not fresh(q):
+                    continue
+                alts.append(float(amt))
+            if len(alts) >= 2:
+                median = statistics.median(alts)
+                n_alt = len(alts)
+    if median is not None:
+        diff = (amount - median) / (52 * 3)
+        if round(abs(diff), 2) == 0:
+            text = "Costo por uso similar al de las alternativas."
+        elif diff < 0:
+            text = (f"{format_money(abs(diff), currency)} menos por uso que "
+                    f"la mediana de {n_alt} alternativas verificadas de "
+                    "esta categoría y precio parecido.")
+        else:
+            text = (f"{format_money(diff, currency)} más por uso que "
+                    f"la mediana de {n_alt} alternativas verificadas de "
+                    "esta categoría y precio parecido.")
+        compare_html = (
+            f' <span data-cpu-compare data-median="{median}" '
+            f'data-n-alt="{n_alt}">{html.escape(text)}</span> '
+            "Compara precios, no calidad ni duración."
+        )
     return (
         '<div class="cost-per-use" data-amount="%s" data-currency="%s">'
         '<p class="eyebrow">COSTO POR USO</p>'
@@ -678,20 +730,28 @@ def cost_per_use_html(product: dict) -> str:
         '<input type="range" min="1" max="14" value="3" data-cpu-slider '
         'aria-label="Usos por semana"></label>'
         '<p class="cost-per-use-note">Estimación con el precio '
-        "verificado de esta ficha; no incluye envío ni consumibles.</p>"
+        "verificado de esta ficha; no incluye envío ni consumibles."
+        "%s</p>"
         "</div>"
         "<script>(function(){var b=document.currentScript.previousElementSibling;"
         "if(!b||!b.dataset.amount)return;"
         "var s=b.querySelector('[data-cpu-slider]'),"
         "u=b.querySelector('[data-cpu-uses]'),"
         "r=b.querySelector('[data-cpu-result]'),"
+        "cmp=b.querySelector('[data-cpu-compare]'),"
         "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
-        "function f(){u.textContent=s.value;"
-        "r.textContent='$'+(a/(52*s.value)).toLocaleString('es-MX',"
+        "function m(v){return '$'+v.toLocaleString('es-MX',"
         "{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}"
+        "function f(){u.textContent=s.value;"
+        "r.textContent=m(a/(52*s.value));"
+        "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
+        "var n=cmp.dataset.nAlt;"
+        "cmp.textContent=Math.round(Math.abs(d)*100)===0?"
+        "'Costo por uso similar al de las alternativas.':"
+        "m(Math.abs(d))+(d<0?' menos':' más')+' por uso que la mediana de '"
+        "+n+' alternativas verificadas de esta categoría y precio parecido.';}}"
         "s.addEventListener('input',f);f();})();</script>"
-    ) % (amount, currency, format_money(default, currency))
-
+    ) % (amount, currency, format_money(default, currency), compare_html)
 
 def warning_html(product: dict) -> str:
     """Banner ámbar junto al precio (P0-7): advertencias verificadas
@@ -6459,7 +6519,7 @@ def build_site(out_dir: Path) -> dict:
             ),
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
-            "cost_per_use_html": cost_per_use_html(p),
+            "cost_per_use_html": cost_per_use_html(p, publishable),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "real_discount_html": real_discount_html(p, history),

@@ -33,3 +33,26 @@ def test_costo_por_uso_en_ficha(tmp_path):
         if "COSTO POR USO" in f.read_text(encoding="utf-8")
     ]
     assert con_calc, "ninguna ficha muestra la calculadora"
+
+
+def _alt(pid, amount, category="audio", source_date="2026-12-19"):
+    return {"id": pid, "category": category,
+            "price": {"status": "verified", "amount": amount,
+                      "currency": "MXN", "source_date": source_date}}
+
+
+def test_costo_por_uso_frente_a_alternativas():
+    prod = _alt("este", 1560.0)
+    pool = [prod, _alt("a", 2000.0), _alt("b", 2400.0),
+            _alt("barato-accesorio", 100.0),  # fuera de banda 0.5x-2x
+            _alt("otra-cat", 2200.0, category="pc"),
+            _alt("vieja", 2200.0, source_date="2026-10-01")]  # >30 días
+    html = B.cost_per_use_html(prod, pool)
+    # Mediana de 2000/2400 = 2200; (2200-1560)/156 = 4.10 menos por uso
+    assert "menos por uso que la mediana de 2 alternativas" in html
+    assert "$4.10 MXN" in html
+    assert 'data-median="2200' in html
+    assert "Compara precios, no calidad ni duración" in html
+    # Sin >=2 comparables frescas: sin línea de comparación
+    assert "data-median" not in B.cost_per_use_html(prod, [prod, _alt("a", 2000.0)])
+    assert "data-median" not in B.cost_per_use_html(prod)
