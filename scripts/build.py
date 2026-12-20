@@ -1852,12 +1852,26 @@ def product_price_signal(product: dict, history: list) -> str:
     if cur is None or price.get("amount") is None:
         return price_badge(product, history)
     obs = price_observations(product["id"], history, price["currency"], "listing")
-    days = len({o["date"] for o in obs})
+    # «Estuvo más barato N de D días» (loop 20 dic): hecho registrado,
+    # nunca predicción ni «conviene esperar». Mínimo por día, serie
+    # listing y misma moneda; solo con >=7 días distintos (umbral
+    # histórico del sitio; Gemini/Astra 20 dic: con menos suena a
+    # monitoreo profundo). Hoy el máximo real es ~5: queda dormido.
+    by_day: dict[str, float] = {}
+    for o in obs:
+        by_day[o["date"]] = min(by_day.get(o["date"], o["amount"]), o["amount"])
+    days = len(by_day)
     if not days:
         return ""
+    cheaper = sum(1 for amount in by_day.values() if amount < cur)
+    cheaper_html = ""
+    if days >= MIN_OBSERVATIONS_HISTORICO:
+        cheaper_html = (f" · Estuvo más barato {cheaper} de {days} "
+                        f"días registrados" if cheaper else
+                        f" · No estuvo más barato en {days} días registrados")
     if days < MIN_OBSERVATIONS_HISTORICO:
         return (f'<span class="price-signal">¿Está barato? Recopilando historial '
-                f'· {days} de {MIN_OBSERVATIONS_HISTORICO} días</span>')
+                f'· {days} de {MIN_OBSERVATIONS_HISTORICO} días{cheaper_html}</span>')
 
     amounts = [o["amount"] for o in obs]
     typical = statistics.median(amounts)
@@ -1868,7 +1882,8 @@ def product_price_signal(product: dict, history: list) -> str:
     else:
         light, label = "🟡", "Normal o bajo"
     return (f'<span class="price-signal"><span aria-hidden="true">{light}</span> '
-            f'{label} · Mediana {format_money(typical, price["currency"])}</span>')
+            f'{label} · Mediana {format_money(typical, price["currency"])}'
+            f'{cheaper_html}</span>')
 
 
 def _date_num(value: str | None) -> int:

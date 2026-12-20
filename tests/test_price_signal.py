@@ -35,3 +35,14 @@ def test_signal_fallback():
     assert B.product_price_signal(p, rows) == B.price_badge(p, rows)
     p["price"].update(status="pending", amount=80)
     assert B.product_price_signal(p, rows) == ""
+
+
+def test_estuvo_mas_barato_dias_registrados():
+    rows = observations()  # 80 el día 1, 100 días 2-7
+    assert "Estuvo más barato 1 de 7 días registrados" in B.product_price_signal(product(100), rows)
+    assert "No estuvo más barato en 7 días registrados" in B.product_price_signal(product(80), rows)
+    # Con <7 días no se convierte en patrón (historial real aún corto).
+    assert "días registrados" not in B.product_price_signal(product(100), rows[:6])
+    # Serie checkout / otra moneda nunca cuentan.
+    extra = [dict(r, series="checkout", amount=1) for r in rows]
+    assert "Estuvo más barato 1 de 7 días registrados" in B.product_price_signal(product(100), rows + extra)
