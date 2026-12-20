@@ -674,6 +674,32 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
     currency = price.get("currency") or "MXN"
     default = amount / (52 * 3)
     needed_default = max(1, math.ceil(amount / 10))
+    # «Tu límite de usos» (Astra 6.3 Light 20 dic): usos previstos x
+    # objetivo por uso = precio máximo personal; veredicto contra el
+    # precio verificado de hoy, todo local. Defecto: 156 usos (3/sem
+    # un año) x objetivo 10, el mismo objetivo editable de arriba.
+    planned_default = 156
+    max_default = planned_default * 10
+    if amount == max_default:
+        verdict_default = (
+            "En tu tope exacto. Sin envío ni consumibles.")
+        cat_hidden = " hidden"
+    elif amount < max_default:
+        verdict_default = (
+            "El precio verificado de hoy queda %s por debajo de tu tope."
+            % format_money(max_default - amount, currency))
+        cat_hidden = " hidden"
+    else:
+        verdict_default = (
+            "El precio verificado de hoy queda %s por encima de tu "
+            "tope: espera una baja o mira gangas de esta categoría."
+            % format_money(amount - max_default, currency))
+        cat_hidden = ""
+    category = (product.get("category") or "").strip()
+    cat_link = (
+        f' <a data-cpu-cat href="/categoria/{html.escape(category, quote=True)}'
+        f'/?utm_source=ficha&amp;utm_medium=limite-usos"{cat_hidden}>'
+        "Ver gangas de esta categoría ›</a>" if category else "")
     # AntiGravity en vivo: con rango de checkout, la calculadora usa el
     # precio base de la ficha, no el total con impuestos/envío: decirlo.
     base_note = (" Usa el precio base de la ficha, no el total de "
@@ -741,6 +767,15 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         'aria-label="Costo objetivo por uso"> %s</label>? '
         '<b data-cpu-needed>%s veces</b> en total '
         '(<span data-cpu-weeks>≈ %s semanas</span> a tu ritmo).</p>'
+        '<details class="cpu-limit"><summary>Tu límite de usos</summary>'
+        '<p>Si piensas usarlo '
+        '<label class="cpu-target"><input type="number" min="1" step="1" '
+        'value="%s" data-cpu-planned aria-label="Usos totales previstos"> '
+        "veces</label> a ese objetivo, tu precio máximo es "
+        "<b data-cpu-max>%s</b>. "
+        '<span data-cpu-verdict>%s</span>%s</p>'
+        '<p class="cpu-limit-note">Cálculo local, sin cuenta; no se '
+        "guarda en ningún servidor.</p></details>"
         '<p class="cost-per-use-note">Estimación con el precio '
         "verificado de esta ficha; no incluye envío ni consumibles.%s"
         "%s</p>"
@@ -752,6 +787,10 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "r=b.querySelector('[data-cpu-result]'),"
         "cmp=b.querySelector('[data-cpu-compare]'),"
         "tg=b.querySelector('[data-cpu-target]'),"
+        "pl=b.querySelector('[data-cpu-planned]'),"
+        "mx=b.querySelector('[data-cpu-max]'),"
+        "vd=b.querySelector('[data-cpu-verdict]'),"
+        "ct=b.querySelector('[data-cpu-cat]'),"
         "nd=b.querySelector('[data-cpu-needed]'),"
         "wk=b.querySelector('[data-cpu-weeks]'),"
         "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
@@ -761,6 +800,12 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "if(wk&&tg){var tv=parseFloat(tg.value);"
         "wk.textContent=tv>0?'≈ '+Math.max(1,Math.ceil(Math.max(1,Math.ceil(a/tv))/s.value))+' semanas':'ingresa un monto mayor a cero';}"
         "r.textContent=m(a/(52*s.value));"
+        "if(pl&&mx&&vd){var pv=parseFloat(pl.value),tv2=tg?parseFloat(tg.value):0;"
+        "if(pv>0&&tv2>0){var cap=pv*tv2;mx.textContent=m(cap);"
+        "vd.textContent=a<=cap?'El precio verificado de hoy queda '+m(cap-a)+' por debajo de tu tope.'"
+        ":'El precio verificado de hoy queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
+        "if(ct)ct.hidden=a<=cap;}"
+        "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;}}"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
         "cmp.textContent=Math.round(Math.abs(d)*100)===0?"
@@ -768,13 +813,16 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "m(Math.abs(d))+(d<0?' menos':' más')+' por uso que la mediana de '"
         "+n+' alternativas verificadas de esta categoría y precio parecido.';}}"
         "s.addEventListener('input',f);"
+        "if(pl)pl.addEventListener('input',f);"
         "if(tg&&nd){tg.addEventListener('input',function(){"
         "var v=parseFloat(tg.value);"
         "nd.textContent=v>0?Math.max(1,Math.ceil(a/v))+' veces':'—';f();});}"
         "f();})();</script>"
     ) % (amount, currency, format_money(default, currency), currency,
          needed_default,
-         max(1, math.ceil(needed_default / 3)), base_note, compare_html)
+         max(1, math.ceil(needed_default / 3)),
+         planned_default, format_money(max_default, currency),
+         verdict_default, cat_link, base_note, compare_html)
 
 def warning_html(product: dict) -> str:
     """Banner ámbar junto al precio (P0-7): advertencias verificadas

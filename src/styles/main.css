@@ -3681,6 +3681,11 @@ h3 {
 .cost-per-use { scroll-margin-bottom: 100px; }
 .cost-per-use label { display: block; }
 .cpu-inverse { margin: 8px 0 0; }
+.cpu-limit { margin: 8px 0 0; }
+.cpu-limit summary { display:flex; align-items:center; min-height:44px; font-weight:600; cursor:pointer; }
+.cpu-limit-note { margin:4px 0 0; font-size:13px; opacity:.75; }
+.cpu-limit a[hidden] { display: none; }
+.cpu-limit a { display: inline-flex; align-items: center; min-height: 44px; }
 .cpu-target { display: inline-flex; align-items: center; gap: 2px; }
 .cpu-target input {
   width: 72px; min-height: 44px; padding: 0 8px; font: inherit;

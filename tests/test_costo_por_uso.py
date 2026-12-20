@@ -64,3 +64,19 @@ def test_calculadora_inversa_objetivo_editable():
     assert "data-cpu-target" in html and 'value="10"' in html
     assert "156 veces" in html and "52 semanas" in html
     assert "¿Cuántas veces usarlo" in html
+
+
+def test_limite_de_usos_precio_maximo_personal():
+    # Astra 6.3 Light 20 dic: 156 usos x MX$10 = tope MX$1,560 local.
+    prod = _alt("este", 2000.0)
+    html = B.cost_per_use_html(prod)
+    assert "Tu límite" in html and 'value="156" data-cpu-planned' in html
+    assert "tu precio máximo es" in html and "$1,560 MXN" in html
+    assert "$440 MXN por encima de tu tope" in html
+    assert 'href="/categoria/audio/?utm_source=ficha' in html
+    assert "hidden>Ver gangas" not in html  # encima: enlace visible
+    barato = B.cost_per_use_html(_alt("este", 1000.0))
+    assert "$560 MXN por debajo de tu tope" in barato
+    assert "hidden>Ver gangas" in barato  # debajo: sin empujar a otra ganga
+    # Inválido honesto en JS, sin prometer baja ni calidad.
+    assert "Ingresa usos y un objetivo mayor a cero" in html
