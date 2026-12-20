@@ -2618,6 +2618,11 @@ def test_seguimiento_local(tmp_path):
     page = (out / "seguimientos" / "index.html").read_text(encoding="utf-8")
     assert "Mis seguimientos" in page
     assert "data-followed-list" in page
+    # Alertas por palabra clave local-first (19 dic): sin prometer
+    # correo/push que todavía no existe.
+    assert "Alertas por palabra clave" in page
+    assert "data-keyword-alerts" in page
+    assert "todavía no enviamos avisos fuera del navegador" in page
     # Los dos enlaces van en líneas separadas (P0-17), no pegados.
     assert page.count('class="section-link"') == 2
     assert "Ver ofertas de tecnología →</a> · <a" not in page
@@ -2628,6 +2633,8 @@ def test_seguimiento_local(tmp_path):
     assert "https://gangaka.com/seguimientos/" in sitemap
     js = (out / "main.js").read_text(encoding="utf-8")
     assert "gangaka-seguimientos" in js
+    assert "gangaka-alertas-palabra" in js
+    assert "initKeywordAlerts" in js
     # Honestidad: ningún texto promete avisos por ningún canal.
     for rel in ("index.html", "seguimientos/index.html",
                 "producto/nintendo-switch-2/index.html"):

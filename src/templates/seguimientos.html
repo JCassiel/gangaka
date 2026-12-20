@@ -3,6 +3,23 @@
   <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Mis seguimientos</nav>
   <h1>Mis seguimientos</h1>
   <p class="section-intro">Los precios que guardaste en este navegador, con el precio actual verificado al lado. Sin cuenta, sin correo y sin avisos: el seguimiento vive solo en este navegador y se borra si limpias los datos del sitio.</p>
+  <section aria-labelledby="titulo-alerta-palabra">
+    <h2 id="titulo-alerta-palabra">Alertas por palabra clave</h2>
+    <p class="section-intro">Escribe qué buscas (p. ej. «Switch», «proteína», «audífonos») y, si quieres, tu precio máximo. La alerta se guarda en este navegador y cada vez que abras esta página te mostramos las gangas verificadas que coinciden hoy. Sin cuenta y sin correos: todavía no enviamos avisos fuera del navegador.</p>
+    <div class="calculator" data-keyword-alerts>
+      <div class="calculator-field">
+        <label for="alerta-palabra">Palabra clave</label>
+        <input type="search" id="alerta-palabra" data-alert-keyword placeholder="Ej. Switch" autocomplete="off">
+      </div>
+      <div class="calculator-field">
+        <label for="alerta-precio">Precio máximo MXN (opcional)</label>
+        <input type="number" id="alerta-precio" data-alert-max min="0" step="1" inputmode="numeric" placeholder="Ej. 8000">
+      </div>
+      <p><button type="button" class="button" data-alert-add>Crear alerta</button></p>
+      <div data-alert-list aria-live="polite"></div>
+    </div>
+  </section>
+  <h2>Precios que sigues</h2>
   <div id="followed-list" data-followed-list>
     <p data-followed-empty>Todavía no sigues ningún precio. Entra a una ficha y pulsa «Seguir este precio».</p>
   </div>

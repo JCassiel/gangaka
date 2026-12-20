@@ -1551,6 +1551,104 @@
     });
   }
 
+
+  // Alertas por palabra clave (19 dic, estilo Slickdeals adaptado):
+  // local-first, sin cuenta. Se guardan en este navegador y al abrir
+  // /seguimientos/ se cruzan con /buscar.json (solo precios
+  // verificados con fecha). No se promete correo/push que no existe.
+  const ALERT_KEY = "gangaka-alertas-palabra";
+
+  function loadAlerts() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(ALERT_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.filter(
+        a => a && typeof a.keyword === "string" && a.keyword.trim()) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveAlerts(list) {
+    try { window.localStorage.setItem(ALERT_KEY, JSON.stringify(list)); }
+    catch (e) { /* sin almacenamiento: la alerta no persiste */ }
+  }
+
+  function initKeywordAlerts() {
+    const box = document.querySelector("[data-keyword-alerts]");
+    if (!box) return;
+    const kwInput = box.querySelector("[data-alert-keyword]");
+    const maxInput = box.querySelector("[data-alert-max]");
+    const listEl = box.querySelector("[data-alert-list]");
+    let catalog = null;
+
+    function matches(alert) {
+      if (!catalog) return [];
+      const kw = alert.keyword.toLowerCase();
+      return catalog.filter(item => {
+        const price = item.price && item.price.amount != null
+          ? item.price.amount : item.min;
+        if (price == null) return false;
+        if (alert.max && price > alert.max) return false;
+        return (item.name + " " + (item.category_label || ""))
+          .toLowerCase().includes(kw);
+      }).sort((a, b) => (a.min || 0) - (b.min || 0)).slice(0, 5);
+    }
+
+    function render() {
+      const alerts = loadAlerts();
+      if (!alerts.length) {
+        listEl.innerHTML = "<p>Todavía no tienes alertas. Crea la primera arriba.</p>";
+        return;
+      }
+      listEl.innerHTML = alerts.map((alert, i) => {
+        const found = matches(alert);
+        const head = "<h3>«" + esc(alert.keyword) + "»"
+          + (alert.max ? " hasta " + formatMoney(alert.max, "MXN") : "")
+          + "</h3>";
+        const body = !catalog
+          ? "<p>Buscando coincidencias verificadas…</p>"
+          : found.length
+            ? "<ul>" + found.map(item => {
+                const price = item.price && item.price.amount != null
+                  ? item.price.amount : item.min;
+                return "<li><a href=\"" + esc(item.url) + "\">"
+                  + esc(item.name) + "</a> — <strong>"
+                  + formatMoney(price, (item.price && item.price.currency) || "MXN")
+                  + "</strong> (verificado " + esc(item.source_date || "—") + ")</li>";
+              }).join("") + "</ul>"
+            : "<p>Sin coincidencias verificadas hoy. Vuelve mañana: el radar se actualiza a diario.</p>";
+        return "<article class=\"followed-card\">" + head + body
+          + "<p><button type=\"button\" data-alert-del=\"" + i
+          + "\">Borrar alerta</button></p></article>";
+      }).join("");
+      listEl.querySelectorAll("[data-alert-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const list = loadAlerts();
+          list.splice(Number(btn.getAttribute("data-alert-del")), 1);
+          saveAlerts(list);
+          render();
+        });
+      });
+    }
+
+    box.querySelector("[data-alert-add]").addEventListener("click", () => {
+      const keyword = kwInput.value.trim();
+      if (!keyword) { kwInput.focus(); return; }
+      const max = parseFloat(maxInput.value);
+      const list = loadAlerts();
+      list.push({ keyword, max: isFinite(max) && max > 0 ? max : null,
+                  date: new Date().toISOString().slice(0, 10) });
+      saveAlerts(list);
+      kwInput.value = ""; maxInput.value = "";
+      render();
+    });
+
+    render();
+    fetch("/buscar.json").then(r => {
+      if (!r.ok) throw new Error("buscar.json " + r.status);
+      return r.json();
+    }).then(data => { catalog = data; render(); })
+      .catch(() => { catalog = []; render(); });
+  }
+
   // Boletín semanal (P0-10 parcial): formulario preparado, sin endpoint.
   // NEWSLETTER_ENDPOINT vacío = el formulario NO envía ni guarda nada y
   // muestra el aviso honesto. Al activar el servicio de boletín, poner
@@ -1654,6 +1752,7 @@
     initRecommender();
     initFollowButtons();
     initSeguimientos();
+    initKeywordAlerts();
     initNewsletterForm();
   }
 
