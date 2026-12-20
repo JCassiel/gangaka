@@ -26,6 +26,7 @@ import io
 import json
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 import unicodedata
@@ -1759,6 +1760,32 @@ def price_badge(product: dict, history: list) -> str:
     if cur <= lo * 1.05:
         return '<span class="radar-badge radar-badge--good">Buen precio</span>'
     return ""
+
+
+def product_price_signal(product: dict, history: list) -> str:
+    """Semáforo de ficha para precios únicos con siete días observados."""
+    price = product["price"]
+    cur = current_amount(product)
+    if cur is None or price.get("amount") is None:
+        return price_badge(product, history)
+    obs = price_observations(product["id"], history, price["currency"], "listing")
+    days = len({o["date"] for o in obs})
+    if not days:
+        return ""
+    if days < MIN_OBSERVATIONS_HISTORICO:
+        return (f'<span class="price-signal">¿Está barato? Recopilando historial '
+                f'· {days} de {MIN_OBSERVATIONS_HISTORICO} días</span>')
+
+    amounts = [o["amount"] for o in obs]
+    typical = statistics.median(amounts)
+    if cur <= min(amounts):
+        light, label = "🟢", "Mínimo observado"
+    elif cur > typical * 1.10:
+        light, label = "🔴", "Alto vs. historial"
+    else:
+        light, label = "🟡", "Normal o bajo"
+    return (f'<span class="price-signal"><span aria-hidden="true">{light}</span> '
+            f'{label} · Mediana {format_money(typical, price["currency"])}</span>')
 
 
 def _date_num(value: str | None) -> int:
@@ -5649,7 +5676,7 @@ def build_site(out_dir: Path) -> dict:
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "real_discount_html": real_discount_html(p, history),
-            "product_badge": price_badge(p, history),
+            "product_badge": product_price_signal(p, history),
             "product_sparkline": history_sparkline_html(
                 p, history, 360, 110, "detail"),
             "buy_html": buy_html(p, stores_by_id),

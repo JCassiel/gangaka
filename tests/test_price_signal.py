@@ -1,0 +1,37 @@
+import pytest
+
+import build as B
+
+
+def observations():
+    return [dict(product_id="p", currency="MXN", date=f"2026-12-{day:02}",
+                 amount=80 if day == 1 else 100) for day in range(1, 8)]
+
+
+def product(amount):
+    return dict(id="p", price=dict(status="verified", amount=amount, currency="MXN"))
+
+
+@pytest.mark.parametrize("amount,label", [
+    (79, "Mínimo observado"), (80, "Mínimo observado"),
+    (100, "Normal o bajo"), (110, "Normal o bajo"), (110.01, "Alto vs. historial"),
+])
+def test_signal(amount, label):
+    rows = observations()
+    for change in (dict(series="checkout"), dict(currency="USD"), dict(product_id="q")):
+        rows.extend(dict(row, **change, amount=1) for row in observations())
+    html = B.product_price_signal(product(amount), rows)
+    assert label in html
+    assert "Mediana $100" in html
+
+
+def test_signal_fallback():
+    rows = observations()
+    short = rows[:-1] + rows[:1]
+    p = product(80)
+    assert "Recopilando historial · 6 de 7 días" in B.product_price_signal(p, short)
+    assert B.product_price_signal(p, []) == ""
+    p["price"].update(amount=None, min=80)
+    assert B.product_price_signal(p, rows) == B.price_badge(p, rows)
+    p["price"].update(status="pending", amount=80)
+    assert B.product_price_signal(p, rows) == ""
