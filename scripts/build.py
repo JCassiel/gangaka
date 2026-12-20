@@ -6469,6 +6469,8 @@ def build_site(out_dir: Path) -> dict:
             "atMin": bool(enough and stats["min"] and cur <= stats["min"]),
             "savingVsMax": round(max(obs) - cur, 2) if (stats["count"] >= 5 and stats["days"] >= 7 and obs and max(obs) > cur) else 0,
             "offerUrl": offer, "detailUrl": f"/producto/{prod['id']}/",
+            "store": (stores_by_id.get((prod.get("stores") or [""])[0], {})
+                      .get("name") or ""),
         })
 
     def _col_sort(items):
@@ -6501,6 +6503,7 @@ def build_site(out_dir: Path) -> dict:
             links.append(f'<a href="/colecciones/{slug}/"{cur_attr}>{html.escape(title)} ({len(items)})</a>')
         links.append('<a href="/kits/">Kits por presupuesto</a>')
         links.append('<a href="/sin-sorpresas/">Vitrina vs. checkout</a>')
+        links.append('<a href="/relleno-envio/">Relleno de envío</a>')
         return "".join(links)
 
     def _col_card(c: dict) -> str:
@@ -6631,6 +6634,69 @@ def build_site(out_dir: Path) -> dict:
             "Precio de vitrina contra total observado en checkout en MXN, "
             "con fecha de revisión y diferencia real. Sin precios garantizados.",
             "/sin-sorpresas/", "colecciones",
+            og_image=default_og,
+        )
+
+
+    # Relleno de envío (/relleno-envio/, loop 20 dic 2026, Gemini Helio
+    # Alto + Astra 6.3 Light): complementos baratos verificados MXN por
+    # tramo para quien ya tiene un carrito abierto. Nunca promete envío
+    # gratis ni acumulación entre tiendas/vendedores: cada tarjeta lleva
+    # tienda y fecha; solo verificación <=30 días respecto a la más
+    # reciente del catálogo, orden por precio ascendente dentro del tramo.
+    _re_ref = max((c["verified"] for c in col_items if c["verified"]), default="")
+    def _re_fresh(c):
+        try:
+            return (date.fromisoformat(_re_ref) - date.fromisoformat(c["verified"])).days <= 30
+        except ValueError:
+            return False
+    _re_tramos = [
+        ("menos-de-100", "Menos de MX$100", 0, 100),
+        ("100-a-199", "MX$100 a 199.99", 100, 200),
+        ("200-a-299", "MX$200 a 299.99", 200, 300),
+    ]
+    _re_sections = ""
+    _re_total = 0
+    for _slug, _label, _lo, _hi in _re_tramos:
+        _items = sorted(
+            [c for c in col_items if _lo <= c["price"] < _hi and _re_fresh(c)],
+            key=lambda c: (c["price"], c["verified"]))[:24]
+        _re_total += len(_items)
+        if _items:
+            _cards = "".join(
+                _col_card(c).replace(
+                    '<div class="col-chips">',
+                    f'<div class="col-chips"><span>{html.escape(c["store"] or "Tienda en ficha")}</span>', 1)
+                for c in _items)
+        else:
+            _cards = '<p class="col-note">Sin productos verificados en este tramo hoy.</p>'
+        _re_sections += (
+            f'<h2 id="{_slug}" style="grid-column:1/-1;margin:28px 0 0">{_label} · {len(_items)} opciones</h2>'
+            f'<div class="col-grid" style="grid-column:1/-1">{_cards}</div>'
+        )
+    if _re_total:
+        pages["/relleno-envio/"] = render_page(
+            site, rates, render_template(colecciones_tpl, {
+                "title": "¿Te falta poco para completar tu pedido?",
+                "intro": (
+                    f"{_re_total} complementos con precio verificado en MXN por tramo. "
+                    "Referencia verificada: no promete envío gratis ni acumulación "
+                    "entre tiendas o vendedores. El mínimo y el total varían según "
+                    "campaña, código postal y nivel de cuenta; revisa la fecha de "
+                    "verificación en cada tarjeta y compra solo lo que necesites."
+                ),
+                "nav_html": _col_nav("relleno-envio") + "".join(
+                    f'<a href="#{_slug}">{_label}</a>' for _slug, _label, _lo, _hi in _re_tramos),
+                "cards_html": _re_sections,
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Colecciones", "/colecciones/"),
+                 ("Relleno de envío", "/relleno-envio/")], site["domain"],
+            ),
+            f"Complementos por tramo en MXN — {site['site_name']}",
+            "Productos baratos verificados en MXN por tramo (menos de 100, "
+            "100-199 y 200-299) para completar un pedido, con tienda y fecha. "
+            "Sin prometer envío gratis.",
+            "/relleno-envio/", "colecciones",
             og_image=default_og,
         )
 
