@@ -5053,6 +5053,75 @@ def step_up_html(product: dict, publishable: list,
     )
 
 
+def plus_100_html(product: dict, publishable: list,
+                  stores_by_id: dict | None = None) -> str:
+    """«Por hasta MX$100 más» (loop 20 dic 2026, Astra 6.3 Light):
+    misma categoría, verificado MXN entre +1 y +100, máx. 3 por
+    diferencia ascendente, tienda y fecha. Excluye el producto de «Un escalón arriba»
+    (antiduplicación Gemini) y se oculta sin otros candidatos.
+    Verificación <=30 días respecto a la más reciente del pool.
+    Precio mayor no prueba mayor calidad: sin «mejor» ni «vale»."""
+    cur = current_amount(product)
+    if cur is None or (product.get("price") or {}).get("currency") != "MXN":
+        return ""
+    dates = [q["price"].get("source_date") for q in publishable
+             if is_valid_date((q.get("price") or {}).get("source_date"))]
+    ref = max(dates) if dates else None
+    def fresh(q):
+        d = (q.get("price") or {}).get("source_date")
+        if not ref or not is_valid_date(d):
+            return False
+        return (date.fromisoformat(ref) - date.fromisoformat(d)).days <= 30
+    if not fresh(product):
+        return ""
+    cands = []
+    for q in publishable:
+        if q["id"] == product["id"] or q["category"] != product["category"]:
+            continue
+        amt = current_amount(q)
+        if amt is None or (q.get("price") or {}).get("currency") != "MXN":
+            continue
+        if amt > cur and not fresh(q):
+            continue
+        if amt > cur:
+            cands.append((amt, q))
+    if not cands:
+        return ""
+    # Antiduplicación (Gemini Helio Alto): el más cercano ya lo muestra
+    # «Un escalón arriba»; aquí van los DEMÁS dentro de +MX$100.
+    nearest_id = min(cands, key=lambda x: x[0])[1]["id"]
+    in_range = sorted((c for c in cands
+                       if 0 < c[0] - cur <= 100 and c[1]["id"] != nearest_id),
+                      key=lambda x: x[0])[:3]
+    if not in_range:
+        return ""
+    rows = ""
+    for amt, q in in_range:
+        store_id = first_linked_store(q)
+        store_name = ""
+        if store_id and stores_by_id:
+            store_name = stores_by_id.get(store_id, {}).get("name", "")
+        meta = " · ".join(x for x in [
+            store_name,
+            f"verificado el {q['price'].get('source_date')}",
+        ] if x)
+        rows += (
+            '<li><a class="cta-more-row" '
+            f'href="/producto/{html.escape(q["id"], quote=True)}/?utm_source=ficha&utm_medium=por-100-mas">'
+            f'<span class="cta-more-main"><strong>{html.escape(q["name"])}</strong>'
+            f'<span>{html.escape(meta)}</span></span>'
+            f'<span class="cta-more-pay">{html.escape(format_money(amt, "MXN"))}'
+            f'<span class="cta-more-save">+{html.escape(format_money(amt - cur, "MXN"))}</span></span>'
+            '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        )
+    return (
+        '<section class="cta-more" aria-labelledby="titulo-por-100">'
+        '<h2 id="titulo-por-100">Por hasta MX$100 más</h2>'
+        f'<ul class="cta-more-list">{rows}</ul>'
+        '<p class="cta-more-note">Misma categoría y precio verificado; '
+        'pagar más no implica especificaciones equivalentes.</p></section>'
+    )
+
 def related_products_html(product: dict, publishable: list, rates: dict,
                           history: list, limit: int = 4,
                           stores_by_id: dict | None = None) -> str:
@@ -6227,6 +6296,7 @@ def build_site(out_dir: Path) -> dict:
             "price_source_date": source_date,
             "product_image_html": product_image_html(p),
             "cheaper_html": cheaper_alternatives_html(
+                p, publishable, stores_by_id) + plus_100_html(
                 p, publishable, stores_by_id) + step_up_html(
                 p, publishable, stores_by_id),
             "related_html": related_products_html(

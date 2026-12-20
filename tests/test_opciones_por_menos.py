@@ -48,3 +48,16 @@ def test_escalon_arriba_mas_cercano_hasta_60():
     assert "lejos" not in html and "fuera" not in html and "otra" not in html
     assert "$200 MXN más" in html and "no implica especificaciones equivalentes" in html
     assert B.step_up_html(base, [base, prod("x", "audio", 2000)], {}) == ""
+
+def test_por_hasta_100_excluye_escalon_y_frescura():
+    base = prod("base", "audio", 1000)
+    pool = [base, prod("escalon", "audio", 1030), prod("a", "audio", 1060),
+            prod("b", "audio", 1100), prod("fuera", "audio", 1101),
+            prod("otra", "hogar", 1050), prod("usd", "audio", 1050, "USD")]
+    html = B.plus_100_html(base, pool, {"ml": {"name": "Mercado Libre"}})
+    assert "Por hasta MX$100 más" in html
+    assert "Prod a" in html and "Prod b" in html
+    assert "escalon" not in html and "fuera" not in html and "otra" not in html
+    assert "+$60 MXN" in html and "no implica especificaciones" in html
+    # Solo el escalón dentro de +100: bloque oculto, sin duplicar.
+    assert B.plus_100_html(base, [base, prod("e", "audio", 1050)], {}) == ""
