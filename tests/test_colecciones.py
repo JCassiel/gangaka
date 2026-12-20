@@ -98,3 +98,13 @@ def test_sin_sorpresas_vitrina_vs_checkout(tmp_path):
     assert "https://gangaka.com/sin-sorpresas/" in sitemap
     colecciones = (tmp_path / "colecciones" / "index.html").read_text(encoding="utf-8")
     assert 'href="/sin-sorpresas/"' in colecciones
+
+
+def test_con500_por_categoria_solo_frescas():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    bloque = build.split("por categoría (loop 20 dic 2026")[1][:2000]
+    assert 'c["price"] <= 500' in bloque
+    assert "<= 30" in bloque and "len(items) >= 3" in bloque
+    assert "/colecciones/que-comprar-con-500/{cat}/" in build
+    assert "no siempre incluye envío" in build
+    assert "utm_source=whatsapp" in build  # comparte la página, no afiliado

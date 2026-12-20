@@ -6561,7 +6561,9 @@ def build_site(out_dir: Path) -> dict:
         return "".join(links)
 
     def _col_card(c: dict) -> str:
-        chips = [f'<span>Verificado {html.escape(c["verified"])}</span>']
+        chips = [f'<span>Verificado {html.escape(c["verified"])}'
+                 + (f' · {html.escape(c["store"])}' if c.get("store") else "")
+                 + "</span>"]
         if c["atMin"]:
             chips.append('<span class="min">En su mínimo observado</span>')
         elif c["minObserved"]:
@@ -6579,6 +6581,29 @@ def build_site(out_dir: Path) -> dict:
             f'<a class="col-offer" href="{html.escape(c["offerUrl"], quote=True)}" rel="sponsored noopener">Ver oferta →</a>'
             "</div></article>"
         )
+
+    # «¿Qué puedo comprar con MX$500?» por categoría (loop 20 dic 2026,
+    # Gemini Helio Alto + Astra 6.3 Light): subpáginas compartibles solo
+    # con >=3 productos verificados MXN <=30 días respecto a la revisión
+    # más reciente del catálogo; el precio no siempre incluye envío.
+    _c500_ref = max((c["verified"] for c in col_items if c["verified"]), default="")
+    def _c500_fresh(fecha):
+        try:
+            return 0 <= (date.fromisoformat(_c500_ref) - date.fromisoformat(fecha)).days <= 30
+        except ValueError:
+            return False
+    con500_by_cat: dict[str, list] = {}
+    for c in col_items:
+        if c["price"] <= 500 and _c500_fresh(c["verified"]):
+            con500_by_cat.setdefault(c["category"], []).append(c)
+    con500_cats = [(cat, _col_sort(items)[:48]) for cat, items in
+                   sorted(con500_by_cat.items(), key=lambda kv: -len(kv[1]))
+                   if len(items) >= 3]
+    con500_chips = "".join(
+        f'<a href="/colecciones/que-comprar-con-500/{cat}/">'
+        f'Con MX$500 en {html.escape(CATEGORY_LABELS[cat])} ({len(items)})</a>'
+        for cat, items in con500_cats
+    )
 
     pages["/colecciones/"] = render_page(
         site, rates, render_template(colecciones_tpl, {
@@ -6599,7 +6624,7 @@ def build_site(out_dir: Path) -> dict:
             site, rates, render_template(colecciones_tpl, {
                 "title": title,
                 "intro": f"{intro} {len(items)} opciones hoy.",
-                "nav_html": _col_nav(slug),
+                "nav_html": _col_nav(slug) + (con500_chips if slug == "que-comprar-con-500" else ""),
                 "cards_html": "".join(_col_card(c) for c in items),
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Colecciones", "/colecciones/"), (title, f"/colecciones/{slug}/")],
@@ -6608,6 +6633,30 @@ def build_site(out_dir: Path) -> dict:
             f"{title} — {site['site_name']}",
             f"{title}: {len(items)} productos con precio verificado en MXN, fecha de verificación y mínimo observado.",
             f"/colecciones/{slug}/", "colecciones",
+            og_image=default_og,
+        )
+    for cat, items in con500_cats:
+        label = CATEGORY_LABELS[cat]
+        wa_text = urllib.parse.quote(f"¿Qué puedes comprar con MX$500 en {label}? Mira los precios verificados en Gangaka: "
+                        f"https://{site['domain']}/colecciones/que-comprar-con-500/{cat}/?utm_source=whatsapp&utm_medium=compartir")
+        pages[f"/colecciones/que-comprar-con-500/{cat}/"] = render_page(
+            site, rates, render_template(colecciones_tpl, {
+                "title": f"¿Qué puedo comprar con MX$500 en {label}?",
+                "intro": (f"{len(items)} productos de {label} hasta MX$500 con precio verificado "
+                          "en MXN en los últimos 30 días, con tienda y fecha en cada tarjeta. "
+                          "El precio puede cambiar y no siempre incluye envío: confirma el total en caja."),
+                "nav_html": _col_nav("que-comprar-con-500") + con500_chips
+                            + f'<a href="https://wa.me/?text={wa_text}" target="_blank" rel="noopener">Compartir por WhatsApp</a>',
+                "cards_html": "".join(_col_card(c) for c in items),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Colecciones", "/colecciones/"),
+                 ("Qué comprar con MX$500", "/colecciones/que-comprar-con-500/"),
+                 (label, f"/colecciones/que-comprar-con-500/{cat}/")],
+                site["domain"],
+            ),
+            f"Qué comprar con MX$500 en {label} — {site['site_name']}",
+            f"{len(items)} productos de {label} hasta MX$500 con precio verificado en MXN, tienda y fecha.",
+            f"/colecciones/que-comprar-con-500/{cat}/", "colecciones",
             og_image=default_og,
         )
     # Vitrina vs. checkout real (/sin-sorpresas/, loop 20 dic 2026,
