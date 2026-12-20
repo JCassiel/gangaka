@@ -2095,6 +2095,49 @@
     });
   }
 
+
+  // «Me faltan MX$___» en /relleno-envio/ (loop 20 dic): ordena cada
+  // tramo por menor excedente sobre lo que falta, sin asumir umbral
+  // de envío ni que acumule entre tiendas/vendedores.
+  function initMeFaltan() {
+    var form = document.getElementById("me-faltan");
+    if (!form) return;
+    var input = document.getElementById("me-faltan-input");
+    var out = document.getElementById("me-faltan-resultado");
+    var fmt = function (n) { return "MX$" + n.toLocaleString("es-MX", {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var falta = parseFloat(input.value);
+      if (!isFinite(falta) || falta <= 0) { out.textContent = "Escribe cuánto te falta, por ejemplo 80."; return; }
+      var best = null;
+      document.querySelectorAll(".col-grid").forEach(function (grid) {
+        var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-falta-price]"));
+        cards.sort(function (a, b) {
+          var da = parseFloat(a.getAttribute("data-falta-price")) - falta;
+          var db = parseFloat(b.getAttribute("data-falta-price")) - falta;
+          if ((da >= 0) !== (db >= 0)) return da >= 0 ? -1 : 1;
+          return da >= 0 ? da - db : db - da;
+        });
+        cards.forEach(function (card) {
+          var price = parseFloat(card.getAttribute("data-falta-price"));
+          var diff = price - falta;
+          var chips = card.querySelector(".col-chips");
+          var tag = card.querySelector(".falta-diff");
+          if (!tag && chips) { tag = document.createElement("span"); tag.className = "falta-diff"; chips.appendChild(tag); }
+          if (tag) tag.textContent = diff >= 0 ? "Excede por " + fmt(diff) : "Aún te faltarían " + fmt(-diff);
+          if (diff >= 0 && (!best || diff < best.diff)) {
+            var h = card.querySelector("h2 a");
+            best = {diff: diff, price: price, store: card.getAttribute("data-falta-store") || "", name: h ? h.textContent.trim() : "Opción verificada"};
+          }
+          grid.appendChild(card);
+        });
+      });
+      out.textContent = best
+        ? "Menor excedente: " + best.name + " · " + fmt(best.price) + " en " + best.store + " (excede por " + fmt(best.diff) + "). Confirma tienda, vendedor y vigencia antes de pagar."
+        : "Ninguna opción verificada cubre lo que te falta hoy; no compres solo por rellenar.";
+    });
+  }
+
   function main() {
     initTheme();
     initMenu();
@@ -2116,6 +2159,7 @@
     initSeguimientos();
     initKeywordAlerts();
     initNewsletterForm();
+    initMeFaltan();
   }
 
   if (document.readyState === "loading") {

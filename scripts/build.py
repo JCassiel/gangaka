@@ -6665,6 +6665,9 @@ def build_site(out_dir: Path) -> dict:
         if _items:
             _cards = "".join(
                 _col_card(c).replace(
+                    '<article class="col-card">',
+                    f'<article class="col-card" data-falta-price="{c["price"]:.2f}" '
+                    f'data-falta-store="{html.escape(c["store"] or "Tienda en ficha", quote=True)}">', 1).replace(
                     '<div class="col-chips">',
                     f'<div class="col-chips"><span>{html.escape(c["store"] or "Tienda en ficha")}</span>', 1)
                 for c in _items)
@@ -6674,6 +6677,19 @@ def build_site(out_dir: Path) -> dict:
             f'<h2 id="{_slug}" style="grid-column:1/-1;margin:28px 0 0">{_label} · {len(_items)} opciones</h2>'
             f'<div class="col-grid" style="grid-column:1/-1">{_cards}</div>'
         )
+
+    _re_form = (
+        '<form class="falta-form" id="me-faltan" style="grid-column:1/-1">'
+        '<label for="me-faltan-input">Me faltan MX$</label>'
+        '<input id="me-faltan-input" type="number" inputmode="decimal" min="1" step="any" '
+        'placeholder="80" aria-describedby="me-faltan-ayuda">'
+        '<button type="submit">Ordenar por menor excedente</button>'
+        '<p id="me-faltan-ayuda">Sin asumir ningún umbral de envío: solo '
+        'comparamos el precio verificado contra lo que te falta. Revisa que '
+        'sea la misma tienda y vendedor de tu carrito: vendedores o modalidades '
+        'distintos no siempre combinan, y el total puede variar en checkout.</p>'
+        '<p id="me-faltan-resultado" aria-live="polite"></p></form>'
+    )
     if _re_total:
         pages["/relleno-envio/"] = render_page(
             site, rates, render_template(colecciones_tpl, {
@@ -6687,7 +6703,7 @@ def build_site(out_dir: Path) -> dict:
                 ),
                 "nav_html": _col_nav("relleno-envio") + "".join(
                     f'<a href="#{_slug}">{_label}</a>' for _slug, _label, _lo, _hi in _re_tramos),
-                "cards_html": _re_sections,
+                "cards_html": _re_form + _re_sections,
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Colecciones", "/colecciones/"),
                  ("Relleno de envío", "/relleno-envio/")], site["domain"],
