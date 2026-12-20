@@ -2057,6 +2057,12 @@ h3 {
   color: var(--acento-tinta);
 }
 
+.bajadas-visita{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0;font-size:13px;font-weight:500;color:var(--tinta-2)}
+.bajadas-visita[hidden]{display:none}
+.bajadas-visita button{min-height:44px;padding:0 4px;border:0;background:none;font-size:13px;font-weight:700;color:var(--acento-texto,var(--tinta));white-space:nowrap;cursor:pointer}
+.bajada-nota{display:block;font-size:12.5px;font-weight:600;color:var(--tinta-2);margin-top:2px}
+.bajada-nota[hidden]{display:none}
+
 /* Chips por tienda (loop 20 dic): acceso en un toque sin abrir Filtros;
    scroll horizontal, objetivo táctil 44px, siguiente chip asoma. */
 .store-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}

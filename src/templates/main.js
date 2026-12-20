@@ -288,6 +288,94 @@
     const cards = Array.from(grid.querySelectorAll(".product-card"));
     if (!cards.length) return;
 
+
+    // Bajaron desde tu última visita (loop 20 dic 2026, patrón
+    // Dealabs/Slickdeals): local-first sin cuenta. Se guarda el precio
+    // verificado MXN + tienda + fecha de verificación de cada tarjeta
+    // del feed; al volver solo se anuncian bajadas reales >=1% en la
+    // misma tienda con verificación más reciente que la guardada.
+    // Primera visita o cero bajadas = línea oculta. La comparativa se
+    // conserva en sessionStorage para que recargar no la borre.
+    const BAJADAS_KEY = "gangaka:precios-vistos-v1";
+    const BAJADAS_SS = "gangaka:bajadas-sesion";
+    const cardSlug = card => {
+      const a = card.querySelector(".product-card-name a");
+      const m = a && (a.getAttribute("href") || "").match(/\/producto\/([^/]+)\//);
+      return m ? m[1] : "";
+    };
+    const fmtMXN = v => "MX$" + v.toLocaleString("es-MX", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const bajadas = (() => {
+      const current = {};
+      cards.forEach(card => {
+        const slug = cardSlug(card);
+        const price = parseFloat(card.getAttribute("data-price") || "");
+        if (!slug || card.getAttribute("data-verified") !== "1" || !(price > 0)) return;
+        current[slug] = {price, store: card.getAttribute("data-store") || "", date: card.getAttribute("data-date") || ""};
+      });
+      let session = null;
+      try { session = JSON.parse(sessionStorage.getItem(BAJADAS_SS) || "null"); } catch (e) { session = null; }
+      let drops;
+      if (session && typeof session === "object" && !Array.isArray(session)) {
+        drops = {};
+        Object.entries(session).forEach(([slug, prev]) => {
+          if (current[slug] && typeof prev === "number" && prev > current[slug].price) drops[slug] = prev;
+        });
+      } else {
+        let prevAll = null;
+        try { prevAll = JSON.parse(localStorage.getItem(BAJADAS_KEY) || "null"); } catch (e) { prevAll = null; }
+        drops = {};
+        if (prevAll && typeof prevAll === "object") {
+          Object.entries(current).forEach(([slug, cur]) => {
+            const prev = prevAll[slug];
+            if (!prev || typeof prev.price !== "number" || !(prev.price > 0)) return;
+            if ((prev.store || "") !== cur.store) return;
+            if (!cur.date || !prev.date || cur.date <= prev.date) return;
+            if (cur.price < prev.price && (prev.price - cur.price) / prev.price >= 0.01) drops[slug] = prev.price;
+          });
+        }
+        try { sessionStorage.setItem(BAJADAS_SS, JSON.stringify(drops)); } catch (e) { /* sin storage */ }
+      }
+      try { localStorage.setItem(BAJADAS_KEY, JSON.stringify(current)); } catch (e) { /* sin storage */ }
+      return drops;
+    })();
+    let onlyDrops = false;
+    const bajadasEl = document.querySelector("[data-bajadas-visita]");
+    function renderBajadas() {
+      if (!bajadasEl) return;
+      const n = Object.keys(bajadas).length;
+      bajadasEl.hidden = n === 0;
+      if (!n) return;
+      const txt = bajadasEl.querySelector("[data-bajadas-txt]");
+      const btn = bajadasEl.querySelector("[data-bajadas-btn]");
+      if (txt) txt.textContent = onlyDrops ? "Solo bajadas de precio"
+        : (n === 1 ? "1 precio bajó desde tu visita" : n + " precios bajaron desde tu visita");
+      if (btn) {
+        btn.textContent = onlyDrops ? "Ver todo" : "Ver bajadas ›";
+        btn.setAttribute("aria-pressed", String(onlyDrops));
+      }
+      cards.forEach(card => {
+        const slug = cardSlug(card);
+        let nota = card.querySelector(".bajada-nota");
+        if (onlyDrops && bajadas[slug]) {
+          if (!nota) {
+            nota = document.createElement("span");
+            nota.className = "bajada-nota";
+            const name = card.querySelector(".product-card-name");
+            if (name) name.after(nota); else card.appendChild(nota);
+          }
+          const cur = parseFloat(card.getAttribute("data-price") || "");
+          nota.textContent = "Antes " + fmtMXN(bajadas[slug]) + " · Ahora " + fmtMXN(cur);
+          nota.hidden = false;
+        } else if (nota) {
+          nota.hidden = true;
+        }
+      });
+    }
+    if (bajadasEl) {
+      const btn = bajadasEl.querySelector("[data-bajadas-btn]");
+      if (btn) btn.addEventListener("click", () => { onlyDrops = !onlyDrops; page = 1; apply(); });
+    }
+
     const countEl = bar ? bar.querySelector("[data-filter-count]") : null;
     const noResultsEl = document.querySelector("[data-no-results]");
     const paginationEl = document.querySelector("[data-pagination]");
@@ -370,6 +458,7 @@
           if (Number.isNaN(disc) || disc < minDiscount) return false;
         }
         if (onlyVerified && card.getAttribute("data-verified") !== "1") return false;
+        if (onlyDrops && !bajadas[cardSlug(card)]) return false;
         return true;
       });
     }
@@ -589,7 +678,7 @@
       // Sorpresas del feed: solo en descubrimiento sin filtros, tras
       // cada 8 tarjetas visibles de la página actual.
       const surprises = Array.from(grid.querySelectorAll(".feed-surprise"));
-      const showSurprises = countActiveFilters() === 0 && list.length > 8;
+      const showSurprises = countActiveFilters() === 0 && !onlyDrops && list.length > 8;
       surprises.forEach((s, i) => {
         const anchor = list[start + (i + 1) * 8];
         s.hidden = !(showSurprises && anchor);
@@ -608,6 +697,7 @@
       if (noResultsEl) noResultsEl.hidden = list.length !== 0;
       updateFilterCount();
       syncStoreChips();
+      renderBajadas();
       renderPagination(totalPages);
       try {
         const url = new URL(location.href);
