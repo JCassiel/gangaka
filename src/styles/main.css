@@ -3641,3 +3641,7 @@ h3 {
 .coupon-vote button[aria-pressed="true"] { background:var(--acento); color:var(--acento-tinta); }
 .coupon-vote-status { font-size:0.85rem; }
 .coupon-fallback { margin:var(--sp-2) 0 0; font-size:0.9rem; }
+
+.share-card { margin-top: var(--sp-3); display: flex; flex-wrap: wrap;
+  gap: var(--sp-2); align-items: center; }
+.share-card .follow-button { min-height: 44px; }

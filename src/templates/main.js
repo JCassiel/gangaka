@@ -2096,6 +2096,86 @@
   }
 
 
+
+  // Tarjeta compartible canvas (loop 20 dic 2026): imagen tipográfica
+  // 9:16/1:1 con precio MXN verificado, tienda y fecha; sin foto ni
+  // logo de tienda y sin afiliado. Compartir nativo si existe; si no,
+  // descarga PNG. El precio puede cambiar: la tarjeta lo dice.
+  function initShareCard() {
+    document.querySelectorAll("[data-share-card]").forEach(box => {
+      const btn = box.querySelector("[data-share-card-btn]");
+      const opts = box.querySelector("[data-share-card-opts]");
+      const status = box.querySelector("[data-share-card-status]");
+      if (!btn || !opts) return;
+      btn.addEventListener("click", () => {
+        const open = opts.hidden;
+        opts.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      opts.querySelectorAll("[data-share-format]").forEach(opt => {
+        opt.addEventListener("click", () => {
+          const story = opt.getAttribute("data-share-format") === "9:16";
+          const W = 1080, H = story ? 1920 : 1080;
+          const c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          const x = c.getContext("2d");
+          const grad = x.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, "#111113"); grad.addColorStop(1, "#1d3a2a");
+          x.fillStyle = grad; x.fillRect(0, 0, W, H);
+          const M = Math.round(W * 0.08);
+          const top = story ? 300 : 130;
+          x.fillStyle = "#7ee2a8";
+          x.font = "700 54px system-ui, sans-serif";
+          x.fillText("GANGAKA", M, top);
+          x.fillStyle = "#f5f5f7";
+          x.font = "700 64px system-ui, sans-serif";
+          const words = (box.getAttribute("data-name") || "").split(/\s+/);
+          let line = "", y = top + 150;
+          words.forEach(w => {
+            if (x.measureText(line + " " + w).width > W - 2 * M && line) {
+              x.fillText(line, M, y); y += 78; line = w;
+            } else { line = line ? line + " " + w : w; }
+          });
+          if (line) { x.fillText(line, M, y); y += 78; }
+          y += 60;
+          x.font = "800 120px system-ui, sans-serif";
+          x.fillText(box.getAttribute("data-price") || "", M, y);
+          y += 90;
+          x.font = "500 52px system-ui, sans-serif";
+          x.fillStyle = "#d7d7de";
+          x.fillText(box.getAttribute("data-store") || "", M, y);
+          y += 72;
+          x.fillText("Precio verificado el " +
+                     (box.getAttribute("data-date") || ""), M, y);
+          const foot = H - (story ? 320 : 190);
+          x.font = "500 44px system-ui, sans-serif";
+          x.fillText("Puede variar por envío o cupón.", M, foot);
+          x.fillStyle = "#7ee2a8";
+          x.font = "700 52px system-ui, sans-serif";
+          x.fillText("Confirma vigencia en gangaka.com", M, foot + 76);
+          c.toBlob(blob => {
+            if (!blob) { if (status) status.textContent = "No se pudo generar."; return; }
+            const file = new File([blob], "gangaka-tarjeta.png",
+                                  { type: "image/png" });
+            const url = "https://gangaka.com" +
+              (box.getAttribute("data-path") || "/") +
+              "?utm_source=tarjeta&utm_medium=share";
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], url: url }).catch(() => {});
+              return;
+            }
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "gangaka-tarjeta.png";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            if (status) status.textContent = "Tarjeta descargada.";
+          }, "image/png");
+        });
+      });
+    });
+  }
+
   // «Me faltan MX$___» en /relleno-envio/ (loop 20 dic): ordena cada
   // tramo por menor excedente sobre lo que falta, sin asumir umbral
   // de envío ni que acumule entre tiendas/vendedores.
@@ -2153,6 +2233,7 @@
     initCouponCopy();
     initCouponVotes();
     initShareCopy();
+    initShareCard();
     initWebVitals();
     initRecommender();
     initFollowButtons();

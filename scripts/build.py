@@ -2884,7 +2884,8 @@ def report_form_html(product: dict, site: dict) -> str:
     )
 
 
-def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
+def share_html(text: str, path: str, domain: str = "gangaka.com",
+               card_html: str = "") -> str:
     """Bloque para compartir la página: WhatsApp/Telegram/Facebook/X/copiar (19 dic).
 
     Distribución medible: la URL compartida lleva UTM de origen y apunta
@@ -2926,7 +2927,59 @@ def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
         'rel="noopener" aria-label="Compartir esta oferta en X">X</a> · '
         f'<button type="button" data-copy-link="{html.escape(copy_url, quote=True)}" '
         'aria-live="polite">Copiar enlace</button></p>'
+        + card_html +
         "</div>"
+    )
+
+
+def share_card_html(product: dict, stores_by_id: dict,
+                    today: str | None = None) -> str:
+    """Tarjeta compartible canvas 9:16/1:1 (loop 20 dic 2026, Gemini
+    Helio Alto + Astra 6.3 Light): imagen tipográfica generada en el
+    navegador (sin foto ni logo de tienda: derechos y aval implícito)
+    con precio MXN verificado, tienda, fecha de verificación y
+    «Confirma vigencia en gangaka.com». Solo con verificación MXN de
+    hace <=30 días; sin precio/tienda/fecha el botón no existe, para
+    no circular un precio congelado viejo. Sin afiliado en la imagen."""
+    price = product.get("price") or {}
+    if price.get("status") != "verified" or price.get("currency") != "MXN":
+        return ""
+    amount = price.get("amount")
+    desde = ""
+    if amount is None:
+        amount = price.get("min")
+        desde = "desde "
+    source_date = price.get("source_date") or ""
+    store_id = first_linked_store(product)
+    store_name = (stores_by_id.get(store_id) or {}).get("name", "")
+    if amount is None or not store_name or not source_date:
+        return ""
+    try:
+        verified = date.fromisoformat(source_date)
+        ref = date.fromisoformat(today or hoy_mexico())
+    except ValueError:
+        return ""
+    if not (0 <= (ref - verified).days <= 30):
+        return ""
+    price_label = f"{desde}MX${amount:,.2f}".removesuffix(".00")
+    date_label = (f"{verified.day} {MESES_ES_CORTOS[verified.month - 1]} "
+                  f"{verified.year}")
+    return (
+        '<div class="share-card" data-share-card '
+        f'data-name="{html.escape(product["name"], quote=True)}" '
+        f'data-price="{html.escape(price_label, quote=True)}" '
+        f'data-store="{html.escape(store_name, quote=True)}" '
+        f'data-date="{html.escape(date_label, quote=True)}" '
+        f'data-path="/producto/{html.escape(product["id"], quote=True)}/">'
+        '<button type="button" class="follow-button" data-share-card-btn '
+        'aria-expanded="false">Compartir tarjeta</button> '
+        '<span data-share-card-opts hidden>'
+        '<button type="button" class="follow-button" '
+        'data-share-format="9:16">Historia 9:16</button> '
+        '<button type="button" class="follow-button" '
+        'data-share-format="1:1">Cuadrada 1:1</button></span> '
+        '<span class="follow-honest" data-share-card-status '
+        'aria-live="polite"></span></div>'
     )
 
 
@@ -6156,7 +6209,8 @@ def build_site(out_dir: Path) -> dict:
             "follow_html": follow_html(p),
             "share_html": share_html(
                 f"{p['name']} — precio verificado en Gangaka",
-                f"/producto/{p['id']}/", site["domain"]),
+                f"/producto/{p['id']}/", site["domain"],
+                card_html=share_card_html(p, stores_by_id)),
             "vote_html": vote_html(p),
             "report_form_html": report_form_html(p, site),
             "report_href": (
