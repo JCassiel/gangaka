@@ -1615,8 +1615,14 @@
                   + "</strong> (verificado " + esc(item.source_date || "—") + ")</li>";
               }).join("") + "</ul>"
             : "<p>Sin coincidencias verificadas hoy. Vuelve mañana: el radar se actualiza a diario.</p>";
+        const shareText = "Estoy cazando " + alert.keyword
+          + (alert.max ? " hasta " + formatMoney(alert.max, "MXN") : "")
+          + " en Gangaka, con precios verificados: "
+          + "https://gangaka.com/seguimientos/?utm_source=whatsapp&utm_medium=share&utm_campaign=alerta-palabra";
+        const share = "<a class=\"button\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/?text="
+          + encodeURIComponent(shareText) + "\">Compartir alerta por WhatsApp</a> ";
         return "<article class=\"followed-card\">" + head + body
-          + "<p><button type=\"button\" data-alert-del=\"" + i
+          + "<p>" + share + "<button type=\"button\" data-alert-del=\"" + i
           + "\">Borrar alerta</button></p></article>";
       }).join("");
       listEl.querySelectorAll("[data-alert-del]").forEach(btn => {

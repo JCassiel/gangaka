@@ -2635,6 +2635,8 @@ def test_seguimiento_local(tmp_path):
     assert "gangaka-seguimientos" in js
     assert "gangaka-alertas-palabra" in js
     assert "initKeywordAlerts" in js
+    assert "Compartir alerta por WhatsApp" in js
+    assert "utm_campaign=alerta-palabra" in js
     # Honestidad: ningún texto promete avisos por ningún canal.
     for rel in ("index.html", "seguimientos/index.html",
                 "producto/nintendo-switch-2/index.html"):
