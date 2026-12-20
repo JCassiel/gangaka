@@ -2591,6 +2591,13 @@ def test_share_html_comparte_pagina_gangaka_con_utm():
     assert "gangaka.com%2Fproducto%2Fprueba%2F%3Futm_source%3Dwhatsapp" in out
     assert "utm_source%3Dtelegram" in out
     assert "utm_medium%3Dshare" in out
+    # 19 dic: Facebook, X y copiar enlace, siempre a la ficha con UTM.
+    assert "facebook.com/sharer/sharer.php?u=" in out
+    assert "utm_source%3Dfacebook" in out
+    assert "twitter.com/intent/tweet?text=" in out
+    assert "utm_source%3Dx" in out
+    assert 'data-copy-link="https://gangaka.com/producto/prueba/?utm_source=copy_link' in out
+    assert "pinterest" not in out.lower()
 
 
 def test_seguimiento_local(tmp_path):

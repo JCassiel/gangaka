@@ -2670,7 +2670,7 @@ def report_form_html(product: dict, site: dict) -> str:
 
 
 def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
-    """Bloque para compartir la página por WhatsApp/Telegram (19 dic).
+    """Bloque para compartir la página: WhatsApp/Telegram/Facebook/X/copiar (19 dic).
 
     Distribución medible: la URL compartida lleva UTM de origen y apunta
     a la ficha/post de Gangaka, nunca directo al enlace de afiliado.
@@ -2685,6 +2685,15 @@ def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
     tg = ("https://t.me/share/url?url="
           + urllib.parse.quote(target("telegram"), safe="")
           + "&text=" + urllib.parse.quote(text, safe=""))
+    # 19 dic: Facebook (grupos de ofertas MX), X por web intent (no
+    # depende de la cuenta propia) y copiar enlace (cero fricción).
+    # Pinterest NO: la oferta caduca y el pin circularía vencido.
+    fb = ("https://www.facebook.com/sharer/sharer.php?u="
+          + urllib.parse.quote(target("facebook"), safe=""))
+    x = ("https://twitter.com/intent/tweet?text="
+         + urllib.parse.quote(text, safe="")
+         + "&url=" + urllib.parse.quote(target("x"), safe=""))
+    copy_url = target("copy_link")
     return (
         '<div class="follow-box">'
         '<p class="eyebrow">PÁSALE LA OFERTA A ALGUIEN</p>'
@@ -2694,7 +2703,14 @@ def share_html(text: str, path: str, domain: str = "gangaka.com") -> str:
         f'<p><a href="{html.escape(wa, quote=True)}" target="_blank" '
         'rel="noopener">Compartir por WhatsApp</a> · '
         f'<a href="{html.escape(tg, quote=True)}" target="_blank" '
-        'rel="noopener">Compartir por Telegram</a></p>'
+        'rel="noopener">Compartir por Telegram</a> · '
+        f'<a href="{html.escape(fb, quote=True)}" target="_blank" '
+        'rel="noopener" aria-label="Compartir esta oferta en Facebook">'
+        "Facebook</a> · "
+        f'<a href="{html.escape(x, quote=True)}" target="_blank" '
+        'rel="noopener" aria-label="Compartir esta oferta en X">X</a> · '
+        f'<button type="button" data-copy-link="{html.escape(copy_url, quote=True)}" '
+        'aria-live="polite">Copiar enlace</button></p>'
         "</div>"
     )
 

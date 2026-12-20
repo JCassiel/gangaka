@@ -1612,6 +1612,30 @@
     });
   }
 
+  // Botón Copiar enlace del bloque de compartir (19 dic): copia la
+  // ficha con UTM copy_link; mismo fallback que copiar cupón.
+  function initShareCopy() {
+    document.querySelectorAll("[data-copy-link]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const url = btn.getAttribute("data-copy-link") || "";
+        const done = () => {
+          btn.textContent = "¡Enlace copiado!";
+          setTimeout(() => { btn.textContent = "Copiar enlace"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(() => {});
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* sin portapapeles */ }
+        document.body.removeChild(ta);
+      });
+    });
+  }
+
   function main() {
     initTheme();
     initMenu();
@@ -1625,6 +1649,7 @@
     initCalculator();
     initDoorCost();
     initCouponCopy();
+    initShareCopy();
     initWebVitals();
     initRecommender();
     initFollowButtons();
