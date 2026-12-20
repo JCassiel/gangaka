@@ -2463,6 +2463,58 @@ def coupon_bought_html(products_by_id: dict, stores_by_id: dict) -> str:
         f'{"".join(panels)}</div>')
 
 
+def coupon_store_html(coupon: dict, products_by_id: dict,
+                      stores_by_id: dict) -> str:
+    """«Más gangas de esta tienda» tras votar «Sí» (loop 20 dic, Astra
+    6.3): hasta 3 productos verificados MXN de <=30 días cuya tienda
+    atribuida (first_linked_store) es la misma del cupón, excluyendo
+    los productos origen. Nunca insinúa que el cupón aplique ni que
+    sean compatibles; precio, tienda y fecha en cada renglón."""
+    try:
+        ref = date.fromisoformat(hoy_mexico())
+    except ValueError:
+        return ""
+    store_id = coupon.get("store") or ""
+    source = set(coupon.get("source_products") or [])
+    items = []
+    for prod in products_by_id.values():
+        if prod["id"] in source or first_linked_store(prod) != store_id:
+            continue
+        price = prod.get("price") or {}
+        if price.get("status") != "verified" or price.get("currency") != "MXN":
+            continue
+        amount = current_amount(prod)
+        try:
+            verified = date.fromisoformat(price.get("source_date") or "")
+        except ValueError:
+            continue
+        if amount is None or not (0 <= (ref - verified).days <= 30):
+            continue
+        items.append((verified, prod, amount))
+    if not items:
+        return ""
+    items.sort(key=lambda x: x[0], reverse=True)
+    store_name = (stores_by_id.get(store_id) or {}).get("name", store_id)
+    rows = "".join(
+        f'<li><a href="/producto/{prod["id"]}/?utm_source=cupones'
+        f'&utm_medium=misma-tienda">{html.escape(prod["name"])}</a> '
+        f'· MX${amount:,.2f}'.removesuffix(".00") +
+        f' · {html.escape(store_name)}'
+        f' · verificado el {verified.day} '
+        f'{MESES_ES_CORTOS[verified.month - 1]}</li>'
+        for verified, prod, amount in items[:3])
+    title = (f"Otra ganga de {store_name}" if len(items) == 1
+             else f"Más gangas de {store_name}")
+    return (
+        '<div class="coupon-bought coupon-store" data-coupon-store hidden>'
+        f'<p>{html.escape(title)} verificadas recientemente. '
+        'El cupón podría no aplicar a estos productos (según vendedor, '
+        'categoría, mínimo o vigencia); los precios no incluyen el '
+        'cupón y los enlaces pueden ser de afiliado. Confirma en '
+        'checkout.</p>'
+        f'<ul>{rows}</ul></div>')
+
+
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
@@ -2481,7 +2533,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'data-copy-code="{html.escape(c["code"], quote=True)}">Copiar</button>'
             if c.get("code")
             else '<span class="coupon-code coupon-code--none">Sin código · se aplica en checkout</span>')
-        sources = "".join(
+        sources = " · ".join(
             f'<a href="/producto/{pid}/">{html.escape(products_by_id[pid]["name"])}</a>'
             for pid in c["source_products"] if pid in products_by_id)
         # G01: cupón con descuento pero sin mínimo confirmado — se avisa
@@ -2529,7 +2581,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
             f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
-            f"{fallback_html}{vote_html}{coupon_bought_html(products_by_id, stores_by_id)}"
+            f"{fallback_html}{vote_html}{coupon_bought_html(products_by_id, stores_by_id)}{coupon_store_html(c, products_by_id, stores_by_id)}"
             "</article>"
         )
     return '<div class="coupon-grid">' + "".join(items) + "</div>"

@@ -4233,3 +4233,9 @@ def test_cupones_te_funciono_y_fallback_sello_vencido(tmp_path):
     assert 'data-coupon-bought hidden' in page
     assert "data-bought-cat=" in page and "utm_medium=que-compraste" in page
     assert "data-coupon-bought" in js
+    # Tras votar «Sí»: más gangas de la misma tienda del cupón,
+    # verificadas MXN con fecha, sin insinuar que el cupón aplique.
+    assert "Más gangas de Mercado Libre" in page
+    assert 'data-coupon-store hidden' in page
+    assert "utm_medium=misma-tienda" in page
+    assert "data-coupon-store" in js

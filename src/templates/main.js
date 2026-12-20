@@ -933,27 +933,6 @@
       const downEl = box.querySelector('[data-vote-count="down"]');
       if (upEl) upEl.textContent = String(counts.up);
       if (downEl) downEl.textContent = String(counts.down);
-      var bought = box.parentElement
-        ? box.parentElement.querySelector("[data-coupon-bought]") : null;
-      if (bought && !bought.dataset.wired) {
-        bought.dataset.wired = "1";
-        bought.querySelectorAll("[data-bought-cat]").forEach(chip => {
-          chip.addEventListener("click", () => {
-            var cat = chip.getAttribute("data-bought-cat");
-            bought.querySelectorAll("[data-bought-panel]").forEach(panel => {
-              panel.hidden = panel.getAttribute("data-bought-panel") !== cat
-                || !panel.hidden;
-            });
-            bought.querySelectorAll("[data-bought-cat]").forEach(c => {
-              var panel = bought.querySelector(
-                '[data-bought-panel="' + c.getAttribute("data-bought-cat") + '"]');
-              c.setAttribute("aria-expanded",
-                panel && !panel.hidden ? "true" : "false");
-            });
-          });
-        });
-      }
-      var showBought = () => { if (bought) bought.hidden = votes[id] !== "si"; };
       box.querySelectorAll("[data-vote]").forEach(btn => {
         const active = own === btn.getAttribute("data-vote");
         btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -2080,7 +2059,30 @@
         box.querySelectorAll("[data-vote]").forEach(b => {
           b.setAttribute("aria-pressed", b.getAttribute("data-vote") === votes[id] ? "true" : "false");
         });
-        if (typeof showBought === "function") showBought();
+        var card = box.parentElement;
+        if (card) {
+          card.querySelectorAll("[data-coupon-bought],[data-coupon-store]")
+            .forEach(el => { el.hidden = votes[id] !== "si"; });
+          var bought = card.querySelector("[data-coupon-bought]");
+          if (bought && !bought.dataset.wired) {
+            bought.dataset.wired = "1";
+            bought.querySelectorAll("[data-bought-cat]").forEach(chip => {
+              chip.addEventListener("click", () => {
+                var cat = chip.getAttribute("data-bought-cat");
+                bought.querySelectorAll("[data-bought-panel]").forEach(panel => {
+                  panel.hidden = panel.getAttribute("data-bought-panel") !== cat
+                    || !panel.hidden;
+                });
+                bought.querySelectorAll("[data-bought-cat]").forEach(c => {
+                  var panel = bought.querySelector(
+                    '[data-bought-panel="' + c.getAttribute("data-bought-cat") + '"]');
+                  c.setAttribute("aria-expanded",
+                    panel && !panel.hidden ? "true" : "false");
+                });
+              });
+            });
+          }
+        }
       };
       box.querySelectorAll("[data-vote]").forEach(btn => {
         btn.addEventListener("click", () => {
