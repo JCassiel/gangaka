@@ -1824,6 +1824,38 @@
     });
   }
 
+  // ¿Te funcionó? en /cupones/ (loop 20 dic): voto local-first sin
+  // cuenta; se guarda solo en este navegador y un «No» deja marcada
+  // la urgencia de reverificar para quien vuelva a la página.
+  function initCouponVotes() {
+    var KEY = "gangaka-coupon-votes";
+    var votes = {};
+    try { votes = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { votes = {}; }
+    document.querySelectorAll("[data-coupon-vote]").forEach(box => {
+      var id = box.getAttribute("data-coupon-vote") || "";
+      var status = box.querySelector(".coupon-vote-status");
+      var show = () => {
+        if (!status) return;
+        status.textContent = votes[id] === "si"
+          ? "Gracias. Marcaste que sí funcionó."
+          : votes[id] === "no"
+            ? "Gracias. Marcaste que no funcionó; queda marcado para reverificar."
+            : "";
+        box.querySelectorAll("[data-vote]").forEach(b => {
+          b.setAttribute("aria-pressed", b.getAttribute("data-vote") === votes[id] ? "true" : "false");
+        });
+      };
+      box.querySelectorAll("[data-vote]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          votes[id] = btn.getAttribute("data-vote");
+          try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) { /* sin storage */ }
+          show();
+        });
+      });
+      show();
+    });
+  }
+
   // Botón Copiar enlace del bloque de compartir (19 dic): copia la
   // ficha con UTM copy_link; mismo fallback que copiar cupón.
   function initShareCopy() {
@@ -1861,6 +1893,7 @@
     initCalculator();
     initDoorCost();
     initCouponCopy();
+    initCouponVotes();
     initShareCopy();
     initWebVitals();
     initRecommender();

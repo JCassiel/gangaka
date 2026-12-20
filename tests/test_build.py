@@ -4209,3 +4209,20 @@ def test_avisos_minimos_movil():
     assert "MONETIZACIÓN" not in home
     css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".trust-banner {\n  margin: 0;" in css
+
+
+def test_cupones_te_funciono_y_fallback_sello_vencido(tmp_path):
+    """¿Te funcionó? local-first + fallback honesto con sello vencido."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "cupones" / "index.html").read_text(encoding="utf-8")
+    assert "¿Te funcionó?" in page
+    assert 'data-coupon-vote="ml-150-1200"' in page
+    assert 'data-vote="si"' in page and 'data-vote="no"' in page
+    # Promos ML del 2 dic: sello vencido -> fallback a verificadas, sin
+    # afirmar vigencia comercial.
+    assert "Mientras lo reverificamos" in page
+    assert "/hoy/?utm_source=cupones" in page
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "gangaka-coupon-votes" in js
+    assert "Marcaste que no funcionó" in js

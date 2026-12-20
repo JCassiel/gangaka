@@ -2392,6 +2392,27 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             "Verifica en checkout cuánto descuenta antes de pagar.</p>"
             if no_min else ""
         )
+        # ¿Te funcionó? (loop 20 dic, Astra 6.3): voto local-first sin
+        # cuenta; un «No» marca en este navegador que urge reverificar.
+        # Fallback honesto: con el sello de verificación vencido (>14
+        # días) no se promete vigencia; se ofrece la selección
+        # verificada reciente en vez de dejar al visitante en un callejón.
+        try:
+            seal_expired = (date.fromisoformat(hoy_mexico())
+                            - date.fromisoformat(c["source_date"])).days > 14
+        except (KeyError, ValueError):
+            seal_expired = False
+        fallback_html = (
+            '<p class="coupon-fallback">Mientras lo reverificamos: '
+            '<a href="/hoy/?utm_source=cupones&utm_medium=sello-vencido">'
+            "ver gangas verificadas recientes</a></p>"
+            if seal_expired else "")
+        vote_html = (
+            f'<p class="coupon-vote" data-coupon-vote="{html.escape(c["id"], quote=True)}">'
+            "<span>¿Te funcionó?</span> "
+            '<button type="button" data-vote="si">Sí</button> '
+            '<button type="button" data-vote="no">No</button> '
+            '<span class="coupon-vote-status" role="status"></span></p>')
         items.append(
             '<article class="coupon-card">'
             f'<p class="eyebrow">{html.escape(store.get("name", c["store"]))} · '
@@ -2405,6 +2426,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
             f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
+            f"{fallback_html}{vote_html}"
             "</article>"
         )
     return '<div class="coupon-grid">' + "".join(items) + "</div>"

@@ -3623,3 +3623,11 @@ h3 {
   font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
 .cta-more-save { font-weight: 600; font-size: 0.78rem; opacity: 0.8; }
 .cta-more-chevron { opacity: 0.6; font-size: 1.2rem; }
+
+/* ¿Te funcionó? + fallback sello vencido (loop 20 dic): botones
+   táctiles >=44px, sin caja grande, claro/oscuro por variables. */
+.coupon-vote { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:var(--sp-3) 0 0; font-size:0.9rem; color:var(--tinta-2); }
+.coupon-vote button { min-height:44px; min-width:56px; padding:8px 16px; border-radius:999px; border:1px solid var(--acento-borde); background:var(--acento-suave); color:var(--acento-texto); font-weight:600; cursor:pointer; }
+.coupon-vote button[aria-pressed="true"] { background:var(--acento); color:var(--acento-tinta); }
+.coupon-vote-status { font-size:0.85rem; }
+.coupon-fallback { margin:var(--sp-2) 0 0; font-size:0.9rem; }
