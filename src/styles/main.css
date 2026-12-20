@@ -3756,3 +3756,10 @@ h3 {
 /* Calculadora costo por uso colapsada (loop 20 dic, AntiGravity
    390px): gancho visible, detalle al tocar, resumen >=44px. */
 .cpu-box summary { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; min-height:44px; cursor:pointer; }
+
+/* Cápsula header sin desborde (Cassiel, 20 dic 2026) */
+@media (max-width: 639px) {
+  .site-nav--primary { overflow: hidden; min-width: 0; }
+  .site-nav--primary a { font-size: 0.76rem; padding: 6px 7px; white-space: nowrap; }
+  .brand-name { font-size: 0.88rem; }
+}
