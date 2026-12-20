@@ -3111,7 +3111,7 @@ def share_html(text: str, path: str, domain: str = "gangaka.com",
         "<p>Si conoces a alguien que ande buscando esto, mándale la "
         "ficha con el precio verificado y su fecha, no solo el precio "
         "de la tienda.</p>"
-        f'<p><a href="{html.escape(wa, quote=True)}" target="_blank" '
+        f'<p class="share-links"><a href="{html.escape(wa, quote=True)}" target="_blank" '
         'rel="noopener">Compartir por WhatsApp</a> · '
         f'<a href="{html.escape(tg, quote=True)}" target="_blank" '
         'rel="noopener">Compartir por Telegram</a> · '
