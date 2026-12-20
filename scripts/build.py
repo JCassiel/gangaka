@@ -1866,9 +1866,15 @@ def product_price_signal(product: dict, history: list) -> str:
     cheaper = sum(1 for amount in by_day.values() if amount < cur)
     cheaper_html = ""
     if days >= MIN_OBSERVATIONS_HISTORICO:
-        cheaper_html = (f" · Estuvo más barato {cheaper} de {days} "
-                        f"días registrados" if cheaper else
-                        f" · No estuvo más barato en {days} días registrados")
+        if cheaper:
+            # Última vez más barato (loop 20 dic): fecha histórica real
+            # del mínimo diario, solo con >=7 días; nunca predicción.
+            last_cheaper = max(d for d, amount in by_day.items() if amount < cur)
+            cheaper_html = (f" · Estuvo más barato {cheaper} de {days} "
+                            f"días registrados · Última vez más barato: "
+                            f"{format_date_es(last_cheaper)}")
+        else:
+            cheaper_html = f" · No estuvo más barato en {days} días registrados"
     if days < MIN_OBSERVATIONS_HISTORICO:
         return (f'<span class="price-signal">¿Está barato? Recopilando historial '
                 f'· {days} de {MIN_OBSERVATIONS_HISTORICO} días{cheaper_html}</span>')

@@ -46,3 +46,11 @@ def test_estuvo_mas_barato_dias_registrados():
     # Serie checkout / otra moneda nunca cuentan.
     extra = [dict(r, series="checkout", amount=1) for r in rows]
     assert "Estuvo más barato 1 de 7 días registrados" in B.product_price_signal(product(100), rows + extra)
+
+
+def test_ultima_vez_mas_barato_solo_con_7_dias():
+    rows = observations()  # más barato el 2026-12-01
+    html = B.product_price_signal(product(100), rows)
+    assert "Última vez más barato:" in html and "1" in html
+    assert "Última vez más barato" not in B.product_price_signal(product(100), rows[:6])
+    assert "Última vez más barato" not in B.product_price_signal(product(80), rows)
