@@ -3680,6 +3680,13 @@ h3 {
 }
 .cost-per-use { scroll-margin-bottom: 100px; }
 .cost-per-use label { display: block; }
+.cpu-inverse { margin: 8px 0 0; }
+.cpu-target { display: inline-flex; align-items: center; gap: 2px; }
+.cpu-target input {
+  width: 72px; min-height: 44px; padding: 0 8px; font: inherit;
+  color: inherit; background: var(--superficie, transparent);
+  border: 1px solid var(--borde, currentColor); border-radius: 10px;
+}
 .cost-per-use input[type="range"] {
   display: block; width: 100%; min-height: 44px; margin: 0;
   accent-color: var(--acento);

@@ -24,6 +24,7 @@ import hashlib
 import html
 import io
 import json
+import math
 import re
 import shutil
 import statistics
@@ -672,6 +673,11 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
     amount = float(price["amount"])
     currency = price.get("currency") or "MXN"
     default = amount / (52 * 3)
+    needed_default = max(1, math.ceil(amount / 10))
+    # AntiGravity en vivo: con rango de checkout, la calculadora usa el
+    # precio base de la ficha, no el total con impuestos/envío: decirlo.
+    base_note = (" Usa el precio base de la ficha, no el total de "
+                 "checkout." if checkout_range(product) else "")
     compare_html = ""
     median = None
     n_alt = 0
@@ -729,8 +735,14 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         '<label>Usos por semana '
         '<input type="range" min="1" max="14" value="3" data-cpu-slider '
         'aria-label="Usos por semana"></label>'
+        '<p class="cpu-inverse">¿Cuántas veces usarlo para que cada '
+        'uso te cueste <label class="cpu-target">$<input type="number" '
+        'min="1" step="1" value="10" data-cpu-target '
+        'aria-label="Costo objetivo por uso"> %s</label>? '
+        '<b data-cpu-needed>%s veces</b> en total '
+        '(<span data-cpu-weeks>≈ %s semanas</span> a tu ritmo).</p>'
         '<p class="cost-per-use-note">Estimación con el precio '
-        "verificado de esta ficha; no incluye envío ni consumibles."
+        "verificado de esta ficha; no incluye envío ni consumibles.%s"
         "%s</p>"
         "</div>"
         "<script>(function(){var b=document.currentScript.previousElementSibling;"
@@ -739,10 +751,15 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "u=b.querySelector('[data-cpu-uses]'),"
         "r=b.querySelector('[data-cpu-result]'),"
         "cmp=b.querySelector('[data-cpu-compare]'),"
+        "tg=b.querySelector('[data-cpu-target]'),"
+        "nd=b.querySelector('[data-cpu-needed]'),"
+        "wk=b.querySelector('[data-cpu-weeks]'),"
         "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
         "function m(v){return '$'+v.toLocaleString('es-MX',"
         "{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}"
         "function f(){u.textContent=s.value;"
+        "if(wk&&tg){var tv=parseFloat(tg.value);"
+        "wk.textContent=tv>0?'≈ '+Math.max(1,Math.ceil(Math.max(1,Math.ceil(a/tv))/s.value))+' semanas':'ingresa un monto mayor a cero';}"
         "r.textContent=m(a/(52*s.value));"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
@@ -750,8 +767,14 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "'Costo por uso similar al de las alternativas.':"
         "m(Math.abs(d))+(d<0?' menos':' más')+' por uso que la mediana de '"
         "+n+' alternativas verificadas de esta categoría y precio parecido.';}}"
-        "s.addEventListener('input',f);f();})();</script>"
-    ) % (amount, currency, format_money(default, currency), compare_html)
+        "s.addEventListener('input',f);"
+        "if(tg&&nd){tg.addEventListener('input',function(){"
+        "var v=parseFloat(tg.value);"
+        "nd.textContent=v>0?Math.max(1,Math.ceil(a/v))+' veces':'—';f();});}"
+        "f();})();</script>"
+    ) % (amount, currency, format_money(default, currency), currency,
+         needed_default,
+         max(1, math.ceil(needed_default / 3)), base_note, compare_html)
 
 def warning_html(product: dict) -> str:
     """Banner ámbar junto al precio (P0-7): advertencias verificadas

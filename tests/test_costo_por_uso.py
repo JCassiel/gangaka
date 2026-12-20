@@ -56,3 +56,11 @@ def test_costo_por_uso_frente_a_alternativas():
     # Sin >=2 comparables frescas: sin línea de comparación
     assert "data-median" not in B.cost_per_use_html(prod, [prod, _alt("a", 2000.0)])
     assert "data-median" not in B.cost_per_use_html(prod)
+
+
+def test_calculadora_inversa_objetivo_editable():
+    html = B.cost_per_use_html(_product())  # MX$1,560
+    # Para MX$10 por uso: ceil(1560/10)=156 veces; a 3/semana, 52 semanas
+    assert "data-cpu-target" in html and 'value="10"' in html
+    assert "156 veces" in html and "52 semanas" in html
+    assert "¿Cuántas veces usarlo" in html
