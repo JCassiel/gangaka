@@ -6615,7 +6615,7 @@ def build_site(out_dir: Path) -> dict:
                 "¿Vale la pena? Lee el análisis completo →</a></p>"
             ) if p["id"] in post_by_product else (
                 '<p class="product-blog-link"><a href="/simulador-costo-en-puerta/'
-                f'?producto={p["id"]}">¿Cuánto pagas en tu puerta? →</a></p>"
+                f'?producto={p["id"]}">¿Cuánto pagas en tu puerta? →</a></p>'
             ),
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
