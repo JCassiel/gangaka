@@ -2290,3 +2290,18 @@
 // Índice de contenidos + botón de compra fijo en posts (21 dic)
 (function(){var b=document.querySelector('.blog-body');if(!b)return;var hs=[].slice.call(b.querySelectorAll('h2'));if(hs.length>=3){var toc=document.createElement('nav');toc.className='post-toc';toc.innerHTML='<strong>En este artículo</strong>';hs.forEach(function(h,i){if(!h.id)h.id='seccion-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);});b.insertBefore(toc,b.firstChild);}
 var buy=b.querySelector('a[href^="/producto/"]');if(buy){var s=document.createElement('a');s.className='sticky-buy';s.href=buy.href;s.textContent='Ver la oferta recomendada';document.body.appendChild(s);function upd(){s.classList.toggle('show',scrollY>700);}addEventListener('scroll',upd,{passive:true});upd();}})();
+// MVP comunidad: identidad animal + puntos locales (21 dic)
+(function(){var animals=[["🦝","Mapache"],["🦎","Ajolote"],["🐾","Tlacuache"],["🐕","Xolo"],["🦫","Capibara"],["🦉","Tecolote"]];
+function me(){try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');if(m)return m;}catch(e){}
+var a=animals[Math.floor(Math.random()*animals.length)];var m={emoji:a[0],alias:a[1]+Math.floor(100+Math.random()*900),points:0,votes:{}};
+localStorage.setItem('gangaka-cazador',JSON.stringify(m));return m;}
+function save(m){localStorage.setItem('gangaka-cazador',JSON.stringify(m));}
+var box=document.querySelector('.community-box');var mine=document.getElementById('mi-cazador');
+function renderMine(){if(!mine)return;var m=me();mine.innerHTML='<p style="font-size:2rem;margin:0">'+m.emoji+'</p><h2>'+m.alias+'</h2><p>'+m.points+' puntos · '+(m.points>=60?'Cazagangas':m.points>=15?'Rastreador':'Curioso')+'</p>';}
+renderMine();
+if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];var m=me();
+var div=document.createElement('div');div.innerHTML='<p><strong>¿Vale la pena?</strong></p>';
+[['Sí vale la pena',5],['No lo compres',5],['Lo quiero',3],['Paso',1]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.style.cssText='margin:4px;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer';
+b.onclick=function(){var mm=me();if(mm.votes[id]){div.innerHTML='<p>Ya opinaste aquí, '+mm.emoji+' '+mm.alias+'. Gracias por aportar.</p>';return;}
+mm.votes[id]=o[0];mm.points+=o[1];save(mm);div.innerHTML='<p>'+mm.emoji+' <strong>'+mm.alias+'</strong>, aporte guardado (+'+o[1]+' pts). Llevas '+mm.points+' puntos. <a href="/cazadores/">Ver Cazadores</a></p>';};
+div.appendChild(b);});box.appendChild(div);}})();

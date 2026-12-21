@@ -6924,6 +6924,16 @@ def build_site(out_dir: Path) -> dict:
         "/descubre/", "descubre",
         og_image=default_og,
     )
+    cazadores_tpl = (TEMPLATES_DIR / "cazadores.html").read_text(encoding="utf-8")
+    pages["/cazadores/"] = render_page(
+        site, rates, render_template(cazadores_tpl, {}) + build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Cazadores", "/cazadores/")], site["domain"],
+        ),
+        f"Cazadores de gangas — {site['site_name']}",
+        "Mayores aportadores del día y la semana en Gangaka: opina en un toque, gana medallas y estatus.",
+        "/cazadores/", "cazadores",
+        og_image=default_og,
+    )
     # Colecciones por impulso (/colecciones/...): feed de descubrimiento
     # indexable, generado del catálogo verificado (foto + afiliado + fecha).
     # Ahorro solo contra historial observado suficiente; nunca inventado.
