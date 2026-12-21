@@ -3793,3 +3793,18 @@ h3 {
 .blog-body a { color: var(--acento-texto); font-weight: 600; }
 .blog-body figure { margin: 1.6em 0; }
 .blog-body figcaption { font-size: 0.85rem; color: var(--tinta-2); margin-top: 0.5em; line-height: 1.5; }
+
+/* --- Formato Xataka mejorado (21 dic 2026) --- */
+.blog-post-inner { max-width: 720px; }
+.blog-post .eyebrow { letter-spacing: .14em; font-weight: 700; }
+.blog-post h1 { font-size: clamp(2rem, 6vw, 2.75rem); }
+.blog-deck, .blog-intro { font-size: clamp(1.25rem, 3.5vw, 1.6rem); line-height: 1.4; color: var(--tinta-2); margin: .6em 0 1.1em; text-wrap: pretty; }
+.blog-body { font-family: Charter, "Bitstream Charter", Georgia, "Times New Roman", serif; font-size: 1.1875rem; line-height: 1.68; }
+.blog-body p { font-size: 1.1875rem; margin-bottom: 1.35em; }
+.blog-body > p:first-of-type { font-size: 1.25rem; line-height: 1.62; }
+.blog-body h2 { font-size: clamp(1.55rem, 4.5vw, 1.95rem); margin-top: 2.4em; }
+.blog-body h3 { font-size: 1.3rem; }
+.blog-body em { font-style: italic; }
+.blog-body figure, .blog-body img { margin-block: 2em; }
+.key-points { background: var(--superficie); border: 1px solid var(--linea); border-left: 3px solid var(--acento); border-radius: var(--radius-md); padding: 1.1em 1.25em; margin: 1.6em 0; font-family: var(--font-sans); font-size: 1.02rem; line-height: 1.6; }
+@media (max-width: 640px) { .blog-body, .blog-body p { font-size: 1.125rem; line-height: 1.68; } }
