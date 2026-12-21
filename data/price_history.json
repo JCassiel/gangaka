@@ -3807,5 +3807,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 775.59,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "honor-watch-x5i",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 879.33,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-watch-4s-gps",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
