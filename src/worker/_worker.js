@@ -289,10 +289,12 @@ export default {
         const emoji = String(body?.emoji || "🦝").slice(0, 4);
         const product = String(body?.product || "").slice(0, 100);
         const action = String(body?.action || "").slice(0, 40);
-        const text = String(body?.text || "").slice(0, 300).replace(/https?:\/\/\S+/g, "");
+        let text = String(body?.text || "").slice(0, 180).replace(/https?:\/\/\S+/g, "").replace(/<[^>]*>/g, "");
+        const bad = /(puto|puta|mierda|pendejo|idiota|estupido|estúpido|imbecil|imbécil|culero|verga|pinche)/i;
+        if (bad.test(text) || /(union\s+select|drop\s+table|insert\s+into|delete\s+from|--|;\s*select)/i.test(text)) return new Response(null, { status: 422 });
         if (!alias || !product || !action || !env.CLICS_KV) return new Response(null, { status: 400 });
         const day = todayUTC();
-        const pts = action === "comentario" ? 15 : 5;
+        const pts = action === "comentario" ? 15 : action === "reporte_comentario" ? 10 : 5;
         const scoreKey = `comunidad:puntos:${day}:${alias}`;
         const cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
         await env.CLICS_KV.put(scoreKey, String(Math.min(cur + pts, 60)), { expirationTtl: 60*60*24*8 });
