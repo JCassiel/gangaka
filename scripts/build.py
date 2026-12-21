@@ -672,11 +672,15 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         return ""
     amount = float(price["amount"])
     currency = price.get("currency") or "MXN"
+    price_description = "último precio verificado"
+    source_date = price.get("source_date")
+    if is_valid_date(source_date):
+        price_description += f" ({format_date_es(source_date)})"
     default = amount / (52 * 3)
     needed_default = max(1, math.ceil(amount / 10))
     # «Tu límite de usos» (Astra 6.3 Light 20 dic): usos previstos x
     # objetivo por uso = precio máximo personal; veredicto contra el
-    # precio verificado de hoy, todo local. Defecto: 156 usos (3/sem
+    # último precio verificado, todo local. Defecto: 156 usos (3/sem
     # un año) x objetivo 10, el mismo objetivo editable de arriba.
     planned_default = 156
     max_default = planned_default * 10
@@ -686,14 +690,14 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         cat_hidden = " hidden"
     elif amount < max_default:
         verdict_default = (
-            "El precio verificado de hoy queda %s por debajo de tu tope."
-            % format_money(max_default - amount, currency))
+            f"El {price_description} queda "
+            f"{format_money(max_default - amount, currency)} por debajo de tu tope.")
         cat_hidden = " hidden"
     else:
         verdict_default = (
-            "El precio verificado de hoy queda %s por encima de tu "
-            "tope: espera una baja o mira gangas de esta categoría."
-            % format_money(amount - max_default, currency))
+            f"El {price_description} queda "
+            f"{format_money(amount - max_default, currency)} por encima de tu "
+            "tope: espera una baja o mira gangas de esta categoría.")
         cat_hidden = ""
     # «Precio para que convenga» (Astra 6.3 Light + Gemini Helio Alto
     # 20 dic): brecha en pesos y % (redondeado hacia arriba, Gemini)
@@ -701,12 +705,10 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
     if amount > max_default:
         pct_default = math.ceil((amount - max_default) / amount * 100)
         gap_default = (
-            "Precio para que convenga: %s — tendría que bajar %s "
-            "(−%d%% sobre el verificado de hoy). Es tu meta "
-            "matemática, no un pronóstico: nada indica que vaya a "
-            "bajar." % (format_money(max_default, currency),
-                        format_money(amount - max_default, currency),
-                        pct_default))
+            f"Precio para que convenga: {format_money(max_default, currency)} "
+            f"— tendría que bajar {format_money(amount - max_default, currency)} "
+            f"(−{pct_default}% sobre el {price_description}). "
+            "Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.")
     elif amount == max_default:
         gap_default = "Está justo en tu límite."
     else:
@@ -773,7 +775,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         # colapsado; el gancho con la cifra queda visible en el
         # resumen y el detalle se abre al tocar. Sin JS el details
         # sigue abriéndose y las cifras por defecto ya vienen.
-        '<div class="cost-per-use" data-amount="%s" data-currency="%s">'
+        '<div class="cost-per-use" data-amount="%s" data-currency="%s" '
+        'data-price-description="%s">'
         '<details class="cpu-box"><summary>'
         '<span class="eyebrow">COSTO POR USO</span> '
         "<span>Si lo usas <b data-cpu-uses>3</b> veces por semana "
@@ -801,8 +804,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "guarda en ningún servidor. Ese precio máximo puede ser tu "
         "precio objetivo en «Define tu precio ideal», abajo.</p>"
         "</details>"
-        '<p class="cost-per-use-note">Estimación con el precio '
-        "verificado de esta ficha; no incluye envío ni consumibles.%s"
+        '<p class="cost-per-use-note">Estimación con el %s. '
+        "No incluye envío ni consumibles.%s"
         "%s</p>"
         "</details></div>"
         "<script>(function(){var b=document.currentScript.previousElementSibling;"
@@ -819,7 +822,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "gp=b.querySelector('[data-cpu-gap]'),"
         "nd=b.querySelector('[data-cpu-needed]'),"
         "wk=b.querySelector('[data-cpu-weeks]'),"
-        "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
+        "a=parseFloat(b.dataset.amount),c=b.dataset.currency,"
+        "priceDescription=b.dataset.priceDescription;"
         "function m(v){return '$'+v.toLocaleString('es-MX',"
         "{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}"
         "function f(){u.textContent=s.value;"
@@ -828,10 +832,11 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "r.textContent=m(a/(52*s.value));"
         "if(pl&&mx&&vd){var pv=parseFloat(pl.value),tv2=tg?parseFloat(tg.value):0;"
         "if(pv>0&&tv2>0){var cap=pv*tv2;mx.textContent=m(cap);"
-        "vd.textContent=a<=cap?'El precio verificado de hoy queda '+m(cap-a)+' por debajo de tu tope.'"
-        ":'El precio verificado de hoy queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
+        "vd.textContent=a===cap?'En tu tope exacto. Sin envío ni consumibles.'"
+        ":'El '+priceDescription+' queda '+(a<cap?m(cap-a)+' por debajo de tu tope.'"
+        ":m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.');"
         "if(ct)ct.hidden=a<=cap;"
-        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el verificado de hoy). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
+        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el '+priceDescription+'). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
         "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;if(gp)gp.textContent='Ingresa al menos 1 uso y un objetivo mayor a cero.';}}"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
@@ -845,11 +850,12 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "var v=parseFloat(tg.value);"
         "nd.textContent=v>0?Math.max(1,Math.ceil(a/v))+' veces':'—';f();});}"
         "f();})();</script>"
-    ) % (amount, currency, format_money(default, currency), currency,
+    ) % (amount, currency, html.escape(price_description, quote=True),
+         format_money(default, currency), currency,
          needed_default,
          max(1, math.ceil(needed_default / 3)),
          planned_default, format_money(max_default, currency),
-         verdict_default, cat_link, gap_default, base_note,
+         verdict_default, cat_link, gap_default, price_description, base_note,
          compare_html)
 
 def warning_html(product: dict) -> str:

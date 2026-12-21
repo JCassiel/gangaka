@@ -2,6 +2,8 @@
 a MXN): solo con precio verificado de monto único, valor por defecto
 renderizado en servidor, sin tocar el enlace de afiliado."""
 
+import pytest
+
 import build as B
 
 
@@ -86,13 +88,27 @@ def test_precio_para_que_convenga_brecha_y_meta():
     # Astra+Gemini 20 dic: brecha pesos + % hacia arriba, meta no pronóstico.
     html = B.cost_per_use_html(_alt("este", 2000.0))  # tope 1560, brecha 440 = 22%
     assert "Precio para que convenga: $1,560 MXN" in html
-    assert "tendría que bajar $440 MXN (−22% sobre el verificado de hoy)" in html
+    assert "tendría que bajar $440 MXN (−22% sobre el último precio verificado (19 dic 2026))" in html
     assert "no un pronóstico: nada indica que vaya a bajar" in html
     assert "data-cpu-gap" in html
     barato = B.cost_per_use_html(_alt("este", 1000.0))
     assert "Ya cumple tu objetivo por uso." in barato
     exacto = B.cost_per_use_html(_alt("este", 1560.0))
     assert "Está justo en tu límite." in exacto
+
+
+@pytest.mark.parametrize(("source_date", "description"), [
+    ("2026-12-02", "último precio verificado (2 dic 2026)"),
+    ("2026-12-21", "último precio verificado (21 dic 2026)"),
+    (None, "último precio verificado"),
+])
+def test_calculadora_usa_fecha_de_la_observacion(source_date, description):
+    html = B.cost_per_use_html(_alt("este", 2000.0, source_date=source_date))
+    assert f'data-price-description="{description}"' in html
+    assert f"El {description} queda $440 MXN por encima de tu tope" in html
+    assert f"sobre el {description}" in html
+    assert f"Estimación con el {description}." in html
+    assert "verificado de hoy" not in html
 
 
 def test_calculadora_colapsada_con_gancho_visible():
