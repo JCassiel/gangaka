@@ -6590,15 +6590,19 @@ def build_site(out_dir: Path) -> dict:
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
     for p in sorted(publishable, key=lambda p: p["id"]):
         price = p["price"]
+        analysis_post = post_by_product.get(p["id"])
         if price["status"] == "verified":
             note = price.get("note") or "Precio verificado."
             source = price.get("source") or "Sin fuente registrada"
-            source_date = price.get("source_date") or "—"
+            price_observation = (
+                f"Precio observado el {format_date_es(price['source_date'])}."
+            )
         else:
             note = ("Precio por verificar contra la API del marketplace. "
                     "Esta ficha existe para seguir el producto; el precio "
                     "aparece cuando se verifique.")
-            source, source_date = "Pendiente de verificación", "—"
+            source = "Pendiente de verificación"
+            price_observation = "Precio pendiente de verificación."
         ctx = {
             "niche": p["niche"],
             "niche_label": NICHES[p["niche"]]["title"],
@@ -6608,11 +6612,9 @@ def build_site(out_dir: Path) -> dict:
             "price_html": ficha_price_html(p, rates),
             "checkout_html": checkout_html(p),
             "door_cost_link_html": (
-                f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
+                f'<p class="product-blog-link"><a href="/blog/{analysis_post["slug"]}/">'
                 "¿Vale la pena? Lee el análisis completo →</a></p>"
-            ) if p["id"] in post_by_product else (
-                '<p class="product-blog-link">Análisis completo próximamente</p>'
-            ),
+            ) if analysis_post else "",
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
             "cost_per_use_html": cost_per_use_html(p, publishable),
@@ -6641,12 +6643,14 @@ def build_site(out_dir: Path) -> dict:
                     f"Problema con la oferta: {p['id']}")
             ),
             "blog_post_link_html": (
-                f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
+                f'<p class="product-blog-link"><a href="/blog/{analysis_post["slug"]}/">'
                 "Leer el análisis completo en el blog →</a></p>"
-            ) if p["id"] in post_by_product else "",
+            ) if analysis_post else "",
             "price_note": note,
             "price_source": source,
-            "price_source_date": source_date,
+            "price_observation": price_observation,
+            "analysis_status": ("Análisis editorial publicado" if analysis_post
+                                else "Evaluación editorial pendiente"),
             "product_image_html": product_image_html(p),
             "cheaper_html": cheaper_alternatives_html(
                 p, publishable, stores_by_id) + plus_100_html(

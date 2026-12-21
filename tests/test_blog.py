@@ -279,6 +279,24 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "/blog/ayn-thor-base/" in blog_index
 
 
+@pytest.mark.parametrize(("product_id", "analysis_published"), [
+    ("ayn-thor-base", True),
+    ("ugreen-hub-7-puertos-usb30", False),
+    ("8bitdo-ultimate-2c-bluetooth", False),  # Tiene un borrador.
+])
+def test_lectura_rapida_distingue_precio_de_evaluacion(
+        published_site, product_id, analysis_published):
+    out, _ = published_site
+    ficha = read(out, "producto", product_id, "index.html")
+    notes = ficha.split('<div class="product-notes">', 1)[1].split("</div>", 1)[0]
+    assert "Precio observado el " in notes
+    assert ("Análisis editorial publicado" in notes) == analysis_published
+    assert ("Evaluación editorial pendiente" in notes) != analysis_published
+    assert (f'href="/blog/{product_id}/"' in ficha) == analysis_published
+    assert "cumple lo que promete" not in notes
+    assert "no es gama alta" not in notes
+
+
 def test_blog_sin_nombre_personal(published_site):
     out, _ = published_site
     for page in (out / "blog").rglob("*.html"):
