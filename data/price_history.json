@@ -3933,5 +3933,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 409.98,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "fifine-lavalier-m6-usb-c",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 870.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-microfono-usb-rgb",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
