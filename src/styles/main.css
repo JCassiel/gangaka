@@ -3847,3 +3847,7 @@ h3 {
 .community-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--acento,#ff6b00); color: #fff; font-weight: 800; text-decoration: none; }
 /* Botones lima/naranja: texto negro legible (Cassiel 21 dic) */
 .sticky-buy, .community-btn { color: #111; }
+/* Fluido y legible (Cassiel 21 dic): texto grande, poco en pantalla */
+body { font-size: 18px; line-height: 1.6; }
+.community-box p, .product-note-text { font-size: 1.12rem; line-height: 1.65; }
+.community-box button { font-size: 1.05rem; min-height: 48px; }
