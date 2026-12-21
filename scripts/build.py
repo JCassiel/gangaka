@@ -3263,6 +3263,7 @@ def share_html(text: str, path: str, domain: str = "gangaka.com",
          + urllib.parse.quote(text, safe="")
          + "&url=" + urllib.parse.quote(target("x"), safe=""))
     copy_url = target("copy_link")
+    return ''  # compartir ahora son 2 iconos sobre la foto (21 dic)
     return (
         '<div class="follow-box">'
         '<p class="eyebrow">PÁSALE LA OFERTA A ALGUIEN</p>'
