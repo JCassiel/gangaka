@@ -2293,7 +2293,7 @@ var buy=b.querySelector('a[href^="/producto/"]');if(buy){var s=document.createEl
 // MVP comunidad: identidad animal + puntos locales (21 dic)
 (function(){var animals=[["🦝","Mapache"],["🦎","Ajolote"],["🐾","Tlacuache"],["🐕","Xolo"],["🦫","Capibara"],["🦉","Tecolote"]];
 function me(){try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');if(m)return m;}catch(e){}
-var a=animals[Math.floor(Math.random()*animals.length)];var m={emoji:a[0],alias:a[1]+Math.floor(100+Math.random()*900),points:0,votes:{}};
+var adj=['Ahorrador','Desconfiado','Impulsivo','Zen','Cazador','Precavido','Dormido','Feliz','Astuto','Curioso','Legendario','DeQuincena'];var a=animals[Math.floor(Math.random()*animals.length)];var m={emoji:a[0],alias:a[1]+adj[Math.floor(Math.random()*adj.length)]+Math.floor(10+Math.random()*90),points:0,votes:{}};
 localStorage.setItem('gangaka-cazador',JSON.stringify(m));return m;}
 function save(m){localStorage.setItem('gangaka-cazador',JSON.stringify(m));}
 var box=document.querySelector('.community-box');var mine=document.getElementById('mi-cazador');
