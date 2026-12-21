@@ -3602,5 +3602,30 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 508.58,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-flowbuds-n55",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 483.16,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-flowbuds-n55",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1098.73,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "baseus-bowie-mh1",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]
