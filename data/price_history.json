@@ -3915,5 +3915,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 891.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "qcy-melobuds-n70",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1028.38,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "soundpeats-cove-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
