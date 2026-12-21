@@ -3951,5 +3951,73 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 428.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "baseus-cargador-coche-160w",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 428.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "baseus-cargador-coche-160w",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 2847.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "nothing-ear",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 2152.84,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "nothing-ear",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1507.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-13-en-1-hub",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1345.89,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-13-en-1-hub",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 864.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-max5c",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 723.39,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-max5c",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
