@@ -1,51 +1,74 @@
 ---
 slug: comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-21
 type: listicle
-title: "GameSir G7 SE vs 8BitDo Ultimate 2: cuál control comprar"
-description: "Alámbrico para Xbox y PC contra inalámbrico con base de carga: precios, joysticks y para quién conviene cada uno, con cifras verificadas."
+title: "¿Control por MX$842 o MX$922? GameSir G7 SE vs 8BitDo Ultimate 2 (2026)"
+description: "Verificado 21 dic: G7 SE MX$841.77 en checkout con cupón y Coins; Ultimate 2 MX$921.77. Cable para Xbox contra inalámbrico con base para PC."
 image: comparativa-gamesir-g7-se-vs-8bitdo-ultimate-2.jpg
 image_alt: "Dos controles de videojuegos, uno alámbrico y uno en base de carga"
+buy_products: ["gamesir-g7-se", "8bitdo-ultimate-2"]
 ---
 
-Dos controles con 4.9/5, dos filosofías opuestas. El [GameSir G7 SE](/producto/gamesir-g7-se/) es alámbrico para Xbox y PC; el [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/) es inalámbrico con base de carga para PC y Android. Cuestan casi lo mismo, así que la decisión no es de precio: es de cómo juegas.
+**Si juegas en PC, yo compraría el 8BitDo Ultimate 2.** No por los joysticks ni por la marca: porque **no tiene cable**, vive en su base de carga y siempre está listo cuando te sientas a jugar.
 
-## Precio verificado
+¿Y si juegas en Xbox? Entonces no hay debate: **el GameSir G7 SE es el tuyo**, y encima hoy sale más barato al pagar. Te explico por qué, como se lo explicaría a un amigo.
 
-- **G7 SE:** MX$920.50 en ficha, MX$902.01 en checkout verificado. Tienda oficial de GameSir, 4.9/5 (963 reseñas), más de 4,000 vendidos, 56 disponibles.
-- **Ultimate 2:** MX$912.87 en ficha, MX$912.87 en checkout verificado. Tienda oficial de 8Bitdo, 4.9/5 (1,219 reseñas), más de 5,000 vendidos, solo quedan 3. Ojo: su lista de MX$10,031.30 está claramente inflada; el precio vivo es el ancla real, no ese descuento.
+## Primero, el precio real (no el de la foto)
 
-En ficha el Ultimate 2 sale MX$7.63 más barato; en checkout el G7 SE sale MX$10.86 más barato. Es un empate técnico: no dejes que el precio decida por ti.
+Los dos se anuncian casi igual: **MX$941 el G7 SE y MX$922 el Ultimate 2** en ficha. Pero al llegar a pagar la historia cambia.
 
-## Joysticks: Hall Effect contra TMR
+El G7 SE trae un cupón de tienda de **MX$80** que se aplica solo, y con los Coins de la cuenta el total verificado hoy quedó en **MX$842**. Sin Coins serían MX$861, y sin cupón, los MX$941 completos.
 
-Los dos usan tecnología magnética para evitar el drift, pero distinta. El G7 SE lleva joysticks Hall Effect; el Ultimate 2 lleva joysticks TMR. En la práctica, los dos resuelven el mismo problema (el desgaste por contacto de los potenciómetros tradicionales) y ninguno de los dos tiene ventaja demostrada en las fichas verificadas. Si el drift es tu trauma, cualquiera de los dos te cubre.
+El Ultimate 2, en cambio, **paga lo que anuncia: MX$922** en checkout, sin cupones aplicados. Y ojo con su precio tachado de más de MX$10,000: **es un ancla inflada, no un descuento real.** No dejes que ese número te emocione.
 
-## Conexión y uso
+O sea: **hoy el de cable sale unos MX$80 más barato en puerta**, si tu cuenta recibe el cupón.
 
-Aquí está la diferencia real. El G7 SE es alámbrico: lo conectas y juegas, sin batería, sin emparejar, sin base. Funciona en Xbox y PC. El Ultimate 2 es inalámbrico 2.4G con base de carga: lo dejas en la base y siempre está cargado, y juegas sin cable en PC o Android. Además trae gatillos conmutables y control de movimiento, que el G7 SE no presume en su ficha verificada.
+## ¿Cómo se siente usar cada uno?
 
-El punto débil del Ultimate 2 es de variantes: la verificada es la 2.4G con base de carga para PC y Android, no la variante Bluetooth para Switch. Si lo quieres para Switch, este no es: busca la variante Bluetooth (o el [Ultimate 2C Bluetooth](/producto/8bitdo-ultimate-2c/), que también está en Gangaka).
+El **GameSir G7 SE** es el control sin dramas. Lo conectas por cable a tu Xbox o PC y juegas: **sin batería que cargar, sin emparejar, sin base ocupando escritorio.** Si juegas sentado frente a la pantalla, el cable ni se nota, y a cambio nunca te deja tirado a mitad de partida.
 
-## Los dos, lado a lado
+Su límite es obvio: **siempre vas a estar atado al cable**, y no trae los extras de su rival.
 
-| | G7 SE | Ultimate 2 |
+El **8BitDo Ultimate 2** se siente más «de sala». Juegas sin cable en PC o Android, y al terminar lo dejas en su **base de carga**, así que siempre amanece cargado. Suma **gatillos conmutables** (útiles si alternas entre shooters y juegos de carreras) y control de movimiento.
+
+Su trampa es de variante: el verificado aquí es el **2.4G para PC y Android, no el Bluetooth para Switch.** Si lo quieres para Switch, este no es el tuyo; para eso está el [8BitDo Ultimate 2C Bluetooth](/producto/8bitdo-ultimate-2c-bluetooth/), que también seguimos en Gangaka.
+
+## ¿Y el famoso drift?
+
+Los dos usan joysticks magnéticos para evitarlo: **Hall Effect en el G7 SE, TMR en el Ultimate 2.** En la práctica resuelven el mismo problema y ninguno demostró ventaja sobre el otro en las fichas verificadas.
+
+Traducción: **si el drift es tu trauma, cualquiera de los dos te cubre.** No decidas por esto.
+
+## ¿Para quién es cada uno?
+
+**Compra el 8BitDo Ultimate 2 si** juegas en PC o Android y quieres olvidarte del cable, con base de carga y gatillos conmutables. Es el mejor de los dos en experiencia: **4.9 estrellas con 1,282 reseñas** y más de 5,000 vendidos. Ver la [ficha del 8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/).
+
+**Compra el GameSir G7 SE si** juegas en Xbox, o en PC sentado al escritorio donde el cable no estorba. Es el **mejor calidad-precio hoy**: MX$842 verificados en checkout con cupón y Coins, 4.9 estrellas con 957 reseñas y más de 4,000 vendidos. Ver la [ficha del GameSir G7 SE](/producto/gamesir-g7-se/).
+
+**No compres ninguno si** lo quieres para Switch (ninguno de estos dos es para eso) o si necesitas entrega antes de fin de año: el Ultimate 2 llega entre el **30 dic y el 11 ene**, y el G7 SE entre el **31 dic y el 13 ene**. Si no te urge, sigue [descubriendo gangas deslizando](/descubre/) o revisa [las ofertas de hoy](/hoy/).
+
+## Mi veredicto
+
+**El mejor es el Ultimate 2** si tu plataforma es PC o Android: sin cable y siempre cargado se siente de otro nivel por MX$922.
+
+**El que da más por menos hoy es el G7 SE**: MX$842 en checkout verificado, sin batería que cuidar, y es el único de los dos que funciona en Xbox.
+
+El equivocado no es el más caro ni el más barato: **es el que compras para la plataforma que no tienes.**
+
+## Los datos finos, por si quieres revisarlos
+
+| | GameSir G7 SE | 8BitDo Ultimate 2 |
 | --- | --- | --- |
-| Precio en ficha | MX$920.50 | MX$912.87 |
-| Checkout verificado | MX$902.01 | MX$912.87 |
+| Precio en ficha | MX$940.63 | MX$921.77 |
+| Checkout verificado 21 dic | MX$841.77 con cupón −MX$80 y Coins −MX$18.86 | MX$921.77 sin cupones |
 | Conexión | Alámbrico | Inalámbrico 2.4G + base de carga |
-| Plataforma | Xbox y PC | PC y Android |
+| Plataforma | Xbox Series X/S, Xbox One y PC | PC, Android, Steam, Raspberry Pi |
 | Joysticks | Hall Effect | TMR |
 | Extras | — | Gatillos conmutables, control de movimiento |
-| Valoración | 4.9/5 (963 reseñas) | 4.9/5 (1,219 reseñas) |
+| Valoración | 4.9/5 (957 reseñas) | 4.9/5 (1,282 reseñas) |
 | Vendidos | Más de 4,000 | Más de 5,000 |
+| Entrega estimada | 31 dic – 13 ene | 30 dic – 11 ene |
 | Tienda | Oficial de GameSir | Oficial de 8Bitdo |
 
-En ficha el Ultimate 2 sale MX$7.63 más barato; en checkout el G7 SE sale MX$10.86 más barato. Con los dos en 4.9/5 y miles de ventas, la decisión es de uso, no de precio: cable y Xbox, o inalámbrico con base y Android.
-
-## Veredicto
-
-**Compra el Ultimate 2 si juegas en PC o Android y quieres jugar sin cable**, con base de carga y gatillos conmutables. **Compra el G7 SE si juegas en Xbox o en PC sentado al escritorio**, donde el cable no estorba y quieres un control que no depende de batería. Los dos tienen 4.9/5 y miles de ventas; el equivocado es el que compras para la plataforma que no es.
-
-Precios verificados en vivo el 4 de diciembre de 2026. Los cupones de Cyber Monday vencieron el 3 de diciembre a las 19:59 CT, por eso los totales en checkout subieron frente a la verificación del 3 de diciembre. En AliExpress el total final varía por cuenta y cupones.
+Precios verificados en vivo el 21 de diciembre de 2026 en AliExpress, con envío gratis a México y sin línea de impuesto separada en el resumen. El total final varía por cuenta, cupones y Coins: revisa tu checkout antes de pagar.

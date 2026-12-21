@@ -4061,5 +4061,21 @@
     "product_id": "anbernic-rg35xx-pro",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 940.63,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "gamesir-g7-se",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 921.77,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "8bitdo-ultimate-2",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

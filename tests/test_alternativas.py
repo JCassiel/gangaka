@@ -139,7 +139,7 @@ def test_guia_cifras_coinciden_con_catalogo():
     history = load("price_history.json")
     # (hoy, mínimo observado) de cada ejemplo de la tabla.
     casos = {
-        "gamesir-g7-se": (920.50, 768.52),
+        "gamesir-g7-se": (940.63, 768.52), # reverificado 21 dic 2026
         "mario-kart-world-switch-2": (1364.75, 1364.75),
         "anker-soundcore-space-q45": (1599.01, 1557.69),
         "huawei-freeclip-2": (2451.34, 2299.00),
@@ -151,10 +151,10 @@ def test_guia_cifras_coinciden_con_catalogo():
         rd = B.real_discount(p, history)
         assert rd["status"] == "ok"
         assert rd["min"] == minimo
-    # Ultimate 2: lista inflada 12.4× el mínimo.
+    # Ultimate 2: lista inflada 12.7× el mínimo (reverificado 21 dic).
     rd = B.real_discount(by_id["8bitdo-ultimate-2"], history)
     assert rd["inflada"] is True
-    assert round(rd["ratio"], 1) == 12.4
+    assert round(rd["ratio"], 1) == 12.7
     # FreeClip 2: el tope de coherencia (79 -> 59).
     score = B.value_score(by_id["huawei-freeclip-2"], history)
     assert score["capped"] is True
