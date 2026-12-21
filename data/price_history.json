@@ -3627,5 +3627,23 @@
     "product_id": "baseus-bowie-mh1",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 464.37,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-nexode-65w-cd244",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 653.39,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-nexode-100w-gan-pared",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
