@@ -2341,3 +2341,9 @@ q.innerHTML='<span>¿Vale la pena?</span>';
 [['👍','si'],['👎','no']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];
 b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad(x[1],id);q.innerHTML='<span>Gracias por opinar ✓</span>';};q.appendChild(b);});
 bar.prepend(q);})();
+// Perfil enriquecido (21 dic)
+(function(){var mine=document.getElementById('mi-cazador');if(!mine)return;var m;try{m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');}catch(e){}
+if(!m)return;var votes=Object.keys(m.votes||{}).length;
+var nivel=m.points>=500?'Leyenda del Radar':m.points>=200?'Maestro del ahorro':m.points>=100?'Sabueso de ofertas':m.points>=60?'Cazagangas':m.points>=15?'Rastreador':'Curioso';
+var badges=[];if(votes>=3)badges.push('👀 Primera mirada');if(votes>=25)badges.push('🧭 Explorador');if(m.points>=500)badges.push('🏆 Leyenda del Radar');
+mine.innerHTML='<p style="font-size:3rem;margin:0">'+m.emoji+'</p><h2>'+m.alias+'</h2><p><strong>'+nivel+'</strong> · '+m.points+' puntos · '+votes+' productos opinados</p>'+(badges.length?'<p>'+badges.join(' · ')+'</p>':'<p>Tu primera insignia llega al opinar en 3 productos.</p>')+'<p><a href="/seguimientos/">Mi lista de deseos y precios</a></p>';})();
