@@ -2307,3 +2307,6 @@
   }
 })();// Barra de progreso de lectura en posts (21 dic)
 (function(){var b=document.querySelector('.blog-body');if(!b)return;var bar=document.createElement('div');bar.className='reading-progress';document.body.appendChild(bar);function upd(){var r=b.getBoundingClientRect();var total=b.offsetHeight-innerHeight;var done=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));bar.style.width=(done*100)+'%';}addEventListener('scroll',upd,{passive:true});upd();})();
+// Índice de contenidos + botón de compra fijo en posts (21 dic)
+(function(){var b=document.querySelector('.blog-body');if(!b)return;var hs=[].slice.call(b.querySelectorAll('h2'));if(hs.length>=3){var toc=document.createElement('nav');toc.className='post-toc';toc.innerHTML='<strong>En este artículo</strong>';hs.forEach(function(h,i){if(!h.id)h.id='seccion-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);});b.insertBefore(toc,b.firstChild);}
+var buy=b.querySelector('a[href^="/producto/"]');if(buy){var s=document.createElement('a');s.className='sticky-buy';s.href=buy.href;s.textContent='Ver la oferta recomendada';document.body.appendChild(s);function upd(){s.classList.toggle('show',scrollY>700);}addEventListener('scroll',upd,{passive:true});upd();}})();
