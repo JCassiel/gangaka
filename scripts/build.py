@@ -2031,8 +2031,7 @@ def product_price_signal(product: dict, history: list) -> str:
         else:
             cheaper_html = f" · No estuvo más barato en {days} días registrados"
     if days < MIN_OBSERVATIONS_HISTORICO:
-        return (f'<span class="price-signal">¿Está barato? Recopilando historial '
-                f'· {days} de {MIN_OBSERVATIONS_HISTORICO} días{cheaper_html}</span>')
+        return ""  # sin historial no se muestra nada (Cassiel 21 dic)
 
     amounts = [o["amount"] for o in obs]
     typical = statistics.median(amounts)
