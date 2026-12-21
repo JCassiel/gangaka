@@ -676,7 +676,7 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
     needed_default = max(1, math.ceil(amount / 10))
     # «Tu límite de usos» (Astra 6.3 Light 20 dic): usos previstos x
     # objetivo por uso = precio máximo personal; veredicto contra el
-    # precio verificado de hoy, todo local. Defecto: 156 usos (3/sem
+    # precio de la ficha, todo local. Defecto: 156 usos (3/sem
     # un año) x objetivo 10, el mismo objetivo editable de arriba.
     planned_default = 156
     max_default = planned_default * 10
@@ -686,12 +686,12 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         cat_hidden = " hidden"
     elif amount < max_default:
         verdict_default = (
-            "El precio verificado de hoy queda %s por debajo de tu tope."
+            "El precio de la ficha queda %s por debajo de tu tope."
             % format_money(max_default - amount, currency))
         cat_hidden = " hidden"
     else:
         verdict_default = (
-            "El precio verificado de hoy queda %s por encima de tu "
+            "El precio de la ficha queda %s por encima de tu "
             "tope: espera una baja o mira gangas de esta categoría."
             % format_money(amount - max_default, currency))
         cat_hidden = ""
@@ -702,7 +702,7 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         pct_default = math.ceil((amount - max_default) / amount * 100)
         gap_default = (
             "Precio para que convenga: %s — tendría que bajar %s "
-            "(−%d%% sobre el verificado de hoy). Es tu meta "
+            "(−%d%% sobre el precio de la ficha). Es tu meta "
             "matemática, no un pronóstico: nada indica que vaya a "
             "bajar." % (format_money(max_default, currency),
                         format_money(amount - max_default, currency),
@@ -828,10 +828,10 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "r.textContent=m(a/(52*s.value));"
         "if(pl&&mx&&vd){var pv=parseFloat(pl.value),tv2=tg?parseFloat(tg.value):0;"
         "if(pv>0&&tv2>0){var cap=pv*tv2;mx.textContent=m(cap);"
-        "vd.textContent=a<=cap?'El precio verificado de hoy queda '+m(cap-a)+' por debajo de tu tope.'"
-        ":'El precio verificado de hoy queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
+        "vd.textContent=a<=cap?'El precio de la ficha queda '+m(cap-a)+' por debajo de tu tope.'"
+        ":'El precio de la ficha queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
         "if(ct)ct.hidden=a<=cap;"
-        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el verificado de hoy). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
+        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el precio de la ficha). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
         "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;if(gp)gp.textContent='Ingresa al menos 1 uso y un objetivo mayor a cero.';}}"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
