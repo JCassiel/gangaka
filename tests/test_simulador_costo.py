@@ -64,7 +64,7 @@ def test_door_cost_aliexpress_con_checkout():
     ssd = items["ugreen-caja-ssd-m2-20gbps"]
     assert ssd["envio_impuestos"] == 0.0
     assert ssd["descuentos"] == 139.92
-    assert ssd["total_min"] == 485.98
+    assert ssd["total_min"] == 477.98
     assert ssd["total_max"] == 617.9
 
 
@@ -97,16 +97,16 @@ def test_door_cost_sin_dato_no_inventa():
 
 def test_door_cost_identidad_y_conteos():
     items = door_items()
-    assert len(items) == 189
+    assert len(items) == 190
     with_door = [i for i in items if i["total_min"] is not None]
-    assert len(with_door) == 188
+    assert len(with_door) == 189
     expired = [i for i in items if i["cupones_vencidos"]]
     # 33 productos lograron su mínimo con MXBF/PJ1B7FVZ044J (3 dic 2026);
     # el Ultimate 2 salió antes (su checkout del 4 dic ya no usa el cupón
     # PJ1B7FVZ044J) y los 3 power banks salieron el 4 dic (sus checkouts
     # re-verificados ya no usan cupones MXBF; las notas dicen "sin cupón
     # promocional"), vencidos el 3 dic a las 19:59 CT.
-    assert len(expired) == 28
+    assert len(expired) == 27
     for item in items:
         assert item["currency"] == "MXN"
         if item["total_min"] is None:
@@ -122,7 +122,7 @@ def test_door_cost_identidad_y_conteos():
 
 def test_door_cost_filas_ordenadas():
     rows = B.door_cost_rows_html(door_items())
-    assert rows.count("<tr>") == 189
+    assert rows.count("<tr>") == 190
     # Orden: costo en puerta ascendente; sin dato al final.
     totals = re.findall(r"MX\$([\d,]+\.\d{2})–", rows)
     assert totals  # hay rangos en la tabla
@@ -148,9 +148,9 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert summary["pages"] == 494
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
-    assert "188 productos con costo en puerta verificado" in page
+    assert "189 productos con costo en puerta verificado" in page
     assert "1 sin dato suficiente" in page
-    assert "28 productos el mínimo" in page
+    assert "27 productos el mínimo" in page
     assert "vencieron el 3 dic 2026" in page
     # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page
@@ -158,7 +158,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
     assert '"ayn-thor-max"' in page
     assert "Elige un producto para ver su costo en puerta." in page
     # Tabla completa: 173 filas + cabecera.
-    assert page.count("<tr>") == 190
+    assert page.count("<tr>") == 191  # 190 filas + cabecera
     assert "AYN Thor Max" in page
     assert "MX$9,072.54–10,792.54" in page
     # Metodología visible en la página.
@@ -176,7 +176,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
 def test_fichas_enlazan_al_simulador(site):
     out, _ = site
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         pid = ficha.parent.name

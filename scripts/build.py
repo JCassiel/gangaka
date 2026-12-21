@@ -2636,7 +2636,7 @@ def coupon_store_html(coupon: dict, products_by_id: dict,
     source = set(coupon.get("source_products") or [])
     items = []
     for prod in products_by_id.values():
-        if prod["id"] in source or first_linked_store(prod) != store_id:
+        if prod.get("id") in source or first_linked_store(prod) != store_id:
             continue
         price = prod.get("price") or {}
         if price.get("status") != "verified" or price.get("currency") != "MXN":

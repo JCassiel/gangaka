@@ -11,6 +11,8 @@
   --tinta: #F2EFE6;
   --tinta-2: #A8B5AC;
   --linea: rgba(242, 239, 230, 0.14);
+  --border: var(--linea);
+  --borde: var(--linea);
   --linea-fuerte: rgba(242, 239, 230, 0.28);
   --acento: #C8F542;
   --acento-tinta: #0E1513;
@@ -453,7 +455,7 @@ h3 {
   .brand-name { font-size: 0.92rem; }
   .site-nav--primary { flex: 0 1 auto; margin: 0 auto; padding: 2px; gap: 0;
     background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px; }
-  .site-nav--primary a { min-height: 36px; padding: 6px 9px; font-size: 0.78rem; border-radius: 999px; }
+  .site-nav--primary a { min-height: 44px; padding: 6px 9px; font-size: 0.78rem; border-radius: 999px; }
   .header-actions { margin-left: 0; gap: 4px; }
   .button.theme-toggle, .button.menu-toggle { width: 44px; height: 44px; min-width: 44px;
     display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 12px; }

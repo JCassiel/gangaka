@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: 2026-12-02
 type: product
 product_id: 1more-open-ear-s21
-draft: false
+draft: true
 ---
 
 Hay días en los que quieres música sin aislarte del mundo: caminar, trabajar en casa, hacer ejercicio sin perderte lo que pasa alrededor. Los audífonos de clip abierto (open-ear) resuelven justo eso: se enganchan a la oreja sin tapar el canal auditivo. El 1MORE Open Ear S21 trae sonido LDAC, Bluetooth 6.0 y 26 horas de batería por MX$647.84 en la ficha — el mismo nicho que el FreeClip, a una fracción de su precio.

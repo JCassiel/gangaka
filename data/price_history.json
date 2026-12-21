@@ -3449,5 +3449,90 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 539.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "ugreen-hitune-s3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 666.61,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "ugreen-hitune-s3",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 592.21,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "cubot-x3",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 673.49,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "cubot-x3",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3561.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "1more-penta-driver-p50",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3561.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "1more-penta-driver-p50",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 835.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "1more-sonoflow-mini-hq20",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 835.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "1more-sonoflow-mini-hq20",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 812.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "8bitdo-ultimate-3c-plus",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 812.9,
+  "currency": "MXN",
+  "date": "2026-12-20",
+  "product_id": "8bitdo-ultimate-3c-plus",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

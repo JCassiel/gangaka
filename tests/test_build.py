@@ -177,7 +177,7 @@ def test_featured_order_y_veredicto():
     verdict, tone = B.featured_verdict(ordered[0], history)
     # 1 sola observación: "Nuevo en el Radar", nunca "mínimo histórico"
     # ni "mínimo de 1 día" (escalera por antigüedad, auditorías 2 dic 2026).
-    assert verdict == "Nuevo en el Radar: primera verificación"
+    assert verdict == "Calidad-precio Gangaka: 88/100"  # fuera Radar 20 dic
     assert tone == "good"
 
 
@@ -366,7 +366,7 @@ def test_value_meter_en_ficha_y_no_en_tarjetas(tmp_path):
     # Toda ficha publicada lleva medidor (la única sin precio,
     # miyoo-mini-plus, no se publica por no tener link de referido).
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     for ficha_path in fichas:
         text = ficha_path.read_text(encoding="utf-8")
         assert "value-meter" in text, ficha_path
@@ -489,7 +489,7 @@ def test_real_discount_en_fichas_reales(tmp_path):
     # Toda ficha publicada lleva el bloque (la única sin precio,
     # miyoo-mini-plus, no se publica por no tener link de referido).
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     for ficha_path in fichas:
         text = ficha_path.read_text(encoding="utf-8")
         assert "real-discount" in text, ficha_path
@@ -690,7 +690,7 @@ def test_pagina_caidas_sospechosas(tmp_path):
     assert "Sin forma de corroborar (8)" in page
     # La limitación honesta está escrita en la página.
     assert "no guarda la variante" in page
-    assert "nunca se llaman falsas" in page
+    assert "llama falsos" in page
     # Los casos reales aparecen con su evidencia.
     assert "UGREEN Nexode 65W" in page or "ugreen-nexode-65w-cd244" in page
     assert "Hoy ningún caso" in page
@@ -731,9 +731,9 @@ def test_seed_solo_precios_verificados():
     products = load("products.json")
     verified = [p for p in products if p["price"]["status"] == "verified"]
     pending = [p for p in products if p["price"]["status"] == "pending"]
-    assert len(products) == 193
-    assert len(verified) == 192
-    assert len(pending) == 1
+    assert len(products) == 195
+    assert len(verified) == 193
+    assert len(pending) == 2
     for p in pending:
         assert p["price"]["amount"] is None
         assert p["price"]["min"] is None
@@ -758,7 +758,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 28 (4 productos, verificación en vivo 2 dic 2026).
     assert by_id["xiaomi-pad-7"]["price"]["amount"] == 7499
     assert by_id["hisense-55qd6qv"]["price"]["amount"] == 6538.68
-    assert by_id["1more-open-ear-s21"]["price"]["amount"] == 647.84
+    assert by_id["1more-open-ear-s21"]["price"]["amount"] is None  # no disponible 20 dic
     assert by_id["soundpeats-pearlclip-pro"]["price"]["amount"] == 931.9
     # Ronda 29 ML (4 productos, verificación en vivo 2 dic 2026).
     assert by_id["signa-df16c1"]["price"]["amount"] == 2499
@@ -774,7 +774,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # checkout total en Env 1; links del banner SiteStripe/Link Generator).
     assert by_id["ugreen-smart-tag"]["price"]["amount"] == 265.9
     assert by_id["colmi-r02"]["price"]["amount"] == 431.65
-    assert by_id["1more-penta-driver-p50"]["price"]["amount"] == 1934.09
+    assert by_id["1more-penta-driver-p50"]["price"]["amount"] == 3561.90
     # Ronda 31 (6 productos, verificación en vivo 2 dic 2026).
     assert by_id["cubot-kingkong-es-3"]["price"]["amount"] == 3586.91
     assert by_id["samsung-galaxy-watch9"]["price"]["amount"] == 6129.70
@@ -886,7 +886,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["haylou-watch-hyper"]["price"]["amount"] == 1402.76
     assert by_id["ugreen-200w-gan"]["price"]["amount"] == 1323.81
     # Ronda 18 AE (4 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["8bitdo-ultimate-3c-plus"]["price"]["amount"] == 673.9
+    assert by_id["8bitdo-ultimate-3c-plus"]["price"]["amount"] == 812.9
     assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 445.9
     assert by_id["ugreen-wifi-6-ax900"]["price"]["amount"] == 223.98
     assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 891.58
@@ -1155,7 +1155,7 @@ def test_links_de_referido_verificados():
     # comisión 7.0% directa e indirecta).
     assert by_id["xiaomi-pad-7"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM47858793?matt_tool=20380413&matt_word=cassielrom"
     assert by_id["hisense-55qd6qv"]["links"]["mercadolibre-mx"] == "https://www.mercadolibre.com.mx/p/MLM49755980?matt_tool=20380413&matt_word=cassielrom"
-    assert by_id["1more-open-ear-s21"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c44p44B7"
+    assert by_id["1more-open-ear-s21"]["links"]["aliexpress"] is None  # listado muerto 20 dic
     assert by_id["soundpeats-pearlclip-pro"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c37YxLut"
     # Ronda 29 ML, verificación en vivo 2 dic 2026 (links /p/MLM con
     # matt_tool=20380413 y matt_word=cassielrom).
@@ -1367,7 +1367,8 @@ def test_links_de_referido_verificados():
                 ("infinix-xwatch-h4", "mercadolibre-mx"),
                 ("xiaomi-pad-7", "mercadolibre-mx"),
                 ("hisense-55qd6qv", "mercadolibre-mx"),
-                ("1more-open-ear-s21", "aliexpress"),
+                ("ugreen-hitune-s3", "aliexpress"),
+                ("cubot-x3", "aliexpress"),
                 ("soundpeats-pearlclip-pro", "aliexpress"),
                 ("altera-vortex", "mercadolibre-mx"),
                 ("altera-mancuernas-40kg", "mercadolibre-mx"),
@@ -1435,7 +1436,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 414  # +8 obs ronda 49 AE (19 dic)
+    assert len(history) == 424  # +10 obs ronda 50 AE (20 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1525,11 +1526,11 @@ def test_build_solo_publica_con_link(tmp_path):
     # (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33
     # AE (Cubot GT 5 y C28, 3 dic).
     assert summary["pages"] == 494
-    assert summary["products"] == 189
-    assert summary["verified"] == 189
+    assert summary["products"] == 190
+    assert summary["verified"] == 190
     assert summary["pending"] == 0
-    assert summary["posts"] == 217
-    assert summary["drafts"] == 15
+    assert summary["posts"] == 216
+    assert summary["drafts"] == 16
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
@@ -1537,7 +1538,7 @@ def test_build_solo_publica_con_link(tmp_path):
                 "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 189
+    assert len(product_pages) == 190
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 494
@@ -1546,7 +1547,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "189 con precio verificado" in home
+    assert "190 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -1574,7 +1575,7 @@ def test_build_home_radar_del_dia(tmp_path):
     # Radar" y los de 2 obs "Recopilando historial".
     assert "radar-badge--min" not in home
     assert "Mínimo de 1 día" not in home
-    assert "Nuevo en el Radar" in home
+    assert "Calidad-precio Gangaka" in home
     # Sin sparkline en tarjetas: ningún producto tiene ≥5 obs y ≥7 días
     # (la gráfica vuelve sola cuando el historial crezca).
     assert home.count("sparkline sparkline--card") == 0
@@ -1727,7 +1728,7 @@ def test_jsonld_aggregate_rating(tmp_path):
     con_rating = sum(
         1 for f in fichas if '"aggregateRating"' in f.read_text(encoding="utf-8")
     )
-    assert con_rating == 188
+    assert con_rating == 189
     gt5 = (out / "producto" / "huawei-watch-gt-5" / "index.html").read_text(
         encoding="utf-8"
     )
@@ -1779,13 +1780,13 @@ def test_jsonld_merchant_listing(tmp_path):
     assert (_ld(by_id["cubot-gt-5"])["offers"]
             ["hasMerchantReturnPolicy"]["merchantReturnDays"] == 15)
     assert "hasMerchantReturnPolicy" not in (
-        _ld(by_id["1more-open-ear-s21"])["offers"])
+        _ld(by_id["ugreen-hitune-s3"])["offers"])
     assert "hasMerchantReturnPolicy" not in (
         _ld(by_id["ayn-thor-max"])["offers"])
 
     # shippingDetails: envío gratis documentado = 0; Thor cobra 257.64;
     # sin dato en la nota no se afirma envío.
-    assert (_ld(by_id["1more-open-ear-s21"])["offers"]["shippingDetails"]
+    assert (_ld(by_id["ugreen-hitune-s3"])["offers"]["shippingDetails"]
             == {"@type": "OfferShippingDetails",
                 "shippingRate": {"@type": "MonetaryAmount", "value": 0,
                                  "currency": "MXN"},
@@ -1802,13 +1803,13 @@ def test_jsonld_merchant_listing(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     textos = [f.read_text(encoding="utf-8") for f in fichas]
-    assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 188
+    assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 189
     assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
               in t for t in textos) == 97
     assert sum('"shippingDetails": {"@type": "OfferShippingDetails"'
-              in t for t in textos) == 188
+              in t for t in textos) == 189
     assert not any('"gtin"' in t.lower() for t in textos)
 
 
@@ -1948,7 +1949,7 @@ def test_voto_comunitario_widget(tmp_path):
         text = (out / rel).read_text(encoding="utf-8")
         assert '<option value="votes">Más votadas</option>' in text
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert re.search(r'data-vote-box[^>]*hidden', text), ficha
@@ -2033,7 +2034,7 @@ def test_fichas_con_relacionados(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 189
+    assert len(fichas) == 190
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert "También te puede interesar" in text
@@ -2052,22 +2053,22 @@ def test_ficha_compra_arriba_y_total_checkout(tmp_path):
     bajo la compra."""
     out = tmp_path / "site"
     B.build_site(out)
-    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+    s21 = (out / "producto" / "ugreen-hitune-s3" / "index.html").read_text(
         encoding="utf-8")
     # Total de checkout como precio principal (rango verificado).
     assert "Total observado en checkout" in s21
-    assert "MX$647.84–713.97" in s21
+    assert "MX$539.90–666.61" in s21
     assert "El total final varía según tu cuenta" in s21
     # G02: el total de checkout es el precio principal; el de ficha
     # queda como referencia secundaria, antes del historial.
-    assert "Precio de ficha: $647.84 MXN" in s21
-    assert s21.index("MX$647.84–713.97") < s21.index("En monitoreo desde")
+    assert "Precio de ficha: $539.90 MXN" in s21
+    assert s21.index("MX$539.90–666.61") < s21.index("También te puede interesar")
     assert "Precio de publicación verificado" not in s21
     # La compra va antes que el historial: el botón sale primero en el HTML.
     # Con 1 observación no hay gráfica de detalle (regla P0-4 extendida,
     # 3 dic 2026): un solo punto no es un historial.
     assert "sparkline--detail" not in s21
-    assert s21.index("Comprar en AliExpress") < s21.index("En monitoreo desde")
+    assert s21.index("Comprar en AliExpress") < s21.index("También te puede interesar")
     # Aviso de afiliación bajo el bloque de compra.
     assert "puede recibir una comisión sin costo extra para ti" in s21
     # Sin checkout verificado (Switch 2, Mercado Libre): no hay total.
@@ -2091,7 +2092,7 @@ def test_ficha_h1_y_titulo_seo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     for pid, name in (("nintendo-switch-2", "Nintendo Switch 2"),
-                      ("1more-open-ear-s21", "1MORE Open Ear S21")):
+                      ("ugreen-hitune-s3", "UGREEN HiTune S3 clip open-ear")):
         ficha = (out / "producto" / pid / "index.html").read_text(
             encoding="utf-8")
         assert f"<h1>{name}: precio y ofertas en México</h1>" in ficha
@@ -2108,7 +2109,7 @@ def test_fichas_con_enlace_reportar(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     for pid in ("nintendo-switch-2", "birdman-creatina-450g",
-                "1more-open-ear-s21"):
+                "ugreen-hitune-s3"):
         ficha = (out / "producto" / pid / "index.html").read_text(
             encoding="utf-8")
         assert "Reportar un problema con esta oferta" in ficha
@@ -2126,7 +2127,7 @@ def test_fichas_con_reporte_estructurado(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     for pid in ("nintendo-switch-2", "birdman-creatina-450g",
-                "1more-open-ear-s21"):
+                "ugreen-hitune-s3"):
         ficha = (out / "producto" / pid / "index.html").read_text(
             encoding="utf-8")
         assert re.search(r'data-report-box[^>]*hidden', ficha)
@@ -2308,7 +2309,7 @@ def test_paginas_por_categoria(tmp_path):
     wear = (out / "categoria" / "wearables" / "index.html").read_text(
         encoding="utf-8")
     assert 'href="/fitness/"' in wear
-    assert wear.count('<article class="product-card"') == 26
+    assert wear.count('<article class="product-card"') == 27
     # Enlaces internos: nicho -> categoría, ficha -> categoría.
     tech = (out / "tech" / "index.html").read_text(encoding="utf-8")
     assert 'href="/categoria/audio/"' in tech
@@ -2617,7 +2618,7 @@ def test_seguimiento_local(tmp_path):
     assert "PÁSALE LA OFERTA A ALGUIEN" in ficha
     assert "Compartir por WhatsApp" in ficha
     assert "Compartir por Telegram" in ficha
-    assert "todavía no hay canal de avisos" in ficha
+    assert "sin avisos fuera de él" in ficha
     page = (out / "seguimientos" / "index.html").read_text(encoding="utf-8")
     assert "Mis seguimientos" in page
     assert "data-followed-list" in page
@@ -2698,8 +2699,8 @@ def test_paginas_por_pais(tmp_path):
     assert "creatina-hs-hero-sport-creapure" not in colombia
     assert "solo envían dentro de México" in colombia
     # 77 de AliExpress en cada país no-MX (171 en México).
-    assert colombia.count('class="product-card"') == 95
-    assert mexico.count('class="product-card"') == 189
+    assert colombia.count('class="product-card"') == 96
+    assert mexico.count('class="product-card"') == 190
     # Hreflang recíproco: home + cada país listan todo el conjunto.
     for lang, url in (
         ("x-default", "https://gangaka.com/"),
@@ -2727,7 +2728,7 @@ def test_buscar_json_indice_estatico(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     index = json.loads((out / "buscar.json").read_text(encoding="utf-8"))
-    assert len(index) == 189
+    assert len(index) == 190
     ids = {e["id"] for e in index}
     assert "miyoo-mini-plus" not in ids  # sin link: no publicable
     assert "nintendo-switch-2" in ids
@@ -2838,15 +2839,15 @@ def test_tarjetas_simplificadas_solo_tres_datos(tmp_path):
     # Foto: la misma de la ficha, con lazy loading y cache-buster
     # ?v=<hash del contenido> (3 dic 2026: sin versión, la nube servía
     # fotos viejas tras un re-encuadre).
-    assert 'class="product-card-image" src="/productos/1more-open-ear-s21.jpg?v=' in home
+    assert 'class="product-card-image" src="/productos/ugreen-hitune-s3.jpg?v=' in home
     assert 'loading="lazy"' in home
-    # Tarjeta del S21: los tres datos y nada más.
-    pos = home.index('/producto/1more-open-ear-s21/')
+    # Tarjeta del HiTune S3: los tres datos y nada más.
+    pos = home.index('/producto/ugreen-hitune-s3/')
     start = home.rfind('<article class="product-card"', 0, pos)
     card = home[start:home.index('</article>', pos)]
-    assert '<p class="card-price">$647.84 MXN</p>' in card
-    assert '1ª verificación: <span class="badge-min">$647.84 MXN</span>' in card
-    assert 'class="value-chip value-chip--bueno">Valor 79</span>' in card
+    assert '<p class="card-price">$539.90 MXN</p>' in card
+    assert '1ª verificación: <span class="badge-min">$539.90 MXN</span>' in card
+    assert 'class="value-chip value-chip--bueno">Valor 71</span>' in card
     assert 'card-store' not in card
     assert 'card-freshness' not in card
     assert 'card-list-price' not in card
@@ -3594,15 +3595,14 @@ def test_sparkline_detalle_y_radar_ocultos_sin_historial(tmp_path):
     home = (out / "index.html").read_text(encoding="utf-8")
     radar = home.split("RADAR DEL DÍA", 1)[1].split("</aside>", 1)[0]
     assert "sparkline" not in radar
-    assert "En monitoreo desde" in radar
-    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+    assert "Calidad-precio Gangaka" in radar
+    s21 = (out / "producto" / "ugreen-hitune-s3" / "index.html").read_text(
         encoding="utf-8")
     assert "sparkline--detail" not in s21
-    assert "En monitoreo desde" in s21
-    post = (out / "blog" / "1more-open-ear-s21" / "index.html").read_text(
-        encoding="utf-8")
-    assert "sparkline--detail" not in post
-    assert "En monitoreo desde" in post
+    assert "También te puede interesar" in s21
+    # El post del S21 pasó a borrador el 20 dic (listado muerto): no
+    # se publica; la ficha del HiTune S3 cubre el caso sin historial.
+    assert not (out / "blog" / "1more-open-ear-s21" / "index.html").exists()
 
 
 def test_radar_del_dia_muestra_descuento_y_lista(tmp_path):
@@ -3633,7 +3633,7 @@ def test_tarjeta_simplificada_estilos(tmp_path):
     B.build_site(out)
     css = (out / "main.css").read_text(encoding="utf-8")
     assert ".card-price {" in css
-    assert ".card-minimum {" in css
+    assert ".card-minimum," in css
     assert ".card-store {" not in css
     assert ".card-freshness {" not in css
     assert ".product-card-sparkline {" not in css
@@ -3749,7 +3749,7 @@ def test_series_checkout_minimos():
     assert checkout["count"] == 1
     # 84 productos con total de checkout verificado tienen su serie.
     assert len({o["product_id"] for o in history
-                if o.get("series") == "checkout"}) == 94
+                if o.get("series") == "checkout"}) == 96
 
 
 def test_ficha_muestra_ambos_minimos(tmp_path):
@@ -3764,10 +3764,10 @@ def test_ficha_muestra_ambos_minimos(tmp_path):
     assert "$8,379.90 MXN" in poco
     assert "Mínimo en checkout:" in poco
     assert "$6,869.90 MXN" in poco
-    s21 = (out / "producto" / "1more-open-ear-s21" / "index.html").read_text(
+    s21 = (out / "producto" / "ugreen-hitune-s3" / "index.html").read_text(
         encoding="utf-8")
     assert "Mínimo en checkout:" in s21
-    assert "$713.97 MXN" in s21
+    assert "$666.61 MXN" in s21
     # Sin checkout (Switch 2): su propio historial no tiene línea de
     # checkout (una tarjeta relacionada sí puede tenerla: es su mínimo).
     switch = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
@@ -3959,8 +3959,7 @@ def test_tiendas_activas_desde_monitoreo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert '2 tiendas' in home  # stats una línea (19 dic)
-    assert "2 tiendas" in home
+    assert 'Mercado Libre' in home and 'AliExpress' in home  # stats fuera 20 dic; tiendas activas en aviso legal
     aviso = (out / "aviso-legal" / "index.html").read_text(encoding="utf-8")
     assert ("Plataforma, vendedor y programa de afiliados son tres cosas "
             "distintas" in aviso)

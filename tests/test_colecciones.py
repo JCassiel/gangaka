@@ -19,9 +19,9 @@ def test_colecciones_en_build_y_home():
         assert needle in tpl
     assert "Verificado {" in build  # chip con fecha generado por tarjeta
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
-    assert "/colecciones/caprichos-menos-de-300/" in home
-    # Swipe sigue siendo la acción principal del hero.
-    assert home.index("Descubre gangas deslizando") < home.index("/colecciones/")
+    # Enlace en la sorpresa del feed generada por build (20 dic), no en hero.
+    assert "/colecciones/caprichos-menos-de-300/?utm_source=home" in build
+    assert "Descubre gangas deslizando" in home
 
 
 def test_sorpresas_intercaladas_en_feed_sin_filtros():

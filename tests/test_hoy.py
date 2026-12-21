@@ -16,6 +16,5 @@ def test_hoy_en_build_y_home():
                    "prefers-reduced-motion", "/descubre/", "/colecciones/"):
         assert needle in tpl
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
-    assert "/hoy/" in home
-    # Swipe sigue siendo la acción principal del hero.
-    assert home.index("Descubre gangas deslizando") < home.index("/hoy/")
+    assert "/hoy/?utm_source=home" in build  # sorpresa del feed, no hero
+    assert "Descubre gangas deslizando" in home
