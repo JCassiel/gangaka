@@ -3863,3 +3863,10 @@ img { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .radar-link--btn { display: block; text-align: center; margin-top: 10px; padding: 12px 18px; border: 2px solid var(--acento,#7aa500); border-radius: 999px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: inherit; transition: transform .15s ease, background .15s ease; }
 .radar-link--btn:hover { transform: translateY(-2px); }
+/* Compartir simple: 2 iconos (Cassiel 21 dic) */
+.share-box, .share-section { display: none !important; }
+.share-icons { display: flex; gap: 10px; margin: 12px 0; }
+.share-icons a, .share-icons button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: var(--superficie,#fff); border: 1px solid var(--linea); cursor: pointer; text-decoration: none; position: relative; transition: transform .15s ease; }
+.share-icons a:hover, .share-icons button:hover { transform: translateY(-2px) scale(1.05); }
+.share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%) translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
