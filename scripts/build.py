@@ -7731,9 +7731,10 @@ def build_site(out_dir: Path) -> dict:
             dest_dir.mkdir(exist_ok=True)
             for img in sorted(PRODUCT_IMAGES_DIR.glob("*.jpg")):
                 shutil.copyfile(img, dest_dir / img.name)
-        blog_images = {p["image"] for p in posts
-                       if p["type"] in ("listicle", "news") and p.get("image")
-                       and (BLOG_IMAGES_DIR / p["image"]).is_file()}
+        # Portadas (frontmatter) + imágenes de sección referenciadas en el
+        # cuerpo markdown (/blog-img/...): copiar todo el directorio para
+        # que ninguna imagen interna quede rota.
+        blog_images = {img.name for img in BLOG_IMAGES_DIR.glob("*.jpg")}
         if blog_images:
             dest_dir = tmp / "blog-img"
             dest_dir.mkdir(exist_ok=True)
