@@ -21,4 +21,4 @@ def test_relleno_envio_pagina_honesta(tmp_path):
     assert "Me faltan MX$" in page
     assert "Sin asumir ningún umbral de envío" in page
     assert "data-falta-price=" in page
-    assert summary["pages"] == 494
+    assert summary["pages"] == 495
