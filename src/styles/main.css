@@ -3843,3 +3843,5 @@ h3 {
 @media (min-width: 900px) { .sticky-buy { left: auto; right: 24px; bottom: 24px; } }
 .verify-details summary { cursor: pointer; font-weight: 700; padding: .6em 0; }
 .verify-details .product-note-text { font-size: .92rem; color: var(--tinta-2); line-height: 1.6; }
+.community-box { border: 1px solid var(--linea); border-radius: 16px; padding: 1.2em; margin: 1.4em 0; }
+.community-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--acento,#ff6b00); color: #fff; font-weight: 800; text-decoration: none; }
