@@ -2369,3 +2369,6 @@ else{html+='<p>Todavía no hay opiniones hoy. Sé la primera persona: entra a un
 if(d.podio&&d.podio.length){html+='<h3>Mayores aportadores de hoy</h3>'+d.podio.slice(0,5).map(function(p,i){return '<p>'+(i+1)+'. '+p.emoji+' <strong>'+p.alias+'</strong> · '+p.points+' pts</p>';}).join('');}
 html+='<p><a class="community-btn" href="/cazadores/">Mi perfil e insignias</a> <a class="community-btn" href="/descubre/">Descubrir y opinar</a></p>';
 sec.innerHTML=html;var main=document.querySelector('main');if(main)main.appendChild(sec);}).catch(function(){});})();
+// Reportar comentario en un toque (21 dic)
+(function(){document.querySelectorAll('.community-box').forEach(function(box){
+box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.reportComment){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte_comentario',id,t.dataset.reportComment);t.textContent='Reportado ✓';t.disabled=true;}});});})();
