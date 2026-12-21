@@ -3843,5 +3843,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 415.79,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-hub-usb-c-6-en-1-4k30hz",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 486.93,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-uno-hub-6-en-1",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
