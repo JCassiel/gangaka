@@ -1,4 +1,11 @@
 {
   "nota": "Registro de fotos pendientes (transitorio): cada entrada es un producto publicado sin foto todavía. Regla: un producto publicado debe tener image no nulo O estar en este registro con su motivo; el test test_product_images.py lo exige. Al añadir la foto, quitar la entrada. Vacío desde el 2 dic 2026: las 4 fotos pendientes (creatina, kettlebell, Watch GT 5, mancuerna Lincky) se completaron con fotos reales del producto exacto, verificadas visualmente. Todo producto publicado tiene foto.",
-  "pendientes": []
+  "pendientes": [
+    {
+      "id": "miyoo-mini-plus",
+      "motivo": "Volvió a stock 21 dic 2026 en MIYOO Official Store; foto real del listing aún no extraída.",
+      "listing_url": "https://s.click.aliexpress.com/e/_c3xrcZTj",
+      "como_conseguirla": "Extraer foto del listing oficial AliExpress con tarea de navegador, estandarizar 1200x900 y quitar esta entrada."
+    }
+  ]
 }

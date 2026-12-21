@@ -366,7 +366,7 @@ def test_value_meter_en_ficha_y_no_en_tarjetas(tmp_path):
     # Toda ficha publicada lleva medidor (la única sin precio,
     # miyoo-mini-plus, no se publica por no tener link de referido).
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     for ficha_path in fichas:
         text = ficha_path.read_text(encoding="utf-8")
         assert "value-meter" in text, ficha_path
@@ -489,7 +489,7 @@ def test_real_discount_en_fichas_reales(tmp_path):
     # Toda ficha publicada lleva el bloque (la única sin precio,
     # miyoo-mini-plus, no se publica por no tener link de referido).
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     for ficha_path in fichas:
         text = ficha_path.read_text(encoding="utf-8")
         assert "real-discount" in text, ficha_path
@@ -1526,8 +1526,8 @@ def test_build_solo_publica_con_link(tmp_path):
     # (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33
     # AE (Cubot GT 5 y C28, 3 dic).
     assert summary["pages"] == 498
-    assert summary["products"] == 190
-    assert summary["verified"] == 190
+    assert summary["products"] == 191
+    assert summary["verified"] == 191
     assert summary["pending"] == 0
     assert summary["posts"] == 220
     assert summary["drafts"] == 16
@@ -1538,7 +1538,7 @@ def test_build_solo_publica_con_link(tmp_path):
                 "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 190
+    assert len(product_pages) == 191
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 498
@@ -1547,7 +1547,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "190 con precio verificado" in home
+    assert "191 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -1803,7 +1803,7 @@ def test_jsonld_merchant_listing(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     textos = [f.read_text(encoding="utf-8") for f in fichas]
     assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 189
     assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
@@ -1949,7 +1949,7 @@ def test_voto_comunitario_widget(tmp_path):
         text = (out / rel).read_text(encoding="utf-8")
         assert '<option value="votes">Más votadas</option>' in text
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert re.search(r'data-vote-box[^>]*hidden', text), ficha
@@ -2034,7 +2034,7 @@ def test_fichas_con_relacionados(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert "También te puede interesar" in text
@@ -2700,7 +2700,7 @@ def test_paginas_por_pais(tmp_path):
     assert "solo envían dentro de México" in colombia
     # 77 de AliExpress en cada país no-MX (171 en México).
     assert colombia.count('class="product-card"') == 96
-    assert mexico.count('class="product-card"') == 190
+    assert mexico.count('class="product-card"') == 191
     # Hreflang recíproco: home + cada país listan todo el conjunto.
     for lang, url in (
         ("x-default", "https://gangaka.com/"),
@@ -2728,7 +2728,7 @@ def test_buscar_json_indice_estatico(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     index = json.loads((out / "buscar.json").read_text(encoding="utf-8"))
-    assert len(index) == 190
+    assert len(index) == 191
     ids = {e["id"] for e in index}
     assert "miyoo-mini-plus" not in ids  # sin link: no publicable
     assert "nintendo-switch-2" in ids

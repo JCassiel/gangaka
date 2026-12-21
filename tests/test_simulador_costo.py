@@ -85,19 +85,19 @@ def test_door_cost_mercado_libre_envio_gratis():
 
 def test_door_cost_sin_dato_no_inventa():
     items = {i["id"]: i for i in door_items()}
-    kettle = items["kettlebell-12kg-hierro"]
+    kettle = items["miyoo-mini-plus", "kettlebell-12kg-hierro"]
     assert kettle["total_min"] is None
     assert kettle["total_max"] is None
     assert kettle["sin_dato"] is not None
     assert "Envío no verificado" in kettle["sin_dato"]
     # Es el único producto publicable sin costo en puerta verificado.
     without = [i for i in door_items() if i["total_min"] is None]
-    assert [i["id"] for i in without] == ["kettlebell-12kg-hierro"]
+    assert [i["id"] for i in without] == ["miyoo-mini-plus", "kettlebell-12kg-hierro"]
 
 
 def test_door_cost_identidad_y_conteos():
     items = door_items()
-    assert len(items) == 190
+    assert len(items) == 191
     with_door = [i for i in items if i["total_min"] is not None]
     assert len(with_door) == 189
     expired = [i for i in items if i["cupones_vencidos"]]
@@ -122,7 +122,7 @@ def test_door_cost_identidad_y_conteos():
 
 def test_door_cost_filas_ordenadas():
     rows = B.door_cost_rows_html(door_items())
-    assert rows.count("<tr>") == 190
+    assert rows.count("<tr>") == 191
     # Orden: costo en puerta ascendente; sin dato al final.
     totals = re.findall(r"MX\$([\d,]+\.\d{2})–", rows)
     assert totals  # hay rangos en la tabla
@@ -176,7 +176,7 @@ def test_pagina_simulador_en_sitemap_y_menu(site):
 def test_fichas_enlazan_al_simulador(site):
     out, _ = site
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 190
+    assert len(fichas) == 191
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         pid = ficha.parent.name

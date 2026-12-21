@@ -4045,5 +4045,21 @@
     "product_id": "anker-soundcore-life-q30",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1360.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "miyoo-mini-plus",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1353.94,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "anbernic-rg35xx-pro",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
   }
 ]

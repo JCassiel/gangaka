@@ -192,7 +192,7 @@ def test_dq11_estadisticas_desde_el_catalogo_real(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "190 con precio verificado" in home  # stats fuera 20 dic
+    assert "191 con precio verificado" in home  # stats fuera 20 dic
 
 
 def test_dq12_top5_coincide_con_su_criterio():
@@ -248,7 +248,7 @@ def test_dq15_fichas_y_enlaces_comerciales_accesibles(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == len(publishable()) == 190
+    assert len(fichas) == len(publishable()) == 191
     for p in publishable():
         assert (out / "producto" / p["id"] / "index.html").is_file()
         assert any(v for v in (p.get("links") or {}).values()), p["id"]

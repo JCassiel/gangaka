@@ -110,19 +110,19 @@
     "id": "miyoo-mini-plus",
     "image": null,
     "links": {
-      "aliexpress": null
+      "aliexpress": "https://s.click.aliexpress.com/e/_c3xrcZTj"
     },
     "name": "Miyoo Mini Plus",
     "niche": "tech",
     "price": {
-      "amount": null,
-      "currency": "USD",
+      "amount": 1360.9,
+      "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Verificado 3 dic 2026 en AliExpress: sigue sin stock en la tienda oficial MIYOO (mismo mensaje que 1 dic); rango mostrado MX$1,201.91–1,295.90; link de referido existe (s.click.aliexpress.com/e/_c3xrcZTj) pero no sirve sin stock ni envío a México. Sigue pendiente; re-verificar stock.",
-      "source": null,
-      "source_date": null,
-      "status": "pending"
+      "note": "MIYOO Official Store. Volvió a stock tras semanas sin stock oficial. Variante Bundle 64G, envío gratis, entrega est. 31 dic–13 ene, stock 5–24 por color. Precio de ficha verificado 21 dic 2026; cupón MX$120 en MX$1,200 visible (vence 23 dic) no comprobado en checkout.",
+      "source": "AliExpress — MIYOO Official Store",
+      "source_date": "2026-12-21",
+      "status": "verified"
     },
     "stores": [
       "aliexpress"
@@ -2689,15 +2689,15 @@
     "name": "Anbernic RG35XX PRO",
     "niche": "tech",
     "price": {
-      "amount": 1195.28,
-      "checkout_max": 1195.28,
-      "checkout_min": 985.28,
+      "amount": 1353.94,
+      "checkout_max": 1353.94,
+      "checkout_min": 1353.94,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Anbernic Official Store (96.1%, 152.4K seguidores). 4.7/5 (144 reseñas), 1,000+ vendidos. Lista MX$1,980.09. Variante verificada: Transparent Teal / Standard (0 Games). No es la Plus, H ni SP. Envío gratis (19–30 dic). Checkout verificado MX$985.28 (MXBF16 −MX$190 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "Anbernic Official Store. Variante Standard (0 Games), doble stick, envío gratis, entrega est. 4–13 ene, stock 284–297 por color. Precio de ficha verificado 21 dic 2026; subió desde MX$1,195.28 del 2 dic. Cupón MX$120 en MX$1,200 visible (vence 23 dic) no comprobado en checkout.",
       "source": "AliExpress — Anbernic Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
