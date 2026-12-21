@@ -2326,23 +2326,24 @@ mm.votes[id]=o[0];mm.points+=o[1];save(mm);div.innerHTML='<p>'+mm.emoji+' <stron
 div.appendChild(b);});box.appendChild(div);}})();
 // Comunidad real: enviar voto/comentario y pintar podio/feed (21 dic)
 (function(){function me(){try{return JSON.parse(localStorage.getItem('gangaka-cazador')||'null');}catch(e){return null;}}
+window.gangakaEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');};
 window.gangakaComunidad=function(action,product,text){var m=me();if(!m)return;fetch('/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:m.alias,emoji:m.emoji,product:product,action:action,text:text||''})}).catch(function(){});};
 var podio=document.getElementById('podio-hoy');
 if(podio){fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
-if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p style="font-size:1.2rem">'+(i+1)+'. '+p.emoji+' <strong>'+p.alias+'</strong> · '+p.points+' pts</p>';}).join('');}
-if(d.feed&&d.feed.length){var f=document.createElement('div');f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+x.emoji+' <strong>'+x.alias+'</strong> · '+x.action.replace(/_/g,' ')+' en '+x.product.replace(/-/g,' ')+(x.text?': “'+x.text+'”':'')+'</p>';}).join('');podio.after(f);}
+if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p style="font-size:1.2rem">'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
+if(d.feed&&d.feed.length){var f=document.createElement('div');f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en '+window.gangakaEsc(String(x.product).replace(/-/g,' '))+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');podio.after(f);}
 }).catch(function(){});}
 var box=document.querySelector('.community-box');
 if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];
-box.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')window.gangakaComunidad(e.target.textContent,id,'');});
+box.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'&&!e.target.dataset.report&&!e.target.dataset.reportComment)window.gangakaComunidad(e.target.textContent.trim(),id,'');});
 var wrap=document.createElement('div');wrap.innerHTML='<p><strong>Cuéntalo en una línea</strong></p>';
-var input=document.createElement('input');input.maxLength=300;input.placeholder='Lo tengo y…';input.style.cssText='width:100%;padding:14px;font-size:1.05rem;border-radius:12px;margin-bottom:8px';
+var input=document.createElement('input');input.maxLength=180;input.placeholder='Lo tengo y…';input.style.cssText='width:100%;padding:14px;font-size:1.05rem;border-radius:12px;margin-bottom:8px';
 var btn=document.createElement('button');btn.type='button';btn.textContent='Publicar (+15 pts)';btn.style.cssText='padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer';
 var list=document.createElement('div');
 btn.onclick=function(){if(input.value.trim().length<3)return;window.gangakaComunidad('comentario',id,input.value.trim());list.innerHTML='<p>Publicado. Gracias por ayudar a la banda.</p>'+list.innerHTML;input.value='';};
 wrap.appendChild(input);wrap.appendChild(btn);wrap.appendChild(list);box.appendChild(wrap);
 fetch('/api/comunidad?product='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
-if(d.comentarios&&d.comentarios.length)list.innerHTML=d.comentarios.map(function(c){return '<p>'+c.emoji+' <strong>'+c.alias+'</strong>: '+c.text.replace(/</g,'&lt;')+'</p>';}).join('');
+if(d.comentarios&&d.comentarios.length)list.innerHTML=d.comentarios.map(function(c){return '<p>'+window.gangakaEsc(c.emoji)+' <strong>'+window.gangakaEsc(c.alias)+'</strong>: '+window.gangakaEsc(c.text)+' <button type="button" data-report-comment="'+window.gangakaEsc(c.id||c.ts)+'" style="border:0;background:none;cursor:pointer;font-size:.85rem;opacity:.75">⚑ Reportar</button></p>';}).join('');
 }).catch(function(){});}})();
 // Compartir: WhatsApp + copiar enlace (21 dic)
 (function(){if(location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-hero img, .product-media img, .product-image img, main img');
@@ -2364,9 +2365,9 @@ bar.prepend(q);})();
 (function(){if(location.pathname!=='/')return;fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
 var sec=document.createElement('section');sec.className='container section-block community-home';
 var html='<p class="eyebrow">COMUNIDAD GANGAKA</p><h2>La banda opina</h2>';
-if(d.feed&&d.feed.length){html+=d.feed.slice(0,8).map(function(x){return '<p>'+x.emoji+' <strong>'+x.alias+'</strong> · '+x.action.replace(/_/g,' ')+' en <a href="/producto/'+x.product+'/">'+x.product.replace(/-/g,' ')+'</a>'+(x.text?': “'+x.text+'”':'')+'</p>';}).join('');}
+if(d.feed&&d.feed.length){html+=d.feed.slice(0,8).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en <a href="/producto/'+encodeURIComponent(x.product)+'/">'+window.gangakaEsc(String(x.product).replace(/-/g,' '))+'</a>'+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');}
 else{html+='<p>Todavía no hay opiniones hoy. Sé la primera persona: entra a una ficha y vota 👍 o 👎.</p>';}
-if(d.podio&&d.podio.length){html+='<h3>Mayores aportadores de hoy</h3>'+d.podio.slice(0,5).map(function(p,i){return '<p>'+(i+1)+'. '+p.emoji+' <strong>'+p.alias+'</strong> · '+p.points+' pts</p>';}).join('');}
+if(d.podio&&d.podio.length){html+='<h3>Mayores aportadores de hoy</h3>'+d.podio.slice(0,5).map(function(p,i){return '<p>'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
 html+='<p><a class="community-btn" href="/cazadores/">Mi perfil e insignias</a> <a class="community-btn" href="/descubre/">Descubrir y opinar</a></p>';
 sec.innerHTML=html;var main=document.querySelector('main');if(main)main.appendChild(sec);}).catch(function(){});})();
 // Reportar comentario en un toque (21 dic)

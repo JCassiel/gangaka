@@ -289,25 +289,58 @@ export default {
         const emoji = String(body?.emoji || "🦝").slice(0, 4);
         const product = String(body?.product || "").slice(0, 100);
         const action = String(body?.action || "").slice(0, 40);
-        let text = String(body?.text || "").slice(0, 180).replace(/https?:\/\/\S+/g, "").replace(/<[^>]*>/g, "");
+        let text = String(body?.text || "").slice(0, 180).replace(/https?:\/\/\S+/g, "").replace(/www\.\S+/g, "").replace(/<[^>]*>/g, "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
         const bad = /(puto|puta|mierda|pendejo|idiota|estupido|estúpido|imbecil|imbécil|culero|verga|pinche)/i;
         if (bad.test(text) || /(union\s+select|drop\s+table|insert\s+into|delete\s+from|--|;\s*select)/i.test(text)) return new Response(null, { status: 422 });
-        if (!alias || !product || !action || !env.CLICS_KV) return new Response(null, { status: 400 });
+        // Lista blanca estricta: nada de HTML en alias/emoji/producto/accion (anti-XSS).
+        const emojisOk = ["🦝","🦎","🐾","🐕","🦫","🦉"];
+        const accionesOk = ["si","no","Lo quiero ❤️","Paso","comentario","reporte","reporte_comentario"];
+        if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]{3,30}$/.test(alias) || !emojisOk.includes(emoji)
+            || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(product) || !accionesOk.includes(action)
+            || !env.CLICS_KV) return new Response(null, { status: 400 });
         const day = todayUTC();
-        const pts = action === "comentario" ? 15 : action === "reporte_comentario" ? 10 : 5;
+        // Limite diario por alias: frena spam y farmeo de puntos/reportes.
+        const limiteKey = `comunidad:limite:${day}:${alias}:${action === "comentario" ? "comentario" : "accion"}`;
+        const usados = parseInt(await env.CLICS_KV.get(limiteKey) || "0", 10) || 0;
+        if (usados >= (action === "comentario" ? 10 : 40)) return new Response(null, { status: 429 });
+        await env.CLICS_KV.put(limiteKey, String(usados + 1), { expirationTtl: 60*60*24*2 });
+        // Reportar no da puntos al instante: la medalla llega solo si se valida.
+        const pts = action === "comentario" ? 15 : (action === "reporte" || action === "reporte_comentario") ? 0 : 5;
         const scoreKey = `comunidad:puntos:${day}:${alias}`;
         const cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
         await env.CLICS_KV.put(scoreKey, String(Math.min(cur + pts, 60)), { expirationTtl: 60*60*24*8 });
         await env.CLICS_KV.put(`comunidad:perfil:${alias}`, JSON.stringify({ alias, emoji }), { expirationTtl: 60*60*24*180 });
+        let comentarioId = null;
         if (action === "comentario" && text.length >= 3) {
           const key = `comunidad:comentarios:${product}`;
           const list = JSON.parse(await env.CLICS_KV.get(key) || "[]");
-          list.unshift({ alias, emoji, text, ts: Date.now() });
+          const ts = Date.now(); comentarioId = String(ts);
+          list.unshift({ id: comentarioId, alias, emoji, text, ts });
           await env.CLICS_KV.put(key, JSON.stringify(list.slice(0, 50)));
+        }
+        if (action === "reporte_comentario") {
+          // text = id del comentario. Un reporte por alias; con 3 distintos se oculta para revision.
+          const target = text.slice(0, 30);
+          if (!/^\d{10,16}$/.test(target)) return new Response(null, { status: 400 });
+          const rKey = `comunidad:reportes:${product}:${target}`;
+          const reportes = JSON.parse(await env.CLICS_KV.get(rKey) || "[]");
+          if (!reportes.includes(alias)) {
+            reportes.push(alias);
+            await env.CLICS_KV.put(rKey, JSON.stringify(reportes), { expirationTtl: 60*60*24*90 });
+          }
+          if (reportes.length >= 3) {
+            const key = `comunidad:comentarios:${product}`;
+            const list = JSON.parse(await env.CLICS_KV.get(key) || "[]");
+            for (const c of list) if (String(c.id || c.ts) === target) c.hidden = true;
+            await env.CLICS_KV.put(key, JSON.stringify(list.slice(0, 50)));
+            const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
+            await env.CLICS_KV.put("comunidad:feed", JSON.stringify(feed.filter((x) => String(x.id || "") !== target)));
+          }
+          return Response.json({ ok: true, reportes: reportes.length });
         }
         const feedKey = "comunidad:feed";
         const feed = JSON.parse(await env.CLICS_KV.get(feedKey) || "[]");
-        feed.unshift({ alias, emoji, product, action, text: action === "comentario" ? text : "", ts: Date.now() });
+        feed.unshift({ id: comentarioId, alias, emoji, product, action, text: action === "comentario" ? text : "", ts: Date.now() });
         await env.CLICS_KV.put(feedKey, JSON.stringify(feed.slice(0, 100)));
         return Response.json({ ok: true, points: Math.min(cur + pts, 60) });
       } catch (e) { return new Response(null, { status: 400 }); }
@@ -323,7 +356,7 @@ export default {
         try { item.emoji = JSON.parse(await env.CLICS_KV.get(`comunidad:perfil:${item.alias}`) || "{}").emoji || "🦝"; } catch (e) { item.emoji = "🦝"; }
       }
       const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
-      const comentarios = product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : [];
+      const comentarios = (product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : []).filter((c) => !c.hidden);
       return Response.json({ podio, feed: feed.slice(0, 30), comentarios },
         { headers: { "Cache-Control": "no-store" } });
     }
