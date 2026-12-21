@@ -3568,5 +3568,39 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 736.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "8bitdo-ultimate-3c-plus",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 714.76,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "8bitdo-ultimate-3c-plus",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 454.23,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "8bitdo-ultimate-2c-bluetooth",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 440.7,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "8bitdo-ultimate-2c-bluetooth",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
