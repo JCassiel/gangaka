@@ -2300,8 +2300,8 @@ var box=document.querySelector('.community-box');var mine=document.getElementByI
 function renderMine(){if(!mine)return;var m=me();mine.innerHTML='<p style="font-size:2rem;margin:0">'+m.emoji+'</p><h2>'+m.alias+'</h2><p>'+m.points+' puntos · '+(m.points>=60?'Cazagangas':m.points>=15?'Rastreador':'Curioso')+'</p>';}
 renderMine();
 if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];var m=me();
-var div=document.createElement('div');div.innerHTML='<p><strong>¿Vale la pena?</strong></p>';
-[['Sí vale la pena',5],['No lo compres',5],['Lo quiero',3],['Paso',1]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.style.cssText='margin:4px;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer';
+var div=document.createElement('div');div.innerHTML='<p><strong>¿Lo quieres?</strong></p>';
+[['Lo quiero ❤️',3],['Paso',1]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.style.cssText='margin:4px;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer';
 b.onclick=function(){var mm=me();if(mm.votes[id]){div.innerHTML='<p>Ya opinaste aquí, '+mm.emoji+' '+mm.alias+'. Gracias por aportar.</p>';return;}
 mm.votes[id]=o[0];mm.points+=o[1];save(mm);div.innerHTML='<p>'+mm.emoji+' <strong>'+mm.alias+'</strong>, aporte guardado (+'+o[1]+' pts). Llevas '+mm.points+' puntos. <a href="/cazadores/">Ver Cazadores</a></p>';};
 div.appendChild(b);});box.appendChild(div);}})();
