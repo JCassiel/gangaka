@@ -3681,5 +3681,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 845.09,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "moondrop-space-travel-2",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 391.22,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "kz-zsn-pro-x",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
