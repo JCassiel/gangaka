@@ -4019,5 +4019,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 8047.13,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ayn-thor-base",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 11509.04,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ayn-thor-max",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
