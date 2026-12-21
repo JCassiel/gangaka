@@ -1721,15 +1721,15 @@
     "name": "GameSir Cyclone 2",
     "niche": "tech",
     "price": {
-      "amount": 1045.01,
-      "checkout_max": 1045.01,
-      "checkout_min": 1045.01,
+      "amount": 951.07,
+      "checkout_max": 951.07,
+      "checkout_min": 932.0,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "GameSir Official Store, 4.9/5 (2,872 reseñas), 10,000+ vendidos, 761 disponibles. Variante verificada: Black set (con base de carga). Ficha MX$1,045.01 (lista MX$1,172.95, 11% OFF). Checkout verificado MX$1,045.01 sin Coins (la sesión autoaplicó Coins −MX$20.95; envío gratis, sin impuestos separados); subió desde la ficha MX$869.83 del 2 dic (el mínimo de entonces, MX$714.35, dependía de cupones de Cyber Monday ya vencidos). Envío gratis, entrega 28 dic–10 ene. El precio final varía por cuenta y cupones. Verificado en vivo 18 dic 2026.",
+      "note": "GameSir Official Store, 98.6% positivas, 1.3M seguidores. 4.9/5 (2,843 reseñas), 10,000+ vendidos, máx. 3 por comprador. Variante verificada: Cyclone 2 White set (Black set igual). Ficha/checkout MX$951.07 sin Coins, envío gratis, sin impuesto separado ni cupón autoaplicado; con Coins MX$932.00. Variante White only MX$847.39 agotada/sin envío. Entrega 31 dic–13 ene. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — GameSir Official Store",
-      "source_date": "2026-12-18",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
@@ -2383,11 +2383,11 @@
     "price": {
       "amount": 736.9,
       "checkout_max": 736.9,
-      "checkout_min": 714.76,
+      "checkout_min": 634.76,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "8Bitdo Official Store (99.2% positivas). 4.9/5 (440 reseñas), 3,000+ vendidos, 646 disponibles. Variante verificada: Avocado Green. Control inalámbrico para PC y Android, joystick TMR de doble anillo de fuerza. Ficha MX$736.90 (lista MX$818.78). Checkout verificado MX$714.76 con Coins de la cuenta (−MX$22.14); sin Coins MX$736.90, sin impuestos separados ni cupón aplicado (el «MX$80 off en MX$700» de la ficha no se reflejó solo). Envío gratis, entrega 30 dic–11 ene. Bajó desde MX$812.90 verificado el 20 dic. El precio final varía por cuenta, Coins y cupones. Verificado en vivo 21 dic 2026.",
+      "note": "8Bitdo Official Store (99.2% positivas). 4.9/5 (440 reseñas), 3,000+ vendidos. Variante verificada: Frost White, 542 disponibles. Ficha MX$736.90; checkout verificado MX$656.90 sin Coins con cupón autoaplicado −MX$80 y MX$634.76 con Coins, envío gratis, sin impuesto separado. Entrega 30 dic–11 ene. No declara Switch ni base de carga. El total varía por cuenta, Coins y cupones. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — 8Bitdo Official Store",
       "source_date": "2026-12-21",
       "status": "verified"
