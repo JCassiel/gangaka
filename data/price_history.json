@@ -3879,5 +3879,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 857.8,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "soundpeats-pearlclip-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1069.38,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "soundpeats-clip1",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
