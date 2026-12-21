@@ -4037,5 +4037,13 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 899,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "anker-soundcore-life-q30",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
