@@ -3789,5 +3789,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 623.86,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "fifine-k420-webcam",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 763.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-webcam-2k",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
