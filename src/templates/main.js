@@ -2305,3 +2305,23 @@ var div=document.createElement('div');div.innerHTML='<p><strong>¿Vale la pena?<
 b.onclick=function(){var mm=me();if(mm.votes[id]){div.innerHTML='<p>Ya opinaste aquí, '+mm.emoji+' '+mm.alias+'. Gracias por aportar.</p>';return;}
 mm.votes[id]=o[0];mm.points+=o[1];save(mm);div.innerHTML='<p>'+mm.emoji+' <strong>'+mm.alias+'</strong>, aporte guardado (+'+o[1]+' pts). Llevas '+mm.points+' puntos. <a href="/cazadores/">Ver Cazadores</a></p>';};
 div.appendChild(b);});box.appendChild(div);}})();
+// Comunidad real: enviar voto/comentario y pintar podio/feed (21 dic)
+(function(){function me(){try{return JSON.parse(localStorage.getItem('gangaka-cazador')||'null');}catch(e){return null;}}
+window.gangakaComunidad=function(action,product,text){var m=me();if(!m)return;fetch('/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:m.alias,emoji:m.emoji,product:product,action:action,text:text||''})}).catch(function(){});};
+var podio=document.getElementById('podio-hoy');
+if(podio){fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
+if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p style="font-size:1.2rem">'+(i+1)+'. '+p.emoji+' <strong>'+p.alias+'</strong> · '+p.points+' pts</p>';}).join('');}
+if(d.feed&&d.feed.length){var f=document.createElement('div');f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+x.emoji+' <strong>'+x.alias+'</strong> · '+x.action.replace(/_/g,' ')+' en '+x.product.replace(/-/g,' ')+(x.text?': “'+x.text+'”':'')+'</p>';}).join('');podio.after(f);}
+}).catch(function(){});}
+var box=document.querySelector('.community-box');
+if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];
+box.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')window.gangakaComunidad(e.target.textContent,id,'');});
+var wrap=document.createElement('div');wrap.innerHTML='<p><strong>Cuéntalo en una línea</strong></p>';
+var input=document.createElement('input');input.maxLength=300;input.placeholder='Lo tengo y…';input.style.cssText='width:100%;padding:14px;font-size:1.05rem;border-radius:12px;margin-bottom:8px';
+var btn=document.createElement('button');btn.type='button';btn.textContent='Publicar (+15 pts)';btn.style.cssText='padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer';
+var list=document.createElement('div');
+btn.onclick=function(){if(input.value.trim().length<3)return;window.gangakaComunidad('comentario',id,input.value.trim());list.innerHTML='<p>Publicado. Gracias por ayudar a la banda.</p>'+list.innerHTML;input.value='';};
+wrap.appendChild(input);wrap.appendChild(btn);wrap.appendChild(list);box.appendChild(wrap);
+fetch('/api/comunidad?product='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
+if(d.comentarios&&d.comentarios.length)list.innerHTML=d.comentarios.map(function(c){return '<p>'+c.emoji+' <strong>'+c.alias+'</strong>: '+c.text.replace(/</g,'&lt;')+'</p>';}).join('');
+}).catch(function(){});}})();

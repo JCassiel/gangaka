@@ -280,6 +280,51 @@ export default {
       return Response.json({ votes },
         { headers: { "Cache-Control": "no-store" } });
     }
+
+    // Comunidad MVP (21 dic): votos un toque, comentarios cortos y podio.
+    if (url.pathname === "/api/comunidad" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const alias = String(body?.alias || "").slice(0, 40);
+        const emoji = String(body?.emoji || "🦝").slice(0, 4);
+        const product = String(body?.product || "").slice(0, 100);
+        const action = String(body?.action || "").slice(0, 40);
+        const text = String(body?.text || "").slice(0, 300).replace(/https?:\/\/\S+/g, "");
+        if (!alias || !product || !action || !env.CLICS_KV) return new Response(null, { status: 400 });
+        const day = todayUTC();
+        const pts = action === "comentario" ? 15 : 5;
+        const scoreKey = `comunidad:puntos:${day}:${alias}`;
+        const cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
+        await env.CLICS_KV.put(scoreKey, String(Math.min(cur + pts, 60)), { expirationTtl: 60*60*24*8 });
+        await env.CLICS_KV.put(`comunidad:perfil:${alias}`, JSON.stringify({ alias, emoji }), { expirationTtl: 60*60*24*180 });
+        if (action === "comentario" && text.length >= 3) {
+          const key = `comunidad:comentarios:${product}`;
+          const list = JSON.parse(await env.CLICS_KV.get(key) || "[]");
+          list.unshift({ alias, emoji, text, ts: Date.now() });
+          await env.CLICS_KV.put(key, JSON.stringify(list.slice(0, 50)));
+        }
+        const feedKey = "comunidad:feed";
+        const feed = JSON.parse(await env.CLICS_KV.get(feedKey) || "[]");
+        feed.unshift({ alias, emoji, product, action, text: action === "comentario" ? text : "", ts: Date.now() });
+        await env.CLICS_KV.put(feedKey, JSON.stringify(feed.slice(0, 100)));
+        return Response.json({ ok: true, points: Math.min(cur + pts, 60) });
+      } catch (e) { return new Response(null, { status: 400 }); }
+    }
+    if (url.pathname === "/api/comunidad" && request.method === "GET") {
+      if (!env.CLICS_KV) return Response.json({ podio: [], feed: [], comentarios: [] });
+      const product = url.searchParams.get("product") || "";
+      const day = todayUTC();
+      const counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
+      const podio = Object.entries(counts).map(([alias, points]) => ({ alias, points }))
+        .sort((a, b) => b.points - a.points).slice(0, 10);
+      for (const item of podio) {
+        try { item.emoji = JSON.parse(await env.CLICS_KV.get(`comunidad:perfil:${item.alias}`) || "{}").emoji || "🦝"; } catch (e) { item.emoji = "🦝"; }
+      }
+      const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
+      const comentarios = product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : [];
+      return Response.json({ podio, feed: feed.slice(0, 30), comentarios },
+        { headers: { "Cache-Control": "no-store" } });
+    }
     // Cabeceras de seguridad en cada respuesta estática (loop nocturno
     // 14 dic 2026, mismo set que TrabajaIA; sin CSP a propósito por
     // scripts/estilos inline). Las rutas /api/* responden antes y no
