@@ -3356,7 +3356,7 @@ def follow_html(product: dict) -> str:
         '<div class="follow-box" data-follow-box>'
         '<p class="eyebrow">AVÍSAME SI BAJA</p>'
         "<p>¿Esperas a que baje? Guarda tu precio ideal y revísalo en "
-        '<a href="/seguimientos/">Mis seguimientos</a>.</p>"
+        '<a href="/seguimientos/">Mis seguimientos</a>.</p>'
         '<div class="calculator-field follow-target">'
         '<label for="follow-target">Precio objetivo (MXN)</label>'
         f'<input type="number" id="follow-target" data-follow-target '
