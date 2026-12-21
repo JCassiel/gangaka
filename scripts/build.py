@@ -1400,8 +1400,8 @@ def real_discount_html(product: dict, history: list) -> str:
     if rd["lista"] is not None:
         if rd["pct_lista"] is not None:
             body += (f"<p>El anuncio dice {rd['pct_lista']}% OFF contra "
-                     f"un precio de lista de "
-                     f"{format_money(rd['lista'], cur)}.</p>")
+                     f"un precio de lista declarado de "
+                     f"{format_money(rd['lista'], cur)}. No mide ahorro histórico.</p>")
         else:
             body += (f"<p>El precio de lista declarado es "
                      f"{format_money(rd['lista'], cur)} (sin % OFF "
@@ -1446,7 +1446,7 @@ def real_discount_rows_html(ranking: list) -> str:
         if rd["lista"] is not None:
             lista_cell = format_money(rd["lista"], cur)
             if rd["pct_lista"] is not None:
-                lista_cell += f" ({rd['pct_lista']}% OFF)"
+                lista_cell += f" ({rd['pct_lista']}% OFF frente a lista declarada. No mide ahorro histórico.)"
             if rd["inflada"]:
                 lista_cell += (
                     f'<br><span class="real-discount-flag-inline">'
@@ -1912,7 +1912,7 @@ def flash_teaser_html(deals: list, rates: dict, history: list,
         '<p class="eyebrow">OFERTAS RELÁMPAGO</p>'
         '<h2 id="titulo-relampago">Grandes descuentos</h2>'
         '<p class="section-note">Descuentos de 40% o más contra el precio '
-        'de lista, verificados en vivo.</p></div>'
+        'de lista declarado. El porcentaje no mide ahorro histórico.</p></div>'
         '<a class="section-link" href="/errores-de-precio/">Ver todas →</a>'
         '</div>'
         f'<div class="product-grid">{cards}</div></section>'
@@ -2212,7 +2212,7 @@ def value_score(product: dict, history: list) -> dict:
             discount_pts = 8
         else:
             discount_pts = 4
-        discount_note = f"{pct}% OFF vs precio de lista"
+        discount_note = f"{pct}% OFF frente al precio de lista declarado. No mide ahorro histórico."
 
     # 3) Calidad verificada — 25 pts.
     rating, reviews = parse_rating(price.get("note"))
@@ -5082,7 +5082,8 @@ def card_discount_html(product: dict) -> str:
     return (
         '<p class="card-discount">'
         f'<span class="card-list-price">{format_money(lista, product["price"]["currency"])}</span> '
-        f'<span class="card-off">{pct}% OFF</span></p>'
+        f'<span class="card-off">{pct}% OFF</span> frente al precio de lista declarado. '
+        'No mide ahorro frente al historial de precios.</p>'
     )
 
 
@@ -6315,11 +6316,8 @@ def build_site(out_dir: Path) -> dict:
     empty_state = ""
     if not deals:
         empty_state = (
-            '<div class="empty-state"><p><strong>Hoy no hay errores de '
-            'precio verificados.</strong> Un error de precio real dura '
-            'minutos: cuando aparece uno verificado, se publica aquí; '
-            'cuando el precio vuelve a subir, sale de la lista. Nada se '
-            'inventa: esta página nunca muestra una oferta sin verificar.'
+            '<div class="empty-state"><p><strong>No hay ofertas que cumplan '
+            'el umbral frente al precio de lista declarado.</strong>'
             '</p></div>'
         )
     errores_ctx = {
@@ -6343,9 +6341,8 @@ def build_site(out_dir: Path) -> dict:
             site["domain"],
         ),
         f"Grandes descuentos y ofertas relámpago — {site['site_name']}",
-        "Descuentos de 40% o más contra el precio de lista, verificados "
-        "en vivo y con su fecha de verificación. Si el precio ya subió, "
-        "la oferta sale de la lista.",
+        "Ofertas verificadas con 40% o más frente al precio de lista declarado. "
+        "El porcentaje no mide ahorro histórico.",
         "/errores-de-precio/", "errores",
         og_image=default_og,
     )
@@ -6646,6 +6643,7 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": ficha_price_html(p, rates),
             "checkout_html": checkout_html(p),
+            "list_discount_html": card_discount_html(p),
             "door_cost_link_html": (
                 f'<p class="product-blog-link"><a href="/blog/{analysis_post["slug"]}/">'
                 "¿Vale la pena? Lee el análisis completo →</a></p>"

@@ -94,8 +94,9 @@
       </select>
     </div>
     <div class="filter-group">
-      <label class="eyebrow" for="descuento-home">DESCUENTO MÍNIMO</label>
-      <select id="descuento-home" class="filter-sort" data-min-discount>
+      <label class="eyebrow" for="descuento-home">DESCUENTO MÍNIMO FRENTE A LISTA DECLARADA</label>
+      <small id="criterio-descuento">No mide ahorro histórico.</small>
+      <select aria-describedby="criterio-descuento" id="descuento-home" class="filter-sort" data-min-discount>
         <option value="0" selected>Sin mínimo</option>
         <option value="20">20% OFF o más</option>
         <option value="40">40% OFF o más</option>
