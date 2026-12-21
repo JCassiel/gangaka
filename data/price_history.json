@@ -3897,5 +3897,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 587.61,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-nexode-air-100w",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1399.89,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-160w-smart-display",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
