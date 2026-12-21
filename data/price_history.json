@@ -3699,5 +3699,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 564.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "baseus-ep10-pro-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 603.99,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "qcy-melobuds-pro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
