@@ -3879,3 +3879,4 @@ img { border-radius: 14px; }
 .filter-bar button:hover { transform: translateY(-1px); }
 .offers-head, .section-head { margin: 28px 0 8px; }
 h2 { letter-spacing: -.02em; }
+.share-icons { justify-content: flex-end; margin: 10px 4px 0; }

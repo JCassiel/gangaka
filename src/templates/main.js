@@ -2326,12 +2326,12 @@ fetch('/api/comunidad?product='+encodeURIComponent(id)).then(function(r){return 
 if(d.comentarios&&d.comentarios.length)list.innerHTML=d.comentarios.map(function(c){return '<p>'+c.emoji+' <strong>'+c.alias+'</strong>: '+c.text.replace(/</g,'&lt;')+'</p>';}).join('');
 }).catch(function(){});}})();
 // Compartir: WhatsApp + copiar enlace (21 dic)
-(function(){if(location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-media, .product-image, .product-sidebar');
+(function(){if(location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-hero img, .product-media img, .product-image img, main img');
 var wrap=document.createElement('div');wrap.className='share-icons';
 var wa=document.createElement('a');wa.href='https://wa.me/?text='+encodeURIComponent('Mira esta ganga en Gangaka: '+location.href);wa.target='_blank';wa.rel='noopener';wa.textContent='💬';wa.setAttribute('data-tip','Compartir en WhatsApp');wa.setAttribute('aria-label','Compartir en WhatsApp');
 var cp=document.createElement('button');cp.type='button';cp.textContent='🔗';cp.setAttribute('data-tip','Copiar enlace');cp.setAttribute('aria-label','Copiar enlace');
 cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);cp.setAttribute('data-tip','¡Copiado!');setTimeout(function(){cp.setAttribute('data-tip','Copiar enlace');},1600);};
 wrap.appendChild(wa);wrap.appendChild(cp);
-if(img)img.after(wrap);else document.querySelector('main').prepend(wrap);})();
+if(img)(img.closest('figure')||img).after(wrap);else document.querySelector('main').prepend(wrap);})();
 // Reportar en un toque dentro de comunidad (21 dic)
 (function(){document.querySelectorAll('[data-report]').forEach(function(b){b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte',id,b.getAttribute('data-report'));b.textContent='Gracias ✓';b.disabled=true;};});})();
