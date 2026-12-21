@@ -3851,3 +3851,13 @@ h3 {
 body { font-size: 18px; line-height: 1.6; }
 .community-box p, .product-note-text { font-size: 1.12rem; line-height: 1.65; }
 .community-box button { font-size: 1.05rem; min-height: 48px; }
+/* Identidad pulida (Cassiel 21 dic): Apple/Facebook, calidad antes que cantidad */
+:root { --radius: 18px; --shadow: 0 8px 30px rgb(0 0 0 / .08); --shadow-lg: 0 18px 50px rgb(0 0 0 / .14); }
+.site-header { backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+.product-card, .post-card, .community-box, .product-price-box, .product-buy-section, .product-notes { border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.product-card:hover, .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+button, .community-btn, .sticky-buy, a.button { transition: transform .15s ease, filter .15s ease; }
+button:active, .community-btn:active, .sticky-buy:active { transform: scale(.97); }
+h1, h2, h3 { letter-spacing: -.02em; }
+img { border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
