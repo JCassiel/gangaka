@@ -3871,3 +3871,11 @@ img { border-radius: 14px; }
 .share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%) translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 .report-chip { padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; margin: 2px; }
+/* Ofertas y filtros pulidos (Cassiel 21 dic) */
+.filter-bar { border-radius: 24px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.06); border: 1px solid var(--linea); }
+.filter-bar label { font-family: inherit; letter-spacing: .04em; font-size: .82rem; font-weight: 700; text-transform: uppercase; opacity: .65; }
+.filter-bar input, .filter-bar select { border-radius: 999px !important; padding: 12px 18px !important; font-size: 1.05rem !important; font-family: inherit !important; border: 1px solid var(--linea) !important; background: var(--superficie,#fff); }
+.filter-bar button, .filter-chip, .category-chip { border-radius: 999px !important; padding: 10px 18px !important; font-size: 1rem !important; font-family: inherit !important; font-weight: 600; transition: transform .15s ease; }
+.filter-bar button:hover { transform: translateY(-1px); }
+.offers-head, .section-head { margin: 28px 0 8px; }
+h2 { letter-spacing: -.02em; }
