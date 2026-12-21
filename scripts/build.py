@@ -7408,8 +7408,12 @@ def build_site(out_dir: Path) -> dict:
         )
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
-        eyebrow = f"BLOG · {post['date']}"
-        byline_html = ""
+        eyebrow = "BLOG · GANGAKA"
+        byline_html = (
+            f'<p class="blog-deck">{html.escape(post["description"])}</p>'
+            f'<p class="blog-byline">Por {site["site_name"]} · '
+            f"{format_date_long(post['date'])} · Lectura de "
+            f"{post['reading_minutes']} min</p>")
         video_html = ""
         offer_html = ""
         doc_type = "Article"
@@ -7458,10 +7462,7 @@ def build_site(out_dir: Path) -> dict:
             if post["type"] == "news":
                 eyebrow = (f"NOTICIA · {post['date']} · LECTURA DE "
                            f"{post['reading_minutes']} MIN")
-                byline_html = (
-                    f'<p class="blog-byline">Por {site["site_name"]} · '
-                    f"{format_date_long(post['date'])} · Lectura de "
-                    f"{post['reading_minutes']} min</p>")
+                pass  # deck + byline ya vienen del bloque general
                 breadcrumb_html = (
                     '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
                     '<a href="/noticias/">Noticias</a></nav>')
