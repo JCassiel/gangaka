@@ -53,6 +53,30 @@ También trae micrófonos duales y tapa de privacidad, detalles que se agradecen
 
 **Ninguna es para ti si** grabas contenido serio y necesitas calidad garantizada. En este rango, el *«2K»* del título es más marketing que promesa, y es mejor esperar una mejor oferta en [las gangas de hoy](/hoy/) o seguir [descubriendo opciones deslizando](/descubre/).
 
+## Lo que nadie te dice: la luz importa más que la cámara
+
+Aquí va el secreto que separa una llamada que se ve profesional de una que se ve casera, y no tiene que ver con gastar más: **la luz que te da en la cara vale más que cualquier especificación.**
+
+Una webcam barata con una ventana enfrente se ve mejor que una cara con la luz detrás. Si la ventana queda a tu espalda, la cámara te convierte en silueta y ningún *«2K»* del título te salva.
+
+Antes de culpar a la cámara, prueba esto: siéntate frente a la luz, sube la cámara a la altura de tus ojos y acerca un poco el encuadre. **Ese ajuste gratuito mejora más tu imagen que cambiar de modelo.**
+
+## El error que casi todos cometen al comprar
+
+El error no es elegir la marca equivocada. Es comprar pensando en el número más grande de la caja: más resolución, más megapíxeles, más promesas.
+
+En la práctica, lo que sientes todos los días es otra cosa: si se escucha bien tu voz, si el encuadre te favorece, si la tapa de privacidad te deja tranquilo cuando termina la junta y si la cámara sigue funcionando dentro de seis meses.
+
+Por eso en esta comparativa gana la opción aburrida. **La confiabilidad no se ve en la ficha, pero se siente cada mañana cuando entras a tu primera llamada sin pelear con la tecnología.**
+
+## ¿Y si ninguna de las dos te convence?
+
+Es válido. Si grabas contenido, haces streaming en serio o tu imagen es parte de tu trabajo, este rango de precio se te va a quedar corto y lo vas a notar en cada video.
+
+En ese caso, mi consejo es no gastar dos veces: ahorra un poco más y busca el siguiente escalón, con mejor sensor y mejor desempeño en poca luz. Mientras tanto, revisa [las ofertas de hoy](/hoy/), porque las webcams de gama media bajan de precio seguido y ahí sí aparece la verdadera ganga.
+
+Y si tu problema no es la imagen sino cómo te escuchas, quizá tu dinero rinde más en un buen micrófono o unos audífonos con micrófono decente. **La gente perdona una imagen regular; no perdona no entenderte.**
+
 ## Mi veredicto, sin rodeos
 
 **La FIFINE da más por menos y te quita el problema de encima.** Llega antes, trae trípode y está respaldada por la experiencia de miles de compradores.
