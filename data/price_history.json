@@ -3735,5 +3735,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 647.48,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "moondrop-chu-ii",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 570.8,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "tangzu-waner-sg-ii",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
