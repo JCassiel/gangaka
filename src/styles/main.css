@@ -3870,3 +3870,4 @@ img { border-radius: 14px; }
 .share-icons a:hover, .share-icons button:hover { transform: translateY(-2px) scale(1.05); }
 .share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%) translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+.report-chip { padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; margin: 2px; }

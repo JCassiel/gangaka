@@ -2333,3 +2333,5 @@ var cp=document.createElement('button');cp.type='button';cp.textContent='🔗';c
 cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);cp.setAttribute('data-tip','¡Copiado!');setTimeout(function(){cp.setAttribute('data-tip','Copiar enlace');},1600);};
 wrap.appendChild(wa);wrap.appendChild(cp);
 if(img)img.after(wrap);else document.querySelector('main').prepend(wrap);})();
+// Reportar en un toque dentro de comunidad (21 dic)
+(function(){document.querySelectorAll('[data-report]').forEach(function(b){b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte',id,b.getAttribute('data-report'));b.textContent='Gracias ✓';b.disabled=true;};});})();
