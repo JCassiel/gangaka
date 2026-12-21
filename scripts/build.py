@@ -5581,8 +5581,8 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict,
         f"{chart_html}"
         f'<p class="radar-verdict radar-verdict--{tone}">{html.escape(verdict)}</p>'
         f"{offer_html}"
-        f'<a class="radar-link" href="/producto/{featured["id"]}/">'
-        "Ver historial y ficha completa →</a>"
+        f'<a class="radar-link radar-link--btn" href="/producto/{featured["id"]}/">'
+        "¿Vale la pena? Ver el producto →</a>"
         "</aside>"
     )
 

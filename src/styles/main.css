@@ -3861,3 +3861,5 @@ button:active, .community-btn:active, .sticky-buy:active { transform: scale(.97)
 h1, h2, h3 { letter-spacing: -.02em; }
 img { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.radar-link--btn { display: block; text-align: center; margin-top: 10px; padding: 12px 18px; border: 2px solid var(--acento,#7aa500); border-radius: 999px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: inherit; transition: transform .15s ease, background .15s ease; }
+.radar-link--btn:hover { transform: translateY(-2px); }
