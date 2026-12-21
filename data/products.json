@@ -1315,15 +1315,15 @@
     "name": "HAYLOU S40 ANC",
     "niche": "tech",
     "price": {
-      "amount": 854.65,
-      "checkout_max": 854.65,
-      "checkout_min": 854.65,
+      "amount": 811.31,
+      "checkout_max": 811.31,
+      "checkout_min": 770.72,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Haylou Official Store, 4.8/5 (301 reseñas), 2,000+ vendidos, solo 3 disponibles al verificar. Variante verificada: S40 ANC-B. Ficha MX$854.65 (lista MX$1,786.58, 52% OFF). Checkout verificado MX$854.65 sin Coins (la sesión autoaplicó Coins −MX$42.71; envío gratis, sin impuestos separados); subió desde la ficha MX$782.84 del 2 dic (el mínimo de entonces, MX$605.67, dependía de cupones de Cyber Monday ya vencidos). 90 h de batería (ANC apagado), LDAC, ANC 50 dB. Envío gratis, entrega 30 dic–9 ene. El precio final varía por cuenta y cupones. Verificado en vivo 19 dic 2026.",
+      "note": "Haylou Official Store (96.8% positivas, 411.6K seguidores). 4.8/5 (309 reseñas), 2,000+ vendidos. Over-ear con ANC híbrida de 50 dB, Hi-Res LDAC, Bluetooth 6.0, latencia 80 ms, audio espacial 360°, 280 g y hasta 90 h con ANC apagado (no declara horas con ANC encendido). Variante verificada: S40 ANC-B. Ficha MX$811.31 (lista MX$1,800.89, no es descuento real); bajó desde MX$854.65 del 19 dic. Checkout verificado MX$811.31 sin Coins y MX$770.72 con Coins (−MX$40.59), envío gratis, sin impuesto separado, entrega 30 dic–11 ene. El precio final varía por cuenta y cupones. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — Haylou Official Store",
-      "source_date": "2026-12-19",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
@@ -4973,15 +4973,15 @@
     "name": "HAYLOU FlowLoop S33 ANC over-ear",
     "niche": "tech",
     "price": {
-      "amount": 714.57,
-      "checkout_max": 714.57,
-      "checkout_min": 678.8,
+      "amount": 645.69,
+      "checkout_max": 645.69,
+      "checkout_min": 613.5,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Haylou Official Store (96.7% positivas, 411.1K seguidores). 5.0/5 (47 reseñas — base delgada anotada), 423 vendidos, 92 disponibles. Over-ear con ANC de 45 dB, Hi-Res LDAC y hasta 100 h de reproducción. Variante verificada: FlowLoop S33-B negro. (lista MX$1,804.20, 60% OFF). Envío gratis, entrega estimada 22–30 dic. Checkout verificado MX$678.80 (ficha MX$714.57 − ahorro automático MX$35.77, sin impuestos separados); sin ese ahorro el total es la ficha, por eso checkout_max es ese monto. El precio final varía por cuenta y cupones. Verificado en vivo 11 dic 2026.",
+      "note": "Haylou Official Store (96.8% positivas, 411.6K seguidores). 4.9/5 (63 reseñas), 449 vendidos. Over-ear con ANC híbrida de 45 dB, Hi-Res LDAC, Bluetooth 6.0, latencia 65 ms, 5 micrófonos ENC, 250 g y hasta 100 h con ANC apagado (no declara horas con ANC encendido). Variante verificada: FlowLoop S33-B. Ficha MX$645.69 (lista MX$1,809.70, no es descuento real); bajó desde MX$714.57 del 11 dic. Checkout verificado MX$645.69 sin Coins y MX$613.50 con Coins (−MX$32.19), envío gratis, sin impuesto separado, entrega 30 dic–11 ene. El precio final varía por cuenta y cupones. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — Haylou Official Store",
-      "source_date": "2026-12-11",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [

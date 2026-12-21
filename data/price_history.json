@@ -3825,5 +3825,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 645.69,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-flowloop-s33",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 811.31,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-s40-anc",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
