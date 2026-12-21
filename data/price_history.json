@@ -3717,5 +3717,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 821.11,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-watch-3",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 627.68,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-solar-neo-2",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
