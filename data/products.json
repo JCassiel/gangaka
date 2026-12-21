@@ -1045,15 +1045,15 @@
     "name": "8BitDo Ultimate 2C",
     "niche": "tech",
     "price": {
-      "amount": 414.6,
-      "checkout_max": 414.6,
-      "checkout_min": 314.6,
+      "amount": 452.57,
+      "checkout_max": 452.57,
+      "checkout_min": 452.57,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Cyber Monday: MX$414.60 (antes MX$1,394.21, 70% OFF). Checkout verificado MX$314.60 (subtotal MX$414.60 − MXBF15 MX$80 en pedidos mayores a MX$400 − Perks MX$20, envío gratis). Envío gratis, entrega estimada 13–22 dic. Cupón MXBF15 vigente hasta 3 dic 19:59 CT. Precio aproximado: en AliExpress el total varía por cuenta (cupones, Perks, bonificaciones). Vendedor: 8Bitdo Official Store, 99.2% positivas, 4.9/5 (3,534 reseñas), +10,000 vendidos. Versión inalámbrica 2.4G para PC con Hall Effect (existe variante Bluetooth para Switch en otra ficha). Verificado en vivo 3 dic 2026.",
+      "note": "8Bitdo Official Store. Variante primera opción Ultimate 2C (morada). Ficha MX$452.57 (lista MX$1,434.93); checkout verificado MX$452.57 sin Coins, envío gratis, sin línea de impuesto separada; descuento anunciado MX$20.50 en MX$307.53+ no autoaplicado. Máx. 3 por comprador a este precio, entrega 30 dic–11 ene. 4.9/5 (3,729 reseñas), +10,000 vendidos. PC/Windows/Steam Deck/Raspberry Pi/Android, 2.4G/Bluetooth/USB, Hall Effect declarado. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — 8Bitdo Official Store (1005005470604431)",
-      "source_date": "2026-12-03",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
@@ -3561,15 +3561,15 @@
     "name": "GameSir X5 Lite",
     "niche": "tech",
     "price": {
-      "amount": 619.32,
-      "checkout_max": 619.32,
-      "checkout_min": 486.87,
+      "amount": 677.18,
+      "checkout_max": 677.18,
+      "checkout_min": 663.65,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.5/5 con solo 33 reseñas y 122 vendidos: base de reseñas delgada. Lista MX$744.67. Control móvil telescópico con conexión USB-C. Envío gratis (llega 13–23 dic). Checkout verificado MX$486.87 (cupones −MX$100, Coins −MX$12.45, Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. El listado más barato (MX$543.90) es de GameSir Store, trader: no se usa. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "GameSir Official Store. Variante Pink. Ficha MX$677.18 (lista MX$760.01); checkout MX$677.18 sin Coins, MX$663.65 con Coins (−MX$13.53), envío gratis, sin línea de impuesto separada; cupón anunciado MX$45 en MX$400+ no autoaplicado. 19 disponibles, entrega 30 dic–11 ene. 4.3/5 (25 reseñas), 91 vendidos: base delgada. Control móvil Android/iPhone 16/15, Hall Effect declarado. Verificado en vivo 21 dic 2026.",
       "source": "AliExpress — GameSir Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
