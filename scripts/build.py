@@ -3354,18 +3354,15 @@ def follow_html(product: dict) -> str:
     target_default = int(round(amount * 0.9))
     return (
         '<div class="follow-box" data-follow-box>'
-        '<p class="eyebrow">DEFINE TU PRECIO IDEAL</p>'
-        "<p>¿Esperas a que baje? Guarda tu límite de compra —tu "
-        "precio objetivo— en este navegador y en "
-        '<a href="/seguimientos/">Mis seguimientos</a> ves si ya bajó '
-        "a tu meta o cuánto falta.</p>"
+        '<p class="eyebrow">AVÍSAME SI BAJA</p>'
+        "<p>¿Esperas a que baje? Guarda tu precio ideal y revísalo en "
+        '<a href="/seguimientos/">Mis seguimientos</a>.</p>"
         '<div class="calculator-field follow-target">'
         '<label for="follow-target">Precio objetivo (MXN)</label>'
         f'<input type="number" id="follow-target" data-follow-target '
         f'min="1" step="1" inputmode="numeric" value="{target_default}">'
         "</div>"
-        '<p class="follow-honest">Sin cuenta y sin correo: las alertas por '
-        'palabra clave viven solo en este navegador, sin avisos fuera de él.</p>'
+
         '<button type="button" class="follow-button" data-follow-button '
         f'data-product-id="{html.escape(product["id"], quote=True)}" '
         f'data-product-price="{amount}">Guardar objetivo</button>'
