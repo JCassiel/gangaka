@@ -3830,6 +3830,82 @@ h3 {
 .community-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--acento,#ff6b00); color: #fff; font-weight: 800; text-decoration: none; }
 /* Botones lima/naranja: texto negro legible (Cassiel 21 dic) */
 .sticky-buy, .community-btn { color: #111; }
+
+.cazadores-layout,
+.cazadores-actions {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.cazadores-layout { margin: var(--sp-4) 0; align-items: start; }
+.cazadores-page .cazadores-panel { margin: 0; }
+
+@media (min-width: 760px) {
+  .cazadores-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.cazadores-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+.cazadores-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  border: 1px solid var(--linea);
+  border-radius: 50%;
+  font-size: 1.6rem;
+}
+
+.cazadores-identity p { margin: 0; overflow-wrap: anywhere; }
+.cazadores-alias { font-weight: 700; }
+.cazadores-level { color: var(--tinta-2); }
+
+.cazadores-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--linea);
+}
+
+.cazadores-stats dt { color: var(--tinta-2); }
+.cazadores-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+.cazadores-actions { margin-top: var(--sp-4); }
+.cazadores-actions .community-btn {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  text-align: center;
+}
+.cazadores-actions .cazadores-secondary {
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--tinta);
+}
+.cazadores-actions a:focus-visible,
+.cazadores-levels summary:focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 3px;
+}
+
+.cazadores-badges { list-style: none; padding: 0; }
+.cazadores-badges li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--linea);
+}
+.cazadores-badges small:not([hidden]) { display: block; color: var(--tinta-2); }
+.cazadores-badges small[data-cazador-insignia] { color: var(--acento-texto); }
+.cazadores-levels summary { min-height: 44px; align-content: center; cursor: pointer; }
+
 /* Fluido y legible (Cassiel 21 dic): texto grande, poco en pantalla */
 body { font-size: 18px; line-height: 1.6; }
 .community-box p, .product-note-text { font-size: 1.12rem; line-height: 1.65; }
