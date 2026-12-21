@@ -3621,6 +3621,10 @@ def test_radar_del_dia_muestra_descuento_y_lista(tmp_path):
     assert disc is not None, "el destacado del Radar debe tener descuento"
     lista, pct = disc
     assert f">{pct}% OFF<" in radar
+    for surface in (radar, (out / "producto" / slug / "index.html").read_text(
+            encoding="utf-8")):
+        assert "frente al precio de lista declarado" in surface
+        assert "No mide ahorro frente al historial de precios." in surface
     assert B.format_money(lista, featured["price"]["currency"]) in radar
 
 

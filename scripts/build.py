@@ -672,11 +672,15 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         return ""
     amount = float(price["amount"])
     currency = price.get("currency") or "MXN"
+    price_description = "último precio verificado"
+    source_date = price.get("source_date")
+    if is_valid_date(source_date):
+        price_description += f" ({format_date_es(source_date)})"
     default = amount / (52 * 3)
     needed_default = max(1, math.ceil(amount / 10))
     # «Tu límite de usos» (Astra 6.3 Light 20 dic): usos previstos x
     # objetivo por uso = precio máximo personal; veredicto contra el
-    # precio de la ficha, todo local. Defecto: 156 usos (3/sem
+    # último precio verificado, todo local. Defecto: 156 usos (3/sem
     # un año) x objetivo 10, el mismo objetivo editable de arriba.
     planned_default = 156
     max_default = planned_default * 10
@@ -686,14 +690,14 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         cat_hidden = " hidden"
     elif amount < max_default:
         verdict_default = (
-            "El precio de la ficha queda %s por debajo de tu tope."
-            % format_money(max_default - amount, currency))
+            f"El {price_description} queda "
+            f"{format_money(max_default - amount, currency)} por debajo de tu tope.")
         cat_hidden = " hidden"
     else:
         verdict_default = (
-            "El precio de la ficha queda %s por encima de tu "
-            "tope: espera una baja o mira gangas de esta categoría."
-            % format_money(amount - max_default, currency))
+            f"El {price_description} queda "
+            f"{format_money(amount - max_default, currency)} por encima de tu "
+            "tope: espera una baja o mira gangas de esta categoría.")
         cat_hidden = ""
     # «Precio para que convenga» (Astra 6.3 Light + Gemini Helio Alto
     # 20 dic): brecha en pesos y % (redondeado hacia arriba, Gemini)
@@ -701,12 +705,10 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
     if amount > max_default:
         pct_default = math.ceil((amount - max_default) / amount * 100)
         gap_default = (
-            "Precio para que convenga: %s — tendría que bajar %s "
-            "(−%d%% sobre el precio de la ficha). Es tu meta "
-            "matemática, no un pronóstico: nada indica que vaya a "
-            "bajar." % (format_money(max_default, currency),
-                        format_money(amount - max_default, currency),
-                        pct_default))
+            f"Precio para que convenga: {format_money(max_default, currency)} "
+            f"— tendría que bajar {format_money(amount - max_default, currency)} "
+            f"(−{pct_default}% sobre el {price_description}). "
+            "Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.")
     elif amount == max_default:
         gap_default = "Está justo en tu límite."
     else:
@@ -773,7 +775,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         # colapsado; el gancho con la cifra queda visible en el
         # resumen y el detalle se abre al tocar. Sin JS el details
         # sigue abriéndose y las cifras por defecto ya vienen.
-        '<div class="cost-per-use" data-amount="%s" data-currency="%s">'
+        '<div class="cost-per-use" data-amount="%s" data-currency="%s" '
+        'data-price-description="%s">'
         '<details class="cpu-box"><summary>'
         '<span class="eyebrow">COSTO POR USO</span> '
         "<span>Si lo usas <b data-cpu-uses>3</b> veces por semana "
@@ -801,8 +804,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "guarda en ningún servidor. Ese precio máximo puede ser tu "
         "precio objetivo en «Define tu precio ideal», abajo.</p>"
         "</details>"
-        '<p class="cost-per-use-note">Estimación con el precio '
-        "verificado de esta ficha; no incluye envío ni consumibles.%s"
+        '<p class="cost-per-use-note">Estimación con el %s. '
+        "No incluye envío ni consumibles.%s"
         "%s</p>"
         "</details></div>"
         "<script>(function(){var b=document.currentScript.previousElementSibling;"
@@ -819,7 +822,8 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "gp=b.querySelector('[data-cpu-gap]'),"
         "nd=b.querySelector('[data-cpu-needed]'),"
         "wk=b.querySelector('[data-cpu-weeks]'),"
-        "a=parseFloat(b.dataset.amount),c=b.dataset.currency;"
+        "a=parseFloat(b.dataset.amount),c=b.dataset.currency,"
+        "priceDescription=b.dataset.priceDescription;"
         "function m(v){return '$'+v.toLocaleString('es-MX',"
         "{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c;}"
         "function f(){u.textContent=s.value;"
@@ -828,10 +832,11 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "r.textContent=m(a/(52*s.value));"
         "if(pl&&mx&&vd){var pv=parseFloat(pl.value),tv2=tg?parseFloat(tg.value):0;"
         "if(pv>0&&tv2>0){var cap=pv*tv2;mx.textContent=m(cap);"
-        "vd.textContent=a<=cap?'El precio de la ficha queda '+m(cap-a)+' por debajo de tu tope.'"
-        ":'El precio de la ficha queda '+m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.';"
+        "vd.textContent=a===cap?'En tu tope exacto. Sin envío ni consumibles.'"
+        ":'El '+priceDescription+' queda '+(a<cap?m(cap-a)+' por debajo de tu tope.'"
+        ":m(a-cap)+' por encima de tu tope: espera una baja o mira gangas de esta categoría.');"
         "if(ct)ct.hidden=a<=cap;"
-        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el precio de la ficha). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
+        "if(gp)gp.textContent=a>cap?'Precio para que convenga: '+m(cap)+' — tendría que bajar '+m(a-cap)+' (−'+Math.ceil((a-cap)/a*100)+'%% sobre el '+priceDescription+'). Es tu meta matemática, no un pronóstico: nada indica que vaya a bajar.':(a===cap?'Está justo en tu límite.':'Ya cumple tu objetivo por uso.');}"
         "else{mx.textContent='—';vd.textContent='Ingresa usos y un objetivo mayor a cero.';if(ct)ct.hidden=true;if(gp)gp.textContent='Ingresa al menos 1 uso y un objetivo mayor a cero.';}}"
         "if(cmp){var d=(a-parseFloat(cmp.dataset.median))/(52*s.value);"
         "var n=cmp.dataset.nAlt;"
@@ -845,11 +850,12 @@ def cost_per_use_html(product: dict, publishable: list | None = None) -> str:
         "var v=parseFloat(tg.value);"
         "nd.textContent=v>0?Math.max(1,Math.ceil(a/v))+' veces':'—';f();});}"
         "f();})();</script>"
-    ) % (amount, currency, format_money(default, currency), currency,
+    ) % (amount, currency, html.escape(price_description, quote=True),
+         format_money(default, currency), currency,
          needed_default,
          max(1, math.ceil(needed_default / 3)),
          planned_default, format_money(max_default, currency),
-         verdict_default, cat_link, gap_default, base_note,
+         verdict_default, cat_link, gap_default, price_description, base_note,
          compare_html)
 
 def warning_html(product: dict) -> str:
@@ -1394,8 +1400,8 @@ def real_discount_html(product: dict, history: list) -> str:
     if rd["lista"] is not None:
         if rd["pct_lista"] is not None:
             body += (f"<p>El anuncio dice {rd['pct_lista']}% OFF contra "
-                     f"un precio de lista de "
-                     f"{format_money(rd['lista'], cur)}.</p>")
+                     f"un precio de lista declarado de "
+                     f"{format_money(rd['lista'], cur)}. No mide ahorro histórico.</p>")
         else:
             body += (f"<p>El precio de lista declarado es "
                      f"{format_money(rd['lista'], cur)} (sin % OFF "
@@ -1440,7 +1446,7 @@ def real_discount_rows_html(ranking: list) -> str:
         if rd["lista"] is not None:
             lista_cell = format_money(rd["lista"], cur)
             if rd["pct_lista"] is not None:
-                lista_cell += f" ({rd['pct_lista']}% OFF)"
+                lista_cell += f" ({rd['pct_lista']}% OFF frente a lista declarada. No mide ahorro histórico.)"
             if rd["inflada"]:
                 lista_cell += (
                     f'<br><span class="real-discount-flag-inline">'
@@ -1906,7 +1912,7 @@ def flash_teaser_html(deals: list, rates: dict, history: list,
         '<p class="eyebrow">OFERTAS RELÁMPAGO</p>'
         '<h2 id="titulo-relampago">Grandes descuentos</h2>'
         '<p class="section-note">Descuentos de 40% o más contra el precio '
-        'de lista, verificados en vivo.</p></div>'
+        'de lista declarado. El porcentaje no mide ahorro histórico.</p></div>'
         '<a class="section-link" href="/errores-de-precio/">Ver todas →</a>'
         '</div>'
         f'<div class="product-grid">{cards}</div></section>'
@@ -2206,7 +2212,7 @@ def value_score(product: dict, history: list) -> dict:
             discount_pts = 8
         else:
             discount_pts = 4
-        discount_note = f"{pct}% OFF vs precio de lista"
+        discount_note = f"{pct}% OFF frente al precio de lista declarado. No mide ahorro histórico."
 
     # 3) Calidad verificada — 25 pts.
     rating, reviews = parse_rating(price.get("note"))
@@ -5076,7 +5082,8 @@ def card_discount_html(product: dict) -> str:
     return (
         '<p class="card-discount">'
         f'<span class="card-list-price">{format_money(lista, product["price"]["currency"])}</span> '
-        f'<span class="card-off">{pct}% OFF</span></p>'
+        f'<span class="card-off">{pct}% OFF</span> frente al precio de lista declarado. '
+        'No mide ahorro frente al historial de precios.</p>'
     )
 
 
@@ -5305,13 +5312,9 @@ def brand_label(key: str) -> str:
 
 def cheaper_alternatives_html(product: dict, publishable: list,
                               stores_by_id: dict | None = None) -> str:
-    """Bloque de conversión bajo «Dónde comprar» (loop 20 dic 2026,
-    Astra 6.3 + Gemini Helio Alto): hasta 3 alternativas vigentes de
-    la misma categoría con precio verificado en MXN menor que el de
-    esta ficha, la más cercana en precio primero (evita accesorios
-    baratos irrelevantes). Filas compactas a la ficha, diferencia real
-    en pesos y fecha de verificación; se oculta sin precio verificado
-    propio o sin candidatas. Nunca % de descuento ni urgencia."""
+    """Hasta tres opciones documentadas con precio de publicación menor,
+    ordenadas por cercanía de precio. El llamador limita las candidatas
+    a los modelos de la comparativa editorial."""
     cur = current_amount(product)
     if cur is None or (product.get("price") or {}).get("currency") != "MXN":
         return ""
@@ -5351,18 +5354,15 @@ def cheaper_alternatives_html(product: dict, publishable: list,
         )
     return (
         '<section class="cta-more" aria-labelledby="titulo-por-menos">'
-        '<h2 id="titulo-por-menos">Opciones por menos</h2>'
+        '<h3 id="titulo-por-menos">Opciones por menos</h3>'
         f'<ul class="cta-more-list">{rows}</ul></section>'
     )
 
 
 def step_up_html(product: dict, publishable: list,
                  stores_by_id: dict | None = None) -> str:
-    """«Un escalón arriba» (loop 20 dic 2026, Gemini Helio Alto):
-    la opción verificada MXN más cercana por encima en la misma
-    categoría, hasta +60% del precio de esta ficha, con diferencia
-    real en pesos, tienda y fecha. No implica specs equivalentes;
-    se oculta sin candidata. Complementa «Opciones por menos»."""
+    """Opción documentada con precio de publicación superior más cercano,
+    hasta +60 % del precio de esta ficha."""
     cur = current_amount(product)
     if cur is None or (product.get("price") or {}).get("currency") != "MXN":
         return ""
@@ -5390,7 +5390,7 @@ def step_up_html(product: dict, publishable: list,
     ] if x)
     return (
         '<section class="cta-more" aria-labelledby="titulo-escalon">'
-        '<h2 id="titulo-escalon">Un escalón arriba</h2>'
+        '<h3 id="titulo-escalon">Opción de mayor precio</h3>'
         '<ul class="cta-more-list"><li><a class="cta-more-row" '
         f'href="/producto/{html.escape(p["id"], quote=True)}/?utm_source=ficha&utm_medium=escalon-arriba">'
         f'<span class="cta-more-main"><strong>{html.escape(p["name"])}</strong>'
@@ -5398,8 +5398,7 @@ def step_up_html(product: dict, publishable: list,
         f'<span class="cta-more-pay">{html.escape(format_money(amt, "MXN"))}'
         f'<span class="cta-more-save">{html.escape(format_money(amt - cur, "MXN"))} más</span></span>'
         '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li></ul>'
-        '<p class="cta-more-note">Misma categoría y precio verificado; '
-        'no implica especificaciones equivalentes.</p></section>'
+        '</section>'
     )
 
 
@@ -5466,10 +5465,8 @@ def plus_100_html(product: dict, publishable: list,
         )
     return (
         '<section class="cta-more" aria-labelledby="titulo-por-100">'
-        '<h2 id="titulo-por-100">Por hasta MX$100 más</h2>'
-        f'<ul class="cta-more-list">{rows}</ul>'
-        '<p class="cta-more-note">Misma categoría y precio verificado; '
-        'pagar más no implica especificaciones equivalentes.</p></section>'
+        '<h3 id="titulo-por-100">Por hasta MX$100 más</h3>'
+        f'<ul class="cta-more-list">{rows}</ul></section>'
     )
 
 def related_products_html(product: dict, publishable: list, rates: dict,
@@ -5521,6 +5518,36 @@ def related_products_html(product: dict, publishable: list, rates: dict,
         "<h2>También te puede interesar</h2>"
         f'<div class="product-grid">{cards}</div>'
         "</section>"
+    )
+
+
+# Pares documentados en una comparativa publicada sobre el mismo uso.
+PRODUCT_COMPARISONS = {
+    "hub-usb-c-416-vs-487-ugreen-4k30-vs-uno-10gbps-mexico-2026": {
+        "ugreen-hub-usb-c-6-en-1-4k30hz", "ugreen-uno-hub-6-en-1",
+    },
+    "iem-cable-571-vs-647-tangzu-waner-sg-ii-moondrop-chu-ii-mexico-2026": {
+        "tangzu-waner-sg-ii", "moondrop-chu-ii",
+    },
+}
+
+
+def product_price_comparison_html(product: dict, post: dict, candidates: list,
+                                  stores_by_id: dict) -> str:
+    options = (cheaper_alternatives_html(product, candidates, stores_by_id)
+               + plus_100_html(product, candidates, stores_by_id)
+               + step_up_html(product, candidates, stores_by_id))
+    price_note = (
+        '<p>Las opciones muestran precios de publicación. Consulta la '
+        'comparativa para ver los totales observados al pagar.</p>'
+        if options else ""
+    )
+    return (
+        '<section class="product-comparison" aria-labelledby="product-comparison-title">'
+        '<h2 id="product-comparison-title">Comparación de productos</h2>'
+        f'<p><a href="/blog/{post["slug"]}/">Ver la comparación publicada '
+        'de usos, condiciones y precios</a></p>'
+        f'{price_note}{options}</section>'
     )
 
 
@@ -5933,6 +5960,14 @@ def build_site(out_dir: Path) -> dict:
     if post_errors:
         raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
     post_by_product = {p["product_id"]: p for p in posts if p["type"] == "product"}
+    comparison_by_product = {}
+    for post in posts:
+        ids = PRODUCT_COMPARISONS.get(post["slug"])
+        if ids:
+            candidates = [p for p in post["offer_products"] if p["id"] in ids]
+            if {p["id"] for p in candidates} == ids:
+                for product_id in ids:
+                    comparison_by_product.setdefault(product_id, (post, candidates))
     # Título y descripción de cada post (los de producto se generan desde
     # los datos: nombre + precio + veredicto). Se calculan aquí porque la
     # home y el índice los usan antes de generar las páginas de los posts.
@@ -6281,11 +6316,8 @@ def build_site(out_dir: Path) -> dict:
     empty_state = ""
     if not deals:
         empty_state = (
-            '<div class="empty-state"><p><strong>Hoy no hay errores de '
-            'precio verificados.</strong> Un error de precio real dura '
-            'minutos: cuando aparece uno verificado, se publica aquí; '
-            'cuando el precio vuelve a subir, sale de la lista. Nada se '
-            'inventa: esta página nunca muestra una oferta sin verificar.'
+            '<div class="empty-state"><p><strong>No hay ofertas que cumplan '
+            'el umbral frente al precio de lista declarado.</strong>'
             '</p></div>'
         )
     errores_ctx = {
@@ -6309,9 +6341,8 @@ def build_site(out_dir: Path) -> dict:
             site["domain"],
         ),
         f"Grandes descuentos y ofertas relámpago — {site['site_name']}",
-        "Descuentos de 40% o más contra el precio de lista, verificados "
-        "en vivo y con su fecha de verificación. Si el precio ya subió, "
-        "la oferta sale de la lista.",
+        "Ofertas verificadas con 40% o más frente al precio de lista declarado. "
+        "El porcentaje no mide ahorro histórico.",
         "/errores-de-precio/", "errores",
         og_image=default_og,
     )
@@ -6590,15 +6621,20 @@ def build_site(out_dir: Path) -> dict:
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
     for p in sorted(publishable, key=lambda p: p["id"]):
         price = p["price"]
+        analysis_post = post_by_product.get(p["id"])
+        comparison_post, candidates = comparison_by_product.get(p["id"], (None, []))
         if price["status"] == "verified":
             note = price.get("note") or "Precio verificado."
             source = price.get("source") or "Sin fuente registrada"
-            source_date = price.get("source_date") or "—"
+            price_observation = (
+                f"Precio observado el {format_date_es(price['source_date'])}."
+            )
         else:
             note = ("Precio por verificar contra la API del marketplace. "
                     "Esta ficha existe para seguir el producto; el precio "
                     "aparece cuando se verifique.")
-            source, source_date = "Pendiente de verificación", "—"
+            source = "Pendiente de verificación"
+            price_observation = "Precio pendiente de verificación."
         ctx = {
             "niche": p["niche"],
             "niche_label": NICHES[p["niche"]]["title"],
@@ -6607,15 +6643,14 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[p["category"]],
             "price_html": ficha_price_html(p, rates),
             "checkout_html": checkout_html(p),
+            "list_discount_html": card_discount_html(p),
             "door_cost_link_html": (
-                f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
+                f'<p class="product-blog-link"><a href="/blog/{analysis_post["slug"]}/">'
                 "¿Vale la pena? Lee el análisis completo →</a></p>"
-            ) if p["id"] in post_by_product else (
-                '<p class="product-blog-link">Análisis completo próximamente</p>'
-            ),
+            ) if analysis_post else "",
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
-            "cost_per_use_html": cost_per_use_html(p, publishable),
+            "cost_per_use_html": cost_per_use_html(p, candidates),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "real_discount_html": real_discount_html(p, history),
@@ -6641,17 +6676,17 @@ def build_site(out_dir: Path) -> dict:
                     f"Problema con la oferta: {p['id']}")
             ),
             "blog_post_link_html": (
-                f'<p class="product-blog-link"><a href="/blog/{post_by_product[p["id"]]["slug"]}/">'
+                f'<p class="product-blog-link"><a href="/blog/{analysis_post["slug"]}/">'
                 "Leer el análisis completo en el blog →</a></p>"
-            ) if p["id"] in post_by_product else "",
+            ) if analysis_post else "",
             "price_note": note,
             "price_source": source,
-            "price_source_date": source_date,
+            "price_observation": price_observation,
+            "analysis_status": ("Análisis editorial publicado" if analysis_post
+                                else "Evaluación editorial pendiente"),
             "product_image_html": product_image_html(p),
-            "cheaper_html": cheaper_alternatives_html(
-                p, publishable, stores_by_id) + plus_100_html(
-                p, publishable, stores_by_id) + step_up_html(
-                p, publishable, stores_by_id),
+            "price_comparison_html": product_price_comparison_html(
+                p, comparison_post, candidates, stores_by_id) if comparison_post else "",
             "related_html": related_products_html(
                 p, publishable, rates, history, stores_by_id=stores_by_id),
         }

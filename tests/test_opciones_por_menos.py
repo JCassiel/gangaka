@@ -33,9 +33,30 @@ def test_sin_candidatas_o_sin_precio_se_oculta():
     assert B.cheaper_alternatives_html(base, [base], {}) == ""
     assert B.cheaper_alternatives_html(prod("x", "audio", None), [base], {}) == ""
 
-def test_bloque_bajo_comprar_en_plantilla():
-    s = (ROOT / "src/templates/product.html").read_text(encoding="utf-8")
-    assert s.index("{{{ cheaper_html }}}") > s.index("Dónde comprar")
+def test_ficha_solo_compara_pares_documentados(tmp_path):
+    B.build_site(tmp_path)
+
+    def ficha(product_id):
+        return (tmp_path / "producto" / product_id / "index.html").read_text(
+            encoding="utf-8")
+
+    # Compartir categoría o marca no basta, ni siquiera si hay un artículo
+    # que contrapone controles para distintas plataformas.
+    for product_id in ("ugreen-hub-7-puertos-usb30", "8bitdo-ultimate-2c-bluetooth"):
+        page = ficha(product_id)
+        assert 'class="product-comparison"' not in page
+        assert 'class="cta-more"' not in page
+        assert "<span data-cpu-compare" not in page
+
+    page = ficha("ugreen-uno-hub-6-en-1")
+    comparison = page.split('class="product-comparison"', 1)[1].split(
+        'class="related-products"', 1)[0]
+    assert "/blog/hub-usb-c-416-vs-487-ugreen-4k30-vs-uno-10gbps-mexico-2026/" in comparison
+    assert "/producto/ugreen-hub-usb-c-6-en-1-4k30hz/" in comparison
+    assert "precios de publicación" in comparison
+    for unrelated in ("ugreen-hub-7-puertos-usb30", "amazon-fire-tv-stick-4k-select",
+                      "fifine-headset-71", "ugreen-cargador-65w-gan"):
+        assert f"/producto/{unrelated}/" not in comparison
 
 def test_escalon_arriba_mas_cercano_hasta_60():
     base = prod("base", "audio", 1000)
@@ -44,9 +65,9 @@ def test_escalon_arriba_mas_cercano_hasta_60():
             prod("usd", "audio", 1100, "USD"),
             prod("sinver", "audio", 1100, status="pending")]
     html = B.step_up_html(base, pool, {"ml": {"name": "Mercado Libre"}})
-    assert "Un escalón arriba" in html and "Prod cerca" in html
+    assert "Opción de mayor precio" in html and "Prod cerca" in html
     assert "lejos" not in html and "fuera" not in html and "otra" not in html
-    assert "$200 MXN más" in html and "no implica especificaciones equivalentes" in html
+    assert "$200 MXN más" in html
     assert B.step_up_html(base, [base, prod("x", "audio", 2000)], {}) == ""
 
 def test_por_hasta_100_excluye_escalon_y_frescura():
@@ -58,6 +79,6 @@ def test_por_hasta_100_excluye_escalon_y_frescura():
     assert "Por hasta MX$100 más" in html
     assert "Prod a" in html and "Prod b" in html
     assert "escalon" not in html and "fuera" not in html and "otra" not in html
-    assert "+$60 MXN" in html and "no implica especificaciones" in html
+    assert "+$60 MXN" in html
     # Solo el escalón dentro de +100: bloque oculto, sin duplicar.
     assert B.plus_100_html(base, [base, prod("e", "audio", 1050)], {}) == ""

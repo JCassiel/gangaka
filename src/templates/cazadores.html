@@ -1,12 +1,48 @@
-<section class="container section-block">
+<section class="container section-block cazadores-page">
   <p class="eyebrow">COMUNIDAD GANGAKA</p>
   <h1>Tu perfil de cazador</h1>
   <p class="page-subtitle">Opina, recomienda y reporta precios. Tu estatus crece con cada aporte.</p>
-  <div id="mi-cazador" class="community-box"></div>
-  <h2>Mayores aportadores de hoy</h2>
-  <p id="podio-hoy">Sé la primera persona en aportar hoy: vota en una ficha y tu avatar aparece aquí.</p>
-  <h2>Insignias</h2>
-  <p>👀 <strong>Primera mirada</strong> · opina en 3 productos &nbsp; 🎯 <strong>Buen ojo</strong> · reporta un precio confirmado &nbsp; 🧭 <strong>Explorador</strong> · descubre 25 productos &nbsp; 🏆 <strong>Leyenda del Radar</strong> · 500 puntos</p>
-  <p>Niveles: Curioso → Rastreador → Cazagangas → Sabueso de ofertas → Maestro del ahorro → Leyenda del Radar.</p>
-  <p><a class="community-btn" href="/descubre/">Descubrir gangas y opinar</a> <a class="community-btn" href="/seguimientos/">Mi lista y precios</a></p>
+
+  <div class="cazadores-layout">
+    <section class="community-box cazadores-panel" aria-labelledby="perfil-cazador">
+      <h2 id="perfil-cazador">Mi perfil</h2>
+      <p data-cazador-empty>El perfil se carga desde este navegador.</p>
+      <div id="mi-cazador" hidden>
+        <div class="cazadores-identity">
+          <span class="cazadores-avatar" data-cazador-avatar aria-hidden="true"></span>
+          <div>
+            <p class="cazadores-alias" data-cazador-alias></p>
+            <p class="cazadores-level" data-cazador-nivel></p>
+          </div>
+        </div>
+        <dl class="cazadores-stats">
+          <div><dt>Puntos</dt><dd data-cazador-puntos></dd></div>
+          <div><dt>Productos opinados</dt><dd data-cazador-votos></dd></div>
+        </dl>
+      </div>
+      <div class="cazadores-actions">
+        <a class="community-btn" href="/descubre/">Descubrir gangas y opinar</a>
+        <a class="community-btn cazadores-secondary" href="/seguimientos/">Mi lista y precios</a>
+      </div>
+    </section>
+
+    <section class="community-box cazadores-panel" aria-labelledby="insignias-cazador">
+      <h2 id="insignias-cazador">Insignias</h2>
+      <ul class="cazadores-badges">
+        <li><span aria-hidden="true">👀</span><div><strong>Primera mirada</strong><small>Opina en 3 productos</small><small data-cazador-insignia="first" hidden>Conseguida</small></div></li>
+        <li><span aria-hidden="true">🎯</span><div><strong>Buen ojo</strong><small>Reporte de precio confirmado</small></div></li>
+        <li><span aria-hidden="true">🧭</span><div><strong>Explorador</strong><small>Opina en 25 productos</small><small data-cazador-insignia="explorer" hidden>Conseguida</small></div></li>
+        <li><span aria-hidden="true">🏆</span><div><strong>Leyenda del Radar</strong><small>Alcanza 500 puntos</small><small data-cazador-insignia="legend" hidden>Conseguida</small></div></li>
+      </ul>
+      <details class="cazadores-levels">
+        <summary>Niveles del perfil</summary>
+        <p>Curioso → Rastreador → Cazagangas → Sabueso de ofertas → Maestro del ahorro → Leyenda del Radar.</p>
+      </details>
+    </section>
+  </div>
+
+  <section class="community-box cazadores-panel" aria-labelledby="actividad-cazadores">
+    <h2 id="actividad-cazadores">Mayores aportadores de hoy</h2>
+    <p id="podio-hoy">Sé la primera persona en aportar hoy: vota en una ficha y tu avatar aparece aquí.</p>
+  </section>
 </section>

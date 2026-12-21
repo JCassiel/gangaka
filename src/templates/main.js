@@ -2297,7 +2297,26 @@ var adj=['Ahorrador','Desconfiado','Impulsivo','Zen','Cazador','Precavido','Dorm
 localStorage.setItem('gangaka-cazador',JSON.stringify(m));return m;}
 function save(m){localStorage.setItem('gangaka-cazador',JSON.stringify(m));}
 var box=document.querySelector('.community-box');var mine=document.getElementById('mi-cazador');
-function renderMine(){if(!mine)return;var m=me();mine.innerHTML='<p style="font-size:2rem;margin:0">'+m.emoji+'</p><h2>'+m.alias+'</h2><p>'+m.points+' puntos · '+(m.points>=60?'Cazagangas':m.points>=15?'Rastreador':'Curioso')+'</p>';}
+function renderMine() {
+  if (!mine) return;
+  var profile = me();
+  var votes = Object.keys(profile.votes || {}).length;
+  var points = profile.points || 0;
+  var levels = [[500, 'Leyenda del Radar'], [200, 'Maestro del ahorro'],
+                [100, 'Sabueso de ofertas'], [60, 'Cazagangas'],
+                [15, 'Rastreador'], [0, 'Curioso']];
+  var level = levels.find(function (entry) { return points >= entry[0]; });
+  mine.querySelector('[data-cazador-avatar]').textContent = profile.emoji;
+  mine.querySelector('[data-cazador-alias]').textContent = profile.alias;
+  mine.querySelector('[data-cazador-nivel]').textContent = level ? level[1] : 'Curioso';
+  mine.querySelector('[data-cazador-puntos]').textContent = points;
+  mine.querySelector('[data-cazador-votos]').textContent = votes;
+  document.querySelector('[data-cazador-insignia="first"]').hidden = votes < 3;
+  document.querySelector('[data-cazador-insignia="explorer"]').hidden = votes < 25;
+  document.querySelector('[data-cazador-insignia="legend"]').hidden = points < 500;
+  document.querySelector('[data-cazador-empty]').hidden = true;
+  mine.hidden = false;
+}
 renderMine();
 if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];var m=me();
 var div=document.createElement('div');div.innerHTML='<p><strong>¿Lo quieres?</strong></p>';
@@ -2341,9 +2360,3 @@ q.innerHTML='<span>¿Vale la pena?</span>';
 [['👍','si'],['👎','no']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];
 b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad(x[1],id);q.innerHTML='<span>Gracias por opinar ✓</span>';};q.appendChild(b);});
 bar.prepend(q);})();
-// Perfil enriquecido (21 dic)
-(function(){var mine=document.getElementById('mi-cazador');if(!mine)return;var m;try{m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');}catch(e){}
-if(!m)return;var votes=Object.keys(m.votes||{}).length;
-var nivel=m.points>=500?'Leyenda del Radar':m.points>=200?'Maestro del ahorro':m.points>=100?'Sabueso de ofertas':m.points>=60?'Cazagangas':m.points>=15?'Rastreador':'Curioso';
-var badges=[];if(votes>=3)badges.push('👀 Primera mirada');if(votes>=25)badges.push('🧭 Explorador');if(m.points>=500)badges.push('🏆 Leyenda del Radar');
-mine.innerHTML='<p style="font-size:3rem;margin:0">'+m.emoji+'</p><h2>'+m.alias+'</h2><p><strong>'+nivel+'</strong> · '+m.points+' puntos · '+votes+' productos opinados</p>'+(badges.length?'<p>'+badges.join(' · ')+'</p>':'<p>Tu primera insignia llega al opinar en 3 productos.</p>')+'<p><a href="/seguimientos/">Mi lista de deseos y precios</a></p>';})();
