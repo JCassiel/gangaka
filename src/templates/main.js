@@ -2305,4 +2305,5 @@
   } else {
     main();
   }
-})();
+})();// Barra de progreso de lectura en posts (21 dic)
+(function(){var b=document.querySelector('.blog-body');if(!b)return;var bar=document.createElement('div');bar.className='reading-progress';document.body.appendChild(bar);function upd(){var r=b.getBoundingClientRect();var total=b.offsetHeight-innerHeight;var done=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));bar.style.width=(done*100)+'%';}addEventListener('scroll',upd,{passive:true});upd();})();

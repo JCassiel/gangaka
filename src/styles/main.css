@@ -3821,3 +3821,15 @@ h3 {
 /* Encabezado tipo lector por defecto (Cassiel 21 dic): H1 grande, bajada gris */
 .blog-post-inner h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
 .blog-deck { font-size: 1.3rem; line-height: 1.5; color: var(--tinta-2); margin: .6em 0 1em; }
+/* Atractivo editorial (Cassiel 21 dic): progreso, veredicto, animaciones suaves */
+.reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--acento, #ff6b00); z-index: 60; transition: width .1s linear; }
+.key-points { background: color-mix(in srgb, var(--acento, #ff6b00) 8%, var(--superficie, #fff)); border-left: 4px solid var(--acento, #ff6b00); border-radius: 12px; padding: 1em 1.2em; margin: 1.2em 0 1.6em; font-size: 1.05rem; line-height: 1.6; }
+.blog-body img { transition: transform .35s ease, box-shadow .35s ease; }
+.blog-body img:hover { transform: scale(1.015); box-shadow: 0 12px 32px rgb(0 0 0 / .16); }
+.blog-body h2 { scroll-margin-top: 90px; }
+.blog-body table { border-radius: 12px; overflow: hidden; }
+.blog-body tbody tr:nth-child(even) { background: color-mix(in srgb, var(--tinta, #111) 4%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .blog-body > * { animation: fadeUp .5s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
