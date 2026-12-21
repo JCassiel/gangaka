@@ -3861,5 +3861,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 201.9,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "1more-p10-piston-fit-usb-c",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 337.78,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "ugreen-sound-card-usb-c-35mm",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
