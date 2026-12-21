@@ -2335,3 +2335,9 @@ wrap.appendChild(wa);wrap.appendChild(cp);
 if(img)(img.closest('figure')||img).after(wrap);else document.querySelector('main').prepend(wrap);})();
 // Reportar en un toque dentro de comunidad (21 dic)
 (function(){document.querySelectorAll('[data-report]').forEach(function(b){b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte',id,b.getAttribute('data-report'));b.textContent='Gracias ✓';b.disabled=true;};});})();
+// Voto rapido junto a compartir (21 dic)
+(function(){var bar=document.querySelector('.share-icons');if(!bar)return;var q=document.createElement('div');q.className='quick-vote';
+q.innerHTML='<span>¿Vale la pena?</span>';
+[['Sí 👍','si'],['No 👎','no']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];
+b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad(x[1],id);q.innerHTML='<span>Gracias por opinar ✓</span>';};q.appendChild(b);});
+bar.prepend(q);})();

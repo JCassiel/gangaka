@@ -3880,3 +3880,7 @@ img { border-radius: 14px; }
 .offers-head, .section-head { margin: 28px 0 8px; }
 h2 { letter-spacing: -.02em; }
 .share-icons { justify-content: flex-end; margin: 10px 4px 0; }
+.share-icons { justify-content: space-between; align-items: center; }
+.quick-vote { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+.quick-vote button { padding: 10px 18px; border-radius: 999px; font-weight: 800; cursor: pointer; border: 1px solid var(--linea); background: var(--superficie,#fff); transition: transform .15s ease; }
+.quick-vote button:hover { transform: translateY(-2px); }
