@@ -1181,30 +1181,10 @@
       strong.textContent = out.name + " — costo en puerta: " + out.total;
       title.appendChild(strong);
       resultEl.appendChild(title);
-      const list = document.createElement("dl");
-      list.className = "verification-meta";
-      out.lines.forEach(line => {
-        const row = document.createElement("div");
-        row.className = "verification-row";
-        const dt = document.createElement("dt");
-        dt.textContent = line.label.toUpperCase();
-        const dd = document.createElement("dd");
-        dd.textContent = line.value + " — " + line.note;
-        row.appendChild(dt);
-        row.appendChild(dd);
-        list.appendChild(row);
-      });
-      resultEl.appendChild(list);
-      out.warnings.forEach(text => {
-        const warn = document.createElement("p");
-        warn.className = "product-warning";
-        warn.textContent = text;
-        resultEl.appendChild(warn);
-      });
       if (out.fecha) {
         const date = document.createElement("p");
         date.className = "real-discount-meta";
-        date.textContent = "Verificado el " + out.fecha + ".";
+        date.textContent = "Última revisión: " + out.fecha + ".";
         resultEl.appendChild(date);
       }
       const link = document.createElement("p");
