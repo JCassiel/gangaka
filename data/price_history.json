@@ -3771,5 +3771,23 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 528.14,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-watch-faro",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 702.07,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "haylou-solar-lite-2",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
