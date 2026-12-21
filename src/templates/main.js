@@ -2360,3 +2360,12 @@ q.innerHTML='<span>¿Vale la pena?</span>';
 [['👍','si'],['👎','no']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];
 b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad(x[1],id);q.innerHTML='<span>Gracias por opinar ✓</span>';};q.appendChild(b);});
 bar.prepend(q);})();
+// Comunidad viva en home estilo reddit simple (21 dic)
+(function(){if(location.pathname!=='/')return;fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
+var sec=document.createElement('section');sec.className='container section-block community-home';
+var html='<p class="eyebrow">COMUNIDAD GANGAKA</p><h2>La banda opina</h2>';
+if(d.feed&&d.feed.length){html+=d.feed.slice(0,8).map(function(x){return '<p>'+x.emoji+' <strong>'+x.alias+'</strong> · '+x.action.replace(/_/g,' ')+' en <a href="/producto/'+x.product+'/">'+x.product.replace(/-/g,' ')+'</a>'+(x.text?': “'+x.text+'”':'')+'</p>';}).join('');}
+else{html+='<p>Todavía no hay opiniones hoy. Sé la primera persona: entra a una ficha y vota 👍 o 👎.</p>';}
+if(d.podio&&d.podio.length){html+='<h3>Mayores aportadores de hoy</h3>'+d.podio.slice(0,5).map(function(p,i){return '<p>'+(i+1)+'. '+p.emoji+' <strong>'+p.alias+'</strong> · '+p.points+' pts</p>';}).join('');}
+html+='<p><a class="community-btn" href="/cazadores/">Mi perfil e insignias</a> <a class="community-btn" href="/descubre/">Descubrir y opinar</a></p>';
+sec.innerHTML=html;var main=document.querySelector('main');if(main)main.appendChild(sec);}).catch(function(){});})();
