@@ -5305,13 +5305,9 @@ def brand_label(key: str) -> str:
 
 def cheaper_alternatives_html(product: dict, publishable: list,
                               stores_by_id: dict | None = None) -> str:
-    """Bloque de conversión bajo «Dónde comprar» (loop 20 dic 2026,
-    Astra 6.3 + Gemini Helio Alto): hasta 3 alternativas vigentes de
-    la misma categoría con precio verificado en MXN menor que el de
-    esta ficha, la más cercana en precio primero (evita accesorios
-    baratos irrelevantes). Filas compactas a la ficha, diferencia real
-    en pesos y fecha de verificación; se oculta sin precio verificado
-    propio o sin candidatas. Nunca % de descuento ni urgencia."""
+    """Hasta tres opciones documentadas con precio de publicación menor,
+    ordenadas por cercanía de precio. El llamador limita las candidatas
+    a los modelos de la comparativa editorial."""
     cur = current_amount(product)
     if cur is None or (product.get("price") or {}).get("currency") != "MXN":
         return ""
@@ -5351,18 +5347,15 @@ def cheaper_alternatives_html(product: dict, publishable: list,
         )
     return (
         '<section class="cta-more" aria-labelledby="titulo-por-menos">'
-        '<h2 id="titulo-por-menos">Opciones por menos</h2>'
+        '<h3 id="titulo-por-menos">Opciones por menos</h3>'
         f'<ul class="cta-more-list">{rows}</ul></section>'
     )
 
 
 def step_up_html(product: dict, publishable: list,
                  stores_by_id: dict | None = None) -> str:
-    """«Un escalón arriba» (loop 20 dic 2026, Gemini Helio Alto):
-    la opción verificada MXN más cercana por encima en la misma
-    categoría, hasta +60% del precio de esta ficha, con diferencia
-    real en pesos, tienda y fecha. No implica specs equivalentes;
-    se oculta sin candidata. Complementa «Opciones por menos»."""
+    """Opción documentada con precio de publicación superior más cercano,
+    hasta +60 % del precio de esta ficha."""
     cur = current_amount(product)
     if cur is None or (product.get("price") or {}).get("currency") != "MXN":
         return ""
@@ -5390,7 +5383,7 @@ def step_up_html(product: dict, publishable: list,
     ] if x)
     return (
         '<section class="cta-more" aria-labelledby="titulo-escalon">'
-        '<h2 id="titulo-escalon">Un escalón arriba</h2>'
+        '<h3 id="titulo-escalon">Opción de mayor precio</h3>'
         '<ul class="cta-more-list"><li><a class="cta-more-row" '
         f'href="/producto/{html.escape(p["id"], quote=True)}/?utm_source=ficha&utm_medium=escalon-arriba">'
         f'<span class="cta-more-main"><strong>{html.escape(p["name"])}</strong>'
@@ -5398,8 +5391,7 @@ def step_up_html(product: dict, publishable: list,
         f'<span class="cta-more-pay">{html.escape(format_money(amt, "MXN"))}'
         f'<span class="cta-more-save">{html.escape(format_money(amt - cur, "MXN"))} más</span></span>'
         '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li></ul>'
-        '<p class="cta-more-note">Misma categoría y precio verificado; '
-        'no implica especificaciones equivalentes.</p></section>'
+        '</section>'
     )
 
 
@@ -5466,10 +5458,8 @@ def plus_100_html(product: dict, publishable: list,
         )
     return (
         '<section class="cta-more" aria-labelledby="titulo-por-100">'
-        '<h2 id="titulo-por-100">Por hasta MX$100 más</h2>'
-        f'<ul class="cta-more-list">{rows}</ul>'
-        '<p class="cta-more-note">Misma categoría y precio verificado; '
-        'pagar más no implica especificaciones equivalentes.</p></section>'
+        '<h3 id="titulo-por-100">Por hasta MX$100 más</h3>'
+        f'<ul class="cta-more-list">{rows}</ul></section>'
     )
 
 def related_products_html(product: dict, publishable: list, rates: dict,
@@ -5521,6 +5511,36 @@ def related_products_html(product: dict, publishable: list, rates: dict,
         "<h2>También te puede interesar</h2>"
         f'<div class="product-grid">{cards}</div>'
         "</section>"
+    )
+
+
+# Pares documentados en una comparativa publicada sobre el mismo uso.
+PRODUCT_COMPARISONS = {
+    "hub-usb-c-416-vs-487-ugreen-4k30-vs-uno-10gbps-mexico-2026": {
+        "ugreen-hub-usb-c-6-en-1-4k30hz", "ugreen-uno-hub-6-en-1",
+    },
+    "iem-cable-571-vs-647-tangzu-waner-sg-ii-moondrop-chu-ii-mexico-2026": {
+        "tangzu-waner-sg-ii", "moondrop-chu-ii",
+    },
+}
+
+
+def product_price_comparison_html(product: dict, post: dict, candidates: list,
+                                  stores_by_id: dict) -> str:
+    options = (cheaper_alternatives_html(product, candidates, stores_by_id)
+               + plus_100_html(product, candidates, stores_by_id)
+               + step_up_html(product, candidates, stores_by_id))
+    price_note = (
+        '<p>Las opciones muestran precios de publicación. Consulta la '
+        'comparativa para ver los totales observados al pagar.</p>'
+        if options else ""
+    )
+    return (
+        '<section class="product-comparison" aria-labelledby="product-comparison-title">'
+        '<h2 id="product-comparison-title">Comparación de productos</h2>'
+        f'<p><a href="/blog/{post["slug"]}/">Ver la comparación publicada '
+        'de usos, condiciones y precios</a></p>'
+        f'{price_note}{options}</section>'
     )
 
 
@@ -5933,6 +5953,14 @@ def build_site(out_dir: Path) -> dict:
     if post_errors:
         raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
     post_by_product = {p["product_id"]: p for p in posts if p["type"] == "product"}
+    comparison_by_product = {}
+    for post in posts:
+        ids = PRODUCT_COMPARISONS.get(post["slug"])
+        if ids:
+            candidates = [p for p in post["offer_products"] if p["id"] in ids]
+            if {p["id"] for p in candidates} == ids:
+                for product_id in ids:
+                    comparison_by_product.setdefault(product_id, (post, candidates))
     # Título y descripción de cada post (los de producto se generan desde
     # los datos: nombre + precio + veredicto). Se calculan aquí porque la
     # home y el índice los usan antes de generar las páginas de los posts.
@@ -6591,6 +6619,7 @@ def build_site(out_dir: Path) -> dict:
     for p in sorted(publishable, key=lambda p: p["id"]):
         price = p["price"]
         analysis_post = post_by_product.get(p["id"])
+        comparison_post, candidates = comparison_by_product.get(p["id"], (None, []))
         if price["status"] == "verified":
             note = price.get("note") or "Precio verificado."
             source = price.get("source") or "Sin fuente registrada"
@@ -6617,7 +6646,7 @@ def build_site(out_dir: Path) -> dict:
             ) if analysis_post else "",
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
-            "cost_per_use_html": cost_per_use_html(p, publishable),
+            "cost_per_use_html": cost_per_use_html(p, candidates),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
             "real_discount_html": real_discount_html(p, history),
@@ -6652,10 +6681,8 @@ def build_site(out_dir: Path) -> dict:
             "analysis_status": ("Análisis editorial publicado" if analysis_post
                                 else "Evaluación editorial pendiente"),
             "product_image_html": product_image_html(p),
-            "cheaper_html": cheaper_alternatives_html(
-                p, publishable, stores_by_id) + plus_100_html(
-                p, publishable, stores_by_id) + step_up_html(
-                p, publishable, stores_by_id),
+            "price_comparison_html": product_price_comparison_html(
+                p, comparison_post, candidates, stores_by_id) if comparison_post else "",
             "related_html": related_products_html(
                 p, publishable, rates, history, stores_by_id=stores_by_id),
         }

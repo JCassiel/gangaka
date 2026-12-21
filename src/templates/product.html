@@ -12,6 +12,10 @@
 
 <section class="container product-detail">
   <div class="product-layout">
+    <div class="product-visual">
+      {{{ product_image_html }}}
+    </div>
+
     <div class="product-decision">
       <div class="product-price-box">
         <p class="eyebrow">PRECIO VERIFICADO</p>
@@ -21,7 +25,12 @@
         {{{ door_cost_link_html }}}
         {{{ warning_html }}}
         {{{ price_per_unit_html }}}
-        {{{ cost_per_use_html }}}
+      </div>
+
+      <div class="product-notes">
+        <p class="eyebrow">LECTURA RÁPIDA</p>
+        <h2>{{ analysis_status }}</h2>
+        <p class="product-note-text">{{ price_observation }}</p>
       </div>
 
       <div class="product-buy-section">
@@ -31,40 +40,33 @@
         {{{ coupon_seal_html }}}
         {{{ alive_html }}}
         <p class="affiliate-note">Enlaces de afiliados: si compras por un enlace de Gangaka, el sitio puede recibir una comisión sin costo extra para ti.</p>
-        {{{ cheaper_html }}}
       </div>
+    </div>
+  </div>
 
-      {{{ vote_html }}}
+  <div class="product-extras">
+    {{{ cost_per_use_html }}}
 
-      {{{ comparator_html }}}
+    {{{ vote_html }}}
 
-      {{{ follow_html }}}
-      <div class="community-box">
-        <p class="eyebrow">COMUNIDAD GANGAKA</p>
-        <h2>Tu opinión mejora esta página</h2>
-        <p>Opina, recomienda o avísanos si algo cambió. Todo suma puntos.</p>
-        <p><a class="community-btn" href="mailto:contacto@gangaka.com?subject=Comunidad%20Gangaka%3A%20{{ name }}">Recomendar o sugerir algo</a></p>
-        <p class="follow-honest">¿Algo mal con la oferta? <button type="button" class="report-chip" data-report="Agotado">Agotado</button> <button type="button" class="report-chip" data-report="El precio cambió">El precio cambió</button> <button type="button" class="report-chip" data-report="Enlace roto">Enlace roto</button></p>
-      </div>
+    {{{ comparator_html }}}
 
-      {{{ share_html }}}
-
-
-      <p class="report-link"><a href="{{{ report_href }}}">Reportar un problema con esta oferta</a></p>
+    {{{ follow_html }}}
+    <div class="community-box">
+      <p class="eyebrow">COMUNIDAD GANGAKA</p>
+      <h2>Tu opinión mejora esta página</h2>
+      <p>Opina, recomienda o avísanos si algo cambió. Todo suma puntos.</p>
+      <p><a class="community-btn" href="mailto:contacto@gangaka.com?subject=Comunidad%20Gangaka%3A%20{{ name }}">Recomendar o sugerir algo</a></p>
+      <p class="follow-honest">¿Algo mal con la oferta? <button type="button" class="report-chip" data-report="Agotado">Agotado</button> <button type="button" class="report-chip" data-report="El precio cambió">El precio cambió</button> <button type="button" class="report-chip" data-report="Enlace roto">Enlace roto</button></p>
     </div>
 
-    <aside class="product-sidebar">
-      {{{ product_image_html }}}
+    {{{ share_html }}}
 
-      <div class="product-notes">
-        <p class="eyebrow">LECTURA RÁPIDA</p>
-        <h2>{{ analysis_status }}</h2>
-        <p class="product-note-text">{{ price_observation }}</p>
-      </div>
-    </aside>
+    <p class="report-link"><a href="{{{ report_href }}}">Reportar un problema con esta oferta</a></p>
   </div>
 
   {{{ blog_post_link_html }}}
+  {{{ price_comparison_html }}}
   {{{ related_html }}}
   {{{ sticky_buy_html }}}
   <p class="product-back">

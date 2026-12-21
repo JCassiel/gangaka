@@ -2792,48 +2792,31 @@ h3 {
 
 .product-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4);
   align-items: start;
 }
 
-/* Hero de ficha móvil (loop 20 dic 2026, AntiGravity 390px: la foto
- * caía en y=5,751px tras toda la decisión). En móvil la foto sube
- * compacta (180px) antes del precio; las notas verificadas quedan
- * tras la decisión. Escritorio sin cambio. */
 @media (max-width: 899px) {
-  .product-layout {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .product-sidebar {
-    display: contents;
-  }
-
-  .product-media,
-  .product-media-slot {
-    order: -1;
-    width: 100%;
-  }
-
   .product-image {
     height: 180px;
     aspect-ratio: auto;
   }
-
-  .product-notes {
-    order: 1;
-    width: 100%;
-    box-sizing: border-box;
-  }
 }
 
 .product-decision,
-.product-sidebar {
+.product-extras {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+}
+
+.product-extras {
+  margin-top: var(--sp-4);
+}
+
+.product-comparison {
+  margin-top: var(--sp-4);
 }
 
 .product-price-box,
@@ -3253,7 +3236,7 @@ h3 {
   }
 
   .product-layout {
-    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+    grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr);
   }
 
   .product-price-box .product-price {
@@ -3684,7 +3667,7 @@ h3 {
 /* Bloque bajo CTA «Opciones por menos» (loop 20 dic 2026): filas
    compactas pulsables, sin caja ni sombra, claro/oscuro por vars. */
 .cta-more { margin-top: 1.5rem; text-align: left; }
-.cta-more h2 { font-size: 1.125rem; margin: 0 0 0.75rem; }
+.cta-more h3 { font-size: 1.125rem; margin: 0 0 0.75rem; }
 .cta-more-list { list-style: none; margin: 0; padding: 0; }
 .cta-more-row {
   display: flex; align-items: center; gap: 0.75rem; min-height: 64px;
@@ -3868,8 +3851,8 @@ img { border-radius: 14px; }
 .share-icons { display: flex; gap: 10px; margin: 12px 0; }
 .share-icons a, .share-icons button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: var(--superficie,#fff); border: 1px solid var(--linea); cursor: pointer; text-decoration: none; position: relative; transition: transform .15s ease; }
 .share-icons a:hover, .share-icons button:hover { transform: translateY(-2px) scale(1.05); }
-.share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%) translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
-.share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+.share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; right: 0; transform: translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after, .share-icons [data-tip]:focus-visible::after { opacity: 1; transform: translateY(0); }
 .report-chip { padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; margin: 2px; }
 /* Ofertas y filtros pulidos (Cassiel 21 dic) */
 .filter-bar { border-radius: 24px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.06); border: 1px solid var(--linea); }
