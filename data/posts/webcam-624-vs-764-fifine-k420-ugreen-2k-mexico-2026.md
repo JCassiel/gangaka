@@ -26,6 +26,8 @@ La UGREEN hace lo contrario: se anuncia en MX$844, pero un cupón automático te
 
 O sea: **la diferencia real no es de MX$375, es de MX$140.** Y con eso en mente, la decisión cambia.
 
+![Webcam FIFINE K420 con trípode](/blog-img/webcam-fifine-k420-seccion-2026.jpg)
+
 ## ¿Cómo se siente usar cada una?
 
 La **FIFINE K420** es la práctica. Tiene un ángulo muy amplio, así que se ve media habitación, trae **trípode incluido** para ponerla donde quieras y tapa de privacidad. Para clases, juntas y videollamadas con la familia, cumple de sobra.
@@ -35,6 +37,8 @@ Su punto débil es la honestidad de la ficha: dice 1440p en el título, pero su 
 La **UGREEN 2K** se siente más «de oficina». Su ángulo es más cerrado, así que **se ve más tu cara y menos tu cuarto**, algo que agradeces si tu fondo es un desastre. Trae micrófonos duales y tapa de privacidad.
 
 ¿Su problema? **Solo tiene 15 reseñas.** Estás pagando más por una promesa que casi nadie ha comprobado, y no trae trípode.
+
+![Webcam UGREEN 2K con tapa de privacidad](/blog-img/webcam-ugreen-2k-seccion-2026.jpg)
 
 ## ¿Para quién es cada una?
 
