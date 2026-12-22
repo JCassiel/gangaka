@@ -3968,3 +3968,21 @@ h2 { letter-spacing: -.02em; }
 @media(max-width:767px){.site-nav--primary{flex-wrap:wrap}.site-nav--primary a{flex:1 1 30%;text-align:center;font-size:13px;padding:8px 4px}}
 @media(max-width:767px){.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px}.brand{flex:1;font-size:22px;font-weight:800}.header-actions{display:flex;gap:4px}.header-actions .button{border:0;background:transparent;box-shadow:none;width:40px;height:40px;font-size:18px}.site-nav--primary{order:3;width:100%;display:flex;justify-content:space-between;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.site-nav--primary a{border:0!important;background:transparent!important;box-shadow:none!important;font-size:15px;font-weight:600;padding:8px 2px;text-align:center}}
 @media(max-width:767px){.site-header{background:rgba(250,248,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}.header-inner{padding:12px 20px 0;gap:0}.brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.02em}.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#c8f169;font-weight:900}.header-actions{gap:2px}.header-actions .button,.header-actions a{width:38px;height:38px;display:grid;place-items:center;font-size:17px;color:#1c2b1a}.site-nav--primary{margin-top:10px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06);border-radius:0;background:transparent}.site-nav--primary a{font-size:15px;color:#444}.site-nav--primary a[aria-current]{color:#1c2b1a;font-weight:800}}
+/* header movil v3 (22 dic): un solo set de iconos SVG, tema con variables */
+.header-actions .button,.header-actions a{color:var(--tinta)}
+.header-icon{width:20px;height:20px;display:block}
+.theme-icon-moon{display:none}
+html[data-color="light"] .theme-icon-sun{display:none}
+html[data-color="light"] .theme-icon-moon{display:block}
+@media(max-width:767px){
+.site-header{background:var(--header-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--linea)}
+.header-inner{padding:10px 16px 0;gap:0}
+.brand{flex:1;gap:9px;color:var(--tinta)}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--acento);color:var(--acento-tinta);font-size:17px;font-weight:800}
+.brand-name{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
+.header-actions{gap:2px}
+.header-actions .button,.header-actions a{width:40px;height:40px;min-width:40px;min-height:40px;display:grid;place-items:center;border:0;background:transparent;box-shadow:none;color:var(--tinta);padding:0}
+.site-nav--primary{order:3;flex-basis:100%;width:100%;display:flex;flex-wrap:nowrap;gap:0;margin-top:8px;padding:0;border:0!important;border-top:1px solid var(--linea)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.site-nav--primary a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;font-size:14.5px;font-weight:500;color:var(--tinta-2);padding:11px 2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.site-nav--primary a[aria-current="page"]{color:var(--tinta);font-weight:700;box-shadow:inset 0 -2px 0 var(--acento)!important}
+}
