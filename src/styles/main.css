@@ -3955,3 +3955,9 @@ h2 { letter-spacing: -.02em; }
 .community-box button, .report-chip { background: transparent !important; color: inherit !important; border: 2px solid var(--acento,#a3e635) !important; border-radius: 999px !important; padding: 12px 20px !important; font-weight: 800; cursor: pointer; transition: transform .15s ease, background .15s ease; }
 .community-box button:hover, .report-chip:hover { background: var(--acento,#a3e635) !important; color: #111 !important; transform: translateY(-2px); }
 .community-box input { background: transparent; color: inherit; border: 1px solid var(--linea); }
+/* Comunidad compacta ficha (21 dic) */
+.product-extras .community-box{padding:14px 16px;margin:14px 0}
+.product-extras .community-box h2{font-size:1.25rem;margin:.2em 0}
+.product-extras .community-box p{font-size:1rem;line-height:1.45;margin:.4em 0}
+.product-extras .community-box .report-chip{padding:8px 14px!important;min-height:40px;font-size:.95rem;margin:3px 2px}
+.product-extras .community-btn{padding:10px 18px}
