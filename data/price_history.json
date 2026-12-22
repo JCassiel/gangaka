@@ -4194,5 +4194,21 @@
     "series": "checkout",
     "source": "checkout",
     "store": "aliexpress"
+  },
+  {
+    "amount": 959,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "amazon-echo-pop",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1149,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "amazon-echo-dot-5",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

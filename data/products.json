@@ -417,13 +417,13 @@
     "name": "Amazon Echo Dot 5ª gen con Alexa",
     "niche": "tech",
     "price": {
-      "amount": 949,
+      "amount": 1149,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio verificado en vivo 2 dic 2026: $949 MXN (bajó $130 desde $1,079). En la ficha se anuncia además un cupón que lo dejaría en $901.55 MXN. Vendedor: Nuvitu Electronics, Tienda oficial (revendedor autorizado; no existe tienda oficial de Amazon en Mercado Libre), Mercado Líder Platinum, 4.8/5 (197,508 opiniones), +250,000 vendidos, #1 en Asistentes Virtuales, envío gratis (FULL).",
-      "source": "Mercado Libre MX — Nuvitu Electronics, Tienda oficial (MLM1649534433)",
-      "source_date": "2026-12-02",
+      "note": "Precio de lista MX$1,570, 26% OFF en tarjeta. Vendedor: Nuvitu Electronics, Tienda oficial, 4.8/5, +250 mil vendidos, MÁS VENDIDO, envío gratis (FULL no confirmado sin sesión). Subió MX$200 desde MX$949 (2 dic). Revisado 22 dic 2026 en tarjeta pública del perfil afiliado; stock/cupones no visibles sin sesión.",
+      "source": "Mercado Libre MX — Nuvitu Electronics, Tienda oficial (tarjeta perfil afiliado, 22 dic 2026)",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [
@@ -443,13 +443,13 @@
     "name": "Amazon Echo Pop con Alexa",
     "niche": "tech",
     "price": {
-      "amount": 929,
+      "amount": 959,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio verificado en vivo 2 dic 2026: $929 MXN (bajó $20 desde $949). En la ficha se anuncia además un cupón que lo dejaría en $882.55 MXN. Vendedor: Platinum CDMX, Tienda oficial (revendedor autorizado; no existe tienda oficial de Amazon en Mercado Libre), Mercado Líder Platinum, 4.9/5 (99,812 opiniones), +100,000 vendidos, #2 en Asistentes Virtuales, envío gratis (FULL). El precio de $819 de algunas fuentes no existe para el Pop estándar (el más barato es $929).",
-      "source": "Mercado Libre MX — Platinum CDMX, Tienda oficial (MLM3130495418)",
-      "source_date": "2026-12-02",
+      "note": "Precio de lista MX$1,094, 12% OFF en tarjeta. Vendedor visible 22 dic: iMPORTS77, Tienda oficial (el 2 dic era Platinum CDMX), 4.9/5, +100 mil vendidos, MÁS VENDIDO, envío gratis (FULL no confirmado sin sesión). Tarjeta anuncia «MX$911 con Cupón» sin condiciones visibles: no restado. Subió MX$30 desde MX$929 (2 dic). Revisado 22 dic 2026 en tarjeta pública del perfil afiliado.",
+      "source": "Mercado Libre MX — iMPORTS77, Tienda oficial (tarjeta perfil afiliado, 22 dic 2026)",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [

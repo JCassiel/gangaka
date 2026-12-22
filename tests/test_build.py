@@ -789,8 +789,8 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-steam-deck-dock-9-en-1"]["price"]["amount"] == 1134.38
     assert by_id["ugreen-cargador-65w-gan"]["price"]["amount"] == 598.92
     assert by_id["ninja-crispi-freidora-aire"]["price"]["amount"] == 3146
-    assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 949
-    assert by_id["amazon-echo-pop"]["price"]["amount"] == 929
+    assert by_id["amazon-echo-dot-5"]["price"]["amount"] == 1149
+    assert by_id["amazon-echo-pop"]["price"]["amount"] == 959
     # Mantenimiento 4 dic 2026: re-verificado en vivo, $579
     # (Todostore, Tienda oficial; Coolbox ya no aparece).
     assert by_id["amazon-fire-tv-stick-4k-select"]["price"]["amount"] == 579
