@@ -4093,5 +4093,21 @@
     "product_id": "tp-link-tapo-c210",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 3599,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "ninja-crispi-freidora-aire",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2699,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
