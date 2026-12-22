@@ -3187,10 +3187,7 @@ def access_change_html(product: dict, history: list,
                 verbo = "bajó" if diff < 0 else "subió"
                 cambio = (f"{verbo} {format_money(abs(diff), cur)} "
                           f"frente al {fecha(prev['date'])}")
-    return (
-        '<p class="product-history access-change">'
-        f"{html.escape(store_name)} · {envio} · {cambio}</p>"
-    )
+    return ""  # Cassiel 21 dic: linea tienda/envio/cambio no aporta
 
 
 def report_form_html(product: dict, site: dict) -> str:
