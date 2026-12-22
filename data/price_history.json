@@ -4077,5 +4077,21 @@
     "product_id": "8bitdo-ultimate-2",
     "source": "verificacion-manual",
     "store": "aliexpress"
+  },
+  {
+    "amount": 539,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "tapo-c200",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 579,
+    "currency": "MXN",
+    "date": "2026-12-21",
+    "product_id": "tp-link-tapo-c210",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]

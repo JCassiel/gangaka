@@ -993,13 +993,13 @@
     "name": "TP-Link Tapo C200",
     "niche": "tech",
     "price": {
-      "amount": 558.16,
+      "amount": 539,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Precio de lista $599 MXN, 7% OFF. Vendedor: TP-Link, Tienda oficial, Mercado Líder Platinum, 4.9/5 (49,876 opiniones), +100,000 vendidos, MÁS VENDIDO, envío gratis (FULL). OJO 2 dic 2026: la oferta destacada en vivo es $536 con vendedor PCDIGITALCOMMX; la de TP-Link Tienda oficial a $558.16 es la registrada. Cámara WiFi interior FHD 360°, visión nocturna, detección de movimiento y audio bidireccional. Verificado en vivo 2 dic 2026.",
-      "source": "Mercado Libre MX — TP-Link, Tienda oficial (MLM3837938444)",
-      "source_date": "2026-12-02",
+      "note": "Precio de lista $599 MXN, 10% OFF. Vendedor: TPLink Tienda oficial, MÁS VENDIDO, 4.9/5, +100,000 vendidos, envío gratis. Tarjeta del perfil de afiliado ML leída en vivo 21 dic 2026 (la ficha interna pide sesión; stock exacto y sello FULL no visibles). Extra visible «$200 OFF con Cupón» sin condiciones mostradas: no restado. Cámara WiFi interior FHD 360°, visión nocturna, detección de movimiento y audio bidireccional. Bajó de $558.16 (2 dic) a $539.",
+      "source": "Mercado Libre MX — TPLink Tienda oficial (tarjeta perfil afiliado, 21 dic 2026)",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
@@ -3345,13 +3345,13 @@
     "name": "TP-Link Tapo C210",
     "niche": "tech",
     "price": {
-      "amount": 593.42,
+      "amount": 579,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Tienda oficial TP-Link, 4.9/5 (8,186 opiniones), +10,000 vendidos. Envío gratis FULL. Precio de lista $649 MXN, 9% OFF. OJO 2 dic 2026: la oferta destacada en vivo es $589 con vendedor TIENDA PCEL; la de TP-Link Tienda oficial a $593.42 es la registrada. Verificado en vivo 2 dic 2026.",
-      "source": "Mercado Libre — Tienda oficial TP-Link",
-      "source_date": "2026-12-02",
+      "note": "Precio de lista $649 MXN, 10% OFF. Vendedor: TPLink Tienda oficial, envío gratis. Tarjeta del perfil de afiliado ML leída en vivo 21 dic 2026 (la ficha interna pide sesión; stock exacto y sello FULL no visibles). Extra visible «$200 OFF con Cupón» sin condiciones mostradas: no restado. Bajó de $593.42 (2 dic) a $579.",
+      "source": "Mercado Libre MX — TPLink Tienda oficial (tarjeta perfil afiliado, 21 dic 2026)",
+      "source_date": "2026-12-21",
       "status": "verified"
     },
     "stores": [
