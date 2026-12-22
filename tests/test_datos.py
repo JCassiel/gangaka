@@ -65,10 +65,10 @@ def test_dataset_stats_datos_reales():
     assert stats["products"] == 191
     assert stats["tech_products"] == 152
     assert stats["fitness_products"] == 39
-    assert stats["observations"] == 485
+    assert stats["observations"] == 495
     assert stats["observations_excluded"] == 5
-    assert stats["listing_observations"] == 295
-    assert stats["checkout_observations"] == 190
+    assert stats["listing_observations"] == 300
+    assert stats["checkout_observations"] == 195
     assert stats["products_with_history"] == 191
     assert stats["products_with_2_or_more"] == 125
     assert stats["products_with_checkout"] == 95
@@ -86,7 +86,7 @@ def test_dataset_observations_solo_publicables_y_ordenadas():
     pub = publishable()
     hist = load("price_history.json")
     obs = B.dataset_observations(pub, hist)
-    assert len(obs) == 485
+    assert len(obs) == 495
     pub_ids = {p["id"] for p in pub}
     assert all(o["product_id"] in pub_ids for o in obs)
     # Las 3 excluidas son de Amazon MX (productos no publicados).
@@ -109,15 +109,15 @@ def test_dataset_json_estructura_y_conteos():
     assert doc["date_range"] == {"first": "2026-12-01",
                                  "last": "2026-12-22"}
     assert doc["counts"]["products"] == 191
-    assert doc["counts"]["observations"] == 485
+    assert doc["counts"]["observations"] == 495
     assert doc["counts"]["observations_excluded_not_published"] == 5
-    assert doc["counts"]["listing_observations"] == 295
-    assert doc["counts"]["checkout_observations"] == 190
+    assert doc["counts"]["listing_observations"] == 300
+    assert doc["counts"]["checkout_observations"] == 195
     # Cada cifra del bloque counts es la del stats calculado.
     assert doc["counts"]["products_with_2_or_more_observations"] == 125
     assert doc["counts"]["corroborated_drops"] == 5
     assert len(doc["products"]) == 191
-    assert len(doc["observations"]) == 485
+    assert len(doc["observations"]) == 495
     # Sin PII: solo las claves documentadas.
     assert set(doc.keys()) == {"dataset", "generated", "license",
                                "license_url", "attribution", "currency",
@@ -182,14 +182,14 @@ def test_dataset_csv_mismas_observaciones_que_json():
 def test_pagina_datos(site):
     out, summary = site
     assert summary["pages"] == 527
-    assert summary["dataset_observations"] == 485
+    assert summary["dataset_observations"] == 495
     assert summary["dataset_products"] == 191
     page = read(out, "datos", "index.html")
     assert "Deriva de precios tech y fitness en LATAM" in page
     assert "Datos abiertos" in page
     # Las cifras de la página son las del dataset.
     assert "191 productos" in page
-    assert "485 observaciones" in page
+    assert "495 observaciones" in page
     assert "295" in page and "190" in page
     assert "2026-12-01" in page and "2026-12-22" in page
     # Descargas enlazadas, con licencia y sin predicciones.
@@ -210,8 +210,8 @@ def test_pagina_datos(site):
 def test_archivos_descargables_en_build(site):
     out, _ = site
     doc = json.loads(read(out, "datos", "precios.json"))
-    assert doc["counts"]["observations"] == 485
-    assert len(doc["observations"]) == 485
+    assert doc["counts"]["observations"] == 495
+    assert len(doc["observations"]) == 495
     assert len(doc["products"]) == 191
     assert doc["generated"] == B.hoy_mexico()
     lines = read(out, "datos", "precios.csv").splitlines()

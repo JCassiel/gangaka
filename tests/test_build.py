@@ -878,13 +878,13 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["ugreen-13-en-1-hub"]["price"]["amount"] == 1406.9
     assert by_id["soundpeats-clip1"]["price"]["amount"] == 897.94
     assert by_id["ugreen-max5c"]["price"]["amount"] == 701.9
-    assert by_id["realme-buds-air8"]["price"]["amount"] == 1245.9
+    assert by_id["realme-buds-air8"]["price"]["amount"] == 2276.9
     # Ronda 16 AE (2 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["soundpeats-h3"]["price"]["amount"] == 1924.44
-    assert by_id["haylou-solar-ultra-gps"]["price"]["amount"] == 1266.97
+    assert by_id["soundpeats-h3"]["price"]["amount"] == 2198.31
+    assert by_id["haylou-solar-ultra-gps"]["price"]["amount"] == 1119.61
     # Ronda 17 AE (2 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["haylou-watch-hyper"]["price"]["amount"] == 1402.76
-    assert by_id["ugreen-200w-gan"]["price"]["amount"] == 1323.81
+    assert by_id["ugreen-200w-gan"]["price"]["amount"] == 1341.13
     # Ronda 18 AE (4 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["8bitdo-ultimate-3c-plus"]["price"]["amount"] == 812.9
     assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 445.9
