@@ -3961,3 +3961,5 @@ h2 { letter-spacing: -.02em; }
 .product-extras .community-box p{font-size:1rem;line-height:1.45;margin:.4em 0}
 .product-extras .community-box .report-chip{padding:8px 14px!important;min-height:40px;font-size:.95rem;margin:3px 2px}
 .product-extras .community-btn{padding:10px 18px}
+/* Header minimalista móvil 22 dic */
+@media (max-width:720px){.container.header-inner{gap:6px}.header-actions button,.header-actions a{border:none;background:transparent;box-shadow:none;min-width:36px;min-height:36px;padding:6px}.site-nav a{white-space:nowrap;padding:6px 10px;font-size:.85rem}}
