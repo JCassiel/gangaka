@@ -2361,15 +2361,56 @@ q.innerHTML='<span>¿Vale la pena?</span>';
 [['👍','si'],['👎','no']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];
 b.onclick=function(){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad(x[1],id);q.innerHTML='<span>Gracias por opinar ✓</span>';};q.appendChild(b);});
 bar.prepend(q);})();
-// Comunidad viva en home estilo reddit simple (21 dic)
-(function(){if(location.pathname!=='/')return;fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
-var sec=document.createElement('section');sec.className='container section-block community-home';
-var html='<p class="eyebrow">COMUNIDAD GANGAKA</p><h2>La banda opina</h2>';
-if(d.feed&&d.feed.length){html+=d.feed.slice(0,8).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en <a href="/producto/'+encodeURIComponent(x.product)+'/">'+window.gangakaEsc(String(x.product).replace(/-/g,' '))+'</a>'+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');}
-else{html+='<p>Todavía no hay opiniones hoy. Sé la primera persona: entra a una ficha y vota 👍 o 👎.</p>';}
-if(d.podio&&d.podio.length){html+='<h3>Mayores aportadores de hoy</h3>'+d.podio.slice(0,5).map(function(p,i){return '<p>'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
-html+='<p><a class="community-btn" href="/cazadores/">Mi perfil e insignias</a> <a class="community-btn" href="/descubre/">Descubrir y opinar</a></p>';
-sec.innerHTML=html;var main=document.querySelector('main');if(main)main.appendChild(sec);}).catch(function(){});})();
+// Actividad reciente y podio de la comunidad en la home.
+(function () {
+  var status = document.querySelector('[data-community-status]');
+  if (!status) return;
+  var feed = document.querySelector('[data-community-feed]');
+  var podium = document.querySelector('[data-community-podium]');
+  status.textContent = 'Cargando la actividad reciente de la comunidad…';
+
+  fetch('/api/comunidad').then(function (response) {
+    if (!response.ok) throw new Error('Respuesta de comunidad no disponible');
+    return response.json();
+  }).then(function (data) {
+    if (!data || !Array.isArray(data.feed) || !Array.isArray(data.podio)) {
+      throw new Error('Respuesta de comunidad inválida');
+    }
+
+    // El feed ya llega en orden de actividad más reciente.
+    data.feed.filter(function (entry) {
+      return entry && typeof entry.product === 'string' &&
+        /^[a-z0-9][a-z0-9-]{0,99}$/.test(entry.product) &&
+        typeof entry.alias === 'string' && typeof entry.emoji === 'string' &&
+        typeof entry.action === 'string';
+    }).slice(0, 8).forEach(function (entry) {
+      var item = document.createElement('li');
+      var product = document.createElement('a');
+      product.href = '/producto/' + encodeURIComponent(entry.product) + '/';
+      product.textContent = entry.product.replace(/-/g, ' ');
+      item.append(entry.emoji + ' ' + entry.alias + ' · ' + entry.action.replace(/_/g, ' ') + ' en ', product);
+      if (typeof entry.text === 'string' && entry.text) item.append(': “' + entry.text + '”');
+      feed.appendChild(item);
+    });
+    feed.hidden = !feed.children.length;
+    status.textContent = feed.hidden
+      ? 'Todavía no hay actividad reciente. Entra a una ficha y comparte tu opinión.'
+      : 'Últimas opiniones y otras aportaciones de la comunidad.';
+
+    var ranking = podium.querySelector('ol');
+    data.podio.filter(function (entry) {
+      return entry && typeof entry.alias === 'string' && typeof entry.emoji === 'string' &&
+        Number.isFinite(entry.points);
+    }).slice(0, 5).forEach(function (entry) {
+      var item = document.createElement('li');
+      item.textContent = entry.emoji + ' ' + entry.alias + ' · ' + entry.points + ' pts';
+      ranking.appendChild(item);
+    });
+    podium.hidden = !ranking.children.length;
+  }).catch(function () {
+    status.textContent = 'No se pudo cargar la actividad de la comunidad. Puedes seguir explorando las ofertas.';
+  });
+})();
 // Reportar comentario en un toque (21 dic)
 (function(){document.querySelectorAll('.community-box').forEach(function(box){
 box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.reportComment){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte_comentario',id,t.dataset.reportComment);t.textContent='Reportado ✓';t.disabled=true;}});});})();
