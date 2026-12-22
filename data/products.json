@@ -115,13 +115,15 @@
     "name": "Miyoo Mini Plus",
     "niche": "tech",
     "price": {
-      "amount": 1360.9,
+      "amount": 1218.29,
+      "checkout_max": 1218.29,
+      "checkout_min": 1002.05,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "MIYOO Official Store. Volvió a stock tras semanas sin stock oficial. Variante Bundle 64G, envío gratis, entrega est. 31 dic–13 ene, stock 5–24 por color. Precio de ficha verificado 21 dic 2026; cupón MX$120 en MX$1,200 visible (vence 23 dic) no comprobado en checkout.",
+      "note": "MIYOO Official Store. 4.8/5 (207 reseñas), 2,000+ vendidos. Variante verificada: Black T, 64G. Ficha MX$1,218.29 (lista tachada MX$1,901.64; bajó desde MX$1,360.90 el 21 dic). Checkout verificado MX$1,002.05 sin Coins (ahorro −MX$216.24, sin impuestos visibles, envío gratis); el precio final varía por cuenta y cupones. Entrega estimada 7–15 ene. Verificado en vivo 22 dic 2026.",
       "source": "AliExpress — MIYOO Official Store",
-      "source_date": "2026-12-21",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [
@@ -2241,15 +2243,15 @@
     "name": "realme Buds Air8",
     "niche": "tech",
     "price": {
-      "amount": 1245.9,
-      "checkout_max": 1409.65,
-      "checkout_min": 1245.9,
+      "amount": 2276.9,
+      "checkout_max": 2932.99,
+      "checkout_min": 2276.9,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "realme Official Store. 4.9/5 (51 reseñas), 800+ vendidos. Lista MX$2,249.13. Audífonos TWS, cancelación 55 dB, drivers duales 11+6 mm, hasta 58 h, IP55, Bluetooth 5.4. Color Master Grey (predeterminado). Envío gratis (12–21 dic). Checkout verificado MX$1,409.65 (cupón AliExpress −MX$190 + Tax MX$353.75); el Tax sube el total por encima de la ficha, el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "realme Official Store. 4.8/5 (60 reseñas), 1,000+ vendidos, 202 disponibles. Audífonos TWS, cancelación 55 dB, drivers duales 11+6 mm, hasta 58 h, IP55, Bluetooth 5.4. Variante verificada: Master Purple. Ficha MX$2,276.90 (subió fuerte desde MX$1,245.90 el 2 dic; sin lista tachada visible). Checkout verificado MX$2,932.99 sin Coins (ahorro −MX$80.00 + impuestos MX$736.09, envío gratis); los impuestos empujan el total por encima de la ficha y el precio final varía por cuenta y cupones. Entrega estimada 30 dic–6 ene. Verificado en vivo 22 dic 2026.",
       "source": "AliExpress — realme Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [
@@ -2269,15 +2271,15 @@
     "name": "SoundPEATS H3",
     "niche": "tech",
     "price": {
-      "amount": 1924.44,
-      "checkout_max": 1924.44,
-      "checkout_min": 1421.4,
+      "amount": 2198.31,
+      "checkout_max": 2198.31,
+      "checkout_min": 1809.79,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "SoundPEATS Official Store. 4.7/5 (538 reseñas), +2,000 vendidos. Lista MX$5,007.18. Audífonos híbridos 1DD+2BA, HiFi, ANC adaptativa 55 dB, LDAC. Color negro. Envío gratis (13–22 dic). Checkout verificado MX$1,421.40 (cupón de tienda DILIMH3 −MX$244.47 + MXBF4 −MX$200 + Coins −MX$38.57 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. OJO: la pista de ~MX$1,368 no correspondía a este listado oficial (el precio vivo es MX$1,924.44). Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "SoundPEATS Official Store. 4.8/5 (509 reseñas), 2,000+ vendidos. Audífonos híbridos 1DD+2BA, HiFi, ANC adaptativa 55 dB, LDAC. Variante verificada: Black. Ficha MX$2,198.31 (lista tachada MX$5,072.67; era MX$1,924.44 el 2 dic). Checkout verificado MX$1,809.79 sin Coins (ahorro −MX$388.52, sin impuestos visibles, envío gratis); el precio final varía por cuenta y cupones. Entrega estimada 4–13 ene. Verificado en vivo 22 dic 2026.",
       "source": "AliExpress — SoundPEATS Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [
@@ -2297,15 +2299,15 @@
     "name": "HAYLOU Solar Ultra GPS",
     "niche": "fitness",
     "price": {
-      "amount": 1266.97,
-      "checkout_max": 1266.97,
-      "checkout_min": 1000.32,
+      "amount": 1119.61,
+      "checkout_max": 1119.61,
+      "checkout_min": 983.65,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Haylou Official Store. 4.8/5 (1,279 reseñas), +3,000 vendidos. Lista MX$2,533.93. Smartwatch AMOLED 1.6\", GPS de 5 satélites, 5ATM, llamadas Bluetooth. Variante Black-22MM Purple. Envío gratis (12–23 dic). Checkout verificado MX$1,000.32 (MXBF16 −MX$190 + Coins −MX$56.65 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Otro listado oficial (HF009) tiene checkout MX$938.72. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "Haylou Official Store. 4.8/5 (1,121 reseñas), 3,000+ vendidos. Smartwatch AMOLED 1.6\", GPS de 5 satélites, 5ATM, llamadas Bluetooth. Variante verificada: Black-22MM Purple. Ficha MX$1,119.61 (lista tachada MX$2,643.99; bajó desde MX$1,266.97 el 2 dic). Checkout verificado MX$983.65 sin Coins (ahorro −MX$135.96, sin impuestos visibles, envío gratis); el precio final varía por cuenta y cupones. Entrega estimada 30 dic–6 ene. Verificado en vivo 22 dic 2026.",
       "source": "AliExpress — Haylou Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [
@@ -2353,15 +2355,15 @@
     "name": "UGREEN 200W GaN Travel Charger",
     "niche": "tech",
     "price": {
-      "amount": 1323.81,
-      "checkout_max": 1323.81,
-      "checkout_min": 1063.63,
+      "amount": 1341.13,
+      "checkout_max": 1341.13,
+      "checkout_min": 1081.0,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.8/5 (713 reseñas), +4,000 vendidos. Lista MX$2,327.42. Cargador de viaje GaN 200W, PD 3.1 140W, QC4.0. Variante verificada: EU GaN 200W (mismo precio que US). Envío gratis (19–30 dic). Checkout verificado MX$1,063.63 (descuento vendedor −MX$40.18 + MXBF4 −MX$200 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
+      "note": "Ugreen Official Store. 4.8/5 (655 reseñas), 4,000+ vendidos. Cargador de viaje GaN 200W, PD 3.1 140W, QC4.0. Variantes US/EU/UK al mismo precio; elige la US (la ficha abre en UK). Ficha MX$1,341.13 (lista tachada MX$2,357.86; era MX$1,323.81 el 2 dic). Checkout verificado MX$1,081.00 sin Coins (ahorro −MX$260.13, sin impuestos visibles, envío gratis); el precio final varía por cuenta y cupones. Entrega estimada 9–18 ene. Verificado en vivo 22 dic 2026.",
       "source": "AliExpress — Ugreen Official Store",
-      "source_date": "2026-12-02",
+      "source_date": "2026-12-22",
       "status": "verified"
     },
     "stores": [

@@ -4109,5 +4109,90 @@
     "product_id": "ninja-pro-4-en-1-freidora-aire-5qt",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 2276.9,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "realme-buds-air8",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 2932.99,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "realme-buds-air8",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 2198.31,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "soundpeats-h3",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1809.79,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "soundpeats-h3",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1119.61,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "haylou-solar-ultra-gps",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 983.65,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "haylou-solar-ultra-gps",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1341.13,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "ugreen-200w-gan",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1081.0,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "ugreen-200w-gan",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1218.29,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "miyoo-mini-plus",
+    "source": "verificacion-manual",
+    "store": "aliexpress"
+  },
+  {
+    "amount": 1002.05,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "miyoo-mini-plus",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]
