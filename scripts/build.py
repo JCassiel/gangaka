@@ -5957,6 +5957,9 @@ def build_site(out_dir: Path) -> dict:
     if post_errors:
         raise ValueError("errores en data/posts/: " + "; ".join(post_errors))
     post_by_product = {p["product_id"]: p for p in posts if p["type"] == "product"}
+    for _post in posts:
+        for _prod in _post.get("offer_products") or []:
+            post_by_product.setdefault(_prod["id"], _post)
     comparison_by_product = {}
     for post in posts:
         ids = PRODUCT_COMPARISONS.get(post["slug"])
