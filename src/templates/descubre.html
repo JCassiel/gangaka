@@ -81,7 +81,7 @@ function cardHTML(c,behind){
     +'<div class="price">'+money(c.price)+'<small>'+esc(c.storeLabel)+'</small></div>'
     +'<div class="chips">'+chips+'</div>'
     +(behind?'':'<a class="offer-btn" href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a>'
-    +'<a class="offer-btn" href="'+esc(c.detailUrl)+'" style="background:transparent;border:2px solid currentColor;padding:.7rem;font-size:1rem">¿Vale la pena? Ver el análisis →</a>')
+    +'<a class="offer-btn" href="'+esc(c.detailUrl)+'" style="display:block;text-align:center;background:#1c2b1a;color:#c8f169;border:2px solid #c8f169;padding:.75rem;font-size:1rem;margin-top:.6rem">¿Vale la pena? Ver el análisis →</a>')
     +'</div></article>';
 }
 function render(){
