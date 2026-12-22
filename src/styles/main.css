@@ -3986,3 +3986,6 @@ html[data-color="light"] .theme-icon-moon{display:block}
 .site-nav--primary a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;font-size:14.5px;font-weight:500;color:var(--tinta-2);padding:11px 2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .site-nav--primary a[aria-current="page"]{color:var(--tinta);font-weight:700;box-shadow:inset 0 -2px 0 var(--acento)!important}
 }
+/* header xataka system */
+.site-header{position:sticky;top:0;z-index:50}
+@media(max-width:767px){.header-inner{padding:0 16px}.brand-name{font-size:22px;font-weight:900;letter-spacing:-.03em}.site-nav--primary{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.site-nav--primary a{flex:1;white-space:nowrap;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:12px 8px}}
