@@ -3989,3 +3989,15 @@ html[data-color="light"] .theme-icon-moon{display:block}
 /* header xataka system */
 .site-header{position:sticky;top:0;z-index:50}
 @media(max-width:767px){.header-inner{padding:0 16px}.brand-name{font-size:22px;font-weight:900;letter-spacing:-.03em}.site-nav--primary{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.site-nav--primary a{flex:1;white-space:nowrap;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:12px 8px}}
+
+/* v4 xataka-system: iconos SVG mismo trazo + nav que cabe a 390 */
+.header-actions .header-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:767px){
+.brand-name{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.site-nav--primary a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;padding:12px 2px;overflow:hidden;text-overflow:ellipsis}
+.header-actions .button,.header-actions a{width:42px;height:42px;min-width:42px;min-height:42px}
+}
+
+.header-actions .theme-icon-moon{display:none}
+html[data-color="light"] .header-actions .theme-icon-sun{display:none}
+html[data-color="light"] .header-actions .theme-icon-moon{display:block}
