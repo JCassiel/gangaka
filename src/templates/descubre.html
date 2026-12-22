@@ -70,7 +70,7 @@ function money(n){return 'MX$'+Number(n).toLocaleString('es-MX',{maximumFraction
 function score(c){var s=0;if(taste.category[c.category])s+=taste.category[c.category]*2;if(taste.maxPrice&&c.price<=taste.maxPrice*1.5)s+=1;if(c.atMin)s+=1;return s}
 function reorder(){queue.sort(function(a,b){return score(b)-score(a)||String(b.verified).localeCompare(String(a.verified))})}
 function cardHTML(c,behind){
-  var chips='<span>Verificado '+esc(c.verified)+'</span>';
+  var chips='';
   if(c.atMin)chips+='<span class="min">En su mínimo observado</span>';
   else if(c.minObserved)chips+='<span>Mínimo observado '+money(c.minObserved)+'</span>';
   if(c.surprise)chips+='<span>✦ Sorpresa de otra categoría</span>';
@@ -81,7 +81,7 @@ function cardHTML(c,behind){
     +'<div class="price">'+money(c.price)+'<small>'+esc(c.storeLabel)+'</small></div>'
     +'<div class="chips">'+chips+'</div>'
     +(behind?'':'<a class="offer-btn" href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a>'
-    +'<a href="'+esc(c.detailUrl)+'" style="text-align:center">Ver ficha e historial</a>')
+    +'<a class="offer-btn" href="'+esc(c.detailUrl)+'" style="background:transparent;border:2px solid currentColor;padding:.7rem;font-size:1rem">¿Vale la pena? Ver el análisis →</a>')
     +'</div></article>';
 }
 function render(){
