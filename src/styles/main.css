@@ -4011,3 +4011,12 @@ html[data-color="light"] .header-actions .theme-icon-moon{display:block}
 .footer-cols a{display:block;padding:7px 0;font-size:1.05rem;text-decoration:none}
 .footer-cols a:hover{text-decoration:underline}
 @media(max-width:640px){.footer-cols{grid-template-columns:1fr 1fr}.footer-top{flex-direction:column;gap:28px}}
+
+/* Cápsulas y movimiento suave estilo Humans Wanted (Cassiel, 23 dic 2026) */
+button,.btn,a[class*="btn"],.chip,.badge,.meta-chip,.radar-badge,.filter-chip,.comunidad-btn{border-radius:999px !important}
+button,.btn,a[class*="btn"]{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:hover,.btn:hover,a[class*="btn"]:hover{transform:translateY(-2px)}
+button:active,.btn:active{transform:scale(.97)}
+.card,.blog-card,.product-card{border-radius:24px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.blog-card:hover,.product-card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
