@@ -2453,3 +2453,7 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
   var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.defer=true; sc.onload=init; document.head.appendChild(sc);
   fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.nombre,d.perfil);}).catch(function(){});
 })();
+
+
+/* Buzón de ideas en /cazadores/ (23 dic 2026): +25 pts, Manolo lee e implementa. */
+(function(){var b=document.getElementById('idea-btn');if(!b)return;b.onclick=function(){var t=document.getElementById('idea-texto');var e=document.getElementById('idea-estado');if(t.value.trim().length<3){e.textContent='Escribe un poco más, por favor.';return;}window.gangakaComunidad('idea','gangaka',t.value.trim());e.textContent='¡Gracias! +25 puntos para ti. Lo revisamos en la próxima ronda.';t.value='';};})();

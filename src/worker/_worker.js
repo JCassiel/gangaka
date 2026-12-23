@@ -297,7 +297,7 @@ export default {
         if (bad.test(text) || /(union\s+select|drop\s+table|insert\s+into|delete\s+from|--|;\s*select)/i.test(text)) return new Response(null, { status: 422 });
         // Lista blanca estricta: nada de HTML en alias/emoji/producto/accion (anti-XSS).
         const emojisOk = ["🦝","🦎","🐾","🐕","🦫","🦉"];
-        const accionesOk = ["si","no","Lo quiero ❤️","Paso","comentario","respuesta","voto_comentario","estrellas","reporte","reporte_comentario"];
+        const accionesOk = ["si","no","Lo quiero ❤️","Paso","comentario","respuesta","voto_comentario","estrellas","idea","reporte","reporte_comentario"];
         if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]{3,30}$/.test(alias) || !emojisOk.includes(emoji)
             || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(product) || !accionesOk.includes(action)
             || !env.CLICS_KV) return new Response(null, { status: 400 });
@@ -321,6 +321,12 @@ export default {
           const padre = action === "respuesta" ? String(body?.padre || "").slice(0, 30) : null;
           list.unshift({ id: comentarioId, alias, emoji, text, ts, padre: /^\d{10,16}$/.test(padre || "") ? padre : null, votos: 0 });
           await env.CLICS_KV.put(key, JSON.stringify(list.slice(0, 100)));
+        }
+        if (action === "idea") {
+          if (text.length < 3) return new Response(null, { status: 400 });
+          const key = `comunidad:ideas:${day}:${alias}:${Date.now()}`;
+          await env.CLICS_KV.put(key, JSON.stringify({ alias, emoji, texto: text, ts: Date.now() }), { expirationTtl: 60*60*24*180 });
+          return Response.json({ ok: true, puntos: 25 });
         }
         if (action === "estrellas") {
           const valor = parseInt(text, 10);
