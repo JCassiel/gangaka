@@ -297,7 +297,7 @@ export default {
         if (bad.test(text) || /(union\s+select|drop\s+table|insert\s+into|delete\s+from|--|;\s*select)/i.test(text)) return new Response(null, { status: 422 });
         // Lista blanca estricta: nada de HTML en alias/emoji/producto/accion (anti-XSS).
         const emojisOk = ["🦝","🦎","🐾","🐕","🦫","🦉"];
-        const accionesOk = ["si","no","Lo quiero ❤️","Paso","comentario","respuesta","voto_comentario","reporte","reporte_comentario"];
+        const accionesOk = ["si","no","Lo quiero ❤️","Paso","comentario","respuesta","voto_comentario","estrellas","reporte","reporte_comentario"];
         if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]{3,30}$/.test(alias) || !emojisOk.includes(emoji)
             || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(product) || !accionesOk.includes(action)
             || !env.CLICS_KV) return new Response(null, { status: 400 });
@@ -321,6 +321,13 @@ export default {
           const padre = action === "respuesta" ? String(body?.padre || "").slice(0, 30) : null;
           list.unshift({ id: comentarioId, alias, emoji, text, ts, padre: /^\d{10,16}$/.test(padre || "") ? padre : null, votos: 0 });
           await env.CLICS_KV.put(key, JSON.stringify(list.slice(0, 100)));
+        }
+        if (action === "estrellas") {
+          const valor = parseInt(text, 10);
+          if (![1, 2, 3, 4, 5].includes(valor)) return new Response(null, { status: 400 });
+          const eKey = `comunidad:estrellas:${product}:${alias}`;
+          await env.CLICS_KV.put(eKey, String(valor), { expirationTtl: 60*60*24*180 });
+          return Response.json({ ok: true });
         }
         if (action === "voto_comentario") {
           const target = text.slice(0, 30);
@@ -375,12 +382,18 @@ export default {
       }
       const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
       const comentarios = (product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : []).filter((c) => !c.hidden);
+      let estrellas = { promedio: 0, total: 0 };
+      if (product) {
+        const vals = await kvListCounts(env.CLICS_KV, `comunidad:estrellas:${product}:`);
+        const nums = Object.values(vals).map((v) => parseInt(v, 10)).filter((v) => v >= 1 && v <= 5);
+        if (nums.length) estrellas = { promedio: Math.round(nums.reduce((a, b) => a + b, 0) / nums.length * 10) / 10, total: nums.length };
+      }
       const hoy = feed.filter((x) => Date.now() - x.ts < 86400e3);
       const porProducto = {};
       for (const x of hoy) porProducto[x.product] = (porProducto[x.product] || 0) + 1;
       const caliente = Object.entries(porProducto).map(([product, actividad]) => ({ product, actividad }))
         .sort((a, b) => b.actividad - a.actividad).slice(0, 8);
-      return Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente },
+      return Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente, estrellas },
         { headers: { "Cache-Control": "no-store" } });
     }
     // Cabeceras de seguridad en cada respuesta estática (loop nocturno
