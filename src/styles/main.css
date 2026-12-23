@@ -4084,3 +4084,14 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .cazadores-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
 .cazadores-stats dt{font-weight:700;opacity:.75}
 .cazadores-stats dd{font-size:1.5rem;font-weight:800;margin:4px 0 0}
+
+/* Puertas protagonistas (23 dic 2026) */
+.home-puerta{position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.home-puerta span{font-size:4.5rem;position:absolute;top:28px;right:28px;opacity:.9}
+.home-puerta strong{font-size:2.6rem;letter-spacing:-.02em}
+.home-puerta small{font-size:1.2rem}
+.home-puerta--noticias{background:linear-gradient(150deg,#24381f,#101b0e)}
+.home-puerta--blog{background:linear-gradient(150deg,#f7ead0,#ecd9ae)}
+.home-puerta--banda{background:linear-gradient(150deg,#eaf3dc,#cfe6b4)}
+.home-puerta:hover{transform:translateY(-6px) scale(1.01)}
+@media(max-width:640px){.home-puerta{min-height:240px}.home-puerta strong{font-size:2rem}.home-puerta span{font-size:3rem}}
