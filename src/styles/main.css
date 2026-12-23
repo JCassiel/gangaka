@@ -4028,3 +4028,15 @@ button:active,.btn:active{transform:scale(.97)}
 .eyebrow{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;opacity:.7}
 input,select,textarea{border-radius:14px}
 section{scroll-margin-top:90px}
+
+/* Noticias y blog editorial (23 dic 2026) */
+.blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.blog-card{overflow:hidden;padding:0 0 22px}
+.blog-card>*{margin-left:22px;margin-right:22px}
+.blog-card-img{display:block;margin:0 0 18px}
+.blog-card-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.blog-card h2{font-size:1.45rem;line-height:1.25;margin-top:8px}
+.blog-card h2 a{text-decoration:none}
+.blog-card h2 a:hover{text-decoration:underline}
+.blog-card-desc{font-size:1.05rem;line-height:1.55;opacity:.85}
+@media(max-width:640px){.blog-list{grid-template-columns:1fr}.blog-card h2{font-size:1.35rem}}

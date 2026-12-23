@@ -4585,9 +4585,12 @@ def blog_index_html(posts: list) -> str:
         )
     items = []
     for p in posts:
+        loc = post_image_location(p)
+        img = (f'<a class="blog-card-img" href="/blog/{p["slug"]}/"><img src="/{loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
         items.append(
             '<article class="blog-card">'
-            f'<p class="eyebrow">BLOG · {html.escape(p["date"])}</p>'
+            + img
+            + f'<p class="eyebrow">BLOG · {html.escape(p["date"])}</p>'
             f'<h2><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a></h2>'
             f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
             "</article>"
@@ -4609,9 +4612,12 @@ def news_index_html(posts: list) -> str:
         )
     items = []
     for p in news:
+        loc = post_image_location(p)
+        img = (f'<a class="blog-card-img" href="{post_url(p)}"><img src="/{loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
         items.append(
             '<article class="blog-card">'
-            f'<p class="eyebrow">NOTICIA · {html.escape(p["date"])}</p>'
+            + img
+            + f'<p class="eyebrow">NOTICIA · {html.escape(p["date"])}</p>'
             f'<h2><a href="{post_url(p)}">{html.escape(p["display_title"])}</a></h2>'
             f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
             "</article>"
