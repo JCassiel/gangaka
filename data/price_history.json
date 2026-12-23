@@ -4226,5 +4226,14 @@
     "product_id": "dreame-d15",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 9327.59,
+    "currency": "MXN",
+    "date": "2026-12-23",
+    "product_id": "doogee-s200-ultra",
+    "series": "checkout",
+    "source": "checkout",
+    "store": "aliexpress"
   }
 ]

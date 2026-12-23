@@ -5297,5 +5297,33 @@
     "stores": [
       "aliexpress"
     ]
+  },
+  {
+    "category": "celulares",
+    "external_ids": {
+      "aliexpress": "1005009912571609"
+    },
+    "id": "doogee-s200-ultra",
+    "image": "doogee-s200-ultra.jpg",
+    "links": {
+      "aliexpress": "https://s.click.aliexpress.com/e/_catlzQmy"
+    },
+    "name": "DOOGEE S200 Ultra 12 GB + 1 TB",
+    "niche": "tech",
+    "price": {
+      "amount": 9407.59,
+      "checkout_max": 9327.59,
+      "checkout_min": 9327.59,
+      "currency": "MXN",
+      "max": null,
+      "min": null,
+      "note": "DOOGEE Official Store. 4.6/5 (8 reseñas — base delgada anotada), 32 vendidos. Variante verificada: 12 GB RAM física + 1 TB, Global Version, verde o negro (amarillo agotado); el «48GB» del título incluye RAM extendida. Pantalla 6.72\" FHD+ 120 Hz + trasera redonda AMOLED 1.32\", Dimensity 7400, batería 11,000 mAh 66 W, cámaras 100+20+2 MP, IP68/IP69K, 383 g. Ficha MX$9,407.59; checkout verificado MX$9,327.59 (envío gratis, −MX$80 automático, sin impuestos separados ni Coins; códigos DOOGEE20E/DOOGEE30E rechazados para este producto). Entrega estimada 6–15 ene. Verificado en vivo 23 dic 2026.",
+      "source": "AliExpress — DOOGEE Official Store",
+      "source_date": "2026-12-23",
+      "status": "verified"
+    },
+    "stores": [
+      "aliexpress"
+    ]
   }
 ]
