@@ -2355,15 +2355,15 @@
     "name": "UGREEN 200W GaN Travel Charger",
     "niche": "tech",
     "price": {
-      "amount": 1341.13,
-      "checkout_max": 1341.13,
-      "checkout_min": 1081.0,
+      "amount": 1341.3,
+      "checkout_max": 1341.3,
+      "checkout_min": 1179.89,
       "currency": "MXN",
       "max": null,
       "min": null,
-      "note": "Ugreen Official Store. 4.8/5 (655 reseñas), 4,000+ vendidos. Cargador de viaje GaN 200W, PD 3.1 140W, QC4.0. Variantes US/EU/UK al mismo precio; elige la US (la ficha abre en UK). Ficha MX$1,341.13 (lista tachada MX$2,357.86; era MX$1,323.81 el 2 dic). Checkout verificado MX$1,081.00 sin Coins (ahorro −MX$260.13, sin impuestos visibles, envío gratis); el precio final varía por cuenta y cupones. Entrega estimada 9–18 ene. Verificado en vivo 22 dic 2026.",
+      "note": "Ugreen Official Store (98.6% positivas). 4.8/5 (651 reseñas), 4,000+ vendidos. Cargador de viaje GaN 200W, 3 USB-C + 1 USB-A, PD 3.1 140W en un puerto, QC4.0. Elige la variante US (la ficha abre en UK). Ficha MX$1,341.30. Checkout verificado MX$1,179.89 sin Coins (tienda −MX$81.41 + cupón AliExpress −MX$80.00, sin impuestos visibles, envío gratis; era MX$1,081.00 el 22 dic, subió); el precio final varía por cuenta y cupones. Entrega estimada 7–15 ene. Verificado en vivo 23 dic 2026.",
       "source": "AliExpress — Ugreen Official Store",
-      "source_date": "2026-12-22",
+      "source_date": "2026-12-23",
       "status": "verified"
     },
     "stores": [

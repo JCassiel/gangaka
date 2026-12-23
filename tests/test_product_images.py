@@ -89,10 +89,10 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "PRODUCT_IMAGES_DIR", images_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 528
-    assert summary["posts"] == 220
+    assert summary["pages"] == 536
+    assert summary["posts"] == 254
     assert summary["drafts"] == 16  # 14 borradores tras borrador 8BitDo SN30 Pro 2.4G (9 dic)
-    assert summary["products"] == 191
+    assert summary["products"] == 192
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")
     # La foto lleva el cache-buster ?v=<hash del contenido> (3 dic 2026).
