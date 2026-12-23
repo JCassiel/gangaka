@@ -4586,7 +4586,7 @@ def blog_index_html(posts: list) -> str:
     items = []
     for p in posts:
         loc = post_image_location(p)
-        img = (f'<a class="blog-card-img" href="/blog/{p["slug"]}/"><img src="/{loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
+        img = (f'<a class="blog-card-img" href="/blog/{p["slug"]}/"><img src="/{'blog-img' if loc[0]=='blog' else loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
         items.append(
             '<article class="blog-card">'
             + img
@@ -4613,7 +4613,7 @@ def news_index_html(posts: list) -> str:
     items = []
     for p in news:
         loc = post_image_location(p)
-        img = (f'<a class="blog-card-img" href="{post_url(p)}"><img src="/{loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
+        img = (f'<a class="blog-card-img" href="{post_url(p)}"><img src="/{'blog-img' if loc[0]=='blog' else loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
         items.append(
             '<article class="blog-card">'
             + img
