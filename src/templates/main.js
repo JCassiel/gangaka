@@ -2457,3 +2457,7 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
 
 /* Buzón de ideas en /cazadores/ (23 dic 2026): +25 pts, Manolo lee e implementa. */
 (function(){var b=document.getElementById('idea-btn');if(!b)return;b.onclick=function(){var t=document.getElementById('idea-texto');var e=document.getElementById('idea-estado');if(t.value.trim().length<3){e.textContent='Escribe un poco más, por favor.';return;}window.gangakaComunidad('idea','gangaka',t.value.trim());e.textContent='¡Gracias! +25 puntos para ti. Lo revisamos en la próxima ronda.';t.value='';};})();
+
+/* Índice de Horas de IA (23 dic 2026, idea Gemini Neon): precio ≈ horas entrenando IA.
+   Tarifa mediana TrabajaIA hoy US$72/h, tipo de cambio aprox 18.5 MXN. */
+(function(){var box=document.querySelector('.product-price-box');if(!box)return;var m=box.textContent.replace(/,/g,'').match(/\$([0-9]+(?:\.[0-9]+)?)/);if(!m)return;var horas=(parseFloat(m[1])/(72*18.5));var p=document.createElement('p');p.style.cssText='font-size:1.05rem;margin-top:6px';p.innerHTML='≈ <strong>'+horas.toFixed(1)+' horas</strong> entrenando IA hoy · <a href="https://trabajaia.com" rel="noopener">ver vacantes</a>';box.appendChild(p);})();
