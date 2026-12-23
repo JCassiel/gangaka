@@ -4001,3 +4001,13 @@ html[data-color="light"] .theme-icon-moon{display:block}
 .header-actions .theme-icon-moon{display:none}
 html[data-color="light"] .header-actions .theme-icon-sun{display:none}
 html[data-color="light"] .header-actions .theme-icon-moon{display:block}
+
+/* Pie estilo Apple (23 dic 2026) */
+.site-footer{border-top:1px solid var(--linea);margin-top:64px;padding:48px 0 40px;font-size:1rem}
+.footer-tagline{font-size:1.1rem;margin:4px 0 12px}
+.footer-telegram{display:inline-block;padding:14px 22px;border-radius:999px;background:var(--acento);color:var(--acento-tinta);font-weight:700;text-decoration:none;margin-top:12px}
+.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;flex:1}
+.footer-cols h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;opacity:.65}
+.footer-cols a{display:block;padding:7px 0;font-size:1.05rem;text-decoration:none}
+.footer-cols a:hover{text-decoration:underline}
+@media(max-width:640px){.footer-cols{grid-template-columns:1fr 1fr}.footer-top{flex-direction:column;gap:28px}}
