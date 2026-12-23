@@ -4095,3 +4095,11 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .home-puerta--banda{background:linear-gradient(150deg,#eaf3dc,#cfe6b4)}
 .home-puerta:hover{transform:translateY(-6px) scale(1.01)}
 @media(max-width:640px){.home-puerta{min-height:240px}.home-puerta strong{font-size:2rem}.home-puerta span{font-size:3rem}}
+
+/* Puertas horizontales (23 dic 2026) */
+.home-puertas{grid-template-columns:1fr;gap:22px}
+.home-puerta{flex-direction:row;align-items:center;gap:28px;min-height:0;padding:36px 40px}
+.home-puerta span{position:static;font-size:3rem;width:96px;height:96px;flex:0 0 96px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.55)}
+.home-puerta--noticias span{background:rgba(200,241,105,.18)}
+.home-puerta strong{font-size:2.4rem}
+@media(max-width:640px){.home-puerta{flex-direction:column;align-items:flex-start;padding:28px}.home-puerta span{width:72px;height:72px;flex-basis:72px;font-size:2.2rem}}
