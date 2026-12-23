@@ -4052,3 +4052,14 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .submit-field{display:block;font-weight:700;font-size:1.05rem;margin-bottom:6px}
 .submit-box .button{width:100%;padding:18px;font-size:1.2rem}
 @media(max-width:640px){.submit-box{padding:22px}}
+
+/* Puertas de la home (23 dic 2026) */
+.home-puertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.home-puerta{display:block;padding:36px 28px;border-radius:28px;text-decoration:none;transition:transform .2s ease}
+.home-puerta:hover{transform:translateY(-3px)}
+.home-puerta span{font-size:2rem;display:block;margin-bottom:10px}
+.home-puerta strong{font-size:1.7rem;display:block;line-height:1.15}
+.home-puerta small{font-size:1.05rem;display:block;margin-top:8px;opacity:.85}
+.home-puerta--noticias{background:#1c2b1a;color:#c8f169}
+.home-puerta--blog{background:#f3e9d2;color:#1c2b1a}
+.home-puerta--banda{background:#e7f0d8;color:#1c2b1a}
