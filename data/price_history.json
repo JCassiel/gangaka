@@ -4210,5 +4210,13 @@
     "product_id": "amazon-echo-dot-5",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 1533,
+    "currency": "MXN",
+    "date": "2026-12-22",
+    "product_id": "xiaomi-tv-box-s-3rd-gen",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
