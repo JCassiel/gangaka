@@ -239,7 +239,7 @@ h3 {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   color: var(--tinta);
 }
 
@@ -289,14 +289,14 @@ h3 {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   flex-shrink: 0;
 }
 
 .brand-name {
   font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -3751,7 +3751,7 @@ h3 {
 
 /* --- Lectura editorial blog (21 dic 2026): cuerpo legible estilo revista --- */
 .blog-post-inner { max-width: 680px; margin-inline: auto; }
-.blog-post h1 { font-size: clamp(1.85rem, 5.5vw, 2.6rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.blog-post h1 { font-size: clamp(1.85rem, 5.5vw, 2.6rem); line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
 .blog-body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.125rem;
@@ -3795,14 +3795,14 @@ h3 {
 /* --- Tipografía sistema tipo Xataka, subtítulos grandes (21 dic 2026) --- */
 .blog-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1.1875rem; line-height: 1.72; letter-spacing: -0.003em; }
 .blog-body p { font-size: 1.1875rem; margin: 0 0 1.5em; }
-.blog-body h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.8rem, 6vw, 2.25rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin: 2em 0 .7em; border-top: 0; padding-top: 0; }
+.blog-body h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.8rem, 6vw, 2.25rem); font-weight: 800; line-height: 1.18; letter-spacing: 0; margin: 2em 0 .7em; border-top: 0; padding-top: 0; }
 .blog-body h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.4rem, 4.5vw, 1.65rem); font-weight: 800; line-height: 1.22; margin: 1.8em 0 .6em; }
 .blog-body img { width: 100%; height: auto; display: block; border-radius: 12px; margin: 2em 0; }
 @media (max-width: 640px) { .blog-body, .blog-body p { font-size: 1.125rem; line-height: 1.72; } }
 .blog-byline { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: .95rem; color: var(--tinta-2); margin: 0 0 1.4em; padding-bottom: 1.2em; border-bottom: 1px solid var(--linea); }
 .blog-deck { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 /* Encabezado tipo lector por defecto (Cassiel 21 dic): H1 grande, bajada gris */
-.blog-post-inner h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
+.blog-post-inner h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; letter-spacing: 0; font-weight: 800; }
 .blog-deck { font-size: 1.3rem; line-height: 1.5; color: var(--tinta-2); margin: .6em 0 1em; }
 /* Atractivo editorial (Cassiel 21 dic): progreso, veredicto, animaciones suaves */
 .reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--acento, #ff6b00); z-index: 60; transition: width .1s linear; }
@@ -3917,7 +3917,7 @@ body { font-size: 18px; line-height: 1.6; }
 .product-card:hover, .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 button, .community-btn, .sticky-buy, a.button { transition: transform .15s ease, filter .15s ease; }
 button:active, .community-btn:active, .sticky-buy:active { transform: scale(.97); }
-h1, h2, h3 { letter-spacing: -.02em; }
+h1, h2, h3 { letter-spacing: 0; }
 img { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .radar-link--btn { display: block; text-align: center; margin-top: 10px; padding: 12px 18px; border: 2px solid var(--acento,#7aa500); border-radius: 999px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: inherit; transition: transform .15s ease, background .15s ease; }
@@ -3937,7 +3937,7 @@ img { border-radius: 14px; }
 .filter-bar button, .filter-chip, .category-chip { border-radius: 999px !important; padding: 10px 18px !important; font-size: 1rem !important; font-family: inherit !important; font-weight: 600; transition: transform .15s ease; }
 .filter-bar button:hover { transform: translateY(-1px); }
 .offers-head, .section-head { margin: 28px 0 8px; }
-h2 { letter-spacing: -.02em; }
+h2 { letter-spacing: 0; }
 .share-icons { justify-content: flex-end; margin: 10px 4px 0; }
 .share-icons { justify-content: space-between; align-items: center; }
 .quick-vote { display: flex; gap: 8px; align-items: center; font-weight: 700; }
