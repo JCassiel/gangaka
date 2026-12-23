@@ -3,7 +3,7 @@ slug: noticia-18-12-ronda-48-precios-descartes
 date: 2026-12-18
 updated: 2026-12-18
 type: news
-title: "Ronda 48: sin productos nuevos, cuatro precios actualizados y dos descartes explicados"
+title: "Los Bowie MH1 bajan a MX$1,092 en México y tres favoritos subieron de precio"
 description: "18 dic 2026 en AliExpress: Bowie MH1 bajó a MX$1,092.41; subieron Flowbuds N55, UGREEN 30W y Cyclone 2; G502 y DOOGEE S200 Ultra quedan fuera."
 image: baseus-bowie-mh1.jpg
 image_alt: "Audífonos over-ear Baseus Bowie MH1"

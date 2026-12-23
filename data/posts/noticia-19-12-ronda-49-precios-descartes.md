@@ -3,7 +3,7 @@ slug: noticia-19-12-ronda-49-precios-descartes
 date: 2026-12-19
 updated: 2026-12-19
 type: news
-title: "Ronda 49: cuatro precios actualizados en checkout y tres descartes explicados"
+title: "HAYLOU S40 en MX$855 entra a lo mejor en México: precios reales de hoy"
 description: "19 dic 2026 en AliExpress: HAYLOU S40 MX$854.65 entra al Top 5; MOONDROP y KZ suben por impuestos en checkout; DOOGEE, Miyoo y MANGMI quedan fuera."
 image: haylou-s40-anc.jpg
 image_alt: "Audífonos over-ear HAYLOU S40 ANC"

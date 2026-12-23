@@ -3,8 +3,8 @@ slug: noticia-22-12-ronda-52-precios-descartes
 date: 2026-12-22
 updated: 2026-12-22
 type: news
-title: "Ronda 52 en AliExpress México: HAYLOU en MX$983.65, carga de 200W y tres descartes"
-description: "Reporte del 22 de diciembre de 2026 con 195 productos en catálogo, 500 observaciones de precio, totales reales en checkout y tres candidatos descartados."
+title: "HAYLOU Solar Ultra en MX$984 y carga de 200W: gangas reales en México"
+description: "22 dic 2026: HAYLOU en MX$983.65 y carga de 200W con totales reales en checkout a México, más tres candidatos descartados y por qué."
 image: haylou-solar-ultra-gps.jpg
 image_alt: "Smartwatch HAYLOU Solar Ultra GPS con pantalla AMOLED y GPS"
 image_credit: "Foto oficial del producto (HAYLOU)"
