@@ -1125,12 +1125,12 @@ def card_minimum_html(product: dict, history: list) -> str:
     amount = format_money(stats["min"], product["price"]["currency"])
     if stats["count"] <= 1:
         return drop_html + (
-            '<p class="card-minimum">1ª verificación: '
+            '<p class="card-minimum">Precio más bajo visto: '
             f'<span class="badge-min">{amount}</span></p>'
         )
     label, _ = history_label(stats)
     return drop_html + (
-        f'<p class="card-minimum">{label}: '
+        '<p class="card-minimum">Precio más bajo visto: '
         f'<span class="badge-min">{amount}</span></p>'
     )
 
