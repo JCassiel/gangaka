@@ -2473,3 +2473,10 @@ var desde=document.getElementById('cazador-desde');if(desde)desde.textContent=ne
 var pts=document.querySelector('[data-cazador-puntos]');var bar=document.getElementById('cazador-progreso');var txt=document.getElementById('cazador-progreso-texto');
 if(bar){var p=pts?parseInt(pts.textContent||'0',10)||0:0;var niveles=[0,50,150,300,500,1000];var sig=niveles.find(function(n){return n>p;})||1000;var pct=Math.min(100,Math.round(p/sig*100));bar.style.width=Math.max(8,pct)+'%';if(txt)txt.textContent=p>=1000?'¡Eres Leyenda del Radar! 👑':'Te faltan '+(sig-p)+' puntos para el siguiente nivel. ¡Tú puedes! 💪';}
 }catch(e){}})();
+
+
+/* Modo Quincena vs Supervivencia (23 dic 2026, idea Gemini Neon). */
+(function(){var t=document.getElementById('modo-dia-titulo');if(!t)return;var d=new Date().getDate();var x=document.getElementById('modo-dia-texto');
+if(d<=3||(d>=15&&d<=17)){t.textContent='💸 Día de pago: hoy sí ceno caliente';x.textContent='Acaba de caer la quincena. Es el momento de ese gustito tech que llevas semanas viendo.';}
+else if((d>=10&&d<=14)||d>=25){t.textContent='🥲 Modo supervivencia: chacharitas de menos de $300';x.textContent='Fin de quincena, pero el antojo no perdona. Gangas chiquitas que no duelen.';}
+else{t.textContent='😋 Antojitos de media quincena';x.textContent='Ni rico ni pobre: gangas de $300 a $1,500 para darte un gusto sin culpa.';}})();
