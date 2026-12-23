@@ -4218,5 +4218,13 @@
     "product_id": "xiaomi-tv-box-s-3rd-gen",
     "source": "verificacion-manual",
     "store": "mercadolibre-mx"
+  },
+  {
+    "amount": 4599,
+    "currency": "MXN",
+    "date": "2026-12-23",
+    "product_id": "dreame-d15",
+    "source": "verificacion-manual",
+    "store": "mercadolibre-mx"
   }
 ]
