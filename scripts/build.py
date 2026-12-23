@@ -4876,7 +4876,7 @@ def value_chip_html(product: dict, history: list) -> str:
     stats = price_history_stats(product["id"], history,
                                 product["price"]["currency"])
     chip = (f'<span class="value-chip value-chip--{score["tone"]}">'
-            f'Valor {score["total"]}</span>')
+            f'Calidad-precio: {score["total"]} de 100</span>')
     if stats["count"] < MIN_OBSERVATIONS_HISTORICO:
         chip += ('<span class="value-confidence" title="El puntaje sale de '
                  f'{stats["count"]} '
