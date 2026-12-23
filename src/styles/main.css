@@ -4111,3 +4111,6 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .home-puerta strong{font-size:2.7rem}
 @media(max-width:640px){.home-puerta{padding:34px 28px}.home-puerta strong{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.home-puerta,.home-puerta span{transition:none}}
+
+#modo-dia{margin:64px 0}
+.home-puertas{margin:64px 0}
