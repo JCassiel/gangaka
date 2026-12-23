@@ -3343,16 +3343,16 @@ def follow_html(product: dict) -> str:
     """CTA de seguimiento local (P0-6 parcial): guarda el producto en el
     localStorage del navegador y lo muestra en /seguimientos/.
 
-    NUNCA promete avisos por correo, WhatsApp ni Telegram: no existe
-    ningún canal de avisos (WhatsApp lo crea Cassiel; Telegram pendiente
-    de su setup). El texto lo dice en la propia ficha, ver docs/ALERTAS.md.
+    El canal de Telegram (t.me/gangakaoficial, en vivo 22 dic) publica
+    avisos generales; NUNCA se prometen alertas personalizadas por
+    Telegram ni correo: el objetivo es local, ver docs/ALERTAS.md.
     """
     amount = current_amount(product)
     if amount is None:
         return ""
     # Precio objetivo local-first (19 dic 23:42, Gemini/Astra): precargado
     # ~10% abajo, editable; se guarda solo en el navegador y se compara
-    # en /seguimientos/. Nunca "te avisaremos": no hay canal de avisos.
+    # en /seguimientos/. Nunca "te avisaremos" a ti: Telegram es general.
     target_default = int(round(amount * 0.9))
     return (
         '<div class="follow-box" data-follow-box>'
@@ -3368,6 +3368,10 @@ def follow_html(product: dict) -> str:
         '<button type="button" class="follow-button" data-follow-button '
         f'data-product-id="{html.escape(product["id"], quote=True)}" '
         f'data-product-price="{amount}">Guardar objetivo</button>'
+        '<p class="follow-honest">¿Quieres los avisos generales del día? '
+        'Únete a <a href="https://t.me/gangakaoficial" target="_blank" '
+        'rel="noopener">Telegram</a>; tu precio objetivo sigue siendo '
+        "local, solo en este navegador.</p>"
         "</div>"
     )
 
