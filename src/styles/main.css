@@ -4046,3 +4046,9 @@ section{scroll-margin-top:90px}
 .steps-list li{border:1px solid var(--hw-line);border-radius:24px;padding:24px;background:var(--superficie,#fff)}
 form input,form select,form textarea{width:100%;padding:16px 18px;font-size:1.1rem;margin:6px 0 16px}
 form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
+
+/* Formulario enviar oferta bonito (23 dic 2026) */
+.submit-box{border:1px solid var(--hw-line);border-radius:28px;padding:32px;background:var(--superficie,#fff);max-width:720px;margin:32px auto}
+.submit-field{display:block;font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.submit-box .button{width:100%;padding:18px;font-size:1.2rem}
+@media(max-width:640px){.submit-box{padding:22px}}

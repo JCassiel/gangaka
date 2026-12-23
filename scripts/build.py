@@ -3082,8 +3082,9 @@ def submit_offer_form_html(site: dict) -> str:
     return (
         '<div class="submit-box" data-submit-box '
         f'data-contact-email="{email}" hidden>'
-        "<p class=\"eyebrow\">PROPONER UNA OFERTA</p>"
-        "<p>Cuéntanos qué viste y dónde. El equipo lo revisa con las "
+        "<p class=\"eyebrow\">TU GANGA EN 30 SEGUNDOS</p>"
+        "<p>Cuéntanos qué encontraste. Lo revisamos con cariño y, si es real, sale en Gangaka.</p>"
+        "<p style=\"display:none\">"
         "reglas del sitio antes de publicar nada.</p>"
         '<label class="submit-field">Nombre del producto'
         '<input type="text" data-submit-name required '
@@ -3100,7 +3101,7 @@ def submit_offer_form_html(site: dict) -> str:
         '<textarea data-submit-comment rows="2" '
         'placeholder="Ej.: solo queda 1 en stock"></textarea></label>'
         '<button type="button" class="button button--primary" '
-        "data-submit-send>Enviar por correo</button>"
+        "data-submit-send>🚀 Mandar mi ganga</button>"
         '<p class="submit-hint" data-submit-hint hidden>'
         "Completa nombre, enlace, precio y tienda antes de enviar.</p>"
         '<p class="submit-note">Esto abre tu correo con el mensaje listo. '
@@ -3229,7 +3230,7 @@ def report_form_html(product: dict, site: dict) -> str:
         '<textarea data-report-comment rows="2" '
         'placeholder="Ej.: en la tienda ya cuesta $2,499"></textarea></label>'
         '<button type="button" class="button button--primary" '
-        "data-report-send>Enviar por correo</button>"
+        "data-report-send>🚀 Mandar mi ganga</button>"
         '<p class="report-hint" data-report-hint hidden>'
         "Elige qué pasó antes de enviar.</p>"
         '<p class="report-note">Esto abre tu correo con el mensaje listo. '
