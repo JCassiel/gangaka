@@ -4243,5 +4243,21 @@
   "product_id": "nintendo-switch-2",
   "source": "verificacion-manual",
   "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 599,
+  "currency": "MXN",
+  "date": "2026-12-23",
+  "product_id": "xiaomi-smart-band-9-active",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 2699,
+  "currency": "MXN",
+  "date": "2026-12-23",
+  "product_id": "huawei-watch-fit-5",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
  }
 ]

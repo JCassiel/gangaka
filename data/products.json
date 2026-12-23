@@ -772,15 +772,15 @@
   "name": "Huawei Watch Fit 5",
   "niche": "fitness",
   "price": {
-   "amount": 2271.29,
+   "amount": 2699,
    "checkout_max": null,
    "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Precio de lista $3,199 MXN, 29% OFF. Precio efectivo $2,256.29 MXN con $15 Meli Dólar (tarjeta Mercado Pago). Vendedor: Kritech, Tienda oficial, Mercado Líder Platinum, 4.9/5 (3,460 opiniones), envío gratis. Color blanco. Verificado en vivo 1 dic 2026.",
-   "source": "Mercado Libre MX — Kritech, Tienda oficial (MLM67714382)",
-   "source_date": "2026-12-01",
+   "note": "Tarjeta pública ML hoy 23 dic 2026: $2,699, lista $4,499 (40% OFF), envío gratis, tienda oficial Huawei, 4.9, +1,000 vendidos. Subió $428 vs $2,271.29 del 1 dic (entonces vendedor Kritech). Ficha completa pidió sesión: stock/entrega/variantes no visibles.",
+   "source": "Mercado Libre MX — Huawei, Tienda oficial, tarjeta pública",
+   "source_date": "2026-12-23",
    "status": "verified"
   },
   "stores": [
@@ -973,9 +973,9 @@
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Tienda oficial de Xiaomi, Mercado Líder Platinum, 4.9/5 (162 opiniones), +1,000 vendidos, envío gratis (llega 3–4 dic). Variante verificada: correa blanca; negra y rosa también a $599. La opción más barata ($590) es de LANDEVIA, no tienda oficial, por eso se publica la oficial. Verificado en vivo 1 dic 2026.",
-   "source": "Mercado Libre MX — Xiaomi, Tienda oficial (MLM5626610134)",
-   "source_date": "2026-12-01",
+   "note": "Tarjeta pública ML hoy 23 dic 2026: $599 sin precio tachado, envío gratis, tienda oficial Xiaomi, 4.9, +1,000 vendidos. Sin cambio vs $599 del 1 dic. Ficha completa pidió sesión: stock/entrega/variantes no visibles.",
+   "source": "Mercado Libre MX — Xiaomi, Tienda oficial, tarjeta pública",
+   "source_date": "2026-12-23",
    "status": "verified"
   },
   "stores": [
