@@ -98,6 +98,9 @@ function voteCounts(up, down) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/cuenta")) {
+      return cuentaG(request, env, url);
+    }
     if (url.pathname === "/api/clicks" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -379,3 +382,64 @@ export default {
     });
   },
 };
+
+/* Cuenta con Google (23 dic 2026): GIS en el cliente, JWT verificado
+   contra Google, sesión opaca en KV CLICS_KV, perfil cazador guardado
+   por cuenta. El modo invitado/local no cambia. */
+const GOOGLE_CLIENT_ID_G = "379707724920-ci121rae0vce6rtks0oohj0ikoqegj07.apps.googleusercontent.com";
+const CUENTA_COOKIE_G = "gangaka_cuenta";
+function b64urlDecodeG(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function verifyGoogleJwtG(token){
+  const parts=String(token||"").split("."); if(parts.length!==3) throw new Error("token");
+  const head=JSON.parse(new TextDecoder().decode(b64urlDecodeG(parts[0])));
+  const payload=JSON.parse(new TextDecoder().decode(b64urlDecodeG(parts[1])));
+  if(payload.aud!==GOOGLE_CLIENT_ID_G) throw new Error("aud");
+  if(!["accounts.google.com","https://accounts.google.com"].includes(payload.iss)) throw new Error("iss");
+  if(payload.exp*1000<Date.now()) throw new Error("exp");
+  const jwks=await (await fetch("https://www.googleapis.com/oauth2/v3/certs")).json();
+  const jwk=jwks.keys.find(k=>k.kid===head.kid); if(!jwk) throw new Error("kid");
+  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+  const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,b64urlDecodeG(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
+  if(!ok) throw new Error("sig");
+  return payload;
+}
+function cuentaCookieG(request){
+  const raw=(request.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(CUENTA_COOKIE_G+"="));
+  return raw?decodeURIComponent(raw.slice(CUENTA_COOKIE_G.length+1)):null;
+}
+async function cuentaG(request,env,url){
+  const j=(d,st=200,h={})=>Response.json(d,{status:st,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex",...h}});
+  try{
+    if(!env.CLICS_KV) return j({ok:false,error:"Cuenta aún no disponible."},503);
+    if(url.pathname==="/api/cuenta/google"&&request.method==="POST"){
+      const body=await request.json().catch(()=>({}));
+      const p=await verifyGoogleJwtG(body.credential);
+      const sid=crypto.randomUUID()+crypto.randomUUID();
+      const nombre=String(p.given_name||p.name||"").slice(0,40);
+      await env.CLICS_KV.put("cuenta:sesion:"+sid,JSON.stringify({sub:p.sub,nombre}),{expirationTtl:90*86400});
+      const perfil=JSON.parse(await env.CLICS_KV.get("cuenta:v1:"+p.sub)||"null");
+      const cookie=CUENTA_COOKIE_G+"="+encodeURIComponent(sid)+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(90*86400);
+      return j({ok:true,nombre,perfil},{"Set-Cookie":cookie});
+    }
+    const sid=cuentaCookieG(request);
+    const sesion=sid?JSON.parse(await env.CLICS_KV.get("cuenta:sesion:"+sid)||"null"):null;
+    if(url.pathname==="/api/cuenta"&&request.method==="GET"){
+      if(!sesion) return j({ok:true,conectado:false});
+      const perfil=JSON.parse(await env.CLICS_KV.get("cuenta:v1:"+sesion.sub)||"null");
+      return j({ok:true,conectado:true,nombre:sesion.nombre,perfil});
+    }
+    if(!sesion) return j({ok:false,error:"Inicia sesión con Google."},401);
+    if(url.pathname==="/api/cuenta/perfil"&&request.method==="POST"){
+      const body=await request.json().catch(()=>({}));
+      const p=body.perfil&&typeof body.perfil==="object"?body.perfil:{};
+      const perfil={alias:String(p.alias||"").slice(0,40),emoji:String(p.emoji||"🦊").slice(0,4)};
+      await env.CLICS_KV.put("cuenta:v1:"+sesion.sub,JSON.stringify(perfil));
+      return j({ok:true});
+    }
+    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
+      if(sid) await env.CLICS_KV.delete("cuenta:sesion:"+sid);
+      return j({ok:true},{"Set-Cookie":CUENTA_COOKIE_G+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});
+    }
+    return j({ok:false,error:"Ruta no encontrada."},404);
+  }catch(e){ return j({ok:false,error:"No se pudo verificar la cuenta."},400); }
+}

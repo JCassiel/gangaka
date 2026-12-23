@@ -2414,3 +2414,34 @@ bar.prepend(q);})();
 // Reportar comentario en un toque (21 dic)
 (function(){document.querySelectorAll('.community-box').forEach(function(box){
 box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.reportComment){var id=location.pathname.split('/')[2];if(window.gangakaComunidad)window.gangakaComunidad('reporte_comentario',id,t.dataset.reportComment);t.textContent='Reportado ✓';t.disabled=true;}});});})();
+
+
+/* Cuenta con Google en /cazadores/ (23 dic 2026): botón oficial GIS,
+   perfil cazador sincronizado; invitado intacto. */
+(function(){
+  var btn=document.getElementById('google-btn'); if(!btn) return;
+  function syncPerfil(){
+    try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null'); if(!m) return;
+      fetch('/api/cuenta/perfil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({perfil:m})}).catch(function(){});
+    }catch(e){}
+  }
+  function conectado(nombre,perfil){
+    var box=document.querySelector('[data-cuenta-google]');
+    if(box) box.innerHTML='<p style="font-size:14px"><strong>Hola, '+nombre+'.</strong> Tu perfil se guarda en tu cuenta. <button type="button" id="cuenta-salir" style="background:none;border:0;font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p>';
+    if(perfil&&perfil.alias){ try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null')||{}; m.alias=perfil.alias; m.emoji=perfil.emoji||m.emoji; localStorage.setItem('gangaka-cazador',JSON.stringify(m));}catch(e){} }
+    syncPerfil();
+    var salir=document.getElementById('cuenta-salir');
+    if(salir) salir.onclick=function(){fetch('/api/cuenta/salir',{method:'POST'}).finally(function(){location.reload();});};
+  }
+  window.onGoogleCredential=function(resp){
+    fetch('/api/cuenta/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})})
+      .then(function(r){return r.json();}).then(function(d){if(d.ok) conectado(d.nombre,d.perfil);}).catch(function(){});
+  };
+  function init(){
+    if(!window.google||btn.dataset.listo) return; btn.dataset.listo='1';
+    google.accounts.id.initialize({client_id:'379707724920-ci121rae0vce6rtks0oohj0ikoqegj07.apps.googleusercontent.com',callback:window.onGoogleCredential});
+    google.accounts.id.renderButton(btn,{type:'standard',shape:'pill',theme:'outline',text:'continue_with',size:'large',locale:'es'});
+  }
+  var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.defer=true; sc.onload=init; document.head.appendChild(sc);
+  fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.nombre,d.perfil);}).catch(function(){});
+})();
