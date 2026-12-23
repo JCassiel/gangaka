@@ -3,7 +3,7 @@ slug: doogee-s200-ultra-9328-mexico-2026
 date: 2026-12-23
 updated: 2026-12-23
 type: listicle
-title: "DOOGEE S200 Ultra: batería de 11,000 mAh y 1 TB por MX$9,328 en checkout, pero con solo 8 reseñas (2026)"
+title: "DOOGEE S200 Ultra: batería gigante y 1 TB por MX$9,328 en México, ¿vale la pena?"
 description: "Hoy 23 dic, tienda oficial DOOGEE: checkout MX$9,327.59 con envío gratis. Hardware enorme, pero solo 8 reseñas: compra con calma."
 image: doogee-s200-ultra-9328-mexico-2026.jpg
 image_alt: "Celular rugoso verde con pantalla redonda trasera en la mano de un senderista al atardecer"

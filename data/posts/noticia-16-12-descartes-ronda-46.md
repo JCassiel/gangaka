@@ -3,8 +3,8 @@ slug: noticia-16-12-descartes-ronda-46
 date: 2026-12-16
 updated: 2026-12-16
 type: news
-title: "Hoy no entra nada: por qué descartamos DOOGEE Note 59, MANGMI AIR X, HIFIMAN Mini Shangri-La y 8BitDo"
-description: "Verificación del 16 dic 2026 en AliExpress: 0 de 4 candidatos pasa el filtro. DOOGEE, MANGMI, HIFIMAN y 8BitDo quedan fuera; estos son los motivos."
+title: "Cuatro gangas que parecían buenas en México y por qué no las recomendamos"
+description: "DOOGEE Note 59, MANGMI AIR X, HIFIMAN Mini Shangri-La y 8BitDo no pasaron nuestro filtro en México. Te contamos por qué, para que no gastes de más."
 image: 8bitdo-ultimate-2c-bluetooth.jpg
 image_alt: "Control 8BitDo Ultimate 2C Bluetooth"
 image_credit: "Foto oficial del producto (8BitDo)"

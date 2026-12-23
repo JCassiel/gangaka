@@ -3,7 +3,7 @@ slug: por-que-aliexpress-cobra-mas-en-checkout-mexico-2026
 date: 2026-12-17
 updated: 2026-12-17
 type: listicle
-title: "Por qué AliExpress te cobra más en el checkout que en la ficha (México, 2026)"
+title: "Por qué AliExpress te cobra más al pagar que en la ficha, y cómo evitarlo en México"
 description: "Verificado el 17 dic 2026: 2 de 4 productos pagaron 33% más en checkout por impuestos; los otros 2 pagaron exactamente su ficha."
 image: por-que-aliexpress-cobra-mas-en-checkout-mexico-2026.jpg
 image_alt: "Audífonos over-ear 1MORE SonoFlow SE HQ31"
