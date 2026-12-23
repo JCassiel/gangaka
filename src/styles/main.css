@@ -4079,3 +4079,8 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .product-card-cta:hover{transform:translateY(-2px)}
 .value-confidence{display:none}
 .card-minimum{font-size:1rem;opacity:.85;margin:0}
+
+.cazadores-avatar{font-size:3.2rem;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#f3e9d2}
+.cazadores-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
+.cazadores-stats dt{font-weight:700;opacity:.75}
+.cazadores-stats dd{font-size:1.5rem;font-weight:800;margin:4px 0 0}

@@ -2464,3 +2464,12 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
 
 /* Etiqueta nutricional del carrito (23 dic 2026): costo real en tu puerta. */
 (function(){var box=document.querySelector('.product-price-box');if(!box||document.querySelector('.etiqueta-carrito'))return;var m=box.textContent.replace(/,/g,'').match(/\$([0-9]+(?:\.[0-9]+)?)/);if(!m)return;var total=parseFloat(m[1]);var d=document.createElement('div');d.className='etiqueta-carrito';d.style.cssText='border:2px solid currentColor;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem;line-height:1.5';d.innerHTML='<strong>🧾 Costo real en tu puerta</strong><br>Total verificado en checkout: <strong>MX$'+total.toLocaleString('es-MX')+'</strong><br>Sin sorpresas: ya incluye envío e impuestos revisados hoy.';box.appendChild(d);})();
+
+
+/* Perfil gamificado (23 dic 2026): vistas, antigüedad, progreso. */
+(function(){try{var k='gangaka-vistas';var v=parseInt(localStorage.getItem(k)||'0',10)+1;localStorage.setItem(k,String(v));var d='gangaka-desde';if(!localStorage.getItem(d))localStorage.setItem(d,new Date().toISOString().slice(0,10));
+var el=document.getElementById('cazador-vistas');if(el)el.textContent=v;
+var desde=document.getElementById('cazador-desde');if(desde)desde.textContent=new Date(localStorage.getItem(d)+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+var pts=document.querySelector('[data-cazador-puntos]');var bar=document.getElementById('cazador-progreso');var txt=document.getElementById('cazador-progreso-texto');
+if(bar){var p=pts?parseInt(pts.textContent||'0',10)||0:0;var niveles=[0,50,150,300,500,1000];var sig=niveles.find(function(n){return n>p;})||1000;var pct=Math.min(100,Math.round(p/sig*100));bar.style.width=Math.max(8,pct)+'%';if(txt)txt.textContent=p>=1000?'¡Eres Leyenda del Radar! 👑':'Te faltan '+(sig-p)+' puntos para el siguiente nivel. ¡Tú puedes! 💪';}
+}catch(e){}})();

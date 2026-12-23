@@ -1,7 +1,7 @@
 <section class="container section-block cazadores-page">
   <p class="eyebrow">COMUNIDAD GANGAKA</p>
-  <h1>Tu perfil de cazador</h1>
-  <p class="page-subtitle">Opina, recomienda y reporta precios. Tu estatus crece con cada aporte.</p>
+  <h1>🏹 Tu perfil de cazador</h1>
+  <p class="page-subtitle">Opina, caza gangas y sube de nivel. Cada voto te hace más leyenda.</p>
 
   <div class="cazadores-layout">
     <section class="community-box cazadores-panel" aria-labelledby="perfil-cazador">
@@ -20,9 +20,16 @@
           </div>
         </div>
         <dl class="cazadores-stats">
-          <div><dt>Puntos</dt><dd data-cazador-puntos></dd></div>
-          <div><dt>Productos opinados</dt><dd data-cazador-votos></dd></div>
+          <div><dt>⭐ Puntos</dt><dd data-cazador-puntos></dd></div>
+          <div><dt>💬 Productos opinados</dt><dd data-cazador-votos></dd></div>
+          <div><dt>👀 Ofertas vistas</dt><dd id="cazador-vistas">0</dd></div>
+          <div><dt>🎂 Cazando desde</dt><dd id="cazador-desde">hoy</dd></div>
         </dl>
+        <div style="margin-top:16px">
+          <p style="font-weight:800;margin-bottom:8px">🚀 Tu progreso al siguiente nivel</p>
+          <div style="height:18px;border-radius:999px;background:rgba(120,115,95,.2);overflow:hidden"><div id="cazador-progreso" style="height:100%;width:8%;border-radius:999px;background:#7ac74f;transition:width .6s ease"></div></div>
+          <p id="cazador-progreso-texto" style="margin-top:8px"></p>
+        </div>
       </div>
       <div class="cazadores-actions">
         <a class="community-btn" href="/descubre/">Descubrir gangas y opinar</a>
@@ -38,7 +45,7 @@
     </section>
 
     <section class="community-box cazadores-panel" aria-labelledby="insignias-cazador">
-      <h2 id="insignias-cazador">Insignias</h2>
+      <h2 id="insignias-cazador">🏅 Tus insignias</h2>
       <ul class="cazadores-badges">
         <li><span aria-hidden="true">👀</span><div><strong>Primera mirada</strong><small>Opina en 3 productos</small><small data-cazador-insignia="first" hidden>Conseguida</small></div></li>
         <li><span aria-hidden="true">🎯</span><div><strong>Buen ojo</strong><small>Reporte de precio confirmado</small></div></li>
@@ -53,7 +60,7 @@
   </div>
 
   <section class="community-box cazadores-panel" aria-labelledby="actividad-cazadores">
-    <h2 id="actividad-cazadores">Mayores aportadores de hoy</h2>
+    <h2 id="actividad-cazadores">👑 Reyes de la ganga de hoy</h2>
     <p id="podio-hoy">Sé la primera persona en aportar hoy: vota en una ficha y tu avatar aparece aquí.</p>
   </section>
 </section>
