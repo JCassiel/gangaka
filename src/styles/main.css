@@ -4040,3 +4040,9 @@ section{scroll-margin-top:90px}
 .blog-card h2 a:hover{text-decoration:underline}
 .blog-card-desc{font-size:1.05rem;line-height:1.55;opacity:.85}
 @media(max-width:640px){.blog-list{grid-template-columns:1fr}.blog-card h2{font-size:1.35rem}}
+
+/* Enviar oferta (23 dic 2026) */
+.steps-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;list-style:none;padding:0;font-size:1.1rem;line-height:1.55}
+.steps-list li{border:1px solid var(--hw-line);border-radius:24px;padding:24px;background:var(--superficie,#fff)}
+form input,form select,form textarea{width:100%;padding:16px 18px;font-size:1.1rem;margin:6px 0 16px}
+form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
