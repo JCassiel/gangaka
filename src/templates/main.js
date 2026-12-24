@@ -2685,3 +2685,26 @@ if(bar){var p=pts?parseInt(pts.textContent||'0',10)||0:0;var niveles=[0,50,150,3
 if(d<=3||(d>=15&&d<=17)){t.textContent='💸 Día de pago: hoy sí ceno caliente';x.textContent='Acaba de caer la quincena. Es el momento de ese gustito tech que llevas semanas viendo.';}
 else if((d>=10&&d<=14)||d>=25){t.textContent='🥲 Modo supervivencia: chacharitas de menos de $300';x.textContent='Fin de quincena, pero el antojo no perdona. Gangas chiquitas que no duelen.';}
 else{t.textContent='😋 Antojitos de media quincena';x.textContent='Ni rico ni pobre: gangas de $300 a $1,500 para darte un gusto sin culpa.';}})();
+
+/* Phase 1: Motion foundation — progressive-enhancement View Transitions */
+window.gangakaMotion = window.gangakaMotion || {};
+window.gangakaMotion.prefersReduced = function () {
+  try {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {
+    return false;
+  }
+};
+window.gangakaMotion.withViewTransition = function (fn) {
+  if (typeof fn !== "function") return;
+  if (!window.gangakaMotion.prefersReduced() && typeof document.startViewTransition === "function") {
+    try {
+      return document.startViewTransition(fn);
+    } catch (e) {
+      fn();
+      return;
+    }
+  }
+  fn();
+};
+

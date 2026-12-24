@@ -50,6 +50,16 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --container-max: 1120px;
+
+  /* Motion foundation tokens (Phase 1) */
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-lift-sm: -2px;
+  --motion-lift-md: -4px;
+  --motion-scale-press: 0.98;
 }
 
 /* Tema fitness: naranja sobre marrón-negro cálido (valores verificados
@@ -5730,3 +5740,64 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   .feed-surprise--alerta .feed-surprise-description { grid-column: 1; }
   .feed-surprise--alerta .feed-surprise-cta { grid-column: 2; }
 }
+
+/* =====================================================================
+   Phase 1: Motion Foundation & Progressive-Enhancement View Transitions
+   ===================================================================== */
+.home-intro :is(.home-discover, .home-categories a) {
+  transition: transform var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out);
+}
+.home-intro :is(.home-discover, .home-categories a):active {
+  transform: scale(var(--motion-scale-press));
+}
+
+.product-card {
+  transition: transform var(--motion-base) var(--motion-ease-out),
+    border-color var(--motion-base) var(--motion-ease-out),
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    opacity var(--motion-slow) var(--motion-ease-out);
+}
+
+.filters-toggle,
+.filter-btn,
+.store-chip {
+  transition: transform var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out);
+}
+.filters-toggle:active,
+.filter-btn:active,
+.store-chip:active {
+  transform: scale(var(--motion-scale-press));
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--motion-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
