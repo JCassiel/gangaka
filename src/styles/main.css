@@ -4831,7 +4831,7 @@ html[data-color="light"] .theme-toggle-icon .theme-icon-moon {
 .menu-panel-kicker { color: var(--warm-muted); }
 .site-nav--menu a { text-align: start; }
 
-@media (max-width: 379px) {
+@media (max-width: 429px) {
   .site-header .brand-name { display: none; }
 }
 
