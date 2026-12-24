@@ -5883,7 +5883,8 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 
 .hero-deck-stack {
   position: relative;
-  min-height: 224px;
+  height: 244px;
+  min-height: 244px;
   perspective: 900px;
 }
 .hero-deck-card {
@@ -5943,6 +5944,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   margin: 0;
   font-size: 1rem;
   line-height: 1.25;
+  min-height: 2.5em;
 }
 .hero-deck-title a {
   color: var(--tinta);
