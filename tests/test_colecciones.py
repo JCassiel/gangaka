@@ -26,11 +26,14 @@ def test_colecciones_en_build_y_home():
 
 def test_sorpresas_intercaladas_en_feed_sin_filtros():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
-    assert 'class="feed-surprise"' in build
+    assert 'class="feed-surprise{variant_class}"' in build
+    for variant in ("caprichos", "presupuesto", "alerta"):
+        assert f'("{variant}",' in build
     assert "utm_medium=feed-sorpresa" in build
     assert "/colecciones/que-comprar-con-500/" in build
     js = (REPO / "src/templates/main.js").read_text(encoding="utf-8")
-    assert 'querySelectorAll(".feed-surprise")' in js
+    assert 'querySelectorAll(".feed-surprise:not(.feed-joya)")' in js
+    assert "slot < capsulesPerPage" in js
     assert "countActiveFilters() === 0" in js
     css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".feed-surprise[hidden]" in css
