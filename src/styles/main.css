@@ -6047,4 +6047,72 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   }
 }
 
+/* =====================================================================
+   Phase 3: Feed Cards — Scroll-Reveal, Hover, New Pill & Vote Particles
+   ===================================================================== */
+.product-card {
+  position: relative;
+}
+.product-card.is-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+.product-card.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translate3d(0, var(--motion-lift-sm), 0);
+    border-color: var(--acento-borde);
+  }
+}
+.card-new-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.vote-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--acento);
+  pointer-events: none;
+  z-index: 9999;
+  animation: vote-particle-burst var(--motion-slow) var(--motion-ease-out) forwards;
+}
+@keyframes vote-particle-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--vp-dx, 0px), var(--vp-dy, -24px), 0) scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card.is-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .vote-particle {
+    display: none !important;
+  }
+}
+
+
 

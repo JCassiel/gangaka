@@ -960,8 +960,8 @@
     function paint(box, counts, own) {
       const upEl = box.querySelector('[data-vote-count="up"]');
       const downEl = box.querySelector('[data-vote-count="down"]');
-      if (upEl) upEl.textContent = String(counts.up);
-      if (downEl) downEl.textContent = String(counts.down);
+      if (upEl) { upEl.textContent = counts.up > 0 ? String(counts.up) : ""; upEl.hidden = counts.up <= 0; }
+      if (downEl) { downEl.textContent = counts.down > 0 ? String(counts.down) : ""; downEl.hidden = counts.down <= 0; }
       box.querySelectorAll("[data-vote]").forEach(btn => {
         const active = own === btn.getAttribute("data-vote");
         btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -2806,5 +2806,80 @@ window.gangakaMotion.withViewTransition = function (fn) {
     });
   }
 })();
+
+/* Phase 3: Feed card scroll-reveal (safe fallback) & vote micro-particles */
+(function () {
+  var reduced = window.gangakaMotion && window.gangakaMotion.prefersReduced();
+  var cards = Array.from(document.querySelectorAll("[data-home-catalog] .product-card"));
+  if (cards.length && !reduced && "IntersectionObserver" in window) {
+    var vh = window.innerHeight || 900;
+    var pending = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("is-reveal-pending");
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "40px 0px", threshold: 0.01 });
+
+    cards.forEach(function (card) {
+      if (card.hidden) return;
+      var rect = card.getBoundingClientRect();
+      if (rect.top > vh) {
+        card.classList.add("is-reveal-pending");
+        pending.push(card);
+        io.observe(card);
+      }
+    });
+
+    // Safety fallback: never leave cards hidden if observer does not fire
+    setTimeout(function () {
+      pending.forEach(function (card) {
+        if (card.classList.contains("is-reveal-pending")) {
+          card.classList.remove("is-reveal-pending");
+          card.classList.add("is-revealed");
+          io.unobserve(card);
+        }
+      });
+    }, 1800);
+  }
+
+  // Hide initial zero vote counts before /api/votes responds
+  document.querySelectorAll("[data-vote-count]").forEach(function (el) {
+    var t = (el.textContent || "").trim();
+    if (t === "" || t === "0") {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  });
+
+  // Micro-particle feedback on vote clicks (transform/opacity only, pointer-events: none)
+  if (!reduced) {
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-vote]") : null;
+      if (!btn) return;
+      var rect = btn.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var angles = [-130, -90, -50, -160, -20, 40];
+      angles.forEach(function (deg) {
+        var rad = (deg * Math.PI) / 180;
+        var dist = 18 + Math.random() * 14;
+        var sp = document.createElement("span");
+        sp.className = "vote-particle";
+        sp.setAttribute("aria-hidden", "true");
+        sp.style.left = (cx - 3) + "px";
+        sp.style.top = (cy - 3) + "px";
+        sp.style.setProperty("--vp-dx", (Math.cos(rad) * dist).toFixed(1) + "px");
+        sp.style.setProperty("--vp-dy", (Math.sin(rad) * dist).toFixed(1) + "px");
+        document.body.appendChild(sp);
+        setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 420);
+      });
+    });
+  }
+})();
+
 
 

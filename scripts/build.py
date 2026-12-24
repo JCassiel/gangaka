@@ -5382,6 +5382,14 @@ def product_card(product: dict, rates: dict, history: list,
         "card_minimum": card_minimum_html(product, history),
         "card_share": card_share_html(product),
     }
+    # Phase 3: "Nuevo en radar" pill only when existing real date logic qualifies (0 <= age <= 7 days).
+    _src_date = product["price"].get("source_date") or ""
+    _new_pill = ""
+    if is_valid_date(_src_date):
+        _age_days = (date.fromisoformat(hoy_mexico()) - date.fromisoformat(_src_date)).days
+        if 0 <= _age_days <= 7:
+            _new_pill = '<span class="card-new-pill">Nuevo en radar</span>'
+    ctx["card_new_pill"] = _new_pill
     return render_template(tpl, ctx)
 
 
