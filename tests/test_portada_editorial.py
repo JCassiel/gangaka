@@ -14,6 +14,8 @@ def test_home_prioriza_catalogo_y_conserva_accesos():
         assert f'href="{route}' in home
     assert "data-filter-bar" in home
     assert "data-pagination" in home
+    css = (B.TEMPLATES_DIR.parent / "styles" / "main.css").read_text(encoding="utf-8")
+    assert "#filtros-home.filters--collapsed {\n  display: none;" in css
 
 
 def test_tarjeta_conserva_destino_y_acciones_secundarias():

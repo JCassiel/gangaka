@@ -2024,6 +2024,10 @@ h3 {
   transform: rotate(180deg);
 }
 
+#filtros-home.filters--collapsed {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .filter-bar.filters--collapsed {
     display: none;
