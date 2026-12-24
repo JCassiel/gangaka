@@ -7,12 +7,13 @@
 .swipe-progress{height:6px;background:var(--superficie-2);border-radius:99px;overflow:hidden;margin:16px 0 6px}
 .swipe-progress i{display:block;height:100%;width:0;background:var(--acento);border-radius:99px;transition:width .35s ease}
 .swipe-count{text-align:center;color:var(--tinta-2);font-size:13px;margin-bottom:12px}
-.deck{position:relative;height:min(680px,82vh);min-height:540px}
-.swipe-card{position:absolute;inset:0;background:var(--superficie);border:1px solid var(--linea);border-radius:24px;box-shadow:0 22px 52px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
-.swipe-card.behind{transform:scale(.96) translateY(14px);opacity:.75;pointer-events:none}
-.swipe-card img{width:100%;height:38%;object-fit:cover;background:var(--superficie-2)}
-.swipe-body{padding:16px 20px;overflow:hidden;display:flex;flex-direction:column;gap:10px;flex:1}
-.swipe-card .cat{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento-texto);font-weight:700}
+.deck{position:relative}
+.swipe-card{position:relative;background:var(--superficie);border:1px solid var(--linea);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.swipe-card.behind{position:absolute;inset:0;transform:scale(.96) translateY(10px);pointer-events:none}
+.swipe-card img{width:100%;height:clamp(160px,30vh,260px);object-fit:contain;background:var(--superficie-2)}
+.swipe-body{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.swipe-meta,.offer-detail{font-size:.85rem;color:var(--tinta-2);margin:0}
+.offer-detail{text-align:center;display:grid;place-items:center;min-height:44px}
 .swipe-card h2{font-size:clamp(22px,5.5vw,30px);line-height:1.15;margin:0}
 .swipe-card .price{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1;color:var(--acento-texto)}
 .swipe-card .price small{display:block;font-size:14px;font-weight:600;color:var(--tinta-2);margin-top:6px}
@@ -73,15 +74,16 @@ function cardHTML(c,behind){
   var chips='';
   if(c.atMin)chips+='<span class="min">En su mínimo observado</span>';
   else if(c.minObserved)chips+='<span>Mínimo observado '+money(c.minObserved)+'</span>';
-  if(c.surprise)chips+='<span>✦ Sorpresa de otra categoría</span>';
+  chips+='<span>Calidad/precio '+esc(c.value)+'/100</span>';
   return '<article class="swipe-card'+(behind?' behind':'')+'" '+(behind?'aria-hidden="true"':'')+'>'
     +'<span class="stamp like">ME GUSTA</span><span class="stamp pass">PASO</span>'
     +'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy">'
-    +'<div class="swipe-body"><div class="cat">'+esc(c.categoryLabel)+'</div><h2>'+esc(c.name)+'</h2>'
+    +'<div class="swipe-body"><h2>'+esc(c.name)+'</h2>'
     +'<div class="price">'+money(c.price)+'<small>'+esc(c.storeLabel)+'</small></div>'
+    +'<p class="swipe-meta">Verificado el <time datetime="'+esc(c.verified)+'">'+esc(c.verified)+'</time></p>'
     +'<div class="chips">'+chips+'</div>'
     +(behind?'':'<a class="offer-btn" href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a>'
-    +'<a class="offer-btn" href="'+esc(c.detailUrl)+'" style="display:block;text-align:center;background:#1c2b1a;color:#c8f169;border:2px solid #c8f169;padding:.75rem;font-size:1rem;margin-top:.6rem">¿Vale la pena? Ver el análisis →</a>')
+    +'<a class="offer-detail" href="'+esc(c.detailUrl)+'">Ver ficha e historial</a>')
     +'</div></article>';
 }
 function render(){

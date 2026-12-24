@@ -6938,6 +6938,7 @@ def build_site(out_dir: Path) -> dict:
             "category": prod["category"],
             "categoryLabel": CATEGORY_LABELS[prod["category"]],
             "image": product_image_url(prod["image"]),
+            "value": value_score(prod, history)["total"],
             "price": cur, "verified": price.get("source_date") or "",
             "storeLabel": price.get("source") or "",
             "minObserved": stats["min"] if enough else None,
