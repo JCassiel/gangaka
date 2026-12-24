@@ -446,7 +446,7 @@ h3 {
 }
 
 
-/* Header móvil refinado (Cassiel, 20 dic 2026): una sola fila, sin
+/* Header móvil refinado: una sola fila, sin
    hueco ancho; marca + píldora de secciones + acciones centradas. */
 @media (max-width: 639px) {
   .container.header-inner { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; }
@@ -588,7 +588,7 @@ h3 {
 }
 
 /* Escritorio (≥768 px): header limpio (5 dic 2026, captura de
-   Cassiel) — la hamburguesa sigue visible y el resto vive en su
+   móvil) — la hamburguesa sigue visible y el resto vive en su
    panel desplegable; antes el nav completo en línea saturaba el
    header. Solo Tecnología y Deporte y fitness quedan visibles. */
 @media (min-width: 768px) {
@@ -1956,7 +1956,7 @@ h3 {
    se invierte junto con el tema y sigue legible); el chevron gira
    con el estado. El botón arranca hidden y lo muestra el JS junto
    con la barra (sin JS no hay ni botón ni barra).
-   El botón «Categorías» (3 dic 2026, captura de Cassiel 15:41)
+   El botón «Categorías» (3 dic 2026)
    comparte este componente: en móvil las chips de categorías del
    nicho viven detrás de él; el badge cuenta las categorías y en
    escritorio el botón se esconde y las chips quedan visibles. */
@@ -3742,7 +3742,7 @@ h3 {
    390px): gancho visible, detalle al tocar, resumen >=44px. */
 .cpu-box summary { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; min-height:44px; cursor:pointer; }
 
-/* Cápsula header sin desborde (Cassiel, 20 dic 2026) */
+/* Cápsula header sin desborde */
 @media (max-width: 639px) {
   .site-nav--primary { overflow: hidden; min-width: 0; }
   .site-nav--primary a { font-size: 0.76rem; padding: 6px 7px; white-space: nowrap; }
@@ -3801,10 +3801,10 @@ h3 {
 @media (max-width: 640px) { .blog-body, .blog-body p { font-size: 1.125rem; line-height: 1.72; } }
 .blog-byline { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: .95rem; color: var(--tinta-2); margin: 0 0 1.4em; padding-bottom: 1.2em; border-bottom: 1px solid var(--linea); }
 .blog-deck { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-/* Encabezado tipo lector por defecto (Cassiel 21 dic): H1 grande, bajada gris */
 .blog-post-inner h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.15; letter-spacing: 0; font-weight: 800; }
+/* Encabezado tipo lector por defecto: H1 grande, bajada gris */
 .blog-deck { font-size: 1.3rem; line-height: 1.5; color: var(--tinta-2); margin: .6em 0 1em; }
-/* Atractivo editorial (Cassiel 21 dic): progreso, veredicto, animaciones suaves */
+/* Atractivo editorial: progreso, veredicto, animaciones suaves */
 .reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--acento, #ff6b00); z-index: 60; transition: width .1s linear; }
 .key-points { background: color-mix(in srgb, var(--acento, #ff6b00) 8%, var(--superficie, #fff)); border-left: 4px solid var(--acento, #ff6b00); border-radius: 12px; padding: 1em 1.2em; margin: 1.2em 0 1.6em; font-size: 1.05rem; line-height: 1.6; }
 .blog-body img { transition: transform .35s ease, box-shadow .35s ease; }
@@ -3816,7 +3816,7 @@ h3 {
   .blog-body > * { animation: fadeUp .5s ease both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
-/* Índice y compra fija (Cassiel 21 dic) */
+/* Índice y compra fija */
 .post-toc { border: 1px solid var(--linea); border-radius: 14px; padding: 1em 1.2em; margin: 1.4em 0; background: var(--superficie, transparent); }
 .post-toc strong { display: block; margin-bottom: .5em; font-size: .95rem; text-transform: uppercase; letter-spacing: .06em; }
 .post-toc a { display: block; padding: .35em 0; color: inherit; text-decoration: none; border-top: 1px solid color-mix(in srgb, var(--tinta,#111) 8%, transparent); }
@@ -3828,7 +3828,7 @@ h3 {
 .verify-details .product-note-text { font-size: .92rem; color: var(--tinta-2); line-height: 1.6; }
 .community-box { border: 1px solid var(--linea); border-radius: 16px; padding: 1.2em; margin: 1.4em 0; }
 .community-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--acento,#ff6b00); color: #fff; font-weight: 800; text-decoration: none; }
-/* Botones lima/naranja: texto negro legible (Cassiel 21 dic) */
+/* Botones lima/naranja: texto negro legible */
 .sticky-buy, .community-btn { color: #111; }
 
 .cazadores-layout,
@@ -3906,11 +3906,11 @@ h3 {
 .cazadores-badges small[data-cazador-insignia] { color: var(--acento-texto); }
 .cazadores-levels summary { min-height: 44px; align-content: center; cursor: pointer; }
 
-/* Fluido y legible (Cassiel 21 dic): texto grande, poco en pantalla */
+/* Fluido y legible: texto grande, poco en pantalla */
 body { font-size: 18px; line-height: 1.6; }
 .community-box p, .product-note-text { font-size: 1.12rem; line-height: 1.65; }
 .community-box button { font-size: 1.05rem; min-height: 48px; }
-/* Identidad pulida (Cassiel 21 dic): Apple/Facebook, calidad antes que cantidad */
+/* Identidad pulida: Apple/Facebook, calidad antes que cantidad */
 :root { --radius: 18px; --shadow: 0 8px 30px rgb(0 0 0 / .08); --shadow-lg: 0 18px 50px rgb(0 0 0 / .14); }
 .site-header { backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 .product-card, .post-card, .community-box, .product-price-box, .product-buy-section, .product-notes { border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
@@ -3922,7 +3922,7 @@ img { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 .radar-link--btn { display: block; text-align: center; margin-top: 10px; padding: 12px 18px; border: 2px solid var(--acento,#7aa500); border-radius: 999px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: inherit; transition: transform .15s ease, background .15s ease; }
 .radar-link--btn:hover { transform: translateY(-2px); }
-/* Compartir simple: 2 iconos (Cassiel 21 dic) */
+/* Compartir simple: 2 iconos */
 .share-box, .share-section { display: none !important; }
 .share-icons { display: flex; gap: 10px; margin: 12px 0; }
 .share-icons a, .share-icons button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: var(--superficie,#fff); border: 1px solid var(--linea); cursor: pointer; text-decoration: none; position: relative; transition: transform .15s ease; }
@@ -3930,7 +3930,7 @@ img { border-radius: 14px; }
 .share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; right: 0; transform: translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after, .share-icons [data-tip]:focus-visible::after { opacity: 1; transform: translateY(0); }
 .report-chip { padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; margin: 2px; }
-/* Ofertas y filtros pulidos (Cassiel 21 dic) */
+/* Ofertas y filtros pulidos */
 .filter-bar { border-radius: 24px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.06); border: 1px solid var(--linea); }
 .filter-bar label { font-family: inherit; letter-spacing: .04em; font-size: .82rem; font-weight: 700; text-transform: uppercase; opacity: .65; }
 .filter-bar input, .filter-bar select { border-radius: 999px !important; padding: 12px 18px !important; font-size: 1.05rem !important; font-family: inherit !important; border: 1px solid var(--linea) !important; background: var(--superficie,#fff); }

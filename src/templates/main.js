@@ -2433,9 +2433,9 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
       fetch('/api/cuenta/perfil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({perfil:m})}).catch(function(){});
     }catch(e){}
   }
-  function conectado(nombre,perfil){
+  function conectado(perfil){
     var box=document.querySelector('[data-cuenta-google]');
-    if(box) box.innerHTML='<p style="font-size:14px"><strong>Hola, '+nombre+'.</strong> Tu perfil se guarda en tu cuenta. <button type="button" id="cuenta-salir" style="background:none;border:0;font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p>';
+    if(box) box.innerHTML='<p style="font-size:14px"><strong>Sesión iniciada.</strong> Tu perfil se guarda en tu cuenta. <button type="button" id="cuenta-salir" style="background:none;border:0;font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p>';
     if(perfil&&perfil.alias){ try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null')||{}; m.alias=perfil.alias; m.emoji=perfil.emoji||m.emoji; localStorage.setItem('gangaka-cazador',JSON.stringify(m));}catch(e){} }
     syncPerfil();
     var salir=document.getElementById('cuenta-salir');
@@ -2443,7 +2443,7 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
   }
   window.onGoogleCredential=function(resp){
     fetch('/api/cuenta/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})})
-      .then(function(r){return r.json();}).then(function(d){if(d.ok) conectado(d.nombre,d.perfil);}).catch(function(){});
+      .then(function(r){return r.json();}).then(function(d){if(d.ok) conectado(d.perfil);}).catch(function(){});
   };
   function init(){
     if(!window.google||btn.dataset.listo) return; btn.dataset.listo='1';
@@ -2451,7 +2451,7 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
     google.accounts.id.renderButton(btn,{type:'standard',shape:'pill',theme:'outline',text:'continue_with',size:'large',locale:'es'});
   }
   var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.defer=true; sc.onload=init; document.head.appendChild(sc);
-  fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.nombre,d.perfil);}).catch(function(){});
+  fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.perfil);}).catch(function(){});
 })();
 
 
