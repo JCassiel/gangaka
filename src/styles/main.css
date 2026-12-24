@@ -381,6 +381,7 @@ html[data-color="light"] .theme-icon-moon {
 }
 
 .menu-toggle-lines path {
+  transform-box: fill-box;
   transform-origin: center;
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
