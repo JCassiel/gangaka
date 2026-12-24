@@ -91,7 +91,7 @@ def test_ficha_muestra_imagen_y_og(tmp_path, monkeypatch):
     summary = B.build_site(out)
     assert summary["pages"] == 536
     assert summary["posts"] == 254
-    assert summary["drafts"] == 16  # 14 borradores tras borrador 8BitDo SN30 Pro 2.4G (9 dic)
+    assert summary["drafts"] == 17
     assert summary["products"] == 192
     ficha = (out / "producto" / "nintendo-switch-2" / "index.html").read_text(
         encoding="utf-8")

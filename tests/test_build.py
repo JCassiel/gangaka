@@ -1530,7 +1530,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert summary["verified"] == 191
     assert summary["pending"] == 0
     assert summary["posts"] == 254
-    assert summary["drafts"] == 16
+    assert summary["drafts"] == 17
 
     for rel in ("index.html", "tech/index.html", "fitness/index.html",
                 "blog/index.html",
