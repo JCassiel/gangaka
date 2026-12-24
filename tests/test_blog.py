@@ -225,7 +225,7 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
     assert 'rel="sponsored nofollow noopener noreferrer" target="_blank"' in html_text
     # JSON-LD Article (plan §3.2) y fecha de actualización.
-    assert '"@type": "Article"' in html_text
+    assert '"@type": "BlogPosting"' in html_text
     assert '"datePublished": "2026-12-01"' in html_text
     assert "Precios verificados el 2026-12-21" in html_text
     assert "Cassiel" not in html_text
@@ -236,7 +236,7 @@ def test_post_thor_max_rango(published_site):
     html_text = read(out, "blog", "ayn-thor-max", "index.html")
     assert "AYN Thor Max hoy: $11,509.04 MXN (espera)" in html_text
     assert "https://s.click.aliexpress.com/e/_c3cUz5xX" in html_text
-    assert '"@type": "Article"' in html_text
+    assert '"@type": "BlogPosting"' in html_text
 
 
 def test_post_switch2_precio_y_link_ml(published_site):
@@ -252,7 +252,7 @@ def test_post_listicle_top5(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "top-5-mayor-descuento-diciembre-2026", "index.html")
     assert "Top 5 ofertas con mayor descuento (diciembre 2026)" in html_text
-    assert '"@type": "Article"' in html_text
+    assert '"@type": "BlogPosting"' in html_text
     # Los 5 puestos + la mención, cada uno con enlace a su ficha
     # (regenerado 19 dic desde los datos vivos, ronda 49).
     for pid in ("baseus-bowie-mh1", "enchen-boost-cortadora",
@@ -459,7 +459,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
         html_text = read(out, "blog", slug, "index.html")
         assert titulo in html_text
         assert link in html_text
-        assert '"@type": "Article"' in html_text
+        assert '"@type": "BlogPosting"' in html_text
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
     # Con los 4 publicados, la home lista los 3 más recientes: la
     # guía power bank (5 dic), la comparativa G7 SE vs Ultimate 2
@@ -487,7 +487,7 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
-    assert '"@type": "Article"' in html_text
+    assert '"@type": "BlogPosting"' in html_text
     # Los 5 puestos + la mención, cada uno con enlace a su ficha.
     for pid in ("shaker-joyee-acero-720ml", "walking-pad-bluelander",
                 "huawei-watch-gt-5", "banco-ejercicio-bywell",
@@ -513,29 +513,29 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
 def test_blog_seo_discover_og_image_y_jsonld(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-base", "index.html")
-    # Google Discover exige imagen grande: la foto del producto 1200x900
-    # debe estar en og:image, twitter:image y en el JSON-LD Article.
+    source = B.PRODUCT_IMAGES_DIR / "ayn-thor-base.jpg"
+    cover = f"/portadas/productos-ayn-thor-base-{B.file_hash(source)}.jpg"
+    url = f"https://gangaka.com{cover}"
     assert '<meta property="og:type" content="article">' in html_text
-    assert ('<meta property="article:published_time" content="2026-12-01">'
-            in html_text)
-    assert ('<meta property="article:modified_time" content="2026-12-01">'
-            in html_text)
+    assert '<meta property="article:published_time" content="2026-12-01">' in html_text
+    assert '<meta property="article:modified_time" content="2026-12-01">' in html_text
     assert '<meta name="robots" content="max-image-preview:large">' in html_text
-    assert ('<meta property="og:image" content="https://gangaka.com/productos/ayn-thor-base.jpg">'
-            in html_text)
-    assert '<meta property="og:image:width" content="1200">' in html_text
+    assert f'<meta property="og:image" content="{url}">' in html_text
+    assert '<meta property="og:image:width" content="1600">' in html_text
     assert '<meta property="og:image:height" content="900">' in html_text
-    assert ('<meta name="twitter:image" content="https://gangaka.com/productos/ayn-thor-base.jpg">'
-            in html_text)
-    assert ('"image": "https://gangaka.com/productos/ayn-thor-base.jpg"'
-            in html_text)
+    assert f'<meta name="twitter:image" content="{url}">' in html_text
+    assert f'"image": "{url}"' in html_text
+    assert B.jpeg_dimensions(out / cover.lstrip("/")) == (1600, 900)
+    assert (out / "productos" / source.name).is_file()
     assert ('"publisher": {"@type": "Organization", "name": "Gangaka", '
             '"url": "https://gangaka.com/"}' in html_text)
     assert '"inLanguage": "es-MX"' in html_text
-    # La foto también es visible en el post, no solo en los metadatos
-    # (con cache-buster ?v=<hash>, 3 dic 2026).
-    assert '<figure class="product-media">' in html_text
-    assert 'src="/productos/ayn-thor-base.jpg?v=' in html_text
+    assert '<figure class="editorial-cover">' in html_text
+    assert f'src="{cover}"' in html_text
+    assert html_text.index('class="blog-verdict"') < html_text.index('class="blog-body"')
+    assert html_text.index('class="editorial-summary"') < html_text.index('class="blog-body"')
+    for anchor in re.findall(r'href="#([^"]+)"', html_text):
+        assert f'id="{anchor}"' in html_text
     # Enlace interno post -> ficha y posts relacionados.
     assert 'href="/producto/ayn-thor-base/"' in html_text
     assert "También te puede interesar" in html_text
@@ -551,10 +551,10 @@ def test_blog_seo_post_con_foto_declara_og_image_real(published_site):
     # imagen que no existe).
     html_text = read(out, "blog", "creatina-hs-hero-sport-creapure",
                      "index.html")
-    assert ('<meta property="og:image" content="https://gangaka.com/productos/'
-            'creatina-hs-hero-sport-creapure.jpg">' in html_text)
-    assert ('"image": "https://gangaka.com/productos/creatina-hs-hero-sport-creapure.jpg"'
-            in html_text)
+    source = B.PRODUCT_IMAGES_DIR / "creatina-hs-hero-sport-creapure.jpg"
+    url = f"https://gangaka.com/portadas/productos-{source.stem}-{B.file_hash(source)}.jpg"
+    assert f'<meta property="og:image" content="{url}">' in html_text
+    assert f'"image": "{url}"' in html_text
 
 
 def test_ficha_jsonld_con_imagen(published_site):

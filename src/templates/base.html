@@ -29,7 +29,7 @@
       } catch (e) { /* Sin almacenamiento: queda el oscuro por defecto. */ }
     })();
   </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1{{ viewport_extra }}">
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
   <meta name="robots" content="{{{ robots_meta }}}">
@@ -50,7 +50,7 @@
   {{{ og_extra }}}
   {{{ og_tags }}}
   {{{ head_extra }}}
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="{{ twitter_card }}">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
   <link rel="stylesheet" href="/main.css?v={{ css_version }}">

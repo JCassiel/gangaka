@@ -7,10 +7,7 @@ y las reglas de calidad de datos (nunca inventar precios, links ni
 comisiones), renderiza las plantillas de src/templates/ y escribe el sitio
 en site/ de forma atómica.
 
-Usa únicamente la biblioteca estándar de Python 3.11+, salvo el
-paquete `markdown` para convertir a HTML el cuerpo de los posts del
-blog (escribir un renderizador propio sería reinventar la rueda y
-rompería las tablas; mismo criterio que TrabajaIA).
+Requiere Python 3.11+, Markdown para los posts y Pillow para las portadas.
 Uso:
   python3 scripts/build.py            # genera site/
   python3 scripts/build.py --check    # solo valida, no escribe nada
@@ -36,6 +33,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_HALF_UP
+from functools import lru_cache
 from pathlib import Path
 
 # Zona horaria del sitio: America/Mexico_City. El build corría en UTC
@@ -2480,7 +2478,7 @@ def product_image_html(product: dict) -> str:
     )
 
 
-def buy_html(product: dict, stores_by_id: dict) -> str:
+def buy_html(product: dict, stores_by_id: dict, *, first_only: bool = False) -> str:
     """Botones de compra solo con links reales.
 
     Solo se llama con productos publicables (con al menos un link),
@@ -2499,6 +2497,8 @@ def buy_html(product: dict, stores_by_id: dict) -> str:
                 f' data-click-store="{html.escape(store_id, quote=True)}">'
                 f'Comprar en {html.escape(store.get("name", store_id))}</a></li>'
             )
+            if first_only:
+                break
     if not buttons:
         return ""
     return '<ul class="buy-list">' + "".join(buttons) + "</ul>"
@@ -3676,8 +3676,70 @@ def render_post_markdown(md_text: str) -> str:
         raise ValueError(
             "falta el paquete 'markdown' (pip install markdown) para generar el blog"
         ) from exc
-    rendered = markdown.markdown(md_text, extensions=["tables"])
+    rendered = markdown.markdown(md_text, extensions=["tables", "toc"])
+    def size_inline_image(match: re.Match) -> str:
+        directory, filename = match.group(1, 2)
+        source_dir = BLOG_IMAGES_DIR if directory == "blog-img" else PRODUCT_IMAGES_DIR
+        size = jpeg_dimensions(source_dir / html.unescape(filename))
+        dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        return f'<img loading="lazy" decoding="async"{dimensions} {match[0][5:]}'
+
+    rendered = re.sub(r'<img [^>]*?src="/(blog-img|productos)/([^/"?]+)[^>]*>',
+                      size_inline_image, rendered)
     return rendered.replace("<th>", '<th scope="col">')
+
+
+def editorial_body(body: str, has_verdict: bool) -> tuple[str, str, str, str]:
+    """Promueve secciones escritas por el autor y conserva sus anclas."""
+    parts = re.split(r'(?m)(^<h2 id="[^"]+">.*?</h2>)', body)
+    lead, sections = parts[0], list(zip(parts[1::2], parts[2::2]))
+    summary = verdict = ""
+    development = []
+    links = []
+    summary_link = verdict_link = None
+    for index, (heading, section) in enumerate(sections, start=1):
+        anchor, label = re.fullmatch(r'<h2 id="([^"]+)">(.*?)</h2>', heading).groups()
+        label_text = html.unescape(re.sub(r"<[^>]+>", "", label))
+        key = slugify(label_text)
+        heading = heading.replace("<h2 ", '<h2 tabindex="-1" ', 1)
+        legacy = f'<span id="seccion-{index}"></span>' if len(sections) >= 3 else ""
+        if not summary and key in {"en-corto", "lo-esencial", "resumen"}:
+            # Tras una lista breve puede continuar el desarrollo sin un H2 nuevo.
+            summary_end = re.match(r"\s*<(ul|ol)>.*?^</\1>", section, flags=re.S | re.M)
+            if summary_end:
+                development.append(section[summary_end.end():])
+                section = summary_end[0]
+            summary = (f'<section class="editorial-summary" aria-labelledby="{anchor}">'
+                       f'{legacy}<h2 id="{anchor}" tabindex="-1">En corto</h2>{section}</section>')
+            summary_link = (anchor, "En corto")
+        elif not has_verdict and not verdict and (
+            key == "veredicto" or key.startswith(("veredicto-", "mi-veredicto"))
+            or key == "la-cuenta-honesta"
+        ):
+            verdict = f'<section class="blog-verdict">{legacy}{heading}{section}</section>'
+            verdict_link = (anchor, label_text)
+        else:
+            development.append(legacy + heading + section)
+            links.append((anchor, label_text))
+    links = [link for link in (verdict_link, summary_link) if link] + links
+    if not summary:
+        first = re.match(r"^\s*(<p>.*?</p>)", lead, flags=re.S)
+        if first and "<img " not in first[1]:
+            summary = ('<section class="editorial-summary" aria-labelledby="en-corto-gangaka">'
+                       '<h2 id="en-corto-gangaka">En corto</h2>'
+                       f'{first[1]}</section>')
+            lead = lead[first.end():]
+    toc = ""
+    if len(links) > 1:
+        items = "".join(f'<li><a href="#{anchor}">{html.escape(label)}</a></li>'
+                        for anchor, label in links)
+        toc = ('<nav class="editorial-toc" aria-label="Índice de la nota">'
+               f'<h2>En esta nota</h2><ul>{items}</ul></nav>')
+    body = lead + "".join(development)
+    body = re.sub(r"<table>(.*?)</table>",
+                  r'<div class="table-scroll" tabindex="0" role="region" '
+                  r'aria-label="Tabla de la nota"><table>\1</table></div>', body, flags=re.S)
+    return summary, verdict, toc, body
 
 
 YOUTUBE_RE = re.compile(
@@ -4204,6 +4266,28 @@ def offer_boxes_html(post: dict, stores_by_id: dict, coupons: list) -> str:
     )
 
 
+def editorial_purchase_html(post: dict, stores_by_id: dict) -> str:
+    """Un enlace de tienda para una oferta, o acceso a las opciones de la guía."""
+    products = [post["product"]] if post["type"] == "product" else post["offer_products"]
+    if post.get("offer_link"):
+        link = post["offer_link"]
+        label = post["offer_store"]
+    elif len(products) == 1:
+        return ('<aside class="editorial-purchase" aria-label="Compra">'
+                + buy_html(products[0], stores_by_id, first_only=True) + '</aside>')
+    elif products:
+        return ('<aside class="editorial-purchase" aria-label="Compra">'
+                '<a href="#opciones-de-compra">Ver opciones de compra</a></aside>')
+    else:
+        return ""
+    return (
+        '<aside class="editorial-purchase" aria-label="Compra">'
+        f'<a href="{html.escape(link, quote=True)}" target="_blank" '
+        'rel="sponsored nofollow noopener noreferrer">'
+        f'Comprar en {html.escape(label)}</a></aside>'
+    )
+
+
 def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
     """Meta description del post de producto (plan §3.2): precio, mínimo,
     observaciones y fecha de verificación, en 160 caracteres.
@@ -4299,13 +4383,8 @@ def verdict_box_html(product: dict, history: list) -> str:
 
 def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
                      image_url: str | None = None,
-                     doc_type: str = "Article") -> str:
-    """JSON-LD Article en el post (plan §3.2).
-
-    La imagen grande (1200 px de ancho) es obligatoria para Google
-    Discover: sin `image` el post no es elegible. El autor y el editor
-    son la organización Gangaka, nunca un nombre personal.
-    """
+                     doc_type: str = "BlogPosting") -> str:
+    """Datos estructurados de la nota con fechas del frontmatter."""
     data = {
         "@context": "https://schema.org",
         "@type": doc_type,
@@ -4354,6 +4433,25 @@ def post_image(post: dict, site: dict) -> tuple[str, int, int] | None:
     if dims is None:
         return None
     return (f"https://{site['domain']}/blog-img/{image}", dims[0], dims[1])
+
+
+@lru_cache(maxsize=384)
+def editorial_cover_bytes(source: Path, fingerprint: str) -> bytes:
+    """Encuadra la foto completa en 16:9, sin recortar ni estirar el motivo."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError as exc:
+        raise ValueError("falta Pillow (pip install -r requirements.txt)") from exc
+    with Image.open(source) as original:
+        photo = ImageOps.exif_transpose(original).convert("RGB")
+        size = (1600, 900)
+        fitted = ImageOps.contain(photo, size, Image.Resampling.LANCZOS)
+        canvas = Image.new("RGB", size, "#24221f")
+        canvas.paste(fitted, ((size[0] - fitted.width) // 2,
+                              (size[1] - fitted.height) // 2))
+        output = io.BytesIO()
+        canvas.save(output, "JPEG", quality=86, optimize=True, progressive=True)
+        return output.getvalue()
 
 
 def first_product_og_image(products: list, site: dict) -> tuple[str, int, int] | None:
@@ -4903,7 +5001,7 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
             f'<meta property="og:image:height" content="{og_h}">\n  '
             f'<meta name="twitter:image" content="{og_url}">'
         )
-    elif OG_IMAGE_FILE.exists():
+    elif OG_IMAGE_FILE.exists() and og_type != "article":
         og_url = f"https://{site['domain']}/og-image.jpg"
         og_tags = (
             f'<meta property="og:image" content="{og_url}">\n  '
@@ -4928,6 +5026,8 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "og_extra": og_extra,
         "head_extra": head_extra,
         "og_tags": og_tags,
+        "twitter_card": "summary_large_image" if og_tags else "summary",
+        "viewport_extra": ", viewport-fit=cover" if og_type == "article" else "",
         "site_name": site["site_name"],
         "css_version": file_hash(STYLES_FILE),
         "js_version": file_hash(JS_FILE),
@@ -6097,22 +6197,22 @@ def build_site(out_dir: Path) -> dict:
     # No son .product-card: el JS las reubica tras ordenar/paginar y
     # las oculta cuando hay filtros activos.
     _surprises = [
-        ("Sigue deslizando", "Gangas de hoy",
-         "5 verificadas de hoy, una por categoría, sin urgencia falsa.",
-         "/hoy/?utm_source=home&utm_medium=feed-sorpresa", "Ver las de hoy"),
-        ("Caprichos", "Caprichos por menos de MX$300",
+        ("caprichos", "✦", "Caprichos", "Caprichos por menos de MX$300",
          "Precios verificados en MXN con fecha y mínimo observado.",
          "/colecciones/caprichos-menos-de-300/?utm_source=home&utm_medium=feed-sorpresa",
          "Ver caprichos"),
-        ("Tu presupuesto", "¿Qué comprar con MX$500?",
+        ("presupuesto", "$", "Tu presupuesto", "¿Qué comprar con MX$500?",
          "Solo productos verificados que caben en tu presupuesto.",
          "/colecciones/que-comprar-con-500/?utm_source=home&utm_medium=feed-sorpresa",
          "Ver con MX$500"),
-        ("No te lo pierdas", "Alerta por palabra clave",
+        ("alerta", "◉", "No te lo pierdas", "Alerta por palabra clave",
          "Escribe qué buscas y revisa coincidencias con precio verificado.",
          "/seguimientos/?utm_source=home&utm_medium=feed-sorpresa",
          "Crear mi alerta"),
-        ("Antes de pagar", "Cupones del día",
+        ("", "", "Sigue deslizando", "Gangas de hoy",
+         "5 verificadas de hoy, una por categoría, sin urgencia falsa.",
+         "/hoy/?utm_source=home&utm_medium=feed-sorpresa", "Ver las de hoy"),
+        ("", "", "Antes de pagar", "Cupones del día",
          "Promos con vigencia visible; si no está reverificado, lo dice.",
          "/cupones/?utm_source=home&utm_medium=feed-sorpresa",
          "Ver cupones"),
@@ -6166,14 +6266,18 @@ def build_site(out_dir: Path) -> dict:
         if _i + 1 == 12 and _joya_html:
             _feed.append(_joya_html)
         if (_i + 1) % 8 == 0:
-            _s = _surprises[((_i + 1) // 8 - 1) % len(_surprises)]
+            variant, icon, eyebrow, title, description, url, cta = (
+                _surprises[((_i + 1) // 8 - 1) % len(_surprises)])
+            variant_class = f" feed-surprise--{variant}" if variant else ""
+            icon_html = (f'<span class="feed-surprise-icon" aria-hidden="true">{icon}</span>'
+                         if icon else "")
             _feed.append(
-                '<article class="feed-surprise">'
-                f'<p class="eyebrow">{html.escape(_s[0])}</p>'
-                f'<h3>{html.escape(_s[1])}</h3>'
-                f'<p>{html.escape(_s[2])}</p>'
-                f'<a class="feed-surprise-cta" href="{html.escape(_s[3], quote=True)}">'
-                f'{html.escape(_s[4])} →</a></article>')
+                f'<article class="feed-surprise{variant_class}">'
+                f'{icon_html}<p class="eyebrow">{html.escape(eyebrow)}</p>'
+                f'<h3>{html.escape(title)}</h3>'
+                f'<p class="feed-surprise-description">{html.escape(description)}</p>'
+                f'<a class="feed-surprise-cta" href="{html.escape(url, quote=True)}">'
+                f'{html.escape(cta)} →</a></article>')
     verified_cards = "".join(_feed)
     if not verified_cards:
         verified_cards = (
@@ -7546,17 +7650,19 @@ def build_site(out_dir: Path) -> dict:
             "/hoy/", "hoy",
             og_image=default_og,
         )
+    editorial_covers = {}
+    editorial_images = {}
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = "BLOG · GANGAKA"
         byline_html = (
             f'<p class="blog-deck">{html.escape(post["description"])}</p>'
             f'<p class="blog-byline">Por {site["site_name"]} · '
-            f"{format_date_long(post['date'])} · Lectura de "
+            f'<time datetime="{post["date"]}">{format_date_long(post["date"])}</time> · Lectura de '
             f"{post['reading_minutes']} min</p>")
         video_html = ""
         offer_html = ""
-        doc_type = "Article"
+        doc_type = "BlogPosting"
         breadcrumb_html = (
             '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
             '<a href="/blog/">Blog</a></nav>')
@@ -7568,8 +7674,7 @@ def build_site(out_dir: Path) -> dict:
             display_title = post["display_title"]
             description = post["description"]
             intro = (
-                verdict_box_html(product, history)
-                + '<div class="blog-price-block">'
+                '<div class="blog-price-block">'
                 + price_html(product, rates)
                 + '<div class="product-detail-sparkline">'
                 + history_sparkline_html(product, history, 360, 110, "detail")
@@ -7589,20 +7694,13 @@ def build_site(out_dir: Path) -> dict:
                 f"Precios verificados el {product['price']['source_date']} · "
                 f"Post actualizado el {post['updated']}"
             )
-            # La foto del producto, visible en el post: Discover prefiere
-            # la imagen grande dentro de la página, no solo en los metadatos.
-            image_html = (product_image_html(product)
-                          if product.get("image") else "")
         else:
             display_title = post["display_title"]
             description = post["description"]
             intro = ""
             updated_line = f"Post actualizado el {post['updated']}"
-            image_html = ""
             if post["type"] == "news":
-                eyebrow = (f"NOTICIA · {post['date']} · LECTURA DE "
-                           f"{post['reading_minutes']} MIN")
-                pass  # deck + byline ya vienen del bloque general
+                eyebrow = "NOTICIAS · GANGAKA"
                 breadcrumb_html = (
                     '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
                     '<a href="/noticias/">Noticias</a></nav>')
@@ -7615,21 +7713,38 @@ def build_site(out_dir: Path) -> dict:
                           if post.get("video_id") else "")
             offer_html = offer_boxes_html(post, stores_by_id, coupons)
         image_url = post_image(post, site)
-        if image_url and post["type"] in ("listicle", "news"):
-            rel = image_url[0].replace(f"https://{site['domain']}", "")
-            caption = ""
-            if post.get("image_credit"):
-                caption = (
-                    '<figcaption class="product-media-caption">'
-                    f'{html.escape(post["image_credit"])}</figcaption>')
+        image_html = ""
+        image_alt = post.get("image_alt") or (
+            post["product"]["name"] if post["type"] == "product" else display_title)
+        if image_url:
+            rel = urllib.parse.urlsplit(image_url[0]).path
+            if image_url[1:] != (1600, 900):
+                source_dir = PRODUCT_IMAGES_DIR if rel.startswith("/productos/") else BLOG_IMAGES_DIR
+                source = source_dir / Path(rel).name
+                if source.is_file():
+                    fingerprint = file_hash(source)
+                    name = f"{source_dir.name}-{source.stem}-{fingerprint}.jpg"
+                    editorial_covers[name] = (source, fingerprint)
+                    rel = f"/portadas/{name}"
+                    image_url = (f"https://{site['domain']}{rel}", 1600, 900)
+            editorial_images[post_url(post)] = image_url[0]
+            caption = (
+                '<figcaption class="product-media-caption">'
+                f'{html.escape(post["image_credit"])}</figcaption>'
+                if post.get("image_credit") else "")
             image_html = (
-                '<figure class="product-media">'
-                f'<img class="product-image" src="{html.escape(rel, quote=True)}" '
-                f'alt="{html.escape(post.get("image_alt") or display_title, quote=True)}" '
+                '<figure class="editorial-cover">'
+                f'<img src="{html.escape(rel, quote=True)}" '
+                f'alt="{html.escape(image_alt, quote=True)}" '
                 f'width="{image_url[1]}" height="{image_url[2]}" '
                 f'loading="eager" fetchpriority="high" decoding="async">'
                 f"{caption}</figure>"
             )
+        summary, verdict, toc, body = editorial_body(
+            post["body_html"], post["type"] == "product")
+        if post["type"] == "product":
+            verdict = verdict_box_html(post["product"], history)
+        purchase = editorial_purchase_html(post, stores_by_id)
         content = render_template(blog_post_tpl, {
             "eyebrow": eyebrow,
             "breadcrumb_html": breadcrumb_html,
@@ -7638,8 +7753,14 @@ def build_site(out_dir: Path) -> dict:
             "image_html": image_html,
             "video_html": video_html,
             "intro_html": intro,
-            "body_html": post["body_html"],
-            "offer_html": offer_html,
+            "summary_html": summary,
+            "verdict_html": verdict,
+            "toc_html": toc,
+            "body_html": body,
+            "purchase_html": purchase,
+            "purchase_class": " editorial-layout--purchase" if purchase else "",
+            "offer_html": (f'<div id="opciones-de-compra">{offer_html}</div>'
+                           if offer_html else ""),
             "updated_line": updated_line,
             "share_html": share_html(
                 f"{display_title} — Gangaka", post_url(post),
@@ -7668,6 +7789,9 @@ def build_site(out_dir: Path) -> dict:
             og_extra=(
                 f'<meta property="article:published_time" content="{post["date"]}">\n  '
                 f'<meta property="article:modified_time" content="{post["updated"]}">'
+                + (f'\n  <meta property="og:image:alt" content="{html.escape(image_alt, quote=True)}">'
+                   f'\n  <meta name="twitter:image:alt" content="{html.escape(image_alt, quote=True)}">'
+                   if image_url else "")
             ),
         )
 
@@ -7764,10 +7888,7 @@ def build_site(out_dir: Path) -> dict:
             if p.get("image"):
                 image_loc[f"/producto/{p['id']}/"] = (
                     f"https://{site['domain']}/productos/{p['image']}")
-        for post in posts:
-            image = post_image(post, site)
-            if image:
-                image_loc[post_url(post)] = image[0]
+        image_loc.update(editorial_images)
         urls = ""
         for path in sorted(pages):
             entry = (
@@ -7881,6 +8002,12 @@ def build_site(out_dir: Path) -> dict:
             dest_dir.mkdir(exist_ok=True)
             for name in sorted(blog_images):
                 shutil.copyfile(BLOG_IMAGES_DIR / name, dest_dir / name)
+
+        if editorial_covers:
+            dest_dir = tmp / "portadas"
+            dest_dir.mkdir()
+            for name, (source, fingerprint) in editorial_covers.items():
+                (dest_dir / name).write_bytes(editorial_cover_bytes(source, fingerprint))
 
         if out_dir.exists():
             shutil.rmtree(out_dir)
