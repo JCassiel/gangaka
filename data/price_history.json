@@ -4291,5 +4291,73 @@
   "product_id": "ugreen-caja-ssd-m2-20gbps",
   "source": "verificacion-manual",
   "store": "aliexpress"
+ },
+ {
+  "amount": 1405.87,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "haylou-watch-hyper",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1405.87,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "haylou-watch-hyper",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 427.9,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "baseus-bowie-h1i",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 518.92,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "baseus-bowie-h1i",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 312.9,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "ugreen-wifi-6-ax900",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 312.9,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "ugreen-wifi-6-ax900",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1046.9,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "ugreen-100w-gan-6-en-1",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 965.63,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "ugreen-100w-gan-6-en-1",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
