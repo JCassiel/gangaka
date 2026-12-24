@@ -1469,6 +1469,37 @@ def real_discount_rows_html(ranking: list) -> str:
     return "".join(rows)
 
 
+def minimum_radar_html(ranking: list) -> str:
+    cards = []
+    for product, price in ranking:
+        currency = product["price"]["currency"]
+        current = format_money(price["current"], currency)
+        minimum = format_money(price["min"], currency)
+        gap = price["above_min_pct"]
+        at_minimum = price["current"] <= price["min"]
+        position = "En su mínimo"
+        if not at_minimum:
+            position = f"+{gap}% sobre su mínimo" if gap else "Menos de 1% sobre su mínimo"
+        reference = ""
+        if price["lista"] is not None:
+            reference = f'Lista anunciada: {format_money(price["lista"], currency)}'
+            if price["inflada"]:
+                reference += f' · Lista inflada: {price["ratio"]:.1f}× el mínimo'
+        cards.append(
+            '<li class="discount-card"><div class="discount-card-title">'
+            f'<a href="/producto/{product["id"]}/">{html.escape(product["name"])}</a>'
+            f'<span class="discount-position{" discount-position--min" if at_minimum else ""}">{position}</span>'
+            '</div><dl>'
+            f'<div><dt>Precio actual</dt><dd>{current}</dd></div>'
+            f'<div><dt>Mínimo observado</dt><dd>{minimum}</dd></div>'
+            '</dl><p class="discount-reference">'
+            f'{price["count"]} {_observacion_word(price["count"])}'
+            + (f' · {reference}' if reference else "")
+            + '</p></li>'
+        )
+    return '<ol class="discount-grid">' + "".join(cards) + "</ol>"
+
+
 # --- Detector de caídas sospechosas (auditoría Gemini, idea restante,
 # 3 dic 2026): una bajada de la ficha no siempre es un ahorro. La
 # ficha puede bajar porque cambió la variante seleccionada, porque el
@@ -2099,7 +2130,7 @@ def featured_verdict(product: dict, history: list, _for_score: bool = False) -> 
             if _for_score:
                 return "Calidad-precio Gangaka", "good"
             score = value_score(product, history)["total"]
-            return f"Calidad-precio Gangaka: {score}/100", "good"
+            return f"Calidad-precio Gangaka: {score / 10:.1f}", "good"
         if stats["days"] >= 7:
             return f"Está en su mínimo de {days} {_dia_word(days)}", "min"
         n = stats["count"]
@@ -2274,7 +2305,7 @@ def value_meter_html(product: dict, history: list) -> str:
             '<div class="value-meter-row">'
             f"<dt>{html.escape(title)}</dt>"
             "<dd>"
-            f'<strong>{comp["points"]}/{comp["max"]}</strong>'
+            f'<strong>{comp["points"] / 10:.1f}/{comp["max"] / 10:.1f}</strong>'
             f'<span>{html.escape(comp["note"])}</span>'
             "</dd></div>"
         )
@@ -2290,12 +2321,11 @@ def value_meter_html(product: dict, history: list) -> str:
         f'<div class="value-meter value-meter--{score["tone"]}">'
         '<div class="value-meter-head">'
         '<p class="eyebrow">VALOR POR TU DINERO</p>'
-        f'<p class="value-meter-score"><strong>{total}</strong>'
-        "<span>/100</span></p>"
+        f'<p class="value-meter-score"><strong>{total / 10:.1f}</strong></p>'
         f'<p class="value-meter-label">{html.escape(score["label"])}</p>'
         "</div>"
         f'<div class="value-meter-track" role="img" aria-label="Valor '
-        f'{total} de 100: {html.escape(score["label"], quote=True)}">'
+        f'{total / 10:.1f} sobre 10: {html.escape(score["label"], quote=True)}">'
         '<span class="value-meter-tick" style="left: 40%"></span>'
         '<span class="value-meter-tick" style="left: 60%"></span>'
         '<span class="value-meter-tick" style="left: 80%"></span>'
@@ -2533,42 +2563,24 @@ def coupon_discount_text(coupon: dict) -> str:
 
 
 def coupon_freshness_html(coupon: dict, today: str | None = None) -> str:
-    """Frescura honesta del cupón (19 dic): edad de la verificación,
-    cuenta regresiva si hay vencimiento confirmado y aviso visible si
-    lleva >14 días sin re-verificar (el sello de confianza cae solo,
-    como PromoDescuentos; nunca urgencia inventada)."""
-    today_d = date.fromisoformat(today or hoy_mexico())
-    try:
-        age = (today_d - date.fromisoformat(coupon["source_date"])).days
-    except (KeyError, ValueError):
+    """Fecha de la comprobación y aviso si han pasado más de 14 días."""
+    source = coupon.get("source_date")
+    if not is_valid_date(source):
         return ""
-    if age <= 0:
-        age_txt = "Verificado hoy"
-    elif age == 1:
-        age_txt = "Verificado ayer"
-    else:
-        age_txt = f"Verificado hace {age} días"
-    expiry = ""
-    if coupon.get("valid_until"):
-        left = (date.fromisoformat(coupon["valid_until"]) - today_d).days
-        if left == 0:
-            expiry = " · vence hoy"
-        elif left == 1:
-            expiry = " · vence mañana"
-        elif left > 1:
-            expiry = f" · vence en {left} días"
-    # Caducidad del SELLO (no del cupón): la verificación vale 14 días;
-    # pasada esa fecha el sello cae solo y se dice la fecha exacta.
-    # Nunca se anuncia como vencimiento comercial de la tienda.
-    seal_until = date.fromisoformat(coupon["source_date"]) + timedelta(days=14)
+    checked = date.fromisoformat(source)
+    age = (date.fromisoformat(today or hoy_mexico()) - checked).days
+    if age < 0:
+        return ""
+    revision = (
+        f'<p class="coupon-source">Última revisión: <time datetime="{source}">'
+        f'{format_date_es(source)}</time></p>'
+    )
     if age > 14:
-        return ('<p class="coupon-note coupon-note--warn">'
-                f"{age_txt}{expiry}. Verificación vencida el "
-                f"{format_date_es(seal_until.isoformat())}. Pendiente de "
-                "volver a verificar: la tienda puede haberla cambiado; "
-                "confirma en checkout antes de pagar.</p>")
-    return (f'<p class="coupon-fresh">{age_txt}{expiry} · sello válido '
-            f'hasta el {format_date_es(seal_until.isoformat())}</p>')
+        revision += (
+            '<p class="coupon-note coupon-note--warn">Pendiente de volver a verificar. '
+            'Confirma las condiciones en checkout.</p>'
+        )
+    return revision
 
 
 def coupon_bought_html(products_by_id: dict, stores_by_id: dict) -> str:
@@ -2681,8 +2693,10 @@ def coupon_store_html(coupon: dict, products_by_id: dict,
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
-    active = sorted(active_coupons(coupons),
-                    key=lambda c: c.get("source_date", ""), reverse=True)
+    today = hoy_mexico()
+    active = sorted(active_coupons(coupons, today),
+                    key=lambda c: (bool(c.get("valid_until")), c["source_date"]),
+                    reverse=True)
     if not active:
         return ('<p class="empty-state"><strong>Sin cupones activos ahora mismo</strong>'
                 "No hay cupones verificados vigentes. Cuando se verifique uno "
@@ -2693,9 +2707,10 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
         code_html = (
             f'<code class="coupon-code">{html.escape(c["code"])}</code>'
             f' <button type="button" class="coupon-copy-btn" '
-            f'data-copy-code="{html.escape(c["code"], quote=True)}">Copiar</button>'
+            f'data-copy-code="{html.escape(c["code"], quote=True)}">Copiar código</button>'
+            '<span class="sr-only" role="status" data-copy-status></span>'
             if c.get("code")
-            else '<span class="coupon-code coupon-code--none">Sin código · se aplica en checkout</span>')
+            else '<span class="coupon-code coupon-code--none">Promoción sin código</span>')
         sources = " · ".join(
             f'<a href="/producto/{pid}/">{html.escape(products_by_id[pid]["name"])}</a>'
             for pid in c["source_products"] if pid in products_by_id)
@@ -2716,7 +2731,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
         # días) no se promete vigencia; se ofrece la selección
         # verificada reciente en vez de dejar al visitante en un callejón.
         try:
-            seal_expired = (date.fromisoformat(hoy_mexico())
+            seal_expired = (date.fromisoformat(today)
                             - date.fromisoformat(c["source_date"])).days > 14
         except (KeyError, ValueError):
             seal_expired = False
@@ -2731,19 +2746,34 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             '<button type="button" data-vote="si">Sí</button> '
             '<button type="button" data-vote="no">No</button> '
             '<span class="coupon-vote-status" role="status"></span></p>')
+        store_name = html.escape(store.get("name", c["store"]), quote=True)
+        valid_until = c.get("valid_until")
+        validity = (f'Hasta el <time datetime="{valid_until}">{format_date_es(valid_until)}</time>'
+                    if valid_until else "Sin fecha confirmada")
+        minimum = (
+            f'<p class="coupon-discount">Compra mínima: '
+            f'{format_money(c["min_purchase"], c.get("currency", "MXN"))}</p>'
+            if c.get("min_purchase") else ""
+        )
+        valid_note = (f'<p class="coupon-note">{html.escape(c["valid_note"])}</p>'
+                      if c.get("valid_note") else "")
         items.append(
-            '<article class="coupon-card">'
-            f'<p class="eyebrow">{html.escape(store.get("name", c["store"]))} · '
+            f'<article class="coupon-card" data-coupon-store-name="{store_name}" '
+            f'data-coupon-until="{valid_until or ""}">'
+            f'<p class="eyebrow">{store_name} · '
             f'{VERIFIED_IN_LABELS[c["verified_in"]]}</p>'
             f"<h3>{html.escape(c['title'])}</h3>"
-            f"{code_html}"
+            f'<div class="coupon-code-row">{code_html}</div>'
             f"{coupon_seal_html(c, detail=False) if c.get('verified_in') == 'checkout' else ''}"
-            f'<p class="coupon-discount">{html.escape(coupon_discount_text(c))}</p>'
-            f'<p class="coupon-valid">Vigencia: {html.escape(c.get("valid_note") or "sin fecha publicada")}</p>'
-            f"{coupon_freshness_html(c)}" 
+            f'{minimum}<p class="coupon-valid">{validity}</p>'
+            f'{coupon_freshness_html(c, today)}'
+            '<details class="coupon-evidence"><summary>Condiciones y fuentes</summary>'
+            + (f'<p class="coupon-note">{html.escape(coupon_discount_text(c))}</p>'
+               if c.get("discount_amount") is not None or c.get("discount_percent") is not None else "")
+            + f'{valid_note}{min_note}'
             f'<p class="coupon-note">{html.escape(c.get("note") or "")}</p>'
-            f"{min_note}"
             f'<p class="coupon-source">Verificado el {html.escape(c["source_date"])} en: {sources}</p>'
+            '</details>'
             f"{fallback_html}{vote_html}{coupon_bought_html(products_by_id, stores_by_id)}{coupon_store_html(c, products_by_id, stores_by_id)}"
             "</article>"
         )
@@ -3677,8 +3707,7 @@ def post_url(post: dict) -> str:
 
 def post_image_location(post: dict) -> tuple[str, str] | None:
     """Dónde vive la imagen de un post: ("blog", nombre) o
-    ("productos", nombre). Solo las noticias pueden usar una foto de
-    src/assets/productos/ (foto de producto 1200x900 ya verificada)."""
+    ("productos", nombre), una foto de producto 1200x900 ya verificada."""
     image = post.get("image")
     if not isinstance(image, str) or not image:
         return None
@@ -3686,7 +3715,7 @@ def post_image_location(post: dict) -> tuple[str, str] | None:
         return None
     if (BLOG_IMAGES_DIR / image).is_file():
         return ("blog", image)
-    if post["type"] == "news" and (PRODUCT_IMAGES_DIR / image).is_file():
+    if (PRODUCT_IMAGES_DIR / image).is_file():
         return ("productos", image)
     return None
 
@@ -3786,8 +3815,8 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
                     and len(frontmatter["description"]) > 160):
                 file_errors.append("description mayor de 160 caracteres")
             # Imagen opcional (og:image + schema): en src/assets/blog/
-            # (ancho >= 1200 px, para Google Discover) o, solo para
-            # noticias, en src/assets/productos/ (foto de producto
+            # (ancho >= 1200 px, para Google Discover) o en
+            # src/assets/productos/ (foto de producto
             # 1200x900 ya verificada, p. ej. la portada del RG DDS).
             image = frontmatter.get("image")
             if image is not None:
@@ -3799,8 +3828,7 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
                         file_errors.append(
                             "image menor de 1200 px de ancho (Discover): "
                             f"{image!r}")
-                elif (post_type == "news"
-                        and (PRODUCT_IMAGES_DIR / image).is_file()):
+                elif (PRODUCT_IMAGES_DIR / image).is_file():
                     if jpeg_dimensions(PRODUCT_IMAGES_DIR / image) != (
                             PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT):
                         file_errors.append(
@@ -3809,7 +3837,7 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
                 else:
                     file_errors.append(
                         "image no existe en src/assets/blog/ (ni en "
-                        f"src/assets/productos/ para news): {image!r}")
+                        f"src/assets/productos/): {image!r}")
             for field in ("image_alt", "image_credit"):
                 value = frontmatter.get(field)
                 if value is not None and (not isinstance(value, str)
@@ -4227,6 +4255,13 @@ def observations_table_html(product: dict, history: list, stores_by_id: dict) ->
     )
 
 
+def verdict_text_html(verdict: str) -> str:
+    text = html.escape(verdict)
+    if verdict.startswith("Calidad-precio Gangaka: "):
+        text += '<span class="sr-only"> sobre 10</span>'
+    return text
+
+
 def verdict_box_html(product: dict, history: list) -> str:
     """Veredicto arriba del post (plan §3.2): badge + diferencia vs. mínimo
     + confianza del mínimo + fecha de la última observación."""
@@ -4255,7 +4290,7 @@ def verdict_box_html(product: dict, history: list) -> str:
         "<p class=\"eyebrow\">VEREDICTO · PRECIOS VERIFICADOS EL "
         f"{html.escape(product['price']['source_date'])}</p>"
         f"{badge}"
-        f'<p class="blog-verdict-text">{html.escape(verdict)}</p>'
+        f'<p class="blog-verdict-text">{verdict_text_html(verdict)}</p>'
         f"{range_html}"
         f'<p class="blog-confidence">{html.escape(confidence)}</p>'
         "</div>"
@@ -4570,7 +4605,7 @@ def verificadas_feed_xml(publishable: list, site: dict) -> str:
     )
 
 
-def blog_index_html(posts: list) -> str:
+def blog_index_html(posts: list, site: dict) -> str:
     """Lista de posts publicados en /blog/, o un estado honesto si aún no
     hay ninguno publicado (los borradores no se listan).
 
@@ -4585,18 +4620,69 @@ def blog_index_html(posts: list) -> str:
             '<a href="/">página principal</a>.</p></div>'
         )
     items = []
-    for p in posts:
-        loc = post_image_location(p)
-        img = (f'<a class="blog-card-img" href="/blog/{p["slug"]}/"><img src="/{'blog-img' if loc[0]=='blog' else loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
+    for index, post in enumerate(posts):
+        title = html.escape(post["display_title"])
+        image = post_image(post, site)
+        media = ""
+        if image:
+            url, width, height = image
+            path = url.removeprefix(f"https://{site['domain']}")
+            alt = html.escape(post.get("image_alt") or (
+                post["product"]["name"] if post["type"] == "product" else ""
+            ), quote=True)
+            loading = 'fetchpriority="high"' if index == 0 else 'loading="lazy"'
+            media = (
+                f'<div class="editorial-media"><img src="{html.escape(path)}" '
+                f'alt="{alt}" width="{width}" height="{height}" {loading} '
+                'decoding="async"></div>'
+            )
+        kind = "Oferta analizada" if post["type"] == "product" else "Guía de compra"
+        date = html.escape(post["date"])
+        day, month, year = date[8:10], date[5:7], date[:4]
         items.append(
-            '<article class="blog-card">'
-            + img
-            + f'<p class="eyebrow">BLOG · {html.escape(p["date"])}</p>'
-            f'<h2><a href="/blog/{p["slug"]}/">{html.escape(p["display_title"])}</a></h2>'
-            f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
-            "</article>"
+            '<article class="editorial-card">'
+            f'{media}<div class="editorial-copy">'
+            f'<p class="editorial-meta">{kind} <span aria-hidden="true">·</span> '
+            f'<time datetime="{date}">{day}/{month}/{year}</time></p>'
+            f'<h3><a href="{post_url(post)}">{title}</a></h3>'
+            f'<p class="editorial-desc">{html.escape(post["description"])}</p>'
+            '<span class="editorial-arrow out-arrow" aria-hidden="true"></span>'
+            '</div></article>'
         )
-    return '<div class="blog-list">' + "".join(items) + "</div>"
+    return '<div class="editorial-grid">' + "".join(items) + "</div>"
+
+
+def blog_page_url(page: int) -> str:
+    return "/blog/" if page == 1 else f"/blog/pagina/{page}/"
+
+
+def blog_pagination_html(page: int, total: int) -> str:
+    if total <= 1:
+        return ""
+    def direction(target: int, arrow: str, label: str) -> str:
+        content = f'<span aria-hidden="true">{arrow}</span>'
+        attrs = f'class="page-btn page-btn--direction" aria-label="{label}"'
+        if 1 <= target <= total:
+            return f'<a {attrs} href="{blog_page_url(target)}">{content}</a>'
+        return f'<button {attrs} type="button" disabled>{content}</button>'
+
+    items = [
+        '<nav class="pagination" aria-label="Paginación del blog">',
+        direction(page - 1, "‹", "Página anterior"),
+    ]
+    numbers = range(1, total + 1) if total <= 5 else (1, min(max(page, 2), total - 1), total)
+    previous = 0
+    for number in numbers:
+        if number - previous > 1:
+            items.append('<span class="page-gap" aria-hidden="true">…</span>')
+        current = ' aria-current="page"' if number == page else ""
+        items.append(
+            f'<a class="page-btn" aria-label="Página {number}"{current} '
+            f'href="{blog_page_url(number)}">{number}</a>'
+        )
+        previous = number
+    items.append(direction(page + 1, "›", "Página siguiente"))
+    return "".join(items) + "</nav>"
 
 
 def news_index_html(posts: list) -> str:
@@ -4730,7 +4816,7 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     # render no admiten guiones); la página pasa "enviar-oferta".
     if nav_active == "enviar-oferta":
         nav_active = "enviar_oferta"
-    # Descuentos reales: igual que enviar-oferta (guion -> guion bajo).
+    # Radar de mínimos: igual que enviar-oferta (guion -> guion bajo).
     if nav_active == "descuentos-reales":
         nav_active = "descuentos_reales"
     # Caídas sospechosas: igual que descuentos-reales.
@@ -4764,11 +4850,6 @@ def render_header_footer(site: dict, active: str) -> tuple[str, str]:
     footer_tpl = (PARTIALS_DIR / "footer.html").read_text(encoding="utf-8")
     footer_ctx = {
         "site_name": site["site_name"],
-        "juegos_footer_html": (
-            '<a href="/juegos-digitales/">Juegos digitales</a>'
-            if site.get("juegos_nav") else ""
-        ),
-        "updated_note_html": f"<p>{html.escape(site['updated_note'])}</p>",
         "monetization_note": (
             "Enlaces de afiliados: si compras por un enlace de Gangaka, el sitio "
             "puede recibir una comisión sin costo extra para ti."
@@ -4859,7 +4940,7 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
 
 
 def value_chip_html(product: dict, history: list) -> str:
-    """Chip de valor en la tarjeta: "Valor 88" con el tono del medidor.
+    """Chip de valor en la tarjeta: "Calidad-precio: 8.8" con el tono del medidor.
 
     Hace legible el orden por defecto (valor de mayor a menor): sin el
     chip, los 34 productos empatados a 88 se veían en orden alfabético
@@ -4875,8 +4956,10 @@ def value_chip_html(product: dict, history: list) -> str:
     score = value_score(product, history)
     stats = price_history_stats(product["id"], history,
                                 product["price"]["currency"])
-    chip = (f'<span class="value-chip value-chip--{score["tone"]}">'
-            f'Calidad-precio: {score["total"]} de 100</span>')
+    rating = f'{score["total"] / 10:.1f}'
+    chip = (f'<span class="value-chip value-chip--{score["tone"]}" '
+            f'title="Calidad-precio: {rating} sobre 10">'
+            f'Calidad-precio: {rating}<span class="sr-only"> sobre 10</span></span>')
     if stats["count"] < MIN_OBSERVATIONS_HISTORICO:
         chip += ('<span class="value-confidence" title="El puntaje sale de '
                  f'{stats["count"]} '
@@ -5611,7 +5694,7 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict,
         f"{price_html(featured, rates)}"
         f"{card_discount_html(featured)}"
         f"{chart_html}"
-        f'<p class="radar-verdict radar-verdict--{tone}">{html.escape(verdict)}</p>'
+        f'<p class="radar-verdict radar-verdict--{tone}">{verdict_text_html(verdict)}</p>'
         f"{offer_html}"
         f'<a class="radar-link radar-link--btn" href="/producto/{featured["id"]}/">'
         "¿Vale la pena? Ver el producto →</a>"
@@ -6358,7 +6441,7 @@ def build_site(out_dir: Path) -> dict:
         og_image=default_og,
     )
 
-    # Descuentos reales (auditoría Gemini Top 3, 3 dic 2026): el
+    # Radar de mínimos (auditoría Gemini Top 3, 3 dic 2026): el
     # descuento de verdad, contra el mínimo observado, no contra la
     # lista. Solo entran productos con índice "ok" (mínimo corroborado
     # en >= 2 observaciones en >= 2 días); el resto no aparece y el
@@ -6386,24 +6469,17 @@ def build_site(out_dir: Path) -> dict:
         site, rates, render_template(descuentos_tpl, {
             "ranking_count": len(ranking),
             "short_count": short_count,
-            "ranking_table": (
-                '<table class="real-discount-table"><thead><tr>'
-                '<th scope="col">Producto</th><th scope="col">Hoy</th><th scope="col">Mínimo observado</th>'
-                '<th scope="col">Sobre el mínimo</th><th scope="col">Lista anunciada</th>'
-                "</tr></thead><tbody>"
-                + real_discount_rows_html(ranking)
-                + "</tbody></table>"
-            ) if ranking else "",
+            "ranking_table": minimum_radar_html(ranking) if ranking else "",
             "empty_state": descuentos_empty,
             "share_html": share_html(
-                "Descuentos reales contra el mínimo observado en Gangaka",
+                "Radar de mínimos contra el mínimo observado en Gangaka",
                 "/descuentos-reales/", site["domain"],
             ),
         }) + build_breadcrumb_jsonld(
-            [("Inicio", "/"), ("Descuentos reales", "/descuentos-reales/")],
+            [("Inicio", "/"), ("Radar de mínimos", "/descuentos-reales/")],
             site["domain"]
         ),
-        f"Descuentos reales — {site['site_name']}",
+        f"Radar de mínimos — {site['site_name']}",
         "El descuento de verdad: precio actual contra el mínimo "
         "observado en la tienda, no contra el precio de lista. Solo "
         "productos con historial suficiente para contrastar.",
@@ -6744,23 +6820,32 @@ def build_site(out_dir: Path) -> dict:
             blog_og = post_image(post, site)
             if blog_og:
                 break
-    pages["/blog/"] = render_page(
-        site, rates, render_template(blog_index_tpl, {
-            "blog_description": (
-                "Análisis de ofertas con precio y veredicto verificados: "
-                "cuánto cuesta hoy, cuál es su mínimo observado y si "
-                "conviene comprar."
+    editorial_posts = [post for post in posts if post["type"] != "news"]
+    per_page = 7
+    total_blog_pages = max(1, (len(editorial_posts) + per_page - 1) // per_page)
+    for page in range(1, total_blog_pages + 1):
+        path = blog_page_url(page)
+        start = (page - 1) * per_page
+        title = f"Blog — {site['site_name']}"
+        if page > 1:
+            title = f"Blog, página {page} — {site['site_name']}"
+        pages[path] = render_page(
+            site, rates, render_template(blog_index_tpl, {
+                "blog_description": (
+                    "Precios verificados, comparativas y un veredicto claro "
+                    "para saber cuándo conviene comprar."
+                ),
+                "blog_list_html": blog_index_html(editorial_posts[start:start + per_page], site),
+                "blog_pagination": blog_pagination_html(page, total_blog_pages),
+            }) + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Blog", path)], site["domain"]
             ),
-            "blog_list_html": blog_index_html(posts),
-        }) + build_breadcrumb_jsonld(
-            [("Inicio", "/"), ("Blog", "/blog/")], site["domain"]
-        ),
-        f"Blog — {site['site_name']}",
-        "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
-        "mínimo observado y veredicto.",
-        "/blog/", "blog",
-        og_image=blog_og,
-    )
+            title,
+            "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
+            "mínimo observado y veredicto.",
+            path, "blog",
+            og_image=blog_og,
+        )
     # Noticias: índice propio /noticias/ (sección permanente, 3 dic 2026).
     news_tpl = (TEMPLATES_DIR / "news_index.html").read_text(encoding="utf-8")
     news_og = None

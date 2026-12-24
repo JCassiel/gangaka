@@ -120,7 +120,7 @@ check("suplementos: filtro por tipo", r.top.length === 1 && eq(r.top[0].id, "whe
 
 // 11) Motivo de valor con cifras reales.
 const motivo11 = R.reasonFor(data.handhelds[1], "value", 1500);
-check("valor: motivo con Valor y precio", motivo11.includes("Valor 88") && motivo11.includes("1,400"), motivo11);
+check("valor: motivo con Valor y precio", motivo11.includes("Valor 8.8") && motivo11.includes("1,400"), motivo11);
 
 // 12) Motivo de precio en banda: lleva el precio (defecto 3 dic 2026:
 //    decía solo "El precio más bajo en tu presupuesto", sin cifras).
@@ -151,7 +151,7 @@ const main16 = R.reasonFor(data.handhelds[1], "price", 1500);
 const alt16 = R.reasonFor(data.handhelds[1], "price", 1500, 0, true);
 check("alternativa precio: motivo propio, no copia", alt16 !== main16 && alt16.includes("1,400") && alt16.includes("También en tu presupuesto"), alt16);
 const alt16v = R.reasonFor(data.handhelds[1], "value", 1500, 0, true);
-check("alternativa valor: Valor y precio propios", alt16v.includes("Valor 88") && alt16v.includes("1,400") && !alt16v.includes("el más alto"), alt16v);
+check("alternativa valor: Valor y precio propios", alt16v.includes("Valor 8.8") && alt16v.includes("1,400") && !alt16v.includes("el más alto"), alt16v);
 const alt16o = R.reasonFor(data.handhelds[2], "value", 1500, 0, true);
 check("alternativa fuera de banda: sin 'en tu presupuesto'", !alt16o.includes("en tu presupuesto") && alt16o.includes("2,900"), alt16o);
 

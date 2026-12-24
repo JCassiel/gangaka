@@ -59,6 +59,11 @@ NEW_DRAFTS_FITNESS = ["top-5-fitness-diciembre-2026"]
 # --- Frontmatter y carga de posts ---
 
 
+def blog_archive(out):
+    paths = [out / "blog" / "index.html", *sorted(out.glob("blog/pagina/*/index.html"))]
+    return "".join(path.read_text(encoding="utf-8") for path in paths)
+
+
 def test_parse_post_file_frontmatter():
     fm, body = B.parse_post_file(DATA / "posts" / "ayn-thor-base.md")
     assert fm["slug"] == "ayn-thor-base"
@@ -143,10 +148,10 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 543
+    assert summary["pages"] == 578
     assert summary["posts"] == 260
     assert summary["drafts"] == 17
-    blog_index = (out / "blog" / "index.html").read_text(encoding="utf-8")
+    blog_index = blog_archive(out)
     assert "Próximamente" not in blog_index
     for slug in ALL_DRAFTS + NEW_DRAFTS + NEW_DRAFTS_FITNESS:
         assert f"/blog/{slug}/" in blog_index
@@ -162,11 +167,11 @@ def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     assert (out / "blog" / "skullcandy-smokin-buds-xt" / "index.html").is_file()
     assert "/blog/skullcandy-smokin-buds-360-xt/" not in blog_index
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Noticias y blog" in home
+    assert "Blog y análisis" in home
     # La home lista los 3 más recientes: la guía power bank (5 dic),
     # la comparativa G7 SE vs Ultimate 2 (4 dic) y el Top 5 regenerado
     # (3 dic). La guía «¿Vale la pena o espera?» queda fuera del top 3.
-    blog_index = read(out, "blog", "index.html") if 'read' in dir() else (out / "blog" / "index.html").read_text(encoding="utf-8")
+    blog_index = blog_archive(out)
     for slug in ("magcubic-hy300-pro-1056-espera-mexico-2026",
                  "ugreen-200w-gan-1180-subio-mexico-2026",
                  "huawei-watch-fit-5-2699-vs-xiaomi-band-9-active-599-mexico-2026"):
@@ -189,12 +194,12 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 543  # 22 base + 16 posts + 13 fichas fitness + 4 ronda 3 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic) + 6 fichas ronda 31 + 6 posts ronda 31 (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33 AE (Cubot GT 5 y C28, 3 dic) + 1 guía ANC publicada (3 dic) + 3 fichas ronda 32 segunda línea AE (3 dic) + 1 ficha FIFINE (3 dic) + 1 noticia RG DDS (3 dic) + 1 índice /noticias/ (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic) + 5 fichas ronda 40 AE (10 dic)
+    assert summary["pages"] == 578
 
     assert summary["posts"] == 260
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 543
+    assert sitemap.count("<url>") == 578
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -280,7 +285,7 @@ def test_ficha_enlaza_a_su_post_y_home_lista_recientes(published_site):
     assert "/blog/magcubic-hy300-pro-1056-espera-mexico-2026/" in read(out, "blog", "index.html")
     assert "/blog/nintendo-switch-2-10669-mexico-2026/" in read(out, "blog", "index.html")
     assert "/blog/ugreen-200w-gan-1180-subio-mexico-2026/" in read(out, "blog", "index.html")
-    blog_index = read(out, "blog", "index.html")
+    blog_index = blog_archive(out)
     assert "AYN Thor Base 8+128 hoy" in blog_index
     assert "/blog/ayn-thor-base/" in blog_index
 
@@ -430,12 +435,12 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 543  # 55 + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 listicle fitness (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic) + 6 fichas ronda 31 + 6 posts ronda 31 (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33 AE (Cubot GT 5 y C28, 3 dic) + 1 guía ANC publicada (3 dic) + 3 fichas ronda 32 segunda línea AE (3 dic) + 1 ficha FIFINE (3 dic) + 1 noticia RG DDS (3 dic) + 1 índice /noticias/ (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic) + 5 fichas ronda 40 AE (10 dic)
+    assert summary["pages"] == 578
 
     assert summary["posts"] == 260
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 543
+    assert sitemap.count("<url>") == 578
     esperados = {
         "xiaomi-smart-band-9-active": (
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (buen precio)",
@@ -460,7 +465,7 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     # guía power bank (5 dic), la comparativa G7 SE vs Ultimate 2
     # (4 dic) y el Top 5 regenerado (3 dic).
     home = read(out, "index.html")
-    blog_index = read(out, "blog", "index.html") if 'read' in dir() else (out / "blog" / "index.html").read_text(encoding="utf-8")
+    blog_index = blog_archive(out)
     for slug in ("magcubic-hy300-pro-1056-espera-mexico-2026",
                  "ugreen-200w-gan-1180-subio-mexico-2026",
                  "huawei-watch-fit-5-2699-vs-xiaomi-band-9-active-599-mexico-2026"):
@@ -473,12 +478,12 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 543  # 51 + 4 ronda 3 + 1 listicle fitness + 5 fichas ronda 4 + 5 fichas ronda 5 + 8 fichas ronda 6/reservas + 3 fichas reservas ronda 6 + 3 fichas ronda 7 ML + 2 fichas ronda 7 AE + 3 fichas ronda 8 ML + 2 fichas ronda 8 AE + 2 fichas ronda 9 ML + 1 ficha ronda 10 ML + 2 fichas ronda 10 AE + 1 ficha ronda 11 AE + 1 ficha ronda 13 AE + 2 fichas ronda 14 AE + 4 fichas ronda 15 AE + 2 fichas ronda 16 AE + 2 fichas ronda 17 AE + 4 fichas ronda 18 AE + 1 ficha ronda 19 AE + 3 fichas ronda 20 AE + 2 fichas ronda 22 AE + 1 ficha Cove Pro ronda 24 AE + 3 fichas ronda 24 AE + 24 fichas ML lotes 1-11 + 95 posts publicados + 1 listicle (2 dic) + 4 fichas ronda 25 + 9 posts publicados (2 dic) + 3 fichas ronda 25 lote AE 3 + 3 posts publicados (2 dic) + 1 página /cupones/ (2 dic) + 12 páginas por categoría (2 dic) + 2 páginas por categoría nuevas en ronda 28: tablets y tv (2 dic) + 1 página recomendador (2 dic) + 5 páginas por país (2 dic) + 1 página /paises/ (2 dic) + 1 ficha Skullcandy (2 dic) + 1 post Skullcandy publicado (2 dic) + 1 página /errores-de-precio/ (2 dic) + 1 página /seguimientos/ (2 dic) + 6 posts publicados (2 dic) + 2 fichas 1MORE + 2 posts 1MORE (2 dic) + 7 fichas ronda 27 ML + 7 posts ronda 27 ML (2 dic) + 4 fichas ronda 28 + 4 posts ronda 28 (2 dic) + 3 fichas ronda 28 segunda línea + 3 posts ronda 28 segunda línea (2 dic) + 4 fichas ronda 29 + 4 posts ronda 29 (2 dic) + 3 fichas ronda 29 AE + 3 posts ronda 29 AE (2 dic) + 2 fichas ronda 30 ML + 2 posts ronda 30 ML (2 dic) + 3 fichas ronda 30 AE + 3 posts ronda 30 AE (2 dic) + 1 página por categoría nueva en ronda 30 AE: localizadores (2 dic) + 6 fichas ronda 31 + 6 posts ronda 31 (2 dic) + 1 ficha ronda 32 AE (ANANDA NANO, 3 dic) + 2 fichas ronda 33 AE (Cubot GT 5 y C28, 3 dic) + 1 guía ANC publicada (3 dic) + 3 fichas ronda 32 segunda línea AE (3 dic) + 1 ficha FIFINE (3 dic) + 1 noticia RG DDS (3 dic) + 1 índice /noticias/ (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic) + 5 fichas ronda 40 AE (10 dic)
+    assert summary["pages"] == 578
 
     assert summary["posts"] == 260
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 543
+    assert sitemap.count("<url>") == 578
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
@@ -495,7 +500,7 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     # (3 dic).
     # El listicle fitness (2 dic) queda fuera del top 3.
     home = read(out, "index.html")
-    blog_index = read(out, "blog", "index.html") if 'read' in dir() else (out / "blog" / "index.html").read_text(encoding="utf-8")
+    blog_index = blog_archive(out)
     for slug in ("magcubic-hy300-pro-1056-espera-mexico-2026",
                  "ugreen-200w-gan-1180-subio-mexico-2026",
                  "huawei-watch-fit-5-2699-vs-xiaomi-band-9-active-599-mexico-2026"):
@@ -602,15 +607,15 @@ def test_breadcrumb_jsonld_en_ficha_post_categoria_nicho_pais(published_site):
     items = breadcrumb(pais)
     assert [i["name"] for i in items] == ["Inicio", "Países", "México"]
 
-    blog_index = read(out, "blog", "index.html")
-    items = breadcrumb(blog_index)
+    blog_index = blog_archive(out)
+    items = breadcrumb(read(out, "blog", "index.html"))
     assert [i["name"] for i in items] == ["Inicio", "Blog"]
 
 
 def test_sitemap_lastmod_real_e_imagenes(published_site):
     out, _ = published_site
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 543
+    assert sitemap.count("<url>") == 578
     assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
     # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
     assert "<lastmod>2026-12-01</lastmod>" in sitemap

@@ -68,7 +68,7 @@ def build_digest(products, history, canal="telegram", top_n=5):
             f"{money(price['amount'], price.get('currency','MXN'))} "
             f"(-{pct}% vs. máximo observado) · verificado {price.get('source_date') or 'sin fecha'}\n"
             f"  {BASE}/producto/{p['id']}/?{utm}")
-    lines += ["", f"Descuentos reales completos: {BASE}/descuentos-reales/?{utm}",
+    lines += ["", f"Radar de mínimos completos: {BASE}/descuentos-reales/?{utm}",
               "Precios en pesos; pueden cambiar en tienda. Revisa la ficha antes de comprar."]
     return "\n".join(lines)
 

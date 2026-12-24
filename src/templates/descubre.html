@@ -72,7 +72,8 @@ function cardHTML(c,behind){
   var chips='';
   if(c.atMin)chips+='<span class="min">En su mínimo observado</span>';
   else if(c.minObserved)chips+='<span>Mínimo observado '+money(c.minObserved)+'</span>';
-  chips+='<span>Calidad/precio '+esc(c.value)+'/100</span>';
+  var rating=(Number(c.value)/10).toFixed(1);
+  chips+='<span title="Calidad-precio: '+rating+' sobre 10">Calidad-precio: '+rating+'<span class="sr-only"> sobre 10</span></span>';
   return '<article class="swipe-card'+(behind?' behind':'')+'" '+(behind?'aria-hidden="true"':'')+'>'
     +'<span class="stamp like">ME GUSTA</span><span class="stamp pass">PASO</span>'
     +'<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy">'
@@ -103,7 +104,7 @@ function showEnd(){
       +(saving>0?' · Ahorro potencial real contra el precio más alto que observamos: <strong>'+money(saving)+'</strong>':'')
       +'</p><p>Quedan guardadas en este navegador para rastrear bajadas.</p>'
       :'<p>Pasaste todo el mazo. Vuelve mañana: verificamos precios a diario.</p>')
-    +'<p><a href="/descuentos-reales/">Descuentos reales</a> · <a href="/errores-de-precio/">Errores de precio</a> · <a href="/">Seguir descubriendo</a></p>'
+    +'<p><a href="/descuentos-reales/">Radar de mínimos</a> · <a href="/errores-de-precio/">Errores de precio</a> · <a href="/">Seguir descubriendo</a></p>'
     +'<button type="button" class="button" id="btn-share">Compartir Descubre</button></div>';
   var b=document.getElementById('btn-share');
   if(b)b.addEventListener('click',function(){

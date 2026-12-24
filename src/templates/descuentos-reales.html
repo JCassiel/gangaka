@@ -1,34 +1,25 @@
-<!-- src/templates/descuentos-reales.html — Descuento real (auditoría Gemini Top 3).
-     El descuento de verdad: contra el mínimo observado, no contra la lista. -->
-<section class="cupones">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Descuentos reales</nav>
-    <p class="eyebrow">SIN LISTAS INFLADAS</p>
-    <h1>Descuentos reales</h1>
-    <p class="page-subtitle">El descuento de verdad se mide contra el mínimo observado en la tienda, no contra el precio de lista: si la lista dice −92% pero el precio nunca bajó de ahí, no es un ahorro. Aquí solo entran productos con al menos 2 observaciones en 2 días distintos; el precio de lista inflado no cuenta.</p>
-    <div class="niche-meta-bar">
-      <span class="meta-chip meta-chip--accent">{{ ranking_count }} productos en el ranking</span>
-      <span class="meta-chip">{{ short_count }} aún sin historial suficiente</span>
+<!-- src/templates/descuentos-reales.html -->
+<div class="real-discounts">
+  <section class="container discount-intro">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Radar de mínimos</nav>
+    <p class="blog-kicker">Historial de precios</p>
+    <h1>Radar de mínimos</h1>
+    <p class="page-subtitle">Descubre qué ofertas están cerca de su menor precio registrado. Comparamos el precio actual con el historial de Gangaka.</p>
+    <div class="discount-summary">
+      <p><strong>{{ ranking_count }}</strong> con historial suficiente</p>
+      <p><strong>{{ short_count }}</strong> aún en seguimiento</p>
     </div>
-  </div>
-</section>
-
-<section class="container section-block" aria-labelledby="titulo-ranking">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">ORDENADOS POR DESCUENTO REAL</p>
-      <h2 id="titulo-ranking">Más cerca de su mínimo, primero</h2>
-      <p class="section-note">«Sobre el mínimo» es cuánto está hoy el precio por encima del mínimo que hemos observado. 0% significa que hoy está en su mínimo. La columna de lista muestra lo que anuncia la tienda; cuando esa lista es 5 veces o más el mínimo observado, se marca como inflada.</p>
+  </section>
+  <section class="container discount-ranking" aria-labelledby="titulo-ranking">
+    <h2 id="titulo-ranking">Más cerca de su mínimo, primero</h2>
+    <p class="discount-explainer">Comparamos con el precio más bajo registrado. Cada producto tiene observaciones en al menos dos días distintos.</p>
+    {{{ empty_state }}}
+    {{{ ranking_table }}}
+    <p class="discount-explainer">Consulta la <a href="/metodologia-radar/">Metodología del Radar</a> o revisa <a href="/como-verificamos/">cómo verificamos</a>.</p>
+    <div class="follow-box">
+      <h2>Guarda los precios que te interesan</h2>
+      <p>Visita <a href="/seguimientos/">Mis seguimientos</a> para compararlos cuando vuelvas. También puedes seguir las novedades en el <a href="/noticias/feed.xml">RSS de noticias</a>, el <a href="/feed.xml">RSS del blog</a> o <a href="https://t.me/gangakaoficial" target="_blank" rel="noopener">Telegram</a>.</p>
     </div>
-  </div>
-  {{{ empty_state }}}
-  {{{ ranking_table }}}
-  <p>Los productos que no aparecen aquí tienen menos de 2 observaciones en 2 días distintos: su mínimo aún no está corroborado y no se les inventa un descuento. Entran solos cuando el historial crece.</p>
-  <p>El método completo está en <a href="/metodologia-radar/">Metodología del Radar</a> y en <a href="/como-verificamos/">Cómo verificamos</a>.</p>
-  <div class="follow-box">
-    <p class="eyebrow">QUE NO SE TE PASE LA BAJADA</p>
-    <p>Esta selección se regenera sola con cada verificación. Sigue el radar sin cuenta: suscríbete al <a href="/noticias/feed.xml">feed de noticias</a> o al <a href="/feed.xml">feed del blog</a> en tu lector RSS, y guarda precios en <a href="/seguimientos/">Mis seguimientos</a> para compararlos cuando vuelvas.</p>
-    <p><a class="community-btn" href="https://t.me/gangakaoficial" target="_blank" rel="noopener">✈️ Únete en Telegram</a></p>
-  </div>
-  {{{ share_html }}}
-</section>
+    {{{ share_html }}}
+  </section>
+</div>

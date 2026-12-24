@@ -1,56 +1,60 @@
 <!-- src/templates/recommender.html -->
-<section class="niche-hero">
+<div class="recommender">
+<section class="recommender-intro">
   <div class="container">
     <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Recomendador</nav>
-    <p class="eyebrow">RECOMENDADOR</p>
+    <p class="blog-kicker">Recomendador</p>
     <h1>¿Qué te conviene?</h1>
-    <p class="page-subtitle">Responde unas preguntas y te recomendamos desde el catálogo verificado de Gangaka. Sin registro y todo en tu navegador: las recomendaciones salen de precios, descuentos y reseñas reales, con enlace a la ficha de cada producto.</p>
+    <p class="page-subtitle">Elige tu presupuesto y lo que más te importa. Comparamos precios, descuentos y reseñas del catálogo verificado de Gangaka.</p>
   </div>
 </section>
 
 <section class="container quiz-section" aria-label="Recomendador">
   <form class="quiz" data-quiz="handhelds">
+    <p class="blog-kicker">Tecnología</p>
     <h2>¿Qué handheld te conviene?</h2>
     <fieldset>
       <legend>¿Cuánto quieres gastar?</legend>
-      <label><input type="radio" name="h-budget" value="1500" checked> Menos de $1,500 MXN</label>
-      <label><input type="radio" name="h-budget" value="8000"> Entre $1,500 y $8,000 MXN</label>
-      <label><input type="radio" name="h-budget" value="top"> Más de $8,000 MXN</label>
-      <label><input type="radio" name="h-budget" value="any"> Sin límite</label>
+      <label><input type="radio" name="h-budget" value="1500" checked> <span>Menos de $1,500 MXN</span></label>
+      <label><input type="radio" name="h-budget" value="8000"> <span>Entre $1,500 y $8,000 MXN</span></label>
+      <label><input type="radio" name="h-budget" value="top"> <span>Más de $8,000 MXN</span></label>
+      <label><input type="radio" name="h-budget" value="any"> <span>Sin límite</span></label>
     </fieldset>
     <fieldset>
       <legend>¿Qué priorizas?</legend>
-      <label><input type="radio" name="h-priority" value="price" checked> Mejor precio: lo más barato en tu presupuesto</label>
-      <label><input type="radio" name="h-priority" value="value"> Mejor valor: la mejor relación calidad/precio</label>
-      <label><input type="radio" name="h-priority" value="premium"> Premium: la mejor calidad, aunque cueste más</label>
+      <label><input type="radio" name="h-priority" value="price" checked> <span>Mejor precio: lo más barato en tu presupuesto</span></label>
+      <label><input type="radio" name="h-priority" value="value"> <span>Mejor valor: la mejor relación calidad/precio</span></label>
+      <label><input type="radio" name="h-priority" value="premium"> <span>Premium: la mejor calidad, aunque cueste más</span></label>
     </fieldset>
     <button type="submit" class="button">Ver mi recomendación</button>
-    <div class="quiz-results" data-results hidden></div>
+    <div class="quiz-results" data-results tabindex="-1" aria-label="Resultado de tu recomendación" hidden></div>
   </form>
 
   <form class="quiz" data-quiz="suplementos">
+    <p class="blog-kicker">Fitness</p>
     <h2>¿Qué suplemento te conviene?</h2>
     <fieldset>
       <legend>¿Qué buscas?</legend>
-      <label><input type="radio" name="s-type" value="proteína" checked> Proteína</label>
-      <label><input type="radio" name="s-type" value="creatina"> Creatina</label>
-      <label><input type="radio" name="s-type" value="pre-entreno"> Pre-entreno</label>
+      <label><input type="radio" name="s-type" value="proteína" checked> <span>Proteína</span></label>
+      <label><input type="radio" name="s-type" value="creatina"> <span>Creatina</span></label>
+      <label><input type="radio" name="s-type" value="pre-entreno"> <span>Pre-entreno</span></label>
     </fieldset>
     <fieldset>
       <legend>¿Cuánto quieres gastar?</legend>
-      <label><input type="radio" name="s-budget" value="500" checked> Menos de $500 MXN</label>
-      <label><input type="radio" name="s-budget" value="1000"> Entre $500 y $1,000 MXN</label>
-      <label><input type="radio" name="s-budget" value="top"> Más de $1,000 MXN</label>
-      <label><input type="radio" name="s-budget" value="any"> Sin límite</label>
+      <label><input type="radio" name="s-budget" value="500" checked> <span>Menos de $500 MXN</span></label>
+      <label><input type="radio" name="s-budget" value="1000"> <span>Entre $500 y $1,000 MXN</span></label>
+      <label><input type="radio" name="s-budget" value="top"> <span>Más de $1,000 MXN</span></label>
+      <label><input type="radio" name="s-budget" value="any"> <span>Sin límite</span></label>
     </fieldset>
     <fieldset>
       <legend>¿Qué priorizas?</legend>
-      <label><input type="radio" name="s-priority" value="price" checked> Mejor precio: lo más barato en tu presupuesto</label>
-      <label><input type="radio" name="s-priority" value="value"> Mejor valor: la mejor relación calidad/precio</label>
-      <label><input type="radio" name="s-priority" value="premium"> Premium: la mejor calidad, aunque cueste más</label>
+      <label><input type="radio" name="s-priority" value="price" checked> <span>Mejor precio: lo más barato en tu presupuesto</span></label>
+      <label><input type="radio" name="s-priority" value="value"> <span>Mejor valor: la mejor relación calidad/precio</span></label>
+      <label><input type="radio" name="s-priority" value="premium"> <span>Premium: la mejor calidad, aunque cueste más</span></label>
     </fieldset>
     <button type="submit" class="button">Ver mi recomendación</button>
-    <div class="quiz-results" data-results hidden></div>
+    <div class="quiz-results" data-results tabindex="-1" aria-label="Resultado de tu recomendación" hidden></div>
   </form>
 </section>
+</div>
 <script type="application/json" id="recommender-data">{{{ recommender_json }}}</script>

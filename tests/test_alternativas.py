@@ -87,9 +87,9 @@ def test_budget_pages_solo_bandas_con_alternativas():
 
 def test_paginas_presupuesto_en_sitemap_y_categorias(site):
     out, summary = site
-    assert summary["pages"] == 536
+    assert summary["pages"] == 578
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 536
+    assert sitemap.count("<url>") == 578
     for url in ("/alternativas/audio/menos-de-500/",
                 "/alternativas/audio/500-a-1000/",
                 "/alternativas/wearables/menos-de-500/",
@@ -205,7 +205,8 @@ def test_guia_contenido_y_sin_promesas(site):
     # Portada: foto real verificada del G7 SE, 1200×900.
     assert "guia-vale-la-pena-o-espera.jpg" in page
     # La guía está en el índice del blog y en el feed.
-    blog = read(out, "blog", "index.html")
-    assert f'href="/blog/{SLUG}/"' in blog
+    blog_pages = [out / "blog/index.html", *out.glob("blog/pagina/*/index.html")]
+    assert any(f'href="/blog/{SLUG}/"' in path.read_text(encoding="utf-8")
+               for path in blog_pages)
     feed = read(out, "feed.xml")
     assert f"https://gangaka.com/blog/{SLUG}/" in feed

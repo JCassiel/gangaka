@@ -2,21 +2,51 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-top">
-      <div>
-        <p class="footer-brand">{{ site_name }}</p>
-        <p class="footer-tagline">Gangas reales en México, sin precios inflados.</p>
-        {{{ updated_note_html }}}
-        <a class="footer-telegram" href="https://t.me/gangakaoficial" target="_blank" rel="noopener">✈️ Avisos en Telegram</a>
+      <div class="footer-identity">
+        <a class="footer-brand" href="/">{{ site_name }}</a>
+        <p class="footer-tagline">Gangas verificadas en México.</p>
+        <a class="footer-telegram" href="https://t.me/gangakaoficial" target="_blank" rel="noopener">Avisos en Telegram <span class="out-arrow" aria-hidden="true"></span></a>
       </div>
       <nav class="footer-cols" aria-label="Enlaces del pie">
-        <div><h3>Descubre</h3><a href="/descubre/">Desliza gangas</a><a href="/hoy/">Lo de hoy</a><a href="/colecciones/">Colecciones</a><a href="/blog/">Noticias y blog</a></div>
-        <div><h3>Categorías</h3><a href="/tech/">Tecnología</a><a href="/fitness/">Deporte y fitness</a></div>
-        <div><h3>Comunidad</h3><a href="/cazadores/">Cazadores</a><a href="/seguimientos/">Mi lista</a><a href="/enviar-oferta/">Enviar una ganga</a></div>
-        <div><h3>Confianza</h3><a href="/como-verificamos/">Cómo verificamos</a><a href="/aviso-legal/">Aviso legal</a></div>
+        <div>
+          <h2>Explorar</h2>
+          <ul>
+            <li><a href="/descubre/">Desliza gangas</a></li>
+            <li><a href="/hoy/">Lo de hoy</a></li>
+            <li><a href="/colecciones/">Colecciones</a></li>
+            <li><a href="/descuentos-reales/">Radar de mínimos</a></li>
+            <li><a href="/recomendador/">¿Qué comprar?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Categorías</h2>
+          <ul>
+            <li><a href="/tech/">Tecnología</a></li>
+            <li><a href="/fitness/">Deporte y fitness</a></li>
+            <li><a href="/noticias/">Noticias</a></li>
+            <li><a href="/blog/">Blog y análisis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Comunidad</h2>
+          <ul>
+            <li><a href="/cazadores/">Cazadores</a></li>
+            <li><a href="/seguimientos/">Mi lista</a></li>
+            <li><a href="/enviar-oferta/">Enviar una ganga</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Transparencia</h2>
+          <ul>
+            <li><a href="/como-verificamos/">Cómo verificamos</a></li>
+            <li><a href="/aviso-legal/">Aviso legal</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
-    <p class="footer-monetization">{{ monetization_note }}</p>
-    <p class="footer-disclaimer">Precios verificados contra la tienda o contra una compra real, con fuente y fecha en cada ficha.</p>
-    {{{ contact_html }}}
+    <div class="footer-bottom">
+      <p class="footer-monetization">{{ monetization_note }}</p>
+      {{{ contact_html }}}
+    </div>
   </div>
 </footer>

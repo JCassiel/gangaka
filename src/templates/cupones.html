@@ -1,32 +1,43 @@
 <!-- src/templates/cupones.html — cupones y promos bancarias (P0-8).
      Solo cupones y promos vistos en vivo y verificados: cada uno dice
      dónde se verificó y hasta cuándo es válido. Nada inventado. -->
-<section class="cupones">
+<div class="coupon-page" data-coupon-page>
+<section class="coupon-intro">
   <div class="container">
     <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / Cupones</nav>
-    <p class="eyebrow">CUPONES Y PROMOS</p>
+    <p class="blog-kicker">Ahorro en checkout</p>
     <h1>Cupones y promos bancarias</h1>
-    <p class="page-subtitle">Solo cupones y promos vistos en vivo y verificados. Cada uno dice dónde se verificó y hasta cuándo es válido. Los vencidos desaparecen solos.</p>
-    <p>Por tienda: <a href="/cupones/mercadolibre/">Cupones de Mercado Libre verificados →</a></p>
-    <p>¿Cuándo es el próximo evento? <a href="/eventos/">Calendario de diciembre y MSI por banco →</a></p>
+    <p class="page-subtitle">Consulta el descuento, la compra mínima y cuándo se revisó cada cupón. Si la tienda no confirma el vencimiento, te lo indicamos.</p>
+    <nav class="blog-sections" aria-label="Guías de cupones">
+      <a href="/cupones/mercadolibre/">Mercado Libre <span class="out-arrow" aria-hidden="true"></span></a>
+      <a href="/eventos/">Eventos y MSI <span class="out-arrow" aria-hidden="true"></span></a>
+    </nav>
   </div>
 </section>
 
 <section class="container section-block" aria-labelledby="titulo-cupones">
   <div class="section-head">
     <div>
-      <p class="eyebrow">CUPONES ACTIVOS</p>
-      <h2 id="titulo-cupones">Cupones verificados</h2>
+      <h2 id="titulo-cupones">Cupones y promociones</h2>
       <p class="section-note">Códigos de AliExpress y promos de Mercado Libre. En AliExpress el total final varía según tu cuenta (cupones, Perks y bonificaciones).</p>
     </div>
   </div>
+  <div class="coupon-filters" data-coupon-filters hidden>
+    <div class="coupon-store-filter">
+      <label for="coupon-store-filter">Tienda</label>
+      <select id="coupon-store-filter">
+        <option value="">Todas</option>
+      </select>
+    </div>
+    <label class="coupon-dated"><input type="checkbox" data-coupon-dated> Con vigencia confirmada</label>
+  </div>
+  <p class="coupon-status" role="status" data-coupon-status></p>
   {{{ coupons_html }}}
 </section>
 
 <section class="container section-block" aria-labelledby="titulo-calculadora">
   <div class="section-head">
     <div>
-      <p class="eyebrow">CALCULADORA</p>
       <h2 id="titulo-calculadora">Calculadora de precio efectivo</h2>
       <p class="section-note">Escribe el precio de la ficha y elige el cupón: calcula el precio final con el descuento aplicado.</p>
     </div>
@@ -51,7 +62,6 @@
 <section class="container section-block" aria-labelledby="titulo-bancos">
   <div class="section-head">
     <div>
-      <p class="eyebrow">PROMOS BANCARIAS Y MSI</p>
       <h2 id="titulo-bancos">Promos bancarias</h2>
     </div>
   </div>
@@ -67,3 +77,4 @@
   <p>Y el cashback en Meli Dólar con tarjeta Mercado Pago ($15 en los ejemplos verificados, como la <a href="/producto/nintendo-switch-2/">Nintendo Switch 2</a> y la <a href="/producto/ninja-nutri-blender-bn300/">Ninja Nutri-Blender BN300</a>) se acredita después de la compra: no baja el precio en caja.</p>
   <p>Cuando una ficha muestra una promo bancaria, se anota ahí con sus condiciones.</p>
 </section>
+</div>

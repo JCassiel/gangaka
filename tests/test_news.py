@@ -26,11 +26,11 @@ def read(out, *parts):
 
 def test_resumen_con_noticia(site):
     out, summary = site
-    assert summary["pages"] == 536  # 369 + 1 noticia RG DDS (3 dic) + 1 página /eventos/ (3 dic) + 1 página /enviar-oferta/ (3 dic) + 1 página /descuentos-reales/ (3 dic) + 29 páginas de presupuesto (3 dic) + 1 guía «¿Vale la pena o espera?» (3 dic) + 1 página /setup-remoto/ (3 dic) + 1 página /simulador-costo-en-puerta/ (3 dic) + 1 página /caidas-sospechosas/ (3 dic) + 1 página /datos/ (3 dic) + 1 ficha FIFINE K420 (4 dic) + 1 comparativa G7 SE vs Ultimate 2 publicada (4 dic) + 1 ficha QCY T13 ANC (5 dic) + 1 noticia 12/12 QCY T13 ANC (5 dic) + 1 guía power bank publicada (5 dic) + 1 ficha UGREEN Webcam 2K (8 dic)
+    assert summary["pages"] == 578
     assert summary["posts"] == 254
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 536
+    assert sitemap.count("<url>") == 578
     assert "https://gangaka.com/noticias/noticia-anbernic-rg-dds-preventa/" in sitemap
     assert "https://gangaka.com/noticias/" in sitemap
     feed = read(out, "feed.xml")
@@ -109,9 +109,12 @@ def test_indice_noticias_y_blog_separados(site):
     assert "/blog/guia-auriculares-anc-menos-1900/" not in news
     blog = read(out, "blog", "index.html")
     assert "<h1>Noticias y blog</h1>" in blog
-    assert "guia-auriculares-anc-menos-1900" in blog
+    assert 'href="/blog/pagina/2/"' in blog
+    archive = blog + "".join(path.read_text(encoding="utf-8")
+                             for path in out.glob("blog/pagina/*/index.html"))
+    assert "guia-auriculares-anc-menos-1900" in archive
     # El índice del blog no lista noticias.
-    assert SLUG not in blog
+    assert SLUG not in archive
 
 
 def test_home_bloque_noticias_y_navegacion(site):

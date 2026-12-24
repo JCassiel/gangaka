@@ -150,9 +150,11 @@
     function setOpen(open) {
       isOpen = open;
       panel.classList.toggle("menu--open", open);
+      panel.inert = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     }
+    panel.inert = true;
     toggle.addEventListener("click", () => {
       setOpen(menuNextState(isOpen, "toggle"));
     });
@@ -642,21 +644,42 @@
       paginationEl.innerHTML = "";
       if (totalPages <= 1) { paginationEl.hidden = true; return; }
       paginationEl.hidden = false;
-      const mkBtn = (label, targetPage, opts) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "page-btn" + (opts && opts.active ? " is-active" : "");
-        btn.textContent = label;
-        btn.disabled = !!(opts && opts.disabled);
-        if (opts && opts.label) btn.setAttribute("aria-label", opts.label);
-        btn.addEventListener("click", () => { page = targetPage; apply(); });
-        return btn;
-      };
-      paginationEl.appendChild(mkBtn("← Anterior", page - 1, { disabled: page <= 1, label: "Página anterior" }));
-      for (let p = 1; p <= totalPages; p++) {
-        paginationEl.appendChild(mkBtn(String(p), p, { active: p === page, label: "Página " + p }));
+      function addButton(text, target, label, direction = false) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = direction ? "page-btn page-btn--direction" : "page-btn";
+        button.textContent = text;
+        button.disabled = target < 1 || target > totalPages;
+        button.setAttribute("aria-label", label);
+        if (!direction && target === page) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", () => {
+          if (page === target) return;
+          page = target;
+          apply();
+          grid.tabIndex = -1;
+          grid.focus({ preventScroll: true });
+          grid.scrollIntoView({ block: "start" });
+        });
+        paginationEl.appendChild(button);
       }
-      paginationEl.appendChild(mkBtn("Siguiente →", page + 1, { disabled: page >= totalPages, label: "Página siguiente" }));
+
+      addButton("‹", page - 1, "Página anterior", true);
+      const numbers = totalPages <= 5
+        ? Array.from({ length: totalPages }, (_, index) => index + 1)
+        : [1, Math.min(Math.max(page, 2), totalPages - 1), totalPages];
+      let previous = 0;
+      for (const number of numbers) {
+        if (number - previous > 1) {
+          const gap = document.createElement("span");
+          gap.className = "page-gap";
+          gap.setAttribute("aria-hidden", "true");
+          gap.textContent = "…";
+          paginationEl.appendChild(gap);
+        }
+        addButton(String(number), number, "Página " + number);
+        previous = number;
+      }
+      addButton("›", page + 1, "Página siguiente", true);
     }
 
     // Chips por tienda (loop 20 dic): las tiendas con más productos
@@ -1345,6 +1368,10 @@
   //   y NUNCA afirma ser "el precio más bajo" (G10: esa afirmación es
   //   solo del principal; la RG35XX H a $1,499 no es "la más barata"
   //   cuando la PRO a $1,195 es la principal).
+  function formatValueRating(total) {
+    return (total / 10).toFixed(1);
+  }
+
   function reasonFor(item, priority, bandTop, bandLo, isAlternative) {
     const lo = bandLo || 0;
     const over = Number.isFinite(bandTop) && item.price >= bandTop;
@@ -1367,13 +1394,13 @@
       const suffix = over ? " (tope " + topTxt + ")"
         : under ? " (desde " + loTxt + ")" : "";
       if (priority === "value" && item.value != null) {
-        return "Valor " + item.value + " · " + priceTxt + suffix;
+        return "Valor " + formatValueRating(item.value) + " · " + priceTxt + suffix;
       }
       if (priority === "premium" && ratingTxt) {
         return "Calidad " + ratingTxt + " · " + priceTxt + suffix;
       }
       if (priority === "premium" && item.value != null) {
-        return "Valor " + item.value + " · " + priceTxt + suffix;
+        return "Valor " + formatValueRating(item.value) + " · " + priceTxt + suffix;
       }
       if (priority === "premium") {
         return "También a considerar · " + priceTxt + suffix;
@@ -1388,8 +1415,8 @@
     else if (under) scope = "Por debajo de tu presupuesto (desde " + loTxt + "): ";
     if (priority === "value" && item.value != null) {
       return scope + (nearTxt
-        ? nearTxt + ", Valor " + item.value + " · " + priceTxt
-        : "Valor " + item.value + ", el más alto en tu presupuesto · " + priceTxt);
+        ? nearTxt + ", Valor " + formatValueRating(item.value) + " · " + priceTxt
+        : "Valor " + formatValueRating(item.value) + ", el más alto en tu presupuesto · " + priceTxt);
     }
     if (priority === "premium") {
       if (ratingTxt) {
@@ -1401,8 +1428,8 @@
         return scope + "sin rating verificado · " + priceTxt;
       }
       return scope + (nearTxt
-        ? nearTxt + " · sin rating verificado, el mejor Valor (" + item.value + ") · " + priceTxt
-        : "Sin rating verificado: el mejor Valor (" + item.value + ") en tu rango · " + priceTxt);
+        ? nearTxt + " · sin rating verificado, el mejor Valor (" + formatValueRating(item.value) + ") · " + priceTxt
+        : "Sin rating verificado: el mejor Valor (" + formatValueRating(item.value) + ") en tu rango · " + priceTxt);
     }
     return scope + (nearTxt
       ? nearTxt + " · " + priceTxt + per100
@@ -1436,8 +1463,9 @@
       const img = item.image
         ? "<img class=\"quiz-result-image\" src=\"/productos/" + esc(item.image) + "\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\">"
         : "";
-      const value = (item.value != null)
-        ? " <span class=\"value-chip value-chip--" + valueTone(item.value) + "\">Valor " + item.value + "</span>"
+      const rating = item.value == null ? "" : formatValueRating(item.value);
+      const value = rating
+        ? ` <span class="value-chip value-chip--${valueTone(item.value)}" title="Calidad-precio: ${rating} sobre 10">Calidad-precio: ${rating}<span class="sr-only"> sobre 10</span></span>`
         : "";
       return "<article class=\"quiz-result-card" + (main ? " quiz-result-card--main" : "") + "\">"
         + img
@@ -1504,6 +1532,7 @@
             + "<p>Precios verificados; revisa la ficha para el historial completo.</p>";
         }
         out.hidden = false;
+        out.focus();
       });
     });
   }
@@ -1998,25 +2027,67 @@
   // confirma con "Copiado ✓" 2 s. Sin Clipboard API usa el fallback
   // clásico (textarea + execCommand).
   function initCouponCopy() {
-    document.querySelectorAll("[data-copy-code]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const code = btn.getAttribute("data-copy-code") || "";
-        const done = () => {
-          btn.textContent = "Copiado ✓";
-          setTimeout(() => { btn.textContent = "Copiar"; }, 2000);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(done).catch(() => {});
-          return;
+    document.querySelectorAll("[data-copy-code]").forEach(button => {
+      const status = button.parentElement.querySelector("[data-copy-status]");
+      let timer;
+      function copyWithSelection(code) {
+        const field = document.createElement("textarea");
+        field.value = code;
+        field.className = "sr-only";
+        document.body.appendChild(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } catch (_) {
+          return false;
+        } finally {
+          field.remove();
+          button.focus({ preventScroll: true });
         }
-        const ta = document.createElement("textarea");
-        ta.value = code;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) { /* sin portapapeles */ }
-        document.body.removeChild(ta);
+      }
+      button.addEventListener("click", async () => {
+        const code = button.dataset.copyCode;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        } catch (_) {
+          copied = copyWithSelection(code);
+        }
+        clearTimeout(timer);
+        button.textContent = copied ? "Copiado" : "Copiar código";
+        if (status) status.textContent = copied
+          ? "Código copiado" : "No se pudo copiar. Selecciona el código manualmente.";
+        timer = setTimeout(() => { button.textContent = "Copiar código"; }, 2000);
       });
     });
+  }
+
+  function initCouponFilters() {
+    const filters = document.querySelector("[data-coupon-filters]");
+    if (!filters) return;
+    const root = filters.closest("[data-coupon-page]");
+    const cards = Array.from(root.querySelectorAll("[data-coupon-store-name]"));
+    if (!cards.length) return;
+    const store = filters.querySelector("select");
+    const dated = filters.querySelector("[data-coupon-dated]");
+    const status = root.querySelector("[data-coupon-status]");
+    const stores = new Set(cards.map(card => card.dataset.couponStoreName));
+    for (const name of stores) store.add(new Option(name, name));
+    store.parentElement.hidden = stores.size < 2;
+    filters.hidden = false;
+    function apply() {
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = (store.value && card.dataset.couponStoreName !== store.value)
+          || (dated.checked && !card.dataset.couponUntil);
+        if (!card.hidden) count++;
+      }
+      status.textContent = count === 0 ? "No hay cupones con estos filtros."
+        : count === 1 ? "1 cupón" : count + " cupones";
+    }
+    filters.addEventListener("change", apply);
+    apply();
   }
 
   // ¿Te funcionó? en /cupones/ (loop 20 dic): voto local-first sin
@@ -2267,6 +2338,7 @@
     initCalculator();
     initDoorCost();
     initCouponCopy();
+    initCouponFilters();
     initCouponVotes();
     initAliveChecks();
     initShareCopy();
@@ -2474,7 +2546,7 @@ fetch('/api/comunidad?product=' + encodeURIComponent(id)).then(function (respons
 }).catch(function () {});
 })();
 // Compartir: WhatsApp + copiar enlace (21 dic)
-(function(){if(location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-hero img, .product-media img, .product-image img, main img');
+(function(){if(typeof location==='undefined'||location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-hero img, .product-media img, .product-image img, main img');
 var wrap=document.createElement('div');wrap.className='share-icons';
 var wa=document.createElement('a');wa.href='https://wa.me/?text='+encodeURIComponent('Mira esta ganga en Gangaka: '+location.href);wa.target='_blank';wa.rel='noopener';wa.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>';wa.setAttribute('data-tip','Compartir en WhatsApp');wa.setAttribute('aria-label','Compartir en WhatsApp');
 var cp=document.createElement('button');cp.type='button';cp.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';cp.setAttribute('data-tip','Copiar enlace');cp.setAttribute('aria-label','Copiar enlace');
