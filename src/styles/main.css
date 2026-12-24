@@ -1343,6 +1343,7 @@ html:not(.js) .site-nav--menu a {
 }
 
 .card-minimum .badge-min {
+  white-space: nowrap;
   color: var(--acento-texto);
   font-weight: 600;
 }
@@ -3792,7 +3793,6 @@ img { border-radius: 14px; }
 .share-icons a:hover, .share-icons button:hover { transform: translateY(-2px) scale(1.05); }
 .share-icons [data-tip]::after { content: attr(data-tip); position: absolute; bottom: 56px; right: 0; transform: translateY(4px); background: #111; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: .85rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .share-icons [data-tip]:hover::after, .share-icons [data-tip]:active::after, .share-icons [data-tip]:focus-visible::after { opacity: 1; transform: translateY(0); }
-.report-chip { padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; margin: 2px; }
 /* Ofertas y filtros pulidos */
 .filter-bar { border-radius: 24px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.06); border: 1px solid var(--linea); }
 .filter-bar label { font-family: inherit; letter-spacing: .04em; font-size: .82rem; font-weight: 700; text-transform: uppercase; opacity: .65; }
@@ -3815,15 +3815,138 @@ h2 { letter-spacing: 0; }
 .alive-help { flex-basis: 100%; font-size: .95rem; opacity: .8; }
 .quick-vote button { width: 52px; height: 52px; padding: 0; display: grid; place-items: center; font-size: 1.35rem; line-height: 1; }
 /* Capsulas comunidad con colores Gangaka (21 dic) */
-.community-box button, .report-chip { background: transparent !important; color: inherit !important; border: 2px solid var(--acento,#a3e635) !important; border-radius: 999px !important; padding: 12px 20px !important; font-weight: 800; cursor: pointer; transition: transform .15s ease, background .15s ease; }
-.community-box button:hover, .report-chip:hover { background: var(--acento,#a3e635) !important; color: #111 !important; transform: translateY(-2px); }
+.community-box:not(.product-community) button { background: transparent !important; color: inherit !important; border: 2px solid var(--acento,#a3e635) !important; border-radius: 999px !important; padding: 12px 20px !important; font-weight: 800; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.community-box:not(.product-community) button:hover { background: var(--acento,#a3e635) !important; color: #111 !important; transform: translateY(-2px); }
 .community-box input { background: transparent; color: inherit; border: 1px solid var(--linea); }
-/* Comunidad compacta ficha (21 dic) */
-.product-extras .community-box{padding:14px 16px;margin:14px 0}
-.product-extras .community-box h2{font-size:1.25rem;margin:.2em 0}
-.product-extras .community-box p{font-size:1rem;line-height:1.45;margin:.4em 0}
-.product-extras .community-box .report-chip{padding:8px 14px!important;min-height:40px;font-size:.95rem;margin:3px 2px}
-.product-extras .community-btn{padding:10px 18px}
+
+.product-community {
+  --community-warm: color-mix(in srgb, var(--superficie) 94%, #c98446);
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--community-warm);
+  box-shadow: none;
+  font-family: system-ui, sans-serif;
+}
+
+.product-community h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.product-community :is(h3, label) {
+  display: block;
+  margin: 0 0 .45rem;
+  font-size: .925rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.product-community p {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.product-community > :is(.product-community-discussion, .product-community-rating) {
+  border-top: 1px solid var(--linea);
+  padding-top: .85rem;
+}
+
+.product-community-actions:not([hidden]),
+.product-community-compose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+.product-community button,
+.product-community .product-community-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+  color: var(--tinta);
+  font: 600 .85rem/1.25 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+  transform: none;
+}
+
+.product-community .product-community-actions a { border-radius: 999px; }
+
+.product-community :is(button, a):hover {
+  background: var(--superficie-2);
+  border-color: var(--linea-fuerte);
+  transform: none;
+}
+
+.product-community :is(button, a, input):focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 2px;
+}
+
+.product-community button:disabled { opacity: .7; cursor: default; }
+.product-community button[data-report] { padding-inline: .5rem; }
+
+.product-community .product-community-primary {
+  background: var(--tinta);
+  color: var(--superficie);
+}
+
+.product-community .product-community-primary:hover {
+  background: var(--tinta-2);
+}
+
+.product-community input {
+  flex: 1 1 13rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-radius: .65rem;
+  background: var(--superficie);
+  font: 1rem system-ui, sans-serif;
+}
+
+.product-community-stars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .25rem;
+  width: min(100%, 15rem);
+}
+
+.product-community-stars button {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--estado-warn-texto);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.product-community [role="status"]:not(:empty) { margin-top: .3rem; }
+
+.product-community-comment {
+  margin-top: .6rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--linea);
+}
+
+.product-community-reply { margin-inline-start: .75rem; }
+
 /* Pie estilo Apple (23 dic 2026) */
 .site-footer{border-top:1px solid var(--linea);margin-top:64px;padding:48px 0 40px;font-size:1rem}
 .footer-tagline{font-size:1.1rem;margin:4px 0 12px}
@@ -4440,14 +4563,17 @@ html .cazadores-heading h1 {
 }
 
 .cazadores-stats {
-  margin: 1rem 0 0;
+  gap: .5rem;
+  margin: .75rem 0 0;
+  padding-top: .75rem;
 }
 
 .cazadores-stats > div {
   min-width: 0;
-  padding: .7rem;
+  padding: .5rem .6rem;
   border: 1px solid var(--linea);
   border-radius: .75rem;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
@@ -4456,7 +4582,14 @@ html .cazadores-heading h1 {
 }
 
 .cazadores-stats dd {
-  font-size: clamp(1rem, 3.8vw, 1.3rem);
+  margin: .15rem 0 0;
+  font-size: 1.125rem;
+}
+
+#cazador-desde {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .cazadores-progress .cazadores-progress-label {
@@ -4526,7 +4659,9 @@ html .cazadores-heading h1 {
   .cazadores-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media (min-width: 720px) {
   .cazadores-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

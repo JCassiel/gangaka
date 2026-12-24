@@ -2296,7 +2296,7 @@ function me(){try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'nul
 var adj=['Ahorrador','Desconfiado','Impulsivo','Zen','Cazador','Precavido','Dormido','Feliz','Astuto','Curioso','Legendario','DeQuincena'];var a=animals[Math.floor(Math.random()*animals.length)];var m={emoji:a[0],alias:a[1]+adj[Math.floor(Math.random()*adj.length)]+Math.floor(10+Math.random()*90),points:0,votes:{}};
 localStorage.setItem('gangaka-cazador',JSON.stringify(m));return m;}
 function save(m){localStorage.setItem('gangaka-cazador',JSON.stringify(m));}
-var box=document.querySelector('.community-box');var mine=document.getElementById('mi-cazador');
+var box=document.querySelector('.product-community');var mine=document.getElementById('mi-cazador');
 function renderMine() {
   if (!mine) return;
   var profile = me();
@@ -2318,12 +2318,39 @@ function renderMine() {
   mine.hidden = false;
 }
 renderMine();
-if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];var m=me();
-var div=document.createElement('div');div.innerHTML='<p><strong>¿Lo quieres?</strong></p>';
-[['Lo quiero ❤️',3],['Paso',1]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.style.cssText='margin:4px;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer';
-b.onclick=function(){var mm=me();if(mm.votes[id]){div.innerHTML='<p>Ya opinaste aquí, '+mm.emoji+' '+mm.alias+'. Gracias por aportar.</p>';return;}
-mm.votes[id]=o[0];mm.points+=o[1];save(mm);div.innerHTML='<p>'+mm.emoji+' <strong>'+mm.alias+'</strong>, aporte guardado (+'+o[1]+' pts). Llevas '+mm.points+' puntos. <a href="/cazadores/">Ver Cazadores</a></p>';};
-div.appendChild(b);});box.appendChild(div);}})();
+if (!box) return;
+var id = location.pathname.split('/')[2];
+var intent = box.querySelector('.product-community-intent');
+var actions = intent.querySelector('.product-community-actions');
+var status = intent.querySelector('[data-intent-status]');
+me();
+
+[['Lo quiero ❤️', 3], ['Paso', 1]].forEach(function (option) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = option[0];
+  button.addEventListener('click', function () {
+    var profile = me();
+    actions.hidden = true;
+    if (profile.votes[id]) {
+      status.textContent = 'Ya opinaste aquí. Gracias por aportar.';
+      return;
+    }
+    profile.votes[id] = option[0];
+    profile.points += option[1];
+    save(profile);
+    window.gangakaComunidad(option[0], id);
+    var link = document.createElement('a');
+    link.href = '/cazadores/';
+    link.textContent = 'Ver Cazadores';
+    status.textContent = 'Aporte guardado (+' + option[1] + ' pts). Llevas ' + profile.points + ' puntos. ';
+    status.appendChild(link);
+    link.focus();
+  });
+  actions.appendChild(button);
+});
+intent.hidden = false;
+})();
 // Comunidad real: enviar voto/comentario y pintar podio/feed (21 dic)
 (function(){function me(){try{return JSON.parse(localStorage.getItem('gangaka-cazador')||'null');}catch(e){return null;}}
 window.gangakaEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');};
@@ -2333,26 +2360,119 @@ if(podio){fetch('/api/comunidad').then(function(r){return r.json();}).then(funct
 if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p>'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
 if(d.feed&&d.feed.length){var f=document.createElement('div');f.className='cazadores-feed';f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en '+window.gangakaEsc(String(x.product).replace(/-/g,' '))+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');podio.after(f);}
 }).catch(function(){});}
-var box=document.querySelector('.community-box');
-if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];
-box.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'&&!e.target.dataset.report&&!e.target.dataset.reportComment)window.gangakaComunidad(e.target.textContent.trim(),id,'');});
-var wrap=document.createElement('div');wrap.innerHTML='<p><strong>Cuéntalo en una línea</strong></p>';
-var input=document.createElement('input');input.maxLength=180;input.placeholder='Lo tengo y…';input.style.cssText='width:100%;padding:14px;font-size:1.05rem;border-radius:12px;margin-bottom:8px';
-var btn=document.createElement('button');btn.type='button';btn.textContent='Publicar (+15 pts)';btn.style.cssText='padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer';
-var list=document.createElement('div');
-btn.onclick=function(){if(input.value.trim().length<3)return;if(input.dataset.padre){var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');if(m)fetch('/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:m.alias,emoji:m.emoji,product:id,action:'respuesta',text:input.value.trim(),padre:input.dataset.padre})}).catch(function(){});delete input.dataset.padre;btn.textContent='Publicar (+15 pts)';}else window.gangakaComunidad('comentario',id,input.value.trim());list.innerHTML='<p>Publicado. Gracias por ayudar a la banda.</p>'+list.innerHTML;input.value='';};
-wrap.appendChild(input);wrap.appendChild(btn);wrap.appendChild(list);box.appendChild(wrap);
-fetch('/api/comunidad?product='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
-var est=d.estrellas||{promedio:0,total:0};var srow=document.createElement('p');
-srow.innerHTML='<strong>'+(est.total?'★ '+est.promedio+' ('+est.total+(est.total===1?' voto':' votos')+')':'Sin votos aún')+'</strong> · ¿Vale la pena? ';
-for(var v=1;v<=5;v++){(function(v){var sb=document.createElement('button');sb.type='button';sb.textContent='☆';sb.style.cssText='border:0;background:none;cursor:pointer;font-size:1.9rem;padding:6px;color:#f5a623;min-width:48px;min-height:48px';sb.setAttribute('aria-label',v+' estrellas');sb.onclick=function(){window.gangakaComunidad('estrellas',id,String(v));sb.textContent='★';};srow.appendChild(sb);})(v);}
-wrap.prepend(srow);
-if(d.comentarios&&d.comentarios.length){var esc=window.gangakaEsc;var hijos={};d.comentarios.forEach(function(c){if(c.padre){(hijos[c.padre]=hijos[c.padre]||[]).push(c);}});
-var fila=function(c,nivel){return '<div style="margin-left:'+(nivel*22)+'px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.18)"><p style="margin:0">'+esc(c.emoji)+' <strong>'+esc(c.alias)+'</strong>: '+esc(c.text)+'</p><p style="margin:4px 0 0;font-size:.85rem"><button type="button" data-voto-com="'+esc(c.id||c.ts)+'" style="border:0;background:none;cursor:pointer;font-weight:700">▲ '+(c.votos||0)+'</button> · <button type="button" data-responder="'+esc(c.id||c.ts)+'" style="border:0;background:none;cursor:pointer;font-weight:700">Responder</button> · <button type="button" data-report-comment="'+esc(c.id||c.ts)+'" style="border:0;background:none;cursor:pointer;opacity:.75">⚑ Reportar</button></p></div>';};
-list.innerHTML=d.comentarios.filter(function(c){return !c.padre;}).sort(function(a,b){return (b.votos||0)-(a.votos||0)||b.ts-a.ts;}).map(function(c){return fila(c,0)+(hijos[c.id||c.ts]||[]).slice().reverse().map(function(h){return fila(h,1);}).join('');}).join('');
-list.querySelectorAll('[data-responder]').forEach(function(b){b.onclick=function(){input.placeholder='Tu respuesta…';input.dataset.padre=b.dataset.responder;input.focus();btn.textContent='Responder (+15 pts)';};});
-list.querySelectorAll('[data-voto-com]').forEach(function(b){b.onclick=function(){window.gangakaComunidad('voto_comentario',id,b.dataset.votoCom);b.textContent='▲ ✓';};});}
-}).catch(function(){});}})();
+var box = document.querySelector('.product-community');
+if (!box) return;
+var id = location.pathname.split('/')[2];
+var discussion = box.querySelector('.product-community-discussion');
+var input = discussion.querySelector('input');
+var publish = discussion.querySelector('.product-community-primary');
+var status = discussion.querySelector('[data-comment-status]');
+var list = discussion.querySelector('.product-community-comments');
+
+publish.addEventListener('click', function () {
+  var message = input.value.trim();
+  if (message.length < 3) return;
+  if (input.dataset.padre) {
+    var profile = me();
+    if (profile) fetch('/api/comunidad', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        alias: profile.alias, emoji: profile.emoji, product: id,
+        action: 'respuesta', text: message, padre: input.dataset.padre
+      })
+    }).catch(function () {});
+    delete input.dataset.padre;
+    publish.textContent = 'Publicar (+15 pts)';
+    input.placeholder = 'Lo tengo y…';
+  } else {
+    window.gangakaComunidad('comentario', id, message);
+  }
+  status.textContent = 'Publicado. Gracias por ayudar a la banda.';
+  input.value = '';
+});
+discussion.hidden = false;
+
+var rating = box.querySelector('.product-community-rating');
+var stars = rating.querySelector('.product-community-stars');
+var summary = rating.querySelector('[data-rating-summary]');
+var selected = 0;
+
+for (let value = 1; value <= 5; value++) {
+  var star = document.createElement('button');
+  star.type = 'button';
+  star.textContent = '☆';
+  star.setAttribute('aria-label', value + (value === 1 ? ' estrella' : ' estrellas'));
+  star.setAttribute('aria-pressed', 'false');
+  star.addEventListener('click', function () {
+    window.gangakaComunidad('estrellas', id, String(value));
+    selected = value;
+    Array.from(stars.children).forEach(function (button, index) {
+      button.textContent = index < value ? '★' : '☆';
+      button.setAttribute('aria-pressed', String(index + 1 === value));
+    });
+    summary.textContent = 'Tu valoración: ' + value + ' de 5.';
+  });
+  stars.appendChild(star);
+}
+rating.hidden = false;
+
+fetch('/api/comunidad?product=' + encodeURIComponent(id)).then(function (response) {
+  if (!response.ok) throw new Error('Comunidad no disponible');
+  return response.json();
+}).then(function (data) {
+  var ratingStats = data.estrellas || {};
+  if (!selected) {
+    summary.textContent = ratingStats.total
+      ? '★ ' + ratingStats.promedio + ' · ' + ratingStats.total + (ratingStats.total === 1 ? ' voto' : ' votos')
+      : 'Sin votos aún';
+  }
+
+  var comments = data.comentarios || [];
+  var esc = window.gangakaEsc;
+  function commentRow(comment, reply) {
+    var commentId = esc(comment.id || comment.ts);
+    return '<div class="product-community-comment' + (reply ? ' product-community-reply' : '') + '">' +
+      '<p>' + esc(comment.emoji) + ' <strong>' + esc(comment.alias) + '</strong>: ' + esc(comment.text) + '</p>' +
+      '<div class="product-community-actions">' +
+      '<button type="button" data-voto-com="' + commentId + '">▲ ' + esc(comment.votos || 0) + '</button>' +
+      '<button type="button" data-responder="' + commentId + '">Responder</button>' +
+      '<button type="button" data-report-comment="' + commentId + '">Reportar</button></div></div>';
+  }
+  var replies = new Map();
+  comments.forEach(function (comment) {
+    if (!comment.padre) return;
+    var key = String(comment.padre);
+    if (!replies.has(key)) replies.set(key, []);
+    replies.get(key).push(comment);
+  });
+  list.innerHTML = comments.filter(function (comment) {
+    return !comment.padre;
+  }).sort(function (a, b) {
+    return (b.votos || 0) - (a.votos || 0) || b.ts - a.ts;
+  }).map(function (comment) {
+    var children = replies.get(String(comment.id || comment.ts)) || [];
+    return commentRow(comment, false) + children.slice().reverse().map(function (reply) {
+      return commentRow(reply, true);
+    }).join('');
+  }).join('');
+
+  list.querySelectorAll('[data-responder]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      input.placeholder = 'Tu respuesta…';
+      input.dataset.padre = button.dataset.responder;
+      publish.textContent = 'Responder (+15 pts)';
+      input.focus();
+    });
+  });
+  list.querySelectorAll('[data-voto-com]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      window.gangakaComunidad('voto_comentario', id, button.dataset.votoCom);
+      button.textContent = '▲ ✓';
+    });
+  });
+}).catch(function () {});
+})();
 // Compartir: WhatsApp + copiar enlace (21 dic)
 (function(){if(location.pathname.indexOf('/producto/')!==0)return;var img=document.querySelector('.product-hero img, .product-media img, .product-image img, main img');
 var wrap=document.createElement('div');wrap.className='share-icons';
@@ -2469,7 +2589,17 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
 /* Perfil gamificado (23 dic 2026): vistas, antigüedad, progreso. */
 (function(){try{var k='gangaka-vistas';var v=parseInt(localStorage.getItem(k)||'0',10)+1;localStorage.setItem(k,String(v));var d='gangaka-desde';if(!localStorage.getItem(d))localStorage.setItem(d,new Date().toISOString().slice(0,10));
 var el=document.getElementById('cazador-vistas');if(el)el.textContent=v;
-var desde=document.getElementById('cazador-desde');if(desde)desde.textContent=new Date(localStorage.getItem(d)+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+var desde = document.getElementById('cazador-desde');
+if (desde) {
+  var inicio = localStorage.getItem(d);
+  var fecha = new Date(inicio + 'T12:00:00');
+  if (!Number.isNaN(fecha.getTime())) {
+    desde.dateTime = inicio;
+    desde.textContent = fecha.toLocaleDateString('es-MX', {
+      day: '2-digit', month: '2-digit', year: 'numeric'
+    });
+  }
+}
 var pts=document.querySelector('[data-cazador-puntos]');var bar=document.getElementById('cazador-progreso');var txt=document.getElementById('cazador-progreso-texto');
 if(bar){var p=pts?parseInt(pts.textContent||'0',10)||0:0;var niveles=[0,50,150,300,500,1000];var sig=niveles.find(function(n){return n>p;})||1000;var pct=Math.min(100,Math.round(p/sig*100));bar.style.width=Math.max(8,pct)+'%';if(txt)txt.textContent=p>=1000?'¡Eres Leyenda del Radar! 👑':'Te faltan '+(sig-p)+' puntos para el siguiente nivel. ¡Tú puedes! 💪';}
 }catch(e){}})();

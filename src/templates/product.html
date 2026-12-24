@@ -53,14 +53,43 @@
     {{{ comparator_html }}}
 
     {{{ follow_html }}}
-    <div class="community-box">
-      <p class="eyebrow">COMUNIDAD GANGAKA</p>
-      <h2>Tu opinión mejora esta página</h2>
-      <p>Opina, recomienda o avísanos si algo cambió. Todo suma puntos.</p>
-      <p><a class="community-btn" href="mailto:contacto@gangaka.com?subject=Comunidad%20Gangaka%3A%20{{ name }}">Recomendar o sugerir algo</a></p>
-      <p><a class="community-btn" href="https://t.me/gangakaoficial" target="_blank" rel="noopener">✈️ Únete en Telegram</a></p>
-      <p class="follow-honest">¿Algo mal con la oferta? <button type="button" class="report-chip" data-report="Agotado">Agotado</button> <button type="button" class="report-chip" data-report="El precio cambió">El precio cambió</button> <button type="button" class="report-chip" data-report="Enlace roto">Enlace roto</button></p>
-    </div>
+    <section class="community-box product-community" aria-labelledby="product-community-title">
+      <header>
+        <h2 id="product-community-title">Comunidad Gangaka</h2>
+        <p>Opina, recomienda o avísanos si algo cambió. Todo suma puntos.</p>
+      </header>
+      <div class="product-community-rating" role="group" aria-labelledby="product-rating-title" hidden>
+        <h3 id="product-rating-title">¿Vale la pena?</h3>
+        <div class="product-community-stars"></div>
+        <p data-rating-summary role="status"></p>
+      </div>
+      <div class="product-community-intent" hidden>
+        <h3>¿Lo quieres?</h3>
+        <div class="product-community-actions"></div>
+        <p data-intent-status role="status"></p>
+      </div>
+      <div class="product-community-discussion" hidden>
+        <label for="product-community-comment">Cuéntalo en una línea</label>
+        <div class="product-community-compose">
+          <input id="product-community-comment" type="text" maxlength="180" placeholder="Lo tengo y…">
+          <button type="button" class="product-community-primary">Publicar (+15 pts)</button>
+        </div>
+        <p data-comment-status role="status"></p>
+        <div class="product-community-comments"></div>
+      </div>
+      <div class="product-community-actions">
+        <a href="mailto:contacto@gangaka.com?subject=Comunidad%20Gangaka%3A%20{{ name }}">Recomendar o sugerir algo</a>
+        <a href="https://t.me/gangakaoficial" target="_blank" rel="noopener">Únete en Telegram</a>
+      </div>
+      <div>
+        <h3>¿Algo mal con la oferta?</h3>
+        <div class="product-community-actions">
+          <button type="button" data-report="Agotado">Agotado</button>
+          <button type="button" data-report="El precio cambió">El precio cambió</button>
+          <button type="button" data-report="Enlace roto">Enlace roto</button>
+        </div>
+      </div>
+    </section>
 
     {{{ share_html }}}
 
