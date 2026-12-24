@@ -29,3 +29,11 @@ def test_blog_hub_reyes_por_presupuesto():
 def test_hoy_enlaza_canal_telegram():
     html = (ROOT / "src/templates/hoy.html").read_text(encoding="utf-8")
     assert "https://t.me/gangakaoficial" in html
+
+
+def test_noticias_enlaza_canal_telegram_tras_la_lista():
+    html = (ROOT / "src/templates/news_index.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert html.index("{{{ news_list_html }}}") < html.index("https://t.me/gangakaoficial")
+    assert 'target="_blank" rel="noopener"' in html
+    assert "no alertas personalizadas" in html
