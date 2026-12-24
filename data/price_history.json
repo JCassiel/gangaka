@@ -4283,5 +4283,13 @@
   "product_id": "magcubic-hy300-pro",
   "source": "verificacion-manual",
   "store": "aliexpress"
+ },
+ {
+  "amount": 684.9,
+  "currency": "MXN",
+  "date": "2026-12-24",
+  "product_id": "ugreen-caja-ssd-m2-20gbps",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
  }
 ]
