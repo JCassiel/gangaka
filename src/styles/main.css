@@ -4235,3 +4235,7 @@ header nav a{flex:1;text-align:center}
 
 /* Titulo modo oscuro (23 dic 2026) */
 @media (prefers-color-scheme:dark){h1{color:#c8f169}}
+
+/* Titulo ambos modos (23 dic 2026) */
+h1{color:#0b3d1e!important}
+@media (prefers-color-scheme:dark){h1{color:#c8f169!important}}
