@@ -4300,3 +4300,11 @@ header{padding-top:8px;padding-bottom:8px}
 .header-actions{display:flex;gap:2px}
 .header-actions .button{width:34px;height:34px;padding:0}
 }
+
+/* Header Apple v3.3.7 (23 dic 2026) */
+@media(max-width:640px){
+.header-inner{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav actions";align-items:center;gap:4px}
+.brand{grid-area:brand}.site-nav--primary{grid-area:nav;min-width:0}.header-actions{grid-area:actions}
+.brand-name{display:none}
+.site-nav--primary a{font-size:.72rem!important;overflow:hidden;text-overflow:ellipsis}
+}
