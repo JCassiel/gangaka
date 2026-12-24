@@ -4393,8 +4393,11 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
         "datePublished": post["date"],
         "dateModified": post["updated"],
         "inLanguage": site.get("language", "es-MX"),
-        "author": {"@type": "Organization", "name": site["site_name"],
-                   "url": f"https://{site['domain']}/"},
+        "author": {
+            "@type": "Person",
+            "name": post.get("author") or site.get("editor_name", "Cassiel"),
+            "url": f"https://{site['domain']}/como-verificamos/",
+        },
         "publisher": {"@type": "Organization", "name": site["site_name"],
                       "url": f"https://{site['domain']}/"},
         "mainEntityOfPage": f"https://{site['domain']}{post_url(post)}",
@@ -7655,11 +7658,29 @@ def build_site(out_dir: Path) -> dict:
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = "BLOG · GANGAKA"
+        author_name = post.get("author") or site.get("editor_name", "Cassiel")
         byline_html = (
             f'<p class="blog-deck">{html.escape(post["description"])}</p>'
-            f'<p class="blog-byline">Por {site["site_name"]} · '
+            f'<p class="blog-byline">Por {html.escape(author_name)} · '
             f'<time datetime="{post["date"]}">{format_date_long(post["date"])}</time> · Lectura de '
             f"{post['reading_minutes']} min</p>")
+        author_bio_html = (
+            '<aside class="author-bio" aria-label="Sobre el autor">'
+            '<p class="author-bio-title">'
+            f'<strong>{html.escape(author_name)}</strong> · Editor de Gangaka'
+            '</p>'
+            '<p class="author-bio-text">'
+            'Reviso precios reales, historial y especificaciones en México para '
+            'explicar si una oferta vale la pena o conviene esperar. '
+            '<a href="/como-verificamos/">Cómo verificamos los precios →</a>'
+            '</p>'
+            '<p class="author-bio-disclosure">'
+            'Divulgación: algunos enlaces son de afiliados (Amazon MX, Mercado Libre MX, '
+            'AliExpress). Si compras a través de ellos, podemos recibir una comisión sin '
+            'costo extra para ti.'
+            '</p>'
+            '</aside>'
+        )
         video_html = ""
         offer_html = ""
         doc_type = "BlogPosting"
@@ -7762,6 +7783,7 @@ def build_site(out_dir: Path) -> dict:
             "offer_html": (f'<div id="opciones-de-compra">{offer_html}</div>'
                            if offer_html else ""),
             "updated_line": updated_line,
+            "author_bio_html": author_bio_html,
             "share_html": share_html(
                 f"{display_title} — Gangaka", post_url(post),
                 site["domain"]),
