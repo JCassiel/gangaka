@@ -4243,3 +4243,9 @@ h1{color:#0b3d1e!important}
 /* Inspiracion mockup Cassiel (23 dic 2026) */
 @media (prefers-color-scheme:dark){body{background:#070b08;color:#f2f5ef}.product-card{background:#101611;border:1px solid rgba(200,241,105,.25);border-radius:20px}}
 .product-card .cta,.product-card a[href*="producto"]{border-radius:999px}
+
+/* Claro oscuro correcto data-color (23 dic 2026) */
+html[data-color="light"] h1{color:#0b3d1e!important}
+html:not([data-color="light"]) h1{color:#c8f169!important}
+html[data-color="light"] body{background-color:#f2efe6;color:#0e1513}
+html:not([data-color="light"]) body{background-color:#070b08;color:#f2f5ef}
