@@ -34,9 +34,7 @@
 .swipe-summary{background:var(--superficie);border:1px solid var(--linea);border-radius:24px;padding:28px}
 .swipe-summary li{margin:12px 0;line-height:1.45}
 .swipe-note{text-align:center;color:var(--tinta-2);font-size:13px;margin-top:16px;line-height:1.5}
-.swipe-anim{animation:swipepop .45s ease}
-@keyframes swipepop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.swipe-card,.swipe-btn,.swipe-progress i{transition:none!important}.swipe-anim{animation:none}}
+@media (prefers-reduced-motion:reduce){.swipe-card,.swipe-btn,.swipe-progress i{transition:none!important}}
 </style>
 <section class="swipe-wrap" aria-labelledby="swipe-title">
   <div class="swipe-head">
@@ -100,7 +98,7 @@ function showEnd(){
   var items=liked.map(function(c){
     return '<li><strong>'+esc(c.name)+'</strong> — '+money(c.price)+' (verificado '+esc(c.verified)+')'
       +' <a href="'+esc(c.offerUrl)+'" target="_blank" rel="noopener sponsored">Ver oferta →</a></li>'}).join('');
-  endBox.innerHTML='<div class="swipe-summary swipe-anim"><h2>'+(liked.length?'Tus favoritas ('+liked.length+')':'Sin favoritas esta vez')+'</h2>'
+  endBox.innerHTML='<div class="swipe-summary"><h2>'+(liked.length?'Tus favoritas ('+liked.length+')':'Sin favoritas esta vez')+'</h2>'
     +(liked.length?'<ol>'+items+'</ol><p>Total: <strong>'+money(totalPrice)+'</strong>'
       +(saving>0?' · Ahorro potencial real contra el precio más alto que observamos: <strong>'+money(saving)+'</strong>':'')
       +'</p><p>Quedan guardadas en este navegador para rastrear bajadas.</p>'
@@ -122,10 +120,9 @@ function decide(like){
     taste.maxPrice=Math.max(taste.maxPrice,c.price);
     if(favs.indexOf(c.id)<0){favs.push(c.id);saveFavs()}
   }
-  if(seen>0&&seen%6===0&&queue.length>3){var i=queue.findIndex(function(x){return !taste.category[x.category]});if(i>0){var s=queue.splice(i,1)[0];s.surprise=true;queue.unshift(s)}}
+  if(seen>0&&seen%6===0&&queue.length>3){var i=queue.findIndex(function(x){return !taste.category[x.category]});if(i>0){var s=queue.splice(i,1)[0];queue.unshift(s)}}
   else reorder();
   render();
-  if(like&&!reduced){deck.classList.add('swipe-anim');setTimeout(function(){deck.classList.remove('swipe-anim')},480)}
 }
 function attach(el){
   if(!el)return;var x0=null,dx=0;
