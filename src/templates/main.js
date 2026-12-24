@@ -262,7 +262,7 @@
 
   // Lógica pura de filtros colapsables (mobile-first, 3 dic 2026):
   // cuántos filtros están activos dado un estado plano, y si el panel
-  // arranca colapsado (solo en móvil y sin filtros activos). La usa
+  // arranca colapsado (en la portada o en móvil, sin filtros activos). La usa
   // initCatalog y el harness Node (window.__gangakaFilters).
   function countActiveFiltersFrom(state) {
     let count = 0;
@@ -277,8 +277,8 @@
     return count;
   }
 
-  function filtersStartCollapsed(isMobile, activeCount) {
-    return Boolean(isMobile) && activeCount === 0;
+  function filtersStartCollapsed(compact, activeCount) {
+    return Boolean(compact) && activeCount === 0;
   }
 
   function initCatalog() {
@@ -838,7 +838,8 @@
     if (filtersToggle && !filtersInitDone) {
       filtersInitDone = true;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
-      setFiltersCollapsed(filtersStartCollapsed(isMobile, countActiveFilters()));
+      const compact = isMobile || grid.hasAttribute("data-home-catalog");
+      setFiltersCollapsed(filtersStartCollapsed(compact, countActiveFilters()));
       filtersToggle.addEventListener("click", () => {
         setFiltersCollapsed(!(bar && bar.classList.contains("filters--collapsed")));
       });

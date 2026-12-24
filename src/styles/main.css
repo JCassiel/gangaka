@@ -4122,7 +4122,7 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 #modo-dia .eyebrow{color:#c8f169}
 
 .home-intro {
-  padding-block: clamp(2.5rem, 7vw, 5.5rem) 1.5rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) 1.25rem;
   text-align: center;
 }
 
@@ -4144,6 +4144,15 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .home-intro .hero-swipe {
   justify-content: center;
   margin: 0;
+}
+
+.home-intro .hero-swipe-btn {
+  min-height: 48px;
+  width: auto;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 1rem;
 }
 
 .home-categories {
