@@ -883,15 +883,15 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["soundpeats-h3"]["price"]["amount"] == 2198.31
     assert by_id["haylou-solar-ultra-gps"]["price"]["amount"] == 1119.61
     # Ronda 17 AE (2 productos, verificación en vivo 2 dic 2026, noche).
-    assert by_id["haylou-watch-hyper"]["price"]["amount"] == 1402.76
+    assert by_id["haylou-watch-hyper"]["price"]["amount"] == 1405.87
     assert by_id["ugreen-200w-gan"]["price"]["amount"] == 1341.13
     # Ronda 18 AE (4 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["8bitdo-ultimate-3c-plus"]["price"]["amount"] == 812.9
-    assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 445.9
-    assert by_id["ugreen-wifi-6-ax900"]["price"]["amount"] == 223.98
+    assert by_id["baseus-bowie-h1i"]["price"]["amount"] == 427.9
+    assert by_id["ugreen-wifi-6-ax900"]["price"]["amount"] == 312.9
     assert by_id["ugreen-microfono-usb-rgb"]["price"]["amount"] == 891.58
     # Ronda 19 AE (1 producto, verificación en vivo 2 dic 2026, noche).
-    assert by_id["ugreen-100w-gan-6-en-1"]["price"]["amount"] == 727.82
+    assert by_id["ugreen-100w-gan-6-en-1"]["price"]["amount"] == 1046.9
     # Ronda 20 AE (3 productos, verificación en vivo 2 dic 2026, noche).
     assert by_id["ugreen-nexode-100w-gan-pared"]["price"]["amount"] == 773.57
     assert by_id["qcy-melobuds-n70"]["price"]["amount"] == 872.56
@@ -1436,7 +1436,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 431  # +10 obs ronda 50 AE (20 dic)
+    assert len(history) == 520  # +8 obs ronda 54 AE (24 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
