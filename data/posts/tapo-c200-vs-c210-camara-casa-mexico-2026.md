@@ -6,8 +6,8 @@ type: listicle
 title: "¿Cámara para tu casa por MX$539 o MX$579? Tapo C200 vs C210 (2026)"
 description: "Revisado 21 dic en Mercado Libre, tienda oficial TP-Link: Tapo C200 MX$539 y C210 MX$579, envío gratis. Cuál conviene para mascotas, paquetes y la puerta."
 image: tapo-c200-vs-c210-mexico-2026.jpg
-image_alt: "Cámara de seguridad blanca instalada en una esquina interior de una casa"
-image_credit: "Jakub Zerdzicki / Pexels"
+image_alt: "Cámaras TP-Link Tapo C200 y C210"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["tapo-c200", "tp-link-tapo-c210"]
 ---
 
