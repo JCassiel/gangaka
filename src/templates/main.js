@@ -286,6 +286,8 @@
     if (!grid) return;
     const bar = document.querySelector("[data-filter-bar]");
     const cards = Array.from(grid.querySelectorAll(".product-card"));
+    const surprises = Array.from(grid.querySelectorAll(".feed-surprise:not(.feed-joya)"));
+    const hiddenGem = grid.querySelector(".feed-joya");
     if (!cards.length) return;
 
 
@@ -746,15 +748,19 @@
       const start = (page - 1) * PAGE_SIZE;
       const visible = new Set(list.slice(start, start + PAGE_SIZE));
       cards.forEach(card => { card.hidden = !visible.has(card); });
-      // Sorpresas del feed: solo en descubrimiento sin filtros, tras
-      // cada 8 tarjetas visibles de la página actual.
-      const surprises = Array.from(grid.querySelectorAll(".feed-surprise"));
-      const showSurprises = countActiveFilters() === 0 && !onlyDrops && list.length > 8;
-      surprises.forEach((s, i) => {
-        const anchor = list[start + (i + 1) * 8];
-        s.hidden = !(showSurprises && anchor);
-        if (!s.hidden && anchor) grid.insertBefore(s, anchor);
+      // Inserta las cápsulas solo entre las tarjetas de la página visible.
+      const showSurprises = countActiveFilters() === 0 && !onlyDrops;
+      const capsulesPerPage = Math.floor(PAGE_SIZE / 8);
+      surprises.forEach((capsule, index) => {
+        const slot = index - (page - 1) * capsulesPerPage;
+        const anchor = list[start + (slot + 1) * 8 - 1];
+        capsule.hidden = !(showSurprises && slot >= 0 && slot < capsulesPerPage && anchor);
+        if (!capsule.hidden) anchor.after(capsule);
       });
+      if (hiddenGem) {
+        hiddenGem.hidden = !(showSurprises && page === 1 && list[11]);
+        if (!hiddenGem.hidden) list[11].after(hiddenGem);
+      }
       if (countEl) {
         // "Mostrando 1–24 de 38 · Página 1 de 2": rango de la página
         // actual + total filtrado (no "38 de 38 visibles", que no dice
@@ -2357,11 +2363,8 @@
   } else {
     main();
   }
-})();// Barra de progreso de lectura en posts (21 dic)
-(function(){var b=document.querySelector('.blog-body');if(!b)return;var bar=document.createElement('div');bar.className='reading-progress';document.body.appendChild(bar);function upd(){var r=b.getBoundingClientRect();var total=b.offsetHeight-innerHeight;var done=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));bar.style.width=(done*100)+'%';}addEventListener('scroll',upd,{passive:true});upd();})();
-// Índice de contenidos + botón de compra fijo en posts (21 dic)
-(function(){var b=document.querySelector('.blog-body');if(!b)return;var hs=[].slice.call(b.querySelectorAll('h2'));if(hs.length>=3){var toc=document.createElement('nav');toc.className='post-toc';toc.innerHTML='<strong>En este artículo</strong>';hs.forEach(function(h,i){if(!h.id)h.id='seccion-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.appendChild(a);});b.insertBefore(toc,b.firstChild);}
-var buy=b.querySelector('a[href^="/producto/"]');if(buy){var s=document.createElement('a');s.className='sticky-buy';s.href=buy.href;s.textContent='Ver la oferta recomendada';document.body.appendChild(s);function upd(){s.classList.toggle('show',scrollY>700);}addEventListener('scroll',upd,{passive:true});upd();}})();
+})();
+
 // MVP comunidad: identidad animal + puntos locales (21 dic)
 (function(){var animals=[["🦝","Mapache"],["🦎","Ajolote"],["🐾","Tlacuache"],["🐕","Xolo"],["🦫","Capibara"],["🦉","Tecolote"]];
 function me(){try{var m=JSON.parse(localStorage.getItem('gangaka-cazador')||'null');if(m)return m;}catch(e){}

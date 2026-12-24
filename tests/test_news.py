@@ -76,9 +76,10 @@ def test_articulo_rg_dds_cifras_verificadas(site):
 def test_articulo_rg_dds_estructura(site):
     out, _ = site
     page = read(out, "noticias", SLUG, "index.html")
-    assert "NOTICIA · 2026-12-03 · LECTURA DE 2 MIN" in page  # actualizado el 6 dic con la oferta oficial
-    assert "Por Gangaka · 3 de diciembre de 2026" in page
-    assert "Lo esencial" in page
+    assert "NOTICIAS · GANGAKA" in page
+    assert '<time datetime="2026-12-03">' in page
+    assert "3 de diciembre de 2026</time> · Lectura de 2 min" in page
+    assert "En corto" in page
     # Video oficial de unboxing incrustado (canal ANBERNIC).
     assert "https://www.youtube-nocookie.com/embed/sQQ214_xz2M" in page
     # Caja «Dónde comprar» con oferta verificada + divulgación.
@@ -87,9 +88,12 @@ def test_articulo_rg_dds_estructura(site):
     assert "total en checkout" in page
     assert "Enlace de afiliado" in page
     # Foto de portada verificada + og:image.
-    assert "/blog-img/anbernic-rg-dds.jpg" in page
-    assert ('<meta property="og:image" content="https://gangaka.com/'
-            'blog-img/anbernic-rg-dds.jpg">') in page
+    source = B.BLOG_IMAGES_DIR / "anbernic-rg-dds.jpg"
+    cover = (f"/blog-img/{source.name}" if B.jpeg_dimensions(source) == (1600, 900)
+             else f"/portadas/{source.parent.name}-{source.stem}-{B.file_hash(source)}.jpg")
+    assert f'src="{cover}"' in page
+    assert f'<meta property="og:image" content="https://gangaka.com{cover}">' in page
+    assert B.jpeg_dimensions(out / cover.lstrip("/")) == (1600, 900)
     assert "Foto oficial del producto (Anbernic)" in page
     # NewsArticle, no Article genérico; breadcrumb y regreso a Noticias.
     assert '"@type": "NewsArticle"' in page
@@ -135,7 +139,7 @@ def test_home_bloque_noticias_y_navegacion(site):
 def test_guia_anc_reestructurada_sin_cambiar_cifras(site):
     out, _ = site
     page = read(out, "blog", "guia-auriculares-anc-menos-1900", "index.html")
-    assert "Lo esencial" in page
+    assert "En corto" in page
     assert "Los tres, lado a lado" in page
     # Las cifras no cambiaron (3 dic 2026).
     assert "MX$899.01" in page
@@ -148,7 +152,8 @@ def test_guia_anc_reestructurada_sin_cambiar_cifras(site):
                 "anker-soundcore-space-q45"):
         assert f"/producto/{pid}/" in page
     # Foto hero verificada del repo + crédito.
-    assert "/blog-img/guia-auriculares-anc-menos-1900.jpg" in page
+    assert 'src="/portadas/blog-guia-auriculares-anc-menos-1900-' in page
+    assert 'href="#opciones-de-compra"' in page
     assert "Foto oficial del producto (Soundcore)" in page
 
 
@@ -279,18 +284,22 @@ def test_noticia_12_12_qcy_t13_anc_cifras_verificadas(site):
 def test_noticia_12_12_qcy_t13_anc_estructura(site):
     out, _ = site
     page = read(out, "noticias", SLUG_12_12, "index.html")
-    assert "NOTICIA · 2026-12-05 · LECTURA DE 2 MIN" in page
-    assert "Por Gangaka · 5 de diciembre de 2026" in page
-    assert "Lo esencial" in page
+    assert "NOTICIAS · GANGAKA" in page
+    assert '<time datetime="2026-12-05">' in page
+    assert "5 de diciembre de 2026</time> · Lectura de 2 min" in page
+    assert "En corto" in page
     # Caja «Dónde comprar» con oferta verificada + divulgación.
     assert "DÓNDE COMPRAR" in page
     assert "QCY T13 ANC (negro)" in page
     assert "total en checkout" in page
     assert "Enlace de afiliado" in page
     # Foto de portada verificada + og:image.
-    assert "/productos/qcy-t13-anc.jpg" in page
-    assert ('<meta property="og:image" content="https://gangaka.com/'
-            'productos/qcy-t13-anc.jpg">') in page
+    source = B.PRODUCT_IMAGES_DIR / "qcy-t13-anc.jpg"
+    cover = (f"/productos/{source.name}" if B.jpeg_dimensions(source) == (1600, 900)
+             else f"/portadas/{source.parent.name}-{source.stem}-{B.file_hash(source)}.jpg")
+    assert f'src="{cover}"' in page
+    assert f'<meta property="og:image" content="https://gangaka.com{cover}">' in page
+    assert B.jpeg_dimensions(out / cover.lstrip("/")) == (1600, 900)
     assert "Foto oficial del producto (QCY)" in page
     # NewsArticle, no Article genérico; breadcrumb y regreso a Noticias.
     assert '"@type": "NewsArticle"' in page

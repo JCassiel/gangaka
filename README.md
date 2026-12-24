@@ -2,7 +2,7 @@
 
 Hub de ofertas de **tecnología** y **deporte y fitness** para **toda Latinoamérica**, monetizado con links de referidos de Amazon (MX + US), AliExpress (global) y Mercado Libre (MX).
 
-Modelo gemelo de [TrabajaIA](https://trabajaia.com): repo en Git, datos en JSON, sitio estático generado con Python (solo stdlib) y desplegado en Cloudflare Pages. Sin scraping: el seguimiento de precios se hace por APIs oficiales con sondeo diario.
+Modelo gemelo de [TrabajaIA](https://trabajaia.com): repo en Git, datos en JSON, sitio estático generado con Python y desplegado en Cloudflare Pages. Sin scraping: el seguimiento de precios se hace por APIs oficiales con sondeo diario.
 
 ## Estado (1 dic 2026)
 
@@ -37,9 +37,10 @@ gangaka/
 ## Uso
 
 ```bash
+python3 -m pip install -r requirements.txt  # dependencias del generador
 python3 -m pytest -q            # tests (sin pipe a tail: el exit code manda)
 python3 scripts/build.py --check  # solo valida datos y plantillas
-python3 scripts/build.py          # genera site/ (21 páginas)
+python3 scripts/build.py          # genera site/
 python3 scripts/update_rates.py   # actualiza data/rates.json (diaria, por cron)
 ```
 
