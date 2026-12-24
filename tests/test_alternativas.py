@@ -202,8 +202,12 @@ def test_guia_contenido_y_sin_promesas(site):
     # Enlaces a las páginas de presupuesto y a las fichas.
     assert 'href="/alternativas/audio/menos-de-500/"' in page
     assert 'href="/alternativas/wearables/menos-de-500/"' in page
-    # Portada: foto real verificada del G7 SE, 1200×900.
-    assert "guia-vale-la-pena-o-espera.jpg" in page
+    # La portada editorial deriva de la foto del G7 SE y conserva el original.
+    source = B.BLOG_IMAGES_DIR / "guia-vale-la-pena-o-espera.jpg"
+    cover = f"portadas/blog-{source.stem}-{B.file_hash(source)}.jpg"
+    assert f'src="/{cover}"' in page
+    assert B.jpeg_dimensions(out / cover) == (1600, 900)
+    assert (out / "blog-img" / source.name).is_file()
     # La guía está en el índice del blog y en el feed.
     blog_pages = [out / "blog/index.html", *out.glob("blog/pagina/*/index.html")]
     assert any(f'href="/blog/{SLUG}/"' in path.read_text(encoding="utf-8")
