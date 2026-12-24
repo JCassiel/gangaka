@@ -4239,3 +4239,7 @@ header nav a{flex:1;text-align:center}
 /* Titulo ambos modos (23 dic 2026) */
 h1{color:#0b3d1e!important}
 @media (prefers-color-scheme:dark){h1{color:#c8f169!important}}
+
+/* Inspiracion mockup Cassiel (23 dic 2026) */
+@media (prefers-color-scheme:dark){body{background:#070b08;color:#f2f5ef}.product-card{background:#101611;border:1px solid rgba(200,241,105,.25);border-radius:20px}}
+.product-card .cta,.product-card a[href*="producto"]{border-radius:999px}
