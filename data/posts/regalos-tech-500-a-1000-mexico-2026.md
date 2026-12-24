@@ -6,8 +6,8 @@ type: listicle
 title: "De audífonos a cargadores: qué regalar con MX$500 a MX$1,000"
 description: "Desde MX$505.63: ANC Haylou, cargador GaN 65W, headset FIFINE, bocina 1MORE y dock Steam Deck verificados. Y cuándo NO regalar en este rango."
 image: regalos-tech-500-a-1000-mexico-2026.jpg
-image_alt: "Cajas de regalo tech en verde lima y naranja sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "HAYLOU Flowbuds N55, UGREEN Cargador 65W GaN, FIFINE Headset 7.1 con micrófono"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["haylou-flowbuds-n55", "ugreen-cargador-65w-gan", "fifine-headset-71", "1more-nano-bocina-bluetooth", "1more-sonoflow-se-hq31", "ugreen-steam-deck-dock-6-en-1"]
 ---
 

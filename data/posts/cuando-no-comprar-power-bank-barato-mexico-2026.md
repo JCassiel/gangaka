@@ -6,8 +6,8 @@ type: listicle
 title: "¿Tu power bank puede cargar una laptop? Qué revisar antes de pagar"
 description: "Power bank barato sí, pero los mAh de la caja engañan: capacidad útil real, watts PD y el límite de 100 Wh en avión. Verificados en Gangaka desde MX$1,279.77."
 image: cuando-no-comprar-power-bank-barato-mexico-2026.jpg
-image_alt: "Ilustración de baterías portátiles en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Vention Power Bank 100W 20000mAh, UGREEN Nexode 130W 20000mAh, UGREEN Nexode 165W 25000mAh"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["vention-power-bank-100w", "ugreen-nexode-130w-20000mah", "ugreen-nexode-165w-25000mah"]
 ---
 

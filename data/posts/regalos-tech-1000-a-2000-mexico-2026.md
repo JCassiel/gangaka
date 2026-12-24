@@ -6,8 +6,8 @@ type: listicle
 title: "Controles, audífonos y wearables para regalar con MX$1,000 a MX$2,000"
 description: "Desde MX$1,045.01: control GameSir, ANC Baseus y Soundcore, Smart Band 10 Pro, Mario Kart World y Redmi Watch 6 verificados. Y cuándo NO gastar aquí."
 image: regalos-tech-1000-a-2000-mexico-2026.jpg
-image_alt: "Cajas de regalo tech en verde lima y naranja sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "GameSir Cyclone 2, Baseus Bowie MH1, Soundcore Liberty 4 NC"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["gamesir-cyclone-2", "baseus-bowie-mh1", "soundcore-liberty-4-nc", "xiaomi-smart-band-10-pro", "mario-kart-world-switch-2", "xiaomi-redmi-watch-6", "anker-soundcore-space-q45"]
 ---
 

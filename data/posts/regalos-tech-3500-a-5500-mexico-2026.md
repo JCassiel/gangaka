@@ -6,8 +6,8 @@ type: listicle
 title: "Qué regalar con MX$3,500 a MX$5,500 según lo que más se use"
 description: "Desde MX$3,519.20: JBL Charge 6, robot aspirador, Sony WH-1000XM5 y Garmin en tiendas oficiales, con fecha de verificación."
 image: regalos-tech-3500-a-5500-mexico-2026.jpg
-image_alt: "Cajas de regalo tech en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "JBL Charge 6, Marshall Emberton III, Xiaomi Robot Vacuum S40"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["jbl-charge-6", "marshall-emberton-iii", "xiaomi-robot-vacuum-s40", "roborock-q7-l5", "sony-wh-1000xm5", "garmin-vivoactive-6", "xiaomi-redmi-pad-2"]
 ---
 

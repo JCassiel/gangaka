@@ -6,8 +6,8 @@ type: listicle
 title: "¿Teclado mecánico barato? Cuándo te conviene uno de membrana"
 description: "Teclado mecánico barato sí, pero revisa la ñ, el cable y el pad numérico. Verificados en Gangaka desde MX$453.90 en tiendas oficiales."
 image: cuando-no-comprar-teclado-mecanico-barato-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "AJAZZ AK820 Teclado Mecánico, Logitech Combo MK250 Teclado + Mouse"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["ajazz-ak820", "logitech-combo-mk250"]
 ---
 

@@ -6,8 +6,8 @@ type: listicle
 title: "Antes de comprar un celular barato, fíjate en estos límites"
 description: "Celular barato sí, pero no para todo: RAM física, 64 GB y actualizaciones. Verificados en Gangaka desde MX$2,359 en tiendas oficiales."
 image: cuando-no-comprar-celular-barato-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Xiaomi POCO C71 64GB/3GB RAM, Cubot KingKong ES 3 256GB/6GB RAM, realme 15 8/256 GB"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["xiaomi-poco-c71", "cubot-kingkong-es-3", "realme-15"]
 ---
 

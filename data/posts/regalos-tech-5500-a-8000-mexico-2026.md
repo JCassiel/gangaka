@@ -6,8 +6,8 @@ type: listicle
 title: "De tablets a aspiradoras robot: regalos de MX$5,500 a MX$8,000"
 description: "Desde MX$6,129.70: Galaxy Watch9, TV QLED 55\", Xiaomi Pad 7, robot Dreame y TCL Mini LED en tiendas oficiales, con fecha."
 image: regalos-tech-5500-a-8000-mexico-2026.jpg
-image_alt: "Barras de gráfica y círculos en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Samsung Galaxy Watch9 44mm, Hisense 55QD6QV 55" QLED 4K, AYN Thor Base 8+128"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["samsung-galaxy-watch9", "hisense-55qd6qv", "xiaomi-pad-7", "dreame-d15-plus", "tcl-qm6k-55", "ayn-thor-base"]
 ---
 

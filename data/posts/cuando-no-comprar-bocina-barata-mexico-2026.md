@@ -6,8 +6,8 @@ type: listicle
 title: "¿Cuándo se queda corta una bocina Bluetooth barata?"
 description: "Bocina barata sí, pero revisa watts, IP y garantía. Verificadas en Gangaka desde MX$359.79 en tiendas oficiales, con fecha por producto."
 image: cuando-no-comprar-bocina-barata-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Anker Soundcore Select 4 Go, 1MORE NANO bocina Bluetooth portátil, Aiwa AWS10BT"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["anker-soundcore-select-4-go", "1more-nano-bocina-bluetooth", "aiwa-aws10bt", "anker-soundcore-boom-go-3i"]
 ---
 

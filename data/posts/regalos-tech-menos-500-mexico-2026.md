@@ -6,8 +6,8 @@ type: listicle
 title: "Regalos tech por menos de MX$500 que se pueden usar a diario"
 description: "Desde MX$193.90: cortadora ENCHEN, audífonos USB-C 1MORE, hub UGREEN y ANC QCY con precio verificado en Gangaka. Y cuándo NO regalar barato."
 image: regalos-tech-menos-500-mexico-2026.jpg
-image_alt: "Cajas de regalo tech en verde lima y naranja sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "ENCHEN Boost cortadora de pelo eléctrica, 1MORE P10 Piston Fit USB-C con micrófono, UGREEN Hub USB-C 6 en 1 HDMI 4K30Hz"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["enchen-boost-cortadora", "1more-p10-piston-fit-usb-c", "ugreen-hub-usb-c-6-en-1-4k30hz", "fifine-lavalier-m6-usb-c", "qcy-t13-anc"]
 ---
 

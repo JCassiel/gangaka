@@ -6,8 +6,8 @@ type: listicle
 title: "¿Bocina, reloj o freidora? Regalos de MX$2,000 a MX$3,500"
 description: "Desde MX$2,077.96: freidora Ninja, JBL Flip 7, Huawei FreeClip 2, Bose SoundLink Flex II y Nothing Ear en tiendas oficiales, con fecha de verificación."
 image: regalos-tech-2000-a-3500-mexico-2026.jpg
-image_alt: "Cajas de regalo tech en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Ninja Pro 4 en 1 Freidora de Aire 5 qt, JBL Flip 7, Huawei Watch Fit 5"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["ninja-pro-4-en-1-freidora-aire-5qt", "jbl-flip-7", "huawei-watch-fit-5", "huawei-freeclip-2", "bose-soundlink-flex-ii", "nothing-ear", "ninja-crispi-freidora-aire"]
 ---
 

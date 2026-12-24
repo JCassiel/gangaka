@@ -6,8 +6,8 @@ type: listicle
 title: "Qué cambia entre estos celulares Galaxy de MX$12,500 o más"
 description: "Regalo grande sin pagar de más: S26 FE MX$14,159.18, S25 Ultra MX$15,499 y MSI Claw 8 AI+ MX$18,904, precios verificados con fecha en tiendas oficiales."
 image: regalos-tech-12500-o-mas-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Samsung Galaxy S26 FE 5G 256 GB, Samsung Galaxy S25 Ultra 256 GB, Samsung Galaxy S26 Ultra 512 GB"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["samsung-galaxy-s26-fe", "samsung-galaxy-s25-ultra", "samsung-galaxy-s26-ultra"]
 ---
 

@@ -6,8 +6,8 @@ type: listicle
 title: "¿Webcam barata o una mejor luz? Qué cambia en tus videollamadas"
 description: "Webcam barata sí, pero revisa checkout, enfoque y reseñas. Verificadas en Gangaka desde MX$461.97 en tiendas oficiales, con fecha por producto."
 image: cuando-no-comprar-webcam-barata-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "FIFINE K420 Webcam 1440p QHD con micrófono y trípode, UGREEN Webcam USB 2K HD con micrófonos duales"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["fifine-k420-webcam", "ugreen-webcam-2k"]
 ---
 

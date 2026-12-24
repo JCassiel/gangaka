@@ -6,8 +6,8 @@ type: listicle
 title: "¿Una tablet barata alcanza para estudiar y trabajar?"
 description: "Tablet barata sí, pero no para todo: RAM, almacenamiento y lápiz/teclado aparte. Verificadas en Gangaka desde MX$2,398.77 en tiendas oficiales."
 image: cuando-no-comprar-tablet-barata-mexico-2026.jpg
-image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
-image_credit: "Ilustración de Gangaka"
+image_alt: "Cubot Tab 65 10.1" 12GB/128GB con Teclado y Mouse Bluetooth, Xiaomi Redmi Pad 2 4/128 GB, Xiaomi Pad 7 8/256 GB"
+image_credit: "Montaje de Gangaka con fotos del catálogo"
 buy_products: ["cubot-tab-65", "xiaomi-redmi-pad-2", "xiaomi-pad-7"]
 ---
 
