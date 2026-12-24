@@ -4267,3 +4267,6 @@ h1{letter-spacing:-.02em;line-height:1.05}
 /* Nav centrado estilo (23 dic 2026) */
 header nav,.site-nav{display:flex!important;justify-content:space-evenly!important;align-items:center!important;width:100%}
 header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing:.04em;padding:12px 4px;border-radius:999px}
+
+/* Swipe cabe en pantalla (23 dic 2026) */
+@media(max-width:640px){#swipe-title{font-size:1.6rem;margin:8px 0}.swipe-intro,.descubre-intro{display:none}}
