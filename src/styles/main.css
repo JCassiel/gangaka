@@ -4180,8 +4180,10 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
   cursor: pointer;
 }
 
-.product-card[data-value] .product-card-name a::after {
-  content: none;
+.product-card > .product-card-action,
+.product-card-extras {
+  position: relative;
+  z-index: 1;
 }
 
 .product-card > .product-card-action {
