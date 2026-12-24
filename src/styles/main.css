@@ -4249,3 +4249,7 @@ html[data-color="light"] h1{color:#0b3d1e!important}
 html:not([data-color="light"]) h1{color:#c8f169!important}
 html[data-color="light"] body{background-color:#f2efe6;color:#0e1513}
 html:not([data-color="light"]) body{background-color:#070b08;color:#f2f5ef}
+
+/* Tarjetas claro oscuro (23 dic 2026) */
+html[data-color="light"] .product-card{background:#fffdf6!important;color:#0e1513!important}
+html:not([data-color="light"]) .product-card{background:#101611!important;color:#f2f5ef!important}
