@@ -1,56 +1,20 @@
 <!-- src/templates/index.html -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">RADAR DE PRECIOS · LATINOAMÉRICA</p>
-      <h1>{{ h1 }}</h1>
-      <p class="hero-subtitle">{{ subtitle }}</p>
-      <div class="hero-swipe">
-        <a class="hero-swipe-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Descubre gangas deslizando</a>
-        <div class="mini-card" aria-hidden="true"><i>ME GUSTA →</i><b>Ganga verificada</b><span>Precio con fecha</span></div>
-      </div>
-    </div>
-
-    {{{ radar_panel_html }}}
+<section class="home-intro container" aria-labelledby="home-title">
+  <h1 id="home-title">{{ h1 }}</h1>
+  <p>{{ subtitle }}</p>
+  <div class="hero-swipe">
+    <a class="hero-swipe-btn" href="/descubre/?utm_source=home&amp;utm_medium=hero">Descubre gangas deslizando</a>
   </div>
-</section>
-
-<section class="section-block container" aria-labelledby="titulo-nichos">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">CATEGORÍAS</p>
-      <h2 id="titulo-nichos">Explora por categoría</h2>
-    </div>
-  </div>
-  <div class="niche-grid">
-    <article class="niche-card niche-card--tech">
-      <div class="niche-card-top">
-        <span class="eyebrow">TECH · ACTIVO</span>
-        <span class="niche-count">{{ tech_count }} productos seguidos</span>
-      </div>
-      <h3><a href="/tech/">Tecnología</a></h3>
-      <p class="niche-card-desc">Handhelds, consolas, juegos, audio y hardware para PC, con seguimiento real de precios e historial verificado.</p>
-      <span class="niche-enter" aria-hidden="true">Abrir radar de tecnología →</span>
-    </article>
-
-    <article class="niche-card niche-card--fitness">
-      <div class="niche-card-top">
-        <span class="eyebrow">FITNESS · ACTIVO</span>
-        <span class="niche-count">{{ fitness_count }} productos seguidos</span>
-      </div>
-      <h3><a href="/fitness/">Deporte y fitness</a></h3>
-      <p class="niche-card-desc">Suplementos, equipo de entrenamiento y wearables con precio verificado y seguimiento real de precios.</p>
-      <span class="niche-enter" aria-hidden="true">Ver sección →</span>
-    </article>
-  </div>
+  <nav class="home-categories" aria-label="Categorías de ofertas">
+    <a href="/tech/">Tecnología</a>
+    <a href="/fitness/">Deporte y fitness</a>
+  </nav>
 </section>
 
 <section class="section-block container" aria-labelledby="titulo-ofertas">
   <div class="section-head">
     <div>
-      <p class="eyebrow">OFERTAS DESTACADAS</p>
       <h2 id="titulo-ofertas">Ofertas con precio verificado</h2>
-      <p class="section-note">Las mejores de hoy, ordenadas por calidad-precio.</p>
     </div>
     <span class="section-counter">{{ products_verified }} con precio verificado</span>
   </div>
@@ -122,7 +86,11 @@
   <nav class="pagination" data-pagination aria-label="Paginación" hidden></nav><p style="text-align:center;margin:36px 0"><a class="community-btn" href="/descubre/" style="font-size:1.2rem;padding:18px 36px">Ver todas las ofertas →</a></p>
 </section>
 
-{{{ flash_html }}}
+<details class="container home-more">
+  <summary>Más de Gangaka</summary>
+  {{{ radar_panel_html }}}
+
+  {{{ flash_html }}}
 
 <section class="container section-block" aria-label="Modo del día">
   <div id="modo-dia" style="border-radius:28px;padding:36px;background:#f3e9d2;color:#1c2b1a">
@@ -139,6 +107,8 @@
     <a class="home-puerta home-puerta--banda" href="/cazadores/"><span>⭐</span><strong>La banda opina</strong><small>La comunidad califica productos con estrellas y comentarios. Opina y gana puntos. →</small></a>
   </div>
 </section>
+
+</details>
 
 <section class="section-block container" aria-label="Frescura de datos y monetización">
   <p class="trust-banner" role="note">Precios verificados con fuente y fecha en cada ficha · Enlaces de afiliado sin costo extra para ti. <a href="/como-verificamos/">Cómo verificamos →</a></p>

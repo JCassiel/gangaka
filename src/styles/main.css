@@ -4012,7 +4012,7 @@ html[data-color="light"] .header-actions .theme-icon-moon{display:block}
 .footer-cols a:hover{text-decoration:underline}
 @media(max-width:640px){.footer-cols{grid-template-columns:1fr 1fr}.footer-top{flex-direction:column;gap:28px}}
 
-/* Cápsulas y movimiento suave estilo Humans Wanted (Cassiel, 23 dic 2026) */
+/* Cápsulas y movimiento suave estilo Humans Wanted (23 dic 2026) */
 button,.btn,a[class*="btn"],.chip,.badge,.meta-chip,.radar-badge,.filter-chip,.comunidad-btn{border-radius:999px !important}
 button,.btn,a[class*="btn"]{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 button:hover,.btn:hover,a[class*="btn"]:hover{transform:translateY(-2px)}
@@ -4117,6 +4117,52 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 
 /* Home corta estilo Apple (23 dic 2026) */
 .section-block{margin-top:72px;margin-bottom:72px}
-.product-card{background:#f5f5f7}
+.product-card{background:var(--superficie)}
 #modo-dia{background:#0f0f11!important;color:#f5f5f7!important}
 #modo-dia .eyebrow{color:#c8f169}
+
+.home-intro {
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) 1.5rem;
+  text-align: center;
+}
+
+.home-intro h1 {
+  margin: 0 auto;
+  max-width: 15ch;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.home-intro p {
+  max-width: 42ch;
+  margin: .9rem auto 1.25rem;
+  color: var(--tinta-2);
+}
+
+.home-intro .hero-swipe {
+  justify-content: center;
+  margin: 0;
+}
+
+.home-categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-top: .6rem;
+}
+
+.home-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.home-more > summary {
+  display: list-item;
+  padding: .8rem 0;
+  border-block-start: 1px solid var(--linea);
+  cursor: pointer;
+}
