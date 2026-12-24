@@ -4211,31 +4211,3 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
   margin-top: var(--sp-2);
   padding-top: var(--sp-2);
 }
-
-/* Hero con personalidad (23 dic 2026) */
-body{background-image:radial-gradient(rgba(20,60,30,.05) 1px,transparent 1px);background-size:22px 22px}
-h1{color:#0b3d1e}
-.hero a[href*="descubre"],.btn-primary{font-size:1.25rem;padding:20px 36px;border-radius:999px;font-weight:800}
-
-/* Final compacto + header centrado (23 dic 2026) */
-.trust-banner{margin:24px auto;padding:18px 22px;border:1px solid rgba(120,115,95,.22);border-radius:20px;max-width:720px;text-align:center}
-details{margin:16px auto}
-section{margin-top:48px;margin-bottom:48px}
-nav a{text-align:center}
-
-/* Hero fuerte (23 dic 2026) */
-body{background-image:radial-gradient(rgba(11,61,30,.14) 1.6px,transparent 1.6px);background-size:20px 20px}
-.hero-swipe-btn{font-size:1.45rem!important;padding:24px 44px!important;border-radius:999px!important;font-weight:900!important;display:inline-block}
-.home-categories{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.home-categories a{border:2px solid #0b3d1e;border-radius:999px;padding:14px 28px;font-weight:800;text-decoration:none;color:#0b3d1e;background:#fff}
-
-/* Header centrado (23 dic 2026) */
-header nav{display:flex;justify-content:space-around;align-items:center;text-align:center}
-header nav a{flex:1;text-align:center}
-
-/* Titulo modo oscuro (23 dic 2026) */
-@media (prefers-color-scheme:dark){h1{color:#c8f169}}
-
-/* Titulo ambos modos (23 dic 2026) */
-h1{color:#0b3d1e!important}
-@media (prefers-color-scheme:dark){h1{color:#c8f169!important}}
