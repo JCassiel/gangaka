@@ -4284,3 +4284,9 @@ header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing
 
 /* Swipe sin solape v3.3.4 (23 dic 2026) */
 @media(max-width:640px){.swipe-actions{position:static;margin-top:14px}.deck{max-height:none}}
+
+/* Header una linea v3.3.5 (23 dic 2026) */
+@media(max-width:640px){
+header nav a{font-size:.72rem;padding:8px 2px}
+header{padding-top:8px;padding-bottom:8px}
+}
