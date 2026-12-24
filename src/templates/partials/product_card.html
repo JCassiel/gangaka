@@ -5,5 +5,13 @@
   {{{ card_price }}}
   {{{ card_minimum }}}
   {{{ card_value }}}
-  <a class="product-card-cta" href="/producto/{{ slug }}/">Ver oferta →</a>
+  <a class="product-card-action" href="/producto/{{ slug }}/" aria-label="Ver oferta de {{ name }}">Ver oferta</a>
+  <details class="product-card-extras">
+    <summary>Más opciones</summary>
+    {{{ card_provenance }}}
+    {{{ vote_html }}}
+    <div class="product-card-foot">
+      {{{ card_share }}}
+    </div>
+  </details>
 </article>
