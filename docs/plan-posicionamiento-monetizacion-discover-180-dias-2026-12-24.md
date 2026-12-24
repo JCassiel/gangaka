@@ -15,3 +15,12 @@ Para evitar duplicación divergente entre repositorios, el plan completo (diagn�
   3. Auditar imágenes `>=1200px` y titulares estilo Xataka (sin clickbait) en las 10 comparativas/noticias con mayor potencial.
   4. Medir clics salientes reales (`/api/clicks`) hacia Amazon MX, Mercado Libre MX y AliExpress Portals, y activar el puente desde las guías de equipo remoto de TrabajaIA.
 - **Cadencia objetivo:** 2 noticias/bajadas verificadas + 1 comparativa/lista útil + 3 actualizaciones de fichas evergreen por semana en fase 0–30 días (ver escalado 31–90 y 91–180 en el documento maestro).
+
+## Estado de ejecución — Fase 0–30 días (2026-12-24)
+
+- **Completado en Gangaka (`master`, sin deploy):**
+  - `53d0366`: `author` JSON-LD cambiado a `@type: Person` (`Cassiel`, `/como-verificamos/`) + bio editorial visible `.author-bio` y divulgación de afiliados en blog/noticias.
+  - `2b48922`: guía Discover `data/posts/guia-audifonos-anc-trabajo-remoto-mexico-2026.md` (`/blog/guia-audifonos-anc-trabajo-remoto-mexico-2026/`) con precios verificados de `data/products.json`.
+- **Auditoría de imágenes (`src/assets/blog/`):** 119/119 imágenes `>=1200px` de ancho.
+- **Bitácora completa, pendientes bloqueados y fases 31–180:** ver sección 8 del documento maestro en `JCassiel/empleos-ia-latam`.
+
