@@ -4257,3 +4257,9 @@ html:not([data-color="light"]) .product-card{background:#101611!important;color:
 /* Textura ambos modos (23 dic 2026) */
 html[data-color="light"] body{background-image:radial-gradient(rgba(11,61,30,.12) 1.4px,transparent 1.4px);background-size:20px 20px}
 html:not([data-color="light"]) body{background-image:radial-gradient(rgba(200,241,105,.10) 1.4px,transparent 1.4px);background-size:20px 20px}
+
+/* Botones con personalidad (23 dic 2026) */
+.hero-swipe-btn{font-size:1.15rem!important;padding:16px 32px!important;box-shadow:0 8px 24px rgba(200,241,105,.35)}
+.home-categories{flex-direction:row;flex-wrap:nowrap}
+.home-categories a{padding:10px 20px;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h1{letter-spacing:-.02em;line-height:1.05}
