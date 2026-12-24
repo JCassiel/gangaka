@@ -4290,3 +4290,13 @@ header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing
 header nav a{font-size:.72rem;padding:8px 2px}
 header{padding-top:8px;padding-bottom:8px}
 }
+
+/* Header una linea real v3.3.6 (23 dic 2026) */
+@media(max-width:640px){
+.header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px}
+.brand-name{font-size:1.05rem}
+.site-nav--primary{display:flex!important;gap:2px;flex:1;justify-content:center}
+.site-nav--primary a{font-size:.68rem!important;padding:6px 4px!important;white-space:nowrap}
+.header-actions{display:flex;gap:2px}
+.header-actions .button{width:34px;height:34px;padding:0}
+}
