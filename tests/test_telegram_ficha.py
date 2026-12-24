@@ -12,3 +12,15 @@ def test_blog_enlaza_swipe_y_hoy():
     html = (ROOT / "src/templates/blog_post.html").read_text(encoding="utf-8")
     assert "/descubre/?utm_source=blog" in html
     assert "/hoy/?utm_source=blog" in html
+
+
+def test_blog_hub_reyes_por_presupuesto():
+    html = (ROOT / "src/templates/blog_index.html").read_text(encoding="utf-8")
+    assert "Reyes por presupuesto" in html
+    for slug in [
+        "regalos-tech-menos-500-mexico-2026",
+        "regalos-tech-500-a-1000-mexico-2026",
+        "regalos-tech-12500-o-mas-mexico-2026",
+    ]:
+        assert f"/blog/{slug}/" in html
+        assert (ROOT / "data/posts" / f"{slug}.md").exists()
