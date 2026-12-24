@@ -2881,5 +2881,76 @@ window.gangakaMotion.withViewTransition = function (fn) {
   }
 })();
 
+/* Phase 4: Filters — sliding active pill & quick budget chips */
+(function () {
+  var bar = document.querySelector("#filtros-home");
+  if (!bar) return;
+
+  // Budget chips synced with [data-max-budget]
+  var budgetInput = bar.querySelector("[data-max-budget]");
+  var chips = Array.from(bar.querySelectorAll("[data-budget-chip]"));
+  function syncChips() {
+    var val = budgetInput ? (budgetInput.value || "").trim() : "";
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-budget-chip") === val ? "true" : "false");
+    });
+  }
+  if (budgetInput && chips.length) {
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var targetVal = chip.getAttribute("data-budget-chip") || "";
+        budgetInput.value = (budgetInput.value || "").trim() === targetVal ? "" : targetVal;
+        syncChips();
+        budgetInput.dispatchEvent(new Event("input", { bubbles: true }));
+        budgetInput.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+    budgetInput.addEventListener("input", syncChips);
+    syncChips();
+  }
+
+  // Sliding active pill inside [data-filter-categories]
+  var catWrap = bar.querySelector("[data-filter-categories]");
+  if (!catWrap) return;
+  var pill = document.createElement("span");
+  pill.className = "filter-active-pill";
+  pill.setAttribute("aria-hidden", "true");
+  pill.style.opacity = "0";
+  catWrap.insertBefore(pill, catWrap.firstChild);
+
+  function movePill() {
+    var active = catWrap.querySelector(".filter-btn.is-active");
+    if (!active || active.offsetParent === null) {
+      pill.style.opacity = "0";
+      return;
+    }
+    var wrapRect = catWrap.getBoundingClientRect();
+    var btnRect = active.getBoundingClientRect();
+    var x = btnRect.left - wrapRect.left;
+    var y = btnRect.top - wrapRect.top;
+    pill.style.width = btnRect.width + "px";
+    pill.style.height = btnRect.height + "px";
+    pill.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
+    pill.style.opacity = "1";
+  }
+
+  catWrap.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("[data-filter-category]")) {
+      requestAnimationFrame(movePill);
+    }
+  });
+  var toggleBtn = document.getElementById("filters-toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      requestAnimationFrame(movePill);
+    });
+  }
+  window.addEventListener("resize", function () {
+    requestAnimationFrame(movePill);
+  });
+  requestAnimationFrame(movePill);
+})();
+
+
 
 

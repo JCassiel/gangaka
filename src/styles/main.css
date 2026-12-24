@@ -6114,5 +6114,99 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   }
 }
 
+/* =====================================================================
+   Phase 4: Filters — Sliding Pill, Animated Panel, Budget Chips & Joya
+   ===================================================================== */
+[data-filter-categories] {
+  position: relative;
+}
+.filter-active-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  border: 1px solid var(--acento-borde);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform var(--motion-base) var(--motion-ease-out),
+    width var(--motion-base) var(--motion-ease-out),
+    height var(--motion-base) var(--motion-ease-out),
+    opacity var(--motion-fast) var(--motion-ease-out);
+}
+[data-filter-categories] .filter-btn {
+  position: relative;
+  z-index: 1;
+}
+
+#filtros-home:not(.filters--collapsed):not([hidden]) {
+  animation: filter-panel-in var(--motion-base) var(--motion-ease-out) both;
+}
+@keyframes filter-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.budget-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.budget-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie-2);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out);
+}
+.budget-chip:hover {
+  border-color: var(--acento-texto);
+}
+.budget-chip[aria-pressed="true"] {
+  background: var(--acento);
+  color: var(--acento-tinta);
+  border-color: var(--acento);
+}
+.budget-chip:focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 2px;
+}
+
+.feed-joya {
+  position: relative;
+  border: 1px solid var(--acento-borde) !important;
+  box-shadow: 0 0 0 1px var(--acento-suave), 0 12px 30px rgba(0, 0, 0, 0.14);
+  background: linear-gradient(155deg, var(--acento-suave), var(--superficie) 55%);
+}
+.feed-joya .eyebrow {
+  color: var(--acento-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-active-pill {
+    transition: none !important;
+  }
+  #filtros-home:not(.filters--collapsed):not([hidden]) {
+    animation: none !important;
+  }
+}
+
+
 
 
