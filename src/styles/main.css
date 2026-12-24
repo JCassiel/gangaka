@@ -4114,3 +4114,9 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 
 #modo-dia{margin:64px 0}
 .home-puertas{margin:64px 0}
+
+/* Home corta estilo Apple (23 dic 2026) */
+.section-block{margin-top:72px;margin-bottom:72px}
+.product-card{background:#f5f5f7}
+#modo-dia{background:#0f0f11!important;color:#f5f5f7!important}
+#modo-dia .eyebrow{color:#c8f169}
