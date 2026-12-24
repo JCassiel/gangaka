@@ -24,3 +24,8 @@ def test_blog_hub_reyes_por_presupuesto():
     ]:
         assert f"/blog/{slug}/" in html
         assert (ROOT / "data/posts" / f"{slug}.md").exists()
+
+
+def test_hoy_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/hoy.html").read_text(encoding="utf-8")
+    assert "https://t.me/gangakaoficial" in html
