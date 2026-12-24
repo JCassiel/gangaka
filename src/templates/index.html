@@ -1,14 +1,14 @@
 <!-- src/templates/index.html -->
 <section class="home-intro container" aria-labelledby="home-title">
-  <h1 id="home-title">{{ h1 }}</h1>
-  <p>{{ subtitle }}</p>
-  <div class="hero-swipe">
-    <a class="hero-swipe-btn" href="/descubre/?utm_source=home&amp;utm_medium=hero">Descubre gangas deslizando</a>
+  <div class="home-intro-panel">
+    <h1 id="home-title">{{ h1 }}</h1>
+    <p>{{ subtitle }}</p>
+    <a class="home-discover" href="/descubre/?utm_source=home&amp;utm_medium=hero">Descubre gangas deslizando <span class="home-arrow" aria-hidden="true"></span></a>
+    <nav class="home-categories" aria-label="Categorías de ofertas">
+      <a href="/tech/">Tecnología <span class="home-arrow" aria-hidden="true"></span></a>
+      <a href="/fitness/">Deporte y fitness <span class="home-arrow" aria-hidden="true"></span></a>
+    </nav>
   </div>
-  <nav class="home-categories" aria-label="Categorías de ofertas">
-    <a href="/tech/">Tecnología</a>
-    <a href="/fitness/">Deporte y fitness</a>
-  </nav>
 </section>
 
 <section class="section-block container" aria-labelledby="titulo-ofertas">
