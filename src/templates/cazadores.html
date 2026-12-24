@@ -1,13 +1,15 @@
 <section class="container section-block cazadores-page">
-  <h1>Tu perfil</h1>
-  <p class="page-subtitle">Consulta tus aportes y tu progreso.</p>
+  <header class="cazadores-heading">
+    <h1>Tu perfil</h1>
+    <p class="page-subtitle">Consulta tus aportes y tu progreso.</p>
+  </header>
 
   <div class="cazadores-layout">
     <section class="community-box cazadores-panel" aria-labelledby="perfil-cazador">
       <h2 id="perfil-cazador">Mi perfil</h2>
       <p data-cazador-empty>El perfil se carga desde este navegador.</p>
-      <div data-cuenta-google style="margin:12px 0">
-        <p style="font-size:14px;margin-bottom:10px"><strong>Guarda tu perfil en tu cuenta</strong> para llevarlo a cualquier dispositivo. Sin cuenta, queda solo en este navegador.</p>
+      <div class="cazadores-account" data-cuenta-google>
+        <p><strong>Guarda tu perfil en tu cuenta</strong> para llevarlo a cualquier dispositivo. Sin cuenta, queda solo en este navegador.</p>
         <div id="google-btn"></div>
       </div>
       <div id="mi-cazador" hidden>
@@ -24,20 +26,20 @@
           <div><dt>Ofertas vistas</dt><dd id="cazador-vistas">0</dd></div>
           <div><dt>Cazando desde</dt><dd id="cazador-desde">hoy</dd></div>
         </dl>
-        <div style="margin-top:16px">
-          <p style="font-weight:800;margin-bottom:8px">Tu progreso al siguiente nivel</p>
-          <div style="height:18px;border-radius:999px;background:rgba(120,115,95,.2);overflow:hidden"><div id="cazador-progreso" style="height:100%;width:8%;border-radius:999px;background:#7ac74f;transition:width .6s ease"></div></div>
-          <p id="cazador-progreso-texto" style="margin-top:8px"></p>
+        <div class="cazadores-progress">
+          <p class="cazadores-progress-label">Tu progreso al siguiente nivel</p>
+          <div class="cazadores-progress-track" aria-hidden="true"><div id="cazador-progreso"></div></div>
+          <p id="cazador-progreso-texto"></p>
         </div>
       </div>
       <div class="cazadores-actions">
         <a class="community-btn" href="/descubre/">Descubrir gangas y opinar</a>
         <a class="community-btn cazadores-secondary" href="/seguimientos/">Mi lista y precios</a>
       </div>
-      <div style="margin-top:16px">
+      <div class="cazadores-idea">
         <h3>💡 ¿Viste un error o tienes una idea?</h3>
         <p>Cuéntanos y gana <strong>+25 puntos</strong>. Leemos todo e implementamos lo que se pueda.</p>
-        <input id="idea-texto" type="text" maxlength="180" placeholder="Ej. Un precio se ve mal en mi teléfono" style="width:100%;padding:14px;font-size:1.05rem;border-radius:12px;margin-bottom:8px" aria-label="Tu idea">
+        <input id="idea-texto" type="text" maxlength="180" placeholder="Ej. Un precio se ve mal en mi teléfono" aria-label="Tu idea">
         <button type="button" id="idea-btn" class="community-btn">Enviar idea (+25 pts)</button>
         <p id="idea-estado" role="status"></p>
       </div>
@@ -58,8 +60,8 @@
     </details>
   </div>
 
-  <section class="community-box cazadores-panel" aria-labelledby="actividad-cazadores">
+  <section class="community-box cazadores-panel cazadores-activity" aria-labelledby="actividad-cazadores">
     <h2 id="actividad-cazadores">Aportes de hoy</h2>
-    <p id="podio-hoy">Los aportes aparecerán aquí.</p>
+    <div id="podio-hoy"><p>Los aportes aparecerán aquí.</p></div>
   </section>
 </section>

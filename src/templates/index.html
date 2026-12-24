@@ -18,11 +18,14 @@
     </div>
     <span class="section-counter">{{ products_verified }} con precio verificado</span>
   </div>
-  <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-home" hidden>
-    <span class="filters-toggle-label">Filtros</span>
-    <span class="filters-count" id="filters-count" hidden>0</span>
-    <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
-  </button>
+  <div class="home-offers-toolbar">
+    <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-home" hidden>
+      <span class="filters-toggle-label">Filtros</span>
+      <span class="filters-count" id="filters-count" hidden>0</span>
+      <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="store-chips" data-store-chips role="group" aria-label="Filtrar por tienda en un toque" hidden></div>
+  </div>
   <div class="filter-bar" id="filtros-home" data-filter-bar hidden>
     <div class="filter-group" role="search">
       <label class="eyebrow" for="buscar-home">BUSCAR</label>
@@ -76,7 +79,6 @@
     </div>
     <p class="filter-count" data-filter-count aria-live="polite"></p>
   </div>
-  <div class="store-chips" data-store-chips role="group" aria-label="Filtrar por tienda en un toque" hidden></div>
   <p class="bajadas-visita" data-bajadas-visita hidden><span data-bajadas-txt></span><button type="button" data-bajadas-btn aria-pressed="false">Ver bajadas ›</button></p>
   <p class="bajadas-visita" data-entra-presupuesto hidden><span data-entra-txt></span><button type="button" data-entra-btn aria-pressed="false">Verlos ›</button></p>
   <div class="product-grid" data-product-grid data-home-catalog>

@@ -1804,50 +1804,6 @@ html:not(.js) .site-nav--menu a {
   }
 }
 
-/* Hero compacto en móvil para nicho y categoría (3 dic 2026): el
-   usuario común entra y ve los productos sin bajar. Menos padding,
-   título más chico, descripción recortada a 2 líneas y las píldoras
-   de confianza no esenciales escondidas (el conteo de productos se
-   mantiene visible; en escritorio todo sigue como hoy). */
-@media (max-width: 767px) {
-  .niche-hero--catalog {
-    padding: var(--sp-2) 0;
-  }
-
-  .niche-hero--catalog .breadcrumb {
-    margin-bottom: var(--sp-1);
-  }
-
-  .niche-hero--catalog .eyebrow {
-    margin-bottom: var(--sp-1);
-  }
-
-  .niche-hero--catalog h1 {
-    font-size: 1.45rem;
-    margin-bottom: var(--sp-1);
-  }
-
-  .niche-hero--catalog .page-subtitle {
-    font-size: 0.92rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .niche-hero--catalog .niche-meta-bar {
-    margin-top: var(--sp-2);
-  }
-
-  .niche-hero--catalog .meta-chip--trust {
-    display: none;
-  }
-}
-
-.niche-catalog {
-  padding-top: var(--sp-4);
-}
-
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -3752,10 +3708,6 @@ html:not(.js) .site-nav--menu a {
 .cazadores-layout { margin: var(--sp-4) 0; align-items: start; }
 .cazadores-page .cazadores-panel { margin: 0; }
 
-@media (min-width: 760px) {
-  .cazadores-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .cazadores-identity {
   display: flex;
   align-items: center;
@@ -3950,10 +3902,6 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 .value-confidence{display:none}
 .card-minimum{font-size:1rem;opacity:.85;margin:0}
 
-.cazadores-avatar{font-size:3.2rem;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#f3e9d2}
-.cazadores-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:20px}
-.cazadores-stats dt{font-weight:700;opacity:.75}
-.cazadores-stats dd{font-size:1.5rem;font-weight:800;margin:4px 0 0}
 
 /* Puertas protagonistas (23 dic 2026) */
 .home-puerta{position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end}
@@ -4002,28 +3950,14 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 
 .home-intro-panel {
   --hero-wash: color-mix(in srgb, var(--acento-texto) 11%, transparent);
-  --hero-dots: color-mix(in srgb, var(--acento-texto) 21%, transparent);
-  position: relative;
-  isolation: isolate;
-  padding: clamp(2.25rem, 6vw, 5rem) clamp(1rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 6vw, 5.25rem) clamp(1rem, 4vw, 3rem);
   border: 1px solid var(--linea);
   border-radius: clamp(1.5rem, 4vw, 2.75rem);
   background:
-    radial-gradient(ellipse at 50% 0%, var(--hero-wash), transparent 70%),
-    linear-gradient(145deg, var(--superficie-2), var(--superficie) 70%);
+    radial-gradient(ellipse at 50% 0%, var(--hero-wash), transparent 72%),
+    var(--superficie);
   box-shadow: 0 22px 60px -40px color-mix(in srgb, #000 55%, transparent);
   text-align: center;
-}
-
-.home-intro-panel::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(var(--hero-dots) 1px, transparent 1.5px) center / 18px 18px;
-  mask-image: radial-gradient(ellipse at top, #000, transparent 72%);
-  pointer-events: none;
-  content: "";
 }
 
 /* Prevalece sobre el color global del h1 en ambos temas. */
@@ -4032,7 +3966,7 @@ html .home-intro #home-title {
   max-width: 18ch;
   color: var(--tinta) !important;
   font-family: system-ui, sans-serif;
-  font-size: clamp(2.25rem, 7.8vw, 5.5rem);
+  font-size: clamp(2.35rem, 10vw, 6.5rem);
   font-weight: 700;
   line-height: .99;
   letter-spacing: -.065em;
@@ -4043,8 +3977,8 @@ html .home-intro #home-title {
   max-width: 47ch;
   margin: clamp(1rem, 3vw, 1.6rem) auto clamp(1.4rem, 4vw, 2.15rem);
   color: var(--tinta-2);
-  font-size: clamp(1rem, 2vw, 1.18rem);
-  line-height: 1.55;
+  font-size: clamp(.975rem, 2vw, 1.18rem);
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -4062,8 +3996,8 @@ html .home-intro #home-title {
 }
 
 .home-intro .home-discover {
-  min-height: 58px;
-  padding: .55rem .6rem .55rem 1.15rem;
+  min-height: 52px;
+  padding: .45rem .55rem .45rem 1rem;
   border-color: color-mix(in srgb, var(--acento-tinta) 20%, var(--acento));
   border-radius: 999px;
   background: linear-gradient(150deg, #e0fa90, transparent 75%), var(--acento);
@@ -4104,28 +4038,36 @@ html .home-intro #home-title {
 }
 
 .home-discover .home-arrow {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   background: var(--acento-tinta);
   color: var(--acento);
 }
 
 .home-categories {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem;
-  margin-top: 1rem;
+  max-width: 25rem;
+  margin: .75rem auto 0;
 }
 
 .home-intro .home-categories a {
-  min-height: 44px;
+  min-height: 46px;
+  justify-content: center;
   gap: .35rem;
-  padding: .55rem .6rem;
-  border-radius: .85rem;
+  padding: .45rem;
+  border-radius: 999px;
   background: var(--superficie);
   color: var(--tinta);
-  font-size: .9rem;
+  font-size: clamp(.78rem, 3.4vw, 1rem);
+  text-align: center;
+}
+
+.home-categories .home-arrow {
+  width: 1rem;
+  height: 1rem;
+  background: transparent;
 }
 
 .home-intro :is(.home-discover, .home-categories a):focus-visible {
@@ -4152,6 +4094,10 @@ html .home-intro #home-title {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-arrow {
+    transition: transform .25s ease;
+  }
+
   .home-intro-panel > * {
     animation: home-intro-enter .55s cubic-bezier(.2, .65, .3, 1) both;
   }
@@ -4168,6 +4114,10 @@ html .home-intro #home-title {
   @media (hover: hover) {
     .home-intro :is(.home-discover, .home-categories a):hover {
       translate: 0 -2px;
+    }
+
+    .home-intro a:hover .home-arrow {
+      transform: translateX(3px);
     }
   }
 
@@ -4278,3 +4228,436 @@ h1{letter-spacing:-.02em;line-height:1.05}
 
 /* Swipe sin solape v3.3.4 (23 dic 2026) */
 @media(max-width:640px){.swipe-actions{position:static;margin-top:14px}.deck{max-height:none}}
+
+.home-offers-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin-bottom: .875rem;
+}
+
+.home-offers-toolbar .store-chips {
+  min-width: 0;
+  gap: .25rem;
+  margin-right: -4px;
+  padding: 4px 4px 4px 0;
+  scrollbar-width: thin;
+}
+
+.home-offers-toolbar .store-chips::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+
+.home-offers-toolbar :is(.filters-toggle, .store-chip) {
+  flex: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 clamp(.3rem, 1.3vw, .9rem);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: 650 clamp(.75rem, 3.25vw, .9rem)/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.home-offers-toolbar .filters-toggle {
+  position: relative;
+  gap: .25rem;
+  border-radius: .8rem;
+}
+
+.home-offers-toolbar .filters-count {
+  position: absolute;
+  top: -.22rem;
+  right: -.14rem;
+  border-radius: 999px;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 .16rem;
+  font: inherit;
+  font-size: .68rem;
+}
+
+.home-offers-toolbar .store-chip b {
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-offers-toolbar :is(.store-chip.is-active, .filters-toggle[aria-expanded="true"]) {
+  border-color: var(--acento-texto);
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+}
+
+.home-offers-toolbar .store-chip:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .home-offers-toolbar :is(.filters-toggle, .store-chip):hover {
+    border-color: var(--acento-texto);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-offers-toolbar :is(.filters-toggle, .store-chip) {
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .18s ease;
+  }
+
+  #filtros-home:not(.filters--collapsed) {
+    animation: home-intro-enter .25s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-offers-toolbar :is(.filters-toggle, .filters-toggle-chevron, .store-chip) {
+    transition: none;
+  }
+}
+
+:is([data-home-catalog], .niche-catalog) .product-card {
+  min-width: 0;
+  background: var(--superficie);
+  border-color: var(--linea);
+}
+
+@media (max-width: 639px) {
+  :is([data-home-catalog], .niche-catalog .product-grid) {
+    gap: .625rem;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .product-card {
+    gap: .5rem;
+    padding: .625rem;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .product-card-name {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.3;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .card-price {
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .card-minimum {
+    font-size: .8rem;
+  }
+
+  :is([data-home-catalog], .niche-catalog) :is(.value-chip, .value-confidence) {
+    max-width: 100%;
+    font-family: system-ui, sans-serif;
+    font-size: .78rem;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .product-card-extras {
+    width: 100%;
+    margin: 0;
+  }
+
+  :is([data-home-catalog], .niche-catalog) .product-card-extras summary {
+    padding-block: .4rem;
+    align-content: center;
+  }
+
+  [data-home-catalog] > :is(.feed-surprise, .empty-state) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 899px) {
+  :is([data-home-catalog], .niche-catalog .product-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cazadores-page {
+  --profile-wash: color-mix(in srgb, #b98248 9%, var(--superficie));
+  max-width: 49rem;
+  margin-block: clamp(2rem, 5vw, 4rem);
+}
+
+.cazadores-heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+html .cazadores-heading h1 {
+  margin: 0;
+  color: var(--tinta) !important;
+  font: 700 clamp(2.8rem, 7vw, 4.75rem)/1 system-ui, sans-serif;
+  letter-spacing: -.06em;
+}
+
+.cazadores-heading .page-subtitle {
+  margin: .75rem auto 0;
+}
+
+.cazadores-page .cazadores-panel {
+  min-width: 0;
+  padding: clamp(1.125rem, 4vw, 2rem);
+  border-radius: 1.25rem;
+  background: var(--superficie);
+  box-shadow: 0 12px 32px -24px #0006;
+}
+
+.cazadores-panel :is(h2, h3) {
+  margin: 0 0 .5rem;
+  line-height: 1.25;
+}
+
+.cazadores-panel p {
+  margin: 0;
+  color: var(--tinta-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cazadores-account,
+.cazadores-progress {
+  display: grid;
+  gap: .65rem;
+  margin-block-start: 1rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border-radius: .9rem;
+  background: var(--profile-wash);
+}
+
+.cazadores-account p {
+  font-size: .925rem;
+}
+
+.cazadores-avatar {
+  background: var(--profile-wash);
+}
+
+.cazadores-stats {
+  margin: 1rem 0 0;
+}
+
+.cazadores-stats > div {
+  min-width: 0;
+  padding: .7rem;
+  border: 1px solid var(--linea);
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+
+.cazadores-stats dt {
+  font-size: .85rem;
+}
+
+.cazadores-stats dd {
+  font-size: clamp(1rem, 3.8vw, 1.3rem);
+}
+
+.cazadores-progress .cazadores-progress-label {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.cazadores-progress-track {
+  height: .55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--linea);
+}
+
+#cazador-progreso {
+  width: 8%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acento-texto);
+}
+
+.cazadores-actions {
+  gap: .65rem;
+}
+
+.cazadores-actions .community-btn {
+  font-size: 1rem;
+}
+
+.cazadores-idea {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.cazadores-idea h3 {
+  margin: 0;
+}
+
+.cazadores-idea input {
+  width: 100%;
+  min-height: 48px;
+  padding: .65rem .75rem;
+  border-radius: .75rem;
+  font: 1rem system-ui, sans-serif;
+}
+
+.cazadores-idea button {
+  justify-self: start;
+}
+
+#idea-estado:empty {
+  display: none;
+}
+
+.cazadores-levels summary {
+  font-weight: 700;
+}
+
+.cazadores-levels .cazadores-levels {
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .cazadores-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cazadores-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #cazador-progreso {
+    transition: width .55s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cazadores-page :is(.community-btn, .community-box button) {
+    transition: none;
+  }
+}
+
+.niche-hero--catalog {
+  margin: 0;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
+  background: var(--superficie);
+}
+
+.niche-hero--catalog .breadcrumb {
+  margin-bottom: .6rem;
+}
+
+.niche-hero--catalog .eyebrow {
+  margin-bottom: .25rem;
+}
+
+html .niche-hero--catalog h1 {
+  margin: 0 0 .45rem;
+  color: var(--tinta) !important;
+  font: 700 clamp(2.2rem, 6vw, 4.25rem)/1.04 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.niche-hero--catalog .page-subtitle {
+  max-width: 54ch;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.niche-hero--catalog :is(.niche-meta-bar, .category-chips) {
+  gap: .4rem;
+}
+
+.niche-hero--catalog .niche-meta-bar {
+  margin-top: .8rem;
+}
+
+.niche-hero--catalog .meta-chip {
+  padding: .2rem .55rem;
+  border-radius: .45rem;
+  font: 600 .72rem/1.35 system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.niche-hero--catalog .meta-chip--accent {
+  background: var(--acento-suave);
+}
+
+.niche-hero--catalog .category-chips a,
+:is(.niche-hero--catalog, .niche-catalog) .button {
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+.niche-hero--catalog .categories-toggle {
+  margin: .75rem 0 0;
+}
+
+.niche-hero--catalog .categories-panel.categories--open {
+  margin-top: .5rem;
+}
+
+.niche-catalog {
+  margin-block: 0 clamp(2rem, 5vw, 4rem);
+  padding-top: clamp(.875rem, 2vw, 1.25rem);
+}
+
+.niche-catalog .filters-toggle {
+  margin-bottom: .75rem;
+}
+
+.niche-catalog .filter-bar {
+  border-radius: 1rem;
+}
+
+@media (min-width: 768px) {
+  .niche-catalog .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    align-items: end;
+    gap: .75rem 1rem;
+  }
+
+  .niche-catalog .filter-bar:is([hidden], .filters--collapsed) {
+    display: none;
+  }
+
+  .niche-catalog .filter-group {
+    min-width: 0;
+  }
+
+  .niche-catalog :is(.filter-search, .filter-sort) {
+    width: 100%;
+    min-width: 0;
+    padding-inline: .75rem;
+    font-size: .9rem;
+  }
+
+  .niche-catalog :is([data-filter-categories], .filter-count) {
+    grid-column: 1 / -1;
+  }
+}
+
+.cazadores-activity {
+  overflow-wrap: anywhere;
+}
+
+.cazadores-activity :is(#podio-hoy, .cazadores-feed) > p + p {
+  margin-top: .65rem;
+  padding-top: .65rem;
+  border-top: 1px solid var(--linea);
+}
+
+.cazadores-feed {
+  margin-top: 1rem;
+}

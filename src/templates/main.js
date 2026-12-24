@@ -680,17 +680,20 @@
         const cur = counts.get(id) || { label: card.getAttribute("data-store-label") || id, n: 0 };
         cur.n++; counts.set(id, cur);
       });
-      const top = Array.from(counts.entries()).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+      const preferred = ["aliexpress", "mercadolibre-mx"];
+      const rank = id => preferred.includes(id) ? preferred.indexOf(id) : preferred.length;
+      const top = Array.from(counts.entries())
+        .sort((a, b) => rank(a[0]) - rank(b[0]) || b[1].n - a[1].n)
+        .slice(0, 8);
       if (top.length > 1) {
         const mk = (id, label, n) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "store-chip";
           b.setAttribute("data-store-chip", id);
           b.setAttribute("aria-pressed", "false");
-          b.innerHTML = "";
-          b.append(document.createTextNode(label + " "));
+          b.append(document.createTextNode(label));
           const strong = document.createElement("b"); strong.textContent = String(n);
-          b.append(strong);
+          b.append(" ", strong);
           b.addEventListener("click", () => {
             activeStore = id; page = 1;
             if (storeSelect) storeSelect.value = id;
@@ -829,14 +832,12 @@
       });
     }
 
-    // Estado inicial del panel: colapsado en móvil (<768 px) salvo que
-    // ya haya filtros activos (entonces se muestra para que se vean);
-    // abierto en escritorio. Solo se fija una vez: después manda el
-    // botón, no cada apply().
+    // En portada, catálogos de categoría y móvil, mostrar primero los
+    // productos salvo que ya haya filtros activos. Después manda el botón.
     if (filtersToggle && !filtersInitDone) {
       filtersInitDone = true;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
-      const compact = isMobile || grid.hasAttribute("data-home-catalog");
+      const compact = isMobile || grid.matches("[data-home-catalog], .niche-catalog > .product-grid");
       setFiltersCollapsed(filtersStartCollapsed(compact, countActiveFilters()));
       filtersToggle.addEventListener("click", () => {
         setFiltersCollapsed(!(bar && bar.classList.contains("filters--collapsed")));
@@ -2329,8 +2330,8 @@ window.gangakaEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').
 window.gangakaComunidad=function(action,product,text){var m=me();if(!m)return;fetch('/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({alias:m.alias,emoji:m.emoji,product:product,action:action,text:text||''})}).catch(function(){});};
 var podio=document.getElementById('podio-hoy');
 if(podio){fetch('/api/comunidad').then(function(r){return r.json();}).then(function(d){
-if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p style="font-size:1.2rem">'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
-if(d.feed&&d.feed.length){var f=document.createElement('div');f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en '+window.gangakaEsc(String(x.product).replace(/-/g,' '))+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');podio.after(f);}
+if(d.podio&&d.podio.length){podio.innerHTML=d.podio.map(function(p,i){return '<p>'+(i+1)+'. '+window.gangakaEsc(p.emoji)+' <strong>'+window.gangakaEsc(p.alias)+'</strong> · '+window.gangakaEsc(p.points)+' pts</p>';}).join('');}
+if(d.feed&&d.feed.length){var f=document.createElement('div');f.className='cazadores-feed';f.innerHTML='<h2>La banda opina</h2>'+d.feed.slice(0,10).map(function(x){return '<p>'+window.gangakaEsc(x.emoji)+' <strong>'+window.gangakaEsc(x.alias)+'</strong> · '+window.gangakaEsc(String(x.action).replace(/_/g,' '))+' en '+window.gangakaEsc(String(x.product).replace(/-/g,' '))+(x.text?': “'+window.gangakaEsc(x.text)+'”':'')+'</p>';}).join('');podio.after(f);}
 }).catch(function(){});}
 var box=document.querySelector('.community-box');
 if(box&&location.pathname.indexOf('/producto/')===0){var id=location.pathname.split('/')[2];

@@ -3447,9 +3447,8 @@ def test_nicho_categorias_colapsables(tmp_path):
     a 390 px y la primera tarjeta empezaba a 660 px. Ahora las chips
     viven detrás de un botón «Categorías» (con contador y chevron) en
     móvil; en escritorio siguen visibles como fila y el botón se
-    esconde. El hero se compacta en móvil (nicho y categoría): menos
-    padding, título más chico, descripción a 2 líneas y las píldoras
-    de confianza no esenciales escondidas (el conteo se mantiene)."""
+    esconde. El hero de nicho y categoría usa espaciado fluido y
+    conserva la descripción completa y las píldoras de confianza."""
     niche = (REPO / "src" / "templates" / "niche.html").read_text(encoding="utf-8")
     assert 'class="niche-hero niche-hero--catalog"' in niche
     assert 'id="categories-toggle"' in niche
@@ -3482,7 +3481,7 @@ def test_nicho_categorias_colapsables(tmp_path):
     assert 'matchMedia("(max-width: 767px)")' in js
     # CSS: botón con badge y chevron, panel animado con entrada
     # escalonada, sin-JS visible, botón escondido en escritorio,
-    # hero compacto solo en móvil y solo en nicho/categoría.
+    # hero fluido con descripción completa en nicho/categoría.
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
     assert ".categories-toggle" in css
     assert ".categories-count" in css
@@ -3494,9 +3493,9 @@ def test_nicho_categorias_colapsables(tmp_path):
     assert "html:not(.js) .categories-panel" in css
     assert "@media (min-width: 768px)" in css
     assert ".niche-hero--catalog h1" in css
-    assert "font-size: 1.45rem" in css
-    assert "-webkit-line-clamp: 2" in css
-    assert ".niche-hero--catalog .meta-chip--trust" in css
+    subtitle_css = css.split(".niche-hero--catalog .page-subtitle {", 1)[1].split("}", 1)[0]
+    assert "line-clamp" not in subtitle_css
+    assert ".niche-hero--catalog .meta-chip {" in css
     # En el sitio construido: botón + panel con las chips en los dos
     # nichos; cada chip enlaza a una página de categoría que existe.
     out = tmp_path / "site"
