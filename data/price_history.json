@@ -4275,5 +4275,13 @@
   "product_id": "samsung-galaxy-buds-fe",
   "source": "verificacion-manual",
   "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 890.06,
+  "currency": "MXN",
+  "date": "2026-12-23",
+  "product_id": "magcubic-hy300-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
  }
 ]
