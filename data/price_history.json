@@ -4259,5 +4259,21 @@
   "product_id": "huawei-watch-fit-5",
   "source": "verificacion-manual",
   "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 599.01,
+  "currency": "MXN",
+  "date": "2026-12-23",
+  "product_id": "soundcore-q20i",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
+ },
+ {
+  "amount": 1879,
+  "currency": "MXN",
+  "date": "2026-12-23",
+  "product_id": "samsung-galaxy-buds-fe",
+  "source": "verificacion-manual",
+  "store": "mercadolibre-mx"
  }
 ]
