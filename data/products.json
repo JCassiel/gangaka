@@ -4281,15 +4281,15 @@
   "name": "UGREEN Smart Tag",
   "niche": "tech",
   "price": {
-   "amount": 265.9,
-   "checkout_max": 265.9,
-   "checkout_min": 195.9,
+   "amount": 291.9,
+   "checkout_max": 291.9,
+   "checkout_min": 286.01,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (367 reseñas), 2,000+ vendidos. Lista MX$458.45 (42% OFF). Variante verificada: 1-Pack Cosmic Black (también Sky Blue, Hot Pink, Light Mocha y packs de 2, 3 y 4). Rastreador Bluetooth con argolla para llavero. Envío gratis, entrega estimada 19–30 dic. Checkout verificado MX$195.90 (cupones y monedas); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+   "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (363 reseñas), 2,000+ vendidos. Lista MX$463.33. Variante verificada: 1-Pack Cosmic Black (también Sky Blue, Hot Pink, Light Mocha). Rastreador Bluetooth solo iOS/Apple Find My, argolla para llavero. Envío gratis, entrega estimada 8–17 ene. Checkout verificado MX$286.01 (ahorro −MX$5.89); el total varía por cuenta. Subió vs MX$265.90 ficha / MX$195.90 checkout del 2 dic. Verificado en vivo 24 dic 2026.",
    "source": "AliExpress — Ugreen Official Store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-24",
    "status": "verified"
   },
   "stores": [

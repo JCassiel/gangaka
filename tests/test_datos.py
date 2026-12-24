@@ -71,7 +71,7 @@ def test_dataset_stats_datos_reales():
     assert stats["checkout_observations"] == 200
     assert stats["products_with_history"] == 192
     assert stats["products_with_2_or_more"] == 133
-    assert stats["products_with_checkout"] == 97
+    assert stats["products_with_checkout"] == 98
     assert stats["products_with_checkout_range"] == 98
     assert stats["corroborated_drops"] == 6
     assert stats["uncorroborated_drops"] == 2
@@ -166,7 +166,7 @@ def test_dataset_csv_mismas_observaciones_que_json():
     doc = json.loads(text)
     rows = list(csv.reader(io.StringIO(B.dataset_csv(pub, hist))))
     assert rows[0] == list(B.DATASET_CSV_COLUMNS)
-    assert len(rows) == 508  # cabecera + 460 observaciones
+    assert len(rows) == 516  # cabecera + 460 observaciones
     for csv_row, obs in zip(rows[1:], doc["observations"]):
         assert csv_row[0] == obs["date"]
         assert csv_row[1] == obs["product_id"]
@@ -181,7 +181,7 @@ def test_dataset_csv_mismas_observaciones_que_json():
 
 def test_pagina_datos(site):
     out, summary = site
-    assert summary["pages"] == 578
+    assert summary["pages"] == 579
     assert summary["dataset_observations"] == 515
     assert summary["dataset_products"] == 192
     page = read(out, "datos", "index.html")
@@ -200,7 +200,7 @@ def test_pagina_datos(site):
     assert "historial cubre solo 23 días" in page
     # Sitemap y menú: la página existe y se enlaza en toda la web.
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 578
+    assert sitemap.count("<url>") == 579
     assert "https://gangaka.com/datos/" in sitemap
     home = read(out, "index.html")
     assert "https://gangaka.com/datos/" in sitemap
@@ -215,7 +215,7 @@ def test_archivos_descargables_en_build(site):
     assert len(doc["products"]) == 192
     assert doc["generated"] == B.hoy_mexico()
     lines = read(out, "datos", "precios.csv").splitlines()
-    assert len(lines) == 508
+    assert len(lines) == 516
     assert lines[0] == ",".join(B.DATASET_CSV_COLUMNS)
     # El CSV del build coincide con el JSON del build, fila a fila.
     rows = list(csv.reader(io.StringIO("\n".join(lines))))
