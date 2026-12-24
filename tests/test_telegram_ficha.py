@@ -45,3 +45,9 @@ def test_blog_index_enlaza_canal_telegram_tras_la_lista():
     assert html.index("{{{ blog_list_html }}}") < html.index("https://t.me/gangakaoficial")
     assert 'target="_blank" rel="noopener"' in html
     assert "no alertas personalizadas" in html
+
+
+def test_descubre_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/descubre.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert "no alertas personalizadas" in html
