@@ -4216,3 +4216,9 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 body{background-image:radial-gradient(rgba(20,60,30,.05) 1px,transparent 1px);background-size:22px 22px}
 h1{color:#0b3d1e}
 .hero a[href*="descubre"],.btn-primary{font-size:1.25rem;padding:20px 36px;border-radius:999px;font-weight:800}
+
+/* Final compacto + header centrado (23 dic 2026) */
+.trust-banner{margin:24px auto;padding:18px 22px;border:1px solid rgba(120,115,95,.22);border-radius:20px;max-width:720px;text-align:center}
+details{margin:16px auto}
+section{margin-top:48px;margin-bottom:48px}
+nav a{text-align:center}
