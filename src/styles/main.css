@@ -4281,3 +4281,6 @@ header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing
 .swipe-actions{position:sticky;bottom:12px;display:flex;justify-content:center;gap:18px;padding:10px}
 .swipe-btn{width:64px;height:64px;border-radius:50%;font-size:1.6rem}
 }
+
+/* Swipe sin solape v3.3.4 (23 dic 2026) */
+@media(max-width:640px){.swipe-actions{position:static;margin-top:14px}.deck{max-height:none}}
