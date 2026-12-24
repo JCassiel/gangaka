@@ -11,6 +11,7 @@ if (!mainJs) { console.error("falta la ruta a main.js"); process.exit(2); }
 
 // DOM mínimo: todos los init hacen no-op (sin elementos en la página).
 global.window = { addEventListener: () => {} };
+global.location = { pathname: "/" };
 global.document = {
   readyState: "complete",
   addEventListener: () => {},
@@ -74,10 +75,10 @@ check("todos: 8 activos", eq(F.countActiveFiltersFrom({
 }), 8));
 
 // 5) Estado inicial del panel.
-check("móvil sin filtros: colapsado", F.filtersStartCollapsed(true, 0) === true);
-check("móvil con filtros: abierto", F.filtersStartCollapsed(true, 2) === false);
-check("escritorio sin filtros: abierto", F.filtersStartCollapsed(false, 0) === false);
-check("escritorio con filtros: abierto", F.filtersStartCollapsed(false, 3) === false);
+check("portada o móvil sin filtros: colapsado", F.filtersStartCollapsed(true, 0) === true);
+check("portada o móvil con filtros: abierto", F.filtersStartCollapsed(true, 2) === false);
+check("catálogo de escritorio sin filtros: abierto", F.filtersStartCollapsed(false, 0) === false);
+check("catálogo de escritorio con filtros: abierto", F.filtersStartCollapsed(false, 3) === false);
 
 if (failures.length) {
   console.error("FALLOS: " + failures.join("; "));
