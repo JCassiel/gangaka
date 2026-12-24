@@ -6,17 +6,34 @@
       <span class="brand-name">{{ site_name }}</span>
     </a>
     <nav class="site-nav site-nav--primary" aria-label="Navegación principal">
-      <a class="{{ nav_tech_class }}"{{{ tech_current }}} href="/tech/">Tecnología</a>
+      <a class="{{ nav_tech_class }}"{{{ tech_current }}} href="/tech/"><span class="nav-label--full">Tecnología</span><span class="nav-label--short">Tech</span></a>
       <a class="{{ nav_fitness_class }}"{{{ fitness_current }}} href="/fitness/"><span class="nav-label--full">Deporte y fitness</span><span class="nav-label--short">Fitness</span></a>
-      <a href="/blog/">Noticias y blog</a>
+      <a class="{{ nav_blog_class }}"{{{ blog_current }}} href="/blog/"><span class="nav-label--full">Noticias y blog</span><span class="nav-label--short">Blog</span></a>
     </nav>
     <div class="header-actions">
       <button type="button" class="button theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
-        <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+        <span class="theme-toggle-icon" aria-hidden="true">
+          <svg class="header-icon theme-icon-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+          </svg>
+          <svg class="header-icon theme-icon-moon" viewBox="0 0 24 24">
+            <path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"></path>
+          </svg>
+        </span>
       </button>
-      <a class="button" href="/cazadores/" aria-label="Mi cuenta" style="display:grid;place-items:center;text-decoration:none;font-size:20px">👤</a>
+      <a class="button" href="/cazadores/" aria-label="Mi cuenta">
+        <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"></path>
+        </svg>
+      </a>
       <button type="button" class="button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
-        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        <svg class="menu-toggle-lines" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
       </button>
     </div>
     <nav class="site-nav site-nav--menu" id="menu-panel" aria-label="Más secciones">

@@ -116,8 +116,6 @@
       if (toggle) {
         const toLight = theme === "oscuro";
         toggle.setAttribute("aria-label", toLight ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
-        const icon = toggle.querySelector(".theme-toggle-icon");
-        if (icon) icon.textContent = toLight ? "☀" : "☾";
       }
       if (save) {
         try {

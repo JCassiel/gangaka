@@ -248,9 +248,10 @@ h3 {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   background: var(--header-bg);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
   border-bottom: 1px solid var(--linea);
 }
 
@@ -261,18 +262,16 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px var(--sp-2);
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 12px;
-  padding-right: 12px;
+  gap: 6px;
+  padding: 4px 10px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
+  flex-shrink: 0;
+  min-height: 44px;
   color: var(--tinta);
   text-decoration: none;
 }
@@ -340,63 +339,86 @@ h3 {
   border-color: var(--linea-fuerte);
 }
 
-/* Toggle de tema claro/oscuro (3 dic 2026): pequeño, en el header,
-   a la derecha de la marca. En móvil solo el icono (la etiqueta
-   "Tema" vuelve en escritorio) para que la fila quepa en 390 px.
-   Selector .button.theme-toggle: .button llega después en el archivo
-   y con la misma especificidad ganaría su padding. */
-.button.theme-toggle {
-  flex-shrink: 0;
-  gap: 0.4rem;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.85rem;
-}
-
-.theme-toggle-label {
-  display: none;
-}
-
-.theme-toggle-icon {
-  font-size: 1rem;
-  line-height: 1;
-}
-
-/* Acciones del header: toggle de tema + hamburguesa, a la derecha. */
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-left: auto;
   flex-shrink: 0;
 }
 
-/* Navegación principal en móvil: solo Tecnología y Deporte y fitness,
-   en la misma fila que la marca. Enlaces compactos, sin salto de línea. */
+.header-actions .button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.header-actions .button:hover {
+  background: var(--superficie);
+}
+
+.header-icon,
+.menu-toggle-lines {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon-moon,
+html[data-color="light"] .theme-icon-sun {
+  display: none;
+}
+
+html[data-color="light"] .theme-icon-moon {
+  display: block;
+}
+
+.menu-toggle-lines path {
+  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines path:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
 .site-nav--primary {
-  flex: 1 1 auto;
-  min-width: 0;
-  gap: 2px;
+  flex: 1 0 auto;
+  justify-content: center;
   flex-wrap: nowrap;
+  gap: 2px;
 }
 
 .site-nav--primary a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.8rem;
-  padding: 8px 7px;
+  font-size: 0.9rem;
+  padding: var(--sp-2) 10px;
   white-space: nowrap;
 }
 
-/* En pantallas muy angostas (<480 px) la etiqueta larga no cabe en
-   la fila: se abrevia a "Fitness" (la sección y su URL no cambian). */
 .nav-label--short {
   display: none;
 }
 
-@media (max-width: 479px) {
+@media (max-width: 767px) {
+  .brand-name,
   .nav-label--full {
     display: none;
   }
@@ -404,63 +426,21 @@ h3 {
   .nav-label--short {
     display: inline;
   }
+
+  .site-nav--primary a {
+    padding-inline: 6px;
+  }
 }
 
-/* Botón hamburguesa (móvil): tres líneas que se transforman en X
-   cuando el menú está abierto (aria-expanded="true").
-   Selector .button.menu-toggle: .button llega después en el archivo
-   y con la misma especificidad ganaría su padding. */
-.button.menu-toggle {
-  flex-shrink: 0;
-  min-width: 44px;
-  min-height: 44px;
-  height: 44px;
-  padding: 8px 9px;
-}
+@media (max-width: 360px) {
+  .container.header-inner {
+    gap: 2px;
+    padding-inline: 6px;
+  }
 
-.menu-toggle-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 18px;
-}
-
-.menu-toggle-lines span {
-  display: block;
-  height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.2s ease;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-}
-
-
-/* Header móvil refinado: una sola fila, sin
-   hueco ancho; marca + píldora de secciones + acciones centradas. */
-@media (max-width: 639px) {
-  .container.header-inner { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; }
-  .brand { gap: 6px; flex-shrink: 0; }
-  .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
-  .brand-name { font-size: 0.92rem; }
-  .site-nav--primary { flex: 0 1 auto; margin: 0 auto; padding: 2px; gap: 0;
-    background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px; }
-  .site-nav--primary a { min-height: 44px; padding: 6px 9px; font-size: 0.78rem; border-radius: 999px; }
-  .header-actions { margin-left: 0; gap: 4px; }
-  .button.theme-toggle, .button.menu-toggle { width: 44px; height: 44px; min-width: 44px;
-    display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 12px; }
-  .theme-toggle-icon { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
-  .menu-toggle-lines { margin: 0 auto; }
+  .site-nav--primary a {
+    padding-inline: 3px;
+  }
 }
 
 /* Panel del menú (móvil): desplegable bajo el header, flotando sobre
@@ -547,59 +527,49 @@ h3 {
 .site-nav--menu a:nth-of-type(5) { transition-delay: 0.15s; }
 .site-nav--menu a:nth-of-type(6) { transition-delay: 0.18s; }
 
-/* Sin JS el menú no debe dejar la navegación rota: la hamburguesa se
-   esconde y el panel queda como segunda fila de enlaces visibles. */
-@media (max-width: 767px) {
-  html:not(.js) .menu-toggle {
-    display: none;
-  }
-
-  html:not(.js) .site-nav--menu {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    grid-template-rows: none;
-    opacity: 1;
-    visibility: visible;
-    background: none;
-    border-bottom: 0;
-    box-shadow: none;
-    flex-basis: 100%;
-    transition: none;
-  }
-
-  html:not(.js) .menu-panel-inner {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    overflow: visible;
-    padding: 0;
-  }
-
-  html:not(.js) .menu-panel-kicker {
-    display: none;
-  }
-
-  html:not(.js) .site-nav--menu a {
-    opacity: 1;
-    transform: none;
-    border-bottom: 0;
-  }
+/* Sin JS, los enlaces del menú quedan disponibles en una segunda fila. */
+html:not(.js) .container.header-inner {
+  flex-wrap: wrap;
 }
 
-/* Escritorio (≥768 px): header limpio (5 dic 2026, captura de
-   móvil) — la hamburguesa sigue visible y el resto vive en su
-   panel desplegable; antes el nav completo en línea saturaba el
-   header. Solo Tecnología y Deporte y fitness quedan visibles. */
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
+html:not(.js) .site-nav--menu {
+  position: static;
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  background: none;
+  border-bottom: 0;
+  box-shadow: none;
+  flex-basis: 100%;
+  transition: none;
+}
+
+html:not(.js) .menu-panel-inner {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+
+html:not(.js) .menu-panel-kicker {
+  display: none;
+}
+
+html:not(.js) .site-nav--menu a {
+  opacity: 1;
+  transform: none;
+  border-bottom: 0;
+}
+
 @media (min-width: 768px) {
-  /* Padding vertical deliberado de 8 px: compacto (≈53 px de alto)
-     sin depender del override accidental de .container (0 px). */
   .container.header-inner {
-    gap: var(--sp-2) 16px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    padding-left: var(--sp-3);
-    padding-right: var(--sp-3);
+    gap: 16px;
+    padding: 8px var(--sp-3);
   }
 
   .brand-mark {
@@ -610,61 +580,6 @@ h3 {
 
   .brand-name {
     font-size: 1.15rem;
-  }
-
-  .site-nav--primary {
-    flex: 0 1 auto;
-  }
-
-  .site-nav--primary a {
-    font-size: 0.9rem;
-    padding: var(--sp-2) 10px;
-  }
-
-  .button.theme-toggle {
-    padding: 0.45rem 0.8rem;
-  }
-
-  .theme-toggle-label {
-    display: inline;
-  }
-
-  /* Sin JS el menú no debe dejar la navegación rota: la hamburguesa
-     se esconde y el panel queda como segunda fila de enlaces. */
-  html:not(.js) .menu-toggle {
-    display: none;
-  }
-
-  html:not(.js) .site-nav--menu {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    grid-template-rows: none;
-    opacity: 1;
-    visibility: visible;
-    background: none;
-    border-bottom: 0;
-    box-shadow: none;
-    flex-basis: 100%;
-    transition: none;
-  }
-
-  html:not(.js) .menu-panel-inner {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    overflow: visible;
-    padding: 0;
-  }
-
-  html:not(.js) .menu-panel-kicker {
-    display: none;
-  }
-
-  html:not(.js) .site-nav--menu a {
-    opacity: 1;
-    transform: none;
-    border-bottom: 0;
   }
 }
 
@@ -3739,19 +3654,11 @@ h3 {
 }
 @media (max-width: 767px) {
   html { scroll-padding-bottom: 92px; }
-  .site-nav a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 
 /* Calculadora costo por uso colapsada (loop 20 dic, AntiGravity
    390px): gancho visible, detalle al tocar, resumen >=44px. */
 .cpu-box summary { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; min-height:44px; cursor:pointer; }
-
-/* Cápsula header sin desborde */
-@media (max-width: 639px) {
-  .site-nav--primary { overflow: hidden; min-width: 0; }
-  .site-nav--primary a { font-size: 0.76rem; padding: 6px 7px; white-space: nowrap; }
-  .brand-name { font-size: 0.88rem; }
-}
 
 /* --- Lectura editorial blog (21 dic 2026): cuerpo legible estilo revista --- */
 .blog-post-inner { max-width: 680px; margin-inline: auto; }
@@ -3916,7 +3823,6 @@ body { font-size: 18px; line-height: 1.6; }
 .community-box button { font-size: 1.05rem; min-height: 48px; }
 /* Identidad pulida: Apple/Facebook, calidad antes que cantidad */
 :root { --radius: 18px; --shadow: 0 8px 30px rgb(0 0 0 / .08); --shadow-lg: 0 18px 50px rgb(0 0 0 / .14); }
-.site-header { backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 .product-card, .post-card, .community-box, .product-price-box, .product-buy-section, .product-notes { border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
 .product-card:hover, .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 button, .community-btn, .sticky-buy, a.button { transition: transform .15s ease, filter .15s ease; }
@@ -3965,47 +3871,6 @@ h2 { letter-spacing: 0; }
 .product-extras .community-box p{font-size:1rem;line-height:1.45;margin:.4em 0}
 .product-extras .community-box .report-chip{padding:8px 14px!important;min-height:40px;font-size:.95rem;margin:3px 2px}
 .product-extras .community-btn{padding:10px 18px}
-/* Header minimalista móvil 22 dic */
-@media (max-width:720px){.container.header-inner{gap:6px}.header-actions button,.header-actions a{border:none;background:transparent;box-shadow:none;min-width:36px;min-height:36px;padding:6px}.site-nav a{white-space:nowrap;padding:6px 10px;font-size:.85rem}}
-/* Fila propia Tech/Fitness 22 dic */
-@media (max-width:720px){.container.header-inner{flex-wrap:wrap}.site-nav--primary{order:3;flex-basis:100%;display:flex;gap:8px;padding:4px 0 8px}.site-nav--primary a{flex:1;text-align:center;border:1px solid var(--border,#ddd);border-radius:999px;padding:8px}}
-@media(max-width:767px){.site-nav--primary{flex-wrap:wrap}.site-nav--primary a{flex:1 1 30%;text-align:center;font-size:13px;padding:8px 4px}}
-@media(max-width:767px){.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px}.brand{flex:1;font-size:22px;font-weight:800}.header-actions{display:flex;gap:4px}.header-actions .button{border:0;background:transparent;box-shadow:none;width:40px;height:40px;font-size:18px}.site-nav--primary{order:3;width:100%;display:flex;justify-content:space-between;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.site-nav--primary a{border:0!important;background:transparent!important;box-shadow:none!important;font-size:15px;font-weight:600;padding:8px 2px;text-align:center}}
-@media(max-width:767px){.site-header{background:rgba(250,248,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}.header-inner{padding:12px 20px 0;gap:0}.brand{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.02em}.brand-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#c8f169;font-weight:900}.header-actions{gap:2px}.header-actions .button,.header-actions a{width:38px;height:38px;display:grid;place-items:center;font-size:17px;color:#1c2b1a}.site-nav--primary{margin-top:10px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06);border-radius:0;background:transparent}.site-nav--primary a{font-size:15px;color:#444}.site-nav--primary a[aria-current]{color:#1c2b1a;font-weight:800}}
-/* header movil v3 (22 dic): un solo set de iconos SVG, tema con variables */
-.header-actions .button,.header-actions a{color:var(--tinta)}
-.header-icon{width:20px;height:20px;display:block}
-.theme-icon-moon{display:none}
-html[data-color="light"] .theme-icon-sun{display:none}
-html[data-color="light"] .theme-icon-moon{display:block}
-@media(max-width:767px){
-.site-header{background:var(--header-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--linea)}
-.header-inner{padding:10px 16px 0;gap:0}
-.brand{flex:1;gap:9px;color:var(--tinta)}
-.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--acento);color:var(--acento-tinta);font-size:17px;font-weight:800}
-.brand-name{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
-.header-actions{gap:2px}
-.header-actions .button,.header-actions a{width:40px;height:40px;min-width:40px;min-height:40px;display:grid;place-items:center;border:0;background:transparent;box-shadow:none;color:var(--tinta);padding:0}
-.site-nav--primary{order:3;flex-basis:100%;width:100%;display:flex;flex-wrap:nowrap;gap:0;margin-top:8px;padding:0;border:0!important;border-top:1px solid var(--linea)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.site-nav--primary a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;font-size:14.5px;font-weight:500;color:var(--tinta-2);padding:11px 2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.site-nav--primary a[aria-current="page"]{color:var(--tinta);font-weight:700;box-shadow:inset 0 -2px 0 var(--acento)!important}
-}
-/* header xataka system */
-.site-header{position:sticky;top:0;z-index:50}
-@media(max-width:767px){.header-inner{padding:0 16px}.brand-name{font-size:22px;font-weight:900;letter-spacing:-.03em}.site-nav--primary{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}.site-nav--primary a{flex:1;white-space:nowrap;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:12px 8px}}
-
-/* v4 xataka-system: iconos SVG mismo trazo + nav que cabe a 390 */
-.header-actions .header-icon{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:767px){
-.brand-name{font-size:24px;font-weight:800;letter-spacing:-.03em}
-.site-nav--primary a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;padding:12px 2px;overflow:hidden;text-overflow:ellipsis}
-.header-actions .button,.header-actions a{width:42px;height:42px;min-width:42px;min-height:42px}
-}
-
-.header-actions .theme-icon-moon{display:none}
-html[data-color="light"] .header-actions .theme-icon-sun{display:none}
-html[data-color="light"] .header-actions .theme-icon-moon{display:block}
-
 /* Pie estilo Apple (23 dic 2026) */
 .site-footer{border-top:1px solid var(--linea);margin-top:64px;padding:48px 0 40px;font-size:1rem}
 .footer-tagline{font-size:1.1rem;margin:4px 0 12px}
@@ -4217,7 +4082,7 @@ body{background-image:radial-gradient(rgba(20,60,30,.05) 1px,transparent 1px);ba
 h1{color:#0b3d1e}
 .hero a[href*="descubre"],.btn-primary{font-size:1.25rem;padding:20px 36px;border-radius:999px;font-weight:800}
 
-/* Final compacto + header centrado (23 dic 2026) */
+/* Final compacto (23 dic 2026) */
 .trust-banner{margin:24px auto;padding:18px 22px;border:1px solid rgba(120,115,95,.22);border-radius:20px;max-width:720px;text-align:center}
 details{margin:16px auto}
 section{margin-top:48px;margin-bottom:48px}
@@ -4228,10 +4093,6 @@ body{background-image:radial-gradient(rgba(11,61,30,.14) 1.6px,transparent 1.6px
 .hero-swipe-btn{font-size:1.45rem!important;padding:24px 44px!important;border-radius:999px!important;font-weight:900!important;display:inline-block}
 .home-categories{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .home-categories a{border:2px solid #0b3d1e;border-radius:999px;padding:14px 28px;font-weight:800;text-decoration:none;color:#0b3d1e;background:#fff}
-
-/* Header centrado (23 dic 2026) */
-header nav{display:flex;justify-content:space-around;align-items:center;text-align:center}
-header nav a{flex:1;text-align:center}
 
 /* Titulo modo oscuro (23 dic 2026) */
 @media (prefers-color-scheme:dark){h1{color:#c8f169}}
@@ -4264,10 +4125,6 @@ html:not([data-color="light"]) body{background-image:radial-gradient(rgba(200,24
 .home-categories a{padding:10px 20px;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 h1{letter-spacing:-.02em;line-height:1.05}
 
-/* Nav centrado estilo (23 dic 2026) */
-header nav,.site-nav{display:flex!important;justify-content:space-evenly!important;align-items:center!important;width:100%}
-header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing:.04em;padding:12px 4px;border-radius:999px}
-
 /* Swipe cabe en pantalla (23 dic 2026) */
 @media(max-width:640px){#swipe-title{font-size:1.6rem;margin:8px 0}.swipe-intro,.descubre-intro{display:none}}
 
@@ -4284,27 +4141,3 @@ header nav a,.site-nav a{flex:1;text-align:center;font-weight:800;letter-spacing
 
 /* Swipe sin solape v3.3.4 (23 dic 2026) */
 @media(max-width:640px){.swipe-actions{position:static;margin-top:14px}.deck{max-height:none}}
-
-/* Header una linea v3.3.5 (23 dic 2026) */
-@media(max-width:640px){
-header nav a{font-size:.72rem;padding:8px 2px}
-header{padding-top:8px;padding-bottom:8px}
-}
-
-/* Header una linea real v3.3.6 (23 dic 2026) */
-@media(max-width:640px){
-.header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px}
-.brand-name{font-size:1.05rem}
-.site-nav--primary{display:flex!important;gap:2px;flex:1;justify-content:center}
-.site-nav--primary a{font-size:.68rem!important;padding:6px 4px!important;white-space:nowrap}
-.header-actions{display:flex;gap:2px}
-.header-actions .button{width:34px;height:34px;padding:0}
-}
-
-/* Header Apple v3.3.7 (23 dic 2026) */
-@media(max-width:640px){
-.header-inner{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav actions";align-items:center;gap:4px}
-.brand{grid-area:brand}.site-nav--primary{grid-area:nav;min-width:0}.header-actions{grid-area:actions}
-.brand-name{display:none}
-.site-nav--primary a{font-size:.72rem!important;overflow:hidden;text-overflow:ellipsis}
-}
