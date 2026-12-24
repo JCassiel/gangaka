@@ -3,7 +3,7 @@ slug: cuando-no-comprar-power-bank-barato-mexico-2026
 date: 2026-12-18
 updated: 2026-12-18
 type: listicle
-title: "Cuándo NO comprar un power bank barato en México (y cuándo sí) 2026"
+title: "¿Tu power bank puede cargar una laptop? Qué revisar antes de pagar"
 description: "Power bank barato sí, pero los mAh de la caja engañan: capacidad útil real, watts PD y el límite de 100 Wh en avión. Verificados en Gangaka desde MX$1,279.77."
 image: cuando-no-comprar-power-bank-barato-mexico-2026.jpg
 image_alt: "Ilustración de baterías portátiles en verde lima, naranja y azul sobre fondo oscuro"

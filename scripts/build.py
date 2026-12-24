@@ -6960,7 +6960,7 @@ def build_site(out_dir: Path) -> dict:
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Descubre", "/descubre/")], site["domain"],
         ),
-        f"Descubre gangas deslizando — {site['site_name']}",
+        f"Encuentra tu próxima ganga — {site['site_name']}",
         "Desliza ofertas con precio verificado, fecha y mínimo observado. "
         "Guarda tus favoritas y compra solo si el precio real te conviene.",
         "/descubre/", "descubre",

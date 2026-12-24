@@ -3,7 +3,7 @@ slug: cuando-no-comprar-tablet-barata-mexico-2026
 date: 2026-12-19
 updated: 2026-12-19
 type: listicle
-title: "Cuándo NO comprar una tablet barata en México (y cuándo sí) 2026"
+title: "¿Una tablet barata alcanza para estudiar y trabajar?"
 description: "Tablet barata sí, pero no para todo: RAM, almacenamiento y lápiz/teclado aparte. Verificadas en Gangaka desde MX$2,398.77 en tiendas oficiales."
 image: cuando-no-comprar-tablet-barata-mexico-2026.jpg
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"

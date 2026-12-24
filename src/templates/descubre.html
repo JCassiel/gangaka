@@ -1,4 +1,4 @@
-<!-- src/templates/descubre.html — Descubre gangas deslizando: mazo swipe -->
+<!-- src/templates/descubre.html — Encuentra tu próxima ganga: mazo swipe -->
 <style>
 .swipe-wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
 .swipe-head{text-align:center;margin-bottom:14px}
@@ -40,7 +40,7 @@
 <section class="swipe-wrap" aria-labelledby="swipe-title">
   <div class="swipe-head">
     <p class="eyebrow">DESCUBRE · PRECIOS VERIFICADOS CON FECHA</p>
-    <h1 id="swipe-title">Descubre gangas deslizando</h1>
+    <h1 id="swipe-title">Encuentra tu próxima ganga</h1>
     <p>Derecha si te gusta (queda en tus favoritas a rastrear), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
   </div>
   <div class="swipe-progress" aria-hidden="true"><i id="swipe-bar"></i></div>
@@ -107,7 +107,7 @@ function showEnd(){
     +'<button type="button" class="button" id="btn-share">Compartir Descubre</button></div>';
   var b=document.getElementById('btn-share');
   if(b)b.addEventListener('click',function(){
-    var data={title:'Descubre gangas deslizando — Gangaka',text:'Precios verificados con fecha y mínimo observado, sin descuentos inventados.',url:'https://gangaka.com/descubre/?utm_source=share&utm_medium=swipe'};
+    var data={title:'Encuentra tu próxima ganga — Gangaka',text:'Precios verificados con fecha y mínimo observado, sin descuentos inventados.',url:'https://gangaka.com/descubre/?utm_source=share&utm_medium=swipe'};
     if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='Enlace copiado ✓'}
   });
 }
