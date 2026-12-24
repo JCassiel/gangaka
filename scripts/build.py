@@ -5805,6 +5805,88 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict,
     )
 
 
+def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
+                         stores_by_id: dict | None = None) -> str:
+    """Mini-deck del héroe con exactamente 3 ofertas reales de 'Radar del Día'.
+    Reutiliza featured_order(verified, history), value_score y
+    history_sparkline_html sin inventar datos, precios ni puntos."""
+    items = verified_sorted[:3]
+    if not items:
+        return ""
+    total = len(items)
+    cards = []
+    for idx, prod in enumerate(items):
+        score = value_score(prod, history)["total"]
+        chart_svg = history_sparkline_html(prod, history, 220, 48, "hero")
+        if chart_svg:
+            chart_html = f'<div class="hero-deck-chart">{chart_svg}</div>'
+        else:
+            stats = price_history_stats(
+                prod["id"], history, prod["price"]["currency"])
+            label, _ = history_label(stats)
+            chart_html = (
+                f'<div class="hero-deck-chart hero-deck-chart--empty">'
+                f'<span>{html.escape(label)}</span></div>'
+            )
+        store_id = first_linked_store(prod)
+        offer_url = (prod.get("links") or {}).get(store_id or "")
+        store_name = ((stores_by_id or {}).get(store_id or "") or {}).get(
+            "name", store_id or "")
+        offer_html = (
+            f'<a class="hero-deck-cta" href="{html.escape(offer_url, quote=True)}" '
+            'rel="sponsored nofollow noopener noreferrer" target="_blank" '
+            f'data-click-product="{html.escape(prod["id"], quote=True)}" '
+            f'data-click-store="{html.escape(store_id or "", quote=True)}">'
+            f'Ver en {html.escape(store_name)} →</a>'
+            if offer_url else ""
+        )
+        niche_code = "TECH" if prod["niche"] == "tech" else "FITNESS"
+        active_cls = " is-active" if idx == 0 else (" is-next" if idx == 1 else " is-back")
+        aria_hidden = "false" if idx == 0 else "true"
+        tabindex = "0" if idx == 0 else "-1"
+        cards.append(
+            f'<article class="hero-deck-card{active_cls}" data-deck-card="{idx}" '
+            f'aria-hidden="{aria_hidden}">'
+            '<div class="hero-deck-card-head">'
+            f'<span class="eyebrow">RADAR · {niche_code}</span>'
+            f'<span class="hero-deck-score">Score {score}/100</span>'
+            '</div>'
+            '<h3 class="hero-deck-title">'
+            f'<a href="/producto/{prod["id"]}/" tabindex="{tabindex}">'
+            f'{html.escape(prod["name"])}</a></h3>'
+            f'<div class="hero-deck-price">{price_html(prod, rates)}</div>'
+            f'{chart_html}'
+            '<div class="hero-deck-actions">'
+            f'{offer_html.replace("<a ", f"<a tabindex={chr(34)}{tabindex}{chr(34)} ", 1) if offer_html else ""}'
+            f'<a class="hero-deck-detail" href="/producto/{prod["id"]}/" tabindex="{tabindex}">Ficha</a>'
+            '</div>'
+            '</article>'
+        )
+    tt_id = "hero-score-tooltip"
+    return (
+        '<aside class="hero-deck" data-hero-deck aria-label="Radar del Día: 3 ofertas destacadas">'
+        '<div class="hero-deck-top">'
+        '<span class="hero-deck-label">Radar del Día</span>'
+        '<div class="hero-deck-info">'
+        f'<button type="button" class="score-tooltip-trigger" data-score-tooltip-trigger '
+        f'aria-describedby="{tt_id}" aria-expanded="false" '
+        'aria-label="¿Cómo se calcula el score y la gráfica?">?</button>'
+        f'<div id="{tt_id}" class="score-tooltip" role="tooltip" hidden>'
+        'Score real de valor Gangaka (0–100) basado en precio verificado, '
+        'historial real y especificaciones. La gráfica solo se dibuja con '
+        'datos reales observados.</div>'
+        '</div>'
+        '</div>'
+        f'<div class="hero-deck-stack" data-deck-stack>{"".join(cards)}</div>'
+        '<div class="hero-deck-controls">'
+        f'<span class="hero-deck-counter" data-deck-counter aria-live="polite">1 / {total}</span>'
+        '<button type="button" class="hero-deck-next" data-deck-next '
+        'aria-label="Siguiente oferta del Radar del Día">Siguiente →</button>'
+        '</div>'
+        '</aside>'
+    )
+
+
 def category_links_html(niche_id: str, publishable: list) -> str:
     """Chips de categorías del nicho (P1-15): enlazan a /categoria/<slug>/.
     Solo categorías con productos publicables en ese nicho.
@@ -6298,6 +6380,7 @@ def build_site(out_dir: Path) -> dict:
         "tech_count": sum(1 for p in publishable if p["niche"] == "tech"),
         "fitness_count": sum(1 for p in publishable if p["niche"] == "fitness"),
         "radar_panel_html": radar_panel_html(featured, history, rates, stores_by_id),
+        "hero_radar_deck_html": hero_radar_deck_html(verified_sorted, history, rates, stores_by_id),
         "verified_cards": verified_cards,
         "flash_html": flash_teaser_html(flash_deals(publishable), rates, history,
                                       stores_by_id),

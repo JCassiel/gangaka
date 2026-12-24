@@ -2708,3 +2708,103 @@ window.gangakaMotion.withViewTransition = function (fn) {
   fn();
 };
 
+/* Phase 2: Living hero "Radar del Día" mini-deck controller */
+(function () {
+  var deck = document.querySelector("[data-hero-deck]");
+  if (!deck) return;
+  var cards = Array.from(deck.querySelectorAll("[data-deck-card]"));
+  var nextBtn = deck.querySelector("[data-deck-next]");
+  var counter = deck.querySelector("[data-deck-counter]");
+  var stack = deck.querySelector("[data-deck-stack]");
+  var total = cards.length;
+  if (!total) return;
+
+  var activeIdx = 0;
+  function updateDeck() {
+    cards.forEach(function (card, i) {
+      var rel = (i - activeIdx + total) % total;
+      card.classList.remove("is-active", "is-next", "is-back");
+      card.style.transform = "";
+      if (rel === 0) {
+        card.classList.add("is-active");
+        card.setAttribute("aria-hidden", "false");
+        card.querySelectorAll("a, button").forEach(function (el) { el.setAttribute("tabindex", "0"); });
+      } else {
+        card.classList.add(rel === 1 ? "is-next" : "is-back");
+        card.setAttribute("aria-hidden", "true");
+        card.querySelectorAll("a, button").forEach(function (el) { el.setAttribute("tabindex", "-1"); });
+      }
+    });
+    if (counter) counter.textContent = (activeIdx + 1) + " / " + total;
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      activeIdx = (activeIdx + 1) % total;
+      if (window.gangakaMotion && typeof window.gangakaMotion.withViewTransition === "function") {
+        window.gangakaMotion.withViewTransition(updateDeck);
+      } else {
+        updateDeck();
+      }
+    });
+  }
+
+  // Subtle pointer tilt on desktop/hover-capable only, disabled under reduced motion
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var reduced = window.gangakaMotion && window.gangakaMotion.prefersReduced();
+  if (stack && canHover && !reduced) {
+    stack.addEventListener("pointermove", function (e) {
+      var active = deck.querySelector(".hero-deck-card.is-active");
+      if (!active) return;
+      var rect = stack.getBoundingClientRect();
+      var px = (e.clientX - rect.left) / rect.width - 0.5;
+      var py = (e.clientY - rect.top) / rect.height - 0.5;
+      var rx = (-py * 5).toFixed(2);
+      var ry = (px * 5).toFixed(2);
+      active.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    });
+    stack.addEventListener("pointerleave", function () {
+      var active = deck.querySelector(".hero-deck-card.is-active");
+      if (active) active.style.transform = "";
+    });
+  }
+
+  // Accessible score/sparkline tooltip (hover, focus, tap, Escape)
+  var trigger = deck.querySelector("[data-score-tooltip-trigger]");
+  var tooltip = document.getElementById("hero-score-tooltip");
+  if (trigger && tooltip) {
+    var pinned = false;
+    function showTip() {
+      tooltip.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    }
+    function hideTip() {
+      tooltip.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+    trigger.addEventListener("mouseenter", showTip);
+    trigger.addEventListener("focus", showTip);
+    trigger.addEventListener("mouseleave", function () { if (!pinned) hideTip(); });
+    trigger.addEventListener("blur", function () { if (!pinned) hideTip(); });
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      pinned = !pinned;
+      if (pinned) showTip(); else hideTip();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !tooltip.hidden) {
+        pinned = false;
+        hideTip();
+        trigger.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (pinned && !tooltip.contains(e.target) && e.target !== trigger) {
+        pinned = false;
+        hideTip();
+      }
+    });
+  }
+})();
+
+

@@ -5801,3 +5801,250 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   }
 }
 
+/* =====================================================================
+   Phase 2: Living Hero / "Radar del Día" Mini-Deck
+   ===================================================================== */
+@media (min-width: 900px) {
+  .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.hero-deck {
+  position: relative;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linea-fuerte);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+@media (min-width: 900px) {
+  .hero-deck {
+    margin-top: 0;
+  }
+}
+
+.hero-deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hero-deck-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento-texto);
+}
+.hero-deck-info {
+  position: relative;
+}
+.score-tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie-2);
+  color: var(--tinta);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.score-tooltip-trigger:focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 2px;
+}
+.score-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(260px, calc(100vw - 48px));
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--superficie-2);
+  color: var(--tinta);
+  border: 1px solid var(--linea-fuerte);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.hero-deck-stack {
+  position: relative;
+  min-height: 224px;
+  perspective: 900px;
+}
+.hero-deck-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+  border: 1px solid var(--linea);
+  transform-origin: center center;
+  transition: transform var(--motion-base) var(--motion-ease-out),
+    opacity var(--motion-base) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out);
+  will-change: transform, opacity;
+}
+.hero-deck-card.is-active {
+  z-index: 3;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  border-color: var(--acento-borde);
+}
+.hero-deck-card.is-next {
+  z-index: 2;
+  opacity: 0.6;
+  transform: translate3d(0, 8px, 0) scale(0.96);
+  pointer-events: none;
+}
+.hero-deck-card.is-back {
+  z-index: 1;
+  opacity: 0.3;
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  pointer-events: none;
+}
+
+.hero-deck-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hero-deck-score {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento-texto);
+  border: 1px solid var(--acento-borde);
+  white-space: nowrap;
+}
+.hero-deck-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.hero-deck-title a {
+  color: var(--tinta);
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hero-deck-title a:hover {
+  text-decoration: underline;
+}
+.hero-deck-price .price-block {
+  margin: 0;
+}
+.hero-deck-chart {
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+.hero-deck-chart svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+.hero-deck-chart--empty {
+  font-size: 0.75rem;
+  color: var(--tinta-2);
+  font-family: var(--font-mono);
+}
+.hero-deck-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.hero-deck-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--acento-tinta);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out);
+}
+.hero-deck-cta:hover {
+  background: var(--acento-hover);
+}
+.hero-deck-detail {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+  text-decoration: underline;
+  padding: 6px 4px;
+}
+
+.hero-deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+.hero-deck-counter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tinta-2);
+}
+.hero-deck-next {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--linea-fuerte);
+  background: var(--superficie-2);
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out);
+}
+.hero-deck-next:hover {
+  border-color: var(--acento-texto);
+}
+.hero-deck-next:focus-visible {
+  outline: 2px solid var(--acento-texto);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-deck-card {
+    transition: none !important;
+    will-change: auto;
+  }
+}
+
+
