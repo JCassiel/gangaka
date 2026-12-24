@@ -4228,3 +4228,7 @@ body{background-image:radial-gradient(rgba(11,61,30,.14) 1.6px,transparent 1.6px
 .hero-swipe-btn{font-size:1.45rem!important;padding:24px 44px!important;border-radius:999px!important;font-weight:900!important;display:inline-block}
 .home-categories{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .home-categories a{border:2px solid #0b3d1e;border-radius:999px;padding:14px 28px;font-weight:800;text-decoration:none;color:#0b3d1e;background:#fff}
+
+/* Header centrado (23 dic 2026) */
+header nav{display:flex;justify-content:space-around;align-items:center;text-align:center}
+header nav a{flex:1;text-align:center}
