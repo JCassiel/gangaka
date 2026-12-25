@@ -24,3 +24,14 @@ def test_catalogo_lee_y_sincroniza_q():
     js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
     assert 'params.get("q")' in js
     assert 'url.searchParams.set("q", rawQ)' in js
+
+
+def test_jsonld_escapa_angulos_y_conserva_texto():
+    title = "México < catálogo"
+    script = B.build_breadcrumb_jsonld([(title, "/blog/")], "gangaka.com")
+    prefix = '<script type="application/ld+json">'
+    suffix = "</script>"
+    assert script.startswith(prefix) and script.endswith(suffix)
+    payload = script[len(prefix):-len(suffix)]
+    assert "<" not in payload
+    assert json.loads(payload)["itemListElement"][0]["name"] == title

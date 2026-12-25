@@ -264,6 +264,11 @@ def render_template(text: str, ctx: dict) -> str:
     return out
 
 
+def json_for_html(data: object) -> str:
+    """Serializa datos para un bloque script sin introducir etiquetas HTML."""
+    return json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+
+
 # --- Carga y validación de datos ---
 
 
@@ -3539,7 +3544,7 @@ def product_jsonld(product: dict, site: dict, rates: dict,
         data["offers"]["priceCurrency"] = price["currency"]
     return (
         '<script type="application/ld+json">'
-        + json.dumps(data, ensure_ascii=False)
+        + json_for_html(data)
         + "</script>"
     )
 
@@ -3566,7 +3571,7 @@ def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
     }
     return (
         '<script type="application/ld+json">'
-        + json.dumps(data, ensure_ascii=False)
+        + json_for_html(data)
         + "</script>"
     )
 
@@ -3591,7 +3596,7 @@ def build_website_jsonld(site: dict) -> str:
         },
     }
     return ('<script type="application/ld+json">'
-            + json.dumps(data, ensure_ascii=False) + "</script>")
+            + json_for_html(data) + "</script>")
 
 
 # --- Blog (/blog/) ---
@@ -4367,7 +4372,7 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
         data["image"] = image_url
     return (
         '<script type="application/ld+json">'
-        + json.dumps(data, ensure_ascii=False)
+        + json_for_html(data)
         + "</script>"
     )
 
@@ -4998,7 +5003,7 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "header_html": header_html,
         "content_html": content_html,
         "footer_html": footer_html,
-        "rates_json": json.dumps(rates, ensure_ascii=False),
+        "rates_json": json_for_html(rates),
     }
     return render_template(base, ctx)
 
@@ -6777,7 +6782,7 @@ def build_site(out_dir: Path) -> dict:
             "door_with_count": len(door_with),
             "door_without_count": len(door_without),
             "door_expired_count": len(door_expired),
-            "door_data_json": json.dumps(door_items, ensure_ascii=False),
+            "door_data_json": json_for_html(door_items),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"),
              ("Simulador de costo en puerta", "/simulador-costo-en-puerta/")],
@@ -7107,7 +7112,7 @@ def build_site(out_dir: Path) -> dict:
     pages["/cupones/"] = render_page(
         site, rates, render_template(cupones_tpl, {
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
-            "calculator_json": json.dumps(calculator_coupons(coupons), ensure_ascii=False),
+            "calculator_json": json_for_html(calculator_coupons(coupons)),
             "calculator_options": calculator_options_html(coupons),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Cupones", "/cupones/")], site["domain"]
@@ -7215,8 +7220,7 @@ def build_site(out_dir: Path) -> dict:
     recommender_tpl = (TEMPLATES_DIR / "recommender.html").read_text(encoding="utf-8")
     pages["/recomendador/"] = render_page(
         site, rates, render_template(recommender_tpl, {
-            "recommender_json": json.dumps(
-                recommender_data(publishable, history), ensure_ascii=False),
+            "recommender_json": json_for_html(recommender_data(publishable, history)),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Recomendador", "/recomendador/")],
             site["domain"],
@@ -7261,7 +7265,7 @@ def build_site(out_dir: Path) -> dict:
     swipe_cards = swipe_cards[:60]
     pages["/descubre/"] = render_page(
         site, rates, render_template(descubre_tpl, {
-            "cards_json": json.dumps(swipe_cards, ensure_ascii=False).replace("<", r"\u003c"),
+            "cards_json": json_for_html(swipe_cards),
             "noscript_html": "".join(
                 f'<li><a href="{html.escape(c["detailUrl"])}">{html.escape(c["name"])}</a>'
                 f' — MX${c["price"]:,.2f} (verificado {html.escape(c["verified"])})</li>'
