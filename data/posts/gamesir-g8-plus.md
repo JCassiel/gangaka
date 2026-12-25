@@ -1,8 +1,9 @@
 ---
 slug: gamesir-g8-plus
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-25
 type: product
+draft: true
 product_id: gamesir-g8-plus
 ---
 

@@ -8,7 +8,7 @@ description: "Por qué un control telescópico reparte mejor el peso que un clip
 image: como-elegir-control-movil-telescopico-vs-bluetooth-clip-mexico-2026.jpg
 image_alt: "Dos controles telescópicos para celular sobre fondo claro editorial con acentos lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["gamesir-g8-plus", "gamesir-x5-lite"]
+buy_products: ["gamesir-x5-lite"]
 ---
 
 **Veredicto rápido: si juegas sesiones de más de 20 minutos en el celular (emuladores, juego en la nube o shooters), un control telescópico tipo consola portátil cansa mucho menos las muñecas que un control normal con clip superior, porque reparte el peso en el centro. Eso sí, verifica el ancho máximo y si te obliga a quitar la funda.**
@@ -23,7 +23,7 @@ buy_products: ["gamesir-g8-plus", "gamesir-x5-lite"]
 
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
-- [GameSir G8+](/producto/gamesir-g8-plus/) — formato telescópico Bluetooth cómodo para teléfonos y tablets compactas.
+- GameSir G8+ — formato telescópico Bluetooth cómodo para teléfonos y tablets compactas.
 - [GameSir X5 Lite](/producto/gamesir-x5-lite/) — alternativa ligera para jugar con el celular en cualquier lugar.
 
 *Nota de verificación: información general de controles móviles consultada el 25 de diciembre de 2026 en [GameSir](https://www.gamesir.hk/).*

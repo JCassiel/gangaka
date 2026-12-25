@@ -8,7 +8,7 @@ description: "Checklist rápido antes de comprar un control para la nube en celu
 image: como-revisar-compatibilidad-control-android-iphone-cloud-gaming-2026.jpg
 image_alt: "Tres controles móviles e inalámbricos sobre fondo oscuro editorial con borde lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["gamesir-g8-plus", "gamesir-x5-lite", "8bitdo-ultimate-2c-bluetooth"]
+buy_products: ["gamesir-x5-lite", "8bitdo-ultimate-2c-bluetooth"]
 ---
 
 **Veredicto rápido: para jugar en Xbox Cloud Gaming o GeForce NOW desde tu teléfono sin sorpresas, busca un control que soporte modo **XInput** o emulación estándar de Xbox/PlayStation. Y recuerda: en juegos en la nube, tu conexión Wi-Fi de 5 GHz (estable) pesa tanto como el control.**
@@ -23,7 +23,7 @@ buy_products: ["gamesir-g8-plus", "gamesir-x5-lite", "8bitdo-ultimate-2c-bluetoo
 
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
-- [GameSir G8+](/producto/gamesir-g8-plus/) y [GameSir X5 Lite](/producto/gamesir-x5-lite/) — controles telescópicos enfocados en convertir tu celular en portátil.
+- GameSir G8+ y [GameSir X5 Lite](/producto/gamesir-x5-lite/) — controles telescópicos enfocados en convertir tu celular en portátil.
 - [8BitDo Ultimate 2C Bluetooth](/producto/8bitdo-ultimate-2c-bluetooth/) — opción tradicional inalámbrica para quienes prefieren apoyar el teléfono o tablet en un soporte.
 
 *Nota de verificación: información general sobre compatibilidad de controles en la nube consultada el 25 de diciembre de 2026 en [Xbox Support](https://support.xbox.com/).*

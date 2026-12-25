@@ -8,7 +8,7 @@ description: "Diferencia práctica entre joysticks de potenciómetro, Hall Effec
 image: hall-effect-vs-tmr-vs-potenciometro-joysticks-mexico-2026.jpg
 image_alt: "Primer plano de joystick negro mate con sutiles anillos magnéticos luminosos sobre fondo carbón y acentos lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["8bitdo-ultimate-2c", "8bitdo-ultimate-2", "gamesir-g7-se", "gamesir-cyclone-2", "gamesir-g8-plus"]
+buy_products: ["8bitdo-ultimate-2c", "8bitdo-ultimate-2", "gamesir-g7-se", "gamesir-cyclone-2"]
 ---
 
 **Veredicto rápido: si ya tiraste un control porque el personaje caminaba solo (*drift*), cambia a Hall Effect o TMR. Para la mayoría de jugadores de PC, Switch y celular, un buen joystick Hall Effect ya resuelve el desgaste físico de raíz. El TMR es el paso más nuevo — menor consumo energético y mejor precisión en el centro — ideal si juegas shooters competitivos o te importa exprimir la batería inalámbrica.**
@@ -48,7 +48,7 @@ También es magnético y sin contacto, pero usa un efecto cuántico de resistenc
 - **PC / presupuesto ajustado:** [8BitDo Ultimate 2C](/producto/8bitdo-ultimate-2c/) es la entrada directa si solo quieres olvidarte del *drift* sin pagar de más.
 - **Xbox o PC con cable y cero latencia inalámbrica:** [GameSir G7 SE](/producto/gamesir-g7-se/) destaca para quienes prefieren conexión por cable estable.
 - **Multiplataforma y jugadores competitivos:** [GameSir Cyclone 2](/producto/gamesir-cyclone-2/) y [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/) suben el nivel en sensores, *polling rate* y base o extras según versión.
-- **Jugar en celular o tablet:** [GameSir G8+](/producto/gamesir-g8-plus/) lleva esa comodidad tipo consola portátil a tu teléfono.
+- **Jugar en celular o tablet:** GameSir G8+ lleva esa comodidad tipo consola portátil a tu teléfono.
 
 Si estás dudando entre formatos y compatibilidad antes de comprar, revisa también nuestra guía para elegir control de PC y móvil.
 

@@ -8,8 +8,11 @@ description: "Desde China por paquetería pagas 33.5% global sin mínimo; desde 
 image: impuestos-importacion-mexico-aliexpress-33-5-2026.jpg
 image_alt: "Paquetes de compras internacionales listos para entrega"
 image_credit: "Foto de archivo de Gangaka"
-buy_products: ["enchen-boost-cortadora", "xiaomi-poco-x8-pro", "xiaomi-poco-c71"]
+buy_products: ["enchen-boost-cortadora", "xiaomi-poco-c71"]
 ---
+
+> Actualización 25 dic 2026: la ficha del POCO X8 Pro en AliExpress ya no existe (404); su precio del 2 dic queda solo como ejemplo histórico, no como oferta vigente.
+
 
 **Esto es información general, no asesoría aduanal.** Si compras en AliExpress, Shein o Temu y el paquete viene de China, la pregunta no es «¿me tocará impuesto?»: desde el 15 de agosto de 2025 la tasa global del procedimiento simplificado de mensajería y paquetería es **33.5%**, sin umbral mínimo de valor, y las Reglas Generales de Comercio Exterior para 2026 la mantienen. Antes había exención en compras chicas; ya no para países sin tratado con México.
 
@@ -29,7 +32,7 @@ Ejemplo rápido: mercancía con valor aduanero de MX$1,000 desde China paga unos
 | Producto | Ficha | Checkout verificado | Qué pasó |
 |---|---|---|---|
 | [ENCHEN Boost cortadora](/producto/enchen-boost-cortadora/) | MX$193.90 | MX$258.36 (17 dic 2026) | +MX$64.46 de impuestos, ≈33% sobre la ficha |
-| [Xiaomi POCO X8 Pro](/producto/xiaomi-poco-x8-pro/) | MX$8,379.90 | MX$6,869.90 (2 dic 2026) | Cupones bajaron el total; el impuesto depende del listado y se lee en checkout |
+| Xiaomi POCO X8 Pro | MX$8,379.90 | MX$6,869.90 (2 dic 2026) | Cupones bajaron el total; el impuesto depende del listado y se lee en checkout |
 
 La lección no es memorizar el porcentaje: es que **la ficha no es el precio**. En unos listados AliExpress suma la línea de impuestos al pagar y en otros no aparece separada, como documentamos en [por qué AliExpress te cobra más en el checkout que en la ficha](/blog/por-que-aliexpress-cobra-mas-en-checkout-mexico-2026/). Compara siempre checkout contra checkout, y contra la tienda oficial en México: el [POCO C71](/producto/xiaomi-poco-c71/) en tienda oficial POCO costaba MX$2,359 verificado el 2 dic 2026, sin sorpresa aduanal.
 

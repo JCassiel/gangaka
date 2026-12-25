@@ -1,10 +1,10 @@
 ---
 slug: xiaomi-poco-x8-pro
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-25
 type: product
 product_id: xiaomi-poco-x8-pro
-draft: false
+draft: true
 ---
 
 ¿Te ha pasado que buscas un celular potente para jugar y tomar buenas fotos, pero los gama alta ya se van a los 15,000 o 20,000 pesos? El Xiaomi POCO X8 Pro es de esos teléfonos que rinden como uno caro sin costar como uno caro: pantalla 1.5K de 120 Hz, procesador Dimensity 8500-Ultra y batería de 6,500 mAh, a MX$8,379.90 en la ficha, o MX$6,869.90 con cupones y monedas en checkout.

@@ -8,7 +8,7 @@ description: "Cómo elegir un teléfono de entrada o gama media que no se trabe 
 image: celular-economico-4g-vs-gama-media-almacenamiento-ram-mexico-2026.jpg
 image_alt: "Dos smartphones Xiaomi de gama entrada y media sobre fondo oscuro editorial con borde lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["xiaomi-poco-c71", "xiaomi-poco-x8-pro"]
+buy_products: ["xiaomi-poco-c71"]
 ---
 
 **Veredicto rápido: si compras un celular económico fijándote en que la caja diga «50 MP» o «108 MP», puedes terminar con un equipo lento a los pocos meses. En presupuestos ajustados, la fluidez diaria la definen la memoria RAM real, el espacio interno disponible (para que WhatsApp y fotos no lo llenen) y el procesador, no el número de lentes en la parte trasera.**
@@ -24,6 +24,6 @@ buy_products: ["xiaomi-poco-c71", "xiaomi-poco-x8-pro"]
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
 - [Xiaomi POCO C71 64GB/3GB RAM](/producto/xiaomi-poco-c71/) — opción de entrada para uso básico, teléfono secundario o comunicación diaria.
-- [Xiaomi POCO X8 Pro](/producto/xiaomi-poco-x8-pro/) — salto de categoría si buscas fluidez en multitarea, juegos y mayor vida útil.
+- Xiaomi POCO X8 Pro — salto de categoría si buscas fluidez en multitarea, juegos y mayor vida útil.
 
 *Nota de verificación: información general de líneas de equipo consultada el 25 de diciembre de 2026 en [Xiaomi México](https://www.mi.com/mx/).*

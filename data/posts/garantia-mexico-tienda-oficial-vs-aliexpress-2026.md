@@ -8,8 +8,11 @@ description: "POCO C71 MX$2,359 en tienda oficial con garantía local vs POCO X8
 image: garantia-mexico-tienda-oficial-vs-aliexpress-2026.jpg
 image_alt: "Celular comprado en tienda oficial con su caja y póliza de garantía"
 image_credit: "Foto de archivo de Gangaka"
-buy_products: ["xiaomi-poco-c71", "xiaomi-poco-x8-pro", "xiaomi-pad-7"]
+buy_products: ["xiaomi-poco-c71", "xiaomi-pad-7"]
 ---
+
+> Actualización 25 dic 2026: la ficha del POCO X8 Pro en AliExpress ya no existe (404); su precio del 2 dic queda solo como ejemplo histórico, no como oferta vigente.
+
 
 El mismo celular puede costar menos en AliExpress que en la tienda oficial de Mercado Libre, pero **no estás comprando lo mismo: en un caso compras garantía local y devolución fácil; en el otro, solo el aparato**. La pregunta correcta no es «¿dónde está más barato?» sino «¿cuánto vale para mí poder reclamar en México si falla?».
 
@@ -31,7 +34,7 @@ Precios verificados en diciembre de 2026; pueden haber cambiado, manda la pantal
 |---|---|---|---|
 | [Xiaomi POCO C71](/producto/xiaomi-poco-c71/) | Mercado Libre, tienda oficial POCO, envío FULL | MX$2,359 | 2 dic 2026 |
 | [Xiaomi Pad 7 8/256 GB](/producto/xiaomi-pad-7/) | Mercado Libre, tienda oficial Xiaomi, envío FULL | MX$7,499 | 2 dic 2026 |
-| [Xiaomi POCO X8 Pro](/producto/xiaomi-poco-x8-pro/) | AliExpress, XIAOMI Authorized Store, envío desde China | MX$6,869.90 en checkout | 2 dic 2026 |
+| Xiaomi POCO X8 Pro | AliExpress, XIAOMI Authorized Store, envío desde China | MX$6,869.90 en checkout | 2 dic 2026 |
 
 El X8 Pro es mejor aparato que el C71 por mucho, pero llega en semanas y su garantía se reclama por disputa. La Pad 7 y el C71 cuestan lo que cuestan con red de seguridad local incluida.
 

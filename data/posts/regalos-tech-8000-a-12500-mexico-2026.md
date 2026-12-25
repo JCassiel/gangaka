@@ -8,8 +8,11 @@ description: "Desde MX$8,379.90: POCO X8 Pro, AYN Thor Max, Nintendo Switch 2 y 
 image: regalos-tech-8000-a-12500-mexico-2026.jpg
 image_alt: "Xiaomi POCO X8 Pro, AYN Thor Max, Nintendo Switch 2"
 image_credit: "Montaje de Gangaka con fotos del catálogo"
-buy_products: ["xiaomi-poco-x8-pro", "ayn-thor-max", "nintendo-switch-2", "playstation-5-slim-digital-825gb"]
+buy_products: ["ayn-thor-max", "nintendo-switch-2", "playstation-5-slim-digital-825gb"]
 ---
+
+> Actualización 25 dic 2026: la ficha del POCO X8 Pro en AliExpress ya no existe (404); sale de las recomendaciones vigentes y su precio del 2 dic queda solo como referencia histórica.
+
 
 Entre MX$8,000 y MX$12,500 el regalo tech es consola o celular: el regalo del año, no un detalle. Las guías de la competencia ordenan por presupuesto con precios consultados el 2 de diciembre y sin fecha por producto; aquí **cada precio lleva su fecha de verificación y tienda oficial o autorizada**. Honestidad primero: **estos precios se verificaron el 1, 2 y 3 de diciembre de 2026, no hoy**, así que la tabla lo dice y el precio final manda en la ficha y en la pantalla de pago.
 
@@ -17,7 +20,7 @@ Entre MX$8,000 y MX$12,500 el regalo tech es consola o celular: el regalo del a�
 
 | Presupuesto | Producto | Precio verificado | Fecha | Para quién |
 |---|---|---|---|---|
-| Cerca de MX$8,380 | [Xiaomi POCO X8 Pro](/producto/xiaomi-poco-x8-pro/) | MX$8,379.90 | 2 dic 2026 | Celular potente para quien juega en el teléfono (AliExpress, tienda autorizada Xiaomi) |
+| Cerca de MX$8,380 | Xiaomi POCO X8 Pro | MX$8,379.90 | 2 dic 2026 | Celular potente para quien juega en el teléfono (AliExpress, tienda autorizada Xiaomi) |
 | Cerca de MX$10,535 | [AYN Thor Max](/producto/ayn-thor-max/) | MX$10,534.90 | 3 dic 2026 | Consola retro de doble pantalla, versión Max (AliExpress oficial AYN) |
 | Cerca de MX$10,999 | [Nintendo Switch 2](/producto/nintendo-switch-2/) | MX$10,999 | 1 dic 2026 | La consola familiar segura (tienda oficial Nintendo en Mercado Libre) |
 | Cerca de MX$12,500 | [PlayStation 5 Slim Digital 825 GB](/producto/playstation-5-slim-digital-825gb/) | MX$12,499.55 | 2 dic 2026 | Consola de sala para quien ya vive en PlayStation (tienda oficial PlayStation) |
