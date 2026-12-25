@@ -2551,27 +2551,6 @@ html:not(.js) .site-nav--menu a {
   margin-top: var(--sp-5);
 }
 
-.comparator-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-}
-
-.comparator-table th,
-.comparator-table td {
-  text-align: left;
-  padding: var(--sp-2) var(--sp-1);
-  border-bottom: 1px solid var(--linea);
-}
-
-.comparator-table th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
 .comparator-note {
   font-size: 0.88rem;
   color: var(--tinta-2);
@@ -2779,31 +2758,6 @@ html:not(.js) .site-nav--menu a {
   border: 1px solid rgba(245, 176, 65, 0.45);
   border-left: 3px solid #F5B041;
   border-radius: var(--radius-sm);
-}
-
-/* Tabla del ranking de /descuentos-reales/. En móvil la tabla hace
- * scroll horizontal en vez de romper el layout. */
-.real-discount-table {
-  display: block;
-  overflow-x: auto;
-  width: 100%;
-  border-collapse: collapse;
-  margin: var(--sp-3) 0;
-  font-size: 0.92rem;
-}
-
-.real-discount-table th,
-.real-discount-table td {
-  text-align: left;
-  padding: var(--sp-2);
-  border-bottom: 1px solid var(--linea);
-  vertical-align: top;
-}
-
-.real-discount-table th {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--tinta-2);
 }
 
 .real-discount-meta {
@@ -3211,38 +3165,6 @@ html:not(.js) .site-nav--menu a {
 
 .blog-buy {
   margin: var(--sp-4) 0;
-}
-
-.table-scroll {
-  overflow-x: auto;
-  margin: var(--sp-4) 0;
-}
-
-.blog-history-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.blog-history-table th,
-.blog-history-table td {
-  padding: var(--sp-2) 12px;
-  border-bottom: 1px solid var(--linea);
-  text-align: left;
-}
-
-.blog-history-table th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.blog-history-table td {
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
 }
 
 .blog-body {
@@ -5598,9 +5520,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 .editorial-reading .blog-body h3 { font-size: 1.22rem; margin-top: 1.5em; }
 .editorial-reading .blog-body :is(h2, h3) { line-height: 1.25; text-wrap: pretty; }
 .editorial-reading img { max-width: 100%; height: auto; }
-.editorial-reading .table-scroll { max-width: 100%; }
-.editorial-reading .table-scroll table { min-width: min(480px, 100%); }
-.blog-post :is(a, .table-scroll):focus-visible,
+.blog-post a:focus-visible,
 .feed-surprise-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .editorial-purchase {
   align-self: start;

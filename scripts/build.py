@@ -1435,39 +1435,6 @@ def real_discount_ranking(publishable: list, history: list) -> list:
     return ranked
 
 
-def real_discount_rows_html(ranking: list) -> str:
-    """Filas de la tabla de /descuentos-reales/: producto (enlace a la
-    ficha), hoy, mínimo observado, % sobre el mínimo y lista
-    anunciada con su bandera cuando está inflada."""
-    rows = []
-    for p, rd in ranking:
-        cur = p["price"]["currency"]
-        if rd["lista"] is not None:
-            lista_cell = format_money(rd["lista"], cur)
-            if rd["pct_lista"] is not None:
-                lista_cell += f" ({rd['pct_lista']}% OFF frente a lista declarada. No mide ahorro histórico.)"
-            if rd["inflada"]:
-                lista_cell += (
-                    f'<br><span class="real-discount-flag-inline">'
-                    f"Lista inflada: {rd['ratio']:.1f}× el mínimo</span>"
-                )
-        else:
-            lista_cell = "sin lista publicada"
-        rows.append(
-            "<tr>"
-            f'<td><a href="/producto/{p["id"]}/">{html.escape(p["name"])}</a></td>'
-            f"<td>{format_money(rd['current'], cur)}</td>"
-            f"<td>{format_money(rd['min'], cur)}"
-            f"<br><span class=\"real-discount-meta\">{rd['count']} "
-            f"{_observacion_word(rd['count'])}, {rd['days']} "
-            f"{_dia_word(rd['days'])}</span></td>"
-            f"<td>{rd['above_min_pct']}%</td>"
-            f"<td>{lista_cell}</td>"
-            "</tr>"
-        )
-    return "".join(rows)
-
-
 def minimum_radar_html(ranking: list) -> str:
     cards = []
     for idx, (product, price) in enumerate(ranking):
@@ -1728,19 +1695,14 @@ def caidas_secciones_html(analisis: dict) -> str:
         filas = []
         for p, v in items:
             filas.append(
-                "<tr>"
-                f'<td><a href="/producto/{p["id"]}/">'
-                f"{html.escape(p['name'])}</a></td>"
-                f"<td>{_caida_celda_ficha(p, v)}</td>"
-                f"<td>{_caida_celda_checkout(p, v)}</td>"
-                "</tr>"
+                '<li><dl>'
+                f'<dt>Producto</dt><dd><a href="/producto/{p["id"]}/">'
+                f"{html.escape(p['name'])}</a></dd>"
+                f"<dt>Caída en ficha</dt><dd>{_caida_celda_ficha(p, v)}</dd>"
+                f"<dt>Total en checkout</dt><dd>{_caida_celda_checkout(p, v)}</dd>"
+                "</dl></li>"
             )
-        partes.append(
-            '<table class="real-discount-table"><thead><tr>'
-            '<th scope="col">Producto</th><th scope="col">Caída en ficha</th>'
-            '<th scope="col">Total en checkout</th>'
-            "</tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
-        )
+        partes.append('<ul class="comparison-list">' + "".join(filas) + "</ul>")
     return "".join(partes)
 
 
@@ -2944,24 +2906,18 @@ def events_list_html(events: list, stores_by_id: dict,
     return '<div class="coupon-grid">' + "".join(items) + "</div>"
 
 
-def msi_table_html(msi: list) -> str:
-    """Tabla de meses sin intereses por banco (G-EVENT): solo filas con
-    fuente documentada; AliExpress no ofrece MSI."""
-    rows = "".join(
-        "<tr>"
-        f"<td>{html.escape(m['banco'])}</td>"
-        f"<td>{html.escape(m['tarjeta'])}</td>"
-        f"<td>{html.escape(m['plazo'])}</td>"
-        f"<td>{html.escape(m['nota'])}</td>"
-        "</tr>"
+def msi_list_html(msi: list) -> str:
+    """Meses sin intereses por banco con fuente documentada."""
+    items = "".join(
+        "<li><dl>"
+        f"<dt>Banco</dt><dd>{html.escape(m['banco'])}</dd>"
+        f"<dt>Tarjeta</dt><dd>{html.escape(m['tarjeta'])}</dd>"
+        f"<dt>Plazo</dt><dd>{html.escape(m['plazo'])}</dd>"
+        f"<dt>Nota</dt><dd>{html.escape(m['nota'])}</dd>"
+        "</dl></li>"
         for m in msi
     )
-    return (
-        '<div class="table-scroll"><table class="blog-history-table">'
-        '<thead><tr><th scope="col">Banco</th><th scope="col">Tarjeta</th><th scope="col">Plazo</th>'
-        '<th scope="col">Nota</th></tr></thead>'
-        f"<tbody>{rows}</tbody></table></div>"
-    )
+    return f'<ul class="comparison-list">{items}</ul>'
 
 
 def calculator_coupons(coupons: list) -> list:
@@ -3018,39 +2974,32 @@ def comparator_html(product: dict, stores_by_id: dict) -> str:
         display = format_range(price["min"], price["max"], price["currency"])
     else:
         display = "—"
-    rows = []
+    items = []
     verified_names = []
     for store_id in stores:
         url = (product.get("links") or {}).get(store_id)
         store = stores_by_id.get(store_id, {})
         name = store.get("name", store_id)
+        purchase = ""
+        store_price = "Sin verificar"
         if url:
             verified_names.append(name)
-            rows.append(
-                "<tr>"
-                f"<td>{html.escape(name)}</td>"
-                f"<td>{html.escape(display)}</td>"
-                f'<td><a href="{html.escape(url, quote=True)}" '
-                'rel="sponsored nofollow noopener noreferrer" target="_blank">Comprar →</a></td>'
-                "</tr>"
+            store_price = html.escape(display)
+            purchase = (
+                f'<dt>Enlace</dt><dd><a href="{html.escape(url, quote=True)}" '
+                'rel="sponsored nofollow noopener noreferrer" target="_blank">'
+                f'Comprar en {html.escape(name)} →</a></dd>'
             )
-        else:
-            rows.append(
-                "<tr>"
-                f"<td>{html.escape(name)}</td>"
-                "<td>Sin verificar</td>"
-                "<td>—</td>"
-                "</tr>"
-            )
+        items.append(
+            f"<li><dl><dt>Tienda</dt><dd>{html.escape(name)}</dd>"
+            f"<dt>Precio</dt><dd>{store_price}</dd>{purchase}</dl></li>"
+        )
     verified = " y ".join(verified_names) if verified_names else "ninguna tienda"
     return (
         '<div class="product-comparator">'
         '<p class="eyebrow">COMPARAR</p>'
         '<h2 class="product-buy-title">Comparar tiendas</h2>'
-        '<table class="comparator-table">'
-        '<thead><tr><th scope="col">Tienda</th><th scope="col">Precio</th><th scope="col"><span class="sr-only">Enlace</span></th></tr></thead>'
-        f"<tbody>{''.join(rows)}</tbody>"
-        "</table>"
+        f'<ul class="comparison-list">{"".join(items)}</ul>'
         f'<p class="comparator-note">El precio mostrado es el único precio '
         f"verificado del producto (verificado en {html.escape(verified)}). "
         "Las demás tiendas no tienen su precio verificado por separado y no "
@@ -4135,46 +4084,6 @@ def door_cost(product: dict, stores_by_id: dict | None = None) -> dict:
         item["sin_dato"] = ("Sin total de checkout verificado ni envío "
                             "verificado para esta tienda.")
     return item
-
-
-def door_cost_rows_html(items: list) -> str:
-    """Filas de la tabla de /simulador-costo-en-puerta/: un producto por
-    fila, ordenados por costo en puerta ascendente; sin dato al final,
-    con el motivo. La moneda siempre va etiquetada (format_money)."""
-    def sort_key(item):
-        total = item["total_min"]
-        return ((0, total, item["name"]) if total is not None
-                else (1, 0, item["name"]))
-    rows = []
-    for item in sorted(items, key=sort_key):
-        cur = item["currency"]
-        fecha = (format_date_es(item["fecha"])
-                 if is_valid_date(item.get("fecha")) else "—")
-        name_cell = (f'<a href="/producto/{item["id"]}/">'
-                     f'{html.escape(item["name"])}</a>')
-        if item["total_min"] is None:
-            total_cell = ("<strong>No verificado</strong><br>"
-                          "<span class=\"real-discount-meta\">"
-                          f"{html.escape(item['sin_dato'])}</span>")
-            envio_cell = "—"
-            desc_cell = "—"
-        else:
-            total_cell = format_range(
-                item["total_min"], item["total_max"], cur)
-            envio_cell = ("Gratis" if item["envio_impuestos"] == 0
-                          else format_money(item["envio_impuestos"], cur))
-            desc_cell = ("—" if item["descuentos"] == 0
-                         else "−" + format_money(item["descuentos"], cur))
-        rows.append(
-            "<tr><td>" + name_cell + "</td>"
-            f"<td>{html.escape(item['store_name'])}</td>"
-            f"<td>{format_money(item['ficha'], cur)}</td>"
-            f"<td>{envio_cell}</td>"
-            f"<td>{desc_cell}</td>"
-            f"<td>{total_cell}</td>"
-            f"<td>{fecha}</td></tr>"
-        )
-    return "\n".join(rows)
 
 
 def post_price_display(product: dict) -> str:
@@ -6848,7 +6757,6 @@ def build_site(out_dir: Path) -> dict:
             "door_with_count": len(door_with),
             "door_without_count": len(door_without),
             "door_expired_count": len(door_expired),
-            "door_rows_html": door_cost_rows_html(door_items),
             "door_data_json": json.dumps(door_items, ensure_ascii=False),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"),
@@ -7252,7 +7160,7 @@ def build_site(out_dir: Path) -> dict:
     pages["/eventos/"] = render_page(
         site, rates, render_template(eventos_tpl, {
             "events_html": events_list_html(events["events"], stores_by_id),
-            "msi_html": msi_table_html(events["msi"]),
+            "msi_html": msi_list_html(events["msi"]),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Eventos", "/eventos/")], site["domain"]
         ),

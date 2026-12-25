@@ -4,7 +4,6 @@ en puerta de Gangaka — desglose verificado por producto (ficha + envío
 verificadas; donde no hay dato, la página lo dice."""
 
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -118,26 +117,6 @@ def test_door_cost_identidad_y_conteos():
         assert item["descuentos"] >= 0
         assert item["total_min"] <= item["total_max"]
         assert item["total_min"] > 0
-
-
-def test_door_cost_filas_ordenadas():
-    rows = B.door_cost_rows_html(door_items())
-    assert rows.count("<tr>") == 191
-    # Orden: costo en puerta ascendente; sin dato al final.
-    totals = re.findall(r"MX\$([\d,]+\.\d{2})–", rows)
-    assert totals  # hay rangos en la tabla
-    first = rows.split("<tr>")[1]
-    # La primera fila es el costo en puerta más barato (SIGNA Hervidor).
-    assert "signa-hervidor-electrico-18l" in first
-    assert "$169 MXN" in first
-    last = rows.split("<tr>")[-1]
-    assert "kettlebell-12kg-hierro" in last
-    assert "No verificado" in last
-    assert "No verificado" in rows
-    assert "kettlebell-12kg-hierro" in rows
-    # Todas las cifras llevan la moneda etiquetada.
-    assert re.search(r"\$[\d,]+ MXN", rows)
-    assert "Verificado el" not in rows  # la fecha va en su columna
 
 
 # --- Página generada (con build) ---
