@@ -50,7 +50,7 @@ También es magnético y sin contacto, pero usa un efecto cuántico de resistenc
 - **Multiplataforma y jugadores competitivos:** [GameSir Cyclone 2](/producto/gamesir-cyclone-2/) y [8BitDo Ultimate 2](/producto/8bitdo-ultimate-2/) suben el nivel en sensores, *polling rate* y base o extras según versión.
 - **Jugar en celular o tablet:** [GameSir G8+](/producto/gamesir-g8-plus/) lleva esa comodidad tipo consola portátil a tu teléfono.
 
-Si estás dudando entre formatos y compatibilidad antes de comprar, revisa también nuestra [guía para elegir control de PC y móvil](/blog/guia-elegir-control-pc-movil/).
+Si estás dudando entre formatos y compatibilidad antes de comprar, revisa también nuestra guía para elegir control de PC y móvil.
 
 ## ¿Para quién sí y para quién no conviene actualizar hoy?
 
