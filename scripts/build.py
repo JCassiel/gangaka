@@ -5816,8 +5816,8 @@ def radar_panel_html(featured: dict | None, history: list, rates: dict,
 def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
                          stores_by_id: dict | None = None) -> str:
     """Mini-deck del héroe con exactamente 3 ofertas reales de 'Radar del Día'.
-    Reutiliza featured_order(verified, history), value_score y
-    history_sparkline_html sin inventar datos, precios ni puntos."""
+    Reutiliza featured_order(verified, history), value_score, featured_verdict,
+    product_image_url y history_sparkline_html sin inventar datos, precios ni puntos."""
     items = verified_sorted[:3]
     if not items:
         return ""
@@ -5825,6 +5825,34 @@ def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
     cards = []
     for idx, prod in enumerate(items):
         score = value_score(prod, history)["total"]
+        score_pct = max(0, min(100, int(round(score))))
+        verdict, tone = featured_verdict(prod, history)
+        verdict_html = (
+            f'<p class="hero-deck-verdict hero-deck-verdict--{html.escape(tone, quote=True)}">'
+            f'{verdict_text_html(verdict)}</p>'
+            if verdict else ""
+        )
+        niche_code = "TECH" if prod["niche"] == "tech" else "FITNESS"
+        category_label = str(prod.get("category") or niche_code).upper()
+        image = prod.get("image")
+        if image:
+            loading = "eager" if idx == 0 else "lazy"
+            priority = ' fetchpriority="high"' if idx == 0 else ""
+            media_html = (
+                '<div class="hero-deck-media">'
+                f'<img class="hero-deck-img" src="{html.escape(product_image_url(image), quote=True)}" '
+                f'alt="{html.escape(prod["name"], quote=True)}" '
+                f'width="{PRODUCT_IMAGE_WIDTH}" height="{PRODUCT_IMAGE_HEIGHT}" '
+                f'loading="{loading}"{priority} decoding="async">'
+                '</div>'
+            )
+        else:
+            media_html = (
+                '<div class="hero-deck-media hero-deck-media--fallback" aria-hidden="true">'
+                f'<span class="hero-deck-fallback-kicker">{html.escape(niche_code)} · {html.escape(category_label)}</span>'
+                f'<span class="hero-deck-fallback-score">{score_pct}<small>/100</small></span>'
+                '</div>'
+            )
         chart_svg = history_sparkline_html(prod, history, 220, 48, "hero")
         if chart_svg:
             chart_html = f'<div class="hero-deck-chart">{chart_svg}</div>'
@@ -5848,7 +5876,6 @@ def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
             f'Ver en {html.escape(store_name)} →</a>'
             if offer_url else ""
         )
-        niche_code = "TECH" if prod["niche"] == "tech" else "FITNESS"
         active_cls = " is-active" if idx == 0 else (" is-next" if idx == 1 else " is-back")
         aria_hidden = "false" if idx == 0 else "true"
         tabindex = "0" if idx == 0 else "-1"
@@ -5857,12 +5884,19 @@ def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
             f'aria-hidden="{aria_hidden}">'
             '<div class="hero-deck-card-head">'
             f'<span class="eyebrow">RADAR · {niche_code}</span>'
+            '<div class="hero-deck-score-wrap">'
             f'<span class="hero-deck-score">Score {score}/100</span>'
+            '<span class="hero-deck-score-bar" aria-hidden="true">'
+            f'<span class="hero-deck-score-fill" style="width:{score_pct}%"></span>'
+            '</span>'
             '</div>'
+            '</div>'
+            f'{media_html}'
             '<h3 class="hero-deck-title">'
             f'<a href="/producto/{prod["id"]}/" tabindex="{tabindex}">'
             f'{html.escape(prod["name"])}</a></h3>'
             f'<div class="hero-deck-price">{price_html(prod, rates)}</div>'
+            f'{verdict_html}'
             f'{chart_html}'
             '<div class="hero-deck-actions">'
             f'{offer_html.replace("<a ", f"<a tabindex={chr(34)}{tabindex}{chr(34)} ", 1) if offer_html else ""}'
