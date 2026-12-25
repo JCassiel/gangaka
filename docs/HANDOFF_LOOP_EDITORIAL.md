@@ -295,14 +295,15 @@
 - `como-elegir-teclado-mecanico-silencioso-oficina-switches-lineales-2026` — Cómo elegir un teclado mecánico para oficina sin volver locos a tus compañeros (2026)
 - `como-proteger-camara-wifi-cortes-luz-internet-casa-mexico-2026` — Qué pasa con tu cámara Wi-Fi cuando se va la luz o el internet y cómo minimizar puntos ciegos (2026)
 
-### Lote 70 — 2026-12-25
+### Lote 70 — 2026-12-25 (`51e6391`)
 - `como-combinar-creatina-proteina-rutina-diaria-sin-complicarse-2026` — Cómo combinar creatina y proteína en tu rutina diaria sin horarios complicados (2026)
 - `que-revisar-antes-comprar-bocina-portatil-reuniones-jardin-2026` — Qué revisar antes de comprar una bocina portátil para reuniones en jardín o terraza (2026)
 
+### Lote 71 — 2026-12-25
+- `como-evitar-fatiga-auditiva-diadema-trabajo-estudio-diario-2026` — Cómo evitar fatiga auditiva y calor al usar diadema todos los días en trabajo o estudio (2026)
+- `como-elegir-adaptador-bluetooth-usb-pc-escritorio-sin-antena-2026` — Cómo conectar audífonos y controles inalámbricos a una PC de escritorio sin Bluetooth ni Wi-Fi (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 71:**
-  - Cómo evitar fatiga auditiva y calor al usar diadema todos los días en trabajo o estudio (`anker-soundcore-space-q45`, `sony-wh-1000xm5`, `hifiman-sundara`)
-  - Cómo conectar audífonos y controles inalámbricos a una PC de escritorio sin Bluetooth ni Wi-Fi (`ugreen-wifi-6-ax900`, `8bitdo-ultimate-2c`)
 - **Lote 72:**
   - Cómo reciclar un celular viejo como reproductor de música dedicado en casa con DAC USB-C (`ugreen-sound-card-usb-c-35mm`, `tangzu-waner-sg-ii`, `moondrop-chu-ii`)
   - 4 ajustes rápidos para estirar la batería de tu consola portátil en vuelos y viajes en camión (`nintendo-switch-2`, `anbernic-rg35xx-pro`, `ugreen-nexode-130w-20000mah`)
