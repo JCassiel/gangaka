@@ -235,8 +235,12 @@
 - `guia-almacenamiento-consolas-portatiles-microsd-velocidad-a2-2026` — Cómo elegir tarjeta microSD para consola portátil o cámara Wi-Fi: qué significan U3, V30 y A2 (2026)
 - `como-evitar-que-tu-robot-aspirador-se-atore-cables-tapetes-casa-2026` — 5 cambios rápidos en tu casa para que la aspiradora robot nunca se atore ni pida rescate (2026)
 
-### Lote 55 — 2026-12-25
+### Lote 55 — 2026-12-25 (`4b7be24`)
 - `cable-usb-c-60w-vs-100w-vs-240w-epr-cargador-gan-mexico-2026` — Cómo elegir el cable USB-C correcto (60W vs 100W vs 240W EPR) para no frenar tu cargador GaN (2026)
 - `privacidad-notificaciones-reloj-inteligente-mensajes-oficina-2026` — Cómo usar tu reloj inteligente sin perder privacidad en notificaciones de WhatsApp y banco (2026)
+
+### Lote 56 — 2026-12-25
+- `como-elegir-control-retro-juegos-2d-dpad-cruceta-switch-pc-2026` — Qué revisar en la cruceta (D-pad) de un control para juegos 2D, plataformas y pelea (2026)
+- `cuando-conviene-cambiar-almohadillas-audifonos-diadema-sonido-anc-2026` — Cuándo cambiar las almohadillas de tus audífonos de diadema: cómo afectan al ANC y a los bajos (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
