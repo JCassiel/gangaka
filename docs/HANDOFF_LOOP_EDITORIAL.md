@@ -135,14 +135,15 @@
 - `audifonos-economicos-bluetooth-latencia-juegos-modo-juego-mexico-2026` — Modo juego (baja latencia) en audífonos Bluetooth: qué mejora de verdad en celular y qué no (2026)
 - `trucos-cuidar-cables-usb-c-conectores-durar-anos-mexico-2026` — Cómo hacer que tus cables y cargadores USB-C duren años: dobleces, polvo en el puerto y potencia (2026)
 
-### Lote 30 — 2026-12-25
+### Lote 30 — 2026-12-25 (`7f33b18`)
 - `guia-elegir-diadema-anc-viajes-avion-autobus-plegable-mexico-2026` — Cómo elegir diadema con ANC para viajes en avión y autobús: estuche, plegado y cable auxiliar (2026)
 - `como-limpiar-audifonos-in-ear-diadema-sin-danar-malla-mexico-2026` — Cómo limpiar tus audífonos in-ear y de diadema sin dañar la malla ni las almohadillas (2026)
 
+### Lote 31 — 2026-12-25
+- `como-diferenciar-cargador-seguro-vs-generico-riesgoso-mexico-2026` — Cómo diferenciar un cargador USB-C seguro de uno genérico riesgoso en México (2026)
+- `correa-silicon-vs-nylon-vs-acero-smartwatch-clima-ejercicio-mexico-2026` — Correa de silicón vs nylon vs acero para tu smartwatch: cuál conviene según clima y ejercicio (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 31:**
-  - Cómo diferenciar un cargador original/seguro de uno genérico riesgoso en México (certificaciones y calor) (`ugreen-cargador-30w-gan`, `ugreen-cargador-65w-gan`)
-  - Cómo elegir correa de silicón vs nylon vs acero para tu smartwatch según clima y ejercicio (`huawei-watch-gt-5`, `haylou-watch-4s-gps`)
 - **Lote 32:**
   - Cómo evitar compras repetidas en casa usando un inventario simple de gadgets antes de ofertas (`roborock-q7-l5`, `ugreen-100w-gan-6-en-1`)
   - Qué revisar en la garantía de electrónicos comprados en México vs importados (`sony-wh-1000xm5`, `anker-soundcore-space-q45`)
