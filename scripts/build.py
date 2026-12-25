@@ -7772,6 +7772,7 @@ def build_site(out_dir: Path) -> dict:
         )
         video_html = ""
         offer_html = ""
+        price_checked_html = ""
         doc_type = "BlogPosting"
         breadcrumb_html = (
             '<nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / '
@@ -7800,15 +7801,15 @@ def build_site(out_dir: Path) -> dict:
                 + f'<p class="product-blog-link"><a href="/producto/{product["id"]}/">'
                 "Ver la ficha del producto con historial de precios →</a></p>"
             )
-            updated_line = (
-                f"Precios verificados el {product['price']['source_date']} · "
-                f"Post actualizado el {post['updated']}"
+            source_date = product["price"]["source_date"]
+            price_checked_html = (
+                f'Precios verificados el <time datetime="{html.escape(source_date)}">'
+                f'{html.escape(format_date_long(source_date))}</time> · '
             )
         else:
             display_title = post["display_title"]
             description = post["description"]
             intro = ""
-            updated_line = f"Post actualizado el {post['updated']}"
             if post["type"] == "news":
                 eyebrow = "NOTICIAS · GANGAKA"
                 breadcrumb_html = (
@@ -7871,7 +7872,9 @@ def build_site(out_dir: Path) -> dict:
             "purchase_class": " editorial-layout--purchase" if purchase else "",
             "offer_html": (f'<div id="opciones-de-compra">{offer_html}</div>'
                            if offer_html else ""),
-            "updated_line": updated_line,
+            "price_checked_html": price_checked_html,
+            "updated_date": post["updated"],
+            "updated_date_text": format_date_long(post["updated"]),
             "author_bio_html": author_bio_html,
             "disclosure_html": disclosure,
             "share_html": share_html(

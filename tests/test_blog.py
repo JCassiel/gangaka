@@ -521,6 +521,8 @@ def test_blog_seo_discover_og_image_y_jsonld(published_site):
     assert '<meta property="og:type" content="article">' in html_text
     assert '<meta property="article:published_time" content="2026-12-01">' in html_text
     assert '<meta property="article:modified_time" content="2026-12-01">' in html_text
+    assert 'Actualizado el <time datetime="2026-12-01">1 de diciembre de 2026</time>' in html_text
+    assert 'Precios verificados el <time datetime="' in html_text
     assert '<meta name="robots" content="max-image-preview:large">' in html_text
     assert f'<meta property="og:image" content="{url}">' in html_text
     assert '<meta property="og:image:width" content="1600">' in html_text
