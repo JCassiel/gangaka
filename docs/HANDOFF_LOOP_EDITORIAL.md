@@ -103,14 +103,15 @@
 - `audifonos-over-ear-vs-on-ear-comodidad-lentes-calor-mexico-2026` — Audífonos over-ear vs on-ear: qué cambia en comodidad si usas lentes o vives en clima caluroso (2026)
 - `pulsera-inteligente-vs-reloj-basico-sueno-pasos-mexico-2026` — Pulsera inteligente vs reloj básico para medir sueño y pasos: comodidad al dormir y precisión real (2026)
 
-### Lote 22 — 2026-12-25
+### Lote 22 — 2026-12-25 (`3c66f55`)
 - `licuadora-personal-vs-licuadora-tradicional-cocina-chica-mexico-2026` — Licuadora personal vs licuadora tradicional: limpieza, potencia real y cuándo sí sustituye a la grande (2026)
 - `celular-economico-4g-vs-gama-media-almacenamiento-ram-mexico-2026` — Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (2026)
 
+### Lote 23 — 2026-12-25
+- `como-cuidar-bateria-laptop-celular-ciclos-calor-carga-80-mexico-2026` — Cómo cuidar la batería de tu laptop y celular: calor, ciclos reales y si sirve limitar la carga al 80% (2026)
+- `guia-audifonos-in-ear-economicos-puntas-silicon-ajuste-mexico-2026` — Por qué tus audífonos in-ear se caen o suenan sin graves: guía rápida de puntas de silicón y ajuste (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 23:**
-  - Cómo cuidar la batería de tu laptop y celular: calor, ciclos reales y límite al 80% (`ugreen-cargador-65w-gan`, `ugreen-nexode-130w-20000mah`)
-  - Por qué tus audífonos in-ear se caen o suenan sin graves: puntas de silicón y ajuste (`soundcore-p20i`, `soundcore-p30i`, `haylou-flowbuds-n55`)
 - **Lote 24:**
   - Control inalámbrico por Bluetooth vs dongle 2.4 GHz: latencia real y estabilidad en PC (`8bitdo-ultimate-2c-bluetooth`, `8bitdo-ultimate-3c-plus`, `gamesir-tarantula-pro`)
   - Cómo aprovechar envíos gratis y consolidados en México sin comprar relleno innecesario (`ugreen-cargador-30w-gan`, `ugreen-smart-tag`, `1more-p10-piston-fit-usb-c`)
