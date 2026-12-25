@@ -676,3 +676,10 @@ def test_divulgacion_de_afiliados_al_cierre_sin_duplicar():
     assert disclosure == note
     assert B.editorial_disclosure(body)[0] == body
     assert "podemos recibir una comisión sin costo extra" in B.editorial_disclosure(body)[1]
+
+def test_validador_rechaza_tablas_html_crudas():
+    route = "/blog/ejemplo/"
+    body = B.render_post_markdown("<TABLE class='comparacion'><tr><td>Dato</td></tr></TABLE>")
+    with pytest.raises(ValueError, match=r"/blog/ejemplo/.*tabla HTML"):
+        B.validate_no_tables(body, route)
+    B.validate_no_tables("<p>&lt;table&gt;</p><!-- <table> -->", route)

@@ -3576,7 +3576,6 @@ html:not(.js) .site-nav--menu a {
 /* Atractivo editorial: progreso, veredicto, animaciones suaves */
 .key-points { background: color-mix(in srgb, var(--acento, #ff6b00) 8%, var(--superficie, #fff)); border-left: 4px solid var(--acento, #ff6b00); border-radius: 12px; padding: 1em 1.2em; margin: 1.2em 0 1.6em; font-size: 1.05rem; line-height: 1.6; }
 .blog-body h2 { scroll-margin-top: 90px; }
-.blog-body table { border-radius: 12px; overflow: hidden; }
 .blog-body tbody tr:nth-child(even) { background: color-mix(in srgb, var(--tinta, #111) 4%, transparent); }
 .verify-details summary { cursor: pointer; font-weight: 700; padding: .6em 0; }
 .verify-details .product-note-text { font-size: .92rem; color: var(--tinta-2); line-height: 1.6; }

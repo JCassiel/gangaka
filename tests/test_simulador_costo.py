@@ -4,6 +4,7 @@ en puerta de Gangaka — desglose verificado por producto (ficha + envío
 verificadas; donde no hay dato, la página lo dice."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -122,34 +123,21 @@ def test_door_cost_identidad_y_conteos():
 # --- Página generada (con build) ---
 
 
-def test_pagina_simulador_en_sitemap_y_menu(site):
+def test_pagina_simulador_sin_tabla_y_en_sitemap(site):
     out, summary = site
-    assert summary["pages"] == 578
     page = read(out, "simulador-costo-en-puerta", "index.html")
     assert "Simulador de costo en puerta" in page
-    assert "189 productos con costo en puerta verificado" in page
-    assert "1 sin dato suficiente" in page
-    assert "27 productos el mínimo" in page
-    assert "vencieron el 3 dic 2026" in page
-    # Simulador: selector + JSON de datos + resultado.
     assert 'data-door-cost-select' in page
-    assert 'id="door-cost-data"' in page
-    assert '"ayn-thor-max"' in page
-    assert "Elige un producto para ver su costo en puerta." in page
-    # Tabla completa: 173 filas + cabecera.
-    assert page.count("<tr>") == 191  # 190 filas + cabecera
-    assert "AYN Thor Max" in page
-    assert "MX$9,072.54–10,792.54" in page
-    # Metodología visible en la página.
-    assert "Qué significa cada línea" in page
-    assert "ya incluye IVA" in page
-    # Menú simplificado 19 dic: el simulador ya no va en el menú; sigue en sitemap.
+    assert 'data-door-cost-result aria-live="polite"' in page
+    data = re.search(r'id="door-cost-data">(.*?)</script>', page, re.S)
+    assert data is not None
+    assert json.loads(data[1]) == door_items()
+    assert "<table" not in page
+    assert 'href="/como-verificamos/"' in page
+
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 578
-    assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
-    home = read(out, "index.html")
-    assert "https://gangaka.com/simulador-costo-en-puerta/" in sitemap
-    assert "Costo en puerta" in page or "costo en puerta" in page
+    assert sitemap.count("<url>") == summary["pages"] - 4
+    assert "<loc>https://gangaka.com/simulador-costo-en-puerta/</loc>" in sitemap
 
 
 def test_fichas_enlazan_al_simulador(site):

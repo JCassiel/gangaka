@@ -34,6 +34,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
+from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -4791,6 +4792,24 @@ def recent_posts_html(posts: list) -> str:
 
 
 INTERNAL_LINK_RE = re.compile(r'href="(/[^"#]*)')
+TABLE_TAG_RE = re.compile(r"<table(?=[\s/>])", re.I)
+
+
+def validate_no_tables(html_text: str, path: str) -> None:
+    """Detecta tablas reales, incluidos bloques HTML crudos en Markdown."""
+    if not TABLE_TAG_RE.search(html_text):
+        return
+
+    class TableCheck(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag == "table":
+                raise ValueError(
+                    f"{path}: sustituye la tabla HTML por una lista o tarjetas"
+                )
+
+    parser = TableCheck()
+    parser.feed(html_text)
+    parser.close()
 
 
 def validate_internal_links(pages: dict, html_text: str, label: str) -> None:
@@ -6731,16 +6750,10 @@ def build_site(out_dir: Path) -> dict:
     # desglose verificado por producto: ficha + envío + impuestos −
     # descuentos = total puesto en casa. Solo cifras verificadas.
     door_items = [door_cost(p, stores_by_id) for p in publishable]
-    door_with = [i for i in door_items if i["total_min"] is not None]
-    door_without = [i for i in door_items if i["total_min"] is None]
-    door_expired = [i for i in door_items if i["cupones_vencidos"]]
     door_tpl = (TEMPLATES_DIR / "simulador-costo-en-puerta.html"
                 ).read_text(encoding="utf-8")
     pages["/simulador-costo-en-puerta/"] = render_page(
         site, rates, render_template(door_tpl, {
-            "door_with_count": len(door_with),
-            "door_without_count": len(door_without),
-            "door_expired_count": len(door_expired),
             "door_data_json": json_for_html(door_items),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"),
@@ -7895,6 +7908,7 @@ def build_site(out_dir: Path) -> dict:
     # Enlaces internos: el build falla si alguno apunta a una página
     # que no existe (plan §3.5).
     for path, html_text in pages.items():
+        validate_no_tables(html_text, path)
         validate_internal_links(pages, html_text, path)
 
     # Escritura atómica: se construye en temporal y se mueve a out_dir.
@@ -8049,6 +8063,7 @@ def build_site(out_dir: Path) -> dict:
             "/404.html", "inicio",
             noindex=True,
         )
+        validate_no_tables(not_found_html, "/404.html")
         validate_internal_links(pages, not_found_html, "/404.html")
         (tmp / "404.html").write_text(not_found_html, encoding="utf-8")
 
