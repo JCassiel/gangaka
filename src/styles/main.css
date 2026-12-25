@@ -3977,13 +3977,14 @@ form button{padding:16px 34px;font-size:1.15rem;font-weight:800;cursor:pointer}
 
 .home-intro-panel {
   --hero-wash: color-mix(in srgb, var(--acento-texto) 11%, transparent);
-  padding: clamp(2rem, 6vw, 5.25rem) clamp(1rem, 4vw, 3rem);
+  padding: 24px 18px;
   border: 1px solid var(--linea);
-  border-radius: clamp(1.5rem, 4vw, 2.75rem);
+  border-top: 3px solid var(--acento);
+  border-radius: 20px;
   background:
     radial-gradient(ellipse at 50% 0%, var(--hero-wash), transparent 72%),
     var(--superficie);
-  box-shadow: 0 22px 60px -40px color-mix(in srgb, #000 55%, transparent);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--linea);
   text-align: center;
 }
 
@@ -5819,27 +5820,31 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 @media (min-width: 900px) {
   .home-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(420px, 1.05fr);
-    align-items: start;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(420px, 1fr);
+    align-items: stretch;
+    gap: 24px;
   }
   .home-intro-panel {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+    height: 100%;
     text-align: left;
-    padding: 2.5rem 2.25rem;
+    padding: 28px 32px;
+    border-radius: 24px;
   }
   html .home-intro #home-title {
     margin: 0;
     max-width: 15ch;
-    font-size: clamp(2.4rem, 3.6vw, 3.35rem);
-    line-height: 1.05;
+    font-size: clamp(2.6rem, 3.7vw, 3.55rem);
+    line-height: 1.03;
     letter-spacing: -0.045em;
   }
   .home-intro p {
-    margin: 1rem 0 1.5rem;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    margin: 1.15rem 0 1.65rem;
     max-width: 44ch;
   }
   .home-categories {
@@ -5862,21 +5867,25 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 
 .hero-deck {
   position: relative;
-  margin-top: 18px;
-  padding: 20px;
-  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 20px;
   background:
     radial-gradient(120% 90% at 100% 0%, var(--radar-warm-glow) 0%, transparent 58%),
     var(--superficie);
   border: 1px solid var(--radar-warm-border);
   border-top: 3px solid var(--radar-warm);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--linea);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--linea);
   animation: radarEnter 420ms var(--motion-ease-out) both;
 }
 @media (min-width: 900px) {
   .hero-deck {
+    height: 100%;
     margin-top: 0;
-    padding: 24px;
+    padding: 22px 24px;
+    border-radius: 24px;
   }
 }
 
@@ -5957,7 +5966,8 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 .hero-deck-stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding-bottom: 18px;
+  flex: 1 1 auto;
+  padding-bottom: 14px;
   perspective: 900px;
 }
 .hero-deck-card {
@@ -5966,7 +5976,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   padding: 16px;
   overflow: hidden;
   border-radius: 16px;
@@ -5981,8 +5991,8 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 }
 @media (min-width: 900px) {
   .hero-deck-card {
-    padding: 20px;
-    gap: 14px;
+    padding: 16px 18px;
+    gap: 10px;
   }
 }
 .hero-deck-card.is-active {
@@ -6047,7 +6057,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 .hero-deck-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 170px;
   border-radius: 12px;
   overflow: hidden;
   background: var(--superficie);
@@ -6055,6 +6065,11 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   display: flex;
   align-items: center;
   justify-content: center;
+}
+@media (min-width: 900px) {
+  .hero-deck-media {
+    height: 185px;
+  }
 }
 .hero-deck-img {
   width: 100%;
@@ -6137,9 +6152,9 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 
 .hero-deck-verdict {
   margin: 0;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 12px;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.35;
   border: 1px solid var(--radar-warm-border);
@@ -6159,13 +6174,13 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 }
 
 .hero-deck-chart {
-  min-height: 44px;
+  min-height: 40px;
   display: flex;
   align-items: center;
 }
 .hero-deck-chart svg {
   width: 100%;
-  height: 48px;
+  height: 40px;
   display: block;
 }
 .hero-deck-chart--empty {
@@ -6186,7 +6201,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   align-items: center;
   justify-content: center;
   flex: 1 1 180px;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 20px;
   border-radius: 999px;
   background: var(--acento);
@@ -6212,7 +6227,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1.5px solid var(--linea-fuerte);
@@ -6249,7 +6264,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   color: var(--tinta-2);
 }
 .hero-deck-next {
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 20px;
   border-radius: 999px;
   border: 1.5px solid var(--radar-warm-border);
