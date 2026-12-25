@@ -18,15 +18,16 @@
 
 ## Lotes publicados
 
-### Lote 1 — 2026-12-25
+### Lote 1 — 2026-12-25 (`66d0757`)
 - `como-funciona-cargador-gan-cuando-vale-la-pena-mexico-2026` — Cómo funciona un cargador GaN y cuándo sí vale la pena jubilar tu ladrillo viejo (2026)
 - `hall-effect-vs-tmr-vs-potenciometro-joysticks-mexico-2026` — Joysticks Hall Effect vs TMR vs potenciómetro: qué cambia de verdad para evitar el drift (2026)
 - `docs/HANDOFF_LOOP_EDITORIAL.md` — este handoff editorial
 
+### Lote 2 — 2026-12-25
+- `como-funciona-anc-hibrido-vs-pasivo-que-ruidos-no-borra-mexico-2026` — Cómo funciona el ANC híbrido vs pasivo en audífonos y qué ruidos NO puede borrar (2026)
+- `como-armar-lista-espera-cazar-precio-real-mexico-2026` — Cómo armar tu lista de espera para cazar precios reales en México y no comprar por impulso (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 2:**
-  - Cómo funciona la cancelación activa de ruido (ANC) híbrida vs pasiva y qué ruidos NO puede borrar
-  - Truco para ahorrar: cómo armar tu lista de espera y cazar el precio real en eventos de México sin caer en falsas ofertas
 - **Lote 3:**
   - Guía de power banks para laptop y celular en México: watts, mAh reales, regla de aerolíneas (100 Wh) y cables
   - Códecs Bluetooth (SBC, AAC, LDAC, aptX): cuándo sí se nota la diferencia y cuándo es marketing
