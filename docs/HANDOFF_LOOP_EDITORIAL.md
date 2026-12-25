@@ -283,11 +283,24 @@
 - `como-elegir-bocina-bluetooth-regadera-bano-humedad-vapor-mexico-2026` — Bocina Bluetooth para la regadera o baño: por qué el vapor caliente es distinto a una salpicadura (2026)
 - `como-revisar-compatibilidad-control-android-iphone-cloud-gaming-2026` — Cómo confirmar si tu control sirve para Xbox Cloud Gaming, GeForce NOW y juegos móviles (2026)
 
-### Lote 67 — 2026-12-25
+### Lote 67 — 2026-12-25 (`7618191`)
 - `primer-reloj-deportivo-sin-pagar-funciones-avanzadas-mexico-2026` — Cómo elegir el primer reloj deportivo sin pagar funciones avanzadas que no usas (2026)
 - `cargador-pared-viaje-dos-equipos-sin-bloquear-contactos-mexico-2026` — Qué revisar al elegir un cargador de pared de viaje para dos equipos sin bloquear contactos (2026)
 
+### Lote 68 — 2026-12-25
+- `como-usar-hub-usb-c-tablet-android-presentar-pasar-archivos-2026` — Cómo usar un hub USB-C en tablet Android para presentar en proyector o pasar archivos (2026)
+- `microfono-escritorio-vs-microfono-audifonos-juntas-home-office-2026` — Cuándo sí conviene un micrófono de escritorio vs el micrófono de tus audífonos (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 68:**
-  - Cómo usar un hub USB-C en tablet Android para presentar o pasar archivos (`ugreen-uno-hub-6-en-1`, `xiaomi-pad-7`)
-  - Cuándo sí conviene un micrófono de escritorio vs el micrófono de tus audífonos (`ugreen-microfono-usb-rgb`, `1more-sonoflow-se-hq31`)
+- **Lote 69:**
+  - Cómo elegir un teclado mecánico para oficina sin volver locos a tus compañeros (`ajazz-ak820`)
+  - Qué pasa con tu cámara Wi-Fi cuando se va la luz o el internet y cómo minimizar puntos ciegos (`tapo-c200`, `tp-link-tapo-c210`)
+- **Lote 70:**
+  - Cómo combinar creatina y proteína en tu rutina diaria sin horarios complicados (`birdman-creatina-450g`, `on-whey-gold-standard-5lb`, `birdman-falcon-performance`)
+  - Qué revisar antes de comprar una bocina portátil para reuniones en jardín o terraza (`soundcore-boom-2`, `jbl-charge-6`, `bose-soundlink-flex-ii`)
+- **Lote 71:**
+  - Cómo evitar fatiga auditiva y calor al usar diadema todos los días en trabajo o estudio (`anker-soundcore-space-q45`, `sony-wh-1000xm5`, `hifiman-sundara`)
+  - Cómo conectar audífonos y controles inalámbricos a una PC de escritorio sin Bluetooth ni Wi-Fi (`ugreen-wifi-6-ax900`, `8bitdo-ultimate-2c`)
+- **Lote 72:**
+  - Cómo reciclar un celular viejo como reproductor de música dedicado en casa con DAC USB-C (`ugreen-sound-card-usb-c-35mm`, `tangzu-waner-sg-ii`, `moondrop-chu-ii`)
+  - 4 ajustes rápidos para estirar la batería de tu consola portátil en vuelos y viajes en camión (`nintendo-switch-2`, `anbernic-rg35xx-pro`, `ugreen-nexode-130w-20000mah`)
