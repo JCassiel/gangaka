@@ -151,14 +151,15 @@
 - `como-funciona-cancelacion-ruido-microfono-enc-llamadas-juntas-mexico-2026` — Qué es el ENC en micrófonos de audífonos y cómo mejora tus llamadas en la calle (2026)
 - `guia-proteger-pantalla-consola-portatil-tablet-mica-vidrio-mexico-2026` — Mica de vidrio templado vs mate antirreflejo en consola portátil y tablet: cuándo conviene cada una (2026)
 
-### Lote 34 — 2026-12-25
+### Lote 34 — 2026-12-25 (`50919ba`)
 - `como-funciona-usb-c-power-delivery-pps-carga-rapida-segura-mexico-2026` — Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco con él (2026)
 - `guia-elegir-microfono-usb-home-office-podcast-dinamico-condensador-2026` — Micrófono USB de condensador vs dinámico para home office: ruido de cuarto y posición correcta (2026)
 
+### Lote 35 — 2026-12-25
+- `como-usar-dos-monitores-laptop-escritorio-orden-productividad-mexico-2026` — Cómo conectar dos monitores a tu laptop sin enredos: hubs, cables HDMI/DisplayPort y ergonomía (2026)
+- `cuando-conviene-cambiar-bateria-vs-comprar-power-bank-celular-mexico-2026` — Batería desgastada en tu celular: cuándo conviene cambiarla y cuándo basta un power bank (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 35:**
-  - Cómo conectar dos monitores a tu laptop sin enredos (`ugreen-13-en-1-hub`, `mountup-soporte-doble-brazo-mc8014b`)
-  - Batería desgastada en tu celular: cambiarla vs power bank (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`)
 - **Lote 36:**
   - Cómo configurar zonas de detección en cámaras Wi-Fi (`tapo-c200`, `tp-link-tapo-c210`)
   - Audio espacial y 360 en audífonos: cuándo suma y cuándo estorba (`sony-wh-1000xm5`, `soundcore-space-one-pro`, `nothing-ear`)
