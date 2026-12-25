@@ -95,14 +95,15 @@
 - `hub-usb-3-interruptores-vs-hub-pasivo-energia-externa-mexico-2026` — Hub USB 3.0 con interruptores individuales vs hub pasivo: cuándo necesitas energía dedicada (2026)
 - `cargador-gan-pantalla-inteligente-vs-compacto-utilidad-real-mexico-2026` — Cargador GaN con pantalla inteligente vs compacto: cuándo sí sirve ver los watts en tiempo real (2026)
 
-### Lote 20 — 2026-12-25
+### Lote 20 — 2026-12-25 (`bbc6c4d`)
 - `bocina-bluetooth-power-bank-vs-ultracompacta-viaje-mexico-2026` — Bocina Bluetooth con función power bank vs ultracompacta: peso, autonomía y cuál llevar de viaje (2026)
 - `audio-bluetooth-multipunto-conectar-laptop-celular-mexico-2026` — Audio Bluetooth multipunto: cómo conectar laptop y celular a la vez sin pelear con el menú (2026)
 
+### Lote 21 — 2026-12-25
+- `audifonos-over-ear-vs-on-ear-comodidad-lentes-calor-mexico-2026` — Audífonos over-ear vs on-ear: qué cambia en comodidad si usas lentes o vives en clima caluroso (2026)
+- `pulsera-inteligente-vs-reloj-basico-sueno-pasos-mexico-2026` — Pulsera inteligente vs reloj básico para medir sueño y pasos: comodidad al dormir y precisión real (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 21:**
-  - Audífonos over-ear vs on-ear: qué cambia en comodidad si usas lentes o vives en clima caluroso (`sony-wh-ch520`, `soundcore-q20i`, `baseus-bowie-h1i`)
-  - Pulsera inteligente vs reloj básico para medir sueño y pasos (`huawei-band-10`, `xiaomi-smart-band-10-pro`, `xiaomi-smart-band-9-active`)
 - **Lote 22:**
   - Licuadora personal vs licuadora tradicional: limpieza y potencia real (`ninja-nutri-blender-bn300`)
   - Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (`xiaomi-poco-c71`, `xiaomi-poco-x8-pro`)
