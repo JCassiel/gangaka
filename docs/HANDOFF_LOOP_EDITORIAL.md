@@ -211,11 +211,24 @@
 - `como-elegir-bocina-portatil-departamento-chico-sin-molestar-vecinos-2026` — Cómo elegir y colocar una bocina Bluetooth en departamento chico para buen sonido sin vibrar paredes (2026)
 - `guia-respaldo-fotos-celular-ssd-externo-nube-regla-3-2-1-mexico-2026` — Cómo respaldar las fotos de tu celular y laptop con la regla 3-2-1 sin pagar nubes enormes (2026)
 
-### Lote 49 — 2026-12-25
+### Lote 49 — 2026-12-25 (`28daa7c`)
 - `ergonomia-escritorio-altura-silla-tapete-dolor-muneca-teclado-2026` — Cómo elegir tapete y altura de silla para no terminar con dolor de muñeca al usar teclado (2026)
 - `interferencias-bluetooth-casa-paredes-microondas-wifi-24ghz-2026` — Cómo evitar perder señal Bluetooth en casa con paredes gruesas o microondas (2026)
 
+### Lote 50 — 2026-12-25
+- `consumo-electrico-real-setup-home-office-cargadores-gan-mexico-2026` — Cómo revisar el consumo eléctrico real de tu setup home office y evitar sobrecargar contactos (2026)
+- `regalos-tech-utiles-segun-rutina-oficina-gym-viaje-mexico-2026` — Cómo elegir regalos tech útiles según la rutina diaria: oficina, gimnasio y viajes (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 50:**
-  - Cómo revisar el consumo eléctrico real de tu setup home office (`ugreen-100w-gan-6-en-1`, `ugreen-160w-smart-display`)
-  - Cómo elegir regalos tech útiles según rutina diaria (oficina, gym, viaje) (`huawei-band-10`, `soundcore-p20i`, `ugreen-cargador-30w-gan`)
+- **Lote 51:**
+  - Cómo funciona el modo transparencia en audífonos y cuándo NO reemplaza quitártelos (`soundcore-liberty-4-nc`, `soundcore-space-one-pro`, `nothing-ear`)
+  - Qué es la zona muerta (*deadzone*) en un control y cómo calibrarla en PC o Switch (`8bitdo-ultimate-2`, `gamesir-cyclone-2`, `gamesir-g7-se`)
+- **Lote 52:**
+  - Qué revisar en la etiqueta de tu power bank antes de pasar seguridad en el aeropuerto (`ugreen-nexode-130w-20000mah`, `ugreen-nexode-165w-25000mah`, `vention-power-bank-100w`)
+  - Audífonos para dormir de lado o viajar en camión nocturno (`soundcore-p20i`, `soundcore-p30i`, `1more-p10-piston-fit-usb-c`)
+- **Lote 53:**
+  - Cuándo un cable HDMI viejo limita tu TV Box o consola 4K (`xiaomi-tv-box-s-3rd-gen`, `playstation-5-slim-digital-825gb`)
+  - Cómo leer las zonas de frecuencia cardiaca en tu smartwatch (`garmin-vivoactive-6`, `huawei-watch-gt-5`, `haylou-watch-4s-gps`)
+- **Lote 54:**
+  - Cómo elegir tarjeta microSD para consola portátil o cámara Wi-Fi: U3, V30 y A2 (`anbernic-rg35xx-pro`, `tapo-c200`, `tp-link-tapo-c210`)
+  - 5 cambios rápidos en tu casa para que la aspiradora robot nunca se atore (`roborock-q7-l5`, `dreame-d15`, `xiaomi-robot-vacuum-e5`)
