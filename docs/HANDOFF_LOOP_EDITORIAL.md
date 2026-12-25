@@ -16,17 +16,22 @@
    - `python3 -m pytest tests/test_blog.py tests/test_eeat_discover.py -q`
    - `git commit` + `git push origin master` (NO desplegar manualmente).
 
-## Línea recurrente: noticias especulativas (estilo Notebookcheck)
-Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa):
-- **Enfoque:** filtraciones, rumores y lanzamientos próximos de tecnología/gadgets relevantes al catálogo de Gangaka, con redacción original en español de México (sin copiar texto, titulares ni imágenes de terceros).
-- **Estructura obligatoria por nota:**
-  1. Frontmatter estándar de Gangaka (`slug`, `date`, `updated`, `type: listicle`, `title`, `description <=160 chars`, `image: <slug>.jpg`, `image_alt`, `image_credit`, `buy_products` con IDs verificados en `data/products.json`).
-  2. Sección `## En corto` al inicio con lo esencial.
-  3. Separación explícita entre **Lo confirmado**, **Lo filtrado / rumoreado**, **Nuestra especulación** (marcada claramente como especulación nuestra) y **Lo que sigue sin confirmarse** (precio, fecha, RAM, batería, disponibilidad, etc., si no están verificados).
-  4. **PROHIBIDO usar tablas** en estas notas.
-  5. Fuentes actuales verificadas y enlazadas con fecha de consulta (`2026-12-25`). Si una fuente no se puede verificar, cambiar de tema.
-  6. Portada `1600×900` sin texto en `src/assets/blog/<slug>.jpg` usando `/tmp/make_cover.py` y fotos reales de `src/assets/productos/`.
-  7. **Párrafo comparativo final (solo párrafo, sin tablas ni listas)** con hipervínculos a productos parecidos ya existentes en `data/products.json` (`/producto/<id>/`), sin inventar afiliados ni enlaces.
+## Enfoque prioritario: Evergreen 2027 (loop diario)
+Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenido **evergreen duradero para posicionar en 2027**, buscable todo el año, alternando:
+- comparativas,
+- «cómo funciona X»,
+- trucos para ahorrar (dinero, energía, tiempo, datos, batería),
+- guías de compra y mantenimiento duraderas (qué mirar, errores, para quién sí/no),
+- notas especulativas **solo cuando aporten**, marcadas explícitamente como rumor/especulación y separando **Lo confirmado**, **Lo filtrado / rumoreado**, **Nuestra especulación** y **Lo que sigue sin confirmarse**.
+
+**Reglas obligatorias por post (sin excepción):**
+1. Título gancho claro, honesto y buscable en español de México; portada `1600×900` sin texto en `src/assets/blog/<slug>.jpg` usando `/tmp/make_cover.py` y fotos reales de `src/assets/productos/`.
+2. Sección `## En corto` al inicio con veredicto o resumen esencial.
+3. **PROHIBIDO usar tablas.**
+4. Fuentes citadas y enlazadas verificadas en vivo (`2026-12-25`); no inventar datos, fechas, specs ni disponibilidad.
+5. Precios omitidos salvo verificación en vivo el mismo día (`America/Mexico_City`) con fecha explícita; en guías evergreen omitir precios.
+6. Cierre con un **párrafo comparativo final** (solo párrafo) con hipervínculos a productos parecidos ya existentes en `data/products.json` (`/producto/<id>/`), sin inventar afiliados ni enlaces.
+7. Validación por lote: `python3 scripts/build.py --check`, actualización de este handoff, `git commit` y `git push origin master` (NO desplegar manualmente, NO tocar TrabajaIA).
 
 ## Lotes publicados
 
@@ -395,15 +400,18 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `anbernic-rg-47g1-vertical-snapdragon-120hz-2026` — Anbernic RG 47G1: la primera vertical con Snapdragon y pantalla de 120 Hz ya salió en China (2026)
 - `jsaux-voidjoy-pro-elite-control-modular-8k-tmr-2026` — Jsaux Voidjoy Pro Elite: el control modular con touchpads y 8K que apunta al Steam Controller (2026)
 
-### Lote 92 (noticias especulativas) — 2026-12-25
+### Lote 92 (noticias especulativas) — 2026-12-25 (`7885126`)
 - `xiaomi-redmi-note-18-pro-bateria-9350mah-china-2026` — Xiaomi Redmi Note 18 y Note 18 Pro estrenan baterías gigantes en China: qué falta para saber si llegan a México (2026)
 - `ugreen-pb730-power-bank-165w-cables-integrados-2026` — Ugreen PB730: power bank de 165 W con dos cables integrados y pantalla TFT (2026)
 
+### Lote 93 (evergreen 2027) — 2026-12-25
+- `licuadora-freidora-aire-pareja-departamento-chico-2027` — Cómo elegir licuadora y freidora de aire para pareja o departamento chico sin llenar la cocina (2027)
+- `preparar-consola-retro-portatil-viaje-respaldo-microsd-2027` — Cómo preparar tu consola retro portátil para viajar: respaldo de microSD, batería y carga segura (2027)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 93 (noticias especulativas):**
-  - Buscar en vivo con `google_search`: Xiaomi proyector dual-LCD 120 Hz, Sony WF-1000XM6 / WH-1000XM6, Amazfit Active 3 / Balance 2 Runner o Samsung Galaxy S27 filtraciones de diciembre 2026.
-- **Cola evergreen preservada (Lotes 94+):**
-  - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
-  - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
-  - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
-  - Qué revisar al comprar una barra de sonido compacta o bocina portátil para casa (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`)
+- **Lote 94 (evergreen 2027):**
+  - Cómo armar un kit ligero para trabajar desde cafés con laptop sin dolor de cuello ni quedarte sin batería (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
+  - Audífonos de diadema vs in-ear para trabajar y escuchar música en casa: cuál conviene según tu rutina (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`)
+- **Lote 95 (evergreen 2027):**
+  - Trucos reales para ahorrar batería en tu smartwatch con GPS sin perder notificaciones clave (`garmin-vivoactive-6`, `haylou-watch-4s-gps`, `haylou-solar-ultra-gps`)
+  - Errores comunes al comprar un cargador GaN multipuerto (y cómo evitar pagar watts que no usas) (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
