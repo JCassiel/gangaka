@@ -163,11 +163,24 @@
 - `como-configurar-camara-wifi-zonas-deteccion-evitar-falsas-alertas-2026` — Cómo configurar zonas de detección en cámaras Wi-Fi para evitar falsas alertas todo el día (2026)
 - `guia-sonido-espacial-audio-360-audifonos-cuando-activarlo-mexico-2026` — Audio espacial y 360 en audífonos: cuándo suma en películas y cuándo arruina tu música (2026)
 
-### Lote 37 — 2026-12-25
+### Lote 37 — 2026-12-25 (`da2688d`)
 - `ssd-rapido-vs-mas-ram-laptop-vieja-que-actualizar-primero-mexico-2026` — Cómo saber si necesitas un SSD más rápido vs más RAM en una laptop vieja (2026)
 - `brillo-proyector-recamara-vs-sala-distancia-pared-mexico-2026` — Cómo elegir el brillo y distancia correctos en proyectores para recámara vs sala (2026)
 
+### Lote 38 — 2026-12-25
+- `audifonos-segunda-mano-reacondicionados-higiene-bateria-mexico-2026` — Qué revisar al comprar audífonos de segunda mano o reacondicionados: higiene, batería y almohadillas (2026)
+- `como-organizar-cables-escritorio-15-minutos-sin-gastar-mas-mexico-2026` — Cómo organizar cables de escritorio en 15 minutos sin gastar de más (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 38:**
-  - Qué revisar al comprar audífonos de segunda mano o reacondicionados (higiene y batería) (`sony-wh-1000xm5`, `anker-soundcore-life-q30`)
-  - Cómo organizar cables de escritorio en 15 minutos sin gastar de más (`ugreen-100w-gan-6-en-1`, `ugreen-hub-7-puertos-usb30`)
+- **Lote 39:**
+  - Cómo proteger audífonos y consolas portátiles en la mochila: estuches rígidos vs bolsas de tela (`nintendo-switch-2`, `anbernic-rg35xx-pro`, `anker-soundcore-space-one`)
+  - Dos bocinas Bluetooth en estéreo (TWS) vs una sola bocina grande (`soundcore-boom-2`, `jbl-flip-7`, `bose-soundlink-flex-ii`)
+- **Lote 40:**
+  - Carga rápida de 30W a 100W en celulares: qué pasa con el calor y si conviene cargarlo de noche (`ugreen-cargador-30w-gan`, `ugreen-nexode-air-100w`)
+  - Mantenimiento básico de tu aspiradora robot: sensores, cepillos y filtro HEPA (`roborock-q7-l5`, `dreame-d15`, `xiaomi-robot-vacuum-s40`)
+- **Lote 41:**
+  - Control telescópico USB-C/Bluetooth vs clip para celular (`gamesir-g8-plus`, `gamesir-x5-lite`)
+  - Cómo usar tu tablet Android con teclado y mouse para estudiar (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
+- **Lote 42:**
+  - Qué revisar antes de regalar un smartwatch en México: iOS/Android y tamaño (`huawei-watch-fit-5`, `garmin-vivoactive-6`, `xiaomi-redmi-watch-6`)
+  - Trucos baratos para reducir ruido de teclado y cuarto en home office (`ugreen-microfono-usb-rgb`, `ajazz-ak820`)
