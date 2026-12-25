@@ -16,6 +16,18 @@
    - `python3 -m pytest tests/test_blog.py tests/test_eeat_discover.py -q`
    - `git commit` + `git push origin master` (NO desplegar manualmente).
 
+## Línea recurrente: noticias especulativas (estilo Notebookcheck)
+Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa):
+- **Enfoque:** filtraciones, rumores y lanzamientos próximos de tecnología/gadgets relevantes al catálogo de Gangaka, con redacción original en español de México (sin copiar texto, titulares ni imágenes de terceros).
+- **Estructura obligatoria por nota:**
+  1. Frontmatter estándar de Gangaka (`slug`, `date`, `updated`, `type: listicle`, `title`, `description <=160 chars`, `image: <slug>.jpg`, `image_alt`, `image_credit`, `buy_products` con IDs verificados en `data/products.json`).
+  2. Sección `## En corto` al inicio con lo esencial.
+  3. Separación explícita entre **Lo confirmado**, **Lo filtrado / rumoreado**, **Nuestra especulación** (marcada claramente como especulación nuestra) y **Lo que sigue sin confirmarse** (precio, fecha, RAM, batería, disponibilidad, etc., si no están verificados).
+  4. **PROHIBIDO usar tablas** en estas notas.
+  5. Fuentes actuales verificadas y enlazadas con fecha de consulta (`2026-12-25`). Si una fuente no se puede verificar, cambiar de tema.
+  6. Portada `1600×900` sin texto en `src/assets/blog/<slug>.jpg` usando `/tmp/make_cover.py` y fotos reales de `src/assets/productos/`.
+  7. **Párrafo comparativo final (solo párrafo, sin tablas ni listas)** con hipervínculos a productos parecidos ya existentes en `data/products.json` (`/producto/<id>/`), sin inventar afiliados ni enlaces.
+
 ## Lotes publicados
 
 ### Lote 1 — 2026-12-25 (`66d0757`)
@@ -347,14 +359,20 @@
 - `como-ajustar-altura-camara-web-monitores-dobles-videollamadas-2026` — Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (2026)
 - `como-elegir-audifonos-open-ear-ciclismo-caminata-urbana-mexico-2026` — Audífonos open-ear para ciclismo y caminata urbana: qué revisar antes de comprar (2026)
 
-### Lote 83 — 2026-12-25
+### Lote 83 — 2026-12-25 (`6c6a769`)
 - `como-evitar-que-tu-smartwatch-mida-mal-pasos-calorias-consejos-2026` — Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (2026)
 - `como-elegir-cargador-auto-viajes-familiares-multiples-puertos-2026` — Cómo elegir un cargador de auto para viajes familiares con varios celulares (2026)
 
+### Lote 84 (noticias especulativas) — 2026-12-25
+- `retroid-pocket-flip-3-oled-6-pulgadas-120hz-qcs8550-2026` — Retroid Pocket Flip 3: confirman pantalla OLED de 6 pulgadas a 120 Hz y chip QCS8550 (2026)
+- `dualsense-cfi-zct3-fcc-rumor-joysticks-tmr-ps5-2026` — Nuevo mando DualSense CFI-ZCT3 aparece en la FCC: qué se sabe y qué es solo rumor (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 84:**
+- **Lote 85 (noticias especulativas):**
+  - Samsung Magnet Wireless Charger Trio 25W (Qi2.2) filtrado (`ugreen-magflow-qi2-2-25w`, `ugreen-cargador-65w-gan`)
+  - Casio G-Shock Frogman con pantalla MIP o Galaxy Watch con microLED (`garmin-vivoactive-6`, `haylou-watch-4s-gps`, `haylou-solar-ultra-gps`)
+- **Cola evergreen preservada (Lotes 86+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
-- **Lote 85:**
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
   - Qué revisar al comprar una barra de sonido compacta o bocina portátil para casa (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`)
