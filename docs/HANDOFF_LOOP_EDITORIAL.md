@@ -35,11 +35,21 @@
 - `lidar-vs-giroscopio-aspiradoras-robot-como-funciona-mexico-2026` — Cómo funciona la navegación LiDAR vs giroscopio en aspiradoras robot (2026)
 - `guia-creatina-monohidratada-mexico-etiqueta-dosis-mitos-2026` — Creatina monohidratada en México: cómo leer la etiqueta, dosis real y qué mitos ignorar (2026)
 
-### Lote 5 — 2026-12-25
+### Lote 5 — 2026-12-25 (`097c6e2`)
 - `open-ear-clip-vs-in-ear-transparencia-correr-oficina-mexico-2026` — Audífonos open-ear de clip vs in-ear con modo transparencia: cuál conviene para correr y oficina (2026)
 - `guia-hub-dock-usb-c-laptop-steam-deck-4k-carga-mexico-2026` — Cómo elegir un hub o dock USB-C para laptop y Steam Deck sin perder video 4K ni carga rápida (2026)
 
+### Lote 6 — 2026-12-25
+- `lumenes-ansi-vs-led-proyectores-portatiles-como-leer-ficha-mexico-2026` — Qué significan los lúmenes ANSI vs LED en proyectores portátiles y por qué muchos no se ven de día (2026)
+- `camaras-wifi-casa-mexico-microsd-vs-nube-privacidad-guia-2026` — Cámaras de seguridad Wi-Fi para casa en México: microSD vs nube, privacidad y qué revisar antes de instalar (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 6:**
-  - Qué significan los lúmenes ANSI vs LED en proyectores portátiles
-  - Cámaras de seguridad Wi-Fi para casa en México: almacenamiento local vs nube y privacidad
+- **Lote 7:**
+  - Cómo funciona la carga inalámbrica Qi2: imanes, calor real y cuándo conviene frente a un cable USB-C
+  - SSD externo armado vs caja M.2 NVMe USB-C: velocidades reales (10 vs 20 Gbps) y qué cable necesitas
+- **Lote 8:**
+  - Cómo funciona un adaptador DAC USB-C a 3.5 mm y cuándo sí mejora el sonido
+  - GPS integrado vs GPS conectado al celular en smartwatches
+- **Lote 9:**
+  - Webcam USB externa vs cámara de laptop: qué importa más que la resolución
+  - TV Box externo vs cambiar de televisión: cómo revivir una pantalla vieja
