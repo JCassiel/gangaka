@@ -4697,7 +4697,7 @@ def blog_pagination_html(page: int, total: int) -> str:
     return "".join(items) + "</nav>"
 
 
-def news_index_html(posts: list) -> str:
+def news_index_html(posts: list, site: dict) -> str:
     """Lista de noticias publicadas en /noticias/, de la más reciente a
     la más antigua, o un estado honesto si aún no hay ninguna."""
     news = [p for p in posts if p["type"] == "news"]
@@ -4710,15 +4710,29 @@ def news_index_html(posts: list) -> str:
             '<a href="/">página principal</a>.</p></div>'
         )
     items = []
-    for p in news:
-        loc = post_image_location(p)
-        img = (f'<a class="blog-card-img" href="{post_url(p)}"><img src="/{'blog-img' if loc[0]=='blog' else loc[0]}/{loc[1]}" alt="" loading="lazy"></a>' if loc else "")
+    first_image = True
+    for post in news:
+        title = html.escape(post["display_title"], quote=True)
+        url = html.escape(post_url(post), quote=True)
+        date = html.escape(post["date"])
+        image = post_image(post, site)
+        media = ""
+        if image:
+            image_url, width, height = image
+            path = html.escape(urllib.parse.urlsplit(image_url).path, quote=True)
+            alt = html.escape(post.get("image_alt") or "", quote=True)
+            loading = 'fetchpriority="high"' if first_image else 'loading="lazy"'
+            media = (
+                f'<a class="blog-card-img" href="{url}" aria-label="{title}">'
+                f'<img src="{path}" alt="{alt}" width="{width}" height="{height}" '
+                f'{loading} decoding="async"></a>'
+            )
+            first_image = False
         items.append(
-            '<article class="blog-card">'
-            + img
-            + f'<p class="eyebrow">NOTICIA · {html.escape(p["date"])}</p>'
-            f'<h2><a href="{post_url(p)}">{html.escape(p["display_title"])}</a></h2>'
-            f'<p class="blog-card-desc">{html.escape(p["description"])}</p>'
+            f'<article class="blog-card">{media}'
+            f'<p class="eyebrow">NOTICIA · <time datetime="{date}">{date}</time></p>'
+            f'<h2><a href="{url}">{title}</a></h2>'
+            f'<p class="blog-card-desc">{html.escape(post["description"])}</p>'
             "</article>"
         )
     return (
@@ -7036,7 +7050,7 @@ def build_site(out_dir: Path) -> dict:
                 "cupones nuevos: primero handhelds, controles y audio; "
                 "después tecnología en general y fitness."
             ),
-            "news_list_html": news_index_html(posts),
+            "news_list_html": news_index_html(posts, site),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Noticias", "/noticias/")], site["domain"]
         ),

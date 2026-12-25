@@ -108,7 +108,7 @@ def test_indice_noticias_y_blog_separados(site):
     news = read(out, "noticias", "index.html")
     assert "<h1>Noticias</h1>" in news
     assert f"/noticias/{SLUG}/" in news
-    assert "NOTICIA · 2026-12-03" in news
+    assert 'NOTICIA · <time datetime="2026-12-03">2026-12-03</time>' in news
     # El índice de noticias no lista guías.
     assert "/blog/guia-auriculares-anc-menos-1900/" not in news
     blog = read(out, "blog", "index.html")
@@ -487,3 +487,20 @@ def test_noticia_18_12_ronda_48_publicada(site):
     assert "Lo que no publicamos hoy" in page
     news = read(out, "noticias", "index.html")
     assert "/noticias/noticia-18-12-ronda-48-precios-descartes/" in news
+
+def test_miniaturas_con_nombre_dimensiones_y_prioridad(monkeypatch):
+    site = {"domain": "gangaka.com"}
+    post = {
+        "type": "news", "slug": "equipo", "display_title": 'Equipo "A"',
+        "description": "Descripción", "date": "2026-12-03",
+        "image_alt": "Vista del equipo",
+    }
+    monkeypatch.setattr(
+        B, "post_image",
+        lambda post, site: ("https://gangaka.com/blog-img/equipo.jpg", 1600, 900),
+    )
+    page = B.news_index_html([post, {**post, "slug": "otra-nota"}], site)
+    assert 'href="/noticias/equipo/" aria-label="Equipo &quot;A&quot;"' in page
+    assert 'alt="Vista del equipo" width="1600" height="900"' in page
+    assert page.count('fetchpriority="high"') == 1
+    assert page.count('loading="lazy"') == 1
