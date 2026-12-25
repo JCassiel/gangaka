@@ -4111,9 +4111,7 @@ def test_auditoria_contraste_tokens_estado_y_vars_definidas():
 
 
 def test_auditoria_semantica_a11y_y_og_fallback(tmp_path):
-    """Auditoría A11y/SEO: migas como <nav>, 404 con .container, tablas con
-    scope=col, sin salto H1->H3 en catálogos y og:image de respaldo en
-    páginas utilitarias/institucionales."""
+    """Migas, 404, jerarquía de títulos e imágenes para compartir."""
     out = tmp_path / "site"
     B.build_site(out)
     not_found = (out / "404.html").read_text(encoding="utf-8")
@@ -4128,7 +4126,7 @@ def test_auditoria_semantica_a11y_y_og_fallback(tmp_path):
                 "descuentos-reales/index.html", "caidas-sospechosas/index.html",
                 "eventos/index.html", "blog/baseus-bowie-mh1/index.html"):
         html_text = (out / rel).read_text(encoding="utf-8")
-        assert '<th scope="col">' in html_text, rel
+        assert "<table" not in html_text, rel
     for rel in ("cupones/index.html", "descuentos-reales/index.html",
                 "caidas-sospechosas/index.html", "setup-remoto/index.html",
                 "simulador-costo-en-puerta/index.html", "datos/index.html",
@@ -4146,6 +4144,18 @@ def test_auditoria_semantica_a11y_y_og_fallback(tmp_path):
                 "aviso-legal/index.html"):
         html_text = (out / rel).read_text(encoding="utf-8")
         assert '"@type": "BreadcrumbList"' in html_text, rel
+
+
+def test_imagen_social_con_alt_escapado():
+    page = B.render_page(
+        load("site.json"), load("rates.json"), "", "Equipo", "Ficha de equipo",
+        "/producto/ejemplo/", "tech", og_type="product",
+        og_image=("https://gangaka.com/productos/ejemplo.jpg?v=1&size=large", 1200, 900),
+        og_image_alt='Equipo "A" & B',
+    )
+    assert 'content="https://gangaka.com/productos/ejemplo.jpg?v=1&amp;size=large"' in page
+    assert 'property="og:image:alt" content="Equipo &quot;A&quot; &amp; B"' in page
+    assert 'name="twitter:image:alt" content="Equipo &quot;A&quot; &amp; B"' in page
 
 
 def test_cupon_frescura_muestra_fecha_real_y_aviso():

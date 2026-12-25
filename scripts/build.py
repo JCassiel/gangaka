@@ -4917,14 +4917,16 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
                 og_extra: str = "",
                 noindex: bool = False,
                 hreflang: tuple[tuple[str, str], ...] | None = None,
-                head_extra: str = "") -> str:
+                head_extra: str = "",
+                og_image_alt: str = "") -> str:
     """theme: "tech" (El Radar lima, por defecto) o "fitness" (naranja).
 
     El tema se aplica con data-theme="fitness" en <html>; las páginas
     tech no llevan el atributo.
 
     og_image: (url absoluta, ancho, alto) para el og:image de la página;
-    si no se pasa, se usa la imagen global /og-image.jpg cuando existe.
+    og_image_alt describe esa imagen. Las páginas no editoriales pueden
+    usar la imagen global /og-image.jpg cuando existe.
 
     og_type: "website" por defecto; los posts del blog usan "article"
     con og_extra (article:published_time / article:modified_time).
@@ -4940,23 +4942,25 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
         if FAVICON_FILE.exists() else ""
     )
+    if og_image is None and og_type != "article" and OG_IMAGE_FILE.exists():
+        og_image = (f"https://{site['domain']}/og-image.jpg", 1200, 630)
+        og_image_alt = ""
     og_tags = ""
     if og_image is not None:
         og_url, og_w, og_h = og_image
+        og_url = html.escape(og_url, quote=True)
         og_tags = (
             f'<meta property="og:image" content="{og_url}">\n  '
             f'<meta property="og:image:width" content="{og_w}">\n  '
             f'<meta property="og:image:height" content="{og_h}">\n  '
             f'<meta name="twitter:image" content="{og_url}">'
         )
-    elif OG_IMAGE_FILE.exists() and og_type != "article":
-        og_url = f"https://{site['domain']}/og-image.jpg"
-        og_tags = (
-            f'<meta property="og:image" content="{og_url}">\n  '
-            f'<meta property="og:image:width" content="1200">\n  '
-            f'<meta property="og:image:height" content="630">\n  '
-            f'<meta name="twitter:image" content="{og_url}">'
-        )
+        if og_image_alt:
+            alt = html.escape(og_image_alt, quote=True)
+            og_tags += (
+                f'\n  <meta property="og:image:alt" content="{alt}">'
+                f'\n  <meta name="twitter:image:alt" content="{alt}">'
+            )
     ctx = {
         "theme_attr": ' data-theme="fitness"' if theme == "fitness" else "",
         "theme_color": "#14100B" if theme == "fitness" else "#0E1513",
@@ -7004,6 +7008,7 @@ def build_site(out_dir: Path) -> dict:
             f"{note}"[:160],
             f"/producto/{p['id']}/", p["niche"], theme=p["niche"],
             og_image=product_og,
+            og_image_alt=p["name"],
             og_type="product",
             og_extra=product_extra,
         )
@@ -7900,13 +7905,11 @@ def build_site(out_dir: Path) -> dict:
             post_url(post),
             "noticias" if post["type"] == "news" else "blog",
             og_image=image_url,
+            og_image_alt=image_alt,
             og_type="article",
             og_extra=(
                 f'<meta property="article:published_time" content="{post["date"]}">\n  '
                 f'<meta property="article:modified_time" content="{post["updated"]}">'
-                + (f'\n  <meta property="og:image:alt" content="{html.escape(image_alt, quote=True)}">'
-                   f'\n  <meta name="twitter:image:alt" content="{html.escape(image_alt, quote=True)}">'
-                   if image_url else "")
             ),
         )
 
