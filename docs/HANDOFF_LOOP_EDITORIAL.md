@@ -39,14 +39,15 @@
 - `open-ear-clip-vs-in-ear-transparencia-correr-oficina-mexico-2026` — Audífonos open-ear de clip vs in-ear con modo transparencia: cuál conviene para correr y oficina (2026)
 - `guia-hub-dock-usb-c-laptop-steam-deck-4k-carga-mexico-2026` — Cómo elegir un hub o dock USB-C para laptop y Steam Deck sin perder video 4K ni carga rápida (2026)
 
-### Lote 6 — 2026-12-25
+### Lote 6 — 2026-12-25 (`f226e88`)
 - `lumenes-ansi-vs-led-proyectores-portatiles-como-leer-ficha-mexico-2026` — Qué significan los lúmenes ANSI vs LED en proyectores portátiles y por qué muchos no se ven de día (2026)
 - `camaras-wifi-casa-mexico-microsd-vs-nube-privacidad-guia-2026` — Cámaras de seguridad Wi-Fi para casa en México: microSD vs nube, privacidad y qué revisar antes de instalar (2026)
 
+### Lote 7 — 2026-12-25
+- `como-funciona-carga-inalambrica-qi2-iman-calor-eficiencia-mexico-2026` — Cómo funciona la carga inalámbrica Qi2: imanes, calor real y cuándo conviene frente a un cable USB-C (2026)
+- `guia-ssd-externo-vs-caja-m2-nvme-usb-c-mexico-2026` — SSD externo armado vs caja M.2 NVMe USB-C: velocidades reales (10 vs 20 Gbps) y qué cable necesitas (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 7:**
-  - Cómo funciona la carga inalámbrica Qi2: imanes, calor real y cuándo conviene frente a un cable USB-C
-  - SSD externo armado vs caja M.2 NVMe USB-C: velocidades reales (10 vs 20 Gbps) y qué cable necesitas
 - **Lote 8:**
   - Cómo funciona un adaptador DAC USB-C a 3.5 mm y cuándo sí mejora el sonido
   - GPS integrado vs GPS conectado al celular en smartwatches
