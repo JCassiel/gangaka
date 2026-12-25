@@ -85,7 +85,7 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 263
+    assert len(posts) == 264
     assert errors == []
     assert drafts == 17
     slug = "comparativas-gaming-tecnologia-mexico"
@@ -148,8 +148,8 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 581
-    assert summary["posts"] == 263
+    assert summary["pages"] == 582
+    assert summary["posts"] == 264
     assert summary["drafts"] == 17
     blog_index = blog_archive(out)
     assert "Próximamente" not in blog_index
@@ -194,12 +194,12 @@ def read(out, *parts):
 
 def test_posts_publicados_resumen(published_site):
     out, summary = published_site
-    assert summary["pages"] == 581
+    assert summary["pages"] == 582
 
-    assert summary["posts"] == 263
+    assert summary["posts"] == 264
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 581
+    assert sitemap.count("<url>") == 582
     for slug in ALL_DRAFTS:
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
@@ -435,12 +435,12 @@ def test_borradores_nuevos_se_publican_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 581
+    assert summary["pages"] == 582
 
-    assert summary["posts"] == 263
+    assert summary["posts"] == 264
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 581
+    assert sitemap.count("<url>") == 582
     esperados = {
         "xiaomi-smart-band-9-active": (
             "Xiaomi Smart Band 9 Active hoy: $599 MXN (buen precio)",
@@ -478,12 +478,12 @@ def test_borrador_listicle_fitness_se_publica_bien(tmp_path, monkeypatch):
     use_data(monkeypatch, data_dir)
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 581
+    assert summary["pages"] == 582
 
-    assert summary["posts"] == 263
+    assert summary["posts"] == 264
     assert summary["drafts"] == 17
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 581
+    assert sitemap.count("<url>") == 582
     assert "https://gangaka.com/blog/top-5-fitness-diciembre-2026/" in sitemap
     html_text = read(out, "blog", "top-5-fitness-diciembre-2026", "index.html")
     assert "Top 5 fitness con mayor descuento (diciembre 2026)" in html_text
@@ -615,7 +615,7 @@ def test_breadcrumb_jsonld_en_ficha_post_categoria_nicho_pais(published_site):
 def test_sitemap_lastmod_real_e_imagenes(published_site):
     out, _ = published_site
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 581
+    assert sitemap.count("<url>") == 582
     assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
     # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
     assert "<lastmod>2026-12-01</lastmod>" in sitemap
@@ -635,7 +635,7 @@ def test_feed_rss_con_imagenes(published_site):
     assert "<title>Gangaka — Blog</title>" in feed
     assert "<link>https://gangaka.com/blog/</link>" in feed
     assert "<language>es-MX</language>" in feed
-    assert feed.count("<item>") == 263
+    assert feed.count("<item>") == 264
     assert "https://gangaka.com/blog/ayn-thor-base/" in feed
     assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
             'type="image/jpeg" width="1200" height="900" />' in feed)
