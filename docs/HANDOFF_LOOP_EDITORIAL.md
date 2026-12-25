@@ -231,11 +231,12 @@
 - `cuando-conviene-cambiar-cable-hdmi-4k-60hz-hdr-tv-box-consola-2026` — Cuándo un cable HDMI viejo limita tu TV Box o consola 4K y cómo saber cuál comprar (2026)
 - `como-usar-smartwatch-medir-zonas-frecuencia-cardiaca-correr-2026` — Cómo leer las zonas de frecuencia cardiaca en tu smartwatch para correr sin agotarte de más (2026)
 
-### Lote 54 — 2026-12-25
+### Lote 54 — 2026-12-25 (`c6ef09e`)
 - `guia-almacenamiento-consolas-portatiles-microsd-velocidad-a2-2026` — Cómo elegir tarjeta microSD para consola portátil o cámara Wi-Fi: qué significan U3, V30 y A2 (2026)
 - `como-evitar-que-tu-robot-aspirador-se-atore-cables-tapetes-casa-2026` — 5 cambios rápidos en tu casa para que la aspiradora robot nunca se atore ni pida rescate (2026)
 
+### Lote 55 — 2026-12-25
+- `cable-usb-c-60w-vs-100w-vs-240w-epr-cargador-gan-mexico-2026` — Cómo elegir el cable USB-C correcto (60W vs 100W vs 240W EPR) para no frenar tu cargador GaN (2026)
+- `privacidad-notificaciones-reloj-inteligente-mensajes-oficina-2026` — Cómo usar tu reloj inteligente sin perder privacidad en notificaciones de WhatsApp y banco (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 55:**
-  - Cómo elegir el cable USB-C correcto (60W vs 100W vs 240W EPR) para no frenar tu cargador GaN (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
-  - Cómo usar tu reloj inteligente sin perder privacidad en notificaciones (`huawei-watch-fit-5`, `xiaomi-redmi-watch-6`)
