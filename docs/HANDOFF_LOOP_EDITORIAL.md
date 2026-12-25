@@ -363,15 +363,19 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `como-evitar-que-tu-smartwatch-mida-mal-pasos-calorias-consejos-2026` — Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (2026)
 - `como-elegir-cargador-auto-viajes-familiares-multiples-puertos-2026` — Cómo elegir un cargador de auto para viajes familiares con varios celulares (2026)
 
-### Lote 84 (noticias especulativas) — 2026-12-25
+### Lote 84 (noticias especulativas) — 2026-12-25 (`d35a3a1`)
 - `retroid-pocket-flip-3-oled-6-pulgadas-120hz-qcs8550-2026` — Retroid Pocket Flip 3: confirman pantalla OLED de 6 pulgadas a 120 Hz y chip QCS8550 (2026)
 - `dualsense-cfi-zct3-fcc-rumor-joysticks-tmr-ps5-2026` — Nuevo mando DualSense CFI-ZCT3 aparece en la FCC: qué se sabe y qué es solo rumor (2026)
 
+### Lote 85 (noticias especulativas) — 2026-12-25
+- `samsung-magnet-wireless-charger-trio-25w-qi2-2-filtrado-2026` — Samsung Magnet Wireless Charger Trio de 25 W: qué se filtró y qué falta confirmar (2026)
+- `casio-g-shock-frogman-gwf-300-filtrado-mip-300m-2026` — Se filtra el Casio G-Shock Frogman GWF-300: pantalla MIP y 300 metros bajo el agua (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 85 (noticias especulativas):**
-  - Samsung Magnet Wireless Charger Trio 25W (Qi2.2) filtrado (`ugreen-magflow-qi2-2-25w`, `ugreen-cargador-65w-gan`)
-  - Casio G-Shock Frogman con pantalla MIP o Galaxy Watch con microLED (`garmin-vivoactive-6`, `haylou-watch-4s-gps`, `haylou-solar-ultra-gps`)
-- **Cola evergreen preservada (Lotes 86+):**
+- **Lote 86 (noticias especulativas):**
+  - Pantallas microLED en prototipo para Samsung Galaxy Watch (`garmin-vivoactive-6`, `huawei-watch-gt-5`, `haylou-solar-ultra-gps`)
+  - Android 18: filtran mejoras para consolas portátiles y gaming (`anbernic-rg35xx-pro`, `gamesir-x5-lite`)
+- **Cola evergreen preservada (Lotes 87+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
