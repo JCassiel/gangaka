@@ -155,11 +155,18 @@
 - `como-funciona-usb-c-power-delivery-pps-carga-rapida-segura-mexico-2026` — Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco con él (2026)
 - `guia-elegir-microfono-usb-home-office-podcast-dinamico-condensador-2026` — Micrófono USB de condensador vs dinámico para home office: ruido de cuarto y posición correcta (2026)
 
-### Lote 35 — 2026-12-25
+### Lote 35 — 2026-12-25 (`0e3fbfd`)
 - `como-usar-dos-monitores-laptop-escritorio-orden-productividad-mexico-2026` — Cómo conectar dos monitores a tu laptop sin enredos: hubs, cables HDMI/DisplayPort y ergonomía (2026)
 - `cuando-conviene-cambiar-bateria-vs-comprar-power-bank-celular-mexico-2026` — Batería desgastada en tu celular: cuándo conviene cambiarla y cuándo basta un power bank (2026)
 
+### Lote 36 — 2026-12-25
+- `como-configurar-camara-wifi-zonas-deteccion-evitar-falsas-alertas-2026` — Cómo configurar zonas de detección en cámaras Wi-Fi para evitar falsas alertas todo el día (2026)
+- `guia-sonido-espacial-audio-360-audifonos-cuando-activarlo-mexico-2026` — Audio espacial y 360 en audífonos: cuándo suma en películas y cuándo arruina tu música (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 36:**
-  - Cómo configurar zonas de detección en cámaras Wi-Fi (`tapo-c200`, `tp-link-tapo-c210`)
-  - Audio espacial y 360 en audífonos: cuándo suma y cuándo estorba (`sony-wh-1000xm5`, `soundcore-space-one-pro`, `nothing-ear`)
+- **Lote 37:**
+  - Cómo saber si necesitas un SSD más rápido vs más RAM en una laptop vieja (`ugreen-caja-ssd-m2-20gbps`)
+  - Cómo elegir el brillo correcto en proyectores para recámara vs sala (`magcubic-hy300-pro`, `magcubic-hy320pro`)
+- **Lote 38:**
+  - Qué revisar al comprar audífonos de segunda mano o reacondicionados (higiene y batería) (`sony-wh-1000xm5`, `anker-soundcore-life-q30`)
+  - Cómo organizar cables de escritorio en 15 minutos sin gastar de más (`ugreen-100w-gan-6-en-1`, `ugreen-hub-7-puertos-usb30`)
