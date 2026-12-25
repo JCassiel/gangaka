@@ -77,3 +77,10 @@ def test_colecciones_enlaza_canal_telegram():
     assert html.count("https://t.me/gangakaoficial") == 1
     assert "utm_source=colecciones" in html
     assert "no alertas personalizadas" in html
+
+
+def test_categoria_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/category.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert "utm_source=categoria" in html
+    assert "no alertas personalizadas" in html
