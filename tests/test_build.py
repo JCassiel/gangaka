@@ -3134,6 +3134,22 @@ def test_pagina_enviar_oferta(tmp_path):
     assert sitemap.count("<url>") == 578
 
 
+def test_pregunta_antes_de_comprar(tmp_path):
+    """v3.4.14: bloque «pregunta antes de comprar» en /cazadores/#pregunta
+    (mailto honesto, sin foro ni plazo prometido) y puente desde el blog."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    cazadores = (out / "cazadores" / "index.html").read_text(encoding="utf-8")
+    assert 'id="pregunta"' in cazadores
+    assert "PREGUNTA ANTES DE COMPRAR" in cazadores
+    assert "mailto:contacto@gangaka.com?subject=Pregunta%20antes%20de%20comprar" in cazadores
+    assert "sin plazo fijo de respuesta" in cazadores
+    posts = sorted((out / "blog").glob("*/index.html"))
+    assert posts
+    post = posts[0].read_text(encoding="utf-8")
+    assert "/cazadores/?utm_source=blog&amp;utm_medium=puente#pregunta" in post
+
+
 def test_evento_sin_fuente_rompe_el_build():
     """G-EVENT: un evento sin fuente documentada rompe el build — sin
     fuente no se publica, para no inventar fechas."""
