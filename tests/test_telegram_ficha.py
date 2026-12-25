@@ -57,3 +57,9 @@ def test_cazadores_enlaza_canal_telegram():
     html = (ROOT / "src/templates/cazadores.html").read_text(encoding="utf-8")
     assert html.count("https://t.me/gangakaoficial") == 1
     assert "no alertas personalizadas" in html
+
+
+def test_cupones_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/cupones.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert "no alertas personalizadas" in html
