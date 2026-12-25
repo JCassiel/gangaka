@@ -391,15 +391,18 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `gamesir-g7-ultra-cuatro-botones-traseros-rival-elite-2026` — GameSir confirma el G7 Ultra con cuatro botones traseros: así apunta al Xbox Elite Series 2 (2026)
 - `xiaomi-18t-pro-max-tres-modelos-filtrados-2026` — Xiaomi 18T crecería a tres modelos en 2027, incluyendo un posible Pro Max global (2026)
 
-### Lote 91 (noticias especulativas) — 2026-12-25
+### Lote 91 (noticias especulativas) — 2026-12-25 (`3355790`)
 - `anbernic-rg-47g1-vertical-snapdragon-120hz-2026` — Anbernic RG 47G1: la primera vertical con Snapdragon y pantalla de 120 Hz ya salió en China (2026)
 - `jsaux-voidjoy-pro-elite-control-modular-8k-tmr-2026` — Jsaux Voidjoy Pro Elite: el control modular con touchpads y 8K que apunta al Steam Controller (2026)
 
+### Lote 92 (noticias especulativas) — 2026-12-25
+- `xiaomi-redmi-note-18-pro-bateria-9350mah-china-2026` — Xiaomi Redmi Note 18 y Note 18 Pro estrenan baterías gigantes en China: qué falta para saber si llegan a México (2026)
+- `ugreen-pb730-power-bank-165w-cables-integrados-2026` — Ugreen PB730: power bank de 165 W con dos cables integrados y pantalla TFT (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 92 (noticias especulativas):**
-  - Redmi Note 18 / Note 18 Pro (baterías de 8,888 a 9,350 mAh en China; sin llegada global confirmada) (`xiaomi-poco-c71`, `xiaomi-redmi-pad-2`)
-  - Ugreen PB730 power bank de 165 W con dos cables integrados (`ugreen-nexode-130w-20000mah`, `ugreen-nexode-165w-25000mah`, `vention-power-bank-100w`)
-- **Cola evergreen preservada (Lotes 93+):**
+- **Lote 93 (noticias especulativas):**
+  - Buscar en vivo con `google_search`: Xiaomi proyector dual-LCD 120 Hz, Sony WF-1000XM6 / WH-1000XM6, Amazfit Active 3 / Balance 2 Runner o Samsung Galaxy S27 filtraciones de diciembre 2026.
+- **Cola evergreen preservada (Lotes 94+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
