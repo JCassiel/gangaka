@@ -255,11 +255,12 @@
 - `como-preparar-sala-cine-casero-proyector-portatil-bocina-bluetooth-2026` — Cómo armar una noche de cine con proyector portátil y bocina Bluetooth sin desfase de audio (2026)
 - `como-elegir-hub-usb-c-macbook-windows-puertos-esenciales-mexico-2026` — Qué puertos sí necesitas en un hub USB-C para MacBook o laptop Windows en 2026
 
-### Lote 60 — 2026-12-25
+### Lote 60 — 2026-12-25 (`f67efea`)
 - `guia-seguridad-basica-smart-home-contrasenas-red-invitados-mexico-2026` — Seguridad básica para tu hogar inteligente: red de invitados Wi-Fi, 2FA y actualizaciones (2026)
 - `como-elegir-audifonos-llamadas-trabajo-remoto-microfono-autonomia-2026` — Cómo elegir audífonos para trabajo remoto de 8 horas: comodidad, multipunto y micrófono claro (2026)
 
+### Lote 61 — 2026-12-25
+- `control-inalambrico-base-carga-vs-cable-usb-c-pc-xbox-mexico-2026` — Control inalámbrico con base de carga vs cable USB-C: comodidad diaria y cero batería muerta (2026)
+- `cargador-escritorio-compartido-pareja-cuarto-reparto-watts-2026` — Qué revisar al elegir un cargador de escritorio para compartir en pareja o cuarto (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 61:**
-  - Cómo elegir entre control inalámbrico con base de carga vs cable USB-C (`8bitdo-ultimate-2`, `gamesir-g7-se`)
-  - Qué revisar al elegir un cargador de escritorio para compartir en pareja o cuarto (`ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
