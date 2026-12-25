@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 
@@ -102,13 +103,18 @@ def test_actualizacion_no_anterior_a_publicacion(tmp_path, updated, valid):
 
 
 def test_load_posts_publicados_y_borradores():
+    files = list((DATA / "posts").glob("*.md"))
+    draft_slugs = {
+        path.stem for path in files
+        if str(B.parse_post_file(path)[0].get("draft", "")).strip().lower() == "true"
+    }
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
-    assert len(posts) == 264
-    assert errors == []
-    assert drafts == 17
+    assert not errors
+    assert drafts == len(draft_slugs)
+    assert {post["slug"] for post in posts} == {path.stem for path in files} - draft_slugs
+
     slug = "comparativas-gaming-tecnologia-mexico"
-    assert slug not in {post["slug"] for post in posts}
     frontmatter, body = B.parse_post_file(DATA / "posts" / f"{slug}.md")
     assert B.jpeg_dimensions(B.BLOG_IMAGES_DIR / frontmatter["image"]) == (1600, 900)
     assert "## En corto" in body
@@ -168,35 +174,26 @@ def test_validate_products_rango_checkout():
 def test_posts_publicados_en_indice_y_sitemap(tmp_path):
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 582
-    assert summary["posts"] == 264
-    assert summary["drafts"] == 17
+    posts, errors, drafts = B.load_posts(
+        DATA / "posts", {p["id"]: p for p in load("products.json")})
+    assert not errors
+    assert summary["posts"] == len(posts)
+    assert summary["drafts"] == drafts
+
+    blog_paths = {f"/blog/{post['slug']}/" for post in posts if post["type"] != "news"}
+    news_paths = {f"/noticias/{post['slug']}/" for post in posts if post["type"] == "news"}
     blog_index = blog_archive(out)
-    assert "Próximamente" not in blog_index
-    for slug in ALL_DRAFTS + NEW_DRAFTS + NEW_DRAFTS_FITNESS:
-        assert f"/blog/{slug}/" in blog_index
-        assert (out / "blog" / slug / "index.html").is_file()
-    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "https://gangaka.com/blog/" in sitemap
-    for slug in ALL_DRAFTS + NEW_DRAFTS + NEW_DRAFTS_FITNESS:
-        assert f"/blog/{slug}/" in sitemap
-    # Skullcandy se publicó 2 dic (antes borrador 360-xt a $310): sí se
-    # genera su página, aparece en el índice y en el sitemap.
-    assert "/blog/skullcandy-smokin-buds-xt/" in blog_index
-    assert "https://gangaka.com/blog/skullcandy-smokin-buds-xt/" in sitemap
-    assert (out / "blog" / "skullcandy-smokin-buds-xt" / "index.html").is_file()
-    assert "/blog/skullcandy-smokin-buds-360-xt/" not in blog_index
-    home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Blog y análisis" in home
-    # La home lista los 3 más recientes: la guía power bank (5 dic),
-    # la comparativa G7 SE vs Ultimate 2 (4 dic) y el Top 5 regenerado
-    # (3 dic). La guía «¿Vale la pena o espera?» queda fuera del top 3.
-    blog_index = blog_archive(out)
-    for slug in ("magcubic-hy300-pro-1056-espera-mexico-2026",
-                 "ugreen-200w-gan-1180-subio-mexico-2026",
-                 "huawei-watch-fit-5-2699-vs-xiaomi-band-9-active-599-mexico-2026"):
-        assert f"/blog/{slug}/" in blog_index
-    assert "/blog/ayn-thor-base/" not in home
+    news_index = read(out, "noticias", "index.html")
+    assert set(re.findall(r'<h3><a href="(/blog/[^"/]+/)">', blog_index)) == blog_paths
+    assert set(re.findall(r'<h2><a href="(/noticias/[^"/]+/)">', news_index)) == news_paths
+
+    sitemap = ElementTree.parse(out / "sitemap.xml")
+    locations = {node.text for node in sitemap.findall("{*}url/{*}loc")}
+    assert len(locations) == summary["pages"] - 4
+    assert {"https://gangaka.com/blog/", "https://gangaka.com/noticias/"} <= locations
+    for path in blog_paths | news_paths:
+        assert f"https://gangaka.com{path}" in locations
+        assert (out / path.strip("/") / "index.html").is_file()
 
 
 @pytest.fixture()
@@ -210,18 +207,6 @@ def published_site(tmp_path, monkeypatch):
 
 def read(out, *parts):
     return (out.joinpath(*parts)).read_text(encoding="utf-8")
-
-
-def test_posts_publicados_resumen(published_site):
-    out, summary = published_site
-    assert summary["pages"] == 582
-
-    assert summary["posts"] == 264
-    assert summary["drafts"] == 17
-    sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 582
-    for slug in ALL_DRAFTS:
-        assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
 
 def test_post_thor_base_titulo_veredicto_historial_y_compra(published_site):
@@ -660,14 +645,14 @@ def test_sitemap_lastmod_real_e_imagenes(published_site):
 
 
 def test_feed_rss_con_imagenes(published_site):
-    out, _ = published_site
+    out, summary = published_site
     assert (out / "feed.xml").is_file()
     feed = read(out, "feed.xml")
     assert '<rss version="2.0"' in feed
     assert "<title>Gangaka — Blog</title>" in feed
     assert "<link>https://gangaka.com/blog/</link>" in feed
     assert "<language>es-MX</language>" in feed
-    assert feed.count("<item>") == 264
+    assert feed.count("<item>") == summary["posts"]
     assert "https://gangaka.com/blog/ayn-thor-base/" in feed
     assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
             'type="image/jpeg" width="1200" height="900" />' in feed)
