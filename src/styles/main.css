@@ -6451,6 +6451,104 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   }
 }
 
+/* =====================================================================
+   Desktop (1440px) Homepage Polish — Hero, Deck & Catalog Grid
+   Mobile (<900px) is intentionally untouched.
+   ===================================================================== */
+@media (min-width: 900px) {
+  .home-intro {
+    align-items: stretch;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .home-intro-panel {
+    justify-content: center;
+    padding: 2.25rem 2.25rem;
+    min-height: 100%;
+  }
+  html .home-intro #home-title {
+    max-width: 14ch;
+    font-size: clamp(2.35rem, 3.2vw, 3.1rem);
+  }
+  .home-intro p {
+    margin: 1rem 0 1.35rem;
+    max-width: 42ch;
+  }
+  .home-categories {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    max-width: none;
+    width: auto;
+    margin: 0.75rem 0 0;
+  }
+  .home-categories a {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    padding: 10px 18px;
+  }
 
+  /* Keep the entire Radar del Día deck + controls comfortably above the 1440x900 fold */
+  .hero-deck {
+    padding: 16px 18px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-deck-top {
+    margin-bottom: 10px;
+  }
+  .hero-deck-stack {
+    padding-bottom: 12px;
+    flex: 1 1 auto;
+  }
+  .hero-deck-card {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .hero-deck-media {
+    aspect-ratio: 16 / 9;
+    max-height: 215px;
+  }
+  .hero-deck-img {
+    padding: 6px;
+  }
+  .hero-deck-title {
+    font-size: 1.2rem;
+    line-height: 1.22;
+  }
+  .hero-deck-price .price-value,
+  .hero-deck-price .price-main {
+    font-size: 1.55rem;
+  }
+  .hero-deck-verdict {
+    padding: 8px 12px;
+    font-size: 0.92rem;
+  }
+  .hero-deck-chart {
+    min-height: 28px;
+  }
+  .hero-deck-chart svg {
+    height: 36px;
+  }
+  .hero-deck-cta,
+  .hero-deck-detail,
+  .hero-deck-next {
+    min-height: 44px;
+  }
+  .hero-deck-controls {
+    margin-top: 6px;
+  }
+}
 
-
+@media (min-width: 1200px) {
+  .home-intro,
+  .section-block.container,
+  .home-more.container,
+  .home-trust.container {
+    max-width: 1280px;
+  }
+  .product-grid[data-home-catalog] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
