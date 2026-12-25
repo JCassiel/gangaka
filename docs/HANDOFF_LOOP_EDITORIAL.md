@@ -127,14 +127,15 @@
 - `como-elegir-audifonos-correr-gimnasio-ipx4-ipx5-sudor-mexico-2026` — Cómo elegir audífonos para correr o gimnasio: resistencia al sudor (IPX4/IPX5), agarre y limpieza (2026)
 - `hub-usb-c-4k30hz-vs-4k60hz-diferencia-practica-monitor-mexico-2026` — HDMI 4K a 30 Hz vs 60 Hz en hubs USB-C: por qué el mouse se siente lento y cuándo sí alcanza 30 Hz (2026)
 
-### Lote 28 — 2026-12-25
+### Lote 28 — 2026-12-25 (`eb41bc6`)
 - `audifonos-open-ear-segunda-generacion-llamadas-viento-mexico-2026` — Audífonos open-ear en la calle: cómo manejan el viento, las llamadas y la fuga de sonido (2026)
 - `reloj-inteligente-pantalla-cuadrada-vs-redonda-notificaciones-mexico-2026` — Smartwatch cuadrado vs redondo: cuál lee mejor mensajes de WhatsApp y mapas al entrenar (2026)
 
+### Lote 29 — 2026-12-25
+- `audifonos-economicos-bluetooth-latencia-juegos-modo-juego-mexico-2026` — Modo juego (baja latencia) en audífonos Bluetooth: qué mejora de verdad en celular y qué no (2026)
+- `trucos-cuidar-cables-usb-c-conectores-durar-anos-mexico-2026` — Cómo hacer que tus cables y cargadores USB-C duren años: dobleces, polvo en el puerto y potencia (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 29:**
-  - Modo juego (baja latencia) en audífonos Bluetooth (`baseus-ep10-pro-anc`, `soundcore-c50i`, `ugreen-max5c`)
-  - Cómo hacer que tus cables y cargadores USB-C duren años (`ugreen-cargador-30w-gan`, `ugreen-nexode-100w-gan-pared`)
 - **Lote 30:**
   - Cómo elegir diadema con ANC para viajes en avión y autobús (`anker-soundcore-space-one`, `soundcore-space-2`, `1more-sonoflow-mini-hq20`)
   - Cómo limpiar tus audífonos in-ear y de diadema sin dañar la malla (`soundcore-p20i`, `anker-soundcore-life-q30`)
