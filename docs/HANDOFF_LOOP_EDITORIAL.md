@@ -327,14 +327,18 @@
 - `como-elegir-control-pc-multijugador-local-amigos-casa-2026` — Qué revisar al comprar controles extra para jugar multijugador local en casa en PC o Switch (2026)
 - `como-preparar-escritorio-minimalista-pocos-cables-home-office-2026` — Tres piezas clave para pasar de un escritorio lleno de cables a un espacio limpio y funcional (2026)
 
-### Lote 78 — 2026-12-25
+### Lote 78 — 2026-12-25 (`4a1ae0c`)
 - `como-elegir-audifonos-estudiar-biblioteca-aislamiento-sin-fugas-2026` — Audífonos para estudiar en biblioteca o cafetería: cero fugas de sonido y comodidad por horas (2026)
 - `como-revisar-salud-ssd-externo-evitar-perder-archivos-mexico-2026` — Señales tempranas de que tu SSD externo necesita respaldo urgente y cómo cuidarlo (2026)
 
+### Lote 79 — 2026-12-25
+- `primer-reloj-gps-integrado-entrenar-sin-celular-mexico-2026` — Cómo elegir tu primer reloj con GPS integrado para entrenar sin celular en México (2026)
+- `organizar-cables-usb-c-por-potencia-60w-100w-evitar-compras-2026` — Cómo organizar tus cables USB-C por potencia (60W vs 100W) para no comprar repetidos (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 79:**
-  - Cómo elegir el primer reloj deportivo con GPS integrado para entrenar sin celular (`haylou-watch-4s-gps`, `haylou-solar-ultra-gps`, `garmin-vivoactive-6`)
-  - Cómo evitar compras repetidas de cables USB-C organizándolos por potencia (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
 - **Lote 80:**
   - Cómo cuidar las puntas, bisagras y estuche de tus audífonos para que duren más de dos años (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `moondrop-chu-ii`)
   - Qué revisar al elegir una cámara Wi-Fi para vigilar a tu mascota mientras trabajas (`tapo-c200`, `tp-link-tapo-c210`)
+- **Lote 81:**
+  - Cómo elegir un power bank compacto vs alta capacidad para tu mochila diaria (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`, `ugreen-nexode-165w-25000mah`)
+  - Cuándo conviene cambiar la funda de tu tablet por teclado integrado vs externo (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
