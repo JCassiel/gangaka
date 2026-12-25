@@ -63,3 +63,10 @@ def test_cupones_enlaza_canal_telegram():
     html = (ROOT / "src/templates/cupones.html").read_text(encoding="utf-8")
     assert html.count("https://t.me/gangakaoficial") == 1
     assert "no alertas personalizadas" in html
+
+
+def test_radar_minimos_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/descuentos-reales.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert "utm_source=radar-minimos" in html
+    assert "no alertas personalizadas" in html
