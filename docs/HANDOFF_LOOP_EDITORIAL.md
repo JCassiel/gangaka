@@ -408,14 +408,18 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - `licuadora-freidora-aire-pareja-departamento-chico-2027` — Cómo elegir licuadora y freidora de aire para pareja o departamento chico sin llenar la cocina (2027)
 - `preparar-consola-retro-portatil-viaje-respaldo-microsd-2027` — Cómo preparar tu consola retro portátil para viajar: respaldo de microSD, batería y carga segura (2027)
 
-### Lote 94 (evergreen 2027) — 2026-12-25
+### Lote 94 (evergreen 2027) — 2026-12-25 (`4d40368`)
 - `trabajar-en-cafes-con-laptop-cargador-gan-ergonomia-2027` — Cómo armar un kit ligero para trabajar desde cafés con laptop sin dolor de cuello ni quedarte sin batería (2027)
 - `audifonos-diadema-vs-in-ear-casa-trabajo-cual-conviene-2027` — Audífonos de diadema vs in-ear para trabajar y escuchar música en casa: cuál conviene según tu rutina (2027)
 
+### Lote 95 (evergreen 2027) — 2026-12-25
+- `trucos-ahorrar-bateria-smartwatch-gps-uso-diario-2027` — Trucos reales para ahorrar batería en tu smartwatch con GPS sin perder notificaciones clave (2027)
+- `errores-comunes-al-comprar-cargador-gan-multipuerto-2027` — Errores comunes al comprar un cargador GaN multipuerto (y cómo evitar pagar watts que no usas) (2027)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 95 (evergreen 2027):**
-  - Trucos reales para ahorrar batería en tu smartwatch con GPS sin perder notificaciones clave (`garmin-vivoactive-6`, `haylou-watch-4s-gps`, `haylou-solar-ultra-gps`)
-  - Errores comunes al comprar un cargador GaN multipuerto (y cómo evitar pagar watts que no usas) (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
 - **Lote 96 (evergreen 2027):**
   - Cómo funciona el Bluetooth multipunto en audífonos y cuándo sí te ahorra tiempo (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `huawei-freeclip`)
   - Cómo cuidar y mantener una aspiradora robot para que no pierda succión (`xiaomi-robot-vacuum-e5`, `xiaomi-robot-vacuum-s40`)
+- **Lote 97 (evergreen 2027):**
+  - Cómo mantener calibrados tus joysticks Hall Effect y TMR para jugar años sin drift (`gamesir-cyclone-2`, `gamesir-tarantula-pro`, `8bitdo-ultimate-2c`)
+  - Cómo ahorrar datos móviles y batería al usar tu tablet en viajes (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
