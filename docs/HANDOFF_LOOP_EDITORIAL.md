@@ -219,14 +219,15 @@
 - `consumo-electrico-real-setup-home-office-cargadores-gan-mexico-2026` — Cómo revisar el consumo eléctrico real de tu setup home office y evitar sobrecargar contactos (2026)
 - `regalos-tech-utiles-segun-rutina-oficina-gym-viaje-mexico-2026` — Cómo elegir regalos tech útiles según la rutina diaria: oficina, gimnasio y viajes (2026)
 
-### Lote 51 — 2026-12-25
+### Lote 51 — 2026-12-25 (`0aa5392`)
 - `como-funciona-modo-transparencia-audifonos-microfonos-seguridad-2026` — Cómo funciona el modo transparencia en audífonos y cuándo NO reemplaza quitártelos (2026)
 - `guia-calibrar-joysticks-deadzone-control-pc-switch-mexico-2026` — Qué es la zona muerta (deadzone) en un control y cómo calibrarla en PC o Switch (2026)
 
+### Lote 52 — 2026-12-25
+- `que-revisar-antes-comprar-power-bank-vuelos-internacionales-wh-2026` — Qué revisar en la etiqueta de tu power bank antes de pasar seguridad en el aeropuerto (2026)
+- `como-elegir-audifonos-dormir-de-lado-comodidad-ruido-mexico-2026` — Audífonos para dormir de lado o viajar en camión nocturno: tamaño, presión y cuidado del oído (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 52:**
-  - Qué revisar en la etiqueta de tu power bank antes de pasar seguridad en el aeropuerto (`ugreen-nexode-130w-20000mah`, `ugreen-nexode-165w-25000mah`, `vention-power-bank-100w`)
-  - Audífonos para dormir de lado o viajar en camión nocturno (`soundcore-p20i`, `soundcore-p30i`, `1more-p10-piston-fit-usb-c`)
 - **Lote 53:**
   - Cuándo un cable HDMI viejo limita tu TV Box o consola 4K (`xiaomi-tv-box-s-3rd-gen`, `playstation-5-slim-digital-825gb`)
   - Cómo leer las zonas de frecuencia cardiaca en tu smartwatch (`garmin-vivoactive-6`, `huawei-watch-gt-5`, `haylou-watch-4s-gps`)
