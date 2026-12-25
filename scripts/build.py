@@ -3609,12 +3609,20 @@ def render_post_markdown(md_text: str) -> str:
                 table.set("class", "comparison-list")
                 for row in rows:
                     item = ElementTree.SubElement(table, "li")
-                    fields = ElementTree.SubElement(item, "dl")
-                    for label, cell in zip(headers, row):
-                        ElementTree.SubElement(fields, "dt").text = label
-                        cell.tag = "dd"
+                    fields = ElementTree.Element("dl")
+                    for index, (label, cell) in enumerate(zip(headers, row), start=1):
                         cell.attrib.clear()
+                        if index == 1 and not label:
+                            if cell.text:
+                                cell.tag = "p"
+                                cell.set("class", "comparison-title")
+                                item.append(cell)
+                            continue
+                        ElementTree.SubElement(fields, "dt").text = label or f"Columna {index}"
+                        cell.tag = "dd"
                         fields.append(cell)
+                    if len(fields):
+                        item.append(fields)
 
     parser = markdown.Markdown(extensions=["tables", "toc"])
     parser.treeprocessors.register(ComparisonLists(), "comparison_lists", 25)

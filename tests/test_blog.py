@@ -673,6 +673,17 @@ def test_comparacion_markdown_conserva_cabeceras_y_enlaces():
     assert "<table" not in body
 
 
+def test_comparacion_markdown_usa_la_fila_como_titulo_si_falta_el_primer_encabezado():
+    body = B.render_post_markdown(
+        "| | Precio |\n"
+        "| --- | --- |\n"
+        "| [Ver ficha](/producto/ejemplo/) | MX$900 |\n"
+    )
+    assert '<p class="comparison-title"><a href="/producto/ejemplo/">Ver ficha</a></p>' in body
+    assert "<dt>Precio</dt>\n<dd>MX$900</dd>" in body
+    assert "<dt></dt>" not in body
+
+
 def test_divulgacion_de_afiliados_al_cierre_sin_duplicar():
     note = (
         '<p><strong>Nota de transparencia:</strong> Gangaka puede recibir una comisión '
