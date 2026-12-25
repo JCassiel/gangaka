@@ -101,7 +101,8 @@ def test_checkout_range_en_datos():
     # Ronda 29 AE (2 dic 2026): Neo 2 y X8 Pro con checkout menor por
     # cupones; R12 con checkout MAYOR por impuestos.
     assert B.checkout_range(by_id["haylou-solar-neo-2"]) == (596.31, 627.68)
-    assert B.checkout_range(by_id["xiaomi-poco-x8-pro"]) == (6869.90, 8379.90)
+    assert B.checkout_range(by_id["xiaomi-poco-x8-pro"]) is None  # ficha 404, ronda 55
+    assert B.checkout_range(by_id["gamesir-tarantula-pro"]) == (978.25, 978.25)  # ronda 55, 25 dic
     assert B.checkout_range(by_id["colmi-r12"]) == (709.10, 944.47)
     # Ronda 30 AE (2 dic 2026): Smart Tag y P50 con checkout menor por
     # cupones; R02 con checkout MAYOR por impuestos.
