@@ -315,8 +315,12 @@
 - `kit-basico-streaming-youtube-twitch-webcam-microfono-mexico-2026` — Cómo armar un kit básico de streaming para empezar en YouTube o Twitch sin gastar de más (2026)
 - `puerto-usb-c-laptop-video-carga-rapida-simbolos-mexico-2026` — Cómo saber qué puerto USB-C de tu laptop sí da video y carga rápida al mismo tiempo (2026)
 
-### Lote 75 — 2026-12-25
+### Lote 75 — 2026-12-25 (`97afcd7`)
 - `como-elegir-audifonos-viajes-carretera-autobus-ruido-motor-2026` — Cómo elegir audífonos para viajes largos en carretera y autobús en México (2026)
 - `como-elegir-smartwatch-nadar-alberca-5atm-ip68-diferencia-2026` — 5 ATM vs IP68 en smartwatches: cuál sí resiste nadar en alberca y cuál solo aguanta lluvia (2026)
+
+### Lote 76 — 2026-12-25
+- `como-guardar-cables-cargadores-viaje-sin-enredos-estuche-2026` — Cómo empacar cargadores, power bank y cables en tu maleta de mano sin enredos (2026)
+- `cuando-conviene-bocina-inteligente-cocina-temporizadores-recetas-2026` — Cómo sacarle provecho a una bocina inteligente en la cocina: temporizadores, listas y música sin tocar nada (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
