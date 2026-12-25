@@ -223,14 +223,19 @@
 - `como-funciona-modo-transparencia-audifonos-microfonos-seguridad-2026` — Cómo funciona el modo transparencia en audífonos y cuándo NO reemplaza quitártelos (2026)
 - `guia-calibrar-joysticks-deadzone-control-pc-switch-mexico-2026` — Qué es la zona muerta (deadzone) en un control y cómo calibrarla en PC o Switch (2026)
 
-### Lote 52 — 2026-12-25
+### Lote 52 — 2026-12-25 (`aae398b`)
 - `que-revisar-antes-comprar-power-bank-vuelos-internacionales-wh-2026` — Qué revisar en la etiqueta de tu power bank antes de pasar seguridad en el aeropuerto (2026)
 - `como-elegir-audifonos-dormir-de-lado-comodidad-ruido-mexico-2026` — Audífonos para dormir de lado o viajar en camión nocturno: tamaño, presión y cuidado del oído (2026)
 
+### Lote 53 — 2026-12-25
+- `cuando-conviene-cambiar-cable-hdmi-4k-60hz-hdr-tv-box-consola-2026` — Cuándo un cable HDMI viejo limita tu TV Box o consola 4K y cómo saber cuál comprar (2026)
+- `como-usar-smartwatch-medir-zonas-frecuencia-cardiaca-correr-2026` — Cómo leer las zonas de frecuencia cardiaca en tu smartwatch para correr sin agotarte de más (2026)
+
+### Lote 54 — 2026-12-25
+- `guia-almacenamiento-consolas-portatiles-microsd-velocidad-a2-2026` — Cómo elegir tarjeta microSD para consola portátil o cámara Wi-Fi: qué significan U3, V30 y A2 (2026)
+- `como-evitar-que-tu-robot-aspirador-se-atore-cables-tapetes-casa-2026` — 5 cambios rápidos en tu casa para que la aspiradora robot nunca se atore ni pida rescate (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 53:**
-  - Cuándo un cable HDMI viejo limita tu TV Box o consola 4K (`xiaomi-tv-box-s-3rd-gen`, `playstation-5-slim-digital-825gb`)
-  - Cómo leer las zonas de frecuencia cardiaca en tu smartwatch (`garmin-vivoactive-6`, `huawei-watch-gt-5`, `haylou-watch-4s-gps`)
-- **Lote 54:**
-  - Cómo elegir tarjeta microSD para consola portátil o cámara Wi-Fi: U3, V30 y A2 (`anbernic-rg35xx-pro`, `tapo-c200`, `tp-link-tapo-c210`)
-  - 5 cambios rápidos en tu casa para que la aspiradora robot nunca se atore (`roborock-q7-l5`, `dreame-d15`, `xiaomi-robot-vacuum-e5`)
+- **Lote 55:**
+  - Cómo elegir el cable USB-C correcto (60W vs 100W vs 240W EPR) para no frenar tu cargador GaN (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
+  - Cómo usar tu reloj inteligente sin perder privacidad en notificaciones (`huawei-watch-fit-5`, `xiaomi-redmi-watch-6`)
