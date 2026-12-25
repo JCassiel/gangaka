@@ -47,11 +47,21 @@
 - `como-funciona-carga-inalambrica-qi2-iman-calor-eficiencia-mexico-2026` — Cómo funciona la carga inalámbrica Qi2: imanes, calor real y cuándo conviene frente a un cable USB-C (2026)
 - `guia-ssd-externo-vs-caja-m2-nvme-usb-c-mexico-2026` — SSD externo armado vs caja M.2 NVMe USB-C: velocidades reales (10 vs 20 Gbps) y qué cable necesitas (2026)
 
-### Lote 8 — 2026-12-25
+### Lote 8 — 2026-12-25 (`d583ecf`)
 - `como-funciona-dac-usb-c-cuando-mejora-audio-audifonos-mexico-2026` — Cómo funciona un adaptador DAC USB-C a 3.5 mm y cuándo sí mejora el sonido de tus audífonos (2026)
 - `guia-smartwatch-gps-integrado-vs-gps-conectado-correr-mexico-2026` — GPS integrado vs GPS conectado al celular en smartwatches: qué cambia al salir a correr o en bici (2026)
 
+### Lote 9 — 2026-12-25
+- `guia-webcam-usb-vs-camara-laptop-iluminacion-microfono-home-office-2026` — Webcam USB externa vs cámara de laptop: cuándo sí mejora tus videollamadas y qué importa más que la resolución (2026)
+- `guia-tv-box-streaming-vs-smart-tv-vieja-codec-av1-mexico-2026` — TV Box externo vs cambiar de televisión: cómo revivir una pantalla vieja y qué revisar en HDMI y códecs (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 9:**
-  - Webcam USB externa vs cámara de laptop: qué importa más que la resolución
-  - TV Box externo vs cambiar de televisión: cómo revivir una pantalla vieja
+- **Lote 10:**
+  - Qué significan IPX7 vs IP67 en bocinas Bluetooth portátiles (y cuándo NO meterlas a la alberca)
+  - Cómo funcionan los localizadores Bluetooth tipo tag y qué límites tienen frente a un GPS real
+- **Lote 11:**
+  - Cómo elegir un cargador de auto de alta potencia para laptop y celular sin dañar la batería
+  - Adaptador WiFi 6 USB para laptop vieja: cuándo mejora tu internet y cuándo manda el módem
+- **Lote 12:**
+  - Tablet para estudiar y leer vs laptop ligera: cuándo sí alcanza una tablet
+  - Proteína whey vs vegetal en México: qué revisar en la etiqueta antes de comprar
