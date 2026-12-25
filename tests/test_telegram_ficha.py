@@ -70,3 +70,10 @@ def test_radar_minimos_enlaza_canal_telegram():
     assert html.count("https://t.me/gangakaoficial") == 1
     assert "utm_source=radar-minimos" in html
     assert "no alertas personalizadas" in html
+
+
+def test_colecciones_enlaza_canal_telegram():
+    html = (ROOT / "src/templates/colecciones.html").read_text(encoding="utf-8")
+    assert html.count("https://t.me/gangakaoficial") == 1
+    assert "utm_source=colecciones" in html
+    assert "no alertas personalizadas" in html
