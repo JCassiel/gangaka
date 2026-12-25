@@ -27,14 +27,15 @@
 - `como-funciona-anc-hibrido-vs-pasivo-que-ruidos-no-borra-mexico-2026` — Cómo funciona el ANC híbrido vs pasivo en audífonos y qué ruidos NO puede borrar (2026)
 - `como-armar-lista-espera-cazar-precio-real-mexico-2026` — Cómo armar tu lista de espera para cazar precios reales en México y no comprar por impulso (2026)
 
-### Lote 3 — 2026-12-25
+### Lote 3 — 2026-12-25 (`b2446d6`)
 - `guia-power-banks-laptop-celular-watts-wh-aerolineas-mexico-2026` — Guía de power banks para laptop y celular: watts, mAh reales y la regla de 100 Wh en vuelos (2026)
 - `codecs-bluetooth-sbc-aac-ldac-aptx-cuando-se-nota-mexico-2026` — Códecs Bluetooth (SBC, AAC, LDAC y aptX): cuándo SÍ se nota la diferencia y cuándo es marketing (2026)
 
+### Lote 4 — 2026-12-25
+- `lidar-vs-giroscopio-aspiradoras-robot-como-funciona-mexico-2026` — Cómo funciona la navegación LiDAR vs giroscopio en aspiradoras robot (2026)
+- `guia-creatina-monohidratada-mexico-etiqueta-dosis-mitos-2026` — Creatina monohidratada en México: cómo leer la etiqueta, dosis real y qué mitos ignorar (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 4:**
-  - Navegación LiDAR vs giroscopio en aspiradoras robot (Dreame, Roborock, Xiaomi)
-  - Creatina monohidratada en México: cómo leer la etiqueta, dosis real y qué mitos ignorar
 - **Lote 5:**
   - Audífonos open-ear de clip vs in-ear con modo transparencia: cuál conviene para correr y oficina
   - Cómo elegir un hub o dock USB-C para laptop y Steam Deck sin perder video 4K ni carga rápida
