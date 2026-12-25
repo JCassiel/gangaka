@@ -303,14 +303,15 @@
 - `como-evitar-fatiga-auditiva-diadema-trabajo-estudio-diario-2026` — Cómo evitar fatiga auditiva y calor al usar diadema todos los días en trabajo o estudio (2026)
 - `como-elegir-adaptador-bluetooth-usb-pc-escritorio-sin-antena-2026` — Cómo conectar audífonos y controles inalámbricos a una PC de escritorio sin Bluetooth ni Wi-Fi (2026)
 
-### Lote 72 — 2026-12-25
+### Lote 72 — 2026-12-25 (`ba8cca2`)
 - `como-preparar-celular-viejo-como-reproductor-musica-audio-casa-2026` — Cómo reciclar un celular viejo como reproductor de música dedicado en casa con DAC USB-C (2026)
 - `como-ahorrar-bateria-consola-portatil-viajes-largos-brillo-avion-2026` — 4 ajustes rápidos para estirar la batería de tu consola portátil en vuelos y viajes en camión (2026)
 
+### Lote 73 — 2026-12-25
+- `cargador-inalambrico-qi2-calor-como-corregirlo-mexico-2026` — Cómo saber si tu cargador inalámbrico Qi2 se está calentando de más y cómo corregirlo (2026)
+- `aspiradora-robot-mascotas-pelo-largo-cepillo-filtro-mexico-2026` — Qué revisar al elegir una aspiradora robot para casa con perros o gatos de pelo largo (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 73:**
-  - Cómo saber si tu cargador inalámbrico Qi2 se está calentando de más y cómo corregirlo (`ugreen-magflow-qi2-2-25w`, `ugreen-cargador-30w-gan`)
-  - Qué revisar al elegir una aspiradora robot para casa con perros o gatos de pelo largo (`roborock-q7-l5`, `dreame-d15-plus`, `xiaomi-robot-vacuum-s40`)
 - **Lote 74:**
   - Cómo armar un kit básico de streaming para empezar en YouTube o Twitch sin gastar de más (`ugreen-webcam-2k`, `ugreen-microfono-usb-rgb`)
   - Cómo saber qué puerto USB-C de tu laptop sí da video y carga rápida al mismo tiempo (`ugreen-uno-hub-6-en-1`, `ugreen-13-en-1-hub`)
