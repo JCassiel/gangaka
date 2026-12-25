@@ -123,14 +123,15 @@
 - `como-leer-potencia-succion-pa-aspiradora-robot-cepillo-trapeador-mexico-2026` — Cómo leer la potencia real de una aspiradora robot: por qué los pascales (Pa) no lo son todo (2026)
 - `pantalla-amoled-vs-tft-smartwatch-sol-bateria-mexico-2026` — Pantalla AMOLED vs TFT en smartwatches: visibilidad bajo el sol en México e impacto en batería (2026)
 
-### Lote 27 — 2026-12-25
+### Lote 27 — 2026-12-25 (`2f04605`)
 - `como-elegir-audifonos-correr-gimnasio-ipx4-ipx5-sudor-mexico-2026` — Cómo elegir audífonos para correr o gimnasio: resistencia al sudor (IPX4/IPX5), agarre y limpieza (2026)
 - `hub-usb-c-4k30hz-vs-4k60hz-diferencia-practica-monitor-mexico-2026` — HDMI 4K a 30 Hz vs 60 Hz en hubs USB-C: por qué el mouse se siente lento y cuándo sí alcanza 30 Hz (2026)
 
+### Lote 28 — 2026-12-25
+- `audifonos-open-ear-segunda-generacion-llamadas-viento-mexico-2026` — Audífonos open-ear en la calle: cómo manejan el viento, las llamadas y la fuga de sonido (2026)
+- `reloj-inteligente-pantalla-cuadrada-vs-redonda-notificaciones-mexico-2026` — Smartwatch cuadrado vs redondo: cuál lee mejor mensajes de WhatsApp y mapas al entrenar (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 28:**
-  - Audífonos open-ear en la calle: viento, llamadas y fuga de sonido (`huawei-freeclip-2`, `ugreen-hitune-s3`, `soundpeats-cove-pro`)
-  - Smartwatch cuadrado vs redondo: cuál lee mejor mensajes y mapas (`huawei-watch-fit-4`, `haylou-watch-faro`, `haylou-solar-lite-2`)
 - **Lote 29:**
   - Modo juego (baja latencia) en audífonos Bluetooth (`baseus-ep10-pro-anc`, `soundcore-c50i`, `ugreen-max5c`)
   - Cómo hacer que tus cables y cargadores USB-C duren años (`ugreen-cargador-30w-gan`, `ugreen-nexode-100w-gan-pared`)
