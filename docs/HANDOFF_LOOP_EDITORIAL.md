@@ -99,14 +99,15 @@
 - `bocina-bluetooth-power-bank-vs-ultracompacta-viaje-mexico-2026` — Bocina Bluetooth con función power bank vs ultracompacta: peso, autonomía y cuál llevar de viaje (2026)
 - `audio-bluetooth-multipunto-conectar-laptop-celular-mexico-2026` — Audio Bluetooth multipunto: cómo conectar laptop y celular a la vez sin pelear con el menú (2026)
 
-### Lote 21 — 2026-12-25
+### Lote 21 — 2026-12-25 (`40fe10e`)
 - `audifonos-over-ear-vs-on-ear-comodidad-lentes-calor-mexico-2026` — Audífonos over-ear vs on-ear: qué cambia en comodidad si usas lentes o vives en clima caluroso (2026)
 - `pulsera-inteligente-vs-reloj-basico-sueno-pasos-mexico-2026` — Pulsera inteligente vs reloj básico para medir sueño y pasos: comodidad al dormir y precisión real (2026)
 
+### Lote 22 — 2026-12-25
+- `licuadora-personal-vs-licuadora-tradicional-cocina-chica-mexico-2026` — Licuadora personal vs licuadora tradicional: limpieza, potencia real y cuándo sí sustituye a la grande (2026)
+- `celular-economico-4g-vs-gama-media-almacenamiento-ram-mexico-2026` — Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 22:**
-  - Licuadora personal vs licuadora tradicional: limpieza y potencia real (`ninja-nutri-blender-bn300`)
-  - Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (`xiaomi-poco-c71`, `xiaomi-poco-x8-pro`)
 - **Lote 23:**
   - Cómo cuidar la batería de tu laptop y celular: calor, ciclos reales y límite al 80% (`ugreen-cargador-65w-gan`, `ugreen-nexode-130w-20000mah`)
   - Por qué tus audífonos in-ear se caen o suenan sin graves: puntas de silicón y ajuste (`soundcore-p20i`, `soundcore-p30i`, `haylou-flowbuds-n55`)
