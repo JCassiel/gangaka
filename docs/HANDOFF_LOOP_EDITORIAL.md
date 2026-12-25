@@ -75,14 +75,15 @@
 - `freidora-aire-vs-horno-electrico-compacto-consumo-luz-mexico-2026` — Cómo funciona una freidora de aire vs horno eléctrico compacto: qué sí ahorra luz y tiempo (2026)
 - `consolas-retro-portatiles-linux-vs-android-emuladores-mexico-2026` — Consolas retro portátiles Linux vs Android: qué diferencia real hay al jugar emuladores (2026)
 
-### Lote 15 — 2026-12-25
+### Lote 15 — 2026-12-25 (`fe1b917`)
 - `iem-cable-vs-audifonos-bluetooth-cuando-conviene-cable-mexico-2026` — Audífonos IEM con cable vs Bluetooth: cuándo sigue ganando el cable en sonido, latencia y durabilidad (2026)
 - `kettlebell-vs-mancuernas-casa-espacio-progresion-mexico-2026` — Kettlebell vs mancuernas para entrenar en casa: espacio, ejercicios y cómo empezar sin lesionarte (2026)
 
+### Lote 16 — 2026-12-25
+- `audifonos-abiertos-vs-cerrados-estudio-casa-hifiman-sony-mexico-2026` — Audífonos abiertos vs cerrados para música en casa: escenario sonoro, fugas y cuál conviene (2026)
+- `alexa-bocina-inteligente-vs-bocina-bluetooth-casa-mexico-2026` — Bocina inteligente con asistente vs bocina Bluetooth portátil: privacidad, rutinas y cuál encaja en tu cuarto (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 16:**
-  - Audífonos abiertos vs cerrados para música en casa (HIFIMAN Sundara vs Sony/Soundcore)
-  - Bocina inteligente con asistente vs bocina Bluetooth portátil
 - **Lote 17:**
   - Stick HDMI vs TV Box de escritorio para streaming
   - Consola híbrida portátil vs consola de sobremesa (Switch 2 vs PS5 Slim)
