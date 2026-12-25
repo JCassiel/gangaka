@@ -311,8 +311,12 @@
 - `cargador-inalambrico-qi2-calor-como-corregirlo-mexico-2026` — Cómo saber si tu cargador inalámbrico Qi2 se está calentando de más y cómo corregirlo (2026)
 - `aspiradora-robot-mascotas-pelo-largo-cepillo-filtro-mexico-2026` — Qué revisar al elegir una aspiradora robot para casa con perros o gatos de pelo largo (2026)
 
-### Lote 74 — 2026-12-25
+### Lote 74 — 2026-12-25 (`f84aa9b`)
 - `kit-basico-streaming-youtube-twitch-webcam-microfono-mexico-2026` — Cómo armar un kit básico de streaming para empezar en YouTube o Twitch sin gastar de más (2026)
 - `puerto-usb-c-laptop-video-carga-rapida-simbolos-mexico-2026` — Cómo saber qué puerto USB-C de tu laptop sí da video y carga rápida al mismo tiempo (2026)
+
+### Lote 75 — 2026-12-25
+- `como-elegir-audifonos-viajes-carretera-autobus-ruido-motor-2026` — Cómo elegir audífonos para viajes largos en carretera y autobús en México (2026)
+- `como-elegir-smartwatch-nadar-alberca-5atm-ip68-diferencia-2026` — 5 ATM vs IP68 en smartwatches: cuál sí resiste nadar en alberca y cuál solo aguanta lluvia (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
