@@ -4359,5 +4359,22 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 978.25,
+  "currency": "MXN",
+  "date": "2026-12-25",
+  "product_id": "gamesir-tarantula-pro",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 978.25,
+  "currency": "MXN",
+  "date": "2026-12-25",
+  "product_id": "gamesir-tarantula-pro",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

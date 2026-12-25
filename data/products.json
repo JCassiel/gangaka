@@ -2630,21 +2630,21 @@
   "id": "gamesir-g8-plus",
   "image": "gamesir-g8-plus.jpg",
   "links": {
-   "aliexpress": "https://s.click.aliexpress.com/e/_c3scRDc1"
+   "aliexpress": null
   },
   "name": "GameSir G8+",
   "niche": "tech",
   "price": {
-   "amount": 983.72,
-   "checkout_max": 983.72,
-   "checkout_min": 794.03,
+   "amount": null,
+   "checkout_max": null,
+   "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "GameSir Official Store. 4.9/5 (677 reseñas), +3,000 vendidos. Lista MX$1,303.32. Control Bluetooth con efecto Hall para Nintendo Switch 2, Android, iOS, tablets y PC. Variante verificada: G8 Plus and bag (NO el G8 Galileo USB-C). OJO: solo la variante con bolsa se puede enviar a México — la variante G8 Plus sola no envía a Cuernavaca y la variante con estuche está agotada. Envío gratis (14–22 dic). Checkout verificado MX$794.03 (Monedas −MX$19.69 + MXBF3 −MX$150 + Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. La pista de ~MX$872 quedó entre el precio vivo y el total con cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 2 dic 2026.",
-   "source": "AliExpress — GameSir Official Store",
-   "source_date": "2026-12-02",
-   "status": "verified"
+   "note": "Verificado 25 dic 2026 en AliExpress: la ficha de GameSir Official Store (4.9/5, 660 reseñas, 3,000+ vendidos) marca las variantes G8 Plus, G8 Plus and bag y G8 Plus and case como agotadas y no enviables a México; SiteStripe indica que el artículo no es elegible para afiliados en la región. Era ficha MX$983.72 el 2 dic. Pasa a pendiente sin precio ni link hasta que vuelva stock enviable a México; re-verificar.",
+   "source": null,
+   "source_date": null,
+   "status": "pending"
   },
   "stores": [
    "aliexpress"
@@ -3479,15 +3479,15 @@
   "name": "GameSir Tarantula Pro",
   "niche": "tech",
   "price": {
-   "amount": 1075.32,
-   "checkout_max": 1075.32,
-   "checkout_min": 883.83,
+   "amount": 978.25,
+   "checkout_max": 978.25,
+   "checkout_min": 978.25,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "GameSir Official Store, 98.7% positivas, 1.3M seguidores. 4.9/5 (162 reseñas), 800+ vendidos, 38 disponibles. Lista MX$1,448.16 (26% OFF). Variante verificada: Tarantula Pro only, Black. Control inalámbrico para Switch 2 con 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC. Envío gratis (llega 13–23 dic). Checkout verificado MX$883.83 (cupones −MX$150, Coins −MX$21.49, Perks −MX$20, sin Tax); el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+   "note": "GameSir Official Store. 4.9/5 (167 reseñas), 800+ vendidos, quedan 3. Lista MX$1,459.19. Variante verificada: Tarantula Pro only. Control inalámbrico para Switch 2 con 9 botones mapeables, giroscopio de 6 ejes, gatillos Hall Effect y NFC. Envío gratis, entrega estimada 7–15 ene 2027. Checkout verificado MX$978.25 sin Coins (con Coins de la cuenta MX$958.62; sin impuestos separados); el total varía por cuenta. Bajó en ficha desde MX$1,075.32 (2 dic, con cupones Cyber Monday ya vencidos el checkout era MX$883.83). Verificado en vivo 25 dic 2026.",
    "source": "AliExpress — GameSir Official Store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-25",
    "status": "verified"
   },
   "stores": [
@@ -3913,7 +3913,7 @@
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Verificado 20 dic 2026 en AliExpress: la ficha de 1MORE Flagship Store dice \"This product is no longer available\" (cantidad 0, sin checkout); el precio mostrado MX$1,466.90 no es comprable. Era ficha MX$647.84 el 2 dic. Pasa a pendiente sin precio ni link hasta que vuelva el listado oficial; re-verificar.",
+   "note": "Re-verificado 25 dic 2026 en AliExpress México: sigue sin listado comprable de 1MORE Flagship Store/Official Store (solo aparecen S20/S20 Ultra y otros modelos). Era ficha MX$647.84 el 2 dic. Sigue pendiente sin precio ni link hasta que vuelva el listado oficial; re-verificar.",
    "source": null,
    "source_date": null,
    "status": "pending"
@@ -4168,21 +4168,21 @@
   "id": "xiaomi-poco-x8-pro",
   "image": "xiaomi-poco-x8-pro.jpg",
   "links": {
-   "aliexpress": "https://s.click.aliexpress.com/e/_c3aauAVP"
+   "aliexpress": null
   },
   "name": "Xiaomi POCO X8 Pro",
   "niche": "tech",
   "price": {
-   "amount": 8379.9,
-   "checkout_max": 8379.9,
-   "checkout_min": 6869.9,
+   "amount": null,
+   "checkout_max": null,
+   "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "XIAOMI Authorized Store, 95.3% positivas, 384.1K seguidores; tienda autorizada de Xiaomi/POCO. 4.8/5 (92 reseñas), 403 vendidos. Lista MX$11,971.29 (30% OFF). Variante verificada: 8GB/256GB MintGreen — solo quedan 2 unidades de esa variante; entrega 30 dic–12 ene, se envía en 14 días. Pantalla 6.59\" 1.5K 120Hz AMOLED, cámara 50MP, Dimensity 8500-Ultra, batería 6,500 mAh. Envío gratis. Checkout verificado MX$6,869.90; el precio final varía por cuenta y cupones. Ojo: no es el POCO X8 (no Pro, 6.83\") ni el X8 Pro Max (6.83\", Dimensity 9500s). Verificado en vivo 2 dic 2026.",
-   "source": "AliExpress — XIAOMI Authorized Store",
-   "source_date": "2026-12-02",
-   "status": "verified"
+   "note": "Verificado 25 dic 2026 en AliExpress: la ficha (item 1005011938529952, antes XIAOMI Authorized Store) devuelve 404 tras recargar; ya no es comprable por ese listado. Era ficha MX$8,379.90 el 2 dic. Pasa a pendiente sin precio ni link hasta encontrar listado oficial/autorizado vivo; re-verificar.",
+   "source": null,
+   "source_date": null,
+   "status": "pending"
   },
   "stores": [
    "aliexpress"
