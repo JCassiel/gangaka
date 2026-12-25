@@ -5475,7 +5475,7 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
 .author-bio p:last-child { margin-bottom: 0; }
 .author-bio-title { color: var(--tinta); }
 .author-bio-text { color: var(--tinta-2); }
-.author-bio-disclosure { font-size: .82rem; color: var(--tinta-2); }
+.editorial-disclosure { font-size: .82rem; color: var(--tinta-2); }
 .editorial-cover { margin-block: 0 28px; }
 .editorial-cover img {
   display: block;

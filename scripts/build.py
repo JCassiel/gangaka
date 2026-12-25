@@ -3679,6 +3679,27 @@ def render_post_markdown(md_text: str) -> str:
     return rendered
 
 
+def editorial_disclosure(body: str) -> tuple[str, str]:
+    """Coloca al cierre la divulgación que ya trae la publicación."""
+    for paragraph in re.finditer(r"<p(?:\s[^>]*)?>.*?</p>", body, flags=re.S):
+        text = html.unescape(re.sub(r"<[^>]+>", "", paragraph[0]))
+        if not re.search(
+            r"comisión\b.*?\bsin (?:un )?(?:costo|coste) (?:extra|adicional)",
+            text, flags=re.I | re.S,
+        ):
+            continue
+        before, after = body[:paragraph.start()], body[paragraph.end():]
+        if before.rstrip().endswith("<blockquote>") and after.lstrip().startswith("</blockquote>"):
+            before = before.rstrip().removesuffix("<blockquote>")
+            after = after.lstrip().removeprefix("</blockquote>")
+        return before + after, paragraph[0]
+    return body, (
+        '<p>Divulgación: algunos enlaces son de afiliados (Amazon MX, Mercado Libre MX, '
+        'AliExpress). Si compras a través de ellos, podemos recibir una comisión sin '
+        'costo extra para ti.</p>'
+    )
+
+
 def editorial_body(body: str, has_verdict: bool) -> tuple[str, str, str, str]:
     """Promueve secciones escritas por el autor y conserva sus anclas."""
     parts = re.split(r'(?m)(^<h2 id="[^"]+">.*?</h2>)', body)
@@ -7767,11 +7788,6 @@ def build_site(out_dir: Path) -> dict:
             'explicar si una oferta vale la pena o conviene esperar. '
             '<a href="/como-verificamos/">Cómo verificamos los precios →</a>'
             '</p>'
-            '<p class="author-bio-disclosure">'
-            'Divulgación: algunos enlaces son de afiliados (Amazon MX, Mercado Libre MX, '
-            'AliExpress). Si compras a través de ellos, podemos recibir una comisión sin '
-            'costo extra para ti.'
-            '</p>'
             '</aside>'
         )
         video_html = ""
@@ -7854,8 +7870,8 @@ def build_site(out_dir: Path) -> dict:
                 f'loading="eager" fetchpriority="high" decoding="async">'
                 f"{caption}</figure>"
             )
-        summary, verdict, toc, body = editorial_body(
-            post["body_html"], post["type"] == "product")
+        body, disclosure = editorial_disclosure(post["body_html"])
+        summary, verdict, toc, body = editorial_body(body, post["type"] == "product")
         if post["type"] == "product":
             verdict = verdict_box_html(post["product"], history)
         purchase = editorial_purchase_html(post, stores_by_id)
@@ -7877,6 +7893,7 @@ def build_site(out_dir: Path) -> dict:
                            if offer_html else ""),
             "updated_line": updated_line,
             "author_bio_html": author_bio_html,
+            "disclosure_html": disclosure,
             "share_html": share_html(
                 f"{display_title} — Gangaka", post_url(post),
                 site["domain"]),

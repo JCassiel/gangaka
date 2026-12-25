@@ -656,3 +656,18 @@ def test_comparacion_markdown_conserva_cabeceras_y_enlaces():
     assert '<dd><a href="/producto/ejemplo/">Ver ficha</a></dd>' in body
     assert body.count("<dt>Precio</dt>") == 2
     assert "<table" not in body
+
+
+def test_divulgacion_de_afiliados_al_cierre_sin_duplicar():
+    note = (
+        '<p><strong>Nota de transparencia:</strong> Gangaka puede recibir una comisión '
+        'si compras desde <a href="/como-verificamos/">estos enlaces</a>, '
+        'sin costo adicional para ti.</p>'
+    )
+    body, disclosure = B.editorial_disclosure(
+        f"<blockquote>\n{note}\n</blockquote><p>Texto de la nota.</p>"
+    )
+    assert body == "<p>Texto de la nota.</p>"
+    assert disclosure == note
+    assert B.editorial_disclosure(body)[0] == body
+    assert "podemos recibir una comisión sin costo extra" in B.editorial_disclosure(body)[1]
