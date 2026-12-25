@@ -275,8 +275,18 @@
 - `que-revisar-en-ficha-tecnica-audifonos-bluetooth-version-53-54-2026` — Bluetooth 5.3 vs 5.4 en audífonos: qué cambia de verdad en consumo y estabilidad (2026)
 - `como-cuidar-pantalla-amoled-smartwatch-celular-evitar-burn-in-2026` — Cómo evitar marcas fijas (burn-in) en pantallas AMOLED de relojes y celulares (2026)
 
-### Lote 65 — 2026-12-25
+### Lote 65 — 2026-12-25 (`15ae4e4`)
 - `guia-entrenamiento-fuerza-casa-espacio-minimo-equipo-esencial-2026` — Equipo mínimo para entrenar fuerza en un departamento chico en México sin llenar la sala (2026)
 - `como-elegir-power-bank-emergencias-apagones-casa-mexico-2026` — Qué power bank tener cargado en casa para apagones, tormentas o trabajo remoto de emergencia (2026)
 
+### Lote 66 — 2026-12-25
+- `como-elegir-bocina-bluetooth-regadera-bano-humedad-vapor-mexico-2026` — Bocina Bluetooth para la regadera o baño: por qué el vapor caliente es distinto a una salpicadura (2026)
+- `como-revisar-compatibilidad-control-android-iphone-cloud-gaming-2026` — Cómo confirmar si tu control sirve para Xbox Cloud Gaming, GeForce NOW y juegos móviles (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
+- **Lote 67:**
+  - Cómo elegir el primer reloj deportivo sin pagar funciones avanzadas que no usas (`haylou-watch-faro`, `haylou-solar-lite-2`, `xiaomi-smart-band-10-pro`)
+  - Qué revisar al elegir un cargador de pared de viaje para dos equipos sin bloquear contactos (`ugreen-nexode-65w-cd244`, `ugreen-nexode-air-100w`)
+- **Lote 68:**
+  - Cómo usar un hub USB-C en tablet Android para presentar o pasar archivos (`ugreen-uno-hub-6-en-1`, `xiaomi-pad-7`)
+  - Cuándo sí conviene un micrófono de escritorio vs el micrófono de tus audífonos (`ugreen-microfono-usb-rgb`, `1more-sonoflow-se-hq31`)
