@@ -243,8 +243,12 @@
 - `como-elegir-control-retro-juegos-2d-dpad-cruceta-switch-pc-2026` — Qué revisar en la cruceta (D-pad) de un control para juegos 2D, plataformas y pelea (2026)
 - `cuando-conviene-cambiar-almohadillas-audifonos-diadema-sonido-anc-2026` — Cuándo cambiar las almohadillas de tus audífonos de diadema: cómo afectan al ANC y a los bajos (2026)
 
-### Lote 57 — 2026-12-25
+### Lote 57 — 2026-12-25 (`ca3a6c5`)
 - `como-ahorrar-espacio-cocina-chica-electrodomesticos-compactos-2026` — Electrodomésticos compactos para cocina chica en México: qué sí se usa a diario y qué estorba (2026)
 - `guia-suplementos-basicos-gimnasio-principiantes-creatina-proteina-2026` — Suplementos básicos para empezar el gimnasio en México: qué tiene respaldo y qué puedes ignorar (2026)
+
+### Lote 58 — 2026-12-25
+- `como-mejorar-audio-laptop-sin-bocinas-grandes-dac-iem-diadema-2026` — Cómo mejorar el sonido de tu laptop en escritorio sin ocupar espacio con bocinas grandes (2026)
+- `que-revisar-antes-comprar-tablet-ninos-control-parental-funda-2026` — Qué revisar antes de comprar una tablet para niños o estudiantes: control parental, funda y pantalla (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
