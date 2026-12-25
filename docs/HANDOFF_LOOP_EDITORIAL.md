@@ -404,14 +404,18 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - `xiaomi-redmi-note-18-pro-bateria-9350mah-china-2026` — Xiaomi Redmi Note 18 y Note 18 Pro estrenan baterías gigantes en China: qué falta para saber si llegan a México (2026)
 - `ugreen-pb730-power-bank-165w-cables-integrados-2026` — Ugreen PB730: power bank de 165 W con dos cables integrados y pantalla TFT (2026)
 
-### Lote 93 (evergreen 2027) — 2026-12-25
+### Lote 93 (evergreen 2027) — 2026-12-25 (`24accf2`)
 - `licuadora-freidora-aire-pareja-departamento-chico-2027` — Cómo elegir licuadora y freidora de aire para pareja o departamento chico sin llenar la cocina (2027)
 - `preparar-consola-retro-portatil-viaje-respaldo-microsd-2027` — Cómo preparar tu consola retro portátil para viajar: respaldo de microSD, batería y carga segura (2027)
 
+### Lote 94 (evergreen 2027) — 2026-12-25
+- `trabajar-en-cafes-con-laptop-cargador-gan-ergonomia-2027` — Cómo armar un kit ligero para trabajar desde cafés con laptop sin dolor de cuello ni quedarte sin batería (2027)
+- `audifonos-diadema-vs-in-ear-casa-trabajo-cual-conviene-2027` — Audífonos de diadema vs in-ear para trabajar y escuchar música en casa: cuál conviene según tu rutina (2027)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 94 (evergreen 2027):**
-  - Cómo armar un kit ligero para trabajar desde cafés con laptop sin dolor de cuello ni quedarte sin batería (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
-  - Audífonos de diadema vs in-ear para trabajar y escuchar música en casa: cuál conviene según tu rutina (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`)
 - **Lote 95 (evergreen 2027):**
   - Trucos reales para ahorrar batería en tu smartwatch con GPS sin perder notificaciones clave (`garmin-vivoactive-6`, `haylou-watch-4s-gps`, `haylou-solar-ultra-gps`)
   - Errores comunes al comprar un cargador GaN multipuerto (y cómo evitar pagar watts que no usas) (`ugreen-cargador-65w-gan`, `ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
+- **Lote 96 (evergreen 2027):**
+  - Cómo funciona el Bluetooth multipunto en audífonos y cuándo sí te ahorra tiempo (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `huawei-freeclip`)
+  - Cómo cuidar y mantener una aspiradora robot para que no pierda succión (`xiaomi-robot-vacuum-e5`, `xiaomi-robot-vacuum-s40`)
