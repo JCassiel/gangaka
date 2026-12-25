@@ -207,14 +207,15 @@
 - `cuando-conviene-cambiar-cargador-viejo-silicio-por-estacion-escritorio-2026` — Señales claras de que tu extensión llena de cargadores necesita una estación GaN fija (2026)
 - `guia-iluminacion-escritorio-videollamadas-cansancio-visual-mexico-2026` — Cómo acomodar la luz de tu escritorio para verte mejor en cámara y cansar menos la vista (2026)
 
-### Lote 48 — 2026-12-25
+### Lote 48 — 2026-12-25 (`1144535`)
 - `como-elegir-bocina-portatil-departamento-chico-sin-molestar-vecinos-2026` — Cómo elegir y colocar una bocina Bluetooth en departamento chico para buen sonido sin vibrar paredes (2026)
 - `guia-respaldo-fotos-celular-ssd-externo-nube-regla-3-2-1-mexico-2026` — Cómo respaldar las fotos de tu celular y laptop con la regla 3-2-1 sin pagar nubes enormes (2026)
 
+### Lote 49 — 2026-12-25
+- `ergonomia-escritorio-altura-silla-tapete-dolor-muneca-teclado-2026` — Cómo elegir tapete y altura de silla para no terminar con dolor de muñeca al usar teclado (2026)
+- `interferencias-bluetooth-casa-paredes-microondas-wifi-24ghz-2026` — Cómo evitar perder señal Bluetooth en casa con paredes gruesas o microondas (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 49:**
-  - Cómo elegir tapete y altura de silla para no terminar con dolor de muñeca al usar teclado (`ajazz-ak820`, `mountup-soporte-doble-brazo-mc8014b`)
-  - Cómo evitar perder señal Bluetooth en casa con paredes gruesas o microondas (`ugreen-wifi-6-ax900`, `anker-soundcore-space-q45`)
 - **Lote 50:**
   - Cómo revisar el consumo eléctrico real de tu setup home office (`ugreen-100w-gan-6-en-1`, `ugreen-160w-smart-display`)
   - Cómo elegir regalos tech útiles según rutina diaria (oficina, gym, viaje) (`huawei-band-10`, `soundcore-p20i`, `ugreen-cargador-30w-gan`)
