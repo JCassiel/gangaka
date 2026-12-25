@@ -339,14 +339,18 @@
 - `como-cuidar-puntas-bisagras-estuche-audifonos-durar-mas-2026` — Cómo cuidar las puntas, bisagras y estuche de tus audífonos para que duren más de dos años (2026)
 - `camara-wifi-vigilar-mascota-mientras-trabajas-audio-bidireccional-2026` — Qué revisar al elegir una cámara Wi-Fi para vigilar a tu mascota mientras trabajas (2026)
 
-### Lote 81 — 2026-12-25
+### Lote 81 — 2026-12-25 (`1ddcb8d`)
 - `como-elegir-power-bank-compacto-vs-alta-capacidad-mochila-diaria-2026` — Power bank compacto vs alta capacidad: cuál sí conviene cargar en tu mochila diaria (2026)
 - `cuando-conviene-cambiar-funda-tablet-teclado-integrado-vs-externo-2026` — Funda con teclado integrado vs teclado Bluetooth aparte para tablet: cuál conviene más (2026)
 
+### Lote 82 — 2026-12-25
+- `como-ajustar-altura-camara-web-monitores-dobles-videollamadas-2026` — Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (2026)
+- `como-elegir-audifonos-open-ear-ciclismo-caminata-urbana-mexico-2026` — Audífonos open-ear para ciclismo y caminata urbana: qué revisar antes de comprar (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 82:**
-  - Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (`ugreen-webcam-2k`, `mountup-soporte-doble-brazo-mc8014b`)
-  - Cómo elegir audífonos open-ear para ciclismo y caminata urbana en México (`huawei-freeclip`, `soundpeats-clip1`, `soundpeats-pearlclip-pro`)
 - **Lote 83:**
   - Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (`huawei-band-10`, `xiaomi-smart-band-10-pro`, `haylou-watch-faro`)
   - Cómo elegir un cargador de auto para viajes familiares con múltiples puertos (`baseus-cargador-coche-160w`)
+- **Lote 84:**
+  - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
+  - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
