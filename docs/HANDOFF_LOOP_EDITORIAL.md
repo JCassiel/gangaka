@@ -319,8 +319,12 @@
 - `como-elegir-audifonos-viajes-carretera-autobus-ruido-motor-2026` — Cómo elegir audífonos para viajes largos en carretera y autobús en México (2026)
 - `como-elegir-smartwatch-nadar-alberca-5atm-ip68-diferencia-2026` — 5 ATM vs IP68 en smartwatches: cuál sí resiste nadar en alberca y cuál solo aguanta lluvia (2026)
 
-### Lote 76 — 2026-12-25
+### Lote 76 — 2026-12-25 (`c0676a6`)
 - `como-guardar-cables-cargadores-viaje-sin-enredos-estuche-2026` — Cómo empacar cargadores, power bank y cables en tu maleta de mano sin enredos (2026)
 - `cuando-conviene-bocina-inteligente-cocina-temporizadores-recetas-2026` — Cómo sacarle provecho a una bocina inteligente en la cocina: temporizadores, listas y música sin tocar nada (2026)
+
+### Lote 77 — 2026-12-25
+- `como-elegir-control-pc-multijugador-local-amigos-casa-2026` — Qué revisar al comprar controles extra para jugar multijugador local en casa en PC o Switch (2026)
+- `como-preparar-escritorio-minimalista-pocos-cables-home-office-2026` — Tres piezas clave para pasar de un escritorio lleno de cables a un espacio limpio y funcional (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
