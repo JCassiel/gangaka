@@ -307,11 +307,12 @@
 - `como-preparar-celular-viejo-como-reproductor-musica-audio-casa-2026` — Cómo reciclar un celular viejo como reproductor de música dedicado en casa con DAC USB-C (2026)
 - `como-ahorrar-bateria-consola-portatil-viajes-largos-brillo-avion-2026` — 4 ajustes rápidos para estirar la batería de tu consola portátil en vuelos y viajes en camión (2026)
 
-### Lote 73 — 2026-12-25
+### Lote 73 — 2026-12-25 (`7dcec7e`)
 - `cargador-inalambrico-qi2-calor-como-corregirlo-mexico-2026` — Cómo saber si tu cargador inalámbrico Qi2 se está calentando de más y cómo corregirlo (2026)
 - `aspiradora-robot-mascotas-pelo-largo-cepillo-filtro-mexico-2026` — Qué revisar al elegir una aspiradora robot para casa con perros o gatos de pelo largo (2026)
 
+### Lote 74 — 2026-12-25
+- `kit-basico-streaming-youtube-twitch-webcam-microfono-mexico-2026` — Cómo armar un kit básico de streaming para empezar en YouTube o Twitch sin gastar de más (2026)
+- `puerto-usb-c-laptop-video-carga-rapida-simbolos-mexico-2026` — Cómo saber qué puerto USB-C de tu laptop sí da video y carga rápida al mismo tiempo (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 74:**
-  - Cómo armar un kit básico de streaming para empezar en YouTube o Twitch sin gastar de más (`ugreen-webcam-2k`, `ugreen-microfono-usb-rgb`)
-  - Cómo saber qué puerto USB-C de tu laptop sí da video y carga rápida al mismo tiempo (`ugreen-uno-hub-6-en-1`, `ugreen-13-en-1-hub`)
