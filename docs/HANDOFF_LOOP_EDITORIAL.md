@@ -424,8 +424,12 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - `guia-mantenimiento-aspiradora-robot-filtros-cepillos-sensores-mexico-2026` — Cómo limpiar y mantener una aspiradora robot sin dañar sensores ni filtro (2027); pieza existente ampliada con pasos seguros, excepciones por modelo, síntomas y FAQ.
 - Sin cambios de código ni plantillas. Se conservó la portada 1600×900.
 
+### Lote 98 (evergreen 2027) — 2026-12-25
+- `guia-almacenamiento-consolas-portatiles-microsd-velocidad-a2-2026` — Cómo elegir una microSD para consola portátil o cámara Wi-Fi (2027); pieza existente ampliada y corregida con compatibilidad, clases, A1/A2, resistencia, respaldo y FAQ.
+- Sin cambios de código ni plantillas. Se conservó la portada existente.
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 98 (evergreen 2027):**
+- **Lote 99 (evergreen 2027):**
   - Cómo funciona el Bluetooth multipunto en audífonos y cuándo sí te ahorra tiempo (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `huawei-freeclip`)
   - Cómo cuidar y mantener una aspiradora robot para que no pierda succión (`xiaomi-robot-vacuum-e5`, `xiaomi-robot-vacuum-s40`)
 - **Lote 97 (evergreen 2027):**
