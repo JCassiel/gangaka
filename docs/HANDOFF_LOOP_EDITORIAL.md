@@ -175,14 +175,15 @@
 - `como-elegir-funda-estuche-rigido-audifonos-consolas-viaje-mexico-2026` — Cómo proteger audífonos y consolas portátiles en la mochila: estuches rígidos vs bolsas de tela (2026)
 - `cuando-conviene-bocina-estereo-par-tws-vs-una-grande-mexico-2026` — Dos bocinas Bluetooth en estéreo (TWS) vs una sola bocina grande: qué suena mejor en casa o patio (2026)
 
-### Lote 40 — 2026-12-25
+### Lote 40 — 2026-12-25 (`fbddcab`)
 - `como-funciona-carga-rapida-celular-calor-mitos-noche-mexico-2026` — Carga rápida de 30W a 100W en celulares: qué pasa con el calor y si conviene cargarlo de noche (2026)
 - `guia-mantenimiento-aspiradora-robot-filtros-cepillos-sensores-mexico-2026` — Mantenimiento básico de tu aspiradora robot: cuándo limpiar sensores, cepillos y filtro HEPA (2026)
 
+### Lote 41 — 2026-12-25
+- `como-elegir-control-movil-telescopico-vs-bluetooth-clip-mexico-2026` — Control telescópico USB-C/Bluetooth vs clip para celular: peso, funda y comodidad al jugar (2026)
+- `como-aprovechar-modo-pc-tablet-android-teclado-mouse-mexico-2026` — Cómo usar tu tablet Android con teclado y mouse para estudiar o viajar ligero (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 41:**
-  - Control telescópico USB-C/Bluetooth vs clip para celular (`gamesir-g8-plus`, `gamesir-x5-lite`)
-  - Cómo usar tu tablet Android con teclado y mouse para estudiar (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
 - **Lote 42:**
   - Qué revisar antes de regalar un smartwatch en México: iOS/Android y tamaño (`huawei-watch-fit-5`, `garmin-vivoactive-6`, `xiaomi-redmi-watch-6`)
   - Trucos baratos para reducir ruido de teclado y cuarto en home office (`ugreen-microfono-usb-rgb`, `ajazz-ak820`)
