@@ -6546,3 +6546,435 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
     gap: 18px;
   }
 }
+
+/* =====================================================================
+ * Radar de mínimos (/descuentos-reales/) — Mejora UX/UI scoped
+ * ===================================================================== */
+.real-discounts {
+  padding-block: clamp(14px, 2.4vw, 28px);
+}
+
+.real-discounts .container {
+  max-width: min(1380px, 100%);
+}
+
+.real-discounts .breadcrumb {
+  margin-bottom: 8px;
+}
+
+.real-discounts .blog-kicker {
+  margin-bottom: 4px;
+}
+
+html[data-color] .real-discounts h1,
+html:not([data-color]) .real-discounts h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+  line-height: 1.04;
+  margin-bottom: 6px;
+}
+
+.real-discounts .page-subtitle {
+  font-size: clamp(.92rem, 1.5vw, 1.02rem);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 64ch;
+}
+
+.real-discounts > section + section {
+  margin-top: clamp(14px, 2.2vw, 22px);
+}
+
+.real-discounts .discount-summary {
+  margin-top: 10px;
+  gap: 6px 16px;
+}
+
+.real-discounts .discount-explainer {
+  margin-block: 6px 12px;
+  font-size: .88rem;
+}
+
+/* Sticky compact toolbar */
+.real-discounts .radar-toolbar {
+  position: sticky;
+  top: var(--radar-header-offset, 52px);
+  z-index: 20;
+  background: var(--warm-canvas);
+  border-top: 1px solid var(--warm-line);
+  border-bottom: 1px solid var(--warm-line);
+  padding: 10px 0;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.real-discounts .radar-toolbar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.real-discounts .radar-search-wrap,
+.real-discounts .radar-sort-wrap {
+  min-width: 0;
+}
+
+.real-discounts .radar-search,
+.real-discounts .radar-sort {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--warm-line);
+  background: var(--warm-surface);
+  color: var(--warm-ink);
+  font: 500 .9rem var(--warm-font);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.real-discounts .radar-search::placeholder {
+  color: var(--warm-muted);
+}
+
+.real-discounts .radar-search:hover,
+.real-discounts .radar-sort:hover {
+  border-color: var(--warm-accent);
+}
+
+.real-discounts .radar-sort {
+  cursor: pointer;
+  padding-right: 28px;
+  max-width: 210px;
+}
+
+.real-discounts .radar-toolbar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.real-discounts .radar-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.real-discounts .radar-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.real-discounts .radar-chip,
+.real-discounts .radar-clear {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--warm-line);
+  background: var(--warm-surface);
+  color: var(--warm-ink);
+  font: 600 .82rem var(--warm-font);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms ease, opacity 140ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.real-discounts .radar-chip:hover,
+.real-discounts .radar-clear:hover {
+  border-color: var(--warm-accent);
+  color: var(--warm-accent);
+}
+
+.real-discounts .radar-chip:active,
+.real-discounts .radar-clear:active {
+  transform: scale(0.97);
+}
+
+.real-discounts .radar-chip.is-active,
+.real-discounts .radar-chip[aria-pressed="true"] {
+  background: var(--warm-active);
+  border-color: var(--warm-accent);
+  color: var(--warm-accent);
+}
+
+.real-discounts .radar-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.real-discounts .radar-count {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--warm-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.real-discounts .radar-clear {
+  border-style: dashed;
+  font-size: .8rem;
+}
+
+.real-discounts .radar-clear[hidden],
+.real-discounts .radar-empty[hidden],
+.real-discounts .discount-card[hidden] {
+  display: none;
+}
+
+.real-discounts .radar-empty {
+  border: 1px solid var(--warm-line);
+  border-radius: 12px;
+  background: var(--warm-surface);
+  padding: 20px 16px;
+  text-align: center;
+  margin: 12px 0 18px;
+}
+
+.real-discounts .radar-empty p {
+  margin: 0 0 12px;
+  color: var(--warm-muted);
+}
+
+.real-discounts .radar-empty strong {
+  color: var(--warm-ink);
+}
+
+.real-discounts :is(.radar-search, .radar-sort, .radar-chip, .radar-clear, .discount-card-link, .discount-card-cta):focus-visible {
+  outline: 2px solid var(--warm-accent);
+  outline-offset: 2px;
+}
+
+/* Dense responsive grid: 2 cols at 390px, 3 at 768px, 4 at 1040px, 5 at 1360px */
+.real-discounts .discount-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .real-discounts .discount-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1040px) {
+  .real-discounts .discount-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .real-discounts .discount-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Compact card layout with clear hierarchy and uniform height */
+.real-discounts .discount-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--warm-line);
+  background: var(--warm-surface);
+  min-width: 0;
+  transition: transform 180ms var(--motion-ease-out, ease-out), opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.real-discounts .discount-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--warm-accent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.real-discounts .discount-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.real-discounts .discount-card-top {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+}
+
+.real-discounts .discount-position {
+  display: inline-flex;
+  align-items: center;
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--warm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.real-discounts .discount-position--min {
+  color: var(--warm-accent);
+  background: var(--warm-active);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.real-discounts .discount-card-title {
+  display: block;
+}
+
+.real-discounts .discount-card-link {
+  color: var(--warm-ink);
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.015em;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.28em * 2);
+}
+
+.real-discounts .discount-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.real-discounts .discount-prices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  border-top: 1px solid var(--warm-line);
+  padding-top: 6px;
+  margin: 0;
+}
+
+@media (min-width: 520px) {
+  .real-discounts .discount-prices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.real-discounts .discount-prices dt {
+  color: var(--warm-muted);
+  font-size: .7rem;
+  line-height: 1.2;
+}
+
+.real-discounts .discount-prices dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.real-discounts .discount-price-now {
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--warm-ink);
+}
+
+.real-discounts .discount-price-min {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--warm-muted);
+}
+
+.real-discounts .discount-reference {
+  margin: 0;
+  font-size: .72rem;
+  line-height: 1.3;
+  color: var(--warm-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.real-discounts .discount-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--warm-line);
+  background: transparent;
+  color: var(--warm-accent);
+  font: 700 .8rem var(--warm-font);
+  text-decoration: none;
+  transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.real-discounts .discount-card-cta:hover {
+  background: var(--warm-active);
+  border-color: var(--warm-accent);
+}
+
+.real-discounts .discount-card-cta:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  .real-discounts .radar-toolbar-row {
+    grid-template-columns: 1fr;
+  }
+  .real-discounts .radar-sort {
+    max-width: none;
+  }
+  .real-discounts .radar-status-row {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+/* Warm filter/sort transition (opacity/transform only, zero layout shift) */
+@keyframes radar-card-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .real-discounts .discount-grid.is-filtering .discount-card:not([hidden]) {
+    animation: radar-card-in 180ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .real-discounts,
+  .real-discounts *,
+  .real-discounts *::before,
+  .real-discounts *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+

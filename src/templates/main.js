@@ -2951,6 +2951,142 @@ window.gangakaMotion.withViewTransition = function (fn) {
   requestAnimationFrame(movePill);
 })();
 
+(function initRadarMinimos() {
+  var toolbar = document.querySelector("[data-radar-toolbar]");
+  var grid = document.querySelector("[data-radar-grid]");
+  if (!toolbar || !grid) return;
+
+  var header = document.querySelector(".site-header");
+  function syncHeaderOffset() {
+    if (!header) return;
+    var h = Math.round(header.getBoundingClientRect().height);
+    if (h > 0) toolbar.style.setProperty("--radar-header-offset", h + "px");
+  }
+  syncHeaderOffset();
+  window.addEventListener("resize", syncHeaderOffset, { passive: true });
+
+  var searchInput = toolbar.querySelector("[data-radar-search]");
+  var sortSelect = toolbar.querySelector("[data-radar-sort]");
+  var chips = Array.prototype.slice.call(toolbar.querySelectorAll("[data-radar-filter]"));
+  var clearBtn = toolbar.querySelector("[data-radar-clear]");
+  var countEl = toolbar.querySelector("[data-radar-count]");
+  var emptyEl = document.querySelector("[data-radar-empty]");
+  var emptyClearBtn = document.querySelector("[data-radar-empty-clear]");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-radar-card]"));
+  var total = cards.length;
+  var activeFilter = "all";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var animTimer = null;
+
+  function normalize(str) {
+    return (str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
+
+  var cardData = cards.map(function (el) {
+    return {
+      el: el,
+      index: Number(el.getAttribute("data-index") || 0),
+      name: normalize(el.getAttribute("data-name") || el.textContent),
+      gap: Number(el.getAttribute("data-gap") || 0),
+      atMin: el.getAttribute("data-at-min") === "1",
+      price: Number(el.getAttribute("data-price") || 0),
+      obs: Number(el.getAttribute("data-obs") || 0)
+    };
+  });
+
+  function apply(shouldAnimate) {
+    var query = normalize(searchInput ? searchInput.value : "");
+    var sortVal = sortSelect ? sortSelect.value : "default";
+
+    var sorted = cardData.slice().sort(function (a, b) {
+      if (sortVal === "price-asc") return a.price - b.price || a.index - b.index;
+      if (sortVal === "price-desc") return b.price - a.price || a.index - b.index;
+      if (sortVal === "obs-desc") return b.obs - a.obs || a.index - b.index;
+      return a.index - b.index;
+    });
+
+    var frag = document.createDocumentFragment();
+    var visible = 0;
+    sorted.forEach(function (item) {
+      var matchQuery = !query || item.name.indexOf(query) !== -1;
+      var matchFilter =
+        activeFilter === "all" ||
+        (activeFilter === "min" && item.atMin) ||
+        (activeFilter === "le5" && item.gap <= 5) ||
+        (activeFilter === "le10" && item.gap <= 10);
+      var show = matchQuery && matchFilter;
+      item.el.hidden = !show;
+      if (show) visible += 1;
+      frag.appendChild(item.el);
+    });
+    grid.appendChild(frag);
+
+    if (countEl) {
+      var word = visible === 1 ? "oferta" : "ofertas";
+      countEl.textContent = "Mostrando " + visible + " de " + total + " " + word;
+    }
+
+    var hasActive = Boolean(query) || activeFilter !== "all" || sortVal !== "default";
+    if (clearBtn) clearBtn.hidden = !hasActive;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+
+    if (shouldAnimate && !reduceMotion) {
+      grid.classList.remove("is-filtering");
+      void grid.offsetWidth;
+      grid.classList.add("is-filtering");
+      if (animTimer) clearTimeout(animTimer);
+      animTimer = setTimeout(function () {
+        grid.classList.remove("is-filtering");
+      }, 220);
+    }
+  }
+
+  function resetAll() {
+    if (searchInput) searchInput.value = "";
+    if (sortSelect) sortSelect.value = "default";
+    activeFilter = "all";
+    chips.forEach(function (c) {
+      var active = c.getAttribute("data-radar-filter") === "all";
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    apply(true);
+    if (searchInput) searchInput.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      apply(true);
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      apply(true);
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      activeFilter = chip.getAttribute("data-radar-filter") || "all";
+      chips.forEach(function (c) {
+        var isCurrent = c === chip;
+        c.classList.toggle("is-active", isCurrent);
+        c.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+      });
+      apply(true);
+    });
+  });
+
+  if (clearBtn) clearBtn.addEventListener("click", resetAll);
+  if (emptyClearBtn) emptyClearBtn.addEventListener("click", resetAll);
+})();
+
+
 
 
 

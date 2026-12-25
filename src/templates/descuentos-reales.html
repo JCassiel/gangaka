@@ -14,6 +14,39 @@
     <h2 id="titulo-ranking">Más cerca de su mínimo, primero</h2>
     <p class="discount-explainer">Comparamos con el precio más bajo registrado. Cada producto tiene observaciones en al menos dos días distintos.</p>
     {{{ empty_state }}}
+    <div class="radar-toolbar" data-radar-toolbar>
+      <div class="radar-toolbar-row">
+        <label class="radar-search-wrap" for="radar-search">
+          <span class="sr-only">Buscar producto en Radar de mínimos</span>
+          <input type="search" id="radar-search" class="radar-search" data-radar-search placeholder="Buscar producto..." autocomplete="off">
+        </label>
+        <div class="radar-sort-wrap">
+          <label class="sr-only" for="radar-sort">Ordenar ofertas</label>
+          <select id="radar-sort" class="radar-sort" data-radar-sort aria-label="Ordenar ofertas">
+            <option value="default" selected>Más cercano al mínimo</option>
+            <option value="price-asc">Precio menor</option>
+            <option value="price-desc">Precio mayor</option>
+            <option value="obs-desc">Más observaciones</option>
+          </select>
+        </div>
+      </div>
+      <div class="radar-toolbar-meta">
+        <div class="radar-chips" role="group" aria-label="Filtrar por cercanía al mínimo">
+          <button type="button" class="radar-chip is-active" data-radar-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="radar-chip" data-radar-filter="min" aria-pressed="false">En mínimo histórico</button>
+          <button type="button" class="radar-chip" data-radar-filter="le5" aria-pressed="false">≤5% arriba</button>
+          <button type="button" class="radar-chip" data-radar-filter="le10" aria-pressed="false">≤10% arriba</button>
+        </div>
+        <div class="radar-status-row">
+          <p class="radar-count" data-radar-count role="status" aria-live="polite">Mostrando {{ ranking_count }} de {{ ranking_count }} ofertas</p>
+          <button type="button" class="radar-clear" data-radar-clear hidden>Limpiar filtros</button>
+        </div>
+      </div>
+    </div>
+    <div class="radar-empty" data-radar-empty hidden>
+      <p><strong>Ninguna oferta coincide con estos filtros.</strong> Prueba con otra búsqueda o quita los filtros activos.</p>
+      <button type="button" class="radar-clear radar-clear--empty" data-radar-empty-clear>Limpiar filtros</button>
+    </div>
     {{{ ranking_table }}}
     <p class="discount-explainer">Consulta la <a href="/metodologia-radar/">Metodología del Radar</a> o revisa <a href="/como-verificamos/">cómo verificamos</a>.</p>
     <div class="follow-box">

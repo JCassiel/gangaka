@@ -1469,12 +1469,13 @@ def real_discount_rows_html(ranking: list) -> str:
 
 def minimum_radar_html(ranking: list) -> str:
     cards = []
-    for product, price in ranking:
+    for idx, (product, price) in enumerate(ranking):
         currency = product["price"]["currency"]
         current = format_money(price["current"], currency)
         minimum = format_money(price["min"], currency)
         gap = price["above_min_pct"]
         at_minimum = price["current"] <= price["min"]
+        gap_val = 0 if at_minimum else gap
         position = "En su mínimo"
         if not at_minimum:
             position = f"+{gap}% sobre su mínimo" if gap else "Menos de 1% sobre su mínimo"
@@ -1483,19 +1484,37 @@ def minimum_radar_html(ranking: list) -> str:
             reference = f'Lista anunciada: {format_money(price["lista"], currency)}'
             if price["inflada"]:
                 reference += f' · Lista inflada: {price["ratio"]:.1f}× el mínimo'
+        escaped_name = html.escape(product["name"])
+        search_name = html.escape(product["name"].lower())
+        obs_text = f'{price["count"]} {_observacion_word(price["count"])}'
+        href = f'/producto/{product["id"]}/'
         cards.append(
-            '<li class="discount-card"><div class="discount-card-title">'
-            f'<a href="/producto/{product["id"]}/">{html.escape(product["name"])}</a>'
+            f'<li class="discount-card" data-radar-card=""'
+            f' data-index="{idx}"'
+            f' data-name="{search_name}"'
+            f' data-gap="{gap_val}"'
+            f' data-at-min="{"1" if at_minimum else "0"}"'
+            f' data-price="{price["current"]}"'
+            f' data-obs="{price["count"]}">'
+            f'<div class="discount-card-top">'
             f'<span class="discount-position{" discount-position--min" if at_minimum else ""}">{position}</span>'
-            '</div><dl>'
-            f'<div><dt>Precio actual</dt><dd>{current}</dd></div>'
-            f'<div><dt>Mínimo observado</dt><dd>{minimum}</dd></div>'
-            '</dl><p class="discount-reference">'
-            f'{price["count"]} {_observacion_word(price["count"])}'
+            f'</div>'
+            f'<div class="discount-card-title">'
+            f'<a class="discount-card-link" href="{href}">{escaped_name}</a>'
+            f'</div>'
+            f'<dl class="discount-prices">'
+            f'<div><dt>Precio actual</dt><dd class="discount-price-now">{current}</dd></div>'
+            f'<div><dt>Mínimo observado</dt><dd class="discount-price-min">{minimum}</dd></div>'
+            f'</dl>'
+            f'<p class="discount-reference">'
+            f'{obs_text}'
             + (f' · {reference}' if reference else "")
-            + '</p></li>'
+            + '</p>'
+            f'<a class="discount-card-cta" href="{href}" aria-label="Ver ficha de {escaped_name}">'
+            f'Ver ficha <span aria-hidden="true">→</span></a>'
+            f'</li>'
         )
-    return '<ol class="discount-grid">' + "".join(cards) + "</ol>"
+    return '<ol class="discount-grid" data-radar-grid="">' + "".join(cards) + "</ol>"
 
 
 # --- Detector de caídas sospechosas (auditoría Gemini, idea restante,
