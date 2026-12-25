@@ -247,8 +247,19 @@
 - `como-ahorrar-espacio-cocina-chica-electrodomesticos-compactos-2026` — Electrodomésticos compactos para cocina chica en México: qué sí se usa a diario y qué estorba (2026)
 - `guia-suplementos-basicos-gimnasio-principiantes-creatina-proteina-2026` — Suplementos básicos para empezar el gimnasio en México: qué tiene respaldo y qué puedes ignorar (2026)
 
-### Lote 58 — 2026-12-25
+### Lote 58 — 2026-12-25 (`4d88681`)
 - `como-mejorar-audio-laptop-sin-bocinas-grandes-dac-iem-diadema-2026` — Cómo mejorar el sonido de tu laptop en escritorio sin ocupar espacio con bocinas grandes (2026)
 - `que-revisar-antes-comprar-tablet-ninos-control-parental-funda-2026` — Qué revisar antes de comprar una tablet para niños o estudiantes: control parental, funda y pantalla (2026)
 
+### Lote 59 — 2026-12-25
+- `como-preparar-sala-cine-casero-proyector-portatil-bocina-bluetooth-2026` — Cómo armar una noche de cine con proyector portátil y bocina Bluetooth sin desfase de audio (2026)
+- `como-elegir-hub-usb-c-macbook-windows-puertos-esenciales-mexico-2026` — Qué puertos sí necesitas en un hub USB-C para MacBook o laptop Windows en 2026
+
+### Lote 60 — 2026-12-25
+- `guia-seguridad-basica-smart-home-contrasenas-red-invitados-mexico-2026` — Seguridad básica para tu hogar inteligente: red de invitados Wi-Fi, 2FA y actualizaciones (2026)
+- `como-elegir-audifonos-llamadas-trabajo-remoto-microfono-autonomia-2026` — Cómo elegir audífonos para trabajo remoto de 8 horas: comodidad, multipunto y micrófono claro (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
+- **Lote 61:**
+  - Cómo elegir entre control inalámbrico con base de carga vs cable USB-C (`8bitdo-ultimate-2`, `gamesir-g7-se`)
+  - Qué revisar al elegir un cargador de escritorio para compartir en pareja o cuarto (`ugreen-100w-gan-6-en-1`, `ugreen-200w-gan`)
