@@ -87,14 +87,15 @@
 - `fire-tv-stick-vs-tv-box-streaming-cual-conviene-mexico-2026` — Stick HDMI vs TV Box de escritorio para streaming: puertos, calor y estabilidad Wi-Fi (2026)
 - `consola-portatil-hibrida-vs-consola-sobremesa-tv-mexico-2026` — Consola híbrida portátil vs consola de sobremesa: qué cambia en catálogo, espacio y cómo juegas en casa (2026)
 
-### Lote 18 — 2026-12-25
+### Lote 18 — 2026-12-25 (`e231f9c`)
 - `celular-gama-alta-vs-gama-media-alta-camara-bateria-mexico-2026` — Celular gama alta vs gama media-alta en México: en qué SÍ se nota el salto y dónde pagas de más (2026)
 - `reloj-deportivo-garmin-vs-smartwatch-urbano-bateria-metricas-mexico-2026` — Reloj deportivo dedicado vs smartwatch urbano: métricas de entrenamiento, batería real y qué revisar (2026)
 
+### Lote 19 — 2026-12-25
+- `hub-usb-3-interruptores-vs-hub-pasivo-energia-externa-mexico-2026` — Hub USB 3.0 con interruptores individuales vs hub pasivo: cuándo necesitas energía dedicada (2026)
+- `cargador-gan-pantalla-inteligente-vs-compacto-utilidad-real-mexico-2026` — Cargador GaN con pantalla inteligente vs compacto: cuándo sí sirve ver los watts en tiempo real (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 19:**
-  - Hub USB 3.0 con interruptores individuales vs hub pasivo: cuándo necesitas energía dedicada (`ugreen-hub-7-puertos-usb30`)
-  - Cargador GaN con pantalla inteligente vs compacto: cuándo aporta utilidad real (`ugreen-160w-smart-display`, `ugreen-nexode-air-100w`)
 - **Lote 20:**
   - Bocina Bluetooth con función power bank vs ultracompacta (`jbl-charge-6`, `jbl-flip-7`)
   - Audio Bluetooth multipunto: cómo conectar dos equipos a la vez sin pelear con el menú (`baseus-bowie-mh1`, `soundcore-space-one-pro`, `nothing-ear`)
