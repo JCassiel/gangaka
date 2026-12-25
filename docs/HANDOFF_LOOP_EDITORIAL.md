@@ -379,14 +379,19 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `samsung-galaxy-watch-10-ultra-3-posible-5g-gsma-2026` — Samsung Galaxy Watch 10 o Watch Ultra 3 aparecen en registros con posible 5G: qué se sabe (2026)
 - `lenovo-legion-go-2-refresh-arc-g3-extreme-tmr-2026` — Lenovo Legion Go 2 refresh filtrado: Intel Arc G3 Extreme, Thunderbolt 4 y joysticks TMR (2026)
 
-### Lote 88 (noticias especulativas) — 2026-12-25
+### Lote 88 (noticias especulativas) — 2026-12-25 (`609b310`)
 - `oneplus-cargador-multipuerto-plegable-140w-rumor-2026` — OnePlus adelanta un nuevo cargador multipuerto plegable: rumor de 140 W y qué falta saber (2026)
 - `casio-g-shock-rangeman-gpr-h1000r-1a3-mip-gps-filtrado-2026` — Se filtra el nuevo Casio G-Shock Rangeman GPR-H1000R-1A3: pantalla MIP, GPS y tono verde oliva (2026)
 
+### Lote 89 (noticias especulativas) — 2026-12-25
+- `8bitdo-control-abxy-intercambiable-ces-2027-rumor-2026` — 8BitDo adelanta un control con botones ABXY intercambiables previo a CES 2027 (2026)
+- `gamesir-kaleid-2-8k-pc-ces-2027-sin-xbox-rumor-2026` — GameSir Kaleid 2 8K PC llegará a CES 2027: carcasa transparente y dudas sobre soporte Xbox (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 89 (noticias especulativas):**
-  - Buscar en vivo con `google_search`: nuevo control 8BitDo con botones ABXY intercambiables previo a CES 2027, GameSir ultra controller o filtraciones Xiaomi 18 / 18T / Sony WF-1000XM6.
-- **Cola evergreen preservada (Lotes 90+):**
+- **Lote 90 (noticias especulativas):**
+  - GameSir G7 Ultra confirmado con cuatro botones traseros (`gamesir-cyclone-2`, `gamesir-g7-se`, `gamesir-tarantula-pro`)
+  - Xiaomi 18T / tres flagships de cámara filtrados (`xiaomi-poco-c71`, `xiaomi-redmi-pad-2`) o Anbernic RG 47G1 (`anbernic-rg35xx-pro`, `gamesir-x5-lite`)
+- **Cola evergreen preservada (Lotes 91+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
