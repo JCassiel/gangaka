@@ -615,18 +615,23 @@ def test_breadcrumb_jsonld_en_ficha_post_categoria_nicho_pais(published_site):
 
 
 def test_sitemap_lastmod_real_e_imagenes(published_site):
-    out, _ = published_site
+    out, summary = published_site
     sitemap = read(out, "sitemap.xml")
-    assert sitemap.count("<url>") == 582
+    assert sitemap.count("<url>") == summary["pages"] - 4
     assert 'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' in sitemap
-    # lastmod REAL por URL: los posts del 1 dic no dicen "hoy" (2 dic).
-    assert "<lastmod>2026-12-01</lastmod>" in sitemap
-    assert sitemap.count("<lastmod>2026-12-02</lastmod>") < sitemap.count("<url>")
-    # Entradas de imagen para posts y fichas con foto.
-    assert ("<image:loc>https://gangaka.com/productos/ayn-thor-base.jpg</image:loc>"
-            in sitemap)
-    assert ("<image:loc>https://gangaka.com/productos/nintendo-switch-2.jpg</image:loc>"
-            in sitemap)
+    assert "<loc>https://gangaka.com/enviar-oferta/</loc></url>" in sitemap
+    assert re.search(
+        r"<loc>https://gangaka\.com/blog/pagina/2/</loc><lastmod>\d{4}-\d{2}-\d{2}</lastmod>",
+        sitemap,
+    )
+    assert (
+        "<loc>https://gangaka.com/blog/ayn-thor-base/</loc>"
+        "<lastmod>2026-12-01</lastmod>"
+    ) in sitemap
+    article = read(out, "blog", "ayn-thor-base", "index.html")
+    cover = re.search(r'<meta property="og:image" content="([^"]+)"', article)[1]
+    assert f"<image:loc>{cover}</image:loc>" in sitemap
+    assert "<image:loc>https://gangaka.com/productos/nintendo-switch-2.jpg</image:loc>" in sitemap
 
 
 def test_feed_rss_con_imagenes(published_site):

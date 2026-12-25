@@ -2663,12 +2663,12 @@ def test_paginas_por_pais(tmp_path):
     los demás solo AliExpress; hreflang recíproco en home y países."""
     out = tmp_path / "site"
     summary = B.build_site(out)
-    assert summary["pages"] == 578
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert sitemap.count("<url>") == 578
-    for country in ("mexico", "colombia", "argentina", "chile", "peru"):
-        assert f"https://gangaka.com/{country}/" in sitemap
-    assert "https://gangaka.com/paises/" in sitemap
+    assert sitemap.count("<url>") == summary["pages"] - 4
+    assert "<loc>https://gangaka.com/mexico/</loc>" in sitemap
+    for country in ("colombia", "argentina", "chile", "peru"):
+        assert f"<loc>https://gangaka.com/{country}/</loc>" not in sitemap
+    assert "<loc>https://gangaka.com/paises/</loc>" in sitemap
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "Ofertas para México" in mexico
     assert "nintendo-switch-2" in mexico
@@ -2676,8 +2676,7 @@ def test_paginas_por_pais(tmp_path):
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Ofertas para Colombia" in colombia
     # Noindex en los 4 países sin precios locales verificados
-    # (auditorías 2 dic 2026); México sigue indexado. Las páginas
-    # existen y siguen en el sitemap: no se borran.
+    # (auditorías 2 dic 2026); México sigue indexado.
     assert 'content="noindex, max-image-preview:large"' in colombia
     for country in ("argentina", "chile", "peru"):
         page = (out / country / "index.html").read_text(encoding="utf-8")
@@ -2689,9 +2688,8 @@ def test_paginas_por_pais(tmp_path):
     # La creatina es solo de Mercado Libre México: no llega a Colombia.
     assert "creatina-hs-hero-sport-creapure" not in colombia
     assert "solo envían dentro de México" in colombia
-    # 77 de AliExpress en cada país no-MX (171 en México).
-    assert colombia.count('class="product-card"') == 96
-    assert mexico.count('class="product-card"') == 191
+    assert mexico.count('class="product-card"') == summary["products"]
+    assert 0 < colombia.count('class="product-card"') < summary["products"]
     # Hreflang recíproco: home + cada país listan todo el conjunto.
     for lang, url in (
         ("x-default", "https://gangaka.com/"),

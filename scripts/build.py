@@ -6560,7 +6560,10 @@ def build_site(out_dir: Path) -> dict:
     # Páginas por país (P1-19) + índice /paises/.
     country_tpl = (TEMPLATES_DIR / "country.html").read_text(encoding="utf-8")
     alternates = hreflang_alternates(site)
+    # Solo México tiene precios locales verificados.
+    noindex_country_paths = {f"/{country_id}/" for country_id in COUNTRIES if country_id != "mexico"}
     for country_id, meta in COUNTRIES.items():
+        country_path = f"/{country_id}/"
         country_list = sorted(
             country_products(country_id, publishable),
             key=lambda p: p["name"],
@@ -6583,7 +6586,7 @@ def build_site(out_dir: Path) -> dict:
                 for p in country_list
             ),
         }
-        pages[f"/{country_id}/"] = render_page(
+        pages[country_path] = render_page(
             site, rates, render_template(country_tpl, country_ctx)
             + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Países", "/paises/"),
@@ -6592,15 +6595,11 @@ def build_site(out_dir: Path) -> dict:
             ),
             f"Ofertas para {meta['name']} — {site['site_name']}",
             COUNTRY_DESCRIPTIONS[country_id],
-            f"/{country_id}/", country_id, theme="tech",
+            country_path, country_id, theme="tech",
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(country_list, site)),
             hreflang=alternates,
-            # Solo México tiene precios locales verificados: los otros
-            # países muestran el catálogo de AliExpress en MXN sin
-            # verificación local (auditorías 2 dic 2026). No se borran
-            # las páginas, solo no se indexan.
-            noindex=(country_id != "mexico"),
+            noindex=country_path in noindex_country_paths,
         )
     paises_tpl = (TEMPLATES_DIR / "paises.html").read_text(encoding="utf-8")
     paises_items = "".join(
@@ -7044,9 +7043,13 @@ def build_site(out_dir: Path) -> dict:
     editorial_posts = [post for post in posts if post["type"] != "news"]
     per_page = 7
     total_blog_pages = max(1, (len(editorial_posts) + per_page - 1) // per_page)
+    archive_lastmod = {}
     for page in range(1, total_blog_pages + 1):
         path = blog_page_url(page)
         start = (page - 1) * per_page
+        page_posts = editorial_posts[start:start + per_page]
+        if page_posts:
+            archive_lastmod[path] = max(post["updated"] for post in page_posts)
         title = f"Blog — {site['site_name']}"
         if page > 1:
             title = f"Blog, página {page} — {site['site_name']}"
@@ -7056,7 +7059,7 @@ def build_site(out_dir: Path) -> dict:
                     "Precios verificados, comparativas y un veredicto claro "
                     "para saber cuándo conviene comprar."
                 ),
-                "blog_list_html": blog_index_html(editorial_posts[start:start + per_page], site),
+                "blog_list_html": blog_index_html(page_posts, site),
                 "blog_pagination": blog_pagination_html(page, total_blog_pages),
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Blog", path)], site["domain"]
@@ -7941,78 +7944,58 @@ def build_site(out_dir: Path) -> dict:
             dest.write_text(html_text, encoding="utf-8")
 
         # sitemap.xml + robots.txt + feed.xml
-        # lastmod REAL por URL (no "hoy" para todo: Google ignora un
-        # sitemap donde todo cambia a diario). Home: hoy (los precios
-        # cambian a diario); fichas: fecha de verificación del precio;
-        # posts: fecha de actualización del post; índices: lo más
-        # reciente que listan.
+        # lastmod solo cuando el contenido tiene una fecha verificable.
         today = hoy_mexico()
-        lastmod: dict[str, str] = {"/": today}
-        lastmod["/blog/"] = max(
-            (p["updated"] for p in posts if p["type"] != "news"),
-            default=today)
-        lastmod["/noticias/"] = max(
-            (p["updated"] for p in posts if p["type"] == "news"),
-            default=today)
+        lastmod = dict(archive_lastmod)
+        news_updates = [post["updated"] for post in posts if post["type"] == "news"]
+        if news_updates:
+            lastmod["/noticias/"] = max(news_updates)
         for niche_id in NICHES:
             dates = [p["price"].get("source_date") for p in publishable
                      if p["niche"] == niche_id
                      and is_valid_date(p["price"].get("source_date"))]
-            lastmod[f"/{niche_id}/"] = max(dates) if dates else today
+            if dates:
+                lastmod[f"/{niche_id}/"] = max(dates)
         for cat_id in {p["category"] for p in publishable}:
             dates = [p["price"].get("source_date") for p in publishable
                      if p["category"] == cat_id
                      and is_valid_date(p["price"].get("source_date"))]
-            lastmod[f"/categoria/{cat_id}/"] = max(dates) if dates else today
+            if dates:
+                lastmod[f"/categoria/{cat_id}/"] = max(dates)
         # Alternativas por presupuesto (Top 4): la fecha más reciente
         # de los productos de la banda.
         for bp in budget:
             dates = [p["price"].get("source_date") for p in bp["products"]
                      if is_valid_date(p["price"].get("source_date"))]
-            lastmod[bp["url"]] = max(dates) if dates else today
+            if dates:
+                lastmod[bp["url"]] = max(dates)
         # Países (P1-19): la fecha más reciente de los productos que llegan.
         for country_id in COUNTRIES:
             dates = [p["price"].get("source_date")
                      for p in country_products(country_id, publishable)
                      if is_valid_date(p["price"].get("source_date"))]
-            lastmod[f"/{country_id}/"] = max(dates) if dates else today
-        lastmod["/paises/"] = today
-        lastmod["/eventos/"] = today
-        lastmod["/enviar-oferta/"] = today
-        lastmod["/descuentos-reales/"] = max(
-            (p["price"].get("source_date") for p in publishable
-             if is_valid_date(p["price"].get("source_date"))),
-            default=today)
-        # Detector de caídas sospechosas: como descuentos-reales, la
-        # fecha más reciente de los productos publicables.
-        lastmod["/caidas-sospechosas/"] = max(
-            (p["price"].get("source_date") for p in publishable
-             if is_valid_date(p["price"].get("source_date"))),
-            default=today)
-        # Setup remoto (Top 6): la fecha más reciente de sus productos.
-        lastmod["/setup-remoto/"] = max(
-            (p["price"].get("source_date")
-             for g in setup for p in g["products"]
-             if is_valid_date(p["price"].get("source_date"))),
-            default=today)
-        # Simulador de costo en puerta (Top 7): como descuentos-reales,
-        # la fecha más reciente de los productos publicables.
-        lastmod["/simulador-costo-en-puerta/"] = max(
-            (p["price"].get("source_date") for p in publishable
-             if is_valid_date(p["price"].get("source_date"))),
-            default=today)
-        # Dataset público (idea 9): se regenera en cada build con los
-        # datos del día; su fecha es hoy.
+            if dates:
+                lastmod[f"/{country_id}/"] = max(dates)
+        catalog_dates = [
+            p["price"]["source_date"] for p in publishable
+            if is_valid_date(p["price"].get("source_date"))
+        ]
+        if catalog_dates:
+            for path in ("/descuentos-reales/", "/caidas-sospechosas/",
+                         "/simulador-costo-en-puerta/", "/errores-de-precio/"):
+                lastmod[path] = max(catalog_dates)
+        setup_dates = [
+            p["price"]["source_date"] for group in setup for p in group["products"]
+            if is_valid_date(p["price"].get("source_date"))
+        ]
+        if setup_dates:
+            lastmod["/setup-remoto/"] = max(setup_dates)
+        # El propio dataset muestra la fecha en que se genera.
         lastmod["/datos/"] = today
-        # Errores de precio (P1-17): cambia con las ofertas vigentes.
-        lastmod["/errores-de-precio/"] = max(
-            (p["price"].get("source_date") for p in publishable
-             if is_valid_date(p["price"].get("source_date"))),
-            default=today)
         for p in publishable:
             source_date = p["price"].get("source_date")
-            lastmod[f"/producto/{p['id']}/"] = (
-                source_date if is_valid_date(source_date) else today)
+            if is_valid_date(source_date):
+                lastmod[f"/producto/{p['id']}/"] = source_date
         for post in posts:
             lastmod[post_url(post)] = post["updated"]
         image_loc: dict[str, str] = {}
@@ -8022,11 +8005,10 @@ def build_site(out_dir: Path) -> dict:
                     f"https://{site['domain']}/productos/{p['image']}")
         image_loc.update(editorial_images)
         urls = ""
-        for path in sorted(pages):
-            entry = (
-                f"  <url><loc>https://{site['domain']}{path}</loc>"
-                f"<lastmod>{lastmod.get(path, today)}</lastmod>"
-            )
+        for path in sorted(pages.keys() - noindex_country_paths):
+            entry = f"  <url><loc>https://{site['domain']}{path}</loc>"
+            if path in lastmod:
+                entry += f"<lastmod>{lastmod[path]}</lastmod>"
             if path in image_loc:
                 entry += ("<image:image><image:loc>"
                           f"{image_loc[path]}</image:loc></image:image>")
