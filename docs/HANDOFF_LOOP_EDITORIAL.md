@@ -43,14 +43,15 @@
 - `lumenes-ansi-vs-led-proyectores-portatiles-como-leer-ficha-mexico-2026` — Qué significan los lúmenes ANSI vs LED en proyectores portátiles y por qué muchos no se ven de día (2026)
 - `camaras-wifi-casa-mexico-microsd-vs-nube-privacidad-guia-2026` — Cámaras de seguridad Wi-Fi para casa en México: microSD vs nube, privacidad y qué revisar antes de instalar (2026)
 
-### Lote 7 — 2026-12-25
+### Lote 7 — 2026-12-25 (`f6262c4`)
 - `como-funciona-carga-inalambrica-qi2-iman-calor-eficiencia-mexico-2026` — Cómo funciona la carga inalámbrica Qi2: imanes, calor real y cuándo conviene frente a un cable USB-C (2026)
 - `guia-ssd-externo-vs-caja-m2-nvme-usb-c-mexico-2026` — SSD externo armado vs caja M.2 NVMe USB-C: velocidades reales (10 vs 20 Gbps) y qué cable necesitas (2026)
 
+### Lote 8 — 2026-12-25
+- `como-funciona-dac-usb-c-cuando-mejora-audio-audifonos-mexico-2026` — Cómo funciona un adaptador DAC USB-C a 3.5 mm y cuándo sí mejora el sonido de tus audífonos (2026)
+- `guia-smartwatch-gps-integrado-vs-gps-conectado-correr-mexico-2026` — GPS integrado vs GPS conectado al celular en smartwatches: qué cambia al salir a correr o en bici (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 8:**
-  - Cómo funciona un adaptador DAC USB-C a 3.5 mm y cuándo sí mejora el sonido
-  - GPS integrado vs GPS conectado al celular en smartwatches
 - **Lote 9:**
   - Webcam USB externa vs cámara de laptop: qué importa más que la resolución
   - TV Box externo vs cambiar de televisión: cómo revivir una pantalla vieja
