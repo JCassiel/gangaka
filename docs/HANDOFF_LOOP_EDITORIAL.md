@@ -343,14 +343,18 @@
 - `como-elegir-power-bank-compacto-vs-alta-capacidad-mochila-diaria-2026` — Power bank compacto vs alta capacidad: cuál sí conviene cargar en tu mochila diaria (2026)
 - `cuando-conviene-cambiar-funda-tablet-teclado-integrado-vs-externo-2026` — Funda con teclado integrado vs teclado Bluetooth aparte para tablet: cuál conviene más (2026)
 
-### Lote 82 — 2026-12-25
+### Lote 82 — 2026-12-25 (`0e036be`)
 - `como-ajustar-altura-camara-web-monitores-dobles-videollamadas-2026` — Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (2026)
 - `como-elegir-audifonos-open-ear-ciclismo-caminata-urbana-mexico-2026` — Audífonos open-ear para ciclismo y caminata urbana: qué revisar antes de comprar (2026)
 
+### Lote 83 — 2026-12-25
+- `como-evitar-que-tu-smartwatch-mida-mal-pasos-calorias-consejos-2026` — Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (2026)
+- `como-elegir-cargador-auto-viajes-familiares-multiples-puertos-2026` — Cómo elegir un cargador de auto para viajes familiares con varios celulares (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 83:**
-  - Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (`huawei-band-10`, `xiaomi-smart-band-10-pro`, `haylou-watch-faro`)
-  - Cómo elegir un cargador de auto para viajes familiares con múltiples puertos (`baseus-cargador-coche-160w`)
 - **Lote 84:**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
+- **Lote 85:**
+  - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
+  - Qué revisar al comprar una barra de sonido compacta o bocina portátil para casa (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`)
