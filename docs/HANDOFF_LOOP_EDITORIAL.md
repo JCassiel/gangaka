@@ -383,15 +383,19 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `oneplus-cargador-multipuerto-plegable-140w-rumor-2026` — OnePlus adelanta un nuevo cargador multipuerto plegable: rumor de 140 W y qué falta saber (2026)
 - `casio-g-shock-rangeman-gpr-h1000r-1a3-mip-gps-filtrado-2026` — Se filtra el nuevo Casio G-Shock Rangeman GPR-H1000R-1A3: pantalla MIP, GPS y tono verde oliva (2026)
 
-### Lote 89 (noticias especulativas) — 2026-12-25
+### Lote 89 (noticias especulativas) — 2026-12-25 (`363754b`)
 - `8bitdo-control-abxy-intercambiable-ces-2027-rumor-2026` — 8BitDo adelanta un control con botones ABXY intercambiables previo a CES 2027 (2026)
 - `gamesir-kaleid-2-8k-pc-ces-2027-sin-xbox-rumor-2026` — GameSir Kaleid 2 8K PC llegará a CES 2027: carcasa transparente y dudas sobre soporte Xbox (2026)
 
+### Lote 90 (noticias especulativas) — 2026-12-25
+- `gamesir-g7-ultra-cuatro-botones-traseros-rival-elite-2026` — GameSir confirma el G7 Ultra con cuatro botones traseros: así apunta al Xbox Elite Series 2 (2026)
+- `xiaomi-18t-pro-max-tres-modelos-filtrados-2026` — Xiaomi 18T crecería a tres modelos en 2027, incluyendo un posible Pro Max global (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 90 (noticias especulativas):**
-  - GameSir G7 Ultra confirmado con cuatro botones traseros (`gamesir-cyclone-2`, `gamesir-g7-se`, `gamesir-tarantula-pro`)
-  - Xiaomi 18T / tres flagships de cámara filtrados (`xiaomi-poco-c71`, `xiaomi-redmi-pad-2`) o Anbernic RG 47G1 (`anbernic-rg35xx-pro`, `gamesir-x5-lite`)
-- **Cola evergreen preservada (Lotes 91+):**
+- **Lote 91 (noticias especulativas):**
+  - Anbernic RG 47G1: primera portátil vertical con Snapdragon G1 Gen 2 y 120 Hz (`anbernic-rg35xx-pro`, `gamesir-x5-lite`)
+  - Buscar segunda noticia reciente verificada en `google_search` (ej. Jsaux Voidjoy Pro Elite 8K modular, Xiaomi Redmi Note 18 / 18 Pro o Oppo Find N7).
+- **Cola evergreen preservada (Lotes 92+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
