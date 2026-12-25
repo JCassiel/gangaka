@@ -171,14 +171,15 @@
 - `audifonos-segunda-mano-reacondicionados-higiene-bateria-mexico-2026` — Qué revisar al comprar audífonos de segunda mano o reacondicionados: higiene, batería y almohadillas (2026)
 - `como-organizar-cables-escritorio-15-minutos-sin-gastar-mas-mexico-2026` — Cómo organizar cables de escritorio en 15 minutos sin gastar de más (2026)
 
-### Lote 39 — 2026-12-25
+### Lote 39 — 2026-12-25 (`67985d9`)
 - `como-elegir-funda-estuche-rigido-audifonos-consolas-viaje-mexico-2026` — Cómo proteger audífonos y consolas portátiles en la mochila: estuches rígidos vs bolsas de tela (2026)
 - `cuando-conviene-bocina-estereo-par-tws-vs-una-grande-mexico-2026` — Dos bocinas Bluetooth en estéreo (TWS) vs una sola bocina grande: qué suena mejor en casa o patio (2026)
 
+### Lote 40 — 2026-12-25
+- `como-funciona-carga-rapida-celular-calor-mitos-noche-mexico-2026` — Carga rápida de 30W a 100W en celulares: qué pasa con el calor y si conviene cargarlo de noche (2026)
+- `guia-mantenimiento-aspiradora-robot-filtros-cepillos-sensores-mexico-2026` — Mantenimiento básico de tu aspiradora robot: cuándo limpiar sensores, cepillos y filtro HEPA (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 40:**
-  - Carga rápida de 30W a 100W en celulares: qué pasa con el calor y si conviene cargarlo de noche (`ugreen-cargador-30w-gan`, `ugreen-nexode-air-100w`)
-  - Mantenimiento básico de tu aspiradora robot: sensores, cepillos y filtro HEPA (`roborock-q7-l5`, `dreame-d15`, `xiaomi-robot-vacuum-s40`)
 - **Lote 41:**
   - Control telescópico USB-C/Bluetooth vs clip para celular (`gamesir-g8-plus`, `gamesir-x5-lite`)
   - Cómo usar tu tablet Android con teclado y mouse para estudiar (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
