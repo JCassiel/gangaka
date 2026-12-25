@@ -3789,9 +3789,14 @@ def load_posts(posts_dir: Path, products_by_id: dict) -> tuple[list, list, int]:
             file_errors.append(f"slug duplicado '{slug}'")
         else:
             seen_slugs.add(slug)
-        for field in ("date", "updated"):
-            if not is_valid_date(frontmatter.get(field)):
-                file_errors.append(f"campo '{field}' inválido o ausente (usa AAAA-MM-DD)")
+        invalid_date_fields = [
+            field for field in ("date", "updated")
+            if not is_valid_date(frontmatter.get(field))
+        ]
+        for field in invalid_date_fields:
+            file_errors.append(f"campo '{field}' inválido o ausente (usa AAAA-MM-DD)")
+        if not invalid_date_fields and frontmatter["updated"] < frontmatter["date"]:
+            file_errors.append("la fecha 'updated' es anterior a la fecha de publicación 'date'")
         post_type = frontmatter.get("type")
         if post_type not in ("product", "listicle", "news"):
             file_errors.append(

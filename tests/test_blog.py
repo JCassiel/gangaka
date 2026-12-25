@@ -82,6 +82,25 @@ def test_parse_post_file_sin_frontmatter_falla(tmp_path):
         B.parse_post_file(bad)
 
 
+@pytest.mark.parametrize("updated, valid", [
+    ("2026-12-03", False), ("2026-12-04", True), ("2026-12-05", True),
+])
+def test_actualizacion_no_anterior_a_publicacion(tmp_path, updated, valid):
+    (tmp_path / "guia.md").write_text(
+        "---\nslug: guia\ntype: listicle\ntitle: Guía\ndescription: Una guía\n"
+        f"date: 2026-12-04\nupdated: {updated}\n---\n\nContenido.\n",
+        encoding="utf-8",
+    )
+    posts, errors, drafts = B.load_posts(tmp_path, {})
+    assert not drafts
+    if valid:
+        assert not errors
+        assert posts[0]["updated"] == updated
+    else:
+        assert not posts
+        assert errors == ["posts/guia.md: la fecha 'updated' es anterior a la fecha de publicación 'date'"]
+
+
 def test_load_posts_publicados_y_borradores():
     posts, errors, drafts = B.load_posts(
         DATA / "posts", {p["id"]: p for p in load("products.json")})
