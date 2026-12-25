@@ -191,8 +191,12 @@
 - `audifonos-ninos-jovenes-limite-volumen-85db-comodidad-mexico-2026` — Cómo elegir audífonos para niños o jóvenes: límite de volumen de 85 dB, peso y comodidad (2026)
 - `checklist-mochila-tech-viaje-cables-adaptadores-vuelo-mexico-2026` — Checklist para preparar tu mochila tech de viaje sin olvidar cables ni adaptadores (2026)
 
-### Lote 44 — 2026-12-25
+### Lote 44 — 2026-12-25 (`273b559`)
 - `hub-usb-c-ethernet-gigabit-vs-wifi-6-home-office-mexico-2026` — Ethernet Gigabit por hub USB-C vs adaptador WiFi 6: cuál da videollamadas más estables en casa (2026)
 - `como-evitar-sobrecalentamiento-laptop-cerrada-dock-clamshell-mexico-2026` — Cómo evitar sobrecalentamiento al usar tu laptop cerrada con dock (clamshell mode) (2026)
+
+### Lote 45 — 2026-12-25
+- `como-elegir-calibracion-ecualizador-audifonos-app-sin-distorsion-mexico-2026` — Cómo ecualizar tus audífonos desde la app sin arruinar los bajos ni saturar las voces (2026)
+- `que-revisar-antes-comprar-aspiradora-robot-casas-dos-pisos-alfombras-2026` — Aspiradora robot en casa de dos pisos o con alfombras: mapas múltiples, umbrales y qué revisar (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
