@@ -335,14 +335,18 @@
 - `primer-reloj-gps-integrado-entrenar-sin-celular-mexico-2026` — Cómo elegir tu primer reloj con GPS integrado para entrenar sin celular en México (2026)
 - `organizar-cables-usb-c-por-potencia-60w-100w-evitar-compras-2026` — Cómo organizar tus cables USB-C por potencia (60W vs 100W) para no comprar repetidos (2026)
 
-### Lote 80 — 2026-12-25
+### Lote 80 — 2026-12-25 (`2edd838`)
 - `como-cuidar-puntas-bisagras-estuche-audifonos-durar-mas-2026` — Cómo cuidar las puntas, bisagras y estuche de tus audífonos para que duren más de dos años (2026)
 - `camara-wifi-vigilar-mascota-mientras-trabajas-audio-bidireccional-2026` — Qué revisar al elegir una cámara Wi-Fi para vigilar a tu mascota mientras trabajas (2026)
 
+### Lote 81 — 2026-12-25
+- `como-elegir-power-bank-compacto-vs-alta-capacidad-mochila-diaria-2026` — Power bank compacto vs alta capacidad: cuál sí conviene cargar en tu mochila diaria (2026)
+- `cuando-conviene-cambiar-funda-tablet-teclado-integrado-vs-externo-2026` — Funda con teclado integrado vs teclado Bluetooth aparte para tablet: cuál conviene más (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 81:**
-  - Cómo elegir un power bank compacto vs alta capacidad para tu mochila diaria (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`, `ugreen-nexode-165w-25000mah`)
-  - Cuándo conviene cambiar la funda de tu tablet por teclado integrado vs externo (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
 - **Lote 82:**
   - Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (`ugreen-webcam-2k`, `mountup-soporte-doble-brazo-mc8014b`)
   - Cómo elegir audífonos open-ear para ciclismo y caminata urbana en México (`huawei-freeclip`, `soundpeats-clip1`, `soundpeats-pearlclip-pro`)
+- **Lote 83:**
+  - Cómo evitar que tu smartwatch mida mal pasos y calorías: ajustes clave (`huawei-band-10`, `xiaomi-smart-band-10-pro`, `haylou-watch-faro`)
+  - Cómo elegir un cargador de auto para viajes familiares con múltiples puertos (`baseus-cargador-coche-160w`)
