@@ -183,14 +183,15 @@
 - `como-elegir-control-movil-telescopico-vs-bluetooth-clip-mexico-2026` — Control telescópico USB-C/Bluetooth vs clip para celular: peso, funda y comodidad al jugar (2026)
 - `como-aprovechar-modo-pc-tablet-android-teclado-mouse-mexico-2026` — Cómo usar tu tablet Android con teclado y mouse para estudiar o viajar ligero (2026)
 
-### Lote 42 — 2026-12-25
+### Lote 42 — 2026-12-25 (`ff85dd1`)
 - `que-revisar-antes-comprar-smartwatch-regalo-compatibilidad-ios-android-2026` — Qué revisar antes de regalar un smartwatch en México: compatibilidad iOS/Android, tamaño y app (2026)
 - `trucos-reducir-ruido-escritorio-home-office-microfono-teclado-mexico-2026` — Trucos baratos para reducir el ruido de tu teclado y cuarto en juntas de home office (2026)
 
+### Lote 43 — 2026-12-25
+- `audifonos-ninos-jovenes-limite-volumen-85db-comodidad-mexico-2026` — Cómo elegir audífonos para niños o jóvenes: límite de volumen de 85 dB, peso y comodidad (2026)
+- `checklist-mochila-tech-viaje-cables-adaptadores-vuelo-mexico-2026` — Checklist para preparar tu mochila tech de viaje sin olvidar cables ni adaptadores (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 43:**
-  - Cómo elegir el tamaño correcto de audífonos para niños o jóvenes (límite de volumen y comodidad) (`sony-wh-ch520`, `soundcore-q11i`)
-  - Cómo preparar tu mochila tech de viaje en 2026 sin olvidar cables ni adaptadores (`ugreen-200w-gan`, `ugreen-nexode-165w-25000mah`, `ugreen-smart-tag`)
 - **Lote 44:**
   - Qué diferencia hay entre un hub USB-C con Ethernet Gigabit vs adaptador WiFi 6 (`ugreen-13-en-1-hub`, `ugreen-wifi-6-ax900`)
   - Cómo evitar sobrecalentamiento al usar dock con laptop cerrada (*clamshell mode*) (`ugreen-uno-hub-6-en-1`, `ugreen-steam-deck-dock-6-en-1`)
