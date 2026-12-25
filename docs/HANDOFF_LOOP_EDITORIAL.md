@@ -331,14 +331,18 @@
 - `como-elegir-audifonos-estudiar-biblioteca-aislamiento-sin-fugas-2026` — Audífonos para estudiar en biblioteca o cafetería: cero fugas de sonido y comodidad por horas (2026)
 - `como-revisar-salud-ssd-externo-evitar-perder-archivos-mexico-2026` — Señales tempranas de que tu SSD externo necesita respaldo urgente y cómo cuidarlo (2026)
 
-### Lote 79 — 2026-12-25
+### Lote 79 — 2026-12-25 (`14ac6ac`)
 - `primer-reloj-gps-integrado-entrenar-sin-celular-mexico-2026` — Cómo elegir tu primer reloj con GPS integrado para entrenar sin celular en México (2026)
 - `organizar-cables-usb-c-por-potencia-60w-100w-evitar-compras-2026` — Cómo organizar tus cables USB-C por potencia (60W vs 100W) para no comprar repetidos (2026)
 
+### Lote 80 — 2026-12-25
+- `como-cuidar-puntas-bisagras-estuche-audifonos-durar-mas-2026` — Cómo cuidar las puntas, bisagras y estuche de tus audífonos para que duren más de dos años (2026)
+- `camara-wifi-vigilar-mascota-mientras-trabajas-audio-bidireccional-2026` — Qué revisar al elegir una cámara Wi-Fi para vigilar a tu mascota mientras trabajas (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 80:**
-  - Cómo cuidar las puntas, bisagras y estuche de tus audífonos para que duren más de dos años (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `moondrop-chu-ii`)
-  - Qué revisar al elegir una cámara Wi-Fi para vigilar a tu mascota mientras trabajas (`tapo-c200`, `tp-link-tapo-c210`)
 - **Lote 81:**
   - Cómo elegir un power bank compacto vs alta capacidad para tu mochila diaria (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`, `ugreen-nexode-165w-25000mah`)
   - Cuándo conviene cambiar la funda de tu tablet por teclado integrado vs externo (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
+- **Lote 82:**
+  - Cómo ajustar la altura de tu cámara web con monitores dobles para videollamadas (`ugreen-webcam-2k`, `mountup-soporte-doble-brazo-mc8014b`)
+  - Cómo elegir audífonos open-ear para ciclismo y caminata urbana en México (`huawei-freeclip`, `soundpeats-clip1`, `soundpeats-pearlclip-pro`)
