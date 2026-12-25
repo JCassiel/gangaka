@@ -79,14 +79,15 @@
 - `iem-cable-vs-audifonos-bluetooth-cuando-conviene-cable-mexico-2026` — Audífonos IEM con cable vs Bluetooth: cuándo sigue ganando el cable en sonido, latencia y durabilidad (2026)
 - `kettlebell-vs-mancuernas-casa-espacio-progresion-mexico-2026` — Kettlebell vs mancuernas para entrenar en casa: espacio, ejercicios y cómo empezar sin lesionarte (2026)
 
-### Lote 16 — 2026-12-25
+### Lote 16 — 2026-12-25 (`1ae86c5`)
 - `audifonos-abiertos-vs-cerrados-estudio-casa-hifiman-sony-mexico-2026` — Audífonos abiertos vs cerrados para música en casa: escenario sonoro, fugas y cuál conviene (2026)
 - `alexa-bocina-inteligente-vs-bocina-bluetooth-casa-mexico-2026` — Bocina inteligente con asistente vs bocina Bluetooth portátil: privacidad, rutinas y cuál encaja en tu cuarto (2026)
 
+### Lote 17 — 2026-12-25
+- `fire-tv-stick-vs-tv-box-streaming-cual-conviene-mexico-2026` — Stick HDMI vs TV Box de escritorio para streaming: puertos, calor y estabilidad Wi-Fi (2026)
+- `consola-portatil-hibrida-vs-consola-sobremesa-tv-mexico-2026` — Consola híbrida portátil vs consola de sobremesa: qué cambia en catálogo, espacio y cómo juegas en casa (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 17:**
-  - Stick HDMI vs TV Box de escritorio para streaming
-  - Consola híbrida portátil vs consola de sobremesa (Switch 2 vs PS5 Slim)
 - **Lote 18:**
   - Celular gama alta vs gama media-alta en México
   - Reloj deportivo Garmin vs smartwatch urbano
