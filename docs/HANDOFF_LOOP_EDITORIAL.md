@@ -147,14 +147,15 @@
 - `como-evitar-compras-repetidas-inventario-gadgets-ofertas-mexico-2026` — Cómo evitar compras repetidas en casa usando un inventario simple de gadgets antes de ofertas (2026)
 - `que-revisar-garantia-electronicos-mexico-vs-importados-guia-2026` — Qué revisar en la garantía y devolución de audífonos y tech comprados en México vs importados (2026)
 
-### Lote 33 — 2026-12-25
+### Lote 33 — 2026-12-25 (`6f502b5`)
 - `como-funciona-cancelacion-ruido-microfono-enc-llamadas-juntas-mexico-2026` — Qué es el ENC en micrófonos de audífonos y cómo mejora tus llamadas en la calle (2026)
 - `guia-proteger-pantalla-consola-portatil-tablet-mica-vidrio-mexico-2026` — Mica de vidrio templado vs mate antirreflejo en consola portátil y tablet: cuándo conviene cada una (2026)
 
+### Lote 34 — 2026-12-25
+- `como-funciona-usb-c-power-delivery-pps-carga-rapida-segura-mexico-2026` — Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco con él (2026)
+- `guia-elegir-microfono-usb-home-office-podcast-dinamico-condensador-2026` — Micrófono USB de condensador vs dinámico para home office: ruido de cuarto y posición correcta (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 34:**
-  - Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco (`ugreen-nexode-air-100w`, `ugreen-cargador-65w-gan`, `samsung-galaxy-s25-ultra`)
-  - Micrófono USB de condensador vs dinámico para home office (`ugreen-microfono-usb-rgb`)
 - **Lote 35:**
   - Cómo conectar dos monitores a tu laptop sin enredos (`ugreen-13-en-1-hub`, `mountup-soporte-doble-brazo-mc8014b`)
   - Batería desgastada en tu celular: cambiarla vs power bank (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`)
