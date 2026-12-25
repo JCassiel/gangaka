@@ -239,8 +239,12 @@
 - `cable-usb-c-60w-vs-100w-vs-240w-epr-cargador-gan-mexico-2026` — Cómo elegir el cable USB-C correcto (60W vs 100W vs 240W EPR) para no frenar tu cargador GaN (2026)
 - `privacidad-notificaciones-reloj-inteligente-mensajes-oficina-2026` — Cómo usar tu reloj inteligente sin perder privacidad en notificaciones de WhatsApp y banco (2026)
 
-### Lote 56 — 2026-12-25
+### Lote 56 — 2026-12-25 (`6ed9244`)
 - `como-elegir-control-retro-juegos-2d-dpad-cruceta-switch-pc-2026` — Qué revisar en la cruceta (D-pad) de un control para juegos 2D, plataformas y pelea (2026)
 - `cuando-conviene-cambiar-almohadillas-audifonos-diadema-sonido-anc-2026` — Cuándo cambiar las almohadillas de tus audífonos de diadema: cómo afectan al ANC y a los bajos (2026)
+
+### Lote 57 — 2026-12-25
+- `como-ahorrar-espacio-cocina-chica-electrodomesticos-compactos-2026` — Electrodomésticos compactos para cocina chica en México: qué sí se usa a diario y qué estorba (2026)
+- `guia-suplementos-basicos-gimnasio-principiantes-creatina-proteina-2026` — Suplementos básicos para empezar el gimnasio en México: qué tiene respaldo y qué puedes ignorar (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
