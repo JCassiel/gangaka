@@ -107,11 +107,18 @@
 - `licuadora-personal-vs-licuadora-tradicional-cocina-chica-mexico-2026` — Licuadora personal vs licuadora tradicional: limpieza, potencia real y cuándo sí sustituye a la grande (2026)
 - `celular-economico-4g-vs-gama-media-almacenamiento-ram-mexico-2026` — Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (2026)
 
-### Lote 23 — 2026-12-25
+### Lote 23 — 2026-12-25 (`3eb7e78`)
 - `como-cuidar-bateria-laptop-celular-ciclos-calor-carga-80-mexico-2026` — Cómo cuidar la batería de tu laptop y celular: calor, ciclos reales y si sirve limitar la carga al 80% (2026)
 - `guia-audifonos-in-ear-economicos-puntas-silicon-ajuste-mexico-2026` — Por qué tus audífonos in-ear se caen o suenan sin graves: guía rápida de puntas de silicón y ajuste (2026)
 
+### Lote 24 — 2026-12-25
+- `control-bluetooth-vs-dongle-2-4ghz-latencia-pc-switch-mexico-2026` — Control inalámbrico por Bluetooth vs dongle 2.4 GHz: latencia real, polling rate y estabilidad en PC (2026)
+- `trucos-ahorrar-envio-gratis-aliexpress-mercado-libre-mexico-2026` — Cómo aprovechar envíos gratis y consolidados en México sin comprar relleno innecesario (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 24:**
-  - Control inalámbrico por Bluetooth vs dongle 2.4 GHz: latencia real y estabilidad en PC (`8bitdo-ultimate-2c-bluetooth`, `8bitdo-ultimate-3c-plus`, `gamesir-tarantula-pro`)
-  - Cómo aprovechar envíos gratis y consolidados en México sin comprar relleno innecesario (`ugreen-cargador-30w-gan`, `ugreen-smart-tag`, `1more-p10-piston-fit-usb-c`)
+- **Lote 25:**
+  - Audífonos con ANC vs aislamiento para oficina abierta: qué esperar de `haylou-flowloop-s33` y `soundcore-q11i`
+  - Revisar si un cargador de 65W alcanza para laptop de trabajo o conviene saltar a 100W (`ugreen-nexode-65w-cd244`, `ugreen-nexode-100w-gan-pared`)
+- **Lote 26:**
+  - Cómo leer la potencia real de una aspiradora robot (Pa vs cepillo y trapeador) en `dreame-d15-plus` y `roborock-q7-l5`
+  - Guía de relojes con pantalla AMOLED vs TFT para uso bajo el sol en México (`haylou-watch-hyper`, `haylou-watch-3`, `haylou-solar-neo-2`)
