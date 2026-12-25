@@ -371,15 +371,18 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `samsung-magnet-wireless-charger-trio-25w-qi2-2-filtrado-2026` — Samsung Magnet Wireless Charger Trio de 25 W: qué se filtró y qué falta confirmar (2026)
 - `casio-g-shock-frogman-gwf-300-filtrado-mip-300m-2026` — Se filtra el Casio G-Shock Frogman GWF-300: pantalla MIP y 300 metros bajo el agua (2026)
 
-### Lote 86 (noticias especulativas) — 2026-12-25
+### Lote 86 (noticias especulativas) — 2026-12-25 (`fa8a35e`)
 - `samsung-galaxy-watch-microled-prototipo-6000-nits-2026` — Samsung prueba pantallas microLED de 6,000 nits para futuros Galaxy Watch: qué tan cerca está (2026)
 - `android-18-mejoras-consolas-portatiles-controles-dead-zone-2026` — Android 18 prepara ajustes nativos de zona muerta y sensibilidad para controles y portátiles (2026)
 
+### Lote 87 (noticias especulativas) — 2026-12-25
+- `samsung-galaxy-watch-10-ultra-3-posible-5g-gsma-2026` — Samsung Galaxy Watch 10 o Watch Ultra 3 aparecen en registros con posible 5G: qué se sabe (2026)
+- `lenovo-legion-go-2-refresh-arc-g3-extreme-tmr-2026` — Lenovo Legion Go 2 refresh filtrado: Intel Arc G3 Extreme, Thunderbolt 4 y joysticks TMR (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 87 (noticias especulativas):**
-  - Samsung Galaxy Watch 10 o Watch Ultra 3 con posible soporte 5G en base GSMA (`garmin-vivoactive-6`, `huawei-watch-gt-5`, `xiaomi-redmi-watch-6`)
-  - Lenovo Legion Go 2 refresh con Intel Arc G3 Extreme y joysticks TMR (`gamesir-cyclone-2`, `gamesir-tarantula-pro`, `8bitdo-ultimate-2`)
-- **Cola evergreen preservada (Lotes 88+):**
+- **Lote 88 (noticias especulativas):**
+  - Más filtraciones recientes de diciembre 2026 (verificar en vivo con `google_search`: ej. OnePlus cargador multipuerto plegable, Xiaomi 18 / 18T, Casio G-Shock Rangeman MIP, Amazfit Active 3 / Balance 2 Runner).
+- **Cola evergreen preservada (Lotes 89+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
