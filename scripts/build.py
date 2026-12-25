@@ -3408,7 +3408,14 @@ def merchant_return_policy(store: dict, note: str) -> dict | None:
     }
 
 
-JSONLD_OFFER_MAX_AGE_DAYS = 30
+OFFER_PRICE_MAX_AGE_DAYS = 30
+
+
+def offer_price_is_recent(source_date: str | None, today: str) -> bool:
+    if not is_valid_date(source_date):
+        return False
+    age = (date.fromisoformat(today) - date.fromisoformat(source_date)).days
+    return 0 <= age <= OFFER_PRICE_MAX_AGE_DAYS
 
 
 def product_jsonld(product: dict, site: dict, rates: dict,
@@ -3418,9 +3425,8 @@ def product_jsonld(product: dict, site: dict, rates: dict,
 
     Cortacircuitos de frescura (loop 20 dic 2026): la Offer solo se
     declara si la verificación tiene fecha válida y ≤30 días; pasado
-    ese plazo el Product queda sin oferta en vez de afirmar a Google
-    un precio/InStock que ya no reverificamos. Sin priceValidUntil:
-    no conocemos vigencia real de la tienda."""
+    ese plazo el Product queda sin oferta. El catálogo verifica precios,
+    sin registro estructurado de stock ni vigencia en tienda."""
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
@@ -3430,7 +3436,6 @@ def product_jsonld(product: dict, site: dict, rates: dict,
         "@type": "Offer",
         "priceCurrency": price["currency"],
         "price": price["amount"],
-        "availability": "https://schema.org/InStock",
         "url": f"https://{site['domain']}/producto/{product['id']}/",
     }
     # GSC 3 dic 2026 (Fichas de comerciantes): devoluciones y envío
@@ -3453,12 +3458,7 @@ def product_jsonld(product: dict, site: dict, rates: dict,
                 "addressCountry": "MX",
             },
         }
-    sd = price.get("source_date")
-    fresh = False
-    if is_valid_date(sd):
-        age = (date.fromisoformat(today or hoy_mexico())
-               - date.fromisoformat(sd)).days
-        fresh = 0 <= age <= JSONLD_OFFER_MAX_AGE_DAYS
+    fresh = offer_price_is_recent(price.get("source_date"), today or hoy_mexico())
     data = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -6914,6 +6914,7 @@ def build_site(out_dir: Path) -> dict:
 
     # Fichas de producto (solo publicables: con link de referido)
     product_tpl = (TEMPLATES_DIR / "product.html").read_text(encoding="utf-8")
+    product_today = hoy_mexico()
     for p in sorted(publishable, key=lambda p: p["id"]):
         price = p["price"]
         analysis_post = post_by_product.get(p["id"])
@@ -6986,7 +6987,7 @@ def build_site(out_dir: Path) -> dict:
         }
         content = (
             render_template(product_tpl, ctx)
-            + product_jsonld(p, site, rates, stores_by_id)
+            + product_jsonld(p, site, rates, stores_by_id, today=product_today)
             + build_breadcrumb_jsonld(
                 [("Inicio", "/"),
                  (NICHES[p["niche"]]["title"], f"/{p['niche']}/"),
@@ -7001,7 +7002,8 @@ def build_site(out_dir: Path) -> dict:
                 PRODUCT_IMAGE_WIDTH, PRODUCT_IMAGE_HEIGHT,
             )
         product_extra = ""
-        if price["status"] == "verified" and price["amount"] is not None:
+        if (price["status"] == "verified" and price["amount"] is not None
+                and offer_price_is_recent(price.get("source_date"), product_today)):
             product_extra = (
                 f'<meta property="product:price:amount" content="{price["amount"]}">\n  '
                 f'<meta property="product:price:currency" content="{price["currency"]}">'

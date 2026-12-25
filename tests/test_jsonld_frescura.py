@@ -21,6 +21,7 @@ def test_oferta_fresca_se_declara_sin_vigencia_inventada():
     data = ld(prod("2026-12-02"))
     assert data["offers"]["price"] == 1000
     assert "priceValidUntil" not in data["offers"]
+    assert "availability" not in data["offers"]
 
 def test_oferta_vencida_se_omite_product_queda():
     data = ld(prod("2026-11-01"))  # 49 días
