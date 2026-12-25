@@ -167,14 +167,15 @@
 - `ssd-rapido-vs-mas-ram-laptop-vieja-que-actualizar-primero-mexico-2026` — Cómo saber si necesitas un SSD más rápido vs más RAM en una laptop vieja (2026)
 - `brillo-proyector-recamara-vs-sala-distancia-pared-mexico-2026` — Cómo elegir el brillo y distancia correctos en proyectores para recámara vs sala (2026)
 
-### Lote 38 — 2026-12-25
+### Lote 38 — 2026-12-25 (`cf566ef`)
 - `audifonos-segunda-mano-reacondicionados-higiene-bateria-mexico-2026` — Qué revisar al comprar audífonos de segunda mano o reacondicionados: higiene, batería y almohadillas (2026)
 - `como-organizar-cables-escritorio-15-minutos-sin-gastar-mas-mexico-2026` — Cómo organizar cables de escritorio en 15 minutos sin gastar de más (2026)
 
+### Lote 39 — 2026-12-25
+- `como-elegir-funda-estuche-rigido-audifonos-consolas-viaje-mexico-2026` — Cómo proteger audífonos y consolas portátiles en la mochila: estuches rígidos vs bolsas de tela (2026)
+- `cuando-conviene-bocina-estereo-par-tws-vs-una-grande-mexico-2026` — Dos bocinas Bluetooth en estéreo (TWS) vs una sola bocina grande: qué suena mejor en casa o patio (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 39:**
-  - Cómo proteger audífonos y consolas portátiles en la mochila: estuches rígidos vs bolsas de tela (`nintendo-switch-2`, `anbernic-rg35xx-pro`, `anker-soundcore-space-one`)
-  - Dos bocinas Bluetooth en estéreo (TWS) vs una sola bocina grande (`soundcore-boom-2`, `jbl-flip-7`, `bose-soundlink-flex-ii`)
 - **Lote 40:**
   - Carga rápida de 30W a 100W en celulares: qué pasa con el calor y si conviene cargarlo de noche (`ugreen-cargador-30w-gan`, `ugreen-nexode-air-100w`)
   - Mantenimiento básico de tu aspiradora robot: sensores, cepillos y filtro HEPA (`roborock-q7-l5`, `dreame-d15`, `xiaomi-robot-vacuum-s40`)
