@@ -5920,6 +5920,25 @@ def hero_radar_deck_html(verified_sorted: list, history: list, rates: dict,
     )
 
 
+def category_quick_html(cat_products: list) -> str:
+    """Respuesta rapida fechada de categoria (loop 25 dic 2026, adaptado
+    de PromoDescuentos vigencia visible): n productos, precio MXN mas
+    bajo registrado y fecha de revision mas reciente. Solo precios MXN
+    con monto; sin inventar vigencia ni ahorro."""
+    mxn = [pr["price"]["amount"] for pr in cat_products
+           if pr.get("price", {}).get("currency") == "MXN"
+           and isinstance(pr["price"].get("amount"), (int, float))]
+    dates = [pr["price"]["source_date"] for pr in cat_products
+             if pr.get("price", {}).get("source_date")]
+    if not cat_products or not mxn or not dates:
+        return ""
+    return (f'<p class="page-subtitle"><strong>En corto:</strong> '
+            f'{len(cat_products)} productos seguidos, desde '
+            f'MX${min(mxn):,.0f} segun nuestro ultimo registro; '
+            f'revision mas reciente el {max(dates)}. '
+            f'El precio de cada ficha manda.</p>')
+
+
 def category_links_html(niche_id: str, publishable: list) -> str:
     """Chips de categorías del nicho (P1-15): enlazan a /categoria/<slug>/.
     Solo categorías con productos publicables en ese nicho.
@@ -6495,6 +6514,7 @@ def build_site(out_dir: Path) -> dict:
             "category_label": CATEGORY_LABELS[cat_id],
             "category_description": CATEGORY_DESCRIPTIONS[cat_id],
             "category_count": len(cat_products),
+            "category_quick_html": category_quick_html(cat_products),
             "empty_state": "",
             "product_cards": "".join(
                 product_card(p, rates, history, stores_by_id)
