@@ -195,8 +195,12 @@
 - `hub-usb-c-ethernet-gigabit-vs-wifi-6-home-office-mexico-2026` — Ethernet Gigabit por hub USB-C vs adaptador WiFi 6: cuál da videollamadas más estables en casa (2026)
 - `como-evitar-sobrecalentamiento-laptop-cerrada-dock-clamshell-mexico-2026` — Cómo evitar sobrecalentamiento al usar tu laptop cerrada con dock (clamshell mode) (2026)
 
-### Lote 45 — 2026-12-25
+### Lote 45 — 2026-12-25 (`c0e062f`)
 - `como-elegir-calibracion-ecualizador-audifonos-app-sin-distorsion-mexico-2026` — Cómo ecualizar tus audífonos desde la app sin arruinar los bajos ni saturar las voces (2026)
 - `que-revisar-antes-comprar-aspiradora-robot-casas-dos-pisos-alfombras-2026` — Aspiradora robot en casa de dos pisos o con alfombras: mapas múltiples, umbrales y qué revisar (2026)
+
+### Lote 46 — 2026-12-25
+- `trucos-prolongar-bateria-smartwatch-notificaciones-brillo-gps-mexico-2026` — 5 ajustes simples para duplicar los días de batería de tu smartwatch (2026)
+- `como-conectar-audifonos-bluetooth-tv-consola-latencia-adaptador-2026` — Cómo conectar audífonos Bluetooth a tu tele o consola sin que el sonido llegue tarde (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
