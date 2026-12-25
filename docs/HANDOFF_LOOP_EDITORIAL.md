@@ -115,11 +115,24 @@
 - `control-bluetooth-vs-dongle-2-4ghz-latencia-pc-switch-mexico-2026` — Control inalámbrico por Bluetooth vs dongle 2.4 GHz: latencia real, polling rate y estabilidad en PC (2026)
 - `trucos-ahorrar-envio-gratis-aliexpress-mercado-libre-mexico-2026` — Cómo aprovechar envíos gratis y consolidados en México sin comprar relleno innecesario (2026)
 
-### Lote 25 — 2026-12-25
+### Lote 25 — 2026-12-25 (`0277153`)
 - `audifonos-anc-vs-aislamiento-oficina-abierta-llamadas-mexico-2026` — Audífonos con ANC vs aislamiento pasivo para oficina abierta: llamadas, voces y qué esperar (2026)
 - `cargador-65w-vs-100w-laptop-trabajo-cuando-sobra-potencia-mexico-2026` — Cargador de 65W vs 100W para laptop de trabajo: cuándo sobra potencia y cuándo te quedas corto (2026)
 
+### Lote 26 — 2026-12-25
+- `como-leer-potencia-succion-pa-aspiradora-robot-cepillo-trapeador-mexico-2026` — Cómo leer la potencia real de una aspiradora robot: por qué los pascales (Pa) no lo son todo (2026)
+- `pantalla-amoled-vs-tft-smartwatch-sol-bateria-mexico-2026` — Pantalla AMOLED vs TFT en smartwatches: visibilidad bajo el sol en México e impacto en batería (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 26:**
-  - Cómo leer la potencia real de una aspiradora robot (Pa vs cepillo y trapeador) en `dreame-d15-plus` y `roborock-q7-l5`
-  - Guía de relojes con pantalla AMOLED vs TFT para uso bajo el sol en México (`haylou-watch-hyper`, `haylou-watch-3`, `haylou-solar-neo-2`)
+- **Lote 27:**
+  - Cómo elegir audífonos para correr o gimnasio: resistencia al sudor (IPX4/IPX5) y agarre (`soundpeats-h3`, `soundcore-p31i`, `haylou-flowbuds-n50`)
+  - HDMI 4K a 30 Hz vs 60 Hz en hubs USB-C: por qué el mouse se siente lento (`ugreen-hub-usb-c-6-en-1-4k30hz`, `ugreen-13-en-1-hub`)
+- **Lote 28:**
+  - Audífonos open-ear en la calle: viento, llamadas y fuga de sonido (`huawei-freeclip-2`, `ugreen-hitune-s3`, `soundpeats-cove-pro`)
+  - Smartwatch cuadrado vs redondo: cuál lee mejor mensajes y mapas (`huawei-watch-fit-4`, `haylou-watch-faro`, `haylou-solar-lite-2`)
+- **Lote 29:**
+  - Modo juego (baja latencia) en audífonos Bluetooth (`baseus-ep10-pro-anc`, `soundcore-c50i`, `ugreen-max5c`)
+  - Cómo hacer que tus cables y cargadores USB-C duren años (`ugreen-cargador-30w-gan`, `ugreen-nexode-100w-gan-pared`)
+- **Lote 30:**
+  - Cómo elegir diadema con ANC para viajes en avión y autobús (`anker-soundcore-space-one`, `soundcore-space-2`, `1more-sonoflow-mini-hq20`)
+  - Cómo limpiar tus audífonos in-ear y de diadema sin dañar la malla (`soundcore-p20i`, `anker-soundcore-life-q30`)
