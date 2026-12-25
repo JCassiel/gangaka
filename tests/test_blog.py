@@ -205,7 +205,7 @@ def test_posts_publicados_resumen(published_site):
         assert f"https://gangaka.com/blog/{slug}/" in sitemap
 
 
-def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
+def test_post_thor_base_titulo_veredicto_historial_y_compra(published_site):
     out, _ = published_site
     html_text = read(out, "blog", "ayn-thor-base", "index.html")
     assert "AYN Thor Base 8+128 hoy: $8,047.13 MXN (espera)" in html_text
@@ -215,10 +215,11 @@ def test_post_thor_base_titulo_veredicto_tabla_y_compra(published_site):
     assert "Mínimo histórico" not in html_text
     assert "Confianza del mínimo: baja" in html_text
     assert "3 observaciones" in html_text
-    # Tabla de observaciones generada desde price_history.json. Sin
+    # Lista de observaciones generada desde price_history.json. Sin
     # sparkline con 2 observaciones (regla P0-4 extendida, 3 dic 2026).
     assert "sparkline sparkline--detail" not in html_text
-    assert "<td>2026-12-01</td>" in html_text
+    assert '<time datetime="2026-12-01">2026-12-01</time>' in html_text
+    assert "<table" not in html_text
     assert "AliExpress" in html_text
     assert "$7,372.90 MXN" in html_text
     assert "Verificación manual" in html_text
@@ -641,3 +642,17 @@ def test_feed_rss_con_imagenes(published_site):
     assert ('<media:content url="https://gangaka.com/productos/ayn-thor-base.jpg" '
             'type="image/jpeg" width="1200" height="900" />' in feed)
     assert "<pubDate>" in feed
+
+
+def test_comparacion_markdown_conserva_cabeceras_y_enlaces():
+    body = B.render_post_markdown(
+        "| **Equipo** | Precio |\n"
+        "| --- | ---: |\n"
+        "| [Ver ficha](/producto/ejemplo/) | MX$900 |\n"
+        "| Otro equipo | MX$800 |\n"
+    )
+    assert '<ul class="comparison-list">' in body
+    assert "<dt><strong>Equipo</strong></dt>" in body
+    assert '<dd><a href="/producto/ejemplo/">Ver ficha</a></dd>' in body
+    assert body.count("<dt>Precio</dt>") == 2
+    assert "<table" not in body

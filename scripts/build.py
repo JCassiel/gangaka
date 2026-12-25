@@ -35,6 +35,7 @@ from zoneinfo import ZoneInfo
 from decimal import Decimal, ROUND_HALF_UP
 from functools import lru_cache
 from pathlib import Path
+from xml.etree import ElementTree
 
 # Zona horaria del sitio: America/Mexico_City. El build corría en UTC
 # y fechaba un día después entre las 18:00 y las 23:59 CST (p. ej.
@@ -3688,14 +3689,35 @@ def parse_post_file(path: Path) -> tuple[dict, str]:
 
 
 def render_post_markdown(md_text: str) -> str:
-    """Convierte el cuerpo Markdown de un post a HTML (tablas incluidas)."""
+    """Convierte Markdown a HTML y presenta las comparativas como listas."""
     try:
         import markdown
+        from markdown.treeprocessors import Treeprocessor
     except ImportError as exc:
         raise ValueError(
             "falta el paquete 'markdown' (pip install markdown) para generar el blog"
         ) from exc
-    rendered = markdown.markdown(md_text, extensions=["tables", "toc"])
+
+    class ComparisonLists(Treeprocessor):
+        def run(self, root):
+            for table in root.iter("table"):
+                headers = [cell.text for cell in table.findall("./thead/tr/th")]
+                rows = table.findall("./tbody/tr")
+                table.clear()
+                table.tag = "ul"
+                table.set("class", "comparison-list")
+                for row in rows:
+                    item = ElementTree.SubElement(table, "li")
+                    fields = ElementTree.SubElement(item, "dl")
+                    for label, cell in zip(headers, row):
+                        ElementTree.SubElement(fields, "dt").text = label
+                        cell.tag = "dd"
+                        cell.attrib.clear()
+                        fields.append(cell)
+
+    parser = markdown.Markdown(extensions=["tables", "toc"])
+    parser.treeprocessors.register(ComparisonLists(), "comparison_lists", 25)
+    rendered = parser.convert(md_text)
     def size_inline_image(match: re.Match) -> str:
         directory, filename = match.group(1, 2)
         source_dir = BLOG_IMAGES_DIR if directory == "blog-img" else PRODUCT_IMAGES_DIR
@@ -3705,7 +3727,7 @@ def render_post_markdown(md_text: str) -> str:
 
     rendered = re.sub(r'<img [^>]*?src="/(blog-img|productos)/([^/"?]+)[^>]*>',
                       size_inline_image, rendered)
-    return rendered.replace("<th>", '<th scope="col">')
+    return rendered
 
 
 def editorial_body(body: str, has_verdict: bool) -> tuple[str, str, str, str]:
@@ -3755,9 +3777,6 @@ def editorial_body(body: str, has_verdict: bool) -> tuple[str, str, str, str]:
         toc = ('<nav class="editorial-toc" aria-label="Índice de la nota">'
                f'<h2>En esta nota</h2><ul>{items}</ul></nav>')
     body = lead + "".join(development)
-    body = re.sub(r"<table>(.*?)</table>",
-                  r'<div class="table-scroll" tabindex="0" role="region" '
-                  r'aria-label="Tabla de la nota"><table>\1</table></div>', body, flags=re.S)
     return summary, verdict, toc, body
 
 
@@ -4331,31 +4350,24 @@ def blog_meta_description(product: dict, history: list, verdict_label: str) -> s
     return text[:160]
 
 
-def observations_table_html(product: dict, history: list, stores_by_id: dict) -> str:
-    """Tabla de observaciones del historial (fecha, tienda, precio, fuente).
-
-    Los números los genera el build desde data/price_history.json, nunca
-    se escriben a mano (plan §3.2).
-    """
+def observations_list_html(product: dict, history: list, stores_by_id: dict) -> str:
+    """Observaciones del historial de precios verificadas."""
     obs = price_observations(product["id"], history, product["price"]["currency"])
     if not obs:
         return ""
     rows = []
     for o in obs:
         store = stores_by_id.get(o["store"], {})
+        observation_date = html.escape(o["date"])
         rows.append(
-            "<tr>"
-            f"<td>{html.escape(o['date'])}</td>"
-            f"<td>{html.escape(store.get('name', o['store']))}</td>"
-            f"<td>{format_money(o['amount'], o['currency'])}</td>"
-            f"<td>{html.escape(HISTORY_SOURCE_LABELS.get(o['source'], o['source']))}</td>"
-            "</tr>"
+            '<li><dl>'
+            f'<dt>Fecha</dt><dd><time datetime="{observation_date}">{observation_date}</time></dd>'
+            f"<dt>Tienda</dt><dd>{html.escape(store.get('name', o['store']))}</dd>"
+            f"<dt>Precio</dt><dd>{format_money(o['amount'], o['currency'])}</dd>"
+            f"<dt>Fuente</dt><dd>{html.escape(HISTORY_SOURCE_LABELS.get(o['source'], o['source']))}</dd>"
+            "</dl></li>"
         )
-    return (
-        '<div class="table-scroll"><table class="blog-history-table">'
-        '<thead><tr><th scope="col">Fecha</th><th scope="col">Tienda</th><th scope="col">Precio</th><th scope="col">Fuente</th></tr></thead>'
-        "<tbody>" + "".join(rows) + "</tbody></table></div>"
-    )
+    return '<ul class="comparison-list">' + "".join(rows) + "</ul>"
 
 
 def verdict_text_html(verdict: str) -> str:
@@ -7878,7 +7890,7 @@ def build_site(out_dir: Path) -> dict:
                 + '<div class="blog-buy"><p class="eyebrow">COMPRA</p>'
                 + buy_html(product, stores_by_id)
                 + "</div>"
-                + observations_table_html(product, history, stores_by_id)
+                + observations_list_html(product, history, stores_by_id)
                 # Enlace interno post -> ficha del producto (la ficha ya
                 # enlaza al post; el enlace inverso faltaba).
                 + f'<p class="product-blog-link"><a href="/producto/{product["id"]}/">'
