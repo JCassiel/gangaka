@@ -91,11 +91,24 @@
 - `celular-gama-alta-vs-gama-media-alta-camara-bateria-mexico-2026` — Celular gama alta vs gama media-alta en México: en qué SÍ se nota el salto y dónde pagas de más (2026)
 - `reloj-deportivo-garmin-vs-smartwatch-urbano-bateria-metricas-mexico-2026` — Reloj deportivo dedicado vs smartwatch urbano: métricas de entrenamiento, batería real y qué revisar (2026)
 
-### Lote 19 — 2026-12-25
+### Lote 19 — 2026-12-25 (`1ab9bda`)
 - `hub-usb-3-interruptores-vs-hub-pasivo-energia-externa-mexico-2026` — Hub USB 3.0 con interruptores individuales vs hub pasivo: cuándo necesitas energía dedicada (2026)
 - `cargador-gan-pantalla-inteligente-vs-compacto-utilidad-real-mexico-2026` — Cargador GaN con pantalla inteligente vs compacto: cuándo sí sirve ver los watts en tiempo real (2026)
 
+### Lote 20 — 2026-12-25
+- `bocina-bluetooth-power-bank-vs-ultracompacta-viaje-mexico-2026` — Bocina Bluetooth con función power bank vs ultracompacta: peso, autonomía y cuál llevar de viaje (2026)
+- `audio-bluetooth-multipunto-conectar-laptop-celular-mexico-2026` — Audio Bluetooth multipunto: cómo conectar laptop y celular a la vez sin pelear con el menú (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 20:**
-  - Bocina Bluetooth con función power bank vs ultracompacta (`jbl-charge-6`, `jbl-flip-7`)
-  - Audio Bluetooth multipunto: cómo conectar dos equipos a la vez sin pelear con el menú (`baseus-bowie-mh1`, `soundcore-space-one-pro`, `nothing-ear`)
+- **Lote 21:**
+  - Audífonos over-ear vs on-ear: qué cambia en comodidad si usas lentes o vives en clima caluroso (`sony-wh-ch520`, `soundcore-q20i`, `baseus-bowie-h1i`)
+  - Pulsera inteligente vs reloj básico para medir sueño y pasos (`huawei-band-10`, `xiaomi-smart-band-10-pro`, `xiaomi-smart-band-9-active`)
+- **Lote 22:**
+  - Licuadora personal vs licuadora tradicional: limpieza y potencia real (`ninja-nutri-blender-bn300`)
+  - Celular económico en México: por qué la RAM y el almacenamiento importan más que los megapíxeles (`xiaomi-poco-c71`, `xiaomi-poco-x8-pro`)
+- **Lote 23:**
+  - Cómo cuidar la batería de tu laptop y celular: calor, ciclos reales y límite al 80% (`ugreen-cargador-65w-gan`, `ugreen-nexode-130w-20000mah`)
+  - Por qué tus audífonos in-ear se caen o suenan sin graves: puntas de silicón y ajuste (`soundcore-p20i`, `soundcore-p30i`, `haylou-flowbuds-n55`)
+- **Lote 24:**
+  - Control inalámbrico por Bluetooth vs dongle 2.4 GHz: latencia real y estabilidad en PC (`8bitdo-ultimate-2c-bluetooth`, `8bitdo-ultimate-3c-plus`, `gamesir-tarantula-pro`)
+  - Cómo aprovechar envíos gratis y consolidados en México sin comprar relleno innecesario (`ugreen-cargador-30w-gan`, `ugreen-smart-tag`, `1more-p10-piston-fit-usb-c`)
