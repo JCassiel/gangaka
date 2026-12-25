@@ -4351,8 +4351,8 @@ def post_image(post: dict, site: dict) -> tuple[str, int, int] | None:
     return (f"https://{site['domain']}/blog-img/{image}", dims[0], dims[1])
 
 
-@lru_cache(maxsize=384)
-def editorial_cover_bytes(source: Path, fingerprint: str) -> bytes:
+@lru_cache(maxsize=768)
+def editorial_cover_bytes(source: Path, fingerprint: str, width: int) -> bytes:
     """Encuadra la foto completa en 16:9, sin recortar ni estirar el motivo."""
     try:
         from PIL import Image, ImageOps
@@ -4360,7 +4360,7 @@ def editorial_cover_bytes(source: Path, fingerprint: str) -> bytes:
         raise ValueError("falta Pillow (pip install -r requirements.txt)") from exc
     with Image.open(source) as original:
         photo = ImageOps.exif_transpose(original).convert("RGB")
-        size = (1600, 900)
+        size = (width, width * 9 // 16)
         fitted = ImageOps.contain(photo, size, Image.Resampling.LANCZOS)
         canvas = Image.new("RGB", size, "#24221f")
         canvas.paste(fitted, ((size[0] - fitted.width) // 2,
@@ -7834,15 +7834,21 @@ def build_site(out_dir: Path) -> dict:
             post["product"]["name"] if post["type"] == "product" else display_title)
         if image_url:
             rel = urllib.parse.urlsplit(image_url[0]).path
-            if image_url[1:] != (1600, 900):
-                source_dir = PRODUCT_IMAGES_DIR if rel.startswith("/productos/") else BLOG_IMAGES_DIR
-                source = source_dir / Path(rel).name
-                if source.is_file():
-                    fingerprint = file_hash(source)
-                    name = f"{source_dir.name}-{source.stem}-{fingerprint}.jpg"
-                    editorial_covers[name] = (source, fingerprint)
+            source_dir = PRODUCT_IMAGES_DIR if rel.startswith("/productos/") else BLOG_IMAGES_DIR
+            source = source_dir / Path(rel).name
+            srcset = ""
+            if source.is_file():
+                fingerprint = file_hash(source)
+                stem = f"{source_dir.name}-{source.stem}-{fingerprint}"
+                if image_url[1:] != (1600, 900):
+                    name = f"{stem}.jpg"
+                    editorial_covers[name] = (source, fingerprint, 1600)
                     rel = f"/portadas/{name}"
                     image_url = (f"https://{site['domain']}{rel}", 1600, 900)
+                small_name = f"{stem}-800.jpg"
+                editorial_covers[small_name] = (source, fingerprint, 800)
+                image_candidates = html.escape(f"/portadas/{small_name} 800w, {rel} 1600w")
+                srcset = f' srcset="{image_candidates}" sizes="(max-width: 772px) calc(100vw - 32px), 740px"'
             editorial_images[post_url(post)] = image_url[0]
             caption = (
                 '<figcaption class="product-media-caption">'
@@ -7850,7 +7856,7 @@ def build_site(out_dir: Path) -> dict:
                 if post.get("image_credit") else "")
             image_html = (
                 '<figure class="editorial-cover">'
-                f'<img src="{html.escape(rel, quote=True)}" '
+                f'<img src="{html.escape(rel, quote=True)}"{srcset} '
                 f'alt="{html.escape(image_alt, quote=True)}" '
                 f'width="{image_url[1]}" height="{image_url[2]}" '
                 f'loading="eager" fetchpriority="high" decoding="async">'
@@ -8105,8 +8111,8 @@ def build_site(out_dir: Path) -> dict:
         if editorial_covers:
             dest_dir = tmp / "portadas"
             dest_dir.mkdir()
-            for name, (source, fingerprint) in editorial_covers.items():
-                (dest_dir / name).write_bytes(editorial_cover_bytes(source, fingerprint))
+            for name, (source, fingerprint, width) in editorial_covers.items():
+                (dest_dir / name).write_bytes(editorial_cover_bytes(source, fingerprint, width))
 
         if out_dir.exists():
             shutil.rmtree(out_dir)

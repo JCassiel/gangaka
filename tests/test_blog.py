@@ -530,6 +530,10 @@ def test_blog_seo_discover_og_image_y_jsonld(published_site):
     assert f'<meta name="twitter:image" content="{url}">' in html_text
     assert f'"image": "{url}"' in html_text
     assert B.jpeg_dimensions(out / cover.lstrip("/")) == (1600, 900)
+    small_cover = cover.removesuffix(".jpg") + "-800.jpg"
+    assert f'srcset="{small_cover} 800w, {cover} 1600w"' in html_text
+    assert B.jpeg_dimensions(out / small_cover.lstrip("/")) == (800, 450)
+    assert (out / small_cover.lstrip("/")).stat().st_size < (out / cover.lstrip("/")).stat().st_size
     assert (out / "productos" / source.name).is_file()
     assert ('"publisher": {"@type": "Organization", "name": "Gangaka", '
             '"url": "https://gangaka.com/"}' in html_text)
