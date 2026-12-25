@@ -139,11 +139,24 @@
 - `guia-elegir-diadema-anc-viajes-avion-autobus-plegable-mexico-2026` — Cómo elegir diadema con ANC para viajes en avión y autobús: estuche, plegado y cable auxiliar (2026)
 - `como-limpiar-audifonos-in-ear-diadema-sin-danar-malla-mexico-2026` — Cómo limpiar tus audífonos in-ear y de diadema sin dañar la malla ni las almohadillas (2026)
 
-### Lote 31 — 2026-12-25
+### Lote 31 — 2026-12-25 (`63ef7df`)
 - `como-diferenciar-cargador-seguro-vs-generico-riesgoso-mexico-2026` — Cómo diferenciar un cargador USB-C seguro de uno genérico riesgoso en México (2026)
 - `correa-silicon-vs-nylon-vs-acero-smartwatch-clima-ejercicio-mexico-2026` — Correa de silicón vs nylon vs acero para tu smartwatch: cuál conviene según clima y ejercicio (2026)
 
+### Lote 32 — 2026-12-25
+- `como-evitar-compras-repetidas-inventario-gadgets-ofertas-mexico-2026` — Cómo evitar compras repetidas en casa usando un inventario simple de gadgets antes de ofertas (2026)
+- `que-revisar-garantia-electronicos-mexico-vs-importados-guia-2026` — Qué revisar en la garantía y devolución de audífonos y tech comprados en México vs importados (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 32:**
-  - Cómo evitar compras repetidas en casa usando un inventario simple de gadgets antes de ofertas (`roborock-q7-l5`, `ugreen-100w-gan-6-en-1`)
-  - Qué revisar en la garantía de electrónicos comprados en México vs importados (`sony-wh-1000xm5`, `anker-soundcore-space-q45`)
+- **Lote 33:**
+  - Qué es el ENC en micrófonos de audífonos y cómo mejora tus llamadas en la calle (`soundcore-liberty-4-nc`, `redmi-buds-8-pro`, `realme-buds-air8`)
+  - Mica de vidrio templado vs mate antirreflejo en consola portátil y tablet (`nintendo-switch-2`, `xiaomi-pad-7`, `anbernic-rg35xx-pro`)
+- **Lote 34:**
+  - Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco (`ugreen-nexode-air-100w`, `ugreen-cargador-65w-gan`, `samsung-galaxy-s25-ultra`)
+  - Micrófono USB de condensador vs dinámico para home office (`ugreen-microfono-usb-rgb`)
+- **Lote 35:**
+  - Cómo conectar dos monitores a tu laptop sin enredos (`ugreen-13-en-1-hub`, `mountup-soporte-doble-brazo-mc8014b`)
+  - Batería desgastada en tu celular: cambiarla vs power bank (`ugreen-nexode-130w-20000mah`, `vention-power-bank-100w`)
+- **Lote 36:**
+  - Cómo configurar zonas de detección en cámaras Wi-Fi (`tapo-c200`, `tp-link-tapo-c210`)
+  - Audio espacial y 360 en audífonos: cuándo suma y cuándo estorba (`sony-wh-1000xm5`, `soundcore-space-one-pro`, `nothing-ear`)
