@@ -55,14 +55,15 @@
 - `guia-webcam-usb-vs-camara-laptop-iluminacion-microfono-home-office-2026` — Webcam USB externa vs cámara de laptop: cuándo sí mejora tus videollamadas y qué importa más que la resolución (2026)
 - `guia-tv-box-streaming-vs-smart-tv-vieja-codec-av1-mexico-2026` — TV Box externo vs cambiar de televisión: cómo revivir una pantalla vieja y qué revisar en HDMI y códecs (2026)
 
-### Lote 10 — 2026-12-25
+### Lote 10 — 2026-12-25 (`95083cc`)
 - `ipx7-vs-ip67-bocinas-bluetooth-alberca-playa-mexico-2026` — Qué significan IPX7 vs IP67 en bocinas Bluetooth portátiles (y cuándo NO meterlas a la alberca) (2026)
 - `como-funcionan-localizadores-bluetooth-tag-vs-gps-limites-mexico-2026` — Cómo funcionan los localizadores Bluetooth tipo tag y qué límites tienen frente a un GPS real (2026)
 
+### Lote 11 — 2026-12-25
+- `guia-cargador-auto-alta-potencia-laptop-celular-usb-pd-mexico-2026` — Cómo elegir un cargador de auto de alta potencia para laptop y celular sin dañar la batería (2026)
+- `adaptador-wifi-6-usb-laptop-vieja-cuando-mejora-mexico-2026` — Adaptador WiFi 6 USB para laptop vieja: cuándo sí mejora tu internet y cuándo el límite es tu módem (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 11:**
-  - Cómo elegir un cargador de auto de alta potencia para laptop y celular sin dañar la batería
-  - Adaptador WiFi 6 USB para laptop vieja: cuándo mejora tu internet y cuándo manda el módem
 - **Lote 12:**
   - Tablet para estudiar y leer vs laptop ligera: cuándo sí alcanza una tablet
   - Proteína whey vs vegetal en México: qué revisar en la etiqueta antes de comprar
