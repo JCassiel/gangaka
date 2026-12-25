@@ -432,8 +432,12 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - `como-cuidar-bateria-laptop-celular-ciclos-calor-carga-80-mexico-2026` — Cómo cuidar la batería de tu laptop y celular sin obsesionarte con el 100% (2027); pieza existente ampliada con hábitos, límites, carga compatible, power banks y FAQ.
 - Sin cambios de código ni plantillas. Se conservó la portada 1600×900.
 
+### Lote 100 (evergreen 2027) — 2026-12-25
+- `como-elegir-teclado-mecanico-silencioso-oficina-switches-lineales-2026` — Cómo elegir un teclado mecánico menos ruidoso para oficina (2027); pieza existente ampliada con fuentes del ruido, hot-swap, ergonomía, distribución y FAQ.
+- Sin cambios de código ni plantillas. Se conservó la portada existente.
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 100 (evergreen 2027):**
+- **Lote 101 (evergreen 2027):**
   - Cómo funciona el Bluetooth multipunto en audífonos y cuándo sí te ahorra tiempo (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `huawei-freeclip`)
   - Cómo cuidar y mantener una aspiradora robot para que no pierda succión (`xiaomi-robot-vacuum-e5`, `xiaomi-robot-vacuum-s40`)
 - **Lote 97 (evergreen 2027):**
