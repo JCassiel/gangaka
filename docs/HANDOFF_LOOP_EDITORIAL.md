@@ -263,8 +263,12 @@
 - `control-inalambrico-base-carga-vs-cable-usb-c-pc-xbox-mexico-2026` — Control inalámbrico con base de carga vs cable USB-C: comodidad diaria y cero batería muerta (2026)
 - `cargador-escritorio-compartido-pareja-cuarto-reparto-watts-2026` — Qué revisar al elegir un cargador de escritorio para compartir en pareja o cuarto (2026)
 
-### Lote 62 — 2026-12-25
+### Lote 62 — 2026-12-25 (`f37d5ee`)
 - `como-elegir-audifonos-podcasts-audiolibros-voces-claras-mexico-2026` — Qué buscar en unos audífonos si escuchas sobre todo podcasts y audiolibros (2026)
 - `cuando-conviene-dock-steam-deck-9-en-1-vs-6-en-1-tv-monitor-2026` — Dock 6-en-1 vs 9-en-1 para Steam Deck y portátiles PC: qué puertos sí valen la diferencia (2026)
+
+### Lote 63 — 2026-12-25
+- `como-configurar-horarios-aspiradora-robot-sin-molestar-home-office-2026` — Cómo programar horarios y modos silenciosos en tu aspiradora robot si trabajas desde casa (2026)
+- `como-elegir-smartwatch-bateria-larga-sin-cargar-cada-noche-2026` — Por qué muchos usuarios prefieren un smartwatch de 7 a 14 días de batería frente a uno de carga diaria (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
