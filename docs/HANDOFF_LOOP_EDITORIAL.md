@@ -416,8 +416,12 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - `trucos-ahorrar-bateria-smartwatch-gps-uso-diario-2027` — Trucos reales para ahorrar batería en tu smartwatch con GPS sin perder notificaciones clave (2027)
 - `errores-comunes-al-comprar-cargador-gan-multipuerto-2027` — Errores comunes al comprar un cargador GaN multipuerto (y cómo evitar pagar watts que no usas) (2027)
 
+### Lote 96 (evergreen 2027) — 2026-12-25
+- `adaptador-wifi-6-usb-laptop-vieja-cuando-mejora-mexico-2026` — Adaptador Wi-Fi 6 USB: cuándo mejora una laptop vieja y cuándo no (2027); pieza existente ampliada con compatibilidad, diagnóstico, límites de router y puerto, recomendaciones y FAQ.
+- Sin cambios de código ni plantillas. Se conservó la portada 1600×900 y se actualizó su alt descriptivo.
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 96 (evergreen 2027):**
+- **Lote 97 (evergreen 2027):**
   - Cómo funciona el Bluetooth multipunto en audífonos y cuándo sí te ahorra tiempo (`soundcore-liberty-4-nc`, `anker-soundcore-life-q30`, `huawei-freeclip`)
   - Cómo cuidar y mantener una aspiradora robot para que no pierda succión (`xiaomi-robot-vacuum-e5`, `xiaomi-robot-vacuum-s40`)
 - **Lote 97 (evergreen 2027):**
