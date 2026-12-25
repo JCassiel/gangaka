@@ -71,14 +71,15 @@
 - `guia-brazo-soporte-monitor-vesa-grosor-escritorio-mexico-2026` — Cómo elegir un brazo o soporte para monitor sin dañar tu escritorio: VESA, peso y grosor de tabla (2026)
 - `teclado-mecanico-75-vs-tkl-vs-completo-oficina-gaming-mexico-2026` — Teclado mecánico 75% vs TKL vs completo: qué formato conviene para oficina y gaming (2026)
 
-### Lote 14 — 2026-12-25
+### Lote 14 — 2026-12-25 (`c9e25a7`)
 - `freidora-aire-vs-horno-electrico-compacto-consumo-luz-mexico-2026` — Cómo funciona una freidora de aire vs horno eléctrico compacto: qué sí ahorra luz y tiempo (2026)
 - `consolas-retro-portatiles-linux-vs-android-emuladores-mexico-2026` — Consolas retro portátiles Linux vs Android: qué diferencia real hay al jugar emuladores (2026)
 
+### Lote 15 — 2026-12-25
+- `iem-cable-vs-audifonos-bluetooth-cuando-conviene-cable-mexico-2026` — Audífonos IEM con cable vs Bluetooth: cuándo sigue ganando el cable en sonido, latencia y durabilidad (2026)
+- `kettlebell-vs-mancuernas-casa-espacio-progresion-mexico-2026` — Kettlebell vs mancuernas para entrenar en casa: espacio, ejercicios y cómo empezar sin lesionarte (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 15:**
-  - Audífonos IEM con cable vs Bluetooth: cuándo sigue ganando el cable
-  - Kettlebell vs mancuernas para entrenar en casa: espacio, ejercicios y cómo empezar
 - **Lote 16:**
   - Audífonos abiertos vs cerrados para música en casa (HIFIMAN Sundara vs Sony/Soundcore)
   - Bocina inteligente con asistente vs bocina Bluetooth portátil
