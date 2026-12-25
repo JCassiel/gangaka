@@ -187,11 +187,12 @@
 - `que-revisar-antes-comprar-smartwatch-regalo-compatibilidad-ios-android-2026` — Qué revisar antes de regalar un smartwatch en México: compatibilidad iOS/Android, tamaño y app (2026)
 - `trucos-reducir-ruido-escritorio-home-office-microfono-teclado-mexico-2026` — Trucos baratos para reducir el ruido de tu teclado y cuarto en juntas de home office (2026)
 
-### Lote 43 — 2026-12-25
+### Lote 43 — 2026-12-25 (`b0b0078`)
 - `audifonos-ninos-jovenes-limite-volumen-85db-comodidad-mexico-2026` — Cómo elegir audífonos para niños o jóvenes: límite de volumen de 85 dB, peso y comodidad (2026)
 - `checklist-mochila-tech-viaje-cables-adaptadores-vuelo-mexico-2026` — Checklist para preparar tu mochila tech de viaje sin olvidar cables ni adaptadores (2026)
 
+### Lote 44 — 2026-12-25
+- `hub-usb-c-ethernet-gigabit-vs-wifi-6-home-office-mexico-2026` — Ethernet Gigabit por hub USB-C vs adaptador WiFi 6: cuál da videollamadas más estables en casa (2026)
+- `como-evitar-sobrecalentamiento-laptop-cerrada-dock-clamshell-mexico-2026` — Cómo evitar sobrecalentamiento al usar tu laptop cerrada con dock (clamshell mode) (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 44:**
-  - Qué diferencia hay entre un hub USB-C con Ethernet Gigabit vs adaptador WiFi 6 (`ugreen-13-en-1-hub`, `ugreen-wifi-6-ax900`)
-  - Cómo evitar sobrecalentamiento al usar dock con laptop cerrada (*clamshell mode*) (`ugreen-uno-hub-6-en-1`, `ugreen-steam-deck-dock-6-en-1`)
