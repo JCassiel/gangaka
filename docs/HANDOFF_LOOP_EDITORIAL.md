@@ -291,14 +291,15 @@
 - `como-usar-hub-usb-c-tablet-android-presentar-pasar-archivos-2026` — Cómo usar un hub USB-C en tablet Android para presentar en proyector o pasar archivos (2026)
 - `microfono-escritorio-vs-microfono-audifonos-juntas-home-office-2026` — Cuándo sí conviene un micrófono de escritorio vs el micrófono de tus audífonos (2026)
 
-### Lote 69 — 2026-12-25
+### Lote 69 — 2026-12-25 (`eb0fa76`)
 - `como-elegir-teclado-mecanico-silencioso-oficina-switches-lineales-2026` — Cómo elegir un teclado mecánico para oficina sin volver locos a tus compañeros (2026)
 - `como-proteger-camara-wifi-cortes-luz-internet-casa-mexico-2026` — Qué pasa con tu cámara Wi-Fi cuando se va la luz o el internet y cómo minimizar puntos ciegos (2026)
 
+### Lote 70 — 2026-12-25
+- `como-combinar-creatina-proteina-rutina-diaria-sin-complicarse-2026` — Cómo combinar creatina y proteína en tu rutina diaria sin horarios complicados (2026)
+- `que-revisar-antes-comprar-bocina-portatil-reuniones-jardin-2026` — Qué revisar antes de comprar una bocina portátil para reuniones en jardín o terraza (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 70:**
-  - Cómo combinar creatina y proteína en tu rutina diaria sin horarios complicados (`birdman-creatina-450g`, `on-whey-gold-standard-5lb`, `birdman-falcon-performance`)
-  - Qué revisar antes de comprar una bocina portátil para reuniones en jardín o terraza (`soundcore-boom-2`, `jbl-charge-6`, `bose-soundlink-flex-ii`)
 - **Lote 71:**
   - Cómo evitar fatiga auditiva y calor al usar diadema todos los días en trabajo o estudio (`anker-soundcore-space-q45`, `sony-wh-1000xm5`, `hifiman-sundara`)
   - Cómo conectar audífonos y controles inalámbricos a una PC de escritorio sin Bluetooth ni Wi-Fi (`ugreen-wifi-6-ax900`, `8bitdo-ultimate-2c`)
