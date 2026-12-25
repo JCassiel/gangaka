@@ -375,14 +375,18 @@ Integrada al loop diario junto con la cola evergreen (sin borrar la cola previa)
 - `samsung-galaxy-watch-microled-prototipo-6000-nits-2026` — Samsung prueba pantallas microLED de 6,000 nits para futuros Galaxy Watch: qué tan cerca está (2026)
 - `android-18-mejoras-consolas-portatiles-controles-dead-zone-2026` — Android 18 prepara ajustes nativos de zona muerta y sensibilidad para controles y portátiles (2026)
 
-### Lote 87 (noticias especulativas) — 2026-12-25
+### Lote 87 (noticias especulativas) — 2026-12-25 (`014eae9`)
 - `samsung-galaxy-watch-10-ultra-3-posible-5g-gsma-2026` — Samsung Galaxy Watch 10 o Watch Ultra 3 aparecen en registros con posible 5G: qué se sabe (2026)
 - `lenovo-legion-go-2-refresh-arc-g3-extreme-tmr-2026` — Lenovo Legion Go 2 refresh filtrado: Intel Arc G3 Extreme, Thunderbolt 4 y joysticks TMR (2026)
 
+### Lote 88 (noticias especulativas) — 2026-12-25
+- `oneplus-cargador-multipuerto-plegable-140w-rumor-2026` — OnePlus adelanta un nuevo cargador multipuerto plegable: rumor de 140 W y qué falta saber (2026)
+- `casio-g-shock-rangeman-gpr-h1000r-1a3-mip-gps-filtrado-2026` — Se filtra el nuevo Casio G-Shock Rangeman GPR-H1000R-1A3: pantalla MIP, GPS y tono verde oliva (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 88 (noticias especulativas):**
-  - Más filtraciones recientes de diciembre 2026 (verificar en vivo con `google_search`: ej. OnePlus cargador multipuerto plegable, Xiaomi 18 / 18T, Casio G-Shock Rangeman MIP, Amazfit Active 3 / Balance 2 Runner).
-- **Cola evergreen preservada (Lotes 89+):**
+- **Lote 89 (noticias especulativas):**
+  - Buscar en vivo con `google_search`: nuevo control 8BitDo con botones ABXY intercambiables previo a CES 2027, GameSir ultra controller o filtraciones Xiaomi 18 / 18T / Sony WF-1000XM6.
+- **Cola evergreen preservada (Lotes 90+):**
   - Cómo elegir licuadora y freidora de aire para pareja o departamento chico (`ninja-crispi-freidora-aire`, `ninja-nutri-blender-bn300`)
   - Cómo preparar una consola retro portátil para viaje y respaldar tu microSD (`anbernic-rg35xx-pro`, `ugreen-cargador-30w-gan`)
   - Cómo elegir soporte de laptop y hub USB-C para trabajar en cafés sin dolor de cuello (`ugreen-cargador-65w-gan`, `ugreen-webcam-2k`)
