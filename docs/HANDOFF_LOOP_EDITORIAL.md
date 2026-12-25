@@ -143,14 +143,15 @@
 - `como-diferenciar-cargador-seguro-vs-generico-riesgoso-mexico-2026` — Cómo diferenciar un cargador USB-C seguro de uno genérico riesgoso en México (2026)
 - `correa-silicon-vs-nylon-vs-acero-smartwatch-clima-ejercicio-mexico-2026` — Correa de silicón vs nylon vs acero para tu smartwatch: cuál conviene según clima y ejercicio (2026)
 
-### Lote 32 — 2026-12-25
+### Lote 32 — 2026-12-25 (`cbb3e79`)
 - `como-evitar-compras-repetidas-inventario-gadgets-ofertas-mexico-2026` — Cómo evitar compras repetidas en casa usando un inventario simple de gadgets antes de ofertas (2026)
 - `que-revisar-garantia-electronicos-mexico-vs-importados-guia-2026` — Qué revisar en la garantía y devolución de audífonos y tech comprados en México vs importados (2026)
 
+### Lote 33 — 2026-12-25
+- `como-funciona-cancelacion-ruido-microfono-enc-llamadas-juntas-mexico-2026` — Qué es el ENC en micrófonos de audífonos y cómo mejora tus llamadas en la calle (2026)
+- `guia-proteger-pantalla-consola-portatil-tablet-mica-vidrio-mexico-2026` — Mica de vidrio templado vs mate antirreflejo en consola portátil y tablet: cuándo conviene cada una (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 33:**
-  - Qué es el ENC en micrófonos de audífonos y cómo mejora tus llamadas en la calle (`soundcore-liberty-4-nc`, `redmi-buds-8-pro`, `realme-buds-air8`)
-  - Mica de vidrio templado vs mate antirreflejo en consola portátil y tablet (`nintendo-switch-2`, `xiaomi-pad-7`, `anbernic-rg35xx-pro`)
 - **Lote 34:**
   - Qué es PPS en cargadores USB-C PD y por qué algunos teléfonos cargan más fresco (`ugreen-nexode-air-100w`, `ugreen-cargador-65w-gan`, `samsung-galaxy-s25-ultra`)
   - Micrófono USB de condensador vs dinámico para home office (`ugreen-microfono-usb-rgb`)
