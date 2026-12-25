@@ -267,8 +267,16 @@
 - `como-elegir-audifonos-podcasts-audiolibros-voces-claras-mexico-2026` — Qué buscar en unos audífonos si escuchas sobre todo podcasts y audiolibros (2026)
 - `cuando-conviene-dock-steam-deck-9-en-1-vs-6-en-1-tv-monitor-2026` — Dock 6-en-1 vs 9-en-1 para Steam Deck y portátiles PC: qué puertos sí valen la diferencia (2026)
 
-### Lote 63 — 2026-12-25
+### Lote 63 — 2026-12-25 (`bad4c7c`)
 - `como-configurar-horarios-aspiradora-robot-sin-molestar-home-office-2026` — Cómo programar horarios y modos silenciosos en tu aspiradora robot si trabajas desde casa (2026)
 - `como-elegir-smartwatch-bateria-larga-sin-cargar-cada-noche-2026` — Por qué muchos usuarios prefieren un smartwatch de 7 a 14 días de batería frente a uno de carga diaria (2026)
+
+### Lote 64 — 2026-12-25
+- `que-revisar-en-ficha-tecnica-audifonos-bluetooth-version-53-54-2026` — Bluetooth 5.3 vs 5.4 en audífonos: qué cambia de verdad en consumo y estabilidad (2026)
+- `como-cuidar-pantalla-amoled-smartwatch-celular-evitar-burn-in-2026` — Cómo evitar marcas fijas (burn-in) en pantallas AMOLED de relojes y celulares (2026)
+
+### Lote 65 — 2026-12-25
+- `guia-entrenamiento-fuerza-casa-espacio-minimo-equipo-esencial-2026` — Equipo mínimo para entrenar fuerza en un departamento chico en México sin llenar la sala (2026)
+- `como-elegir-power-bank-emergencias-apagones-casa-mexico-2026` — Qué power bank tener cargado en casa para apagones, tormentas o trabajo remoto de emergencia (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
