@@ -23,14 +23,15 @@
 - `hall-effect-vs-tmr-vs-potenciometro-joysticks-mexico-2026` — Joysticks Hall Effect vs TMR vs potenciómetro: qué cambia de verdad para evitar el drift (2026)
 - `docs/HANDOFF_LOOP_EDITORIAL.md` — este handoff editorial
 
-### Lote 2 — 2026-12-25
+### Lote 2 — 2026-12-25 (`1d0f0f9`)
 - `como-funciona-anc-hibrido-vs-pasivo-que-ruidos-no-borra-mexico-2026` — Cómo funciona el ANC híbrido vs pasivo en audífonos y qué ruidos NO puede borrar (2026)
 - `como-armar-lista-espera-cazar-precio-real-mexico-2026` — Cómo armar tu lista de espera para cazar precios reales en México y no comprar por impulso (2026)
 
+### Lote 3 — 2026-12-25
+- `guia-power-banks-laptop-celular-watts-wh-aerolineas-mexico-2026` — Guía de power banks para laptop y celular: watts, mAh reales y la regla de 100 Wh en vuelos (2026)
+- `codecs-bluetooth-sbc-aac-ldac-aptx-cuando-se-nota-mexico-2026` — Códecs Bluetooth (SBC, AAC, LDAC y aptX): cuándo SÍ se nota la diferencia y cuándo es marketing (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 3:**
-  - Guía de power banks para laptop y celular en México: watts, mAh reales, regla de aerolíneas (100 Wh) y cables
-  - Códecs Bluetooth (SBC, AAC, LDAC, aptX): cuándo sí se nota la diferencia y cuándo es marketing
 - **Lote 4:**
   - Navegación LiDAR vs giroscopio en aspiradoras robot (Dreame, Roborock, Xiaomi)
   - Creatina monohidratada en México: cómo leer la etiqueta, dosis real y qué mitos ignorar
