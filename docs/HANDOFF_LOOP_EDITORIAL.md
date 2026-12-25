@@ -199,8 +199,12 @@
 - `como-elegir-calibracion-ecualizador-audifonos-app-sin-distorsion-mexico-2026` — Cómo ecualizar tus audífonos desde la app sin arruinar los bajos ni saturar las voces (2026)
 - `que-revisar-antes-comprar-aspiradora-robot-casas-dos-pisos-alfombras-2026` — Aspiradora robot en casa de dos pisos o con alfombras: mapas múltiples, umbrales y qué revisar (2026)
 
-### Lote 46 — 2026-12-25
+### Lote 46 — 2026-12-25 (`d984590`)
 - `trucos-prolongar-bateria-smartwatch-notificaciones-brillo-gps-mexico-2026` — 5 ajustes simples para duplicar los días de batería de tu smartwatch (2026)
 - `como-conectar-audifonos-bluetooth-tv-consola-latencia-adaptador-2026` — Cómo conectar audífonos Bluetooth a tu tele o consola sin que el sonido llegue tarde (2026)
+
+### Lote 47 — 2026-12-25
+- `cuando-conviene-cambiar-cargador-viejo-silicio-por-estacion-escritorio-2026` — Señales claras de que tu extensión llena de cargadores necesita una estación GaN fija (2026)
+- `guia-iluminacion-escritorio-videollamadas-cansancio-visual-mexico-2026` — Cómo acomodar la luz de tu escritorio para verte mejor en cámara y cansar menos la vista (2026)
 
 ## Cola de siguientes lotes (sin duplicar)
