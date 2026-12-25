@@ -63,14 +63,15 @@
 - `guia-cargador-auto-alta-potencia-laptop-celular-usb-pd-mexico-2026` — Cómo elegir un cargador de auto de alta potencia para laptop y celular sin dañar la batería (2026)
 - `adaptador-wifi-6-usb-laptop-vieja-cuando-mejora-mexico-2026` — Adaptador WiFi 6 USB para laptop vieja: cuándo sí mejora tu internet y cuándo el límite es tu módem (2026)
 
-### Lote 12 — 2026-12-25
+### Lote 12 — 2026-12-25 (`873fe2c`)
 - `tablet-estudiar-leer-vs-laptop-ligera-cuando-alcanza-mexico-2026` — Tablet para estudiar y leer vs laptop ligera: cuándo sí alcanza una tablet y cuándo te va a frenar (2026)
 - `proteina-whey-vs-vegetal-mexico-etiqueta-digestibilidad-guia-2026` — Proteína whey vs vegetal en México: qué revisar en la etiqueta antes de comprar (2026)
 
+### Lote 13 — 2026-12-25
+- `guia-brazo-soporte-monitor-vesa-grosor-escritorio-mexico-2026` — Cómo elegir un brazo o soporte para monitor sin dañar tu escritorio: VESA, peso y grosor de tabla (2026)
+- `teclado-mecanico-75-vs-tkl-vs-completo-oficina-gaming-mexico-2026` — Teclado mecánico 75% vs TKL vs completo: qué formato conviene para oficina y gaming (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 13:**
-  - Cómo elegir un brazo o soporte para monitor sin dañar tu escritorio (peso VESA y grosor de tabla)
-  - Teclado mecánico 75% vs TKL vs completo: qué formato conviene para oficina y gaming
 - **Lote 14:**
   - Cómo funciona una freidora de aire vs horno eléctrico compacto (qué sí ahorra luz y tiempo)
   - Consolas retro portátiles Linux vs Android: qué diferencia real hay al jugar emuladores
