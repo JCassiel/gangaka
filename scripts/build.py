@@ -132,6 +132,7 @@ COUNTRIES = {
     "chile": {"name": "Chile", "currency": "CLP", "hreflang": "es-CL"},
     "peru": {"name": "Perú", "currency": "PEN", "hreflang": "es-PE"},
 }
+COUNTRIES_WITH_LOCAL_PRICES = {"mexico"}
 COUNTRY_DESCRIPTIONS = {
     # G12: el hero es el mismo para todos los países — las ofertas se
     # verifican en México y llegan a Latinoamérica por envío
@@ -6100,14 +6101,13 @@ def country_links_html(current: str) -> str:
 
 
 def hreflang_alternates(site: dict) -> tuple[tuple[str, str], ...]:
-    """Alternativas regionales (P1-19): la home es x-default y cada país
-    su hreflang es-XX. El conjunto es recíproco: todas las páginas del
-    conjunto listan todas las alternativas."""
+    """Alternativas recíprocas entre la portada y los mercados indexables."""
     domain = site["domain"]
     return (
         ("x-default", f"https://{domain}/"),
-        *[(COUNTRIES[c]["hreflang"], f"https://{domain}/{c}/")
-          for c in COUNTRIES],
+        *((meta["hreflang"], f"https://{domain}/{country}/")
+          for country, meta in COUNTRIES.items()
+          if country in COUNTRIES_WITH_LOCAL_PRICES),
     )
 
 
@@ -6543,8 +6543,10 @@ def build_site(out_dir: Path) -> dict:
     # Páginas por país (P1-19) + índice /paises/.
     country_tpl = (TEMPLATES_DIR / "country.html").read_text(encoding="utf-8")
     alternates = hreflang_alternates(site)
-    # Solo México tiene precios locales verificados.
-    noindex_country_paths = {f"/{country_id}/" for country_id in COUNTRIES if country_id != "mexico"}
+    noindex_country_paths = {
+        f"/{country_id}/" for country_id in COUNTRIES
+        if country_id not in COUNTRIES_WITH_LOCAL_PRICES
+    }
     for country_id, meta in COUNTRIES.items():
         country_path = f"/{country_id}/"
         country_list = sorted(
@@ -6581,7 +6583,7 @@ def build_site(out_dir: Path) -> dict:
             country_path, country_id, theme="tech",
             og_image=(None if OG_IMAGE_FILE.exists()
                       else first_product_og_image(country_list, site)),
-            hreflang=alternates,
+            hreflang=alternates if country_path not in noindex_country_paths else None,
             noindex=country_path in noindex_country_paths,
         )
     paises_tpl = (TEMPLATES_DIR / "paises.html").read_text(encoding="utf-8")

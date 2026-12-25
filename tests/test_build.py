@@ -2659,8 +2659,7 @@ def test_formulario_boletin_oculto(tmp_path):
 
 
 def test_paginas_por_pais(tmp_path):
-    """P1-19: 5 páginas por país + /paises/; México con todo el catálogo,
-    los demás solo AliExpress; hreflang recíproco en home y países."""
+    """El catálogo y las señales de indexación respetan el mercado local."""
     out = tmp_path / "site"
     summary = B.build_site(out)
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -2681,6 +2680,7 @@ def test_paginas_por_pais(tmp_path):
     for country in ("argentina", "chile", "peru"):
         page = (out / country / "index.html").read_text(encoding="utf-8")
         assert 'content="noindex, max-image-preview:large"' in page
+        assert 'hreflang=' not in page
     assert 'content="noindex' not in mexico
     # El Switch 2 es solo de Mercado Libre México: no llega a Colombia.
     assert "nintendo-switch-2" not in colombia
@@ -2690,25 +2690,14 @@ def test_paginas_por_pais(tmp_path):
     assert "solo envían dentro de México" in colombia
     assert mexico.count('class="product-card"') == summary["products"]
     assert 0 < colombia.count('class="product-card"') < summary["products"]
-    # Hreflang recíproco: home + cada país listan todo el conjunto.
-    for lang, url in (
-        ("x-default", "https://gangaka.com/"),
-        ("es-MX", "https://gangaka.com/mexico/"),
-        ("es-CO", "https://gangaka.com/colombia/"),
-        ("es-AR", "https://gangaka.com/argentina/"),
-        ("es-CL", "https://gangaka.com/chile/"),
-        ("es-PE", "https://gangaka.com/peru/"),
-    ):
-        tag = f'<link rel="alternate" hreflang="{lang}" href="{url}">'
-        home = (out / "index.html").read_text(encoding="utf-8")
-        assert tag in home, lang
-        assert tag in mexico, lang
-        assert tag in colombia, lang
+    expected = {("x-default", "https://gangaka.com/"), ("es-MX", "https://gangaka.com/mexico/")}
+    home = (out / "index.html").read_text(encoding="utf-8")
+    for page in (home, mexico):
+        assert set(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', page)) == expected
+    assert 'hreflang=' not in colombia
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
     for country in ("mexico", "colombia", "argentina", "chile", "peru"):
         assert f'href="/{country}/"' in paises
-    home = (out / "index.html").read_text(encoding="utf-8")
-    assert "https://gangaka.com/paises/" in sitemap
 
 
 def test_buscar_json_indice_estatico(tmp_path):
