@@ -159,14 +159,15 @@
 - `como-usar-dos-monitores-laptop-escritorio-orden-productividad-mexico-2026` — Cómo conectar dos monitores a tu laptop sin enredos: hubs, cables HDMI/DisplayPort y ergonomía (2026)
 - `cuando-conviene-cambiar-bateria-vs-comprar-power-bank-celular-mexico-2026` — Batería desgastada en tu celular: cuándo conviene cambiarla y cuándo basta un power bank (2026)
 
-### Lote 36 — 2026-12-25
+### Lote 36 — 2026-12-25 (`6de354f`)
 - `como-configurar-camara-wifi-zonas-deteccion-evitar-falsas-alertas-2026` — Cómo configurar zonas de detección en cámaras Wi-Fi para evitar falsas alertas todo el día (2026)
 - `guia-sonido-espacial-audio-360-audifonos-cuando-activarlo-mexico-2026` — Audio espacial y 360 en audífonos: cuándo suma en películas y cuándo arruina tu música (2026)
 
+### Lote 37 — 2026-12-25
+- `ssd-rapido-vs-mas-ram-laptop-vieja-que-actualizar-primero-mexico-2026` — Cómo saber si necesitas un SSD más rápido vs más RAM en una laptop vieja (2026)
+- `brillo-proyector-recamara-vs-sala-distancia-pared-mexico-2026` — Cómo elegir el brillo y distancia correctos en proyectores para recámara vs sala (2026)
+
 ## Cola de siguientes lotes (sin duplicar)
-- **Lote 37:**
-  - Cómo saber si necesitas un SSD más rápido vs más RAM en una laptop vieja (`ugreen-caja-ssd-m2-20gbps`)
-  - Cómo elegir el brillo correcto en proyectores para recámara vs sala (`magcubic-hy300-pro`, `magcubic-hy320pro`)
 - **Lote 38:**
   - Qué revisar al comprar audífonos de segunda mano o reacondicionados (higiene y batería) (`sony-wh-1000xm5`, `anker-soundcore-life-q30`)
   - Cómo organizar cables de escritorio en 15 minutos sin gastar de más (`ugreen-100w-gan-6-en-1`, `ugreen-hub-7-puertos-usb30`)
