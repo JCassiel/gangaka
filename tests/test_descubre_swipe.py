@@ -15,3 +15,9 @@ def test_descubre_template_y_hero():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'pages["/descubre/"]' in build
     assert 'price["status"] != "verified"' in build.split("Descubre (/descubre/)")[1][:900]
+
+
+def test_descubre_enlaza_cupones_y_rebajas():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    assert "/cupones/?utm_source=descubre&utm_medium=cupones" in tpl
+    assert "rebajas-enero-mexico-porcentaje-inflado-guia-2027" in tpl
