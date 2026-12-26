@@ -1,0 +1,12 @@
+import importlib.util
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent.parent
+spec=importlib.util.spec_from_file_location("build",ROOT/"scripts/build.py")
+B=importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+def test_cupones_en_corto_honesto():
+    html=B.coupons_quick_html([
+        {"source_date":"2026-12-02","valid_until":None},
+        {"source_date":"2026-12-20","valid_until":"2999-01-01"}])
+    assert "2 promos" in html and "2026-12-20" in html and "1 sin vigencia" in html
+    assert B.coupons_quick_html([])==""
+    assert "{{{ coupons_quick_html }}}" in (ROOT/"src/templates/cupones.html").read_text()

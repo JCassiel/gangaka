@@ -2679,6 +2679,22 @@ def coupon_store_html(coupon: dict, products_by_id: dict,
         f'<ul>{rows}</ul></div>')
 
 
+def coupons_quick_html(coupons: list) -> str:
+    """En corto honesto de /cupones/ (loop 25 dic 2026, adaptado de
+    Xataka cupon con vigencia visible): n promos listadas, revision mas
+    reciente y cuantas no tienen vigencia confirmada. No afirma que una
+    promo sin fecha siga activa: manda el checkout."""
+    active = active_coupons(coupons)
+    if not active:
+        return ""
+    latest = max(c["source_date"] for c in active if c.get("source_date"))
+    sin_fecha = sum(1 for c in active if not c.get("valid_until"))
+    return (f'<p class="section-note"><strong>En corto:</strong> '
+            f'{len(active)} promos listadas, revisión más reciente el '
+            f'{latest}; {sin_fecha} sin vigencia confirmada por la tienda. '
+            f'Confirma el descuento en checkout antes de pagar.</p>')
+
+
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
@@ -5935,7 +5951,7 @@ def category_quick_html(cat_products: list) -> str:
     return (f'<p class="page-subtitle"><strong>En corto:</strong> '
             f'{len(cat_products)} productos seguidos, desde '
             f'MX${min(mxn):,.0f} segun nuestro ultimo registro; '
-            f'revision mas reciente el {max(dates)}. '
+            f'revisión más reciente el {max(dates)}. '
             f'El precio de cada ficha manda.</p>')
 
 
@@ -7124,6 +7140,7 @@ def build_site(out_dir: Path) -> dict:
     cupones_tpl = (TEMPLATES_DIR / "cupones.html").read_text(encoding="utf-8")
     pages["/cupones/"] = render_page(
         site, rates, render_template(cupones_tpl, {
+            "coupons_quick_html": coupons_quick_html(coupons),
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
             "calculator_json": json_for_html(calculator_coupons(coupons)),
             "calculator_options": calculator_options_html(coupons),
