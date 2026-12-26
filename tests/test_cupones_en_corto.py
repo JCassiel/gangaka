@@ -13,3 +13,7 @@ def test_cupones_en_corto_honesto():
 def test_cupones_enlaza_rebajas_enero():
     html=(ROOT/"src/templates/cupones.html").read_text()
     assert "/blog/rebajas-enero-mexico-porcentaje-inflado-guia-2027/?utm_source=cupones" in html
+def test_hoy_enlaza_cupones_y_rebajas():
+    html=(ROOT/"src/templates/hoy.html").read_text()
+    assert "/cupones/?utm_source=hoy" in html
+    assert "/blog/rebajas-enero-mexico-porcentaje-inflado-guia-2027/?utm_source=hoy" in html
