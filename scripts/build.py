@@ -2699,9 +2699,18 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
     today = hoy_mexico()
-    active = sorted(active_coupons(coupons, today),
-                    key=lambda c: (bool(c.get("valid_until")), c["source_date"]),
-                    reverse=True)
+    # Loop 26 dic ronda 07:53: Gangometro lista por «hasta el»;
+    # aqui vencimiento verificado mas cercano primero y sin fecha
+    # al final (por revision reciente), sin inventar vigencia.
+    def _coupon_order(c):
+        vu = c.get("valid_until")
+        return (0, vu, "") if vu else (1, "", c["source_date"])
+    active = sorted(active_coupons(coupons, today), key=_coupon_order)
+    # sin fecha: revision mas reciente primero dentro de su grupo
+    dated = [c for c in active if c.get("valid_until")]
+    undated = sorted((c for c in active if not c.get("valid_until")),
+                     key=lambda c: c["source_date"], reverse=True)
+    active = dated + undated
     if not active:
         return ('<p class="empty-state"><strong>Sin cupones activos ahora mismo</strong>'
                 "No hay cupones verificados vigentes. Cuando se verifique uno "
