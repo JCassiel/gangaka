@@ -132,13 +132,13 @@ def test_checkout_range_en_datos():
     # Ronda 30 AE (2 dic 2026): Smart Tag y P50 con checkout menor por
     # cupones; R02 con checkout MAYOR por impuestos.
     assert B.checkout_range(by_id["ugreen-smart-tag"]) == (286.01, 291.90)
-    assert B.checkout_range(by_id["colmi-r02"]) == (431.65, 463.90)
+    assert B.checkout_range(by_id["colmi-r02"]) == (467.84, 623.12)  # ronda 56, 26 dic
     assert B.checkout_range(by_id["1more-penta-driver-p50"]) == (3561.90, 3561.90)
     # Ronda 31 AE (2 dic 2026): AK820 con checkout MAYOR por impuestos;
     # Uno Robot y SUNDARA con checkout menor por cupones.
-    assert B.checkout_range(by_id["ajazz-ak820"]) == (453.90, 460.37)
-    assert B.checkout_range(by_id["ugreen-uno-100w-robot"]) == (795.72, 1005.90)
-    assert B.checkout_range(by_id["hifiman-sundara"]) == (2270.83, 2797.48)
+    assert B.checkout_range(by_id["ajazz-ak820"]) == (478.90, 636.18)  # ronda 56, 26 dic
+    assert B.checkout_range(by_id["ugreen-uno-100w-robot"]) == (1169.94, 1250.90)  # ronda 56, 26 dic
+    assert B.checkout_range(by_id["hifiman-sundara"]) == (3186.97, 3186.97)  # ronda 56, 26 dic
     assert B.checkout_range(by_id["ayn-thor-max"]) == (11509.04, 11509.04)
     assert B.checkout_range(by_id["nintendo-switch-2"]) is None
     assert B.checkout_range(by_id["sony-wh-1000xm5"]) is None

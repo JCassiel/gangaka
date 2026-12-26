@@ -764,15 +764,15 @@ def test_precios_verificados_coinciden_con_la_semilla():
     # Ronda 30 AE (3 productos, verificación en vivo 2 dic 2026,
     # checkout total en Env 1; links del banner SiteStripe/Link Generator).
     assert by_id["ugreen-smart-tag"]["price"]["amount"] == 265.9
-    assert by_id["colmi-r02"]["price"]["amount"] == 431.65
+    assert by_id["colmi-r02"]["price"]["amount"] == 467.84  # ronda 56, 26 dic
     assert by_id["1more-penta-driver-p50"]["price"]["amount"] == 3561.90
     # Ronda 31 (6 productos, verificación en vivo 2 dic 2026).
     assert by_id["cubot-kingkong-es-3"]["price"]["amount"] == 3586.91
     assert by_id["samsung-galaxy-watch9"]["price"]["amount"] == 6129.70
     assert by_id["soundcore-p20i"]["price"]["amount"] == 329.01
-    assert by_id["ajazz-ak820"]["price"]["amount"] == 453.9
-    assert by_id["ugreen-uno-100w-robot"]["price"]["amount"] == 1005.9
-    assert by_id["hifiman-sundara"]["price"]["amount"] == 2797.48
+    assert by_id["ajazz-ak820"]["price"]["amount"] == 478.9  # ronda 56, 26 dic
+    assert by_id["ugreen-uno-100w-robot"]["price"]["amount"] == 1250.9  # ronda 56, 26 dic
+    assert by_id["hifiman-sundara"]["price"]["amount"] == 3186.97  # ronda 56, 26 dic
     assert by_id["xreal-gafas-ar"]["price"]["amount"] == 4870.39
     assert by_id["nintendo-switch-2"]["price"]["amount"] == 10999
     assert by_id["ayn-thor-base"]["price"]["amount"] == 7314.9
@@ -1427,7 +1427,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 522  # +2 obs ronda 55 AE (25 dic)
+    assert len(history) == 530  # +8 obs ronda 56 AE (26 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
