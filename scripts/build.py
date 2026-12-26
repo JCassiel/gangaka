@@ -2753,8 +2753,22 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             '<span class="coupon-vote-status" role="status"></span></p>')
         store_name = html.escape(store.get("name", c["store"]), quote=True)
         valid_until = c.get("valid_until")
-        validity = (f'Hasta el <time datetime="{valid_until}">{format_date_es(valid_until)}</time>'
-                    if valid_until else "Sin fecha confirmada")
+        # Loop 26 dic ronda 05:53: PromoDescuentos muestra «Valido
+        # hasta» por cupon; aqui la cuenta regresiva solo nace de una
+        # vigencia verificada en tienda, nunca se inventa urgencia.
+        if valid_until:
+            try:
+                dias = (date.fromisoformat(valid_until)
+                        - date.fromisoformat(today)).days
+            except ValueError:
+                dias = None
+            vence = (" · vence hoy" if dias == 0 else
+                     " · vence mañana" if dias == 1 else
+                     f" · vence en {dias} días" if dias and dias > 1 else "")
+            validity = (f'Hasta el <time datetime="{valid_until}">'
+                        f'{format_date_es(valid_until)}</time>{vence}')
+        else:
+            validity = "Sin fecha confirmada: no la damos por vigente"
         minimum = (
             f'<p class="coupon-discount">Compra mínima: '
             f'{format_money(c["min_purchase"], c.get("currency", "MXN"))}</p>'
