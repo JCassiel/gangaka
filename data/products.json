@@ -2625,7 +2625,7 @@
  {
   "category": "juegos",
   "external_ids": {
-   "aliexpress": "1005007425908776"
+   "aliexpress": "1005007483079956"
   },
   "id": "gamesir-g8-plus",
   "image": "gamesir-g8-plus.jpg",
@@ -2641,7 +2641,7 @@
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Verificado 25 dic 2026 en AliExpress: la ficha de GameSir Official Store (4.9/5, 660 reseñas, 3,000+ vendidos) marca las variantes G8 Plus, G8 Plus and bag y G8 Plus and case como agotadas y no enviables a México; SiteStripe indica que el artículo no es elegible para afiliados en la región. Era ficha MX$983.72 el 2 dic. Pasa a pendiente sin precio ni link hasta que vuelva stock enviable a México; re-verificar.",
+   "note": "Re-verificado 26 dic 2026 en AliExpress: volvió stock en GameSir Official Store (item 1005007483079956, 4.8/5, 160 reseñas, 1,000+ vendidos, quedan 3, envío gratis, entrega estimada 6–12 ene 2027), pero a ficha MX$1,403.90 y checkout MX$1,864.79 sin Coins (impuestos MX$460.89), muy por encima de la ficha de MX$983.72 del 2 dic. Link SiteStripe verificado aterrizando en esa ficha (guardado en docs/SCOUTING_RONDA_56_2026-12-26.md), pero NO se carga: no pasa la regla de buen precio. Sigue pendiente sin precio ni link en el catálogo hasta que baje a precio de ganga; re-verificar.",
    "source": null,
    "source_date": null,
    "status": "pending"
@@ -3913,7 +3913,7 @@
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Re-verificado 25 dic 2026 en AliExpress México: sigue sin listado comprable de 1MORE Flagship Store/Official Store (solo aparecen S20/S20 Ultra y otros modelos). Era ficha MX$647.84 el 2 dic. Sigue pendiente sin precio ni link hasta que vuelva el listado oficial; re-verificar.",
+   "note": "Re-verificado 26 dic 2026 en AliExpress México: sigue sin listado comprable de 1MORE Flagship Store/Official Store (solo aparecen S20/S20 Ultra y otros modelos). Era ficha MX$647.84 el 2 dic. Sigue pendiente sin precio ni link hasta que vuelva el listado oficial; re-verificar.",
    "source": null,
    "source_date": null,
    "status": "pending"
@@ -4179,7 +4179,7 @@
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Verificado 25 dic 2026 en AliExpress: la ficha (item 1005011938529952, antes XIAOMI Authorized Store) devuelve 404 tras recargar; ya no es comprable por ese listado. Era ficha MX$8,379.90 el 2 dic. Pasa a pendiente sin precio ni link hasta encontrar listado oficial/autorizado vivo; re-verificar.",
+   "note": "Re-verificado 26 dic 2026 en AliExpress: la ficha anterior (item 1005011938529952, XIAOMI Authorized Store) sigue en 404 y las búsquedas solo devuelven accesorios y otros modelos (POCO X8, no Pro); sin listado oficial/autorizado vivo comprable. Era ficha MX$8,379.90 el 2 dic. Sigue pendiente sin precio ni link; re-verificar.",
    "source": null,
    "source_date": null,
    "status": "pending"
@@ -4309,15 +4309,15 @@
   "name": "COLMI R02 Smart Ring",
   "niche": "fitness",
   "price": {
-   "amount": 431.65,
-   "checkout_max": 463.9,
-   "checkout_min": 431.65,
+   "amount": 467.84,
+   "checkout_max": 623.12,
+   "checkout_min": 467.84,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "ColMi official store, 96.6% positivas, 7,386 seguidores. 4.6/5 (88 reseñas), 900+ vendidos. Lista MX$1,405.78 (69% OFF). Variante verificada: Black, talla 9 (tallas 8, 10, 11 y 12 agotadas en negro). Anillo inteligente con pantalla, monitoreo de salud y modos deporte. Envío gratis, entrega 10–15 dic. Checkout verificado MX$463.90 — el total es MAYOR que la ficha por impuestos (MX$116.56); en AliExpress el impuesto varía por producto y el precio final varía por cuenta y cupones. Ojo: el COLMI R12 ya está cargado; este es el R02, modelo distinto. Verificado en vivo 2 dic 2026.",
+   "note": "ColMi official store. 4.6/5 (82 reseñas), 800+ vendidos, quedan 3 al verificar. Lista MX$1,412.45. Variante verificada: Black, talla 9. Anillo inteligente con pantalla, monitoreo de salud y modos deporte. Envío gratis, entrega estimada 6–12 ene 2027. Checkout verificado MX$623.12 sin Coins (impuestos MX$155.28; con Coins de la cuenta MX$618.46): el total es mayor que la ficha por impuestos y varía por cuenta. Subió desde la ficha de MX$431.65 del 2 dic. Ojo: el COLMI R12 ya está cargado; este es el R02, modelo distinto. Verificado en vivo 26 dic 2026.",
    "source": "AliExpress — ColMi official store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-26",
    "status": "verified"
   },
   "stores": [
@@ -4443,15 +4443,15 @@
   "name": "AJAZZ AK820 Teclado Mecánico",
   "niche": "tech",
   "price": {
-   "amount": 453.9,
-   "checkout_max": 460.37,
-   "checkout_min": 453.9,
+   "amount": 478.9,
+   "checkout_max": 636.18,
+   "checkout_min": 478.9,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "AJAZZ Flagship Store (Brand+, catálogo solo AJAZZ). 4.9/5 (1,222 reseñas), 5,000+ vendidos. Lista MX$997.66. Variante verificada: AK820 wired negra (hay más colores). 14 disponibles. Teclado mecánico 75% con perilla de control. Envío gratis, entrega 10–15 dic. Checkout verificado MX$460.37; el precio final varía por cuenta y cupones. El listado más barato MX$449.90 (Sketch-Gear) no es oficial. Verificado en vivo 2 dic 2026.",
-   "source": "AliExpress — AJAZZ Flagship Store",
-   "source_date": "2026-12-02",
+   "note": "Ajazz Official Store. 4.9/5 (3,218 reseñas), 10,000+ vendidos, quedan 4 al verificar. Lista MX$997.71. Variante verificada: AK820-Black (hay más variantes AK820/AK820 Pro). Teclado mecánico 75% con perilla de control. Envío gratis, entrega estimada 6–12 ene 2027. Checkout verificado MX$636.18 sin Coins (impuestos MX$157.28; con ahorro/Coins de la cuenta MX$626.61); el total es mayor que la ficha por impuestos y varía por cuenta. Subió desde la ficha de MX$453.90 del 2 dic. Verificado en vivo 26 dic 2026.",
+   "source": "AliExpress — Ajazz Official Store",
+   "source_date": "2026-12-26",
    "status": "verified"
   },
   "stores": [
@@ -4471,15 +4471,15 @@
   "name": "UGREEN Uno 100W Robot",
   "niche": "tech",
   "price": {
-   "amount": 1005.9,
-   "checkout_max": 1005.9,
-   "checkout_min": 795.72,
+   "amount": 1250.9,
+   "checkout_max": 1250.9,
+   "checkout_min": 1169.94,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (201 reseñas), 900+ vendidos. Lista MX$2,011.80. Variante verificada: US Plug 100W Black (la correcta para México). Cargador GaN de 100 W con pantalla que muestra expresiones, 3 USB-C + 1 USB-A. Envío gratis, entrega 19–30 dic — PLAZO LARGO. Checkout verificado MX$795.72; el precio final varía por cuenta y cupones. Verificado en vivo 2 dic 2026.",
+   "note": "Ugreen Official Store. 5.0/5 (179 reseñas), 800+ vendidos. Lista MX$2,084.83 (39% OFF). Variante verificada: US Plug 100W Black (la correcta para México; también EU Plug). Cargador GaN de 100 W con pantalla que muestra expresiones, 3 USB-C + 1 USB-A. Envío gratis, entrega estimada 8–17 ene 2027. Checkout verificado MX$1,169.94 sin Coins (descuento del vendedor −MX$80.96, sin línea de impuestos separada); el total varía por cuenta. Subió desde la ficha de MX$1,005.90 del 2 dic (checkout de entonces MX$795.72). Verificado en vivo 26 dic 2026.",
    "source": "AliExpress — Ugreen Official Store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-26",
    "status": "verified"
   },
   "stores": [
@@ -4499,15 +4499,15 @@
   "name": "HIFIMAN SUNDARA",
   "niche": "tech",
   "price": {
-   "amount": 2797.48,
-   "checkout_max": 2797.48,
-   "checkout_min": 2270.83,
+   "amount": 3186.97,
+   "checkout_max": 3186.97,
+   "checkout_min": 3186.97,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Hifiman Official Store, 97.1% positivas, 18.2K seguidores. 4.8/5 (323 reseñas), 1,000+ vendidos. Lista MX$10,324.73. Variante verificada: Original Headband. Audífonos open-back de planar magnético. Máx. 3 piezas por comprador. Envío gratis, entrega 11–20 dic. Checkout verificado MX$2,270.83; el precio final varía por cuenta y cupones. El SUNDARA Closed-Back (MX$1,957.60) es otro modelo, no este. Verificado en vivo 2 dic 2026.",
+   "note": "Hifiman Official Store. 4.8/5 (254 reseñas), 1,000+ vendidos, quedan 3 al verificar. Lista MX$10,403.37. Variante verificada: Original Headband (también Upgraded Headband). Audífonos open-back de planar magnético. Envío gratis, entrega estimada 7–14 ene 2027. Checkout verificado MX$3,186.97 sin Coins (con Coins de la cuenta MX$3,129.89, sin línea de impuestos separada); el total varía por cuenta. Subió desde la ficha de MX$2,797.48 del 2 dic (checkout de entonces MX$2,270.83). El SUNDARA Closed-Back es otro modelo, no este. Verificado en vivo 26 dic 2026.",
    "source": "AliExpress — Hifiman Official Store",
-   "source_date": "2026-12-02",
+   "source_date": "2026-12-26",
    "status": "verified"
   },
   "stores": [

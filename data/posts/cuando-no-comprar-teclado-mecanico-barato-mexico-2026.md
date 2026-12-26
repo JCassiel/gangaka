@@ -4,7 +4,7 @@ date: 2026-12-19
 updated: 2026-12-19
 type: listicle
 title: "¿Teclado mecánico barato? Cuándo te conviene uno de membrana"
-description: "Teclado mecánico barato sí, pero revisa la ñ, el cable y el pad numérico. Verificados en Gangaka desde MX$453.90 en tiendas oficiales."
+description: "Teclado mecánico barato sí, pero revisa la ñ, el cable y el pad numérico. Verificados en Gangaka desde MX$478.90 en tiendas oficiales."
 image: cuando-no-comprar-teclado-mecanico-barato-mexico-2026.jpg
 image_alt: "AJAZZ AK820 Teclado Mecánico, Logitech Combo MK250 Teclado + Mouse"
 image_credit: "Montaje de Gangaka con fotos del catálogo"
@@ -17,7 +17,7 @@ Las guías de teclados mecánicos en México comparan modelos de MX$699 a MX$2,6
 
 | Producto | Precio verificado | Fecha | Tienda | Para quién |
 |---|---|---|---|---|
-| [AJAZZ AK820 mecánico 75% con perilla](/producto/ajazz-ak820/) | MX$453.90 en ficha, MX$460.37 en checkout | 2 dic 2026 | AJAZZ Flagship Store en AliExpress | Primer mecánico para jugar y escribir en escritorio fijo: con cable, sin pad numérico |
+| [AJAZZ AK820 mecánico 75% con perilla](/producto/ajazz-ak820/) | MX$478.90 en ficha, MX$636.18 en checkout sin Coins | 26 dic 2026 | Ajazz Official Store en AliExpress | Primer mecánico para jugar y escribir en escritorio fijo: con cable, sin pad numérico |
 | [Logitech Combo MK250 teclado + mouse Bluetooth](/producto/logitech-combo-mk250/) | MX$462.44 | 2 dic 2026 | Tienda oficial Logitech en Mercado Libre | Oficina y clases: no es mecánico, pero es inalámbrico, con garantía local y envío FULL |
 
 Fíjate en la trampa de la comparación: por casi el mismo dinero, uno te da switches mecánicos con cable desde China y el otro te da membrana inalámbrica con devolución local. No compiten; resuelven problemas distintos.
@@ -29,10 +29,10 @@ Fíjate en la trampa de la comparación: por casi el mismo dinero, uno te da swi
 - **Cuando lo quieres inalámbrico.** La variante verificada del AK820 es con cable (wired). Si tu escritorio es laptop + tablet + celular, un combo Bluetooth como el MK250 encaja mejor aunque no sea mecánico.
 - **Cuando el ruido importa.** Un mecánico barato en oficina compartida, clases en línea o cuarto con alguien durmiendo puede ser insoportable; el tipo de switch decide el ruido y en este rango no siempre puedes cambiarlo.
 - **Cuando necesitas garantía local y devolución fácil.** En AliExpress la garantía práctica es la disputa, no un centro de servicio en tu ciudad; el detalle está en [garantía en México: tienda oficial vs AliExpress](/blog/garantia-mexico-tienda-oficial-vs-aliexpress-2026/).
-- **Cuando el «descuento» no tiene fecha.** La ficha del AK820 marcaba lista MX$997.66 el 2 dic: compara contra el total en checkout (MX$460.37 verificado) y usa el método de [cómo detectar un descuento falso](/blog/como-detectar-descuento-falso-mexico-2026/) antes de pagar; en AliExpress el total puede subir por impuestos, como explica [por qué AliExpress cobra más en el checkout](/blog/por-que-aliexpress-cobra-mas-en-checkout-mexico-2026/).
+- **Cuando el «descuento» no tiene fecha.** La ficha del AK820 marcaba lista MX$997.71 el 26 dic: compara contra el total en checkout (MX$636.18 sin Coins verificado) y usa el método de [cómo detectar un descuento falso](/blog/como-detectar-descuento-falso-mexico-2026/) antes de pagar; en AliExpress el total puede subir por impuestos, como explica [por qué AliExpress cobra más en el checkout](/blog/por-que-aliexpress-cobra-mas-en-checkout-mexico-2026/).
 
 ## Cuándo SÍ
 
-Si tu escritorio es fijo, juegas o escribes mucho y quieres sentir el salto a mecánico sin pasar de MX$500, el AK820 verificado a MX$453.90 en ficha (MX$460.37 en checkout el 2 dic, tienda oficial AJAZZ, 4.9/5 con 1,222 reseñas) es la entrada sensata del catálogo. Si en cambio tu problema es trabajar sin cables y con respaldo local, el combo MK250 a MX$462.44 verificado el 2 dic en la tienda oficial Logitech resuelve teclado y mouse de una vez.
+Si tu escritorio es fijo, juegas o escribes mucho y quieres sentir el salto a mecánico sin pasar de MX$500, el AK820 verificado a MX$478.90 en ficha (MX$636.18 en checkout sin Coins el 26 dic, tienda oficial AJAZZ, 4.9/5 con 3,218 reseñas) es la entrada sensata del catálogo. Si en cambio tu problema es trabajar sin cables y con respaldo local, el combo MK250 a MX$462.44 verificado el 2 dic en la tienda oficial Logitech resuelve teclado y mouse de una vez.
 
 ¿Armando escritorio completo? Revisa el orden de compra en el [setup home office en México](/blog/setup-home-office-mexico-2026/) antes de gastar en lo vistoso.

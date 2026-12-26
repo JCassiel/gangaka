@@ -4376,5 +4376,73 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 467.84,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "colmi-r02",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 623.12,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "colmi-r02",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 478.9,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "ajazz-ak820",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 636.18,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "ajazz-ak820",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1250.9,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "ugreen-uno-100w-robot",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1169.94,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "ugreen-uno-100w-robot",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3186.97,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "hifiman-sundara",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 3186.97,
+  "currency": "MXN",
+  "date": "2026-12-26",
+  "product_id": "hifiman-sundara",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
