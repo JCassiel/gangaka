@@ -35,6 +35,8 @@ Segunda: **¿el precio final incluye envío e impuestos?** Un descuento de MX$30
 
 Enero también es temporada de cupones con fecha de caducidad corta. Un buen cupón dice tres cosas sin letra chica escondida: **hasta cuándo vale, desde cuánto aplica y cuánto descuenta como máximo**. Si falta alguna, trátalo como anuncio, no como ahorro. En nuestra sección de [cupones](/cupones/) solo dejamos los que traen vigencia visible, y cuando vencen, se van: un cupón muerto que sigue publicado solo sirve para hacerte perder tiempo en el checkout.
 
+**Revisión 25 de diciembre de 2026:** antes de usar cualquier cupón de enero, confirma tres datos en la tienda: **fecha de fin visible, compra mínima y tope de descuento**. Si uno falta, no lo cuentes en tu presupuesto. En [cupones con vigencia](/cupones/?utm_source=blog&utm_medium=rebajas-enero) dejamos solo promos con esos datos a la vista y marcamos las que no traen vigencia confirmada, para que no pierdas tiempo en el checkout.
+
 Otro truco común: el cupón que «descuenta» sobre un precio ya subido. Por eso el orden correcto es siempre el mismo: primero compara el precio final contra el historial, y al final suma el cupón. Nunca al revés.
 
 ## Cuándo NO comprar en rebajas
