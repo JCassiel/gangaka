@@ -10,3 +10,6 @@ def test_cupones_en_corto_honesto():
     assert "2 promos" in html and "2026-12-20" in html and "1 sin vigencia" in html
     assert B.coupons_quick_html([])==""
     assert "{{{ coupons_quick_html }}}" in (ROOT/"src/templates/cupones.html").read_text()
+def test_cupones_enlaza_rebajas_enero():
+    html=(ROOT/"src/templates/cupones.html").read_text()
+    assert "/blog/rebajas-enero-mexico-porcentaje-inflado-guia-2027/?utm_source=cupones" in html
