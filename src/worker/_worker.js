@@ -312,7 +312,7 @@ export default {
         const scoreKey = `comunidad:puntos:${day}:${alias}`;
         const cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
         await env.CLICS_KV.put(scoreKey, String(Math.min(cur + pts, 60)), { expirationTtl: 60*60*24*8 });
-        await env.CLICS_KV.put(`comunidad:perfil:${alias}`, JSON.stringify({ alias, emoji }), { expirationTtl: 60*60*24*180 });
+        // KV 26 dic: sin put de perfil por accion; el emoji viaja en feed/comentario.
         let comentarioId = null;
         if ((action === "comentario" || action === "respuesta") && text.length >= 3) {
           const key = `comunidad:comentarios:${product}`;
@@ -378,15 +378,22 @@ export default {
     }
     if (url.pathname === "/api/comunidad" && request.method === "GET") {
       if (!env.CLICS_KV) return Response.json({ podio: [], feed: [], comentarios: [] });
-      const product = url.searchParams.get("product") || "";
+      const productRaw = url.searchParams.get("product") || "";
+      const product = /^[a-z0-9][a-z0-9-]{0,99}$/.test(productRaw) ? productRaw : "";
+      // KV 26 dic: respuesta publica cacheada en el edge 120 s; las
+      // visitas repetidas no tocan KV (frescura de minutos, aceptada).
+      const cacheKey = new Request(url.origin + "/api/comunidad?product=" + product);
+      const edgeCache = (typeof caches !== "undefined" && caches.default) ? caches.default : null;
+      if (edgeCache) { const hit = await edgeCache.match(cacheKey); if (hit) return hit; }
       const day = todayUTC();
       const counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
       const podio = Object.entries(counts).map(([alias, points]) => ({ alias, points }))
         .sort((a, b) => b.points - a.points).slice(0, 10);
-      for (const item of podio) {
-        try { item.emoji = JSON.parse(await env.CLICS_KV.get(`comunidad:perfil:${item.alias}`) || "{}").emoji || "🦝"; } catch (e) { item.emoji = "🦝"; }
-      }
       const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
+      // Emoji del podio desde el propio feed: cero get de perfil.
+      const emojiPorAlias = {};
+      for (const x of feed) if (x.alias && x.emoji && !emojiPorAlias[x.alias]) emojiPorAlias[x.alias] = x.emoji;
+      for (const item of podio) item.emoji = emojiPorAlias[item.alias] || "🦝";
       const comentarios = (product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : []).filter((c) => !c.hidden);
       let estrellas = { promedio: 0, total: 0 };
       if (product) {
@@ -399,8 +406,10 @@ export default {
       for (const x of hoy) porProducto[x.product] = (porProducto[x.product] || 0) + 1;
       const caliente = Object.entries(porProducto).map(([product, actividad]) => ({ product, actividad }))
         .sort((a, b) => b.actividad - a.actividad).slice(0, 8);
-      return Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente, estrellas },
-        { headers: { "Cache-Control": "no-store" } });
+      const resp = Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente, estrellas },
+        { headers: { "Cache-Control": "public, max-age=120, s-maxage=120" } });
+      if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
+      return resp;
     }
     // Cabeceras de seguridad en cada respuesta estática (loop nocturno
     // 14 dic 2026, mismo set que TrabajaIA; sin CSP a propósito por

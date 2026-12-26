@@ -4241,3 +4241,12 @@ def test_cupones_te_funciono_y_fallback_sello_vencido(tmp_path):
     assert 'data-coupon-store hidden' in page
     assert "utm_medium=misma-tienda" in page
     assert "data-coupon-store" in js
+
+
+def test_kv_comunidad_cache_edge_sin_perfil():
+    # KV 26 dic 2026: GET comunidad cacheado en edge y sin get/put de
+    # perfil por accion (el emoji viaja en feed/comentario).
+    worker = (Path(__file__).resolve().parent.parent / "src" / "worker" / "_worker.js").read_text(encoding="utf-8")
+    assert "comunidad:perfil:" not in worker
+    assert "caches.default" in worker
+    assert "max-age=120" in worker
