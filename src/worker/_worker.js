@@ -417,6 +417,16 @@ export default {
     // pasan por aquí.
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
+    // Migrar sesiones HttpOnly anteriores sin consultar KV ni personalizar el HTML.
+    if (/^\/cazadores\/?$/.test(url.pathname) && request.method === "GET") {
+      const cookies = request.headers.get("Cookie") || "";
+      const hasSession = /(?:^|;\s*)gangaka_cuenta=[^;]+/.test(cookies);
+      const hasHint = /(?:^|;\s*)__Host-gangaka_hint=1(?:;|$)/.test(cookies);
+      if (hasSession !== hasHint) {
+        headers.set("Cache-Control", "private, no-store");
+        headers.append("Set-Cookie", cuentaHintG(hasSession));
+      }
+    }
     headers.set("X-Frame-Options", "DENY");
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -455,8 +465,19 @@ function cuentaCookieG(request){
   const raw=(request.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(CUENTA_COOKIE_G+"="));
   return raw?decodeURIComponent(raw.slice(CUENTA_COOKIE_G.length+1)):null;
 }
+// Indicio sin identidad ni autoridad. Solo la sesión en KV autentica.
+function cuentaHintG(active) {
+  return "__Host-gangaka_hint=" + (active ? "1" : "") +
+    "; Path=/; Secure; SameSite=Lax; Max-Age=" + (active ? 90*86400 : 0);
+}
 async function cuentaG(request,env,url){
   const j=(d,st=200,h={})=>Response.json(d,{status:st,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex",...h}});
+  function sessionResponse(data, cookie, active) {
+    const response = j(data);
+    response.headers.append("Set-Cookie", cookie);
+    response.headers.append("Set-Cookie", cuentaHintG(active));
+    return response;
+  }
   try{
     if(!env.CLICS_KV) return j({ok:false,error:"Cuenta aún no disponible."},503);
     if(url.pathname==="/api/cuenta/google"&&request.method==="POST"){
@@ -467,7 +488,7 @@ async function cuentaG(request,env,url){
       await env.CLICS_KV.put("cuenta:sesion:"+sid,JSON.stringify({sub:p.sub,nombre}),{expirationTtl:90*86400});
       const perfil=JSON.parse(await env.CLICS_KV.get("cuenta:v1:"+p.sub)||"null");
       const cookie=CUENTA_COOKIE_G+"="+encodeURIComponent(sid)+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(90*86400);
-      return j({ok:true,nombre,perfil},{"Set-Cookie":cookie});
+      return sessionResponse({ok:true,nombre,perfil}, cookie, true);
     }
     const sid=cuentaCookieG(request);
     const sesion=sid?JSON.parse(await env.CLICS_KV.get("cuenta:sesion:"+sid)||"null"):null;
@@ -476,6 +497,10 @@ async function cuentaG(request,env,url){
       const perfil=JSON.parse(await env.CLICS_KV.get("cuenta:v1:"+sesion.sub)||"null");
       return j({ok:true,conectado:true,nombre:sesion.nombre,perfil});
     }
+    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
+      if(sid && sesion) await env.CLICS_KV.delete("cuenta:sesion:"+sid);
+      return sessionResponse({ok:true}, CUENTA_COOKIE_G+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0", false);
+    }
     if(!sesion) return j({ok:false,error:"Inicia sesión con Google."},401);
     if(url.pathname==="/api/cuenta/perfil"&&request.method==="POST"){
       const body=await request.json().catch(()=>({}));
@@ -483,10 +508,6 @@ async function cuentaG(request,env,url){
       const perfil={alias:String(p.alias||"").slice(0,40),emoji:String(p.emoji||"🦊").slice(0,4)};
       await env.CLICS_KV.put("cuenta:v1:"+sesion.sub,JSON.stringify(perfil));
       return j({ok:true});
-    }
-    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
-      if(sid) await env.CLICS_KV.delete("cuenta:sesion:"+sid);
-      return j({ok:true},{"Set-Cookie":CUENTA_COOKIE_G+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});
     }
     return j({ok:false,error:"Ruta no encontrada."},404);
   }catch(e){ return j({ok:false,error:"No se pudo verificar la cuenta."},400); }

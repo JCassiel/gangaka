@@ -1237,6 +1237,16 @@
 
   function initWebVitals() {
     if (!("PerformanceObserver" in window) || !navigator.sendBeacon) return;
+    // Una decisión por sesión de pestaña. Sin almacenamiento, omitir RUM.
+    try {
+      const key = "gangaka:vitals:v1";
+      let sample = sessionStorage.getItem(key);
+      if (sample === null) {
+        sample = Math.random() < 0.10 ? "1" : "0";
+        sessionStorage.setItem(key, sample);
+      }
+      if (sample !== "1") return;
+    } catch { return; }
     let lcp = null, cls = 0, inp = null, sent = false;
     try {
       const lcpObs = new PerformanceObserver(list => {
@@ -2646,7 +2656,9 @@ box.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.
     google.accounts.id.renderButton(btn,{type:'standard',shape:'pill',theme:'outline',text:'continue_with',size:'large',locale:'es'});
   }
   var sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.async=true; sc.defer=true; sc.onload=init; document.head.appendChild(sc);
-  fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.perfil);}).catch(function(){});
+  if (document.cookie.split(';').some(c => c.trim() === '__Host-gangaka_hint=1')) {
+    fetch('/api/cuenta').then(function(r){return r.json();}).then(function(d){if(d.conectado) conectado(d.perfil);}).catch(function(){});
+  }
 })();
 
 
