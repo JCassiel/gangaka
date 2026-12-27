@@ -22,3 +22,13 @@ def test_cupones_en_corto_avisa_revision_vieja():
     assert "más de dos" in html and "/hoy/?utm_source=cupones" in html
     fresh=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
     assert "más de dos" not in fresh
+def test_cupones_vence_pronto_solo_con_vigencia_verificada():
+    from datetime import date, timedelta
+    pronto=(date.fromisoformat(B.hoy_mexico())+timedelta(days=2)).isoformat()
+    html=B.coupons_quick_html([
+        {"source_date":B.hoy_mexico(),"valid_until":pronto},
+        {"source_date":B.hoy_mexico(),"valid_until":None}])
+    assert "1 vence en 3 días o menos" in html
+    assert "t.me/gangakaoficial?utm_source=cupones" in html
+    sin=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
+    assert "en 3 días o menos" not in sin

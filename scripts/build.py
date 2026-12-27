@@ -2713,6 +2713,21 @@ def coupons_quick_html(coupons: list) -> str:
                  - date.fromisoformat(latest)).days > 14
     except ValueError:
         stale = False
+    # Loop 27 dic 2026 07:53: PromoDescuentos destaca cupones que
+    # vencen hoy/manana; aqui el conteo «vencen pronto» solo nace de
+    # una vigencia verificada registrada (valid_until), nunca de la
+    # fecha de revision, para no inventar urgencia.
+    try:
+        _hoy = date.fromisoformat(hoy_mexico())
+        vence_pronto = sum(
+            1 for c in active if c.get("valid_until")
+            and 0 <= (date.fromisoformat(c["valid_until"]) - _hoy).days <= 3)
+    except ValueError:
+        vence_pronto = 0
+    pronto = (f' <strong>{vence_pronto} '
+              f'{"vence" if vence_pronto == 1 else "vencen"} en 3 días o menos</strong> '
+              'según la vigencia registrada por la tienda.'
+              if vence_pronto else "")
     aviso = (' <strong>Ojo:</strong> esa revisión ya tiene más de dos '
              'semanas; alguna promo puede haber vencido. '
              '<a href="/hoy/?utm_source=cupones&amp;utm_medium=en-corto-vencido">'
@@ -2721,7 +2736,9 @@ def coupons_quick_html(coupons: list) -> str:
     return (f'<p class="section-note"><strong>En corto:</strong> '
             f'{len(active)} promos listadas, revisión más reciente el '
             f'{latest}; {sin_fecha} sin vigencia confirmada por la tienda. '
-            f'Confirma el descuento en checkout antes de pagar.{aviso}</p>')
+            f'Confirma el descuento en checkout antes de pagar.{pronto}{aviso} '
+            '<a href="https://t.me/gangakaoficial?utm_source=cupones&amp;utm_medium=en-corto" '
+            'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 
 
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
