@@ -17,3 +17,8 @@ def test_hoy_enlaza_cupones_y_rebajas():
     html=(ROOT/"src/templates/hoy.html").read_text()
     assert "/cupones/?utm_source=hoy" in html
     assert "/blog/rebajas-enero-mexico-porcentaje-inflado-guia-2027/?utm_source=hoy" in html
+def test_cupones_en_corto_avisa_revision_vieja():
+    html=B.coupons_quick_html([{"source_date":"2026-12-02","valid_until":None}])
+    assert "más de dos" in html and "/hoy/?utm_source=cupones" in html
+    fresh=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
+    assert "más de dos" not in fresh

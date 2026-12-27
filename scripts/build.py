@@ -2689,10 +2689,24 @@ def coupons_quick_html(coupons: list) -> str:
         return ""
     latest = max(c["source_date"] for c in active if c.get("source_date"))
     sin_fecha = sum(1 for c in active if not c.get("valid_until"))
+    # Loop 27 dic 2026: si la revision mas reciente ya paso 14 dias,
+    # decirlo arriba y dar salida a gangas recientes en vez de que el
+    # visitante persiga promos posiblemente vencidas (Promodescuentos
+    # muestra vigencia por cupon; aqui no se inventa ninguna).
+    try:
+        stale = (date.fromisoformat(hoy_mexico())
+                 - date.fromisoformat(latest)).days > 14
+    except ValueError:
+        stale = False
+    aviso = (' <strong>Ojo:</strong> esa revisión ya tiene más de dos '
+             'semanas; alguna promo puede haber vencido. '
+             '<a href="/hoy/?utm_source=cupones&amp;utm_medium=en-corto-vencido">'
+             'Ver gangas verificadas recientes</a>.'
+             if stale else "")
     return (f'<p class="section-note"><strong>En corto:</strong> '
             f'{len(active)} promos listadas, revisión más reciente el '
             f'{latest}; {sin_fecha} sin vigencia confirmada por la tienda. '
-            f'Confirma el descuento en checkout antes de pagar.</p>')
+            f'Confirma el descuento en checkout antes de pagar.{aviso}</p>')
 
 
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
