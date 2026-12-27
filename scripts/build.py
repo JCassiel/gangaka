@@ -2806,7 +2806,19 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             validity = (f'Hasta el <time datetime="{valid_until}">'
                         f'{format_date_es(valid_until)}</time>{vence}')
         else:
-            validity = "Sin fecha confirmada: no la damos por vigente"
+            # Loop 27 dic 2026 05:53: PromoDescuentos da vigencia por
+            # cupon; sin fecha de tienda no inventamos una, pero si
+            # decimos cuando la retiramos nosotros (revision + 31 dias,
+            # active_coupons la deja de mostrar) si no se reverifica.
+            try:
+                retira = (date.fromisoformat(c["source_date"])
+                          + timedelta(days=31)).isoformat()
+                validity = ("Sin fecha confirmada: no la damos por vigente"
+                            f' · la retiramos el <time datetime="{retira}">'
+                            f'{format_date_es(retira)}</time> '
+                            "si no se reverifica")
+            except (KeyError, ValueError):
+                validity = "Sin fecha confirmada: no la damos por vigente"
         minimum = (
             f'<p class="coupon-discount">Compra mínima: '
             f'{format_money(c["min_purchase"], c.get("currency", "MXN"))}</p>'

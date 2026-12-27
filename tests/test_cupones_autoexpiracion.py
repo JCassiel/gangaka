@@ -19,3 +19,16 @@ def test_con_vigencia_manda_la_fecha():
     c = dict(BASE, valid_until="2027-02-01")
     assert B.active_coupons([c], "2027-01-15") == [c]
     assert B.active_coupons([c], "2027-02-02") == []
+
+
+def test_tarjeta_sin_vigencia_dice_cuando_la_retiramos():
+    c = {"id": "x", "store": "ml", "title": "Promo", "code": None,
+         "valid_until": None, "source_date": "2026-12-02",
+         "verified_in": "listing", "source_products": [],
+         "discount_amount": None, "discount_percent": None,
+         "min_purchase": None, "note": ""}
+    html = B.coupons_list_html([c], {"ml": {"name": "Mercado Libre"}}, {})
+    # 2 dic + 31 dias = 2 ene: ese dia active_coupons ya no la muestra.
+    assert 'datetime="2027-01-02"' in html
+    assert "si no se reverifica" in html
+    assert B.active_coupons([c], "2027-01-02") == []
