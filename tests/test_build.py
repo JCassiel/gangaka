@@ -4167,6 +4167,12 @@ def test_cupon_frescura_muestra_fecha_real_y_aviso():
     old = B.coupon_freshness_html(coupon, "2027-01-04")
     assert "Pendiente de volver a verificar" in old
     assert "confirma las condiciones en checkout" in old.lower()
+    # v3.4.42: ahorro efectivo en la compra minima, solo aritmetica.
+    assert "12.5% real" in B.coupon_effective_html(
+        {"discount_amount": 150, "min_purchase": 1200})
+    assert "$150" in B.coupon_effective_html(
+        {"discount_percent": 10, "discount_cap": 300, "min_purchase": 1500})
+    assert B.coupon_effective_html({"discount_amount": 150}) == ""
 
 
 def test_hub_cupones_por_tienda(tmp_path):

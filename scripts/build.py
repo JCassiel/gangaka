@@ -2747,6 +2747,30 @@ def coupons_quick_html(coupons: list) -> str:
             'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 
 
+def coupon_effective_html(coupon: dict) -> str:
+    """Ahorro efectivo en la compra minima (loop 27 dic 2026 15:53,
+    v3.4.42; PromoDescuentos compara el % real): monto fijo -> % real
+    sobre el minimo; % con tope -> monto que da en el minimo. Solo
+    aritmetica de condiciones registradas, sin prometer aplicacion."""
+    minimo = coupon.get("min_purchase")
+    if not minimo:
+        return ""
+    cur = coupon.get("currency", "MXN")
+    if coupon.get("discount_amount") is not None:
+        pct = 100 * coupon["discount_amount"] / minimo
+        return (f'<p class="coupon-note">En la compra mínima eso es '
+                f'<strong>{pct:g}% real</strong> de ahorro si aplica '
+                f'en checkout.</p>')
+    if coupon.get("discount_percent") is not None:
+        monto = minimo * coupon["discount_percent"] / 100
+        if coupon.get("discount_cap") is not None:
+            monto = min(monto, coupon["discount_cap"])
+        return (f'<p class="coupon-note">En la compra mínima daría '
+                f'<strong>{format_money(monto, cur)}</strong> si aplica '
+                f'en checkout.</p>')
+    return ""
+
+
 def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -> str:
     """Lista de cupones vigentes (P0-8) con tienda, descuento, vigencia,
     verificación y productos de origen."""
@@ -2857,7 +2881,7 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
             f"<h3>{html.escape(c['title'])}</h3>"
             f'<div class="coupon-code-row">{code_html}</div>'
             f"{coupon_seal_html(c, detail=False) if c.get('verified_in') == 'checkout' else ''}"
-            f'{minimum}<p class="coupon-valid">{validity}</p>'
+            f'{minimum}{coupon_effective_html(c)}<p class="coupon-valid">{validity}</p>'
             f'{coupon_freshness_html(c, today)}'
             '<details class="coupon-evidence"><summary>Condiciones y fuentes</summary>'
             + (f'<p class="coupon-note">{html.escape(coupon_discount_text(c))}</p>'
