@@ -449,12 +449,27 @@ def validate_coupons(coupons: list, store_ids: set, product_ids: set) -> None:
 
 
 def active_coupons(coupons: list, today: str | None = None) -> list:
-    """Cupones vigentes (P0-8): sin fecha de vencimiento publicada, o con
-    vencimiento hoy o después. Los vencidos no se muestran ni entran en
-    la calculadora."""
+    """Cupones vigentes (P0-8): con vencimiento hoy o después, o sin
+    fecha publicada pero revisados hace 30 días o menos. Loop 27 dic
+    2026: una promo sin vigencia confirmada deja de mostrarse sola a
+    los 30 días de su revisión (no se presenta como vigente para
+    siempre); reverificarla actualiza source_date y la revive. Los
+    vencidos no se muestran ni entran en la calculadora."""
     today = today or hoy_mexico()
-    return [c for c in coupons
-            if c.get("valid_until") is None or c["valid_until"] >= today]
+    out = []
+    for c in coupons:
+        if c.get("valid_until"):
+            if c["valid_until"] >= today:
+                out.append(c)
+            continue
+        try:
+            age = (date.fromisoformat(today)
+                   - date.fromisoformat(c["source_date"])).days
+        except (KeyError, ValueError):
+            continue
+        if age <= 30:
+            out.append(c)
+    return out
 
 
 def validate_rates(rates: dict) -> None:
