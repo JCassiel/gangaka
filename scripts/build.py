@@ -3529,7 +3529,8 @@ def product_jsonld(product: dict, site: dict, rates: dict,
     Cortacircuitos de frescura (loop 20 dic 2026): la Offer solo se
     declara si la verificación tiene fecha válida y ≤30 días; pasado
     ese plazo el Product queda sin oferta. El catálogo verifica precios,
-    sin registro estructurado de stock ni vigencia en tienda."""
+    sin registro estructurado de stock: availability solo con
+    verificación ≤14 días, nunca stock viejo afirmado."""
     price = product["price"]
     if price["status"] != "verified" or price["amount"] is None:
         return ""
@@ -3562,6 +3563,14 @@ def product_jsonld(product: dict, site: dict, rates: dict,
             },
         }
     fresh = offer_price_is_recent(price.get("source_date"), today or hoy_mexico())
+    # GSC 27 dic 2026: falta availability en offers. Solo se declara
+    # InStock con verificacion de checkout de <=14 dias (se pudo
+    # comprar entonces); con 15-30 dias la oferta va sin availability,
+    # nunca se afirma stock viejo.
+    if offer_price_is_recent(price.get("source_date"), today or hoy_mexico()) and \
+            (date.fromisoformat(today or hoy_mexico())
+             - date.fromisoformat(price["source_date"])).days <= 14:
+        offer["availability"] = "https://schema.org/InStock"
     data = {
         "@context": "https://schema.org",
         "@type": "Product",

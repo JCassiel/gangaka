@@ -31,3 +31,8 @@ def test_oferta_vencida_se_omite_product_queda():
 def test_sin_fecha_valida_no_hay_oferta():
     assert "offers" not in ld(prod(None))
     assert "offers" not in ld(prod("2026-12-25"))  # fecha futura
+
+def test_availability_solo_con_verificacion_reciente():
+    # GSC 27 dic 2026: availability InStock solo <=14 dias.
+    assert ld(prod("2026-12-10"))["offers"]["availability"] == "https://schema.org/InStock"
+    assert "availability" not in ld(prod("2026-12-05"))["offers"]  # 15 dias
