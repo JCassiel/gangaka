@@ -233,7 +233,7 @@ def test_post_thor_base_titulo_veredicto_historial_y_compra(published_site):
     # JSON-LD Article (plan §3.2) y fecha de actualización.
     assert '"@type": "BlogPosting"' in html_text
     assert '"datePublished": "2026-12-01"' in html_text
-    assert "Precios verificados el 2026-12-21" in html_text
+    assert 'Precios verificados el <time datetime="2026-12-21">' in html_text
     assert "Cassiel" not in html_text
 
 
@@ -704,3 +704,11 @@ def test_validador_rechaza_tablas_html_crudas():
     with pytest.raises(ValueError, match=r"/blog/ejemplo/.*tabla HTML"):
         B.validate_no_tables(body, route)
     B.validate_no_tables("<p>&lt;table&gt;</p><!-- <table> -->", route)
+
+
+
+def test_blog_paginado_descripcion_unica_por_pagina():
+    # Loop 27 dic 2026: 64 páginas compartían meta description.
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert "Página {page} de {total_blog_pages} del blog de Gangaka" in build
+    assert 'blog_desc,' in build

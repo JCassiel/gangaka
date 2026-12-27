@@ -7168,6 +7168,18 @@ def build_site(out_dir: Path) -> dict:
         title = f"Blog — {site['site_name']}"
         if page > 1:
             title = f"Blog, página {page} — {site['site_name']}"
+        # Loop 27 dic 2026: las 64 páginas del blog compartían la misma
+        # meta description; cada página nombra su rango real de posts.
+        if page_posts:
+            blog_desc = (
+                f"Página {page} de {total_blog_pages} del blog de Gangaka: "
+                f"de «{page_posts[0]['display_title'][:60]}» a "
+                f"«{page_posts[-1]['display_title'][:60]}». Precio de hoy, "
+                "mínimo observado y veredicto."
+            )[:170]
+        else:
+            blog_desc = ("Análisis de ofertas verificadas de Gangaka: "
+                         "precio de hoy, mínimo observado y veredicto.")
         pages[path] = render_page(
             site, rates, render_template(blog_index_tpl, {
                 "blog_description": (
@@ -7180,8 +7192,7 @@ def build_site(out_dir: Path) -> dict:
                 [("Inicio", "/"), ("Blog", path)], site["domain"]
             ),
             title,
-            "Análisis de ofertas verificadas de Gangaka: precio de hoy, "
-            "mínimo observado y veredicto.",
+            blog_desc,
             path, "blog",
             og_image=blog_og,
         )
