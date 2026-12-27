@@ -1427,7 +1427,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 530  # +8 obs ronda 56 AE (26 dic)
+    assert len(history) == 536  # +6 obs ronda 57 AE (27 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
