@@ -3659,6 +3659,46 @@ def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
     )
 
 
+def build_hoy_itemlist_jsonld(picks: list[dict], domain: str,
+                              today: str | None = None) -> str:
+    """ItemList de /hoy/ (loop 27 dic ronda 17:53): Product/Offer MXN
+    solo con verificacion <=30 dias y availability solo <=14 dias,
+    misma ventana honesta que product_jsonld (GSC availability)."""
+    today = today or hoy_mexico()
+    elements = []
+    for i, c in enumerate(picks, start=1):
+        item = {
+            "@type": "Product",
+            "name": c["name"],
+            "url": f"https://{domain}{c['detailUrl']}",
+        }
+        if c.get("image"):
+            img = c["image"]
+            item["image"] = img if img.startswith("http") else f"https://{domain}{img}"
+        if offer_price_is_recent(c.get("verified"), today):
+            offer = {
+                "@type": "Offer",
+                "priceCurrency": "MXN",
+                "price": c["price"],
+                "url": f"https://{domain}{c['detailUrl']}",
+            }
+            if (date.fromisoformat(today)
+                    - date.fromisoformat(c["verified"])).days <= 14:
+                offer["availability"] = "https://schema.org/InStock"
+            item["offers"] = offer
+        elements.append({"@type": "ListItem", "position": i, "item": item})
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Gangas de hoy verificadas",
+        "url": f"https://{domain}/hoy/",
+        "numberOfItems": len(elements),
+        "itemListElement": elements,
+    }
+    return ('<script type="application/ld+json">'
+            + json_for_html(data) + "</script>")
+
+
 def build_website_jsonld(site: dict) -> str:
     """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
     ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
@@ -7929,7 +7969,7 @@ def build_site(out_dir: Path) -> dict:
                 "cards_html": "".join(_hoy_card(i + 1, c) for i, c in enumerate(hoy_picks)),
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Hoy", "/hoy/")], site["domain"],
-            ),
+            ) + build_hoy_itemlist_jsonld(hoy_picks, site["domain"]),
             f"Gangas de hoy verificadas — {site['site_name']}",
             "Selección diaria de 5 gangas con precio verificado en MXN, fecha y mínimo observado. Para compartir por WhatsApp.",
             "/hoy/", "hoy",
