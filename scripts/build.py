@@ -2737,6 +2737,12 @@ def coupons_quick_html(coupons: list) -> str:
             f'{len(active)} promos listadas, revisión más reciente el '
             f'{latest}; {sin_fecha} sin vigencia confirmada por la tienda. '
             f'Confirma el descuento en checkout antes de pagar.{pronto}{aviso} '
+            # Loop 27 dic 11:53: PromoDescuentos empuja combinar
+            # codigos con ofertas; aqui salida honesta a /hoy/ sin
+            # afirmar que el cupon aplique a esos productos.
+            '<a href="/hoy/?utm_source=cupones&amp;utm_medium=en-corto-combina">'
+            'Combina: mira las gangas de hoy</a> y prueba el cupón en '
+            'checkout (podría no aplicar). '
             '<a href="https://t.me/gangakaoficial?utm_source=cupones&amp;utm_medium=en-corto" '
             'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 

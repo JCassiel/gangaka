@@ -32,3 +32,7 @@ def test_cupones_vence_pronto_solo_con_vigencia_verificada():
     assert "t.me/gangakaoficial?utm_source=cupones" in html
     sin=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
     assert "en 3 días o menos" not in sin
+
+def test_cupones_combina_con_hoy_sin_promesa():
+    html=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
+    assert "utm_medium=en-corto-combina" in html and "podría no aplicar" in html
