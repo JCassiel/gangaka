@@ -4444,5 +4444,56 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 6663.9,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "hifiman-ananda-nano",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 6663.9,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "hifiman-ananda-nano",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1346.4,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "cubot-gt-5",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1487.77,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "cubot-gt-5",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 458.45,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "cubot-c28",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 506.59,
+  "currency": "MXN",
+  "date": "2026-12-27",
+  "product_id": "cubot-c28",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]
