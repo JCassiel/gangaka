@@ -5748,6 +5748,7 @@ BRAND_TOKENS = {
     "jbl": ("jbl", "JBL"),
     "dreame": ("dreame", "Dreame"),
     "redmi": ("redmi", "Redmi"),
+    "thermalright": ("thermalright", "Thermalright"),
     "cubot": ("cubot", "Cubot"),
     "msi": ("msi", "MSI"),
     "rog": ("rog", "ROG"),

@@ -8,7 +8,7 @@ description: "Por qué seguridad puede retener una batería sin capacidad legibl
 image: que-revisar-antes-comprar-power-bank-vuelos-internacionales-wh-2026.jpg
 image_alt: "Tres baterías portátiles para laptop y viaje sobre fondo claro editorial con acentos lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["ugreen-nexode-130w-20000mah", "ugreen-nexode-165w-25000mah", "vention-power-bank-100w"]
+buy_products: ["ugreen-nexode-130w-20000mah", "vention-power-bank-100w"]
 ---
 
 **Veredicto rápido: para pasar filtros de aeropuerto sin contratiempos, tu power bank debe tener la capacidad impresa y legible en la carcasa (`mAh` y `Wh`), estar debajo de **100 Wh** y viajar siempre en tu equipaje de mano (nunca en la maleta que documentas).**
@@ -24,6 +24,6 @@ buy_products: ["ugreen-nexode-130w-20000mah", "ugreen-nexode-165w-25000mah", "ve
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
 - [UGREEN Nexode 130W 20000mAh](/producto/ugreen-nexode-130w-20000mah/) y [Vention Power Bank 100W 20000mAh](/producto/vention-power-bank-100w/) — formatos viajeros dentro del límite permitido (~74 Wh).
-- [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/) — máxima capacidad común permitida en cabina sin permisos especiales (~92.5 Wh).
+- UGREEN Nexode 165W 25000mAh — máxima capacidad común permitida en cabina sin permisos especiales (~92.5 Wh).
 
 *Nota de verificación: normativa general de baterías de litio en vuelos consultada el 25 de diciembre de 2026 en la [FAA](https://www.faa.gov/hazmat/packsafe/lithium-batteries).*

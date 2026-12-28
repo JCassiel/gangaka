@@ -33,7 +33,7 @@ Aquí el Nexode gana por mucho: 4.9/5 con 266 reseñas y más de 1,000 vendidos,
 
 ## Y si quieres más
 
-Si 20000 mAh se te queda corto, el salto es el [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/): MX$1,497.64 en ficha y MX$1,237.46 en checkout verificado, con 4.8/5 (687 reseñas) y más de 2,000 vendidos. Más capacidad y más potencia por MX$122.49 más que el Nexode 130W en checkout.
+Si 20000 mAh se te queda corto, el salto es el UGREEN Nexode 165W 25000mAh: MX$1,497.64 en ficha y MX$1,237.46 en checkout verificado, con 4.8/5 (687 reseñas) y más de 2,000 vendidos. Más capacidad y más potencia por MX$122.49 más que el Nexode 130W en checkout.
 
 ## Los dos, lado a lado
 

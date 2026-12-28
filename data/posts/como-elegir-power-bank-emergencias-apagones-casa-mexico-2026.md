@@ -8,7 +8,7 @@ description: "Por qué una batería de 20,000 a 25,000 mAh con carga rápida USB
 image: como-elegir-power-bank-emergencias-apagones-casa-mexico-2026.jpg
 image_alt: "Tres baterías portátiles de alta capacidad sobre fondo oscuro editorial con borde lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["ugreen-nexode-165w-25000mah", "ugreen-nexode-130w-20000mah", "vention-power-bank-100w"]
+buy_products: ["ugreen-nexode-130w-20000mah", "vention-power-bank-100w"]
 ---
 
 **Veredicto rápido: si trabajas desde casa o vives en una zona donde se va la luz en temporada de lluvias, tener un *power bank* de **20,000 a 25,000 mAh con USB-C PD de 100 W** guardado a media carga te da varias recargas de celular y horas extra de laptop para terminar una junta o entregar un pendiente.**
@@ -23,7 +23,7 @@ buy_products: ["ugreen-nexode-165w-25000mah", "ugreen-nexode-130w-20000mah", "ve
 
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
-- [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/) — gran reserva para emergencias prolongadas con laptop y teléfonos.
+- UGREEN Nexode 165W 25000mAh — gran reserva para emergencias prolongadas con laptop y teléfonos.
 - [UGREEN Nexode 130W 20000mAh](/producto/ugreen-nexode-130w-20000mah/) y [Vention Power Bank 100W 20000mAh](/producto/vention-power-bank-100w/) — alternativas versátiles para casa y mochila diaria.
 
 *Nota de verificación: recomendaciones generales de preparación y cuidado de baterías consultadas el 25 de diciembre de 2026 en [Ready.gov](https://www.ready.gov/kit).*

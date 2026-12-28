@@ -8,7 +8,7 @@ description: "Cómo elegir un power bank que sí cargue tu laptop, por qué los 
 image: guia-power-banks-laptop-celular-watts-wh-aerolineas-mexico-2026.jpg
 image_alt: "Baterías portátiles de alta potencia para laptop y celular sobre fondo claro editorial con acentos lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["ugreen-nexode-130w-20000mah", "ugreen-nexode-165w-25000mah", "vention-power-bank-100w"]
+buy_products: ["ugreen-nexode-130w-20000mah", "vention-power-bank-100w"]
 ---
 
 **Veredicto rápido: si quieres cargar una laptop con un power bank, olvídate de los mAh y mira primero los watts (W) en un solo puerto USB-C y los watt-hora (Wh) totales. Un power bank barato de 20,000 mAh sin USB Power Delivery de al menos 45–65 W solo va a mantener lento tu teléfono; no va a poder con una laptop. Y si viajas en avión, recuerda el límite internacional de 100 Wh en cabina sin aprobación especial.**
@@ -34,7 +34,7 @@ En esta guía **no incluimos precios** porque varían según tienda y fecha; ent
 |---|---|---|
 | [UGREEN Nexode 130W 20000mAh](/producto/ugreen-nexode-130w-20000mah/) | Balance peso / potencia | Mochila diaria y vuelos frecuentes (~74 Wh) |
 | [Vention Power Bank 100W 20000mAh](/producto/vention-power-bank-100w/) | Alta salida en formato compacto | Laptop ligera + celular en días largos fuera |
-| [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/) | Máxima capacidad permitida en vuelo | Dos dispositivos exigentes o viajes largos (~92.5 Wh) |
+| UGREEN Nexode 165W 25000mAh | Máxima capacidad permitida en vuelo | Dos dispositivos exigentes o viajes largos (~92.5 Wh) |
 
 ## ¿Para quién sí y para quién no conviene un power bank de laptop?
 

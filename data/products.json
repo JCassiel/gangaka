@@ -2742,21 +2742,21 @@
   "id": "ugreen-nexode-165w-25000mah",
   "image": "ugreen-nexode-165w-25000mah.jpg",
   "links": {
-   "aliexpress": "https://s.click.aliexpress.com/e/_c3r9DOVP"
+   "aliexpress": null
   },
   "name": "UGREEN Nexode 165W 25000mAh",
   "niche": "tech",
   "price": {
-   "amount": 1768.9,
-   "checkout_max": 1768.9,
-   "checkout_min": 1653.11,
+   "amount": null,
+   "checkout_max": null,
+   "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Ugreen Official Store (98.6%, 2.6M seguidores). 4.8/5 (674 reseñas), 2,000+ vendidos. Variante verificada: 165W (no 100W/140W 20000mAh). Envío gratis (llega 18–28 dic). Solo quedan 9. Checkout verificado MX$1,653.11 (descuento vendedor −MX$80.41 + Coins −MX$35.38, sin cupón promocional; el precio final varía por cuenta y cupones). Venta inicia 6 dic: precio anunciado MX$1,724.90. Verificado en vivo 5 dic 2026.",
-   "source": "AliExpress — Ugreen Official Store",
-   "source_date": "2026-12-05",
-   "status": "verified"
+   "note": "Re-verificado 28 dic 2026 en AliExpress: la variante 165W sola de UGREEN Official Store (item 1005007182206007) está agotada y no se puede enviar a México («Sold out / This item can't be shipped to your address»); la variante con cargador 100W US es otro paquete y no sustituye esta ficha. Pasa a pendiente sin precio ni link hasta que vuelva stock oficial de la variante 165W (último checkout verificado MX$1,653.11 el 5 dic 2026, ya no vigente).",
+   "source": null,
+   "source_date": null,
+   "status": "pending"
   },
   "stores": [
    "aliexpress"
@@ -3507,15 +3507,15 @@
   "name": "UGREEN Nexode 130W 20000mAh",
   "niche": "tech",
   "price": {
-   "amount": 1540.9,
-   "checkout_max": 1540.9,
-   "checkout_min": 1429.73,
+   "amount": 1552.9,
+   "checkout_max": 1471.86,
+   "checkout_min": 1471.86,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Ugreen Official Store, 98.6% positivas, 2.6M seguidores. 4.9/5 (264 reseñas), 1,000+ vendidos. Variante verificada: 130W, 20000mAh (PB721). Envío gratis (llega 18–28 dic). 81 disponibles. Checkout verificado MX$1,429.73 (descuento vendedor −MX$80.41 + Coins −MX$30.76, sin cupón promocional; el precio final varía por cuenta y cupones). Verificado en vivo 5 dic 2026.",
+   "note": "UGREEN Official Store. 4.9/5 (256 reseñas), 1,000+ vendidos, 73 disponibles. Variante verificada: 130W, 20000mAh (PB721). Lista MX$3,882.25 (ancla inflada; no es descuento real). Ficha MX$1,552.90, envío gratis, entrega estimada 14–22 ene 2027. Checkout verificado MX$1,471.86 sin Coins (descuento del vendedor −MX$81.04, sin impuestos separados); subió desde MX$1,429.73 el 5 dic 2026. El precio final varía por cuenta y cupones. Verificado en vivo 28 dic 2026.",
    "source": "AliExpress — Ugreen Official Store",
-   "source_date": "2026-12-05",
+   "source_date": "2026-12-28",
    "status": "verified"
   },
   "stores": [
@@ -3535,15 +3535,15 @@
   "name": "Vention Power Bank 100W 20000mAh",
   "niche": "tech",
   "price": {
-   "amount": 1305.9,
-   "checkout_max": 1305.9,
-   "checkout_min": 1279.77,
+   "amount": 1316.9,
+   "checkout_max": 1316.9,
+   "checkout_min": 1316.9,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "VEnTIOn Flagship Store, 98.5% positivas, 284.1K seguidores. 4.5/5 con solo 28 reseñas y 213 vendidos: base de reseñas delgada. Variante verificada: 20000mAh 100W Grey, con cable USB-C desmontable y pantalla TFT. Envío gratis (entrega estimada 4 feb). 294 disponibles. Checkout verificado MX$1,279.77 (sin descuento del vendedor ni cupón; Coins −MX$26.13, el precio final varía por cuenta y cupones). Verificado en vivo 5 dic 2026.",
+   "note": "Vention Flagship Store. 4.6/5 con solo 30 reseñas y 218 vendidos: base de reseñas delgada anotada. Variante verificada: 20000mAh 100W Grey, con cable USB-C desmontable y pantalla TFT. Lista MX$2,438.70. Ficha/checkout MX$1,316.90 sin Coins, envío gratis pero entrega estimada muy lejana: 28 feb 2027. Subió desde MX$1,279.77 el 5 dic 2026. El precio final varía por cuenta y cupones. Verificado en vivo 28 dic 2026.",
    "source": "AliExpress — VEnTIOn Flagship Store",
-   "source_date": "2026-12-05",
+   "source_date": "2026-12-28",
    "status": "verified"
   },
   "stores": [
@@ -5320,6 +5320,34 @@
    "note": "DOOGEE Official Store. 4.6/5 (8 reseñas — base delgada anotada), 32 vendidos. Variante verificada: 12 GB RAM física + 1 TB, Global Version, verde o negro (amarillo agotado); el «48GB» del título incluye RAM extendida. Pantalla 6.72\" FHD+ 120 Hz + trasera redonda AMOLED 1.32\", Dimensity 7400, batería 11,000 mAh 66 W, cámaras 100+20+2 MP, IP68/IP69K, 383 g. Ficha MX$9,407.59; checkout verificado MX$9,327.59 (envío gratis, −MX$80 automático, sin impuestos separados ni Coins; códigos DOOGEE20E/DOOGEE30E rechazados para este producto). Entrega estimada 6–15 ene. Verificado en vivo 23 dic 2026.",
    "source": "AliExpress — DOOGEE Official Store",
    "source_date": "2026-12-23",
+   "status": "verified"
+  },
+  "stores": [
+   "aliexpress"
+  ]
+ },
+ {
+  "category": "pc-hardware",
+  "external_ids": {
+   "aliexpress": "1005012629486968"
+  },
+  "id": "thermalright-tl-n12r-r13",
+  "image": "thermalright-tl-n12r-r13.jpg",
+  "links": {
+   "aliexpress": "https://s.click.aliexpress.com/e/_c2us0zJ6"
+  },
+  "name": "Thermalright TL-N12R-R13 ventilador PC 120 mm aspas inversas",
+  "niche": "tech",
+  "price": {
+   "amount": 305.9,
+   "checkout_max": 407.48,
+   "checkout_min": 407.48,
+   "currency": "MXN",
+   "max": null,
+   "min": null,
+   "note": "Thermalright Official Store, 97.4% positivas, 81.8K seguidores. 4.9/5 con solo 19 reseñas y 160 vendidos: base de reseñas delgada anotada, quedan 4. Variante verificada: TL-N12R-R13, sin RGB. Ventilador de caja de 120 mm con aspas inversas (flujo invertido para intake sin marco feo a la vista). Lista MX$637.29. Ficha MX$305.90, envío gratis, entrega estimada 6–14 ene 2027. OJO: en checkout se suman impuestos MX$101.58 y el total verificado es MX$407.48 sin Coins; ese es el precio real a pagar. El precio final varía por cuenta y cupones. Verificado en vivo 28 dic 2026.",
+   "source": "AliExpress — Thermalright Official Store",
+   "source_date": "2026-12-28",
    "status": "verified"
   },
   "stores": [

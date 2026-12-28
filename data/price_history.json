@@ -4495,5 +4495,56 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 1552.9,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1471.86,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "ugreen-nexode-130w-20000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1316.9,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "vention-power-bank-100w",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1316.9,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "vention-power-bank-100w",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 305.9,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "thermalright-tl-n12r-r13",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 407.48,
+  "currency": "MXN",
+  "date": "2026-12-28",
+  "product_id": "thermalright-tl-n12r-r13",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

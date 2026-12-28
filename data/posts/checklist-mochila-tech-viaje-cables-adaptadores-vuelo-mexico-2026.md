@@ -8,7 +8,7 @@ description: "Lista corta en cuatro bloques para viajar ligero con laptop, celul
 image: checklist-mochila-tech-viaje-cables-adaptadores-vuelo-mexico-2026.jpg
 image_alt: "Cargador GaN 200W, power bank de 25000mAh y localizador Bluetooth sobre fondo oscuro editorial con borde lima, sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["ugreen-200w-gan", "ugreen-nexode-165w-25000mah", "ugreen-smart-tag"]
+buy_products: ["ugreen-200w-gan", "ugreen-smart-tag"]
 ---
 
 **Veredicto rápido: la forma más rápida de viajar tranquilo con tecnología es llevar una sola bolsa pequeña con cuatro esenciales: un cargador GaN multipuerto, un *power bank* debajo del límite de 100 Wh (siempre en equipaje de mano), cables certificados de 100 W y un localizador Bluetooth en la maleta.**
@@ -24,7 +24,7 @@ buy_products: ["ugreen-200w-gan", "ugreen-nexode-165w-25000mah", "ugreen-smart-t
 En esta guía **no incluimos precios** porque varían según tienda y fecha; consulta cada ficha en Gangaka para ver su último registro verificado.
 
 - [UGREEN 200W GaN](/producto/ugreen-200w-gan/) — estación compacta de viaje para alimentar varios equipos desde un solo enchufe de hotel.
-- [UGREEN Nexode 165W 25000mAh](/producto/ugreen-nexode-165w-25000mah/) — respaldo portátil de alta capacidad bajo el límite internacional de 100 Wh (~92.5 Wh).
+- UGREEN Nexode 165W 25000mAh — respaldo portátil de alta capacidad bajo el límite internacional de 100 Wh (~92.5 Wh).
 - [UGREEN Smart Tag](/producto/ugreen-smart-tag/) — compacto para equipaje de mano, mochila o llaves.
 
 *Nota de verificación: reglas de baterías de litio en cabina consultadas el 25 de diciembre de 2026 en la [FAA](https://www.faa.gov/hazmat/packsafe/lithium-batteries).*

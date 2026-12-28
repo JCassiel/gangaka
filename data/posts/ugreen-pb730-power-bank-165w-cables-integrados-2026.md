@@ -8,7 +8,7 @@ description: "Ugreen lanza la batería portátil PB730 con soporte PD 3.1 de 140
 image: ugreen-pb730-power-bank-165w-cables-integrados-2026.jpg
 image_alt: "Tres baterías portátiles de alta potencia con puertos USB-C sobre fondo oscuro editorial sin texto"
 image_credit: "Composición editorial Gangaka con fotos de producto verificadas"
-buy_products: ["ugreen-nexode-130w-20000mah", "ugreen-nexode-165w-25000mah", "vention-power-bank-100w"]
+buy_products: ["ugreen-nexode-130w-20000mah", "vention-power-bank-100w"]
 ---
 
 ## En corto
@@ -39,4 +39,4 @@ Al **2026-12-25** siguen sin confirmarse: la fecha exacta de disponibilidad en t
 
 - Cobertura del lanzamiento y especificaciones de la Ugreen PB730 en [Notebookcheck (EN)](https://www.notebookcheck.net/High-capacity-power-bank-launches-with-2-built-in-cables-digital-display-and-165W-fast-charging-support.1479500.0.html) (verificado el 2026-12-25).
 
-Si necesitas hoy un power bank de alta potencia capaz de cargar tu laptop sin esperar a que llegue la PB730 a México, dentro del catálogo verificado de Gangaka ya tienes opciones como el [Ugreen Nexode 165W 25,000 mAh](/producto/ugreen-nexode-165w-25000mah/), el [Ugreen Nexode 130W 20,000 mAh](/producto/ugreen-nexode-130w-20000mah/) o el [Vention Power Bank 100W](/producto/vention-power-bank-100w/).
+Si necesitas hoy un power bank de alta potencia capaz de cargar tu laptop sin esperar a que llegue la PB730 a México, dentro del catálogo verificado de Gangaka ya tienes opciones como el Ugreen Nexode 165W 25,000 mAh, el [Ugreen Nexode 130W 20,000 mAh](/producto/ugreen-nexode-130w-20000mah/) o el [Vention Power Bank 100W](/producto/vention-power-bank-100w/).
