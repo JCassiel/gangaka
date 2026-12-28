@@ -62,3 +62,14 @@ def test_hoy_intro_verificadas_hoy_solo_fecha_real():
     assert "1 verificada hoy" in txt and "verificadas en los últimos 7 días" in txt
     sin=B.hoy_intro_text(items[:1],[{"verified":"2026-12-02"}],hoy)
     assert "verificada hoy" not in sin and "verificadas hoy" not in sin
+
+
+def test_hoy_intro_diversidad_solo_de_la_seleccion():
+    hoy=B.hoy_mexico()
+    picks=[{"verified":hoy,"category":"audio","store":"Amazon MX"},
+           {"verified":hoy,"category":"relojes","store":"Mercado Libre"},
+           {"verified":hoy,"category":"audio","store":"Amazon MX"}]
+    txt=B.hoy_intro_text(picks,picks,hoy)
+    assert "3 productos de 2 categorías en 2 tiendas elegidos" in txt
+    sin=B.hoy_intro_text([{"verified":hoy}],[{"verified":hoy}],hoy)
+    assert "categorías en" not in sin

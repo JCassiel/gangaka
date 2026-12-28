@@ -2763,7 +2763,17 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     hoy_n = sum(1 for c in items if c.get("verified") == today)
     hoy_txt = (f", {hoy_n} verificada{'s' if hoy_n != 1 else ''} hoy"
                if hoy_n else "")
-    return (f"{len(picks)} productos elegidos de {len(items)} con precio "
+    # Loop 28 dic 2026 11:53: PromoDescuentos presume variedad de
+    # tiendas en su feed; aqui la diversidad sale de la seleccion
+    # real de hoy (categorias y tiendas distintas de picks), nunca
+    # de todo el catalogo.
+    cats = len({c.get("category") for c in picks if c.get("category")})
+    tiendas = len({c.get("store") for c in picks if c.get("store")})
+    diversidad = ""
+    if cats and tiendas:
+        diversidad = (f" de {cats} {'categoría' if cats == 1 else 'categorías'}"
+                      f" en {tiendas} {'tienda' if tiendas == 1 else 'tiendas'}")
+    return (f"{len(picks)} productos{diversidad} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
             "en cada tarjeta. Compártela y vuelve mañana: la selección se "
