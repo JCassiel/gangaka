@@ -85,3 +85,14 @@ def test_hoy_intro_rango_precios_solo_seleccion():
     assert "con precios de" not in igual
     uno=B.hoy_intro_text([{"verified":hoy,"price":100.0}],picks,hoy)
     assert "con precios de" not in uno
+
+
+def test_hoy_intro_en_minimo_solo_con_atmin_real():
+    hoy=B.hoy_mexico()
+    picks=[{"verified":hoy,"price":100.0,"atMin":True},
+           {"verified":hoy,"price":200.0,"atMin":True},
+           {"verified":hoy,"price":300.0,"atMin":False}]
+    txt=B.hoy_intro_text(picks,picks,hoy)
+    assert "2 en su mínimo observado elegidos" in txt
+    sin=B.hoy_intro_text([{"verified":hoy,"price":100.0}],picks,hoy)
+    assert "en su mínimo observado" not in sin

@@ -2783,7 +2783,12 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     if len(precios) >= 2 and min(precios) < max(precios):
         rango = (f", con precios de MX${min(precios):,.2f} "
                  f"a MX${max(precios):,.2f}")
-    return (f"{len(picks)} productos{diversidad}{rango} elegidos de {len(items)} con precio "
+    # Loop 28 dic 17:53: PromoDescuentos empuja "minimo historico";
+    # aqui solo el conteo real de picks con atMin (historial
+    # suficiente segun _col_items), nunca sin ese dato.
+    en_min = sum(1 for c in picks if c.get("atMin"))
+    min_txt = (f", {en_min} en su mínimo observado" if en_min else "")
+    return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
             "en cada tarjeta. Compártela y vuelve mañana: la selección se "
