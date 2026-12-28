@@ -2747,6 +2747,29 @@ def coupons_quick_html(coupons: list) -> str:
             'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 
 
+def hoy_intro_text(picks: list, items: list, today: str) -> str:
+    """Intro de /hoy/ (loop 28 dic 2026 09:53, competencia
+    PromoDescuentos: «X ofertas activas, Y agregadas hoy»).
+    Aqui «verificadas hoy» solo cuenta precios con fecha de
+    verificacion igual a hoy (America/Mexico_City); sin ninguna
+    de hoy se omite la frase, nunca se presume frescura."""
+    def _days(c):
+        try:
+            return (date.fromisoformat(today)
+                    - date.fromisoformat(c["verified"])).days
+        except (ValueError, TypeError, KeyError):
+            return None
+    en7 = sum(1 for c in items if _days(c) is not None and 0 <= _days(c) <= 7)
+    hoy_n = sum(1 for c in items if c.get("verified") == today)
+    hoy_txt = (f", {hoy_n} verificada{'s' if hoy_n != 1 else ''} hoy"
+               if hoy_n else "")
+    return (f"{len(picks)} productos elegidos de {len(items)} con precio "
+            f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
+            "mínimo observado y ahorro real contra su historial, con fecha "
+            "en cada tarjeta. Compártela y vuelve mañana: la selección se "
+            "regenera sola.")
+
+
 def coupon_store_quick_html(store_name: str, coupons: list) -> str:
     """«En corto» del hub de cupones por tienda (loop 28 dic 2026
     07:53, competencia PromoDescuentos: «X ofertas activas» y
@@ -8166,11 +8189,7 @@ def build_site(out_dir: Path) -> dict:
                 # Loop 27 dic ronda 23:53: PromoDescuentos muestra
                 # «actualizado hace X»; aqui conteo honesto de
                 # verificadas en 7 dias, sin presumir que todo es de hoy.
-                "intro": f"{len(hoy_picks)} productos elegidos de {len(col_items)} con precio verificado "
-                         f"({sum(1 for c in col_items if c['verified'] and 0 <= (date.fromisoformat(hoy_mexico()) - date.fromisoformat(c['verified'])).days <= 7)} "
-                         "verificadas en los últimos 7 días): "
-                         "mínimo observado y ahorro real contra su historial, con fecha en cada tarjeta. "
-                         "Compártela y vuelve mañana: la selección se regenera sola.",
+                "intro": hoy_intro_text(hoy_picks, col_items, hoy_mexico()),
                 "share_url": "https://wa.me/?text=" + urllib.parse.quote(hoy_share_text),
                 "cards_html": "".join(_hoy_card(i + 1, c) for i, c in enumerate(hoy_picks)),
             }) + build_breadcrumb_jsonld(

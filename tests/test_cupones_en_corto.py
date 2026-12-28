@@ -53,3 +53,12 @@ def test_cupones_tienda_termina_solo_con_vigencia():
         {"store":"aliexpress","source_date":B.hoy_mexico(),"valid_until":pronto}])
     assert "1 promo listada de AliExpress" in html
     assert "termina en 3 días" in html
+
+
+def test_hoy_intro_verificadas_hoy_solo_fecha_real():
+    hoy=B.hoy_mexico()
+    items=[{"verified":hoy},{"verified":"2026-12-02"}]
+    txt=B.hoy_intro_text(items[:1],items,hoy)
+    assert "1 verificada hoy" in txt and "verificadas en los últimos 7 días" in txt
+    sin=B.hoy_intro_text(items[:1],[{"verified":"2026-12-02"}],hoy)
+    assert "verificada hoy" not in sin and "verificadas hoy" not in sin
