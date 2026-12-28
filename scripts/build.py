@@ -2747,6 +2747,49 @@ def coupons_quick_html(coupons: list) -> str:
             'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 
 
+def coupon_store_quick_html(store_name: str, coupons: list) -> str:
+    """«En corto» del hub de cupones por tienda (loop 28 dic 2026
+    07:53, competencia PromoDescuentos: «X ofertas activas» y
+    «termina en N días» por tienda). Aquí el conteo y la revisión
+    salen de los cupones registrados de ESA tienda y «termina en»
+    solo nace de una vigencia valid_until registrada; sin vigencia
+    se dice que no está confirmada, nunca se inventa urgencia ni
+    «usado hace X» sin medición real de clics."""
+    active = active_coupons(coupons)
+    if not active:
+        return ""
+    latest = max((c["source_date"] for c in active if c.get("source_date")),
+                 default="")
+    sin_fecha = sum(1 for c in active if not c.get("valid_until"))
+    try:
+        hoy = date.fromisoformat(hoy_mexico())
+        dias = [(date.fromisoformat(c["valid_until"]) - hoy).days
+                for c in active if c.get("valid_until")]
+        dias = [d for d in dias if d >= 0]
+    except ValueError:
+        dias = []
+    if dias:
+        d = min(dias)
+        vigencia = ("la próxima vigencia registrada termina hoy"
+                    if d == 0 else
+                    f"la próxima vigencia registrada termina en {d} "
+                    f"{'día' if d == 1 else 'días'}")
+    elif sin_fecha:
+        vigencia = (f"{sin_fecha} sin vigencia confirmada por la tienda"
+                    if sin_fecha > 1 else
+                    "1 sin vigencia confirmada por la tienda")
+    else:
+        vigencia = "vigencia registrada en cada tarjeta"
+    n = len(active)
+    return ('<p class="section-note"><strong>En corto:</strong> '
+            f'{n} {"promo listada" if n == 1 else "promos listadas"} de '
+            f'{html.escape(store_name)}'
+            + (f", revisión más reciente el {latest}" if latest else "")
+            + f"; {vigencia}. Confirma el descuento en checkout antes "
+            'de pagar. <a href="/hoy/?utm_source=cupones-tienda'
+            '&amp;utm_medium=en-corto">Ver gangas de hoy</a>.</p>')
+
+
 def coupon_effective_html(coupon: dict) -> str:
     """Ahorro efectivo en la compra minima (loop 27 dic 2026 15:53,
     v3.4.42; PromoDescuentos compara el % real): monto fijo -> % real
@@ -7509,7 +7552,8 @@ def build_site(out_dir: Path) -> dict:
             '<p class="page-subtitle">Solo promos vistas en vivo, con fecha '
             'de verificación. Si una lleva más de 14 días sin reverificar, '
             'la tarjeta lo dice: confirma en checkout antes de pagar.</p>'
-            '</div></section>'
+            + coupon_store_quick_html(store_name, store_coupons)
+            + '</div></section>'
             '<section class="container section-block">'
             + coupons_list_html(store_coupons, stores_by_id, products_by_id)
             + '</section>' + cover_html

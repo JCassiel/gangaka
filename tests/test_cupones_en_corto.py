@@ -36,3 +36,20 @@ def test_cupones_vence_pronto_solo_con_vigencia_verificada():
 def test_cupones_combina_con_hoy_sin_promesa():
     html=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
     assert "utm_medium=en-corto-combina" in html and "podría no aplicar" in html
+
+
+def test_cupones_tienda_en_corto_sin_urgencia_inventada():
+    html=B.coupon_store_quick_html("Mercado Libre",[
+        {"store":"mercadolibre-mx","source_date":"2026-12-02","valid_until":None},
+        {"store":"mercadolibre-mx","source_date":"2026-12-02","valid_until":None}])
+    assert "2 promos listadas de Mercado Libre" in html
+    assert "2026-12-02" in html and "2 sin vigencia confirmada" in html
+    assert "termina" not in html and "usado hace" not in html.lower()
+    assert B.coupon_store_quick_html("X",[])==""
+def test_cupones_tienda_termina_solo_con_vigencia():
+    from datetime import date, timedelta
+    pronto=(date.fromisoformat(B.hoy_mexico())+timedelta(days=3)).isoformat()
+    html=B.coupon_store_quick_html("AliExpress",[
+        {"store":"aliexpress","source_date":B.hoy_mexico(),"valid_until":pronto}])
+    assert "1 promo listada de AliExpress" in html
+    assert "termina en 3 días" in html
