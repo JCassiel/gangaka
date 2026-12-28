@@ -8008,7 +8008,12 @@ def build_site(out_dir: Path) -> dict:
         ) + f' — https://{site["domain"]}/hoy/?utm_source=whatsapp&utm_medium=share&utm_campaign=hoy'
         pages["/hoy/"] = render_page(
             site, rates, render_template(hoy_tpl, {
-                "intro": f"{len(hoy_picks)} productos elegidos hoy de {len(col_items)} con precio verificado: "
+                # Loop 27 dic ronda 23:53: PromoDescuentos muestra
+                # «actualizado hace X»; aqui conteo honesto de
+                # verificadas en 7 dias, sin presumir que todo es de hoy.
+                "intro": f"{len(hoy_picks)} productos elegidos de {len(col_items)} con precio verificado "
+                         f"({sum(1 for c in col_items if c['verified'] and 0 <= (date.fromisoformat(hoy_mexico()) - date.fromisoformat(c['verified'])).days <= 7)} "
+                         "verificadas en los últimos 7 días): "
                          "mínimo observado y ahorro real contra su historial, con fecha en cada tarjeta. "
                          "Compártela y vuelve mañana: la selección se regenera sola.",
                 "share_url": "https://wa.me/?text=" + urllib.parse.quote(hoy_share_text),
