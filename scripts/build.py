@@ -3705,10 +3705,13 @@ def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
 
 
 def build_hoy_itemlist_jsonld(picks: list[dict], domain: str,
-                              today: str | None = None) -> str:
-    """ItemList de /hoy/ (loop 27 dic ronda 17:53): Product/Offer MXN
-    solo con verificacion <=30 dias y availability solo <=14 dias,
-    misma ventana honesta que product_jsonld (GSC availability)."""
+                              today: str | None = None,
+                              name: str = "Gangas de hoy verificadas",
+                              path: str = "/hoy/") -> str:
+    """ItemList de /hoy/ y colecciones/kits (loop 27-28 dic):
+    Product/Offer MXN solo con verificacion <=30 dias y
+    availability solo <=14 dias, misma ventana honesta que
+    product_jsonld (GSC availability)."""
     today = today or hoy_mexico()
     elements = []
     for i, c in enumerate(picks, start=1):
@@ -3735,8 +3738,8 @@ def build_hoy_itemlist_jsonld(picks: list[dict], domain: str,
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Gangas de hoy verificadas",
-        "url": f"https://{domain}/hoy/",
+        "name": name,
+        "url": f"https://{domain}{path}",
         "numberOfItems": len(elements),
         "itemListElement": elements,
     }
@@ -7653,7 +7656,10 @@ def build_site(out_dir: Path) -> dict:
             "cards_html": "".join(_col_card(c) for c in _col_sort(col_items)[:48]),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Colecciones", "/colecciones/")], site["domain"],
-        ),
+        ) + build_hoy_itemlist_jsonld(
+            _col_sort(col_items)[:48], site["domain"],
+            name="Colecciones Gangaka con precio verificado",
+            path="/colecciones/"),
         f"Colecciones por presupuesto — {site['site_name']}",
         "Caprichos <MX$300, qué comprar con MX$500 o MX$1,000, setup y regalos con precio verificado y fecha.",
         "/colecciones/", "colecciones",
@@ -7669,7 +7675,9 @@ def build_site(out_dir: Path) -> dict:
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Colecciones", "/colecciones/"), (title, f"/colecciones/{slug}/")],
                 site["domain"],
-            ),
+            ) + build_hoy_itemlist_jsonld(
+                items, site["domain"], name=title,
+                path=f"/colecciones/{slug}/"),
             f"{title} — {site['site_name']}",
             f"{title}: {len(items)} productos con precio verificado en MXN, fecha de verificación y mínimo observado.",
             f"/colecciones/{slug}/", "colecciones",
@@ -7693,7 +7701,10 @@ def build_site(out_dir: Path) -> dict:
                  ("Qué comprar con MX$500", "/colecciones/que-comprar-con-500/"),
                  (label, f"/colecciones/que-comprar-con-500/{cat}/")],
                 site["domain"],
-            ),
+            ) + build_hoy_itemlist_jsonld(
+                items, site["domain"],
+                name=f"Qué comprar con MX$500 en {label}",
+                path=f"/colecciones/que-comprar-con-500/{cat}/"),
             f"Qué comprar con MX$500 en {label} — {site['site_name']}",
             f"{len(items)} productos de {label} hasta MX$500 con precio verificado en MXN, tienda y fecha.",
             f"/colecciones/que-comprar-con-500/{cat}/", "colecciones",
@@ -7931,7 +7942,11 @@ def build_site(out_dir: Path) -> dict:
                 "cards_html": kit_cards,
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Kits", "/kits/")], site["domain"],
-            ),
+            ) + build_hoy_itemlist_jsonld(
+                list({c["id"]: c for _s, _t, _d, _b, _p, _tot in kits_def
+                      for c in _p}.values()),
+                site["domain"], name="Kits Gangaka por presupuesto",
+                path="/kits/"),
             f"Kits por presupuesto — {site['site_name']}",
             "Kits home office y fitness en casa con total real bajo presupuesto y precios verificados en MXN.",
             "/kits/", "colecciones",
@@ -7956,7 +7971,9 @@ def build_site(out_dir: Path) -> dict:
                 }) + build_breadcrumb_jsonld(
                     [("Inicio", "/"), ("Kits", "/kits/"), (title, f"/kits/{slug}/")],
                     site["domain"],
-                ),
+                ) + build_hoy_itemlist_jsonld(
+                    kit_picks, site["domain"], name=title,
+                    path=f"/kits/{slug}/"),
                 f"{title} — {site['site_name']}",
                 f"{title}: {len(kit_picks)} productos verificados, total real MX${kit_total:,.2f} bajo MX${kit_budget:,}.",
                 f"/kits/{slug}/", "colecciones",

@@ -20,3 +20,13 @@ def test_itemlist_hoy_availability_solo_reciente():
     offer15 = ld("2026-12-05")["itemListElement"][0]["item"]["offers"]
     assert "availability" not in offer15
     assert "offers" not in ld("2026-11-01")["itemListElement"][0]["item"]
+
+def test_itemlist_colecciones_kits_nombre_y_ruta():
+    html = build.build_hoy_itemlist_jsonld(
+        picks("2026-12-20"), "gangaka.com", today="2026-12-27",
+        name="Kit home office", path="/kits/home-office/")
+    d = json.loads(re.search(r">(.+)</script>", html).group(1))
+    assert d["name"] == "Kit home office"
+    assert d["url"] == "https://gangaka.com/kits/home-office/"
+    src = (Path(__file__).resolve().parent.parent / "scripts/build.py").read_text()
+    assert 'path="/colecciones/"' in src and 'path="/kits/"' in src
