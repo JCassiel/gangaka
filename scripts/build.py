@@ -3780,6 +3780,60 @@ def build_coupons_itemlist_jsonld(coupons: list, stores_by_id: dict,
             + json_for_html(data) + "</script>")
 
 
+def _coupons_faq_pairs(coupons: list) -> list:
+    """Pares FAQ de /cupones/ (loop 28 dic 2026, competencia
+    PromoDescuentos: FAQ por tienda). Conteo y revision salen de
+    active_coupons; sin vigencia inventada ni «usado hace»."""
+    active = active_coupons(coupons)
+    if active:
+        latest = max((c.get("source_date") or "") for c in active)
+        a1 = (f"Hoy listamos {len(active)} promos vistas en vivo; la "
+              f"revisión más reciente es del {latest}. Confirma el "
+              "descuento en checkout antes de pagar, porque una promo "
+              "puede vencer sin aviso.")
+    else:
+        a1 = ("Hoy no hay cupones verificados vigentes. Cuando se "
+              "verifique uno en tienda aparecerá aquí con su fecha.")
+    return [
+        ("¿Cuántos cupones verificados hay hoy?", a1),
+        ("¿Por qué algunos cupones no dicen hasta cuándo valen?",
+         "Porque la tienda no publica su vigencia. No inventamos una "
+         "fecha: la tarjeta dice cuándo se revisó y el descuento se "
+         "confirma en checkout. Los cupones sin vigencia se retiran "
+         "solos a los 30 días de su revisión."),
+        ("¿El precio de la ficha ya incluye el cupón?",
+         "No. Los precios de las fichas no incluyen cupón; usa la "
+         "calculadora de esta página para estimar el precio efectivo "
+         "si el cupón aplica a tu compra."),
+    ]
+
+
+def coupons_faq_html(coupons: list) -> str:
+    pairs = _coupons_faq_pairs(coupons)
+    return ('<section class="container section-block" '
+            'aria-labelledby="titulo-faq-cupones">'
+            '<h2 id="titulo-faq-cupones">Preguntas frecuentes</h2>'
+            + "".join(
+                '<details><summary>' + html.escape(q) + '</summary>'
+                '<p>' + html.escape(a) + '</p></details>'
+                for q, a in pairs)
+            + '<p>¿Buscas precio ya verificado? Mira '
+            '<a href="/hoy/?utm_source=cupones&amp;utm_medium=faq">'
+            'las gangas de hoy</a>.</p></section>')
+
+
+def build_coupons_faq_jsonld(coupons: list) -> str:
+    """FAQPage con el mismo texto visible de coupons_faq_html."""
+    data = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in _coupons_faq_pairs(coupons)],
+    }
+    return ('<script type="application/ld+json">'
+            + json_for_html(data) + "</script>")
+
 def build_website_jsonld(site: dict) -> str:
     """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
     ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
@@ -7395,12 +7449,14 @@ def build_site(out_dir: Path) -> dict:
             "coupons_quick_html": coupons_quick_html(coupons),
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
             "expired_coupons_html": expired_coupons_html(coupons, stores_by_id),
+            "coupons_faq_html": coupons_faq_html(coupons),
             "calculator_json": json_for_html(calculator_coupons(coupons)),
             "calculator_options": calculator_options_html(coupons),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Cupones", "/cupones/")], site["domain"]
         ) + build_coupons_itemlist_jsonld(
-            coupons, stores_by_id, site["domain"]),
+            coupons, stores_by_id, site["domain"])
+        + build_coupons_faq_jsonld(coupons),
         f"Cupones y promos bancarias — {site['site_name']}",
         "Cupones verificados en vivo de AliExpress y Mercado Libre, con "
         "calculadora de precio efectivo. Nada inventado.",
