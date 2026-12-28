@@ -2896,6 +2896,51 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
     return '<div class="coupon-grid">' + "".join(items) + "</div>"
 
 
+def expired_coupons_html(coupons: list, stores_by_id: dict,
+                         today: str | None = None) -> str:
+    """Cupones expirados recientes (loop 27 dic 2026 21:53,
+    PromoDescuentos separa expirados): captura la busqueda «cupon X»
+    sin presentarlos como vigentes. Sin codigo copiable, max 8,
+    solo expirados/retirados en los ultimos 60 dias; salida a /hoy/."""
+    today = today or hoy_mexico()
+    try:
+        hoy = date.fromisoformat(today)
+    except ValueError:
+        return ""
+    expired = []
+    for c in coupons:
+        if c.get("valid_until"):
+            try:
+                delta = (hoy - date.fromisoformat(c["valid_until"])).days
+            except ValueError:
+                continue
+            if 0 < delta <= 60:
+                expired.append((c["valid_until"], c))
+        else:
+            try:
+                retira = date.fromisoformat(c["source_date"]) + timedelta(days=31)
+            except (KeyError, ValueError):
+                continue
+            if 0 < (hoy - retira).days <= 60:
+                expired.append((retira.isoformat(), c))
+    if not expired:
+        return ""
+    expired.sort(key=lambda x: x[0], reverse=True)
+    items = "".join(
+        f'<li><strong>{html.escape(c["title"])}</strong> · '
+        f'{html.escape(stores_by_id.get(c["store"], {}).get("name", c["store"]))}'
+        f' — expiró el {format_date_es(fecha)}; ya no lo damos por vigente.</li>'
+        for fecha, c in expired[:8])
+    return ('<section class="container section-block" '
+            'aria-labelledby="titulo-cupones-expirados">'
+            '<h2 id="titulo-cupones-expirados">Cupones expirados recientes</h2>'
+            '<p class="section-note">Estos ya vencieron o se retiraron sin '
+            'reverificar; no intentes usarlos. '
+            '<a href="/hoy/?utm_source=cupones&amp;utm_medium=expirados">'
+            'Ver gangas verificadas de hoy</a>.</p>'
+            f'<ul>{items}</ul></section>')
+
+
 def coupon_seal_html(coupon: dict, detail: bool = True) -> str:
     """Sello "Cupón verificado en checkout" (G-SELL, 3 dic 2026).
 
@@ -7313,6 +7358,7 @@ def build_site(out_dir: Path) -> dict:
         site, rates, render_template(cupones_tpl, {
             "coupons_quick_html": coupons_quick_html(coupons),
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
+            "expired_coupons_html": expired_coupons_html(coupons, stores_by_id),
             "calculator_json": json_for_html(calculator_coupons(coupons)),
             "calculator_options": calculator_options_html(coupons),
         }) + build_breadcrumb_jsonld(
