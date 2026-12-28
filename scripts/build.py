@@ -3747,6 +3747,39 @@ def build_hoy_itemlist_jsonld(picks: list[dict], domain: str,
             + json_for_html(data) + "</script>")
 
 
+def build_coupons_itemlist_jsonld(coupons: list, stores_by_id: dict,
+                                  domain: str,
+                                  path: str = "/cupones/",
+                                  today: str | None = None) -> str:
+    """ItemList de /cupones/ y hubs por tienda (loop 28 dic 2026,
+    adaptado de PromoDescuentos: declara sus ofertas activas por
+    tienda). Solo cupones activos según active_coupons (los sin
+    vigencia se retiran solos a los 30 días), sin código en schema
+    y sin «usado hace» inventado: título y tienda, nada más."""
+    active = active_coupons(coupons, today)
+    if not active:
+        return ""
+    elements = []
+    for i, c in enumerate(active, start=1):
+        store_name = stores_by_id.get(c["store"], {}).get(
+            "name", c["store"])
+        elements.append({
+            "@type": "ListItem", "position": i,
+            "name": f"{c['title']} — {store_name}",
+            "url": f"https://{domain}{path}",
+        })
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Cupones y promos verificadas",
+        "url": f"https://{domain}{path}",
+        "numberOfItems": len(elements),
+        "itemListElement": elements,
+    }
+    return ('<script type="application/ld+json">'
+            + json_for_html(data) + "</script>")
+
+
 def build_website_jsonld(site: dict) -> str:
     """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
     ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
@@ -7366,7 +7399,8 @@ def build_site(out_dir: Path) -> dict:
             "calculator_options": calculator_options_html(coupons),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Cupones", "/cupones/")], site["domain"]
-        ),
+        ) + build_coupons_itemlist_jsonld(
+            coupons, stores_by_id, site["domain"]),
         f"Cupones y promos bancarias — {site['site_name']}",
         "Cupones verificados en vivo de AliExpress y Mercado Libre, con "
         "calculadora de precio efectivo. Nada inventado.",
@@ -7425,7 +7459,10 @@ def build_site(out_dir: Path) -> dict:
             + '</section>' + cover_html
             + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Cupones", "/cupones/"),
-                 (store_name, f"/cupones/{store_slug}/")], site["domain"]))
+                 (store_name, f"/cupones/{store_slug}/")], site["domain"])
+            + build_coupons_itemlist_jsonld(
+                store_coupons, stores_by_id, site["domain"],
+                path=f"/cupones/{store_slug}/"))
         pages[f"/cupones/{store_slug}/"] = render_page(
             site, rates, hub_content,
             f"Cupones de {store_name} verificados — {site['site_name']}",

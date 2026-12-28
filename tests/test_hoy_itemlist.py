@@ -30,3 +30,21 @@ def test_itemlist_colecciones_kits_nombre_y_ruta():
     assert d["url"] == "https://gangaka.com/kits/home-office/"
     src = (Path(__file__).resolve().parent.parent / "scripts/build.py").read_text()
     assert 'path="/colecciones/"' in src and 'path="/kits/"' in src
+
+def test_itemlist_cupones_solo_activos_sin_codigo():
+    coupons = [
+        {"id": "a", "title": "$150 OFF", "store": "mercadolibre-mx",
+         "code": "SECRETO", "valid_until": None,
+         "source_date": "2026-12-20"},
+        {"id": "b", "title": "Viejo", "store": "mercadolibre-mx",
+         "valid_until": None, "source_date": "2026-11-01"},
+    ]
+    stores = {"mercadolibre-mx": {"name": "Mercado Libre"}}
+    html = build.build_coupons_itemlist_jsonld(
+        coupons, stores, "gangaka.com", today="2026-12-28")
+    d = json.loads(re.search(r">(.+)</script>", html).group(1))
+    assert d["numberOfItems"] == 1
+    assert d["itemListElement"][0]["name"] == "$150 OFF — Mercado Libre"
+    assert "SECRETO" not in html and "Cassiel" not in html
+    assert build.build_coupons_itemlist_jsonld(
+        coupons[1:], stores, "gangaka.com", today="2026-12-28") == ""
