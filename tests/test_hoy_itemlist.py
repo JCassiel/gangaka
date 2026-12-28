@@ -48,3 +48,14 @@ def test_itemlist_cupones_solo_activos_sin_codigo():
     assert "SECRETO" not in html and "Cassiel" not in html
     assert build.build_coupons_itemlist_jsonld(
         coupons[1:], stores, "gangaka.com", today="2026-12-28") == ""
+
+def test_itemlist_descubre_solo_recientes():
+    src = (Path(__file__).resolve().parent.parent / "scripts/build.py").read_text()
+    assert 'path="/descubre/"' in src
+    assert "Gangas para deslizar verificadas" in src
+    html = build.build_hoy_itemlist_jsonld(
+        picks("2026-12-20"), "gangaka.com", today="2026-12-28",
+        name="Gangas para deslizar verificadas", path="/descubre/")
+    d = json.loads(re.search(r">(.+)</script>", html).group(1))
+    assert d["url"] == "https://gangaka.com/descubre/"
+    assert d["itemListElement"][0]["item"]["offers"]["availability"] == "https://schema.org/InStock"

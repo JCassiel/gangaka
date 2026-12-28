@@ -7694,6 +7694,14 @@ def build_site(out_dir: Path) -> dict:
             ),
         }) + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Descubre", "/descubre/")], site["domain"],
+        ) + build_hoy_itemlist_jsonld(
+            # Loop 28 dic 13:53: ItemList solo tarjetas verificadas
+            # <=14 dias (misma ventana honesta que availability).
+            [c for c in swipe_cards[:20] if c.get("verified") and
+             0 <= (date.fromisoformat(hoy_mexico())
+                   - date.fromisoformat(c["verified"])).days <= 14],
+            site["domain"], name="Gangas para deslizar verificadas",
+            path="/descubre/",
         ),
         f"Encuentra tu próxima ganga — {site['site_name']}",
         "Desliza ofertas con precio verificado, fecha y mínimo observado. "
