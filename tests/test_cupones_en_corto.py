@@ -73,3 +73,15 @@ def test_hoy_intro_diversidad_solo_de_la_seleccion():
     assert "3 productos de 2 categorías en 2 tiendas elegidos" in txt
     sin=B.hoy_intro_text([{"verified":hoy}],[{"verified":hoy}],hoy)
     assert "categorías en" not in sin
+
+
+def test_hoy_intro_rango_precios_solo_seleccion():
+    hoy=B.hoy_mexico()
+    picks=[{"verified":hoy,"price":199.5},{"verified":hoy,"price":1299.0},
+           {"verified":hoy,"price":"sin precio"}]
+    txt=B.hoy_intro_text(picks,picks,hoy)
+    assert "con precios de MX$199.50 a MX$1,299.00 elegidos" in txt
+    igual=B.hoy_intro_text([{"verified":hoy,"price":100.0}]*2,picks,hoy)
+    assert "con precios de" not in igual
+    uno=B.hoy_intro_text([{"verified":hoy,"price":100.0}],picks,hoy)
+    assert "con precios de" not in uno

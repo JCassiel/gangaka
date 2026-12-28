@@ -2773,7 +2773,17 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     if cats and tiendas:
         diversidad = (f" de {cats} {'categoría' if cats == 1 else 'categorías'}"
                       f" en {tiendas} {'tienda' if tiendas == 1 else 'tiendas'}")
-    return (f"{len(picks)} productos{diversidad} elegidos de {len(items)} con precio "
+    # Loop 28 dic 2026 15:53: PromoDescuentos ordena por presupuesto;
+    # aqui el rango sale solo de los precios verificados de la
+    # seleccion de hoy (min<max, >=2 precios numericos), nunca de
+    # todo el catalogo ni de un precio sin verificar.
+    precios = [c["price"] for c in picks
+               if isinstance(c.get("price"), (int, float)) and c["price"] > 0]
+    rango = ""
+    if len(precios) >= 2 and min(precios) < max(precios):
+        rango = (f", con precios de MX${min(precios):,.2f} "
+                 f"a MX${max(precios):,.2f}")
+    return (f"{len(picks)} productos{diversidad}{rango} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
             "en cada tarjeta. Compártela y vuelve mañana: la selección se "
