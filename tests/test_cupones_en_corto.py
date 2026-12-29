@@ -176,3 +176,16 @@ def test_hoy_share_text_ahorro_conjunto_solo_historial_real():
     assert "ahorro conjunto" not in uno
     sin=B.hoy_share_text([{"name":"A","price":900.0}],"gangaka.com")
     assert "ahorro conjunto" not in sin
+
+
+def test_hoy_intro_ahorro_conjunto_solo_historial_real():
+    hoy = B.hoy_mexico()
+    picks=[{"verified":hoy,"price":900.0,"savingVsMax":100.50},
+           {"verified":hoy,"price":800.0,"savingVsMax":49.50},
+           {"verified":hoy,"price":700.0,"savingVsMax":0}]
+    txt=B.hoy_intro_text(picks,picks,hoy)
+    assert "Entre todas suman MX$150.00 bajo el máximo observado" in txt
+    uno=B.hoy_intro_text(picks[:1]+picks[2:],picks,hoy)
+    assert "Entre todas suman" not in uno
+    sin=B.hoy_intro_text([{"verified":hoy,"price":900.0}],picks,hoy)
+    assert "Entre todas suman" not in sin

@@ -2797,10 +2797,20 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     bajo_txt = (f"{bajo500} de los {len(picks)} "
                 f"{'cuesta' if bajo500 == 1 else 'cuestan'} menos de "
                 "MX$500. " if bajo500 else "")
+    # Loop 29 dic 2026 11:53 v3.4.65, idea ronda 09:53: el mismo
+    # ahorro conjunto real que viaja en el WhatsApp (suma
+    # savingVsMax, >=2 picks con historial suficiente) se ve en
+    # la intro sin compartir; sin >=2 se omite, nunca se presume.
+    ahorros = [c["savingVsMax"] for c in picks
+               if isinstance(c.get("savingVsMax"), (int, float))
+               and c["savingVsMax"] > 0]
+    ahorro_txt = (f"Entre todas suman MX${sum(ahorros):,.2f} bajo el "
+                  "máximo observado de su historial. "
+                  if len(ahorros) >= 2 else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
-            f"en cada tarjeta. {bajo_txt}Compártela y vuelve mañana: la selección se "
+            f"en cada tarjeta. {ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
             "regenera sola.")
 
 
