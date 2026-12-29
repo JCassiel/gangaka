@@ -164,3 +164,15 @@ def test_hoy_share_text_verificadas_hoy_solo_fecha_hoy():
     assert "2 verificadas hoy" in txt
     sin=B.hoy_share_text(picks,"gangaka.com","2026-12-30")
     assert "verificadas hoy" not in sin
+
+
+def test_hoy_share_text_ahorro_conjunto_solo_historial_real():
+    picks=[{"name":"A","price":900.0,"savingVsMax":100.50},
+           {"name":"B","price":800.0,"savingVsMax":49.50},
+           {"name":"C","price":700.0,"savingVsMax":0}]
+    txt=B.hoy_share_text(picks,"gangaka.com")
+    assert "ahorro conjunto MX$150.00 contra el máximo observado" in txt
+    uno=B.hoy_share_text(picks[:1]+picks[2:],"gangaka.com")
+    assert "ahorro conjunto" not in uno
+    sin=B.hoy_share_text([{"name":"A","price":900.0}],"gangaka.com")
+    assert "ahorro conjunto" not in sin

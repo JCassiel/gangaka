@@ -2851,6 +2851,17 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         hooks.append(f"{en_min} en su mínimo observado")
     if bajo500:
         hooks.append(f"{bajo500} por menos de MX$500")
+    # Loop 29 dic 2026 09:53 v3.4.64, idea ronda 07:53:
+    # PromoDescuentos presume el ahorro en pesos; aqui solo viaja
+    # la suma real savingVsMax (contra el maximo observado del
+    # historial, >=5 obs/>=7 dias en _col_items) de la seleccion,
+    # solo con >=2 picks con ahorro registrado mayor a cero.
+    ahorros = [c["savingVsMax"] for c in picks
+               if isinstance(c.get("savingVsMax"), (int, float))
+               and c["savingVsMax"] > 0]
+    if len(ahorros) >= 2:
+        hooks.append(f"ahorro conjunto MX${sum(ahorros):,.2f} contra "
+                     "el máximo observado de su historial")
     # Loop 29 dic 2026 05:53 v3.4.61: PromoDescuentos presume
     # variedad de tiendas/categorias en su feed; aqui esa
     # diversidad real de la seleccion viaja en el WhatsApp,
