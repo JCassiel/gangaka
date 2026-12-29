@@ -5533,7 +5533,7 @@ def render_page(site: dict, rates: dict, content_html: str, title: str,
         "language": site.get("language", "es-MX"),
         "page_title": title,
         "meta_description": description,
-        "robots_meta": ("noindex, max-image-preview:large" if noindex
+        "robots_meta": ("noindex, follow" if noindex
                         else "max-image-preview:large"),
         "canonical_url": f"https://{site['domain']}{path}",
         "hreflang_tags": ("\n  ".join(
@@ -8551,6 +8551,51 @@ def build_site(out_dir: Path) -> dict:
             ),
         )
 
+    # Semana 1 poda e higiene SEO: mantener en sitemap <250–300 URLs
+    # fuertes (home, categorías >=5, guías evergreen y productos estrella
+    # con historial activo >=2). El resto queda vivo con noindex, follow.
+    today = hoy_mexico()
+    from collections import Counter as _Counter
+    _cat_counts = _Counter(p.get("category") for p in publishable)
+    _live_cats = {f"/categoria/{cat}/" for cat, n in _cat_counts.items() if cat and n >= 5}
+    _hist_counts = _Counter(
+        e.get("product_id") for e in history if isinstance(e, dict) and e.get("product_id")
+    )
+    _star_products = {
+        f"/producto/{p['id']}/"
+        for p in publishable
+        if _hist_counts.get(p["id"], 0) >= 2 and offer_price_is_recent(p.get("price", {}).get("source_date"), today)
+    }
+    _evergreen_guides = {
+        post_url(post)
+        for post in sorted(
+            (p for p in posts if p.get("type") == "listicle"),
+            key=lambda p: (str(p.get("updated") or ""), str(p.get("date") or "")),
+            reverse=True,
+        )[:80]
+    }
+    _core_mx_paths = {
+        "/", "/tech/", "/fitness/", "/mexico/", "/blog/", "/hoy/",
+        "/descuentos-reales/", "/errores-de-precio/", "/como-verificamos/",
+        "/aviso-legal/", "/colecciones/", "/kits/", "/datos/", "/cupones/",
+        "/metodologia-radar/", "/paises/", "/sin-sorpresas/", "/setup-remoto/",
+    }
+    _indexable_allow = _core_mx_paths | _live_cats | _star_products | _evergreen_guides
+    sitemap_paths = sorted(
+        path for path in (pages.keys() - noindex_country_paths)
+        if path in _indexable_allow
+    )
+    for _path in sorted(pages.keys() - set(sitemap_paths)):
+        _html = pages[_path]
+        if isinstance(_html, str):
+            pages[_path] = re.sub(
+                r'<meta\s+name="robots"\s+content="[^"]*">',
+                '<meta name="robots" content="noindex, follow">',
+                _html,
+                count=1,
+                flags=re.I,
+            )
+
     # Enlaces internos: el build falla si alguno apunta a una página
     # que no existe (plan §3.5).
     for path, html_text in pages.items():
@@ -8627,7 +8672,7 @@ def build_site(out_dir: Path) -> dict:
                     f"https://{site['domain']}/productos/{p['image']}")
         image_loc.update(editorial_images)
         urls = ""
-        for path in sorted(pages.keys() - noindex_country_paths):
+        for path in sitemap_paths:
             entry = f"  <url><loc>https://{site['domain']}{path}</loc>"
             if path in lastmod:
                 entry += f"<lastmod>{lastmod[path]}</lastmod>"
