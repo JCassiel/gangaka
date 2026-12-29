@@ -113,7 +113,16 @@ def test_hoy_share_text_minimo_solo_con_atmin_real():
            {"name":"B","price":200.0,"atMin":True},
            {"name":"C","price":300.0}]
     txt=B.hoy_share_text(picks,"gangaka.com")
-    assert "(2 en su mínimo observado)" in txt
+    assert "2 en su mínimo observado" in txt
     assert "A MX$100.00" in txt and "utm_campaign=hoy" in txt
     sin=B.hoy_share_text([{"name":"A","price":100.0}],"gangaka.com")
     assert "mínimo observado" not in sin
+
+
+def test_hoy_share_text_bajo_500_solo_precio_real():
+    picks=[{"name":"A","price":100.0},{"name":"B","price":900.0},
+           {"name":"C","price":499.99}]
+    txt=B.hoy_share_text(picks,"gangaka.com")
+    assert "2 por menos de MX$500" in txt
+    sin=B.hoy_share_text([{"name":"A","price":900.0}],"gangaka.com")
+    assert "menos de MX$500" not in sin

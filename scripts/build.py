@@ -2811,7 +2811,19 @@ def hoy_share_text(picks: list, domain: str) -> str:
     viaja si picks trae atMin real; sin atMin se omite, nunca se
     presume minimo. Precios: los verificados de la seleccion."""
     en_min = sum(1 for c in picks if c.get("atMin"))
-    min_txt = (f" ({en_min} en su mínimo observado)" if en_min else "")
+    # Loop 28 dic 2026 23:53 v3.4.58: PromoDescuentos empuja su
+    # Seleccion del Dia por presupuesto; aqui el conteo bajo
+    # MX$500 de la seleccion verificada viaja en el WhatsApp,
+    # solo con precio numerico real menor a 500.
+    bajo500 = sum(1 for c in picks
+                  if isinstance(c.get("price"), (int, float))
+                  and 0 < c["price"] < 500)
+    hooks = []
+    if en_min:
+        hooks.append(f"{en_min} en su mínimo observado")
+    if bajo500:
+        hooks.append(f"{bajo500} por menos de MX$500")
+    min_txt = (f" ({', '.join(hooks)})" if hooks else "")
     return ("Las gangas verificadas de hoy en Gangaka" + min_txt + ": "
             + "; ".join(f'{c["name"]} MX${c["price"]:,.2f}'
                         for c in picks[:3])
