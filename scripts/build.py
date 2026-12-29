@@ -2788,10 +2788,19 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # suficiente segun _col_items), nunca sin ese dato.
     en_min = sum(1 for c in picks if c.get("atMin"))
     min_txt = (f", {en_min} en su mínimo observado" if en_min else "")
+    # Loop 28 dic 2026 19:53 v3.4.56: PromoDescuentos empuja por
+    # presupuesto; aqui solo el conteo real de picks con precio
+    # verificado menor a MX$500, nunca de todo el catalogo.
+    bajo500 = sum(1 for c in picks
+                  if isinstance(c.get("price"), (int, float))
+                  and 0 < c["price"] < 500)
+    bajo_txt = (f"{bajo500} de los {len(picks)} "
+                f"{'cuesta' if bajo500 == 1 else 'cuestan'} menos de "
+                "MX$500. " if bajo500 else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
-            "en cada tarjeta. Compártela y vuelve mañana: la selección se "
+            f"en cada tarjeta. {bajo_txt}Compártela y vuelve mañana: la selección se "
             "regenera sola.")
 
 

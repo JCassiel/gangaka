@@ -96,3 +96,13 @@ def test_hoy_intro_en_minimo_solo_con_atmin_real():
     assert "2 en su mínimo observado elegidos" in txt
     sin=B.hoy_intro_text([{"verified":hoy,"price":100.0}],picks,hoy)
     assert "en su mínimo observado" not in sin
+
+
+def test_hoy_intro_bajo_500_solo_seleccion_verificada():
+    hoy=B.hoy_mexico()
+    picks=[{"verified":hoy,"price":199.0},{"verified":hoy,"price":499.99},
+           {"verified":hoy,"price":500.0},{"verified":hoy,"price":"x"}]
+    txt=B.hoy_intro_text(picks,picks,hoy)
+    assert "2 de los 4 cuestan menos de MX$500." in txt
+    sin=B.hoy_intro_text([{"verified":hoy,"price":900.0}],picks,hoy)
+    assert "cuestan menos de MX$500" not in sin
