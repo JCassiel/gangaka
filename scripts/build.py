@@ -2804,7 +2804,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
             "regenera sola.")
 
 
-def hoy_share_text(picks: list, domain: str) -> str:
+def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     """Texto WhatsApp de /hoy/ (loop 28 dic 2026 21:53 v3.4.57, idea de la
     ronda 17:53; competencia PromoDescuentos: su seleccion del dia
     viaja por WhatsApp). El gancho «en su minimo observado» solo
@@ -2824,6 +2824,21 @@ def hoy_share_text(picks: list, domain: str) -> str:
     precios = [c["price"] for c in picks
                if isinstance(c.get("price"), (int, float)) and c["price"] > 0]
     hooks = []
+    # Loop 29 dic 2026 03:53 v3.4.60: PromoDescuentos presume
+    # vigencia/actualizacion por cupon; aqui la frescura que
+    # viaja es el conteo real de la seleccion verificado en
+    # 7 dias, solo con fechas parseables y today dado.
+    if today:
+        def _d(c):
+            try:
+                return (date.fromisoformat(today)
+                        - date.fromisoformat(c["verified"])).days
+            except (ValueError, TypeError, KeyError):
+                return None
+        en7 = sum(1 for c in picks if _d(c) is not None and 0 <= _d(c) <= 7)
+        if en7:
+            hooks.append(f"{en7} verificada{'s' if en7 != 1 else ''}"
+                         " en 7 días")
     if precios:
         hooks.append(f"desde MX${min(precios):,.2f}")
     if en_min:
@@ -8257,7 +8272,7 @@ def build_site(out_dir: Path) -> dict:
         )
 
     if hoy_picks:
-        hoy_share = hoy_share_text(hoy_picks, site["domain"])
+        hoy_share = hoy_share_text(hoy_picks, site["domain"], hoy_mexico())
         pages["/hoy/"] = render_page(
             site, rates, render_template(hoy_tpl, {
                 # Loop 27 dic ronda 23:53: PromoDescuentos muestra

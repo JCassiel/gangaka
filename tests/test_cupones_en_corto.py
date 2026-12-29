@@ -134,3 +134,13 @@ def test_hoy_share_text_desde_precio_mas_barato_real():
     assert "desde MX$427.90" in txt
     sin=B.hoy_share_text([{"name":"A","price":0}],"gangaka.com")
     assert "desde MX$" not in sin
+
+
+def test_hoy_share_text_frescura_7d_solo_fechas_reales():
+    picks=[{"name":"A","price":900.0,"verified":"2026-12-28"},
+           {"name":"B","price":800.0,"verified":"2026-12-01"},
+           {"name":"C","price":700.0}]
+    txt=B.hoy_share_text(picks,"gangaka.com","2026-12-29")
+    assert "1 verificada en 7 días" in txt
+    sin=B.hoy_share_text(picks,"gangaka.com")
+    assert "verificadas en 7 días" not in sin
