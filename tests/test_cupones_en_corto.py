@@ -198,3 +198,12 @@ def test_hoy_intro_mas_barata_solo_precio_real():
     assert "La más barata: Barata a MX$427.90" in txt
     sin=B.hoy_intro_text([{"name":"X","price":0,"verified":"2026-12-29"}],picks,"2026-12-29")
     assert "La más barata" not in sin
+
+
+def test_hoy_intro_seleccion_verificadas_hoy_solo_picks():
+    picks = [{"name": "A", "price": 900.0, "verified": "2026-12-29"},
+             {"name": "B", "price": 500.0, "verified": "2026-12-20"}]
+    txt = B.hoy_intro_text(picks, picks, "2026-12-29")
+    assert "1 de la selección con precio revisado hoy" in txt
+    sin = B.hoy_intro_text(picks[1:], picks, "2026-12-29")
+    assert "de la selección con precio" not in sin

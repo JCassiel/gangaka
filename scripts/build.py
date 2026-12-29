@@ -2816,10 +2816,18 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
                  key=lambda c: c["price"], default=None)
     barata_txt = (f"La más barata: {barata['name']} a MX${barata['price']:,.2f}. "
                   if barata else "")
+    # Loop 29 dic 2026 15:53 v3.4.67, idea ronda 11:53:
+    # PromoDescuentos presume «X agregadas hoy» por tienda; aqui
+    # solo viaja el conteo de ESTA seleccion con fecha de
+    # verificacion igual a hoy, no el de todo el catalogo.
+    picks_hoy = sum(1 for c in picks if c.get("verified") == today)
+    picks_hoy_txt = (f"{picks_hoy} de la selección con precio "
+                     f"{'revisado' if picks_hoy == 1 else 'revisados'} hoy. "
+                     if picks_hoy else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
-            f"en cada tarjeta. {barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
+            f"en cada tarjeta. {picks_hoy_txt}{barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
             "regenera sola.")
 
 
