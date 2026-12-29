@@ -144,3 +144,12 @@ def test_hoy_share_text_frescura_7d_solo_fechas_reales():
     assert "1 verificada en 7 días" in txt
     sin=B.hoy_share_text(picks,"gangaka.com")
     assert "verificadas en 7 días" not in sin
+
+
+def test_hoy_share_text_diversidad_real_seleccion():
+    picks=[{"name":"A","price":900.0,"category":"audio","store":"amazon"},
+           {"name":"B","price":800.0,"category":"hogar","store":"ml"},
+           {"name":"C","price":700.0,"category":"audio","store":"amazon"}]
+    assert "2 categorías en 2 tiendas" in B.hoy_share_text(picks,"gangaka.com")
+    una=[{"name":"A","price":900.0,"category":"audio","store":"amazon"}]
+    assert "categorías en" not in B.hoy_share_text(una,"gangaka.com")

@@ -2845,6 +2845,15 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         hooks.append(f"{en_min} en su mínimo observado")
     if bajo500:
         hooks.append(f"{bajo500} por menos de MX$500")
+    # Loop 29 dic 2026 05:53 v3.4.61: PromoDescuentos presume
+    # variedad de tiendas/categorias en su feed; aqui esa
+    # diversidad real de la seleccion viaja en el WhatsApp,
+    # solo con categoria y tienda registradas en picks.
+    cats = len({c.get("category") for c in picks if c.get("category")})
+    tiendas = len({c.get("store") for c in picks if c.get("store")})
+    if cats >= 2 and tiendas:
+        hooks.append(f"{cats} categorías en {tiendas} "
+                     f"{'tienda' if tiendas == 1 else 'tiendas'}")
     min_txt = (f" ({', '.join(hooks)})" if hooks else "")
     return ("Las gangas verificadas de hoy en Gangaka" + min_txt + ": "
             + "; ".join(f'{c["name"]} MX${c["price"]:,.2f}'
