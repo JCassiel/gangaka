@@ -2836,6 +2836,12 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
             except (ValueError, TypeError, KeyError):
                 return None
         en7 = sum(1 for c in picks if _d(c) is not None and 0 <= _d(c) <= 7)
+        # Loop 29 dic 2026 07:53 v3.4.62, idea ronda 05:53:
+        # PromoDescuentos presume «actualizado hoy»; aqui solo
+        # viaja el conteo con fecha de verificacion igual a hoy.
+        hoy_n = sum(1 for c in picks if _d(c) == 0)
+        if hoy_n:
+            hooks.append(f"{hoy_n} verificada{'s' if hoy_n != 1 else ''} hoy")
         if en7:
             hooks.append(f"{en7} verificada{'s' if en7 != 1 else ''}"
                          " en 7 días")

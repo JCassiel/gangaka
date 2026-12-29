@@ -153,3 +153,14 @@ def test_hoy_share_text_diversidad_real_seleccion():
     assert "2 categorías en 2 tiendas" in B.hoy_share_text(picks,"gangaka.com")
     una=[{"name":"A","price":900.0,"category":"audio","store":"amazon"}]
     assert "categorías en" not in B.hoy_share_text(una,"gangaka.com")
+
+
+
+def test_hoy_share_text_verificadas_hoy_solo_fecha_hoy():
+    picks=[{"name":"A","price":900.0,"verified":"2026-12-29"},
+           {"name":"B","price":800.0,"verified":"2026-12-29"},
+           {"name":"C","price":700.0,"verified":"2026-12-28"}]
+    txt=B.hoy_share_text(picks,"gangaka.com","2026-12-29")
+    assert "2 verificadas hoy" in txt
+    sin=B.hoy_share_text(picks,"gangaka.com","2026-12-30")
+    assert "verificadas hoy" not in sin
