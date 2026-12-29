@@ -2818,7 +2818,14 @@ def hoy_share_text(picks: list, domain: str) -> str:
     bajo500 = sum(1 for c in picks
                   if isinstance(c.get("price"), (int, float))
                   and 0 < c["price"] < 500)
+    # Loop 29 dic 2026 01:53 v3.4.59, idea ronda 23:53: la ganga
+    # mas barata verificada de la seleccion viaja con su precio,
+    # solo con precio numerico real mayor a cero.
+    precios = [c["price"] for c in picks
+               if isinstance(c.get("price"), (int, float)) and c["price"] > 0]
     hooks = []
+    if precios:
+        hooks.append(f"desde MX${min(precios):,.2f}")
     if en_min:
         hooks.append(f"{en_min} en su mínimo observado")
     if bajo500:

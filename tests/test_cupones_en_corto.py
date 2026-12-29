@@ -126,3 +126,11 @@ def test_hoy_share_text_bajo_500_solo_precio_real():
     assert "2 por menos de MX$500" in txt
     sin=B.hoy_share_text([{"name":"A","price":900.0}],"gangaka.com")
     assert "menos de MX$500" not in sin
+
+
+def test_hoy_share_text_desde_precio_mas_barato_real():
+    picks=[{"name":"A","price":900.0},{"name":"B","price":427.90}]
+    txt=B.hoy_share_text(picks,"gangaka.com")
+    assert "desde MX$427.90" in txt
+    sin=B.hoy_share_text([{"name":"A","price":0}],"gangaka.com")
+    assert "desde MX$" not in sin
