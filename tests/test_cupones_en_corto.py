@@ -207,3 +207,11 @@ def test_hoy_intro_seleccion_verificadas_hoy_solo_picks():
     assert "1 de la selección con precio revisado hoy" in txt
     sin = B.hoy_intro_text(picks[1:], picks, "2026-12-29")
     assert "de la selección con precio" not in sin
+
+
+def test_hoy_share_text_mas_barata_con_nombre_solo_si_no_va_listada():
+    picks=[{"name":"Cara","price":900.0},{"name":"Media","price":800.0},
+           {"name":"Otra","price":700.0},{"name":"Barata","price":427.90}]
+    assert "la más barata: Barata MX$427.90" in B.hoy_share_text(picks,"gangaka.com")
+    ya=picks[3:]+picks[:2]
+    assert "la más barata:" not in B.hoy_share_text(ya,"gangaka.com")

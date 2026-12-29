@@ -2874,6 +2874,18 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
                          " en 7 días")
     if precios:
         hooks.append(f"desde MX${min(precios):,.2f}")
+        # Loop 29 dic 2026 17:53 v3.4.68, idea ronda 15:53:
+        # PromoDescuentos nombra el producto concreto en su
+        # gancho de presupuesto; aqui la mas barata viaja con
+        # nombre en el WhatsApp solo con precio real y solo si
+        # no va ya entre los 3 nombres listados al final.
+        barata = min((c for c in picks if c.get("name")
+                      and isinstance(c.get("price"), (int, float))
+                      and c["price"] > 0),
+                     key=lambda c: c["price"], default=None)
+        if barata and barata not in picks[:3]:
+            hooks.append(f"la más barata: {barata['name']} "
+                         f"MX${barata['price']:,.2f}")
     if en_min:
         hooks.append(f"{en_min} en su mínimo observado")
     if bajo500:
