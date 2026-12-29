@@ -2804,6 +2804,21 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
             "regenera sola.")
 
 
+def hoy_share_text(picks: list, domain: str) -> str:
+    """Texto WhatsApp de /hoy/ (loop 28 dic 2026 21:53 v3.4.57, idea de la
+    ronda 17:53; competencia PromoDescuentos: su seleccion del dia
+    viaja por WhatsApp). El gancho «en su minimo observado» solo
+    viaja si picks trae atMin real; sin atMin se omite, nunca se
+    presume minimo. Precios: los verificados de la seleccion."""
+    en_min = sum(1 for c in picks if c.get("atMin"))
+    min_txt = (f" ({en_min} en su mínimo observado)" if en_min else "")
+    return ("Las gangas verificadas de hoy en Gangaka" + min_txt + ": "
+            + "; ".join(f'{c["name"]} MX${c["price"]:,.2f}'
+                        for c in picks[:3])
+            + f" — https://{domain}/hoy/"
+              "?utm_source=whatsapp&utm_medium=share&utm_campaign=hoy")
+
+
 def coupon_store_quick_html(store_name: str, coupons: list) -> str:
     """«En corto» del hub de cupones por tienda (loop 28 dic 2026
     07:53, competencia PromoDescuentos: «X ofertas activas» y
@@ -8223,16 +8238,14 @@ def build_site(out_dir: Path) -> dict:
         )
 
     if hoy_picks:
-        hoy_share_text = "Las gangas verificadas de hoy en Gangaka: " + "; ".join(
-            f'{c["name"]} MX${c["price"]:,.2f}' for c in hoy_picks[:3]
-        ) + f' — https://{site["domain"]}/hoy/?utm_source=whatsapp&utm_medium=share&utm_campaign=hoy'
+        hoy_share = hoy_share_text(hoy_picks, site["domain"])
         pages["/hoy/"] = render_page(
             site, rates, render_template(hoy_tpl, {
                 # Loop 27 dic ronda 23:53: PromoDescuentos muestra
                 # «actualizado hace X»; aqui conteo honesto de
                 # verificadas en 7 dias, sin presumir que todo es de hoy.
                 "intro": hoy_intro_text(hoy_picks, col_items, hoy_mexico()),
-                "share_url": "https://wa.me/?text=" + urllib.parse.quote(hoy_share_text),
+                "share_url": "https://wa.me/?text=" + urllib.parse.quote(hoy_share),
                 "cards_html": "".join(_hoy_card(i + 1, c) for i, c in enumerate(hoy_picks)),
             }) + build_breadcrumb_jsonld(
                 [("Inicio", "/"), ("Hoy", "/hoy/")], site["domain"],
