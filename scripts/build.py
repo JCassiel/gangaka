@@ -2807,10 +2807,19 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     ahorro_txt = (f"Entre todas suman MX${sum(ahorros):,.2f} bajo el "
                   "máximo observado de su historial. "
                   if len(ahorros) >= 2 else "")
+    # Loop 29 dic 2026 13:53 v3.4.66: PromoDescuentos empuja
+    # por presupuesto; aqui la ganga mas barata de la seleccion
+    # viaja con nombre y precio verificado en la intro, solo
+    # con nombre y precio numerico real mayor a cero.
+    barata = min((c for c in picks if c.get("name")
+                  and isinstance(c.get("price"), (int, float)) and c["price"] > 0),
+                 key=lambda c: c["price"], default=None)
+    barata_txt = (f"La más barata: {barata['name']} a MX${barata['price']:,.2f}. "
+                  if barata else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
-            f"en cada tarjeta. {ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
+            f"en cada tarjeta. {barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
             "regenera sola.")
 
 

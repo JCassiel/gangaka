@@ -189,3 +189,12 @@ def test_hoy_intro_ahorro_conjunto_solo_historial_real():
     assert "Entre todas suman" not in uno
     sin=B.hoy_intro_text([{"verified":hoy,"price":900.0}],picks,hoy)
     assert "Entre todas suman" not in sin
+
+
+def test_hoy_intro_mas_barata_solo_precio_real():
+    picks=[{"name":"Cara","price":900.0,"verified":"2026-12-29"},
+           {"name":"Barata","price":427.90,"verified":"2026-12-29"}]
+    txt=B.hoy_intro_text(picks,picks,"2026-12-29")
+    assert "La más barata: Barata a MX$427.90" in txt
+    sin=B.hoy_intro_text([{"name":"X","price":0,"verified":"2026-12-29"}],picks,"2026-12-29")
+    assert "La más barata" not in sin
