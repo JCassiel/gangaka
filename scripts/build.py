@@ -3998,6 +3998,63 @@ def build_coupons_faq_jsonld(coupons: list) -> str:
     return ('<script type="application/ld+json">'
             + json_for_html(data) + "</script>")
 
+def _cazadores_faq_pairs() -> list:
+    """Pares FAQ de /cazadores/ (comunidad 29 dic 2026, texto de
+    Gemini Neon Alto adaptado de PromoDescuentos: discusiones y
+    espacio seguro). Solo hechos ya publicados en la página: sin
+    usuarios, votos, plazos ni actividad inventada."""
+    return [
+        ("¿Cómo pregunto antes de comprar y qué debo mandar?",
+         "Manda un correo a contacto@gangaka.com con el modelo exacto "
+         "y enlace, la tienda, el vendedor y el precio total que se "
+         "ve al pagar (con envío, si aparece). Incluye tu presupuesto, "
+         "para qué lo vas a usar y, si dudas entre dos opciones, los "
+         "dos enlaces. Contestamos con criterio editorial sin plazo "
+         "fijo de respuesta, y si la duda le sirve a más gente, la "
+         "retomamos en el sitio."),
+        ("¿Gangaka pide datos bancarios o contraseñas?",
+         "No, Gangaka nunca pide contraseñas, códigos ni datos "
+         "bancarios. Tampoco se permite spam, autopromoción ni "
+         "compartir datos personales por privado. Aquí la regla es "
+         "clara: se discute el producto, no a la persona."),
+        ("¿Cómo envío una ganga o reporto un precio mal?",
+         "Si viste una ganga, puedes enviarla directo en "
+         "/enviar-oferta/. Si detectas un precio o dato mal, "
+         "repórtalo con el enlace o una captura. En "
+         "/como-verificamos/ puedes consultar cómo verificamos "
+         "cada precio."),
+        ("¿Qué se publica en Telegram y mandan alertas personalizadas?",
+         "En Telegram (t.me/gangakaoficial) publicamos las gangas "
+         "verificadas del canal. No son alertas personalizadas para "
+         "la lista de cada quien."),
+    ]
+
+
+def cazadores_faq_html() -> str:
+    pairs = _cazadores_faq_pairs()
+    return ('<section class="container section-block" '
+            'aria-labelledby="titulo-faq-cazadores">'
+            '<h2 id="titulo-faq-cazadores">Preguntas frecuentes</h2>'
+            + "".join(
+                '<details><summary>' + html.escape(q) + '</summary>'
+                '<p>' + html.escape(a) + '</p></details>'
+                for q, a in pairs)
+            + '</section>')
+
+
+def build_cazadores_faq_jsonld() -> str:
+    """FAQPage con el mismo texto visible de cazadores_faq_html."""
+    data = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in _cazadores_faq_pairs()],
+    }
+    return ('<script type="application/ld+json">'
+            + json_for_html(data) + "</script>")
+
+
 def build_website_jsonld(site: dict) -> str:
     """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
     ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
@@ -7799,11 +7856,13 @@ def build_site(out_dir: Path) -> dict:
     )
     cazadores_tpl = (TEMPLATES_DIR / "cazadores.html").read_text(encoding="utf-8")
     pages["/cazadores/"] = render_page(
-        site, rates, render_template(cazadores_tpl, {}) + build_breadcrumb_jsonld(
+        site, rates, render_template(cazadores_tpl, {})
+        + cazadores_faq_html() + build_cazadores_faq_jsonld()
+        + build_breadcrumb_jsonld(
             [("Inicio", "/"), ("Cazadores", "/cazadores/")], site["domain"],
         ),
         f"Cazadores de gangas — {site['site_name']}",
-        "Mayores aportadores del día y la semana en Gangaka: opina en un toque, gana medallas y estatus.",
+        "Tu perfil de cazador en Gangaka: pregunta antes de comprar, envía gangas y únete a nuestro Telegram. Consulta las reglas para participar con seguridad.",
         "/cazadores/", "cazadores",
         og_image=default_og,
     )
