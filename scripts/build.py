@@ -2889,8 +2889,13 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
                       and c["price"] > 0),
                      key=lambda c: c["price"], default=None)
         if barata and barata not in picks[:3]:
+            # Loop 29 dic 2026 21:53 v3.4.70, idea ronda 19:53:
+            # la tienda de la mas barata (ya en la intro) viaja
+            # tambien en el WhatsApp solo con store registrado,
+            # para decidir envio sin abrir el link.
+            tienda_txt = f" en {barata['store']}" if barata.get("store") else ""
             hooks.append(f"la más barata: {barata['name']} "
-                         f"MX${barata['price']:,.2f}")
+                         f"MX${barata['price']:,.2f}{tienda_txt}")
     if en_min:
         hooks.append(f"{en_min} en su mínimo observado")
     if bajo500:

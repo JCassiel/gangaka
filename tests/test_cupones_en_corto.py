@@ -224,3 +224,11 @@ def test_hoy_intro_mas_barata_con_tienda_solo_registrada():
     assert "La más barata: Barata a MX$427.90 en Amazon MX." in B.hoy_intro_text(picks,picks,"2026-12-29")
     sin=[dict(picks[0],store=""),picks[1]]
     assert "MX$427.90 en" not in B.hoy_intro_text(sin,sin,"2026-12-29")
+
+
+def test_hoy_share_text_mas_barata_con_tienda_solo_registrada():
+    picks=[{"name":"Cara","price":900.0,"store":"AliExpress"},{"name":"Media","price":800.0},
+           {"name":"Otra","price":700.0},{"name":"Barata","price":427.90,"store":"Amazon MX"}]
+    assert "la más barata: Barata MX$427.90 en Amazon MX" in B.hoy_share_text(picks,"gangaka.com")
+    sin=picks[:3]+[dict(picks[3],store="")]
+    assert "MX$427.90 en" not in B.hoy_share_text(sin,"gangaka.com")
