@@ -6918,3 +6918,51 @@ html:not([data-color]) .real-discounts h1 {
 
 .comparison-list dt { font-weight: 600; }
 .comparison-list dd { margin: 0; }
+
+/* Discover reusable blocks (Xataka / La Vanguardia / AVPasión formulas) */
+.discover-verdict,
+.discover-cta-top,
+.discover-pros-contras,
+.discover-specs,
+.discover-faq {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+}
+.discover-verdict__list,
+.discover-specs__list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.discover-cta-top__meta {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+.discover-cta-top__btn {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  background: #111;
+  color: #fff;
+}
+.discover-affiliate-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+.discover-pros-contras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.discover-faq__item {
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  padding: 0.6rem 0;
+}
+.discover-faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
