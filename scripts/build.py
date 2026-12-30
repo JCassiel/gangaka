@@ -2889,11 +2889,16 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         # las tiendas distintas con precio revisado en 7 dias (ya
         # en la intro) viajan en el WhatsApp solo >=2 con store y
         # verified recientes registrados; sin eso se omite.
-        tiendas7 = len({c["store"] for c in picks if c.get("store")
-                        and _d(c) is not None and 0 <= _d(c) <= 7})
+        tiendas7_set = sorted({c["store"] for c in picks if c.get("store")
+                               and _d(c) is not None and 0 <= _d(c) <= 7})
+        tiendas7 = len(tiendas7_set)
         if tiendas7 >= 2:
+            # Loop 30 dic 2026 03:53 v3.5.3, idea ronda 01:53: si son
+            # <=3 se nombran, para decidir el envio sin abrir el link.
+            detalle = (f" ({', '.join(tiendas7_set)})"
+                       if tiendas7 <= 3 else "")
             hooks.append(f"{tiendas7} tiendas con precio revisado"
-                         " en 7 días")
+                         f" en 7 días{detalle}")
     if precios:
         hooks.append(f"desde MX${min(precios):,.2f}")
         # Loop 29 dic 2026 17:53 v3.4.68, idea ronda 15:53:

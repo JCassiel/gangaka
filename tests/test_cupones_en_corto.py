@@ -247,6 +247,6 @@ def test_hoy_share_tiendas_revisadas_7_dias_solo_registradas():
     picks=[{"name":"A","price":900.0,"store":"Amazon MX","verified":"2026-12-28"},
            {"name":"B","price":800.0,"store":"AliExpress","verified":"2026-12-25"},
            {"name":"C","price":700.0,"store":"Mercado Libre","verified":"2026-12-01"}]
-    assert "2 tiendas con precio revisado en 7 días" in B.hoy_share_text(picks,"gangaka.com","2026-12-29")
+    assert "2 tiendas con precio revisado en 7 días (AliExpress, Amazon MX)" in B.hoy_share_text(picks,"gangaka.com","2026-12-29")
     viejos=[dict(p,verified="2026-12-01") for p in picks]
     assert "tiendas con precio revisado" not in B.hoy_share_text(viejos,"gangaka.com","2026-12-29")
