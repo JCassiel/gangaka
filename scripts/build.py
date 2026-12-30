@@ -2829,10 +2829,18 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     picks_hoy_txt = (f"{picks_hoy} de la selección con precio "
                      f"{'revisado' if picks_hoy == 1 else 'revisados'} hoy. "
                      if picks_hoy else "")
+    # Loop 29 dic 2026 23:53 v3.4.71, idea ronda 21:53: tiendas
+    # distintas con precio revisado en 7 dias en ESTA seleccion,
+    # solo con store y verified recientes registrados; sin >=2
+    # se omite, nunca se presume frescura por tienda.
+    tiendas7 = len({c["store"] for c in picks if c.get("store")
+                    and _days(c) is not None and 0 <= _days(c) <= 7})
+    tiendas7_txt = (f"{tiendas7} tiendas de la selección con precio "
+                    "revisado en 7 días. " if tiendas7 >= 2 else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
-            f"en cada tarjeta. {picks_hoy_txt}{barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
+            f"en cada tarjeta. {tiendas7_txt}{picks_hoy_txt}{barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
             "regenera sola.")
 
 
