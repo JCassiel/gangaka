@@ -4821,6 +4821,167 @@ def editorial_purchase_html(post: dict, stores_by_id: dict) -> str:
     )
 
 
+def discover_verdict_bullets_html(post: dict) -> str:
+    """Bajada-veredicto en 3 golpes desde el frontmatter `verdict_bullets`."""
+    bullets = post.get("verdict_bullets")
+    if not isinstance(bullets, list) or not bullets:
+        return ""
+    items = "".join(
+        f"<li>{html.escape(str(b))}</li>" for b in bullets if str(b).strip()
+    )
+    if not items:
+        return ""
+    return (
+        '<section class="discover-verdict" aria-label="Veredicto en corto">'
+        '<p class="eyebrow">En 3 golpes</p>'
+        f'<ul class="discover-verdict__list">{items}</ul>'
+        '</section>'
+    )
+
+
+def discover_purchase_top_html(post: dict, stores_by_id: dict) -> str:
+    """Tarjeta/botón de compra arriba (sobre el pliegue) con aviso de afiliación junto al enlace."""
+    products = [post["product"]] if post.get("type") == "product" and post.get("product") else (post.get("offer_products") or [])
+    if not products and not post.get("offer_link"):
+        return ""
+    template_name = post.get("template")
+    has_discover = bool(
+        template_name in ("xataka_oferta", "vanguardia_listicle", "avpasion_guia")
+        or post.get("verdict_bullets")
+        or post.get("pros")
+        or post.get("contras")
+        or post.get("specs")
+        or post.get("faq")
+    )
+    if not has_discover:
+        return ""
+    disclosure_note = (
+        '<p class="discover-affiliate-note">'
+        'Enlace de afiliado: si compras desde aquí, Gangaka puede recibir una comisión sin costo extra para ti.'
+        '</p>'
+    )
+    if post.get("offer_link"):
+        link = post["offer_link"]
+        label = post.get("offer_store") or "la tienda"
+        return (
+            '<div class="discover-cta-top" role="region" aria-label="Compra rápida">'
+            f'<a class="discover-cta-top__btn" href="{html.escape(link, quote=True)}" target="_blank" '
+            'rel="sponsored nofollow noopener noreferrer">'
+            f'Ver oferta en {html.escape(str(label))} →</a>'
+            f'{disclosure_note}</div>'
+        )
+    prod = products[0]
+    price_text = html.escape(post_price_display(prod))
+    name_text = html.escape(prod["name"])
+    return (
+        '<div class="discover-cta-top" role="region" aria-label="Compra rápida">'
+        f'<div class="discover-cta-top__meta"><strong>{name_text}</strong> · '
+        f'<span class="discover-cta-top__price">{price_text}</span></div>'
+        + buy_html(prod, stores_by_id, first_only=True)
+        + disclosure_note
+        + '</div>'
+    )
+
+
+def discover_pros_contras_html(post: dict) -> str:
+    """Bloque de pros y contras breves desde frontmatter `pros` y `contras`."""
+    pros = post.get("pros") if isinstance(post.get("pros"), list) else []
+    contras = post.get("contras") if isinstance(post.get("contras"), list) else []
+    pros_items = "".join(f"<li>{html.escape(str(x))}</li>" for x in pros if str(x).strip())
+    contras_items = "".join(f"<li>{html.escape(str(x))}</li>" for x in contras if str(x).strip())
+    if not pros_items and not contras_items:
+        return ""
+    parts = ['<section class="discover-pros-contras" aria-label="Lo bueno y lo mejorable">']
+    if pros_items:
+        parts.append(f'<div class="discover-pros"><h2>Lo bueno</h2><ul>{pros_items}</ul></div>')
+    if contras_items:
+        parts.append(f'<div class="discover-contras"><h2>Lo mejorable</h2><ul>{contras_items}</ul></div>')
+    parts.append('</section>')
+    return "".join(parts)
+
+
+def discover_specs_html(post: dict) -> str:
+    """Lista de especificaciones clave en negritas desde frontmatter `specs`."""
+    specs = post.get("specs")
+    if not isinstance(specs, list) or not specs:
+        return ""
+    items = []
+    for entry in specs:
+        if isinstance(entry, dict) and entry.get("label") and entry.get("value"):
+            items.append(
+                f'<li><strong>{html.escape(str(entry["label"]))}:</strong> '
+                f'{html.escape(str(entry["value"]))}</li>'
+            )
+        elif isinstance(entry, str) and ":" in entry:
+            k, v = entry.split(":", 1)
+            items.append(
+                f'<li><strong>{html.escape(k.strip())}:</strong> '
+                f'{html.escape(v.strip())}</li>'
+            )
+    if not items:
+        return ""
+    return (
+        '<section class="discover-specs" aria-label="Especificaciones clave">'
+        '<h2>Especificaciones clave</h2>'
+        f'<ul class="discover-specs__list">{"".join(items)}</ul>'
+        '</section>'
+    )
+
+
+def discover_faq_html(post: dict) -> str:
+    """Sección de preguntas frecuentes (HTML) desde frontmatter `faq`."""
+    faq = post.get("faq")
+    if not isinstance(faq, list) or not faq:
+        return ""
+    items = []
+    for entry in faq:
+        if isinstance(entry, dict) and entry.get("q") and entry.get("a"):
+            items.append(
+                '<details class="discover-faq__item">'
+                f'<summary>{html.escape(str(entry["q"]))}</summary>'
+                f'<p>{html.escape(str(entry["a"]))}</p>'
+                '</details>'
+            )
+    if not items:
+        return ""
+    return (
+        '<section class="discover-faq" aria-label="Preguntas frecuentes">'
+        '<h2>Preguntas frecuentes</h2>'
+        f'{"".join(items)}'
+        '</section>'
+    )
+
+
+def discover_faq_jsonld(post: dict) -> str:
+    """JSON-LD FAQPage cuando el post incluye `faq` estructurado."""
+    faq = post.get("faq")
+    if not isinstance(faq, list) or not faq:
+        return ""
+    entities = []
+    for entry in faq:
+        if isinstance(entry, dict) and entry.get("q") and entry.get("a"):
+            entities.append({
+                "@type": "Question",
+                "name": str(entry["q"]),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": str(entry["a"]),
+                },
+            })
+    if not entities:
+        return ""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": entities,
+    }
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(payload, ensure_ascii=False)
+        + '</script>'
+    )
+
+
 def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
     """Meta description del post de producto (plan §3.2): precio, mínimo,
     observaciones y fecha de verificación, en 160 caracteres.
@@ -8556,8 +8717,13 @@ def build_site(out_dir: Path) -> dict:
             "intro_html": intro,
             "summary_html": summary,
             "verdict_html": verdict,
+            "verdict_bullets_html": discover_verdict_bullets_html(post),
+            "purchase_top_html": discover_purchase_top_html(post, stores_by_id),
             "toc_html": toc,
             "body_html": body,
+            "pros_contras_html": discover_pros_contras_html(post),
+            "specs_html": discover_specs_html(post),
+            "faq_html": discover_faq_html(post),
             "purchase_html": purchase,
             "purchase_class": " editorial-layout--purchase" if purchase else "",
             "offer_html": (f'<div id="opciones-de-compra">{offer_html}</div>'
@@ -8576,7 +8742,7 @@ def build_site(out_dir: Path) -> dict:
             post, site, display_title, description,
             image_url[0] if image_url else None,
             doc_type=doc_type,
-        ) + build_breadcrumb_jsonld(
+        ) + discover_faq_jsonld(post) + build_breadcrumb_jsonld(
             ([("Inicio", "/"), ("Noticias", "/noticias/")]
              if post["type"] == "news" else
              [("Inicio", "/"), ("Blog", "/blog/")])
