@@ -2833,10 +2833,14 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # distintas con precio revisado en 7 dias en ESTA seleccion,
     # solo con store y verified recientes registrados; sin >=2
     # se omite, nunca se presume frescura por tienda.
-    tiendas7 = len({c["store"] for c in picks if c.get("store")
-                    and _days(c) is not None and 0 <= _days(c) <= 7})
+    tiendas7_set = sorted({c["store"] for c in picks if c.get("store")
+                           and _days(c) is not None and 0 <= _days(c) <= 7})
+    tiendas7 = len(tiendas7_set)
+    # Loop 30 dic 2026 05:53 v3.5.4, idea ronda 03:53: si son <=3
+    # se nombran tambien en la intro, mismo detalle que WhatsApp.
+    detalle7 = (f" ({', '.join(tiendas7_set)})" if 2 <= tiendas7 <= 3 else "")
     tiendas7_txt = (f"{tiendas7} tiendas de la selección con precio "
-                    "revisado en 7 días. " if tiendas7 >= 2 else "")
+                    f"revisado en 7 días{detalle7}. " if tiendas7 >= 2 else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
