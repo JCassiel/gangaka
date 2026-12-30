@@ -2747,6 +2747,24 @@ def coupons_quick_html(coupons: list) -> str:
             'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
 
 
+def tiendas_revisadas_7d(picks: list, today: str):
+    """Loop 30 dic 2026 07:53 v3.5.5, idea ronda 05:53: una sola
+    fuente para intro y WhatsApp de /hoy/: tiendas distintas de
+    ESTA seleccion con store y verified en 7 dias registrados.
+    Devuelve (conteo, detalle) con nombres solo si son 2-3; sin
+    >=2 el conteo se devuelve igual y cada superficie omite."""
+    def _d(c):
+        try:
+            return (date.fromisoformat(today)
+                    - date.fromisoformat(c["verified"])).days
+        except (ValueError, TypeError, KeyError):
+            return None
+    tiendas = sorted({c["store"] for c in picks if c.get("store")
+                      and _d(c) is not None and 0 <= _d(c) <= 7})
+    detalle = f" ({', '.join(tiendas)})" if 2 <= len(tiendas) <= 3 else ""
+    return len(tiendas), detalle
+
+
 def hoy_intro_text(picks: list, items: list, today: str) -> str:
     """Intro de /hoy/ (loop 28 dic 2026 09:53, competencia
     PromoDescuentos: «X ofertas activas, Y agregadas hoy»).
@@ -2829,16 +2847,8 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     picks_hoy_txt = (f"{picks_hoy} de la selección con precio "
                      f"{'revisado' if picks_hoy == 1 else 'revisados'} hoy. "
                      if picks_hoy else "")
-    # Loop 29 dic 2026 23:53 v3.4.71, idea ronda 21:53: tiendas
-    # distintas con precio revisado en 7 dias en ESTA seleccion,
-    # solo con store y verified recientes registrados; sin >=2
-    # se omite, nunca se presume frescura por tienda.
-    tiendas7_set = sorted({c["store"] for c in picks if c.get("store")
-                           and _days(c) is not None and 0 <= _days(c) <= 7})
-    tiendas7 = len(tiendas7_set)
-    # Loop 30 dic 2026 05:53 v3.5.4, idea ronda 03:53: si son <=3
-    # se nombran tambien en la intro, mismo detalle que WhatsApp.
-    detalle7 = (f" ({', '.join(tiendas7_set)})" if 2 <= tiendas7 <= 3 else "")
+    # Loop 30 dic 2026 07:53 v3.5.5: misma funcion que WhatsApp.
+    tiendas7, detalle7 = tiendas_revisadas_7d(picks, today)
     tiendas7_txt = (f"{tiendas7} tiendas de la selección con precio "
                     f"revisado en 7 días{detalle7}. " if tiendas7 >= 2 else "")
     return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
@@ -2889,18 +2899,9 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         if en7:
             hooks.append(f"{en7} verificada{'s' if en7 != 1 else ''}"
                          " en 7 días")
-        # Loop 30 dic 2026 01:53 v3.5.2, idea ronda 29 dic 23:53:
-        # las tiendas distintas con precio revisado en 7 dias (ya
-        # en la intro) viajan en el WhatsApp solo >=2 con store y
-        # verified recientes registrados; sin eso se omite.
-        tiendas7_set = sorted({c["store"] for c in picks if c.get("store")
-                               and _d(c) is not None and 0 <= _d(c) <= 7})
-        tiendas7 = len(tiendas7_set)
+        # Loop 30 dic 2026 07:53 v3.5.5: misma funcion que intro.
+        tiendas7, detalle = tiendas_revisadas_7d(picks, today)
         if tiendas7 >= 2:
-            # Loop 30 dic 2026 03:53 v3.5.3, idea ronda 01:53: si son
-            # <=3 se nombran, para decidir el envio sin abrir el link.
-            detalle = (f" ({', '.join(tiendas7_set)})"
-                       if tiendas7 <= 3 else "")
             hooks.append(f"{tiendas7} tiendas con precio revisado"
                          f" en 7 días{detalle}")
     if precios:
