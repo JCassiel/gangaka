@@ -2765,6 +2765,18 @@ def tiendas_revisadas_7d(picks: list, today: str):
     return len(tiendas), detalle
 
 
+
+def mas_barata(picks: list):
+    """Loop 30 dic 2026 09:53 v3.5.7, idea ronda 07:53: una sola
+    fuente para intro y WhatsApp de /hoy/: la mas barata de la
+    seleccion solo con nombre y precio numerico real mayor a
+    cero; sin candidata, None y cada superficie omite."""
+    return min((c for c in picks if c.get("name")
+                and isinstance(c.get("price"), (int, float))
+                and c["price"] > 0),
+               key=lambda c: c["price"], default=None)
+
+
 def hoy_intro_text(picks: list, items: list, today: str) -> str:
     """Intro de /hoy/ (loop 28 dic 2026 09:53, competencia
     PromoDescuentos: «X ofertas activas, Y agregadas hoy»).
@@ -2829,9 +2841,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # por presupuesto; aqui la ganga mas barata de la seleccion
     # viaja con nombre y precio verificado en la intro, solo
     # con nombre y precio numerico real mayor a cero.
-    barata = min((c for c in picks if c.get("name")
-                  and isinstance(c.get("price"), (int, float)) and c["price"] > 0),
-                 key=lambda c: c["price"], default=None)
+    barata = mas_barata(picks)
     # Loop 29 dic 2026 19:53 v3.4.69, idea ronda 17:53: la tienda
     # de la mas barata viaja en la intro solo con store registrado
     # (nombre visible de stores_by_id), para decidir envio sin
@@ -2911,10 +2921,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         # gancho de presupuesto; aqui la mas barata viaja con
         # nombre en el WhatsApp solo con precio real y solo si
         # no va ya entre los 3 nombres listados al final.
-        barata = min((c for c in picks if c.get("name")
-                      and isinstance(c.get("price"), (int, float))
-                      and c["price"] > 0),
-                     key=lambda c: c["price"], default=None)
+        barata = mas_barata(picks)
         if barata and barata not in picks[:3]:
             # Loop 29 dic 2026 21:53 v3.4.70, idea ronda 19:53:
             # la tienda de la mas barata (ya en la intro) viaja

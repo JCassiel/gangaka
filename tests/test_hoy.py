@@ -18,3 +18,26 @@ def test_hoy_en_build_y_home():
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
     assert "/hoy/?utm_source=home" in build  # sorpresa del feed, no hero
     assert "Descubre gangas deslizando" in home
+
+
+def test_mas_barata_compartida_intro_whatsapp():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    picks = [
+        {"name": "Cara", "price": 900, "store": "Amazon México",
+         "category": "audio", "verified": "2026-12-30"},
+        {"name": "Barata", "price": 300, "store": "AliExpress",
+         "category": "hogar", "verified": "2026-12-30"},
+        {"name": "Sin precio", "price": 0, "store": "X",
+         "category": "hogar", "verified": "2026-12-30"},
+        {"name": "Media", "price": 500, "store": "Mercado Libre",
+         "category": "setup", "verified": "2026-12-30"},
+    ]
+    assert build.mas_barata(picks)["name"] == "Barata"
+    assert build.mas_barata(picks[2:3]) is None
+    intro = build.hoy_intro_text(picks, picks, "2026-12-30")
+    assert "La más barata: Barata a MX$300.00 en AliExpress" in intro
+    share = build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
+    # Barata va entre los 3 listados: no se duplica en el gancho.
+    assert share.count("Barata") == 1
