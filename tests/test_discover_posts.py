@@ -63,3 +63,48 @@ def test_linter_blocks_incomplete_draft():
         assert any("verdict_bullets" in e for e in errs)
         assert any("pros y contras" in e for e in errs)
         assert any("FAQ" in e for e in errs)
+
+
+def test_discover_comparison_html_honest_verb_and_disclosure():
+    post = {
+        "template": "expansion_comparativo",
+        "title": "Comparé dos audífonos: barato vs caro",
+        "price_checked": "2026-12-30",
+        "cheap_item": {"name": "QCY T13 ANC", "price": "MX$442.90", "price_checked": "2026-12-30", "offer_link": "https://example.com/a"},
+        "expensive_item": {"name": "Sony WH", "price": "MX$2,999", "price_checked": "2026-12-30", "offer_link": "https://example.com/b"},
+        "market_context": {"text": "El segmento ANC subió en gama media.", "source": "Estudio interno"},
+        "comparison_table": [{"feature": "Precio", "cheap": "MX$442.90", "expensive": "MX$2,999"}],
+        "big_difference": "La cancelación de ruido en transporte público es el salto real.",
+        "verdict_profiles": [
+            {"profile": "Presupuesto ajustado", "pick": "QCY T13 ANC", "reason": "cubre lo básico"},
+            {"profile": "Viaje diario", "pick": "Sony WH", "reason": "mejor aislamiento"},
+        ],
+    }
+    html_out = B.discover_comparison_html(post, {})
+    assert "Comparé lado a lado" in html_out
+    assert "Probé lado a lado" not in html_out
+    assert "Contexto de mercado" in html_out
+    assert "La gran diferencia que justifica el precio" in html_out
+    assert "Veredicto por perfil" in html_out
+    assert "Enlaces de afiliado" in html_out
+    assert "https://example.com/a" in html_out and "https://example.com/b" in html_out
+
+
+def test_linter_blocks_comparison_without_today_prices_or_unrecorded_probe():
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "cmp_bad.md"
+        p.write_text(
+            "---\nslug: cmp-bad\ntemplate: expansion_comparativo\ntitle: \"Probé dos modelos\"\n"
+            "price_checked: 2026-12-30\nimage: null\n---\n"
+            "Probé ambos equipos hoy.\n",
+            encoding="utf-8",
+        )
+        errs = DP.lint_post(p, today="2026-12-30")
+        assert any("probé" in e for e in errs)
+        assert any("cheap_item" in e for e in errs)
+        assert any("expensive_item" in e for e in errs)
+        assert any("market_context" in e for e in errs)
+        assert any("big_difference" in e for e in errs)
+        assert any("verdict_profiles" in e for e in errs)
+        assert any("comparison_table" in e for e in errs)
+

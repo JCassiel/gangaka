@@ -52,3 +52,13 @@ El linter **bloquea** publicar si falta:
 - `verdict_bullets` (mínimo 3), `pros`/`contras` o `faq`.
 - Longitud fuera de rango (~220–420 palabras) para `xataka_oferta`.
 - Tope semanal superado.
+
+## 3. Modelo 4 — `expansion_comparativo` (Expansión: comparativo barato vs caro)
+
+Integrado en `scripts/build.py` (`discover_comparison_html`) y `scripts/discover_posts.py`:
+
+- **Gangaka:** comparativo barato vs caro — título en primera persona con tensión de precio, apertura de dolor concreto, H2 contexto de mercado con fuente citada (`market_context`), comparación por uso real, una gran diferencia que justifica el precio (`big_difference`), veredicto por perfil sin ganador único (`verdict_profiles`), tabla breve (`comparison_table`), FAQ (`faq`), precios de checkout verificados el mismo día (`cheap_item.price_checked`, `expensive_item.price_checked`) y enlace afiliado de ambos.
+- **TrabajaIA:** equivalente «comparé postular en A vs B, cuál paga mejor por tu tiempo» con `platform_a`, `platform_b`, paga verificada hoy y referido de ambas plataformas.
+- **Regla de honestidad («probé» vs «comparé»):** el linter bloquea afirmar «probé» / «probamos» / «he probado» si no existe `tested_real: true` y `test_record`. Si no hay prueba real registrada, usar «comparé».
+- **Tope semanal:** máximo **5 posts editoriales/semana entre ambos sitios**, sin relleno.
+

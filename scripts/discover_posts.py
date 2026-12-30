@@ -22,8 +22,10 @@ DRAFTS_DIR = DATA_DIR / "drafts"
 BLOG_IMG_DIR = ROOT / "src" / "assets" / "blog"
 PROD_IMG_DIR = ROOT / "src" / "assets" / "productos"
 
-TEMPLATES = ("xataka_oferta", "vanguardia_listicle", "avpasion_guia")
+TEMPLATES = ("xataka_oferta", "vanguardia_listicle", "avpasion_guia", "expansion_comparativo")
 AFFILIATE_NOTE_RE = re.compile(r"afiliad|comisi[oó]n.*sin (?:un )?costo extra", re.I)
+TESTED_CLAIM_RE = re.compile(r"\b(prob[eé]|probamos|he probado|lo prob[eé]|las prob[eé])\b", re.I)
+MAX_WEEKLY_COMBINED = 5
 
 
 def parse_frontmatter(path: Path) -> tuple[dict, str]:
@@ -179,11 +181,41 @@ def lint_post(path: Path, today: str | None = None, max_weekly: int = 2, check_w
         if wc < 220 or wc > 420:
             errors.append(f"xataka_oferta fuera de rango objetivo (~250-350 palabras; actual: {wc})")
 
-    # 7. Tope semanal
+    # 6b. Reglas bloqueantes Modelo 4 (Expansión: comparativo barato vs caro)
+    has_real_test = bool(fm.get("tested_real")) and bool(str(fm.get("test_record") or "").strip())
+    title_and_body = f"{fm.get('title') or ''}\n{body}"
+    if TESTED_CLAIM_RE.search(title_and_body) and not has_real_test:
+        errors.append("no se puede afirmar «probé» sin prueba real registrada (tested_real + test_record); usa «comparé»")
+
+    if fm.get("template") == "expansion_comparativo":
+        for key, label in (("cheap_item", "barato"), ("expensive_item", "caro")):
+            item = fm.get(key)
+            if not isinstance(item, dict):
+                errors.append(f"falta {key} (producto {label}) en comparativo")
+                continue
+            if item.get("price_checked") != today_str:
+                errors.append(f"{key}.price_checked ({item.get('price_checked')!r}) no es de hoy ({today_str})")
+            if not item.get("price"):
+                errors.append(f"falta {key}.price (precio de checkout verificado)")
+            if not (item.get("offer_link") or item.get("url") or item.get("product_id")):
+                errors.append(f"falta enlace afiliado en {key}")
+        mc = fm.get("market_context")
+        if not (isinstance(mc, dict) and mc.get("text") and mc.get("source")):
+            errors.append("falta market_context con texto y fuente citada")
+        if not (isinstance(fm.get("big_difference"), str) and fm.get("big_difference", "").strip()):
+            errors.append("falta big_difference (la gran diferencia que justifica el precio)")
+        vp = fm.get("verdict_profiles")
+        if not (isinstance(vp, list) and len(vp) >= 2):
+            errors.append("faltan verdict_profiles (mínimo 2 perfiles sin ganador único)")
+        ct = fm.get("comparison_table")
+        if not (isinstance(ct, list) and ct):
+            errors.append("falta comparison_table (tabla breve)")
+
+    # 7. Tope semanal (máx 5 posts editoriales/semana entre ambos sitios)
     if check_weekly:
         weekly = count_weekly_new_posts(today_date)
         if weekly >= max_weekly:
-            errors.append(f"tope semanal Gangaka alcanzado ({weekly}/{max_weekly})")
+            errors.append(f"tope semanal Gangaka alcanzado ({weekly}/{max_weekly}; máximo {MAX_WEEKLY_COMBINED} entre ambos sitios)")
 
     return errors
 

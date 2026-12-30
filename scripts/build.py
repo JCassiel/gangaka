@@ -5010,6 +5010,123 @@ def discover_faq_jsonld(post: dict) -> str:
     )
 
 
+def discover_comparison_html(post: dict, stores_by_id: dict | None = None) -> str:
+    """Modelo 4 (Expansión): comparativo barato vs caro reutilizable.
+
+    Solo se renderiza si `template == "expansion_comparativo"` o si el post
+    incluye bloques estructurados de comparativa (`cheap_item`, `expensive_item`).
+    Usa «probé» únicamente cuando `tested_real` es verdadero y existe `test_record`;
+    en otro caso usa «comparé» de forma honesta.
+    """
+    cheap = post.get("cheap_item")
+    expensive = post.get("expensive_item")
+    if post.get("template") != "expansion_comparativo" and not (isinstance(cheap, dict) and isinstance(expensive, dict)):
+        return ""
+
+    stores_by_id = stores_by_id or {}
+    has_real_test = bool(post.get("tested_real")) and bool(str(post.get("test_record") or "").strip())
+    verb = "Probé" if has_real_test else "Comparé"
+    parts: list[str] = []
+
+    mc = post.get("market_context")
+    if isinstance(mc, dict) and mc.get("text"):
+        src = str(mc.get("source") or "").strip()
+        src_url = str(mc.get("url") or "").strip()
+        src_html = ""
+        if src:
+            if src_url:
+                src_html = f' <span class="discover-cmp__source">Fuente: <a href="{html.escape(src_url, quote=True)}" rel="noopener nofollow">{html.escape(src)}</a></span>'
+            else:
+                src_html = f' <span class="discover-cmp__source">Fuente: {html.escape(src)}</span>'
+        parts.append(
+            '<section class="discover-cmp__context" aria-label="Contexto de mercado">'
+            '<h2>Contexto de mercado</h2>'
+            f'<p>{html.escape(str(mc["text"]))}{src_html}</p>'
+            '</section>'
+        )
+
+    rows = post.get("comparison_table")
+    if isinstance(rows, list) and rows:
+        cheap_label = html.escape(str((cheap or {}).get("name") or "Opción barata"))
+        exp_label = html.escape(str((expensive or {}).get("name") or "Opción cara"))
+        body_rows = []
+        for r in rows:
+            if isinstance(r, dict):
+                feat = html.escape(str(r.get("feature") or r.get("criterio") or ""))
+                cv = html.escape(str(r.get("cheap") or ""))
+                ev = html.escape(str(r.get("expensive") or ""))
+                if feat:
+                    body_rows.append(f"<tr><th scope=\"row\">{feat}</th><td>{cv}</td><td>{ev}</td></tr>")
+        if body_rows:
+            parts.append(
+                '<section class="discover-cmp__table" aria-label="Tabla comparativa">'
+                f'<h2>{verb} lado a lado</h2>'
+                f'<table><thead><tr><th>Criterio</th><th>{cheap_label}</th><th>{exp_label}</th></tr></thead>'
+                f'<tbody>{"".join(body_rows)}</tbody></table>'
+                '</section>'
+            )
+
+    diff = post.get("big_difference")
+    if isinstance(diff, str) and diff.strip():
+        parts.append(
+            '<section class="discover-cmp__diff" aria-label="La gran diferencia">'
+            '<h2>La gran diferencia que justifica el precio</h2>'
+            f'<p>{html.escape(diff.strip())}</p>'
+            '</section>'
+        )
+
+    cards = []
+    for role_label, item in (("Opción económica", cheap), ("Opción premium", expensive)):
+        if not isinstance(item, dict):
+            continue
+        name = html.escape(str(item.get("name") or role_label))
+        price = html.escape(str(item.get("price") or ""))
+        checked = html.escape(str(item.get("price_checked") or post.get("price_checked") or ""))
+        store_id = item.get("store_id") or ""
+        store_name = item.get("store") or (stores_by_id.get(store_id, {}) or {}).get("name") or ""
+        url = str(item.get("offer_link") or item.get("url") or "").strip()
+        meta = f"{price} · verificado {checked}" if price and checked else (price or f"verificado {checked}" if checked else "")
+        store_txt = f" en {html.escape(str(store_name))}" if store_name else ""
+        btn = (
+            f'<a class="discover-cmp__cta" href="{html.escape(url, quote=True)}" rel="sponsored nofollow noopener">Ver precio{store_txt}</a>'
+            if url else ""
+        )
+        cards.append(
+            '<div class="discover-cmp__card">'
+            f'<span class="discover-cmp__role">{html.escape(role_label)}</span>'
+            f'<h3>{name}</h3>'
+            + (f'<p class="discover-cmp__price">{meta}</p>' if meta else "")
+            + btn
+            + '</div>'
+        )
+    if cards:
+        parts.append(
+            '<section class="discover-cmp__offers" aria-label="Precios verificados y enlaces">'
+            f'<div class="discover-cmp__grid">{"".join(cards)}</div>'
+            '<p class="discover-cmp__disclosure">Enlaces de afiliado: si compras desde aquí, Gangaka puede recibir una comisión sin costo extra para ti.</p>'
+            '</section>'
+        )
+
+    profiles = post.get("verdict_profiles")
+    if isinstance(profiles, list) and profiles:
+        items = []
+        for entry in profiles:
+            if isinstance(entry, dict) and entry.get("profile") and (entry.get("pick") or entry.get("reason")):
+                pick = html.escape(str(entry.get("pick") or ""))
+                reason = html.escape(str(entry.get("reason") or ""))
+                text = f"<strong>{pick}</strong> — {reason}" if pick and reason else (f"<strong>{pick}</strong>" if pick else reason)
+                items.append(f'<li><strong>{html.escape(str(entry["profile"]))}:</strong> {text}</li>')
+        if items:
+            parts.append(
+                '<section class="discover-cmp__verdict" aria-label="Veredicto por perfil">'
+                '<h2>Veredicto por perfil (sin ganador único)</h2>'
+                f'<ul>{"".join(items)}</ul>'
+                '</section>'
+            )
+
+    return "".join(parts)
+
+
 def blog_meta_description(product: dict, history: list, verdict_label: str) -> str:
     """Meta description del post de producto (plan §3.2): precio, mínimo,
     observaciones y fecha de verificación, en 160 caracteres.
