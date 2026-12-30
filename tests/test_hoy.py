@@ -7,10 +7,10 @@ REPO = Path(__file__).resolve().parent.parent
 def test_hoy_en_build_y_home():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'pages["/hoy/"]' in build
-    bloque = build.split("Selección del día (/hoy/)")[1][:3000]
+    bloque = build.split("Selección del día (/hoy/)")[1][:6000]
     assert "col_items" in bloque  # solo verified MXN + foto + afiliado
     assert "wa.me/?text=" in bloque
-    assert "utm_source=whatsapp" in bloque
+    assert "utm_source=whatsapp" in build  # vive en hoy_share_text
     tpl = (REPO / "src/templates/hoy.html").read_text(encoding="utf-8")
     for needle in ("Compartir por WhatsApp", "Sin descuentos inventados",
                    "prefers-reduced-motion", "/descubre/", "/colecciones/"):

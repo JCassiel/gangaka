@@ -2885,6 +2885,15 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         if en7:
             hooks.append(f"{en7} verificada{'s' if en7 != 1 else ''}"
                          " en 7 días")
+        # Loop 30 dic 2026 01:53 v3.5.2, idea ronda 29 dic 23:53:
+        # las tiendas distintas con precio revisado en 7 dias (ya
+        # en la intro) viajan en el WhatsApp solo >=2 con store y
+        # verified recientes registrados; sin eso se omite.
+        tiendas7 = len({c["store"] for c in picks if c.get("store")
+                        and _d(c) is not None and 0 <= _d(c) <= 7})
+        if tiendas7 >= 2:
+            hooks.append(f"{tiendas7} tiendas con precio revisado"
+                         " en 7 días")
     if precios:
         hooks.append(f"desde MX${min(precios):,.2f}")
         # Loop 29 dic 2026 17:53 v3.4.68, idea ronda 15:53:
