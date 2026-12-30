@@ -2777,6 +2777,17 @@ def mas_barata(picks: list):
                key=lambda c: c["price"], default=None)
 
 
+def ahorro_conjunto(picks: list):
+    """Loop 30 dic 2026 15:53 v3.5.10, idea ronda 09:53: una sola
+    fuente para intro y WhatsApp de /hoy/: suma savingVsMax solo
+    con >=2 picks con ahorro registrado mayor a cero; si no,
+    None y cada superficie omite, nunca se presume."""
+    ahorros = [c["savingVsMax"] for c in picks
+               if isinstance(c.get("savingVsMax"), (int, float))
+               and c["savingVsMax"] > 0]
+    return sum(ahorros) if len(ahorros) >= 2 else None
+
+
 def hoy_intro_text(picks: list, items: list, today: str) -> str:
     """Intro de /hoy/ (loop 28 dic 2026 09:53, competencia
     PromoDescuentos: «X ofertas activas, Y agregadas hoy»).
@@ -2831,12 +2842,10 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # ahorro conjunto real que viaja en el WhatsApp (suma
     # savingVsMax, >=2 picks con historial suficiente) se ve en
     # la intro sin compartir; sin >=2 se omite, nunca se presume.
-    ahorros = [c["savingVsMax"] for c in picks
-               if isinstance(c.get("savingVsMax"), (int, float))
-               and c["savingVsMax"] > 0]
-    ahorro_txt = (f"Entre todas suman MX${sum(ahorros):,.2f} bajo el "
+    ahorro = ahorro_conjunto(picks)
+    ahorro_txt = (f"Entre todas suman MX${ahorro:,.2f} bajo el "
                   "máximo observado de su historial. "
-                  if len(ahorros) >= 2 else "")
+                  if ahorro is not None else "")
     # Loop 29 dic 2026 13:53 v3.4.66: PromoDescuentos empuja
     # por presupuesto; aqui la ganga mas barata de la seleccion
     # viaja con nombre y precio verificado en la intro, solo
@@ -2939,11 +2948,9 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     # la suma real savingVsMax (contra el maximo observado del
     # historial, >=5 obs/>=7 dias en _col_items) de la seleccion,
     # solo con >=2 picks con ahorro registrado mayor a cero.
-    ahorros = [c["savingVsMax"] for c in picks
-               if isinstance(c.get("savingVsMax"), (int, float))
-               and c["savingVsMax"] > 0]
-    if len(ahorros) >= 2:
-        hooks.append(f"ahorro conjunto MX${sum(ahorros):,.2f} contra "
+    ahorro = ahorro_conjunto(picks)
+    if ahorro is not None:
+        hooks.append(f"ahorro conjunto MX${ahorro:,.2f} contra "
                      "el máximo observado de su historial")
     # Loop 29 dic 2026 05:53 v3.4.61: PromoDescuentos presume
     # variedad de tiendas/categorias en su feed; aqui esa

@@ -41,3 +41,21 @@ def test_mas_barata_compartida_intro_whatsapp():
     share = build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
     # Barata va entre los 3 listados: no se duplica en el gancho.
     assert share.count("Barata") == 1
+
+
+def test_ahorro_conjunto_compartido_intro_whatsapp():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    picks = [
+        {"name": "A", "price": 300, "store": "AliExpress",
+         "category": "audio", "verified": "2026-12-30", "savingVsMax": 100},
+        {"name": "B", "price": 400, "store": "Amazon México",
+         "category": "hogar", "verified": "2026-12-30", "savingVsMax": 50},
+        {"name": "C", "price": 500, "store": "Mercado Libre",
+         "category": "setup", "verified": "2026-12-30", "savingVsMax": 0},
+    ]
+    assert build.ahorro_conjunto(picks) == 150
+    assert build.ahorro_conjunto(picks[:1]) is None
+    assert "MX$150.00 bajo el máximo observado" in build.hoy_intro_text(picks, picks, "2026-12-30")
+    assert "ahorro conjunto MX$150.00" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
