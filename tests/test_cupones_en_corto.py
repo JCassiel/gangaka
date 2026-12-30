@@ -215,3 +215,12 @@ def test_hoy_share_text_mas_barata_con_nombre_solo_si_no_va_listada():
     assert "la más barata: Barata MX$427.90" in B.hoy_share_text(picks,"gangaka.com")
     ya=picks[3:]+picks[:2]
     assert "la más barata:" not in B.hoy_share_text(ya,"gangaka.com")
+
+
+
+def test_hoy_intro_mas_barata_con_tienda_solo_registrada():
+    picks=[{"name":"Barata","price":427.90,"store":"Amazon MX","category":"audio","verified":"2026-12-28"},
+           {"name":"Cara","price":900.0,"store":"AliExpress","category":"setup","verified":"2026-12-28"}]
+    assert "La más barata: Barata a MX$427.90 en Amazon MX." in B.hoy_intro_text(picks,picks,"2026-12-29")
+    sin=[dict(picks[0],store=""),picks[1]]
+    assert "MX$427.90 en" not in B.hoy_intro_text(sin,sin,"2026-12-29")

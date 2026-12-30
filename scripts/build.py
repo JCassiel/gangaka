@@ -2814,7 +2814,12 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     barata = min((c for c in picks if c.get("name")
                   and isinstance(c.get("price"), (int, float)) and c["price"] > 0),
                  key=lambda c: c["price"], default=None)
-    barata_txt = (f"La más barata: {barata['name']} a MX${barata['price']:,.2f}. "
+    # Loop 29 dic 2026 19:53 v3.4.69, idea ronda 17:53: la tienda
+    # de la mas barata viaja en la intro solo con store registrado
+    # (nombre visible de stores_by_id), para decidir envio sin
+    # abrir la ficha; sin store se omite, nunca se infiere.
+    tienda_txt = f" en {barata['store']}" if barata and barata.get("store") else ""
+    barata_txt = (f"La más barata: {barata['name']} a MX${barata['price']:,.2f}{tienda_txt}. "
                   if barata else "")
     # Loop 29 dic 2026 15:53 v3.4.67, idea ronda 11:53:
     # PromoDescuentos presume «X agregadas hoy» por tienda; aqui
