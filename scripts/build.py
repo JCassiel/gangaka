@@ -4110,10 +4110,12 @@ def _cazadores_faq_pairs() -> list:
          "repórtalo con el enlace o una captura. En "
          "/como-verificamos/ puedes consultar cómo verificamos "
          "cada precio."),
-        ("¿Qué se publica en Telegram y mandan alertas personalizadas?",
-         "En Telegram (t.me/gangakaoficial) publicamos las gangas "
-         "verificadas del canal. No son alertas personalizadas para "
-         "la lista de cada quien."),
+        ("¿Qué se publica en Telegram y WhatsApp? ¿Mandan alertas personalizadas?",
+         "En Telegram (t.me/gangakaoficial) y en el canal de "
+         "WhatsApp (whatsapp.com/channel/0029Vb9jcg13AzNT0kwAMI0k) "
+         "publicamos solo gangas verificadas y mínimos reales; si "
+         "nada califica, no publicamos. No son alertas personalizadas "
+         "para la lista de cada quien."),
     ]
 
 
