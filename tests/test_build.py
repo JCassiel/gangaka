@@ -929,7 +929,7 @@ def test_precios_verificados_coinciden_con_la_semilla():
     assert by_id["vention-power-bank-100w"]["price"]["amount"] == 1305.90
     assert by_id["gamesir-x5-lite"]["price"]["amount"] == 619.32
     # Ronda 35 (1 producto, verificación en vivo 5 dic 2026).
-    assert by_id["qcy-t13-anc"]["price"]["amount"] == 425.9
+    assert by_id["qcy-t13-anc"]["price"]["amount"] == 442.9  # re-verificado 30 dic 2026 (ronda 60)
 
 
 def test_links_de_referido_verificados():
@@ -1427,7 +1427,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 542  # +6 obs ronda 58 AE (28 dic)
+    assert len(history) == 544  # +2 obs ronda 60 AE (30 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
