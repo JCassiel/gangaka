@@ -2788,6 +2788,16 @@ def ahorro_conjunto(picks: list):
     return sum(ahorros) if len(ahorros) >= 2 else None
 
 
+def bajo_500(picks: list) -> int:
+    """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
+    sola fuente para intro y WhatsApp de /hoy/: picks con precio
+    numerico real mayor a cero y menor a MX$500, nunca de todo
+    el catalogo ni de un precio sin verificar."""
+    return sum(1 for c in picks
+               if isinstance(c.get("price"), (int, float))
+               and 0 < c["price"] < 500)
+
+
 def hoy_intro_text(picks: list, items: list, today: str) -> str:
     """Intro de /hoy/ (loop 28 dic 2026 09:53, competencia
     PromoDescuentos: «X ofertas activas, Y agregadas hoy»).
@@ -2832,9 +2842,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # Loop 28 dic 2026 19:53 v3.4.56: PromoDescuentos empuja por
     # presupuesto; aqui solo el conteo real de picks con precio
     # verificado menor a MX$500, nunca de todo el catalogo.
-    bajo500 = sum(1 for c in picks
-                  if isinstance(c.get("price"), (int, float))
-                  and 0 < c["price"] < 500)
+    bajo500 = bajo_500(picks)
     bajo_txt = (f"{bajo500} de los {len(picks)} "
                 f"{'cuesta' if bajo500 == 1 else 'cuestan'} menos de "
                 "MX$500. " if bajo500 else "")
@@ -2888,9 +2896,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     # Seleccion del Dia por presupuesto; aqui el conteo bajo
     # MX$500 de la seleccion verificada viaja en el WhatsApp,
     # solo con precio numerico real menor a 500.
-    bajo500 = sum(1 for c in picks
-                  if isinstance(c.get("price"), (int, float))
-                  and 0 < c["price"] < 500)
+    bajo500 = bajo_500(picks)
     # Loop 29 dic 2026 01:53 v3.4.59, idea ronda 23:53: la ganga
     # mas barata verificada de la seleccion viaja con su precio,
     # solo con precio numerico real mayor a cero.

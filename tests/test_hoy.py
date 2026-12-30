@@ -59,3 +59,20 @@ def test_ahorro_conjunto_compartido_intro_whatsapp():
     assert build.ahorro_conjunto(picks[:1]) is None
     assert "MX$150.00 bajo el máximo observado" in build.hoy_intro_text(picks, picks, "2026-12-30")
     assert "ahorro conjunto MX$150.00" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
+
+
+def test_bajo_500_compartido_intro_whatsapp():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    picks = [
+        {"name": "A", "price": 300, "store": "AliExpress",
+         "category": "audio", "verified": "2026-12-30"},
+        {"name": "B", "price": 500, "store": "Amazon México",
+         "category": "hogar", "verified": "2026-12-30"},
+        {"name": "C", "price": 0, "store": "Mercado Libre",
+         "category": "setup", "verified": "2026-12-30"},
+    ]
+    assert build.bajo_500(picks) == 1
+    assert "1 de los 3 cuesta menos de MX$500" in build.hoy_intro_text(picks, picks, "2026-12-30")
+    assert "1 por menos de MX$500" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
