@@ -25,3 +25,7 @@ def test_hoy_distingue_compartir_de_seguir_canal():
     html = _t("src/templates/hoy.html")
     assert "Compartir por WhatsApp" in html
     assert "Seguir el canal de WhatsApp" in html
+
+def test_canal_en_descubre_swipe_con_utm():
+    html = _t("src/templates/descubre.html")
+    assert f"{WA}?utm_source=descubre&utm_medium=whatsapp-channel" in html
