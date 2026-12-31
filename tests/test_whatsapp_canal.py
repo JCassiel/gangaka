@@ -29,3 +29,10 @@ def test_hoy_distingue_compartir_de_seguir_canal():
 def test_canal_en_descubre_swipe_con_utm():
     html = _t("src/templates/descubre.html")
     assert f"{WA}?utm_source=descubre&utm_medium=whatsapp-channel" in html
+
+
+def test_canal_en_ficha_y_blog_con_utm_por_superficie():
+    """v3.6.8 (31 dic 2026): superficies de aterrizaje orgánico."""
+    assert f"{WA}?utm_source=ficha&utm_medium=whatsapp-channel" in _t("src/templates/product.html")
+    assert f"{WA}?utm_source=blog-post&utm_medium=whatsapp-channel" in _t("src/templates/blog_post.html")
+    assert f"{WA}?utm_source=blog&utm_medium=whatsapp-channel" in _t("src/templates/blog_index.html")
