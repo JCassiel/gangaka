@@ -76,3 +76,20 @@ def test_bajo_500_compartido_intro_whatsapp():
     assert build.bajo_500(picks) == 1
     assert "1 de los 3 cuesta menos de MX$500" in build.hoy_intro_text(picks, picks, "2026-12-30")
     assert "1 por menos de MX$500" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
+
+
+def test_en_minimo_compartido_intro_whatsapp():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    picks = [
+        {"name": "A", "price": 300, "store": "AliExpress",
+         "category": "audio", "verified": "2026-12-30", "atMin": True},
+        {"name": "B", "price": 600, "store": "Amazon México",
+         "category": "hogar", "verified": "2026-12-30", "atMin": True},
+        {"name": "C", "price": 700, "store": "Mercado Libre",
+         "category": "setup", "verified": "2026-12-30"},
+    ]
+    assert build.en_minimo(picks) == 2
+    assert "2 en su mínimo observado" in build.hoy_intro_text(picks, picks, "2026-12-30")
+    assert "2 en su mínimo observado" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")

@@ -2835,6 +2835,13 @@ def ahorro_conjunto(picks: list):
     return sum(ahorros) if len(ahorros) >= 2 else None
 
 
+def en_minimo(picks: list) -> int:
+    """Loop 30 dic 2026 19:53 v3.6.2, idea ronda 17:53: una
+    sola fuente para intro y WhatsApp de /hoy/: picks con
+    atMin real (historial suficiente), nunca presunto."""
+    return sum(1 for c in picks if c.get("atMin"))
+
+
 def bajo_500(picks: list) -> int:
     """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
     sola fuente para intro y WhatsApp de /hoy/: picks con precio
@@ -2884,7 +2891,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # Loop 28 dic 17:53: PromoDescuentos empuja "minimo historico";
     # aqui solo el conteo real de picks con atMin (historial
     # suficiente segun _col_items), nunca sin ese dato.
-    en_min = sum(1 for c in picks if c.get("atMin"))
+    en_min = en_minimo(picks)
     min_txt = (f", {en_min} en su mínimo observado" if en_min else "")
     # Loop 28 dic 2026 19:53 v3.4.56: PromoDescuentos empuja por
     # presupuesto; aqui solo el conteo real de picks con precio
@@ -2938,7 +2945,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     viaja por WhatsApp). El gancho «en su minimo observado» solo
     viaja si picks trae atMin real; sin atMin se omite, nunca se
     presume minimo. Precios: los verificados de la seleccion."""
-    en_min = sum(1 for c in picks if c.get("atMin"))
+    en_min = en_minimo(picks)
     # Loop 28 dic 2026 23:53 v3.4.58: PromoDescuentos empuja su
     # Seleccion del Dia por presupuesto; aqui el conteo bajo
     # MX$500 de la seleccion verificada viaja en el WhatsApp,
