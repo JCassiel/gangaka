@@ -95,6 +95,49 @@ function voteCounts(up, down) {
   return { up, down, score: up - down };
 }
 
+// In-memory per-isolate rate limiter for clicks (zero KV ops).
+// Blocks bot loops and accidental double-fires without hitting KV.
+const clickRl = new Map();
+function isClickRateLimited(ip, key) {
+  const now = Date.now();
+  if (clickRl.size > 2000) {
+    for (const [k, v] of clickRl) if (now - v.at > 60000) clickRl.delete(k);
+  }
+  const id = `${ip}|${key}`;
+  const rec = clickRl.get(id);
+  if (!rec || now - rec.at > 60000) {
+    clickRl.set(id, { at: now, count: 1 });
+    return false;
+  }
+  if (rec.count >= 10) return true;
+  rec.count += 1;
+  return false;
+}
+
+async function kvIncrClickAgg(kv, productId, store, day) {
+  const key = `clics:agg:${productId}`;
+  let data;
+  try {
+    const raw = await kv.get(key);
+    data = raw ? JSON.parse(raw) : { total: 0, by_store: {}, days: {} };
+  } catch {
+    data = { total: 0, by_store: {}, days: {} };
+  }
+  if (!data || typeof data !== "object") data = { total: 0, by_store: {}, days: {} };
+  if (!data.by_store || typeof data.by_store !== "object") data.by_store = {};
+  if (!data.days || typeof data.days !== "object") data.days = {};
+  data.total = (parseInt(data.total, 10) || 0) + 1;
+  data.by_store[store] = (parseInt(data.by_store[store], 10) || 0) + 1;
+  if (!data.days[day] || typeof data.days[day] !== "object") data.days[day] = {};
+  data.days[day][store] = (parseInt(data.days[day][store], 10) || 0) + 1;
+  // Prune days older than 14 days to keep the JSON small.
+  const dayKeys = Object.keys(data.days).sort();
+  if (dayKeys.length > 14) {
+    for (const old of dayKeys.slice(0, dayKeys.length - 14)) delete data.days[old];
+  }
+  await kv.put(key, JSON.stringify(data));
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -118,17 +161,14 @@ export default {
           page,
           ts: new Date().toISOString(),
         }));
-        if (env.CLICS_KV) {
+        const ip = request.headers.get("CF-Connecting-IP") || "anon";
+        if (env.CLICS_KV && !isClickRateLimited(ip, product_id)) {
           const day = todayUTC();
-          ctx.waitUntil((async () => {
-            await Promise.all([
-              kvIncr(env.CLICS_KV, `clics:total:${product_id}`),
-              kvIncr(env.CLICS_KV, `clics:total:${product_id}:${store}`),
-              kvIncr(env.CLICS_KV, `clics:${day}:${product_id}:${store}`),
-            ]);
-          })().catch((e) => console.log(JSON.stringify({
-            event: "kv_error", error: String(e),
-          }))));
+          ctx.waitUntil(
+            kvIncrClickAgg(env.CLICS_KV, product_id, store, day)
+              .catch((e) => console.log(JSON.stringify({
+                event: "kv_error", error: String(e),
+              }))));
         }
         return new Response(null, { status: 204 });
       } catch (e) {
@@ -136,32 +176,47 @@ export default {
       }
     }
     if (url.pathname === "/api/clicks" && request.method === "GET") {
-      // P0-3b: lectura de conteos. ?product=<id> obligatorio.
+      // P0-3b: lectura de conteos agregados (0 kv.list, 1 kv.get, edge cache 300s).
       const product_id = url.searchParams.get("product") || "";
       if (!product_id || !/^[A-Za-z0-9_-]{1,100}$/.test(product_id)) {
         return new Response(null, { status: 400 });
+      }
+      const cacheKey = new Request(url.origin + "/api/clicks?product=" + product_id);
+      const edgeCache = (typeof caches !== "undefined" && caches.default) ? caches.default : null;
+      if (edgeCache) {
+        const hit = await edgeCache.match(cacheKey);
+        if (hit) return hit;
       }
       if (!env.CLICS_KV) {
         return Response.json({
           product_id, total: 0, by_store: {}, last_7_days: {},
         });
       }
-      const total = await kvCount(env.CLICS_KV, `clics:total:${product_id}`);
-      const by_store = await kvListCounts(
-        env.CLICS_KV, `clics:total:${product_id}:`);
+      let total = 0;
+      let by_store = {};
       const last_7_days = {};
-      const now = new Date();
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(now.getTime() - i * 86400000)
-          .toISOString().slice(0, 10);
-        const day = await kvListCounts(
-          env.CLICS_KV, `clics:${d}:${product_id}:`);
-        if (Object.keys(day).length) {
-          last_7_days[d] = day;
+      try {
+        const raw = await env.CLICS_KV.get(`clics:agg:${product_id}`);
+        if (raw) {
+          const data = JSON.parse(raw);
+          total = parseInt(data?.total, 10) || 0;
+          by_store = (data?.by_store && typeof data.by_store === "object") ? data.by_store : {};
+          const days = (data?.days && typeof data.days === "object") ? data.days : {};
+          const now = new Date();
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10);
+            if (days[d] && typeof days[d] === "object" && Object.keys(days[d]).length) {
+              last_7_days[d] = days[d];
+            }
+          }
         }
+      } catch (e) {
+        console.log(JSON.stringify({ event: "kv_error", error: String(e) }));
       }
-      return Response.json({ product_id, total, by_store, last_7_days },
-        { headers: { "Cache-Control": "no-store" } });
+      const resp = Response.json({ product_id, total, by_store, last_7_days },
+        { headers: { "Cache-Control": "public, max-age=300, s-maxage=300" } });
+      if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
+      return resp;
     }
     if (url.pathname === "/api/vitals" && request.method === "POST") {
       // P1-22: Core Web Vitals reales (LCP, CLS, INP aproximado) medidos
@@ -263,25 +318,36 @@ export default {
         }
       }
       const votes = {};
+      const cacheKey = new Request(url.origin + "/api/votes?" + (single ? "product=" + single : "products=" + ids.join(",")));
+      const edgeCache = (typeof caches !== "undefined" && caches.default) ? caches.default : null;
+      if (edgeCache) {
+        const hit = await edgeCache.match(cacheKey);
+        if (hit) return hit;
+      }
       if (env.CLICS_KV) {
-        const entries = await Promise.all(ids.map(async (id) => {
-          const [up, down] = await Promise.all([
-            kvCount(env.CLICS_KV, `votos:total:${id}:up`),
-            kvCount(env.CLICS_KV, `votos:total:${id}:down`),
-          ]);
-          return [id, voteCounts(up, down)];
-        }));
-        for (const [id, counts] of entries) votes[id] = counts;
+        try {
+          const entries = await Promise.all(ids.map(async (id) => {
+            const [up, down] = await Promise.all([
+              kvCount(env.CLICS_KV, `votos:total:${id}:up`),
+              kvCount(env.CLICS_KV, `votos:total:${id}:down`),
+            ]);
+            return [id, voteCounts(up, down)];
+          }));
+          for (const [id, counts] of entries) votes[id] = counts;
+        } catch (e) {
+          console.log(JSON.stringify({ event: "kv_error", error: String(e) }));
+          for (const id of ids) votes[id] = voteCounts(0, 0);
+        }
       } else {
         for (const id of ids) votes[id] = voteCounts(0, 0);
       }
-      if (single) {
-        return Response.json(
-          { product_id: single, ...votes[single] },
-          { headers: { "Cache-Control": "no-store" } });
-      }
-      return Response.json({ votes },
-        { headers: { "Cache-Control": "no-store" } });
+      const resp = single
+        ? Response.json({ product_id: single, ...votes[single] },
+            { headers: { "Cache-Control": "public, max-age=120, s-maxage=120" } })
+        : Response.json({ votes },
+            { headers: { "Cache-Control": "public, max-age=120, s-maxage=120" } });
+      if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
+      return resp;
     }
 
     // Comunidad MVP (21 dic): votos un toque, comentarios cortos y podio.
@@ -380,36 +446,42 @@ export default {
       if (!env.CLICS_KV) return Response.json({ podio: [], feed: [], comentarios: [] });
       const productRaw = url.searchParams.get("product") || "";
       const product = /^[a-z0-9][a-z0-9-]{0,99}$/.test(productRaw) ? productRaw : "";
-      // KV 26 dic: respuesta publica cacheada en el edge 120 s; las
+      // KV 30 dic: respuesta publica cacheada en el edge 300 s; las
       // visitas repetidas no tocan KV (frescura de minutos, aceptada).
       const cacheKey = new Request(url.origin + "/api/comunidad?product=" + product);
       const edgeCache = (typeof caches !== "undefined" && caches.default) ? caches.default : null;
       if (edgeCache) { const hit = await edgeCache.match(cacheKey); if (hit) return hit; }
-      const day = todayUTC();
-      const counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
-      const podio = Object.entries(counts).map(([alias, points]) => ({ alias, points }))
-        .sort((a, b) => b.points - a.points).slice(0, 10);
-      const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
-      // Emoji del podio desde el propio feed: cero get de perfil.
-      const emojiPorAlias = {};
-      for (const x of feed) if (x.alias && x.emoji && !emojiPorAlias[x.alias]) emojiPorAlias[x.alias] = x.emoji;
-      for (const item of podio) item.emoji = emojiPorAlias[item.alias] || "🦝";
-      const comentarios = (product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : []).filter((c) => !c.hidden);
-      let estrellas = { promedio: 0, total: 0 };
-      if (product) {
-        const vals = await kvListCounts(env.CLICS_KV, `comunidad:estrellas:${product}:`);
-        const nums = Object.values(vals).map((v) => parseInt(v, 10)).filter((v) => v >= 1 && v <= 5);
-        if (nums.length) estrellas = { promedio: Math.round(nums.reduce((a, b) => a + b, 0) / nums.length * 10) / 10, total: nums.length };
+      try {
+        const day = todayUTC();
+        const counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
+        const podio = Object.entries(counts).map(([alias, points]) => ({ alias, points }))
+          .sort((a, b) => b.points - a.points).slice(0, 10);
+        const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
+        // Emoji del podio desde el propio feed: cero get de perfil.
+        const emojiPorAlias = {};
+        for (const x of feed) if (x.alias && x.emoji && !emojiPorAlias[x.alias]) emojiPorAlias[x.alias] = x.emoji;
+        for (const item of podio) item.emoji = emojiPorAlias[item.alias] || "🦝";
+        const comentarios = (product ? JSON.parse(await env.CLICS_KV.get(`comunidad:comentarios:${product}`) || "[]") : []).filter((c) => !c.hidden);
+        let estrellas = { promedio: 0, total: 0 };
+        if (product) {
+          const vals = await kvListCounts(env.CLICS_KV, `comunidad:estrellas:${product}:`);
+          const nums = Object.values(vals).map((v) => parseInt(v, 10)).filter((v) => v >= 1 && v <= 5);
+          if (nums.length) estrellas = { promedio: Math.round(nums.reduce((a, b) => a + b, 0) / nums.length * 10) / 10, total: nums.length };
+        }
+        const hoy = feed.filter((x) => Date.now() - x.ts < 86400e3);
+        const porProducto = {};
+        for (const x of hoy) porProducto[x.product] = (porProducto[x.product] || 0) + 1;
+        const caliente = Object.entries(porProducto).map(([product, actividad]) => ({ product, actividad }))
+          .sort((a, b) => b.actividad - a.actividad).slice(0, 8);
+        const resp = Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente, estrellas },
+          { headers: { "Cache-Control": "public, max-age=300, s-maxage=300" } });
+        if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
+        return resp;
+      } catch (e) {
+        console.log(JSON.stringify({ event: "kv_error", error: String(e) }));
+        return Response.json({ podio: [], feed: [], comentarios: [], caliente: [], estrellas: { promedio: 0, total: 0 } },
+          { headers: { "Cache-Control": "public, max-age=60, s-maxage=60" } });
       }
-      const hoy = feed.filter((x) => Date.now() - x.ts < 86400e3);
-      const porProducto = {};
-      for (const x of hoy) porProducto[x.product] = (porProducto[x.product] || 0) + 1;
-      const caliente = Object.entries(porProducto).map(([product, actividad]) => ({ product, actividad }))
-        .sort((a, b) => b.actividad - a.actividad).slice(0, 8);
-      const resp = Response.json({ podio, feed: feed.slice(0, 30), comentarios, caliente, estrellas },
-        { headers: { "Cache-Control": "public, max-age=120, s-maxage=120" } });
-      if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
-      return resp;
     }
     // Cabeceras de seguridad en cada respuesta estática (loop nocturno
     // 14 dic 2026, mismo set que TrabajaIA; sin CSP a propósito por
