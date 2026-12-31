@@ -261,3 +261,9 @@ def test_hoy_tiendas_revisadas_intro_y_whatsapp_misma_fuente():
     assert n == 4 and detalle == ""
     assert "4 tiendas de la selección con precio revisado en 7 días." in B.hoy_intro_text(picks,picks,"2026-12-29")
     assert "4 tiendas con precio revisado en 7 días" in B.hoy_share_text(picks,"gangaka.com","2026-12-29")
+
+
+def test_cupones_en_corto_whatsapp_junto_telegram():
+    html=B.coupons_quick_html([{"source_date":B.hoy_mexico(),"valid_until":None}])
+    assert "whatsapp.com/channel/0029Vb9jcg13AzNT0kwAMI0k?utm_source=cupones" in html
+    assert "t.me/gangakaoficial?utm_source=cupones" in html

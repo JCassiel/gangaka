@@ -2791,7 +2791,12 @@ def coupons_quick_html(coupons: list) -> str:
             'Combina: mira las gangas de hoy</a> y prueba el cupón en '
             'checkout (podría no aplicar). '
             '<a href="https://t.me/gangakaoficial?utm_source=cupones&amp;utm_medium=en-corto" '
-            'target="_blank" rel="noopener">Gangas en Telegram</a>.</p>')
+            'target="_blank" rel="noopener">Gangas en Telegram</a> o en el '
+            # Loop 30 dic 2026 23:53 v3.6.5: canal WhatsApp creado
+            # 29 dic junto a Telegram en cupones (audiencia propia).
+            '<a href="https://whatsapp.com/channel/0029Vb9jcg13AzNT0kwAMI0k'
+            '?utm_source=cupones&amp;utm_medium=whatsapp-channel" '
+            'target="_blank" rel="noopener">canal de WhatsApp</a>.</p>')
 
 
 def tiendas_revisadas_7d(picks: list, today: str):
