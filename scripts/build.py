@@ -2857,6 +2857,19 @@ def picks_hoy(picks: list, today: str) -> int:
     return sum(1 for c in picks if c.get("verified") == today)
 
 
+def rango_precios(picks: list):
+    """Loop 31 dic 2026 01:53 v3.6.6, idea ronda 30 dic 21:53:
+    una sola fuente para intro y WhatsApp de /hoy/: (min, max)
+    solo con >=2 precios numericos reales distintos de la
+    seleccion; si no, None y cada superficie omite el rango."""
+    precios = [c["price"] for c in picks
+               if isinstance(c.get("price"), (int, float))
+               and c["price"] > 0]
+    if len(precios) >= 2 and min(precios) < max(precios):
+        return min(precios), max(precios)
+    return None
+
+
 def bajo_500(picks: list) -> int:
     """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
     sola fuente para intro y WhatsApp de /hoy/: picks con precio
@@ -2897,12 +2910,11 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # aqui el rango sale solo de los precios verificados de la
     # seleccion de hoy (min<max, >=2 precios numericos), nunca de
     # todo el catalogo ni de un precio sin verificar.
-    precios = [c["price"] for c in picks
-               if isinstance(c.get("price"), (int, float)) and c["price"] > 0]
+    _rango = rango_precios(picks)
     rango = ""
-    if len(precios) >= 2 and min(precios) < max(precios):
-        rango = (f", con precios de MX${min(precios):,.2f} "
-                 f"a MX${max(precios):,.2f}")
+    if _rango:
+        rango = (f", con precios de MX${_rango[0]:,.2f} "
+                 f"a MX${_rango[1]:,.2f}")
     # Loop 28 dic 17:53: PromoDescuentos empuja "minimo historico";
     # aqui solo el conteo real de picks con atMin (historial
     # suficiente segun _col_items), nunca sin ese dato.
@@ -2971,6 +2983,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     # solo con precio numerico real mayor a cero.
     precios = [c["price"] for c in picks
                if isinstance(c.get("price"), (int, float)) and c["price"] > 0]
+    _rango = rango_precios(picks)
     hooks = []
     # Loop 29 dic 2026 03:53 v3.4.60: PromoDescuentos presume
     # vigencia/actualizacion por cupon; aqui la frescura que
@@ -2999,7 +3012,11 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
             hooks.append(f"{tiendas7} tiendas con precio revisado"
                          f" en 7 días{detalle}")
     if precios:
-        hooks.append(f"desde MX${min(precios):,.2f}")
+        # Loop 31 dic 2026 01:53 v3.6.6: el WhatsApp suma el
+        # techo del rango (misma funcion que la intro) solo con
+        # >=2 precios distintos; con uno solo queda «desde».
+        hooks.append(f"desde MX${min(precios):,.2f}"
+                     + (f" hasta MX${_rango[1]:,.2f}" if _rango else ""))
         # Loop 29 dic 2026 17:53 v3.4.68, idea ronda 15:53:
         # PromoDescuentos nombra el producto concreto en su
         # gancho de presupuesto; aqui la mas barata viaja con
