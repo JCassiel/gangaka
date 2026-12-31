@@ -2870,6 +2870,16 @@ def rango_precios(picks: list):
     return None
 
 
+def diversidad(picks: list):
+    """Loop 31 dic 2026 07:53 v3.6.7, idea ronda 01:53: una sola
+    fuente para intro y WhatsApp de /hoy/: (categorias, tiendas)
+    distintas registradas en ESTA seleccion; sin registro, 0 y
+    cada superficie omite, nunca de todo el catalogo."""
+    cats = len({c.get("category") for c in picks if c.get("category")})
+    tiendas = len({c.get("store") for c in picks if c.get("store")})
+    return cats, tiendas
+
+
 def bajo_500(picks: list) -> int:
     """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
     sola fuente para intro y WhatsApp de /hoy/: picks con precio
@@ -2900,11 +2910,10 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # tiendas en su feed; aqui la diversidad sale de la seleccion
     # real de hoy (categorias y tiendas distintas de picks), nunca
     # de todo el catalogo.
-    cats = len({c.get("category") for c in picks if c.get("category")})
-    tiendas = len({c.get("store") for c in picks if c.get("store")})
-    diversidad = ""
+    cats, tiendas = diversidad(picks)
+    diversidad_txt = ""
     if cats and tiendas:
-        diversidad = (f" de {cats} {'categoría' if cats == 1 else 'categorías'}"
+        diversidad_txt = (f" de {cats} {'categoría' if cats == 1 else 'categorías'}"
                       f" en {tiendas} {'tienda' if tiendas == 1 else 'tiendas'}")
     # Loop 28 dic 2026 15:53: PromoDescuentos ordena por presupuesto;
     # aqui el rango sale solo de los precios verificados de la
@@ -2959,7 +2968,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     tiendas7, detalle7 = tiendas_revisadas_7d(picks, today)
     tiendas7_txt = (f"{tiendas7} tiendas de la selección con precio "
                     f"revisado en 7 días{detalle7}. " if tiendas7 >= 2 else "")
-    return (f"{len(picks)} productos{diversidad}{rango}{min_txt} elegidos de {len(items)} con precio "
+    return (f"{len(picks)} productos{diversidad_txt}{rango}{min_txt} elegidos de {len(items)} con precio "
             f"verificado ({en7} verificadas en los últimos 7 días{hoy_txt}): "
             "mínimo observado y ahorro real contra su historial, con fecha "
             f"en cada tarjeta. {tiendas7_txt}{picks_hoy_txt}{barata_txt}{ahorro_txt}{bajo_txt}Compártela y vuelve mañana: la selección se "
@@ -3048,8 +3057,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     # variedad de tiendas/categorias en su feed; aqui esa
     # diversidad real de la seleccion viaja en el WhatsApp,
     # solo con categoria y tienda registradas en picks.
-    cats = len({c.get("category") for c in picks if c.get("category")})
-    tiendas = len({c.get("store") for c in picks if c.get("store")})
+    cats, tiendas = diversidad(picks)
     if cats >= 2 and tiendas:
         hooks.append(f"{cats} categorías en {tiendas} "
                      f"{'tienda' if tiendas == 1 else 'tiendas'}")
