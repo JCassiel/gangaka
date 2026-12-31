@@ -2842,6 +2842,16 @@ def en_minimo(picks: list) -> int:
     return sum(1 for c in picks if c.get("atMin"))
 
 
+def picks_hoy(picks: list, today: str) -> int:
+    """Loop 30 dic 2026 21:53 v3.6.3, idea ronda 19:53: una
+    sola fuente para intro y WhatsApp de /hoy/: picks de ESTA
+    seleccion con fecha de verificacion igual a hoy; sin
+    today o sin ninguna, 0 y cada superficie omite."""
+    if not today:
+        return 0
+    return sum(1 for c in picks if c.get("verified") == today)
+
+
 def bajo_500(picks: list) -> int:
     """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
     sola fuente para intro y WhatsApp de /hoy/: picks con precio
@@ -2924,10 +2934,10 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     # PromoDescuentos presume «X agregadas hoy» por tienda; aqui
     # solo viaja el conteo de ESTA seleccion con fecha de
     # verificacion igual a hoy, no el de todo el catalogo.
-    picks_hoy = sum(1 for c in picks if c.get("verified") == today)
-    picks_hoy_txt = (f"{picks_hoy} de la selección con precio "
-                     f"{'revisado' if picks_hoy == 1 else 'revisados'} hoy. "
-                     if picks_hoy else "")
+    n_hoy = picks_hoy(picks, today)
+    picks_hoy_txt = (f"{n_hoy} de la selección con precio "
+                     f"{'revisado' if n_hoy == 1 else 'revisados'} hoy. "
+                     if n_hoy else "")
     # Loop 30 dic 2026 07:53 v3.5.5: misma funcion que WhatsApp.
     tiendas7, detalle7 = tiendas_revisadas_7d(picks, today)
     tiendas7_txt = (f"{tiendas7} tiendas de la selección con precio "
@@ -2972,7 +2982,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
         # Loop 29 dic 2026 07:53 v3.4.62, idea ronda 05:53:
         # PromoDescuentos presume «actualizado hoy»; aqui solo
         # viaja el conteo con fecha de verificacion igual a hoy.
-        hoy_n = sum(1 for c in picks if _d(c) == 0)
+        hoy_n = picks_hoy(picks, today)
         if hoy_n:
             hooks.append(f"{hoy_n} verificada{'s' if hoy_n != 1 else ''} hoy")
         if en7:
