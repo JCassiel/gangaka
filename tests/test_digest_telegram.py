@@ -44,3 +44,14 @@ def test_digest_suma_minimos_revisados_7d_solo_si_2_o_mas():
     # Con uno solo en 7 días, se omite.
     out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
     assert "revisado en 7 días" not in out1
+
+
+def test_digest_desde_la_mas_barata_solo_si_2_o_mas_hoy():
+    otro = {"id": "y", "name": "Y", "price": {"status": "verified", "amount": 50,
+            "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    assert out.splitlines()[1] == "Desde $50 MXN: Y"
+    out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
+    assert "Desde" not in out1

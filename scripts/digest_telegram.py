@@ -71,7 +71,15 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
     if not drops:
         return None
     en7 = minimos_revisados_7d(products, history, today=today)
-    lines = ["Gangaka — precios en su mínimo observado (verificado hoy)", ""]
+    lines = ["Gangaka — precios en su mínimo observado (verificado hoy)"]
+    if len(drops) >= 2:
+        # Cifra clave en las primeras 2 lineas (formato canal 29 dic):
+        # la mas barata de hoy, solo precio verificado de hoy.
+        barata = min(drops, key=lambda d: float(d[1]["price"]["amount"]))[1]
+        bp = barata["price"]
+        lines.append(f"Desde {money(bp['amount'], bp.get('currency','MXN'))}: "
+                     f"{barata['name']}")
+    lines.append("")
     for pct, p, high in drops:
         price = p["price"]
         lines.append(
