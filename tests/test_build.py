@@ -1188,7 +1188,7 @@ def test_links_de_referido_verificados():
     # (V76 del Link Generator; Blessing3 SiteStripe 7.0%; OneOdio
     # SiteStripe directa 8.0% / indirecta 7.0%).
     assert by_id["colmi-v76-gps"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c4OpV8eH"
-    assert by_id["moondrop-blessing3"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3jRFKkv"
+    assert by_id["moondrop-blessing3"]["links"]["aliexpress"] is None  # ficha 404, ronda 61 (31 dic)
     assert by_id["oneodio-monitor-60"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c3m14Zhn"
     assert by_id["fifine-headset-71"]["links"]["aliexpress"] == "https://s.click.aliexpress.com/e/_c4T2Up0z"
     # Ronda 34, verificación en vivo 4 dic 2026 (K420 del banner
@@ -1427,7 +1427,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 544  # +2 obs ronda 60 AE (30 dic)
+    assert len(history) == 546  # +2 obs ronda 61 AE (31 dic)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
