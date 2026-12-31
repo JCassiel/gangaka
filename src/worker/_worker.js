@@ -73,21 +73,29 @@ async function sha256Hex(text) {
     .map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// G-VOTO: true si la IP ya votó demasiado (429). Máx. 10 votos/min
+// G-VOTO: límite de abuso en memoria del isolate (0 ops KV). Máx. 10 votos/min
 // por IP y 1 cambio por producto cada 60 s.
-async function voteRateLimited(kv, ipHash, productId) {
-  const minKey = `votos:rl:${ipHash}`;
-  const prodKey = `votos:rl:${ipHash}:${productId}`;
-  const [minRaw, prodRaw] = await Promise.all([
-    kv.get(minKey), kv.get(prodKey),
-  ]);
-  if (prodRaw !== null) return true;
-  if ((parseInt(minRaw, 10) || 0) >= 10) return true;
-  await Promise.all([
-    kv.put(minKey, String((parseInt(minRaw, 10) || 0) + 1),
-      { expirationTtl: 60 }),
-    kv.put(prodKey, "1", { expirationTtl: 60 }),
-  ]);
+const voteRlMin = new Map();
+const voteRlProd = new Map();
+function isVoteRateLimited(ipHash, productId) {
+  const now = Date.now();
+  if (voteRlMin.size > 2000) {
+    for (const [k, v] of voteRlMin) if (now - v.at > 60000) voteRlMin.delete(k);
+  }
+  if (voteRlProd.size > 4000) {
+    for (const [k, v] of voteRlProd) if (now - v > 60000) voteRlProd.delete(k);
+  }
+  const prodKey = `${ipHash}|${productId}`;
+  const lastProd = voteRlProd.get(prodKey);
+  if (lastProd && now - lastProd < 60000) return true;
+  const rec = voteRlMin.get(ipHash);
+  if (rec && now - rec.at < 60000 && rec.count >= 10) return true;
+  if (!rec || now - rec.at >= 60000) {
+    voteRlMin.set(ipHash, { at: now, count: 1 });
+  } else {
+    rec.count += 1;
+  }
+  voteRlProd.set(prodKey, now);
   return false;
 }
 
@@ -113,6 +121,23 @@ function isClickRateLimited(ip, key) {
   rec.count += 1;
   return false;
 }
+
+// In-memory per-isolate daily rate limiter for comunidad (zero KV ops).
+const comunidadRl = new Map();
+function isComunidadRateLimited(day, alias, bucket, max) {
+  if (comunidadRl.size > 4000) {
+    for (const k of comunidadRl.keys()) if (!k.startsWith(day + "|")) comunidadRl.delete(k);
+  }
+  const id = `${day}|${alias}|${bucket}`;
+  const used = comunidadRl.get(id) || 0;
+  if (used >= max) return true;
+  comunidadRl.set(id, used + 1);
+  return false;
+}
+
+// Isolate cache (300 s) for daily comunidad podio counts so misses for
+// different ?product=<slug> don't repeat kv.list + N kv.get.
+let podioCache = { day: "", at: 0, counts: null };
 
 async function kvIncrClickAgg(kv, productId, store, day) {
   const key = `clics:agg:${productId}`;
@@ -265,16 +290,20 @@ export default {
         }
         let up = 0;
         let down = 0;
+        let prevUp = 0;
+        let prevDown = 0;
         if (env.CLICS_KV) {
           const ip = request.headers.get("CF-Connecting-IP") || "";
           const ipHash = ip ? await sha256Hex(ip) : "sin-ip";
-          if (await voteRateLimited(env.CLICS_KV, ipHash, product_id)) {
+          if (isVoteRateLimited(ipHash, product_id)) {
             return new Response(null, { status: 429 });
           }
           [up, down] = await Promise.all([
             kvCount(env.CLICS_KV, `votos:total:${product_id}:up`),
             kvCount(env.CLICS_KV, `votos:total:${product_id}:down`),
           ]);
+          prevUp = up;
+          prevDown = down;
         }
         if (previous === "up") up = Math.max(0, up - 1);
         if (previous === "down") down = Math.max(0, down - 1);
@@ -288,12 +317,15 @@ export default {
         if (env.CLICS_KV) {
           // Como los clics: sin incremento atómico, los conteos son
           // aproximados si dos votos llegan a la vez.
-          ctx.waitUntil(Promise.all([
-            env.CLICS_KV.put(`votos:total:${product_id}:up`, String(up)),
-            env.CLICS_KV.put(`votos:total:${product_id}:down`, String(down)),
-          ]).catch((e) => console.log(JSON.stringify({
-            event: "kv_error", error: String(e),
-          }))));
+          // Solo escribir el contador que cambió (1 put en voto normal vs 2).
+          const puts = [];
+          if (up !== prevUp) puts.push(env.CLICS_KV.put(`votos:total:${product_id}:up`, String(up)));
+          if (down !== prevDown) puts.push(env.CLICS_KV.put(`votos:total:${product_id}:down`, String(down)));
+          if (puts.length) {
+            ctx.waitUntil(Promise.all(puts).catch((e) => console.log(JSON.stringify({
+              event: "kv_error", error: String(e),
+            }))));
+          }
         }
         return Response.json(
           { product_id, ...voteCounts(up, down) },
@@ -368,16 +400,24 @@ export default {
             || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(product) || !accionesOk.includes(action)
             || !env.CLICS_KV) return new Response(null, { status: 400 });
         const day = todayUTC();
-        // Limite diario por alias: frena spam y farmeo de puntos/reportes.
-        const limiteKey = `comunidad:limite:${day}:${alias}:${action === "comentario" ? "comentario" : "accion"}`;
-        const usados = parseInt(await env.CLICS_KV.get(limiteKey) || "0", 10) || 0;
-        if (usados >= (action === "comentario" ? 10 : 40)) return new Response(null, { status: 429 });
-        await env.CLICS_KV.put(limiteKey, String(usados + 1), { expirationTtl: 60*60*24*2 });
+        // Limite diario por alias en memoria del isolate (0 ops KV).
+        const bucket = action === "comentario" ? "comentario" : "accion";
+        const limitMax = action === "comentario" ? 10 : 40;
+        if (isComunidadRateLimited(day, alias, bucket, limitMax)) {
+          return new Response(null, { status: 429 });
+        }
         // Reportar no da puntos al instante: la medalla llega solo si se valida.
         const pts = (action === "comentario" || action === "respuesta") ? 15 : (action === "reporte" || action === "reporte_comentario") ? 0 : 5;
-        const scoreKey = `comunidad:puntos:${day}:${alias}`;
-        const cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
-        await env.CLICS_KV.put(scoreKey, String(Math.min(cur + pts, 60)), { expirationTtl: 60*60*24*8 });
+        let cur = 0;
+        let nextPts = 0;
+        if (pts > 0) {
+          const scoreKey = `comunidad:puntos:${day}:${alias}`;
+          cur = parseInt(await env.CLICS_KV.get(scoreKey) || "0", 10) || 0;
+          nextPts = Math.min(cur + pts, 60);
+          if (nextPts !== cur) {
+            await env.CLICS_KV.put(scoreKey, String(nextPts), { expirationTtl: 60*60*24*8 });
+          }
+        }
         // KV 26 dic: sin put de perfil por accion; el emoji viaja en feed/comentario.
         let comentarioId = null;
         if ((action === "comentario" || action === "respuesta") && text.length >= 3) {
@@ -453,7 +493,14 @@ export default {
       if (edgeCache) { const hit = await edgeCache.match(cacheKey); if (hit) return hit; }
       try {
         const day = todayUTC();
-        const counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
+        const nowMs = Date.now();
+        let counts;
+        if (podioCache.day === day && podioCache.counts && nowMs - podioCache.at < 300000) {
+          counts = podioCache.counts;
+        } else {
+          counts = await kvListCounts(env.CLICS_KV, `comunidad:puntos:${day}:`);
+          podioCache = { day, at: nowMs, counts };
+        }
         const podio = Object.entries(counts).map(([alias, points]) => ({ alias, points }))
           .sort((a, b) => b.points - a.points).slice(0, 10);
         const feed = JSON.parse(await env.CLICS_KV.get("comunidad:feed") || "[]");
