@@ -4563,5 +4563,22 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 1704.9,
+  "currency": "MXN",
+  "date": "2026-12-31",
+  "product_id": "oneodio-monitor-60",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1704.9,
+  "currency": "MXN",
+  "date": "2026-12-31",
+  "product_id": "oneodio-monitor-60",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

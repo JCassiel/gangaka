@@ -4634,21 +4634,21 @@
   "id": "moondrop-blessing3",
   "image": "moondrop-blessing3.jpg",
   "links": {
-   "aliexpress": "https://s.click.aliexpress.com/e/_c3jRFKkv"
+   "aliexpress": null
   },
   "name": "MOONDROP Blessing3 IEM tribrid 2DD+4BA",
   "niche": "tech",
   "price": {
-   "amount": 6278.9,
-   "checkout_max": 6278.9,
-   "checkout_min": 5278.9,
+   "amount": null,
+   "checkout_max": null,
+   "checkout_min": null,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "MOONDROP Official Store, 98.4% positivas, 69.5K seguidores. 4.8/5 (20 reseñas), 116 vendidos. IEM tribrid de referencia (2 drivers dinámicos + 4 balanced armature). Envío gratis, entrega 16–28 dic. 151 disponibles. Checkout verificado MX$5,278.90 (descuento MX$1,000.00; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
-   "source": "AliExpress — MOONDROP Official Store",
-   "source_date": "2026-12-03",
-   "status": "verified"
+   "note": "Re-verificado 31 dic 2026 en AliExpress: el link de referido aterriza en la ficha oficial (item 1005005439865352) pero la página responde 404 y no es comprable; otros listados Blessing3 en búsqueda no se verificaron como tienda oficial. Pasa a pendiente sin precio ni link hasta que vuelva un listado oficial comprable (último checkout verificado MX$5,278.90 el 3 dic 2026, ya no vigente).",
+   "source": null,
+   "source_date": null,
+   "status": "pending"
   },
   "stores": [
    "aliexpress"
@@ -4667,15 +4667,15 @@
   "name": "OneOdio Monitor 60 audífonos de estudio con cable",
   "niche": "tech",
   "price": {
-   "amount": 1427.48,
-   "checkout_max": 1427.48,
-   "checkout_min": 1227.48,
+   "amount": 1704.9,
+   "checkout_max": 1704.9,
+   "checkout_min": 1704.9,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "OneOdio Official Store, 97.7% positivas, 170.7K seguidores. 5.0/5 (14 reseñas), 75 vendidos. Audífonos over-ear de monitoreo/DJ con cable. Envío gratis, entrega 16–28 dic. Solo quedan 3 unidades. Checkout verificado MX$1,227.48 (descuento MX$200.00; sin línea de impuesto en pantalla); el precio final varía por cuenta y cupones. Precio Cyber Monday (termina 3 dic 19:59 CT). Verificado en vivo 3 dic 2026.",
+   "note": "OneOdio Official Store, 98.9% positivas. 5.0/5 (13 reseñas), 79 vendidos, 99 disponibles, variante Black. Audífonos over-ear de monitoreo/DJ con cable. Ficha MX$1,704.90 (lista MX$2,104.81); checkout verificado MX$1,704.90 sin Coins, envío gratis, sin línea de impuestos; entrega estimada 12–23 ene 2027 en checkout. La ficha anuncia precio próximo MX$1,645.61 desde hoy 31 dic ~20:00 CT. El precio final varía por cuenta y cupones. Verificado en vivo 31 dic 2026.",
    "source": "AliExpress — OneOdio Official Store",
-   "source_date": "2026-12-03",
+   "source_date": "2026-12-31",
    "status": "verified"
   },
   "stores": [
