@@ -55,11 +55,22 @@ def real_drops(products, history, top_n=5, today=None, max_age_days=0):
     return drops[:top_n]
 
 
+def minimos_revisados_7d(products, history, today=None):
+    """Cuantos productos en su minimo observado tienen precio
+    revisado en los ultimos 7 dias (loop 31 dic 2026 15:53
+    v3.6.11, idea ronda 11:53). Contexto honesto del digest:
+    se listan solo los verificados HOY, pero el aviso dice
+    cuantos minimos recientes hay en total, solo si son >=2."""
+    return len(real_drops(products, history, top_n=10_000, today=today,
+                          max_age_days=6))
+
+
 def build_digest(products, history, canal="telegram", top_n=5, today=None):
     utm = f"utm_source={canal}&utm_medium=digest&utm_campaign=minimos"
     drops = real_drops(products, history, top_n, today=today)
     if not drops:
         return None
+    en7 = minimos_revisados_7d(products, history, today=today)
     lines = ["Gangaka — precios en su mínimo observado (verificado hoy)", ""]
     for pct, p, high in drops:
         price = p["price"]
@@ -69,6 +80,9 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
             f"{money(price['amount'], price.get('currency','MXN'))} "
             f"(-{pct}% vs. máximo observado) · verificado {price.get('source_date') or 'sin fecha'}\n"
             f"  {BASE}/producto/{p['id']}/?{utm}")
+    if en7 >= 2:
+        lines += ["", f"{en7} productos en su mínimo observado con precio "
+                      "revisado en 7 días; arriba, los verificados hoy."]
     lines += ["", f"Radar de mínimos completos: {BASE}/descuentos-reales/?{utm}",
               "Precios en pesos; pueden cambiar en tienda. Revisa la ficha antes de comprar."]
     return "\n".join(lines)

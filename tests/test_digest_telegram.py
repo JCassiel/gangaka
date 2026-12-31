@@ -30,3 +30,17 @@ def test_silencio_si_minimo_no_es_de_hoy():
 def test_sin_historial_no_inventa_descuento():
     assert D.real_drops(producto("2026-12-31"), [], today=TODAY) == []
     assert D.build_digest(producto("2026-12-31"), [], today=TODAY) is None
+
+
+def test_digest_suma_minimos_revisados_7d_solo_si_2_o_mas():
+    otro = {"id": "y", "name": "Y", "price": {"status": "verified", "amount": 50,
+            "currency": "MXN", "source_date": "2026-12-27"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    assert "2 productos en su mínimo observado con precio revisado en 7 días" in out
+    # El de hace 4 días no se lista como de hoy.
+    assert "/producto/y/" not in out
+    # Con uno solo en 7 días, se omite.
+    out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
+    assert "revisado en 7 días" not in out1
