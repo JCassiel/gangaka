@@ -533,6 +533,53 @@ def _dia_word(n: int) -> str:
     return "día" if n == 1 else "días"
 
 
+def price_stats_90d_html(product: dict, history: list) -> str:
+    """Bloque HTML semántico (sin <table>) con precio hoy, promedio 90d real,
+    mínimo histórico observado y veredicto en productos con historial."""
+    price = product.get("price") or {}
+    cur = price.get("currency")
+    amount = price.get("amount")
+    if not cur or amount is None:
+        return ""
+    cutoff = (date.fromisoformat(hoy_mexico()) - timedelta(days=90)).isoformat()
+    obs_all = [
+        o for o in history
+        if o.get("product_id") == product.get("id")
+        and o.get("currency") == cur
+        and o.get("series", "listing") == "listing"
+        and isinstance(o.get("amount"), (int, float))
+    ]
+    if not obs_all:
+        return ""
+    obs_90 = [o for o in obs_all if str(o.get("date") or "") >= cutoff]
+    min_obs = min(o["amount"] for o in obs_all)
+    if len(obs_90) >= 2:
+        avg_90 = sum(o["amount"] for o in obs_90) / len(obs_90)
+        avg_label = format_money(round(avg_90, 2), cur)
+        if amount <= min_obs:
+            veredicto = "En mínimo observado — buen momento"
+        elif amount < avg_90:
+            veredicto = "Por debajo del promedio 90d"
+        else:
+            veredicto = "En o arriba del promedio 90d — conviene esperar"
+    else:
+        avg_label = "Sin historial 90d suficiente"
+        veredicto = "En monitoreo (faltan registros en 90d)"
+    hoy_label = format_money(amount, cur)
+    min_label = format_money(min_obs, cur)
+    return (
+        '<section class="product-price-stats-90d" aria-label="Resumen de precio 90 días">'
+        '<p class="eyebrow">HISTORIAL 90 DÍAS</p>'
+        '<dl class="price-stats-90d-grid">'
+        f'<div><dt>Precio hoy</dt><dd>{html.escape(hoy_label)}</dd></div>'
+        f'<div><dt>Promedio 90d</dt><dd>{html.escape(avg_label)}</dd></div>'
+        f'<div><dt>Mínimo observado</dt><dd>{html.escape(min_label)}</dd></div>'
+        f'<div><dt>Veredicto</dt><dd>{html.escape(veredicto)}</dd></div>'
+        '</dl>'
+        '</section>'
+    )
+
+
 def _observacion_word(n: int) -> str:
     return "observación" if n == 1 else "observaciones"
 
@@ -7804,6 +7851,9 @@ def build_site(out_dir: Path) -> dict:
         ("metodologia-radar", "Metodología del Radar",
          "Cómo se calcula el puntaje de valor de cada ficha y qué "
          "significa el mínimo que ves en las tarjetas."),
+        ("metodologia", "Metodología",
+         "Estándares E-E-A-T de verificación de precios reales, política de "
+         "expiración SEO y cadencia editorial de Gangaka."),
         ("aviso-legal", "Aviso legal",
          "Enlaces de afiliados, que Gangaka no vende, precios y "
          "PROFECO."),
@@ -7814,6 +7864,23 @@ def build_site(out_dir: Path) -> dict:
         if slug == "aviso-legal":
             ctx = {"active_stores_html":
                    active_stores_sentence(publishable, stores)}
+        elif slug == "metodologia":
+            met_schema = json.dumps(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "AboutPage",
+                    "name": f"Metodología — {site['site_name']}",
+                    "url": f"https://{site['domain']}/metodologia/",
+                    "mainEntity": {
+                        "@type": "Organization",
+                        "name": site["site_name"],
+                        "url": f"https://{site['domain']}/",
+                        "publishingPrinciples": f"https://{site['domain']}/metodologia/",
+                    },
+                },
+                ensure_ascii=False,
+            ).replace("</", r"<\/")
+            ctx = {"jsonld_html": f'<script type="application/ld+json">{met_schema}</script>'}
         pages[f"/{slug}/"] = render_page(
             site, rates, render_template(static_tpl, ctx)
             + build_breadcrumb_jsonld(
@@ -7894,6 +7961,7 @@ def build_site(out_dir: Path) -> dict:
             ) if analysis_post else "",
             "warning_html": warning_html(p),
             "price_per_unit_html": price_per_unit_html(p),
+            "price_stats_90d_html": price_stats_90d_html(p, history),
             "cost_per_use_html": cost_per_use_html(p, candidates),
             "history_html": history_html(p, history),
             "value_meter_html": value_meter_html(p, history),
@@ -8948,6 +9016,7 @@ def build_site(out_dir: Path) -> dict:
     _core_mx_paths = {
         "/", "/tech/", "/fitness/", "/mexico/", "/blog/", "/hoy/",
         "/descuentos-reales/", "/errores-de-precio/", "/como-verificamos/",
+        "/metodologia/",
         "/aviso-legal/", "/colecciones/", "/kits/", "/datos/", "/cupones/",
         "/metodologia-radar/", "/paises/", "/sin-sorpresas/", "/setup-remoto/",
     }
@@ -9056,6 +9125,42 @@ def build_site(out_dir: Path) -> dict:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
             + urls + "</urlset>\n",
+            encoding="utf-8",
+        )
+        # Sitemap temporal de purga: URLs noindex fuera de sitemap.xml (no se
+        # referencia en robots.txt ni en sitemap.xml).
+        _purge_paths = [
+            p for p in sorted(pages.keys() - set(sitemap_paths))
+            if p != "/404.html"
+        ]
+        _purge_urls = "".join(
+            f"  <url><loc>https://{site['domain']}{p}</loc>"
+            + (f"<lastmod>{lastmod[p]}</lastmod>" if p in lastmod else "")
+            + "</url>\n"
+            for p in _purge_paths
+        )
+        (tmp / "sitemap-purga.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + _purge_urls + "</urlset>\n",
+            encoding="utf-8",
+        )
+        # Lista de URLs 410 Gone (política de expiración: flash deals
+        # irrelevantes al expirar) consumida por src/worker/_worker.js.
+        _gone_file = DATA_DIR / "gone_urls.json"
+        _gone_urls: list[str] = []
+        if _gone_file.is_file():
+            try:
+                _loaded = json.loads(_gone_file.read_text(encoding="utf-8"))
+                if isinstance(_loaded, list):
+                    _gone_urls.extend(str(u) for u in _loaded if isinstance(u, str))
+            except ValueError:
+                pass
+        for _p in publishable:
+            if _p.get("expiration_policy") == "flash_410" and _p.get("expired"):
+                _gone_urls.append(f"/producto/{_p['id']}/")
+        (tmp / "gone-urls.json").write_text(
+            json.dumps(sorted(set(_gone_urls)), ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         (tmp / "robots.txt").write_text(

@@ -415,6 +415,28 @@ export default {
     // 14 dic 2026, mismo set que TrabajaIA; sin CSP a propósito por
     // scripts/estilos inline). Las rutas /api/* responden antes y no
     // pasan por aquí.
+    // Política de expiración SEO: flash deals irrelevantes expirados
+    // listados en /gone-urls.json devuelven HTTP 410 Gone.
+    if (request.method === "GET" && url.pathname.startsWith("/producto/")) {
+      try {
+        const goneReq = new Request(new URL("/gone-urls.json", url.origin).toString());
+        const goneRes = await env.ASSETS.fetch(goneReq);
+        if (goneRes && goneRes.ok) {
+          const goneList = await goneRes.json();
+          const normPath = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
+          if (Array.isArray(goneList) && (goneList.includes(normPath) || goneList.includes(url.pathname))) {
+            return new Response("410 Gone", {
+              status: 410,
+              headers: {
+                "content-type": "text/plain; charset=utf-8",
+                "x-robots-tag": "noindex",
+                "cache-control": "public, max-age=3600",
+              },
+            });
+          }
+        }
+      } catch (_) { /* Si no existe gone-urls.json, continúa normal. */ }
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     // Migrar sesiones HttpOnly anteriores sin consultar KV ni personalizar el HTML.

@@ -16,3 +16,9 @@ Ningún texto nuevo o plantilla editorial puede prometer:
 - «contratación segura»
 
 Verificado automáticamente por `tests/test_seo_hygiene.py`.
+
+## Política de expiración SEO (Semana 1 — v3.6.0, 2026-12-30)
+
+- **Producto popular / evergreen** (historial activo ≥ 2 registros o categoría clave): mantiene su **URL canónica permanente** con historial de precios visible (precio hoy, promedio 90d real, mínimo observado y veredicto).
+- **Flash deal irrelevante al expirar**: devuelve **HTTP `410 Gone`** desde el borde (`src/worker/_worker.js` leyendo `/gone-urls.json`, generado desde `data/gone_urls.json` y productos con `expiration_policy: "flash_410"` + `expired: true`).
+- **Sitemap temporal de purga**: `/sitemap-purga.xml` agrupa URLs `noindex` fuera de `/sitemap.xml` para forzar recrawl en Google Search Console (no se enlaza en `robots.txt` ni en `sitemap.xml`).

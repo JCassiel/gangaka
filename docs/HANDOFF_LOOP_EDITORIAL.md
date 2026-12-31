@@ -443,3 +443,22 @@ Prioridad del loop diario en `docs/HANDOFF_LOOP_EDITORIAL.md`: publicar contenid
 - **Lote 97 (evergreen 2027):**
   - Cómo mantener calibrados tus joysticks Hall Effect y TMR para jugar años sin drift (`gamesir-cyclone-2`, `gamesir-tarantula-pro`, `8bitdo-ultimate-2c`)
   - Cómo ahorrar datos móviles y batería al usar tu tablet en viajes (`xiaomi-pad-7`, `xiaomi-redmi-pad-2`)
+
+---
+
+## Cola de Posicionamiento — v3.6.0 — Semanas 2 a 4 (25% Gangaka / 75% TrabajaIA, 2026-12-30)
+
+Regla editorial transversal: **máximo 5 posts editoriales/semana solo con datos verificados**.
+
+- **Semana 2:** verificar recrawl de `/sitemap-purga.xml` en Search Console; revisar bloques de precio hoy / promedio 90d / mínimo / veredicto en los top productos; verificar que `flash_410` devuelva HTTP `410 Gone` desde `_worker.js`.
+- **Semana 3:** enriquecer los hubs `/tech/`, `/fitness/`, `/descuentos-reales/` y `/hoy/` con enlazado interno a los productos evergreen con historial 90d; revisar CTR y consultas en GSC.
+- **Semana 4:** retirar `/sitemap-purga.xml` tras confirmar la caída de `noindex` en GSC; auditar productos sin historial suficiente y evaluar cuáles pasan a `flash_410`.
+
+### Métricas de lunes con umbrales
+| Métrica | Umbral objetivo (lunes) | Acción si no se cumple |
+| --- | --- | --- |
+| URLs `noindex` recrawleadas (`sitemap-purga.xml`) | ≥ 40% en S2, ≥ 80% en S4 | Reenviar `sitemap-purga.xml` en GSC |
+| Errores 404/soft-404 de flash deals expirados | 0 (deben dar `410 Gone`) | Agregar URLs a `data/gone_urls.json` |
+| Impresiones orgánicas semanales | +10% semana a semana | Optimizar titles de top categorías y productos |
+| CTR en `/hoy/` y `/descuentos-reales/` | ≥ 2.5% | Ajustar respuesta de 50 palabras y metadatos |
+| Posts editoriales publicados / semana | ≤ 5 (solo datos verificados) | Priorizar calidad y verificación sobre volumen |

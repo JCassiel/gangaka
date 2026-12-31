@@ -1,0 +1,29 @@
+<!-- src/templates/metodologia.html — Página E-E-A-T /metodologia/ -->
+{{{ jsonld_html }}}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / <span aria-current="page">Metodología</span></nav>
+    <h1>Metodología y estándares de verificación de Gangaka</h1>
+    <p class="hub-quick-answer">Gangaka verifica precios reales en México contrastando el precio actual contra el historial observado de 90 días y el mínimo histórico. No inventamos descuentos ni promedios: si un producto no tiene suficiente historial, lo decimos. Publicamos máximo 5 posts editoriales por semana solo con datos verificados.</p>
+    <p class="section-note">Última revisión: <time datetime="2026-12-30">30 de diciembre de 2026</time></p>
+  </div>
+</section>
+
+<section class="container prose">
+  <h2>1. Cómo calculamos precio hoy, promedio 90d y veredicto</h2>
+  <p>En los productos con historial activo mostramos un bloque estructurado con el precio verificado hoy, el promedio real de los últimos 90 días, el mínimo histórico observado y el veredicto de compra. Cuando un producto tiene menos de 2 puntos reales en los últimos 90 días, mostramos «Sin historial 90d suficiente».</p>
+
+  <h2>2. Política de expiración SEO (canónico permanente vs 410 Gone)</h2>
+  <ul>
+    <li><strong>Producto popular o evergreen:</strong> si tiene historial activo (≥ 2 registros) o pertenece a una categoría clave, conserva su URL canónica permanente con el historial de precios visible.</li>
+    <li><strong>Flash deal irrelevante:</strong> al expirar, devuelve HTTP <code>410 Gone</code> desde el borde (Cloudflare Worker) para limpiar el índice y evitar páginas delgadas.</li>
+  </ul>
+
+  <h2>3. Cadencia editorial y transparencia</h2>
+  <ul>
+    <li><strong>Máximo 5 posts editoriales por semana:</strong> únicamente con datos verificados del catálogo o del historial de precios.</li>
+    <li><strong>Afiliados:</strong> si compras mediante un enlace de Gangaka, el sitio puede recibir una comisión sin costo adicional para ti. Eso nunca cambia el precio ni el veredicto.</li>
+  </ul>
+
+  <p>Consulta también <a href="/como-verificamos/">cómo verificamos</a>, la <a href="/metodologia-radar/">metodología del radar</a> y nuestros <a href="/datos/">datos abiertos</a>. Contacto: <a href="mailto:contacto@gangaka.com">contacto@gangaka.com</a>.</p>
+</section>
