@@ -2880,6 +2880,26 @@ def diversidad(picks: list):
     return cats, tiendas
 
 
+def verificadas_7d(items: list, today: str) -> int:
+    """Loop 31 dic 2026 11:53 v3.6.10, idea ronda 07:53: una
+    sola fuente para intro y WhatsApp de /hoy/: cuantas traen
+    fecha de verificacion parseable dentro de los ultimos
+    7 dias (hoy incluido); sin today o fecha mala, 0/no cuenta,
+    nunca se presume frescura."""
+    if not today:
+        return 0
+    n = 0
+    for c in items:
+        try:
+            d = (date.fromisoformat(today)
+                 - date.fromisoformat(c["verified"])).days
+        except (ValueError, TypeError, KeyError):
+            continue
+        if 0 <= d <= 7:
+            n += 1
+    return n
+
+
 def bajo_500(picks: list) -> int:
     """Loop 30 dic 2026 17:53 v3.5.11, idea ronda 15:53: una
     sola fuente para intro y WhatsApp de /hoy/: picks con precio
@@ -2896,13 +2916,7 @@ def hoy_intro_text(picks: list, items: list, today: str) -> str:
     Aqui «verificadas hoy» solo cuenta precios con fecha de
     verificacion igual a hoy (America/Mexico_City); sin ninguna
     de hoy se omite la frase, nunca se presume frescura."""
-    def _days(c):
-        try:
-            return (date.fromisoformat(today)
-                    - date.fromisoformat(c["verified"])).days
-        except (ValueError, TypeError, KeyError):
-            return None
-    en7 = sum(1 for c in items if _days(c) is not None and 0 <= _days(c) <= 7)
+    en7 = verificadas_7d(items, today)
     hoy_n = sum(1 for c in items if c.get("verified") == today)
     hoy_txt = (f", {hoy_n} verificada{'s' if hoy_n != 1 else ''} hoy"
                if hoy_n else "")
@@ -2999,13 +3013,7 @@ def hoy_share_text(picks: list, domain: str, today: str = "") -> str:
     # viaja es el conteo real de la seleccion verificado en
     # 7 dias, solo con fechas parseables y today dado.
     if today:
-        def _d(c):
-            try:
-                return (date.fromisoformat(today)
-                        - date.fromisoformat(c["verified"])).days
-            except (ValueError, TypeError, KeyError):
-                return None
-        en7 = sum(1 for c in picks if _d(c) is not None and 0 <= _d(c) <= 7)
+        en7 = verificadas_7d(picks, today)
         # Loop 29 dic 2026 07:53 v3.4.62, idea ronda 05:53:
         # PromoDescuentos presume «actualizado hoy»; aqui solo
         # viaja el conteo con fecha de verificacion igual a hoy.

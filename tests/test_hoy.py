@@ -147,3 +147,21 @@ def test_diversidad_compartida_intro_whatsapp():
     assert build.diversidad([{"verified": "2026-12-30"}]) == (0, 0)
     assert "de 2 categorías en 2 tiendas" in build.hoy_intro_text(picks, picks, "2026-12-30")
     assert "2 categorías en 2 tiendas" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
+
+
+def test_verificadas_7d_compartida_intro_whatsapp():
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    picks = [
+        {"name": "A", "price": 300, "store": "AliExpress",
+         "category": "audio", "verified": "2026-12-30"},
+        {"name": "B", "price": 900, "store": "Amazon México",
+         "category": "hogar", "verified": "2026-12-20"},
+        {"name": "C", "price": 700, "store": "AliExpress",
+         "category": "audio", "verified": "basura"},
+    ]
+    assert build.verificadas_7d(picks, "2026-12-30") == 1
+    assert build.verificadas_7d(picks, "") == 0
+    assert "(1 verificadas en los últimos 7 días" in build.hoy_intro_text(picks, picks, "2026-12-30")
+    assert "1 verificada en 7 días" in build.hoy_share_text(picks, "gangaka.com", "2026-12-30")
