@@ -9,6 +9,8 @@ verificación, y enlace a la ficha con UTM — nunca afiliado directo en
 Telegram/WhatsApp (regla de la casa).
 
 Uso: python3 scripts/digest_telegram.py [--canal telegram|whatsapp]
+Solo mínimos verificados HOY (regla de canal 29 dic: silencio si nada
+califica); sin mínimos de hoy no imprime nada y sale con código 3.
 """
 import argparse
 import json
@@ -25,7 +27,7 @@ def money(amount, currency="MXN"):
         else f"${amount:,.2f} {currency}"
 
 
-def real_drops(products, history, top_n=5, today=None, max_age_days=7):
+def real_drops(products, history, top_n=5, today=None, max_age_days=0):
     today = today or date.today()
     cutoff = (today - timedelta(days=max_age_days)).isoformat()
     obs = defaultdict(list)
@@ -37,7 +39,7 @@ def real_drops(products, history, top_n=5, today=None, max_age_days=7):
         price = p.get("price") or {}
         if price.get("status") != "verified" or price.get("amount") is None:
             continue
-        # Frescura: no distribuir precios verificados hace >7 días.
+        # Frescura de canal: solo precios verificados hoy.
         if (price.get("source_date") or "") < cutoff:
             continue
         cur = price.get("currency", "MXN")
@@ -53,13 +55,12 @@ def real_drops(products, history, top_n=5, today=None, max_age_days=7):
     return drops[:top_n]
 
 
-def build_digest(products, history, canal="telegram", top_n=5):
+def build_digest(products, history, canal="telegram", top_n=5, today=None):
     utm = f"utm_source={canal}&utm_medium=digest&utm_campaign=minimos"
-    drops = real_drops(products, history, top_n)
-    lines = ["Gangaka — precios en su mínimo observado (verificado, con fecha)", ""]
+    drops = real_drops(products, history, top_n, today=today)
     if not drops:
-        lines.append("Hoy ningún producto verificado está en su mínimo observado. "
-                     "No inventamos descuentos.")
+        return None
+    lines = ["Gangaka — precios en su mínimo observado (verificado hoy)", ""]
     for pct, p, high in drops:
         price = p["price"]
         lines.append(
@@ -79,7 +80,10 @@ def main():
     args = ap.parse_args()
     products = json.loads((REPO / "data/products.json").read_text(encoding="utf-8"))
     history = json.loads((REPO / "data/price_history.json").read_text(encoding="utf-8"))
-    print(build_digest(products, history, canal=args.canal))
+    digest = build_digest(products, history, canal=args.canal)
+    if digest is None:
+        raise SystemExit(3)
+    print(digest)
 
 
 if __name__ == "__main__":
