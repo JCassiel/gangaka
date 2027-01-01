@@ -97,7 +97,7 @@ def test_door_cost_sin_dato_no_inventa():
 
 def test_door_cost_identidad_y_conteos():
     items = door_items()
-    assert len(items) == 191
+    assert len(items) == 192
     with_door = [i for i in items if i["total_min"] is not None]
     assert len(with_door) == 189
     expired = [i for i in items if i["cupones_vencidos"]]
@@ -143,7 +143,7 @@ def test_pagina_simulador_sin_tabla_y_en_sitemap(site):
 def test_fichas_enlazan_al_simulador(site):
     out, _ = site
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 191
+    assert len(fichas) == 192
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         pid = ficha.parent.name

@@ -478,7 +478,7 @@ def test_real_discount_en_fichas_reales(tmp_path):
     # Toda ficha publicada lleva el bloque (la única sin precio,
     # miyoo-mini-plus, no se publica por no tener link de referido).
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 191
+    assert len(fichas) == 192
     for ficha_path in fichas:
         text = ficha_path.read_text(encoding="utf-8")
         assert "real-discount" in text, ficha_path
@@ -1427,7 +1427,7 @@ def test_historial_referencia_productos_existentes():
     history = load("price_history.json")
     assert all(o["product_id"] in ids for o in history)
     # 242 de precio publicado + 106 de total en checkout (G03, 5 dic 2026).
-    assert len(history) == 546  # +2 obs ronda 61 AE (31 dic)
+    assert len(history) == 550  # +4 obs ronda 62 AE (1 ene)
 
 
 # --- Reglas del dueño (1 dic 2026): privacidad, sin Marketplace,
@@ -1518,7 +1518,7 @@ def test_build_solo_publica_con_link(tmp_path):
     # AE (Cubot GT 5 y C28, 3 dic).
     assert summary["pages"] == 578
     assert summary["products"] == 192
-    assert summary["verified"] == 191
+    assert summary["verified"] == 192
     assert summary["pending"] == 0
     assert summary["posts"] == 254
     assert summary["drafts"] == 17
@@ -1529,7 +1529,7 @@ def test_build_solo_publica_con_link(tmp_path):
                 "main.css", "main.js", "favicon.svg"):
         assert (out / rel).is_file(), f"falta {rel}"
     product_pages = list((out / "producto").glob("*/index.html"))
-    assert len(product_pages) == 191
+    assert len(product_pages) == 192
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert sitemap.count("<url>") == 578
@@ -1538,7 +1538,7 @@ def test_build_solo_publica_con_link(tmp_path):
     assert "https://gangaka.com/blog/" in sitemap
 
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "191 con precio verificado" in home
+    assert "192 con precio verificado" in home
     assert "TBD" not in home
     assert "FITNESS · ACTIVO" in home
 
@@ -1794,7 +1794,7 @@ def test_jsonld_merchant_listing(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 191
+    assert len(fichas) == 192
     textos = [f.read_text(encoding="utf-8") for f in fichas]
     assert sum('"brand": {"@type": "Brand"' in t for t in textos) == 189
     assert sum('"hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"'
@@ -1940,7 +1940,7 @@ def test_voto_comunitario_widget(tmp_path):
         text = (out / rel).read_text(encoding="utf-8")
         assert '<option value="votes">Más votadas</option>' in text
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 191
+    assert len(fichas) == 192
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert re.search(r'data-vote-box[^>]*hidden', text), ficha
@@ -2025,7 +2025,7 @@ def test_fichas_con_relacionados(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     fichas = sorted((out / "producto").glob("*/index.html"))
-    assert len(fichas) == 191
+    assert len(fichas) == 192
     for ficha in fichas:
         text = ficha.read_text(encoding="utf-8")
         assert "También te puede interesar" in text
@@ -2706,7 +2706,7 @@ def test_buscar_json_indice_estatico(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     index = json.loads((out / "buscar.json").read_text(encoding="utf-8"))
-    assert len(index) == 191
+    assert len(index) == 192
     ids = {e["id"] for e in index}
     assert "miyoo-mini-plus" not in ids  # sin link: no publicable
     assert "nintendo-switch-2" in ids
