@@ -88,6 +88,19 @@ def test_digest_mayor_caida_hoy_solo_si_2_o_mas():
     assert "Mayor caída" not in out1
 
 
+def test_digest_categoria_mas_barata_hoy_solo_si_registrada():
+    otro = {"id": "y", "name": "Y", "category": "hogar-inteligente",
+            "price": {"status": "verified", "amount": 50,
+                      "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    assert "La más barata de hoy es de hogar inteligente." in out
+    sin_cat = dict(otro); sin_cat.pop("category")
+    out2 = D.build_digest(producto("2026-12-31") + [sin_cat], hist, today=TODAY)
+    assert "La más barata de hoy es de" not in out2
+
+
 def test_guardian_date_today_solo_fallback_sin_tzdata():
     from pathlib import Path
     scripts = Path(__file__).resolve().parent.parent / "scripts"

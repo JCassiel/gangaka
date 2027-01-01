@@ -92,6 +92,12 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
         # viene ordenado por % desc, solo minimos verificados hoy.
         pct_max, p_max, _ = drops[0]
         lines.append(f"Mayor caída de hoy: -{pct_max}% en {p_max['name']}")
+        # Categoria de la mas barata de hoy (loop 1 ene 2027 05:53
+        # v3.6.17, idea 31 dic 23:53): solo si viene registrada,
+        # para decidir sin abrir la ficha si es de tu interes.
+        cat = (barata.get("category") or "").replace("-", " ").strip()
+        if cat:
+            lines.append(f"La más barata de hoy es de {cat}.")
     lines.append("")
     for pct, p, high in drops:
         price = p["price"]
