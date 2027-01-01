@@ -96,6 +96,16 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
             f"{money(price['amount'], price.get('currency','MXN'))} "
             f"(-{pct}% vs. máximo observado) · verificado {price.get('source_date') or 'sin fecha'}\n"
             f"  {BASE}/producto/{p['id']}/?{utm}")
+    if len(drops) >= 2:
+        # Ahorro conjunto real de lo listado (loop 31 dic 23:53
+        # v3.6.15): suma maximo observado - precio de hoy, solo
+        # minimos verificados hoy ya listados; nunca estimado.
+        ahorro = sum(high - float(p["price"]["amount"])
+                     for _, p, high in drops)
+        if ahorro > 0:
+            lines += ["", f"Entre los {len(drops)} de arriba suman "
+                          f"{money(ahorro)} bajo el máximo observado "
+                          "de su historial."]
     if en7 >= 2:
         lines += ["", f"{en7} productos en su mínimo observado con precio "
                       "revisado en 7 días; arriba, los verificados hoy."]

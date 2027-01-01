@@ -62,3 +62,15 @@ def test_hoy_por_defecto_es_fecha_mexico_no_utc():
     from zoneinfo import ZoneInfo
     assert D.hoy_mexico() == datetime.now(
         ZoneInfo("America/Mexico_City")).date()
+
+
+def test_digest_ahorro_conjunto_solo_2_o_mas_listados():
+    otro = {"id": "y", "name": "Y", "price": {"status": "verified", "amount": 50,
+            "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    # (150-100) + (80-50) = 80, solo minimos de hoy listados.
+    assert "Entre los 2 de arriba suman $80 MXN bajo el máximo observado" in out
+    out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
+    assert "suman" not in out1
