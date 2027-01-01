@@ -74,3 +74,25 @@ def test_digest_ahorro_conjunto_solo_2_o_mas_listados():
     assert "Entre los 2 de arriba suman $80 MXN bajo el máximo observado" in out
     out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
     assert "suman" not in out1
+
+
+def test_digest_mayor_caida_hoy_solo_si_2_o_mas():
+    otro = {"id": "y", "name": "Y", "price": {"status": "verified", "amount": 50,
+            "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    # X: 150->100 = -33%; Y: 80->50 = -38% (la mayor).
+    assert out.splitlines()[2] == "Mayor caída de hoy: -38% en Y"
+    out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
+    assert "Mayor caída" not in out1
+
+
+def test_guardian_date_today_solo_fallback_sin_tzdata():
+    from pathlib import Path
+    scripts = Path(__file__).resolve().parent.parent / "scripts"
+    permitidos = {"build.py", "poll_prices.py"}  # fallback sin tzdata
+    culpables = [f.name for f in scripts.rglob("*.py")
+                 if f.name not in permitidos
+                 and "date.today()" in f.read_text(encoding="utf-8")]
+    assert culpables == []

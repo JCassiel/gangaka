@@ -87,6 +87,11 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
         bp = barata["price"]
         lines.append(f"Desde {money(bp['amount'], bp.get('currency','MXN'))}: "
                      f"{barata['name']}")
+        # Mayor caida real de hoy junto a la mas barata (loop
+        # 1 ene 2027 03:53 v3.6.16, idea 31 dic 17:53): drops ya
+        # viene ordenado por % desc, solo minimos verificados hoy.
+        pct_max, p_max, _ = drops[0]
+        lines.append(f"Mayor caída de hoy: -{pct_max}% en {p_max['name']}")
     lines.append("")
     for pct, p, high in drops:
         price = p["price"]
