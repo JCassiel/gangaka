@@ -18,7 +18,7 @@ Una tablet «de 12 GB de RAM» por MX$2,400 no es automáticamente una ganga: es
 | Producto | Precio verificado | Fecha | Tienda | Para quién |
 |---|---|---|---|---|
 | [Cubot Tab 65 10.1" 12/128 GB con teclado y mouse](/producto/cubot-tab-65/) | MX$2,398.77 | 2 dic 2026 | Tienda oficial Cubot en Mercado Libre | Clases, video y documentos ligeros; ya incluye teclado y mouse Bluetooth |
-| [Xiaomi Redmi Pad 2 4/128 GB](/producto/xiaomi-redmi-pad-2/) | MX$3,930.90–4,480.90 | 9 dic 2026 | Tienda autorizada Xiaomi en AliExpress | Marca grande a precio medio, si puedes esperar la entrega |
+| [Xiaomi Redmi Pad 2 4/128 GB](/producto/xiaomi-redmi-pad-2/) | MX$4,524.90 | 1 ene 2027 | Tienda autorizada Xiaomi en AliExpress | Marca grande a precio medio, si puedes esperar la entrega |
 | [Xiaomi Pad 7 8/256 GB](/producto/xiaomi-pad-7/) | MX$7,499 | 2 dic 2026 | Tienda oficial Xiaomi en Mercado Libre | Estudiar, dibujar y jugar en serio: 11.2" 3.2K 144 Hz, Snapdragon 7+ Gen 3 |
 
 ## Cuándo NO comprar la barata
@@ -31,6 +31,6 @@ Una tablet «de 12 GB de RAM» por MX$2,400 no es automáticamente una ganga: es
 
 ## Cuándo SÍ
 
-Si el uso es clases en línea, video, lectura y documentos, la Cubot Tab 65 verificada a MX$2,398.77 el 2 dic ya trae teclado y mouse, que es justo el gasto extra que suele arruinar el presupuesto. Si quieres marca grande y puedes esperar, la Redmi Pad 2 quedó en MX$3,930.90 con cupón en checkout el 9 dic (MX$4,480.90 sin cupón). Y si la tablet va a ser tu herramienta diaria de estudio o dibujo, la Xiaomi Pad 7 a MX$7,499 el 2 dic es otro nivel de pantalla y procesador; presupuesta lápiz y teclado aparte.
+Si el uso es clases en línea, video, lectura y documentos, la Cubot Tab 65 verificada a MX$2,398.77 el 2 dic ya trae teclado y mouse, que es justo el gasto extra que suele arruinar el presupuesto. Si quieres marca grande y puedes esperar, la Redmi Pad 2 quedó en MX$4,524.90 en ficha y checkout el 1 ene 2027 (el cupón que la bajaba en diciembre ya no aplica). Y si la tablet va a ser tu herramienta diaria de estudio o dibujo, la Xiaomi Pad 7 a MX$7,499 el 2 dic es otro nivel de pantalla y procesador; presupuesta lápiz y teclado aparte.
 
 ¿Presupuesto distinto? Revisa la [guía de regalos tech de MX$5,500 a MX$8,000](/blog/regalos-tech-5500-a-8000-mexico-2026/) y, si vas a pagar a plazos, [cuándo convienen los meses sin intereses](/blog/meses-sin-intereses-conviene-mexico-2026/).

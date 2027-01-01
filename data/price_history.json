@@ -4580,5 +4580,39 @@
   "series": "checkout",
   "source": "checkout",
   "store": "aliexpress"
+ },
+ {
+  "amount": 1630.15,
+  "currency": "MXN",
+  "date": "2027-01-01",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 1548.43,
+  "currency": "MXN",
+  "date": "2027-01-01",
+  "product_id": "ugreen-nexode-165w-25000mah",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 4524.9,
+  "currency": "MXN",
+  "date": "2027-01-01",
+  "product_id": "xiaomi-redmi-pad-2",
+  "source": "verificacion-manual",
+  "store": "aliexpress"
+ },
+ {
+  "amount": 4524.9,
+  "currency": "MXN",
+  "date": "2027-01-01",
+  "product_id": "xiaomi-redmi-pad-2",
+  "series": "checkout",
+  "source": "checkout",
+  "store": "aliexpress"
  }
 ]

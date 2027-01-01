@@ -2742,21 +2742,21 @@
   "id": "ugreen-nexode-165w-25000mah",
   "image": "ugreen-nexode-165w-25000mah.jpg",
   "links": {
-   "aliexpress": null
+   "aliexpress": "https://s.click.aliexpress.com/e/_c3ASBG7w"
   },
   "name": "UGREEN Nexode 165W 25000mAh",
   "niche": "tech",
   "price": {
-   "amount": null,
-   "checkout_max": null,
-   "checkout_min": null,
+   "amount": 1630.15,
+   "checkout_max": 1548.43,
+   "checkout_min": 1548.43,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "Re-verificado 28 dic 2026 en AliExpress: la variante 165W sola de UGREEN Official Store (item 1005007182206007) está agotada y no se puede enviar a México («Sold out / This item can't be shipped to your address»); la variante con cargador 100W US es otro paquete y no sustituye esta ficha. Pasa a pendiente sin precio ni link hasta que vuelva stock oficial de la variante 165W (último checkout verificado MX$1,653.11 el 5 dic 2026, ya no vigente).",
-   "source": null,
-   "source_date": null,
-   "status": "pending"
+   "note": "Ugreen Official Store. 4.9/5 (602 reseñas), 2,000+ vendidos. Variante verificada: 165W sola (sin cargador), máx. 3 por comprador a este precio. Lista MX$4,629.14. Ficha MX$1,630.15, envío gratis, entrega estimada 18–26 ene 2027. Checkout verificado MX$1,548.43 sin Coins (descuento promo −MX$81.72, sin impuestos separados; entrega en checkout 12–18 ene). Volvió a stock el 1 ene 2027 tras estar agotada desde el 28 dic. El precio final varía por cuenta y cupones. Verificado en vivo 1 ene 2027.",
+   "source": "AliExpress — Ugreen Official Store",
+   "source_date": "2027-01-01",
+   "status": "verified"
   },
   "stores": [
    "aliexpress"
@@ -4807,15 +4807,15 @@
   "name": "Xiaomi Redmi Pad 2 4/128 GB",
   "niche": "tech",
   "price": {
-   "amount": 4480.9,
-   "checkout_max": 4480.9,
-   "checkout_min": 3930.9,
+   "amount": 4524.9,
+   "checkout_max": 4524.9,
+   "checkout_min": 4524.9,
    "currency": "MXN",
    "max": null,
    "min": null,
-   "note": "XIAOMI Authorized Store (tienda autorizada). 4.7/5 (39 reseñas), 179 vendidos. Variante verificada: 4GB/128GB. Ficha MX$4,480.90. Envío gratis, entrega estimada 17–31 dic. Checkout verificado MX$3,930.90 con cupón de MX$550; sin ese cupón el total es la ficha MX$4,480.90, por eso checkout_max es ese monto. El precio final varía por cuenta y cupones. Verificado en vivo 9 dic 2026.",
+   "note": "XIAOMI Authorized Store (tienda autorizada). 4.7/5 (32 reseñas), 177 vendidos, quedaba 1. Variante verificada: Official Standard 4GB/128GB Purple (Gray y Green agotadas). Lista MX$6,284.58 (27% OFF). Ficha MX$4,524.90, envío gratis, entrega estimada 13–23 ene 2027. Checkout verificado MX$4,524.90 sin Coins y sin cupón (el cupón de MX$550 del 9 dic ya no aplica; checkout subió MX$594.00 vs 9 dic). El precio final varía por cuenta y cupones. Verificado en vivo 1 ene 2027.",
    "source": "AliExpress — XIAOMI Authorized Store",
-   "source_date": "2026-12-09",
+   "source_date": "2027-01-01",
    "status": "verified"
   },
   "stores": [

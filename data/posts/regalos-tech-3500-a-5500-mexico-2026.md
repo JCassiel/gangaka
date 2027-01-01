@@ -22,7 +22,7 @@ Entre MX$3,500 y MX$5,500 el regalo tech ya cambia la casa o el día a día: rob
 | Cerca de MX$3,900 | [Xiaomi Robot Vacuum S40](/producto/xiaomi-robot-vacuum-s40/) | MX$3,899 | 2 dic 2026 | Primer robot aspirador |
 | Cerca de MX$4,500 | [Roborock Q7 L5](/producto/roborock-q7-l5/) | MX$4,499 | 2 dic 2026 | Robot con marca especialista |
 | Cerca de MX$4,700 | [Sony WH-1000XM5](/producto/sony-wh-1000xm5/) | MX$4,699 | 6 dic 2026 | ANC para oficina y vuelos |
-| Cerca de MX$4,481 | [Xiaomi Redmi Pad 2 4/128 GB](/producto/xiaomi-redmi-pad-2/) | MX$4,480.90 | 9 dic 2026 | Tablet para estudiar y ver series (AliExpress oficial) |
+| Cerca de MX$4,525 | [Xiaomi Redmi Pad 2 4/128 GB](/producto/xiaomi-redmi-pad-2/) | MX$4,524.90 | 1 ene 2027 | Tablet para estudiar y ver series (AliExpress oficial) |
 | Cerca de MX$5,040 | [Garmin Vivoactive 6](/producto/garmin-vivoactive-6/) | MX$5,039.20 | 2 dic 2026 | Reloj deportivo con GPS serio |
 
 ## Cómo elegir sin fallar
