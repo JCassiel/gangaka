@@ -67,3 +67,15 @@ def test_price_stats_90d_html_no_table():
     assert "Mínimo observado" in out
     assert "Veredicto" in out
     assert "<table" not in out.lower()
+
+
+def test_descubre_y_cazadores_indexables_en_sitemap():
+    # Piezas insignia de distribución/comunidad: la poda las dejaba
+    # noindex; deben indexar sin inflar el sitemap (+2 URLs).
+    import re as _re
+    locs = _locs(SITE / "sitemap.xml")
+    for slug in ("descubre", "cazadores"):
+        page = (SITE / slug / "index.html").read_text(encoding="utf-8")
+        tags = _re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', page, _re.I)
+        assert tags and "noindex" not in tags[0], f"/{slug}/ no debe ser noindex: {tags}"
+        assert any(u.endswith(f"/{slug}/") for u in locs), f"/{slug}/ fuera del sitemap"

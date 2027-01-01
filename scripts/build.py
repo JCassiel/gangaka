@@ -9074,6 +9074,7 @@ def build_site(out_dir: Path) -> dict:
         "/metodologia/",
         "/aviso-legal/", "/colecciones/", "/kits/", "/datos/", "/cupones/",
         "/metodologia-radar/", "/paises/", "/sin-sorpresas/", "/setup-remoto/",
+        "/descubre/", "/cazadores/",
     }
     _indexable_allow = _core_mx_paths | _live_cats | _star_products | _evergreen_guides
     sitemap_paths = sorted(
