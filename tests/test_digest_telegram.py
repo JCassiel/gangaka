@@ -55,3 +55,10 @@ def test_digest_desde_la_mas_barata_solo_si_2_o_mas_hoy():
     assert out.splitlines()[1] == "Desde $50 MXN: Y"
     out1 = D.build_digest(producto("2026-12-31"), HISTORY, today=TODAY)
     assert "Desde" not in out1
+
+
+def test_hoy_por_defecto_es_fecha_mexico_no_utc():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    assert D.hoy_mexico() == datetime.now(
+        ZoneInfo("America/Mexico_City")).date()

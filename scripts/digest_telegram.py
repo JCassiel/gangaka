@@ -15,11 +15,19 @@ califica); sin mínimos de hoy no imprime nada y sale con código 3.
 import argparse
 import json
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 BASE = "https://gangaka.com"
+
+
+def hoy_mexico():
+    """Hoy en America/Mexico_City, no en UTC de la VM: sin esto, desde
+    las 18:00 CST el digest ya cree que es manana y silencia minimos
+    verificados hoy (mismo fallo visto en TrabajaIA 31 dic 2026)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
 
 
 def money(amount, currency="MXN"):
@@ -28,7 +36,7 @@ def money(amount, currency="MXN"):
 
 
 def real_drops(products, history, top_n=5, today=None, max_age_days=0):
-    today = today or date.today()
+    today = today or hoy_mexico()
     cutoff = (today - timedelta(days=max_age_days)).isoformat()
     obs = defaultdict(list)
     for o in history:
