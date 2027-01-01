@@ -32,3 +32,18 @@ def test_tarjeta_sin_vigencia_dice_cuando_la_retiramos():
     assert 'datetime="2027-01-02"' in html
     assert "si no se reverifica" in html
     assert B.active_coupons([c], "2027-01-02") == []
+
+
+def test_tarjeta_lleva_fecha_de_retiro_para_el_navegador():
+    # Sin rebuild el dia del retiro, el JS oculta la tarjeta desde
+    # data-coupon-retires; debe coincidir con active_coupons.
+    c = {"id": "x", "store": "ml", "title": "Promo", "code": None,
+         "valid_until": None, "source_date": "2026-12-02",
+         "verified_in": "listing", "source_products": [],
+         "discount_amount": None, "discount_percent": None,
+         "min_purchase": None, "note": ""}
+    html = B.coupons_list_html([c], {"ml": {"name": "Mercado Libre"}}, {})
+    assert 'data-coupon-retires="2027-01-02"' in html
+    js = (Path(__file__).resolve().parents[1]
+          / "src/templates/main.js").read_text()
+    assert "couponRetires" in js and "America/Mexico_City" in js

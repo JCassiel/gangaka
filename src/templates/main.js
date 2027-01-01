@@ -2092,10 +2092,16 @@
     for (const name of stores) store.add(new Option(name, name));
     store.parentElement.hidden = stores.size < 2;
     filters.hidden = false;
+    // Retiro sin rebuild (1 ene 2027): desde data-coupon-retires la
+    // tarjeta ya no se da por vigente aunque la pagina sea de ayer.
+    const hoyMx = new Intl.DateTimeFormat("en-CA",
+      { timeZone: "America/Mexico_City" }).format(new Date());
     function apply() {
       let count = 0;
       for (const card of cards) {
-        card.hidden = (store.value && card.dataset.couponStoreName !== store.value)
+        card.hidden = (card.dataset.couponRetires
+            && hoyMx >= card.dataset.couponRetires)
+          || (store.value && card.dataset.couponStoreName !== store.value)
           || (dated.checked && !card.dataset.couponUntil);
         if (!card.hidden) count++;
       }

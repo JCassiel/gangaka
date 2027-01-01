@@ -3246,9 +3246,21 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
         )
         valid_note = (f'<p class="coupon-note">{html.escape(c["valid_note"])}</p>'
                       if c.get("valid_note") else "")
+        # Retiro en el navegador (1 ene 2027): la pagina es estatica y
+        # si no hay rebuild el dia del retiro, la tarjeta seguiria
+        # mostrandose como vigente; el JS la oculta desde esta fecha
+        # (valid_until+1 o revision+31, misma regla que active_coupons).
+        try:
+            retires = ((date.fromisoformat(valid_until) + timedelta(days=1))
+                       if valid_until else
+                       date.fromisoformat(c["source_date"]) + timedelta(days=31)
+                       ).isoformat()
+        except (KeyError, ValueError):
+            retires = ""
         items.append(
             f'<article class="coupon-card" data-coupon-store-name="{store_name}" '
-            f'data-coupon-until="{valid_until or ""}">'
+            f'data-coupon-until="{valid_until or ""}" '
+            f'data-coupon-retires="{retires}">'
             f'<p class="eyebrow">{store_name} · '
             f'{VERIFIED_IN_LABELS[c["verified_in"]]}</p>'
             f"<h3>{html.escape(c['title'])}</h3>"
