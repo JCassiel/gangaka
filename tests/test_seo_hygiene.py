@@ -58,7 +58,7 @@ def test_home_aligned_to_mexico_verified_offers_and_disclosure():
 def test_version_semver_bumped():
     site = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
     assert re.fullmatch(r"\d+\.\d+\.\d+", site["version"]), f"Versión inválida: {site['version']}"
-    assert site["version"] == "3.6.22"
+    assert site["version"] == "3.6.23"
 
 
 def test_no_forbidden_promises_in_key_templates():
@@ -72,3 +72,12 @@ def test_no_forbidden_promises_in_key_templates():
 def test_seo_policy_documents_weekly_cap():
     policy = (ROOT / "docs" / "SEO_POLICY.md").read_text(encoding="utf-8")
     assert "5 URLs editoriales nuevas por semana" in policy
+
+
+def test_editorial_precio_verificado_reciente_indexable_en_sitemap():
+    urls = _read_sitemap_urls()
+    assert "https://gangaka.com/blog/ugreen-nexode-165w-volvio-1548-mexico-2027/" in urls
+    page = SITE / "blog/ugreen-nexode-165w-volvio-1548-mexico-2027/index.html"
+    text = page.read_text(encoding="utf-8")
+    assert "noindex" not in text.split("</head>")[0]
+    assert "Cassiel" not in text

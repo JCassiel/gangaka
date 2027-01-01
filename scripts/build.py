@@ -9076,7 +9076,19 @@ def build_site(out_dir: Path) -> dict:
         "/metodologia-radar/", "/paises/", "/sin-sorpresas/", "/setup-remoto/",
         "/descubre/", "/cazadores/",
     }
-    _indexable_allow = _core_mx_paths | _live_cats | _star_products | _evergreen_guides
+    # Editoriales con precio verificado reciente (<=30 dias) si entran:
+    # son las piezas del tope semanal y sin indexar no traen visitas.
+    _recent_editorial = set()
+    for post in posts:
+        pc = str(post.get("price_checked") or "")
+        try:
+            pc_date = date.fromisoformat(pc)
+        except ValueError:
+            continue
+        if 0 <= (date.fromisoformat(today) - pc_date).days <= 30:
+            _recent_editorial.add(post_url(post))
+    _indexable_allow = (_core_mx_paths | _live_cats | _star_products
+                        | _evergreen_guides | _recent_editorial)
     sitemap_paths = sorted(
         path for path in (pages.keys() - noindex_country_paths)
         if path in _indexable_allow

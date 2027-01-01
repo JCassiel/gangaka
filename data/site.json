@@ -1,11 +1,12 @@
 {
   "contact_email": "contacto@gangaka.com",
   "domain": "gangaka.com",
+  "editor_name": "Gangaka",
   "h1": "Ofertas verificadas en México con historial de precios.",
   "language": "es-MX",
   "site_name": "Gangaka",
   "subtitle": "Precios reales verificados en México, con historial y veredicto honesto: si no vale la pena, te lo decimos.",
   "tagline": "Ofertas verificadas en México con historial",
   "updated_note": "Precios verificados en vivo contra la tienda, con fuente y fecha visibles en cada ficha. Los enlaces pueden ser de afiliados.",
-  "version": "3.6.22"
+  "version": "3.6.23"
 }
