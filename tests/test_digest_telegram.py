@@ -133,3 +133,16 @@ def test_guardian_date_today_solo_fallback_sin_tzdata():
                  if f.name not in permitidos
                  and "date.today()" in f.read_text(encoding="utf-8")]
     assert culpables == []
+
+
+def test_digest_tienda_mayor_caida_hoy_solo_una_conocida():
+    otro = {"id": "y", "name": "Y", "stores": ["amazon-mx"],
+            "price": {"status": "verified", "amount": 50,
+                      "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    assert "Mayor caída de hoy: -38% en Y en Amazon México" in out
+    varias = dict(otro, stores=["amazon-mx", "aliexpress"])
+    out2 = D.build_digest(producto("2026-12-31") + [varias], hist, today=TODAY)
+    assert "Mayor caída de hoy: -38% en Y\n" in out2 + "\n"

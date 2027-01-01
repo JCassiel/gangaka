@@ -58,7 +58,7 @@ def test_home_aligned_to_mexico_verified_offers_and_disclosure():
 def test_version_semver_bumped():
     site = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
     assert re.fullmatch(r"\d+\.\d+\.\d+", site["version"]), f"Versión inválida: {site['version']}"
-    assert site["version"] == "3.6.21"
+    assert site["version"] == "3.6.22"
 
 
 def test_no_forbidden_promises_in_key_templates():

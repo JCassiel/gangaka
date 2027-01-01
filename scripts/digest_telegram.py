@@ -91,7 +91,19 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
         # 1 ene 2027 03:53 v3.6.16, idea 31 dic 17:53): drops ya
         # viene ordenado por % desc, solo minimos verificados hoy.
         pct_max, p_max, _ = drops[0]
-        lines.append(f"Mayor caída de hoy: -{pct_max}% en {p_max['name']}")
+        # Tienda de la mayor caida de hoy (loop 1 ene 2027 13:53
+        # CST v3.6.22, idea ronda 09:53): solo si stores trae una
+        # sola tienda conocida, igual que la mas barata; con
+        # varias no se sabe cual dio el precio y se omite honesto.
+        tiendas_max = {"aliexpress": "AliExpress",
+                       "mercadolibre-mx": "Mercado Libre",
+                       "amazon-mx": "Amazon México"}
+        stores_max = p_max.get("stores") or []
+        tienda_max = (tiendas_max[stores_max[0]]
+                      if len(stores_max) == 1
+                      and stores_max[0] in tiendas_max else "")
+        lines.append(f"Mayor caída de hoy: -{pct_max}% en {p_max['name']}"
+                     + (f" en {tienda_max}" if tienda_max else ""))
         # Categoria de la mas barata de hoy (loop 1 ene 2027 05:53
         # v3.6.17, idea 31 dic 23:53): solo si viene registrada,
         # para decidir sin abrir la ficha si es de tu interes.
