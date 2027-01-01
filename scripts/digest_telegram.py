@@ -96,18 +96,25 @@ def build_digest(products, history, canal="telegram", top_n=5, today=None):
         # v3.6.17, idea 31 dic 23:53): solo si viene registrada,
         # para decidir sin abrir la ficha si es de tu interes.
         cat = (barata.get("category") or "").replace("-", " ").strip()
-        if cat:
-            lines.append(f"La más barata de hoy es de {cat}.")
         # Tienda de la mas barata de hoy (loop 1 ene 2027 07:53 CST
         # v3.6.18, idea ronda 05:53): solo si stores trae una sola
         # tienda conocida; con varias no se sabe cual dio el precio
         # y se omite honesto, sin enlace afiliado directo en canal.
+        # Categoria+tienda en una sola linea (loop 1 ene 2027
+        # 09:53 CST v3.6.19, idea ronda 07:53): solo si ambas
+        # estan registradas, para escanear sin abrir la ficha;
+        # si solo hay una, se nombra esa sola.
         tiendas = {"aliexpress": "AliExpress",
                    "mercadolibre-mx": "Mercado Libre",
                    "amazon-mx": "Amazon México"}
         stores = barata.get("stores") or []
-        if len(stores) == 1 and stores[0] in tiendas:
-            lines.append(f"La más barata de hoy está en {tiendas[stores[0]]}.")
+        tienda = tiendas[stores[0]] if len(stores) == 1 and stores[0] in tiendas else ""
+        if cat and tienda:
+            lines.append(f"La más barata de hoy es de {cat} y está en {tienda}.")
+        elif cat:
+            lines.append(f"La más barata de hoy es de {cat}.")
+        elif tienda:
+            lines.append(f"La más barata de hoy está en {tienda}.")
     lines.append("")
     for pct, p, high in drops:
         price = p["price"]

@@ -114,6 +114,17 @@ def test_digest_tienda_mas_barata_hoy_solo_una_conocida():
     assert "La más barata de hoy está en" not in out2
 
 
+def test_digest_categoria_y_tienda_mas_barata_en_una_linea():
+    otro = {"id": "y", "name": "Y", "category": "audio", "stores": ["mercadolibre-mx"],
+            "price": {"status": "verified", "amount": 50,
+                      "currency": "MXN", "source_date": "2026-12-31"}}
+    hist = HISTORY + [{"product_id": "y", "amount": 80, "currency": "MXN"},
+                      {"product_id": "y", "amount": 50, "currency": "MXN"}]
+    out = D.build_digest(producto("2026-12-31") + [otro], hist, today=TODAY)
+    assert "La más barata de hoy es de audio y está en Mercado Libre." in out
+    assert out.count("La más barata de hoy") == 1
+
+
 def test_guardian_date_today_solo_fallback_sin_tzdata():
     from pathlib import Path
     scripts = Path(__file__).resolve().parent.parent / "scripts"
