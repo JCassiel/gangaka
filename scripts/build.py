@@ -3281,6 +3281,19 @@ def coupons_list_html(coupons: list, stores_by_id: dict, products_by_id: dict) -
     return '<div class="coupon-grid">' + "".join(items) + "</div>"
 
 
+def coupon_store_nav_html(coupons: list, stores_by_id: dict) -> str:
+    """Enlaces a hubs por tienda solo si el hub se genera (cupones
+    activos); sin activos el enlace seria roto (2 ene 2027: los 4 de
+    Mercado Libre retiraron y /cupones/mercadolibre/ dejo de existir)."""
+    links = []
+    for store_id, slug in (("mercadolibre-mx", "mercadolibre"),
+                           ("aliexpress", "aliexpress")):
+        if any(c["store"] == store_id for c in active_coupons(coupons)):
+            name = stores_by_id.get(store_id, {}).get("name", store_id)
+            links.append(f'<a href="/cupones/{slug}/">{html.escape(name)} '
+                         '<span class="out-arrow" aria-hidden="true"></span></a>')
+    return "".join(links)
+
 def expired_coupons_html(coupons: list, stores_by_id: dict,
                          today: str | None = None) -> str:
     """Cupones expirados recientes (loop 27 dic 2026 21:53,
@@ -8194,6 +8207,7 @@ def build_site(out_dir: Path) -> dict:
     pages["/cupones/"] = render_page(
         site, rates, render_template(cupones_tpl, {
             "coupons_quick_html": coupons_quick_html(coupons),
+            "coupon_store_nav_html": coupon_store_nav_html(coupons, stores_by_id),
             "coupons_html": coupons_list_html(coupons, stores_by_id, products_by_id),
             "expired_coupons_html": expired_coupons_html(coupons, stores_by_id),
             "coupons_faq_html": coupons_faq_html(coupons),
