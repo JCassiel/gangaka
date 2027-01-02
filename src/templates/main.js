@@ -1165,7 +1165,10 @@
         + "El máximo es el total sin cupones.");
     }
     return { lines, total, warnings, fecha: item.fecha || null,
-             name: item.name, id: item.id };
+             name: item.name, id: item.id,
+             buy_url: item.buy_url || null,
+             store: item.store || null,
+             store_name: item.store_name || item.store || "la tienda" };
   }
 
   function initDoorCost() {
@@ -1210,11 +1213,42 @@
       strong.textContent = out.name + " — costo en puerta: " + out.total;
       title.appendChild(strong);
       resultEl.appendChild(title);
+      if (out.lines && out.lines.length) {
+        const ul = document.createElement("ul");
+        ul.className = "real-discount-lines";
+        out.lines.forEach(line => {
+          const li = document.createElement("li");
+          li.textContent = line.label + ": " + line.value;
+          ul.appendChild(li);
+        });
+        resultEl.appendChild(ul);
+      }
+      if (out.warnings && out.warnings.length) {
+        out.warnings.forEach(w => {
+          const wp = document.createElement("p");
+          wp.className = "real-discount-meta";
+          wp.textContent = w;
+          resultEl.appendChild(wp);
+        });
+      }
       if (out.fecha) {
         const date = document.createElement("p");
         date.className = "real-discount-meta";
         date.textContent = "Última revisión: " + out.fecha + ".";
         resultEl.appendChild(date);
+      }
+      if (out.buy_url) {
+        const buyWrap = document.createElement("p");
+        const buyBtn = document.createElement("a");
+        buyBtn.className = "button button--primary";
+        buyBtn.href = out.buy_url;
+        buyBtn.target = "_blank";
+        buyBtn.rel = "sponsored nofollow noopener noreferrer";
+        buyBtn.setAttribute("data-click-product", out.id);
+        if (out.store) buyBtn.setAttribute("data-click-store", out.store);
+        buyBtn.textContent = "Comprar en " + out.store_name;
+        buyWrap.appendChild(buyBtn);
+        resultEl.appendChild(buyWrap);
       }
       const link = document.createElement("p");
       const anchor = document.createElement("a");

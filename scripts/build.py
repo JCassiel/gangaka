@@ -4783,12 +4783,15 @@ def door_cost(product: dict, stores_by_id: dict | None = None) -> dict:
     price = product["price"]
     note = price.get("note") or ""
     store = first_linked_store(product)
+    links = product.get("links") or {}
+    buy_url = links.get(store) if store else None
     item = {
         "id": product["id"],
         "name": product["name"],
         "store": store,
         "store_name": ((stores_by_id or {}).get(store) or {}).get(
             "name", store or ""),
+        "buy_url": buy_url,
         "ficha": price.get("amount"),
         "currency": price.get("currency") or "MXN",
         "envio_impuestos": None,
@@ -9168,7 +9171,8 @@ def build_site(out_dir: Path) -> dict:
             if is_valid_date(p["price"].get("source_date"))
         ]
         if catalog_dates:
-            for path in ("/descuentos-reales/", "/caidas-sospechosas/",
+            for path in ("/", "/hoy/", "/descubre/", "/cupones/", "/colecciones/",
+                         "/descuentos-reales/", "/caidas-sospechosas/",
                          "/simulador-costo-en-puerta/", "/errores-de-precio/"):
                 lastmod[path] = max(catalog_dates)
         setup_dates = [

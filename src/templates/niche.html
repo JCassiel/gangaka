@@ -20,11 +20,14 @@
 </section>
 
 <section class="container niche-catalog" aria-label="Catálogo de {{ niche_title }}">
-  <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-nicho" hidden>
-    <span class="filters-toggle-label">Filtros</span>
-    <span class="filters-count" id="filters-count" hidden>0</span>
-    <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
-  </button>
+  <div class="home-offers-toolbar">
+    <button type="button" class="button filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filtros-nicho" hidden>
+      <span class="filters-toggle-label">Filtros</span>
+      <span class="filters-count" id="filters-count" hidden>0</span>
+      <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="store-chips" data-store-chips role="group" aria-label="Filtrar por tienda en un toque" hidden></div>
+  </div>
   <div class="filter-bar" id="filtros-nicho" data-filter-bar hidden>
     <div class="filter-group" role="search">
       <label class="eyebrow" for="buscar-nicho">BUSCAR</label>
@@ -46,6 +49,12 @@
     <div class="filter-group">
       <label class="eyebrow" for="presupuesto-nicho">PRESUPUESTO MÁX. (MXN)</label>
       <input type="number" id="presupuesto-nicho" class="filter-search" data-max-budget min="0" step="1" placeholder="Ej. 1000" inputmode="numeric">
+      <div class="budget-chips" role="group" aria-label="Presupuestos rápidos">
+        <button type="button" class="budget-chip" data-budget-chip="500" aria-pressed="false">$500</button>
+        <button type="button" class="budget-chip" data-budget-chip="1000" aria-pressed="false">$1,000</button>
+        <button type="button" class="budget-chip" data-budget-chip="2000" aria-pressed="false">$2,000</button>
+        <button type="button" class="budget-chip" data-budget-chip="5000" aria-pressed="false">$5,000</button>
+      </div>
     </div>
     <div class="filter-group">
       <label class="eyebrow" for="tienda-nicho">TIENDA</label>
@@ -87,3 +96,4 @@
   <p class="empty-state" data-no-results hidden><strong>Sin resultados</strong>Ningún producto coincide con la búsqueda o los filtros. Prueba con otro término o quita los filtros.</p>
   <nav class="pagination" data-pagination aria-label="Paginación" hidden></nav>
 </section>
+<section class="section"><div class="container"><p class="section-meta">¿Quieres enterarte de las gangas nuevas sin revisar la página? <a href="https://t.me/gangakaoficial?utm_source=nicho&amp;utm_medium=telegram" target="_blank" rel="noopener">Únete al canal de Telegram</a> o al <a href="https://whatsapp.com/channel/0029Vb9jcg13AzNT0kwAMI0k?utm_source=nicho&amp;utm_medium=whatsapp-channel" target="_blank" rel="noopener">canal de WhatsApp de Gangaka</a>.</p></div></section>
