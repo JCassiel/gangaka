@@ -3,7 +3,7 @@ slug: guia-audifonos-anc-trabajo-remoto-mexico-2026
 date: 2026-12-24
 updated: 2026-12-24
 type: listicle
-author: Cassiel
+author: Gangaka
 title: "Audífonos con ANC para trabajar desde casa en México: 4 opciones verificadas por rango de precio"
 description: "Comparativa con precios verificados en México entre opciones económicas y de gama alta para videollamadas y concentración en trabajo remoto."
 image: anc-565-vs-604-baseus-ep10-pro-qcy-melobuds-pro-mexico-2026.jpg

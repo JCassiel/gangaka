@@ -81,3 +81,15 @@ def test_editorial_precio_verificado_reciente_indexable_en_sitemap():
     text = page.read_text(encoding="utf-8")
     assert "noindex" not in text.split("</head>")[0]
     assert "Cassiel" not in text
+
+
+def test_sin_fuga_nombre_personal_en_sitio_publico():
+    href_re = re.compile(r'href="[^"]*"', re.I)
+    for html_path in SITE.rglob("*.html"):
+        raw = html_path.read_text(encoding="utf-8")
+        cleaned = href_re.sub('href=""', raw)
+        assert "cassiel" not in cleaned.lower(), f"Fuga de nombre personal en {html_path}"
+    css_path = SITE / "main.css"
+    if css_path.is_file():
+        assert "cassiel" not in css_path.read_text(encoding="utf-8").lower()
+

@@ -5354,7 +5354,7 @@ def blog_post_jsonld(post: dict, site: dict, title: str, description: str,
         "inLanguage": site.get("language", "es-MX"),
         "author": {
             "@type": "Person",
-            "name": post.get("author") or site.get("editor_name", "Cassiel"),
+            "name": post.get("author") or site.get("editor_name", "Gangaka"),
             "url": f"https://{site['domain']}/como-verificamos/",
         },
         "publisher": {"@type": "Organization", "name": site["site_name"],
@@ -8890,7 +8890,7 @@ def build_site(out_dir: Path) -> dict:
     blog_post_tpl = (TEMPLATES_DIR / "blog_post.html").read_text(encoding="utf-8")
     for post in posts:
         eyebrow = "BLOG · GANGAKA"
-        author_name = post.get("author") or site.get("editor_name", "Cassiel")
+        author_name = post.get("author") or site.get("editor_name", "Gangaka")
         byline_html = (
             f'<p class="blog-deck">{html.escape(post["description"])}</p>'
             f'<p class="blog-byline">Por {html.escape(author_name)} · '
