@@ -43,7 +43,7 @@ WORKERS = 8
 
 RE_MELI_LA = re.compile(r"^https://meli\.la/[A-Za-z0-9]+$")
 RE_ML_P = re.compile(
-    r"^https://www\.mercadolibre\.com\.mx/p/(MLM\d+)"
+    r"^https://www\.mercadolibre\.com\.mx/(?:[^/]+/)?p/(MLM\d+)"
     r"\?matt_tool=20380413&matt_word=cassielrom$")
 RE_AE = re.compile(r"^https://s\.click\.aliexpress\.com/e/_([A-Za-z0-9]+)$")
 

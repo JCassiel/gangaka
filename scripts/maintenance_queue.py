@@ -20,6 +20,7 @@ import argparse
 import json
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,14 +37,20 @@ CADENCIA_POR_TIER = {
 }
 
 
-def fetch_clicks(product_ids, timeout=5):
+def fetch_clicks(product_ids, timeout=5, max_workers=8):
     clicks = {}
-    for pid in product_ids:
+
+    def _one(pid):
         try:
             with urllib.request.urlopen(CLICKS_API + pid, timeout=timeout) as r:
-                clicks[pid] = json.loads(r.read()).get("total", 0)
+                return pid, json.loads(r.read()).get("total", 0)
         except Exception:
-            pass
+            return pid, None
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        for pid, total in pool.map(_one, product_ids):
+            if total is not None:
+                clicks[pid] = total
     return clicks
 
 

@@ -313,6 +313,21 @@ def main() -> int:
     print(f"sondeo {today}: {report['consulted']} consultados, "
           f"{report['added']} filas nuevas, {len(report['errors'])} errores, "
           f"{len(report['skipped'])} omitidos.")
+    prev_min = {}
+    for h in history:
+        if h.get("amount") is not None:
+            key = (h.get("product_id"), h.get("store"), h.get("currency"))
+            prev_min[key] = min(prev_min[key], h["amount"]) if key in prev_min else h["amount"]
+    nuevos_min = [
+        r for r in new_history[len(history):]
+        if r.get("amount") is not None
+        and (r.get("product_id"), r.get("store"), r.get("currency")) in prev_min
+        and r["amount"] < prev_min[(r.get("product_id"), r.get("store"), r.get("currency"))]
+    ]
+    if nuevos_min:
+        print(f"nuevos mínimos hoy ({len(nuevos_min)}): "
+              + ", ".join(f"{r['product_id']} [{r['store']}] {r['amount']} {r['currency']}"
+                          for r in nuevos_min))
     for line in report["log"]:
         print(f"  - {line}")
     for err in report["errors"]:
