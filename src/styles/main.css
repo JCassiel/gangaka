@@ -3403,7 +3403,7 @@ html:not(.js) .site-nav--menu a {
     background: var(--acento); color: var(--acento-tinta);
     font-weight: 700; text-decoration: none;
   }
-  body:has(.sticky-buy) { padding-bottom: 76px; }
+  body:has(.sticky-buy) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 /* UX Apple 19 dic 2026: una accion principal, resto enlaces discretos */
 .hero-alt{margin-top:14px;font-size:15px;color:var(--tinta-2)}
@@ -3663,8 +3663,8 @@ body { font-size: 18px; line-height: 1.6; }
 :root { --radius: 18px; --shadow: 0 8px 30px rgb(0 0 0 / .08); --shadow-lg: 0 18px 50px rgb(0 0 0 / .14); }
 .product-card, .post-card, .community-box, .product-price-box, .product-buy-section, .product-notes { border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
 .product-card:hover, .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-button, .community-btn, .sticky-buy, a.button { transition: transform .15s ease, filter .15s ease; }
-button:active, .community-btn:active, .sticky-buy:active { transform: scale(.97); }
+button, .community-btn, .sticky-buy-btn, a.button { transition: transform .15s ease, filter .15s ease; }
+button:active, .community-btn:active, .sticky-buy-btn:active { transform: scale(.97); }
 h1, h2, h3 { letter-spacing: 0; }
 img { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -4134,14 +4134,14 @@ nav a{text-align:center}
 body{background-image:radial-gradient(rgba(11,61,30,.14) 1.6px,transparent 1.6px);background-size:20px 20px}
 
 /* Titulo modo oscuro (23 dic 2026) */
-@media (prefers-color-scheme:dark){h1{color:#c8f169}}
+@media (prefers-color-scheme:dark){html:not([data-color="light"]) h1{color:#c8f169}}
 
 /* Titulo ambos modos (23 dic 2026) */
 h1{color:#0b3d1e!important}
-@media (prefers-color-scheme:dark){h1{color:#c8f169!important}}
+@media (prefers-color-scheme:dark){html:not([data-color="light"]) h1{color:#c8f169!important}}
 
-/* Inspiracion mockup Cassiel (23 dic 2026) */
-@media (prefers-color-scheme:dark){body{background:#070b08;color:#f2f5ef}.product-card{background:#101611;border:1px solid rgba(200,241,105,.25);border-radius:20px}}
+/* Superficie oscura de tarjetas (23 dic 2026) */
+@media (prefers-color-scheme:dark){html:not([data-color="light"]) body{background:#070b08;color:#f2f5ef}html:not([data-color="light"]) .product-card{background:#101611;border:1px solid rgba(200,241,105,.25);border-radius:20px}}
 .product-card .cta,.product-card a[href*="producto"]{border-radius:999px}
 
 /* Claro oscuro correcto data-color (23 dic 2026) */
@@ -4166,7 +4166,7 @@ h1{letter-spacing:-.02em;line-height:1.05}
 
 /* Swipe una pantalla v3.3.3 (23 dic 2026) */
 @media(max-width:640px){
-.swipe-head .eyebrow,.swipe-head p,.swipe-note{display:none}
+.swipe-head .eyebrow,.swipe-head p{display:none}
 #swipe-title{font-size:1.5rem;margin:6px 0}
 .swipe-count{margin:4px 0;font-size:.9rem}
 .deck{max-height:52vh}
@@ -6404,8 +6404,8 @@ html:not([data-color]) :is(.blog-index, .recommender, .coupon-page, .real-discou
   margin-top: 6px;
 }
 .budget-chip {
-  min-height: 30px;
-  padding: 0 10px;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--linea-fuerte);
   background: var(--superficie-2);
